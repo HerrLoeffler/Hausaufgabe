@@ -3782,6 +3782,21 @@
         "receipt": "docs/evidence/wilma-saved-proposals-20261119/receipt.json",
         "verified_at": "2026-11-19T12:35:00.822936+00:00",
         "next_action": "Martin verifies the first-start button in everyday use; inspect actual reasons for any other missing proposals without replaying old classes or sending new real answers. Physical acceptance remains separate."
+      },
+      "ordering_points_candidate_20261126": {
+        "stage": "branch_only",
+        "source_commit": "6c09485637955520f7673cf1120d564392974cd1",
+        "tree": "f62180547d9d8700b52d846092057f4a1eec855b",
+        "pull_request": 438,
+        "ci_run": 46952625846,
+        "ci_status": "in_progress",
+        "publication_authorization": "Martin explicitly authorized public source, isolated Stage and Live after gates on2026-12-02",
+        "additional_stage_provider_reservation_limit_micros": 100000,
+        "provider_request_limit": 2,
+        "new_provider_starts": 0,
+        "deployed": false,
+        "budget_gate": "Martin explicitly approved max100000Micros additional total reserve for at most2Stage requests on2026-12-02; existing monthly budget unchanged. No request started.",
+        "next_action": "Exact CI; selective isolated Stage deployment; actual fictional model/server acceptance only within explicit reservation authorization; Live only after gates."
       }
     },
     {
@@ -5753,6 +5768,21 @@
         "receipt": "docs/evidence/wilma-saved-proposals-20261119/receipt.json",
         "verified_at": "2026-11-19T12:35:00.822936+00:00",
         "next_action": "Martin verifies the first-start button in everyday use; inspect actual reasons for any other missing proposals without replaying old classes or sending new real answers. Physical acceptance remains separate."
+      },
+      "ordering_points_candidate_20261126": {
+        "stage": "branch_only",
+        "source_commit": "6c09485637955520f7673cf1120d564392974cd1",
+        "tree": "f62180547d9d8700b52d846092057f4a1eec855b",
+        "pull_request": 438,
+        "ci_run": 46952625846,
+        "ci_status": "in_progress",
+        "publication_authorization": "Martin explicitly authorized public source, isolated Stage and Live after gates on2026-12-02",
+        "additional_stage_provider_reservation_limit_micros": 100000,
+        "provider_request_limit": 2,
+        "new_provider_starts": 0,
+        "deployed": false,
+        "budget_gate": "Martin explicitly approved max100000Micros additional total reserve for at most2Stage requests on2026-12-02; existing monthly budget unchanged. No request started.",
+        "next_action": "Exact CI; selective isolated Stage deployment; actual fictional model/server acceptance only within explicit reservation authorization; Live only after gates."
       }
     },
     {
