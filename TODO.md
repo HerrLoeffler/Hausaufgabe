@@ -944,9 +944,9 @@ Production: f048ed1a, Hosting-only. Logo, Headline und Original-Crew bleiben bei
 
 
 ### Wilma alle Typen und sichtbarer Aufgabenbezug · 03.12.2026 · GC-PEDAGOGY-KB-01 / GC-WEB-REPAIR-20261007
-- [ ] Bestehende PR438, öffentlicher Quellstand32714cd, branch_only. 11Normal-/14Visualformate, Originalrevisionsschutz, provisorische Freitextabgaben und deutlicher kompakter Aufgaben-/Lösungsbezug implementiert; 4Lehrlaborfamilien getrennt, kein neuer Schülerhost behauptet.
-- Lokale Prüfungen900Web/UI+255Server/Assessment/Paket; alle10weiteren Wilma-Browserskripte und8First-answer-Zoomfälle bestanden. Unabhängiger Quell-/9Archiv-/Releasehelperreview PASS. Exakte Gesamt-CI46990376054 noch Browserjoblaufend; kein grüner Gesamtlauf behauptet.
-- Stagequellenkomposition für9bestehende Funktionen erhält vorhandene Visualgrader/Servicekonfiguration/IAM; noch NICHT deployed. Geplante2fiktive Providerrequests reservieren konservativ89329MikroEUR; bisher0neueStarts/0Reserve, vorhandenes20EURMonatsbudget unverändert.
+- [ ] Bestehende PR438, öffentlicher Quellstande82f8a3, branch_only. 11Normal-/14Visualformate, Originalrevisionsschutz, provisorische Freitextabgaben und deutlicher kompakter Aufgaben-/Lösungsbezug implementiert; 4Lehrlaborfamilien getrennt, kein neuer Schülerhost behauptet.
+- Lokale Prüfungen900Web/UI+255Server/Assessment/Paket; alle10weiteren Wilma-Browserskripte und8First-answer-Zoomfälle bestanden. Unabhängiger Quell-/9Archiv-/Releasehelperreview PASS. Vorheriger327-Gesamtlauf46990376054 vollständiggrün; exaktee82-CI46993968609läuft.
+- Stagequellenkomposition für9bestehende Funktionen erhält vorhandene Visualgrader/Servicekonfiguration/IAM; noch NICHT deployed. Geplante2fiktive Providerrequests reservieren konservativ99156MikroEUR; bisher0neueStarts/0Reserve, vorhandenes20EURMonatsbudget unverändert.
 - Offen: vollständigeCI, isolierteStagebereitstellung, echte fiktive Semantikfälle (andere richtigeTierantwort/falscheAntwort +Visual-Textfelder/Originalbild), normaleUI→gespeicherterBeleg→Reload und Kostenabschluss. Historischer nicht rekonstruierbarer Aufgabenbezug bleibt ehrlich offen, keine0-Annahme. Keine neueProductionfreigabe.
 - Belege/Grenzen: docs/evidence/wilma-all-types-20261202/CAPABILITIES.md; FortsetzunginbestehenderWilmaübergabe. Live6c094856 bleibtunverändert.
-- Enger UI-Nachfix lokal79ab973: unsichererFreitext zeigtUnsicherheit UND PflichtprüfungineinerZeile;6Klarheitstests/ReviewPASS. VeröffentlichungnachEndedeslaufenden327-CI,damitdiesernichtabgebrochenwird;danacheigeneexakteCIerforderlich.
+- Enger UI-Nachfix jetzte82f8a3öffentlich: unsichererFreitext zeigtUnsicherheit UND PflichtprüfungineinerZeile;6Klarheitstests/ReviewPASS. VeröffentlichungnachEndedes327-Laufs;eigeneexakteCI46993968609läuft.

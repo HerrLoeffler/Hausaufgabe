@@ -3851,8 +3851,8 @@
       },
       "all_types_followup_20261202": {
         "stage": "branch_only",
-        "source_commit": "32714cd37f0941b50cd1d523749b1b3193f0f868",
-        "tree": "26edfa6ecd23b139d43bd38eaef27c9efde1cfbe",
+        "source_commit": "e82f8a3c23c316cede1149f34721badd7a1b1132",
+        "tree": "88fa91902cf2fc623c5705587d778164d57def8e",
         "pull_request": 438,
         "scope": "All11normal pupil formats and14visual formats with free-input review;4teacher-lab adapter families kept separate; original attempt revision and compact task/reference context",
         "local_tests": {
@@ -3868,10 +3868,10 @@
         "production_approved": false,
         "production_unchanged_source": "6c09485637955520f7673cf1120d564392974cd1",
         "next_action": "Wait exact full CI; deploy reviewed source-only patches to existing isolated Stage endpoints and /wilma/; then max2small fictional model requests within unchanged monthly balance, normal UI saved receipt/reload acceptance. No real student provider transmission.",
-        "independent_review": "source327 and exact9 helper/archive preservation PASS; no Stage/Live claim",
-        "ci_run": 46990376054,
-        "ci_status": "Node22success; full browser job in progress at checkpoint",
-        "planned_additional_reservation_micros": 89329,
+        "independent_review": "Source e82 and exact9 helper/archive preservation PASS; no Stage or Live claim",
+        "ci_run": 46993968609,
+        "ci_status": "Exact e82 full CI running; previous327 fullCI46990376054success",
+        "planned_additional_reservation_micros": 99156,
         "actual_reserved_micros": 0,
         "stage_counter_before": 18,
         "stage_monthly_balance_micros": {
@@ -3880,8 +3880,12 @@
           "available": 11245776
         },
         "report": "docs/evidence/wilma-all-types-20261202/CAPABILITIES.md",
-        "local_pending_ui_commit": "79ab973dd17e6f0119d827e77c2bac46334302ab",
-        "pending_ui_reason": "Show explicit uncertainty alongside mandatory free-text review; rendered6tests pass, independent review pass; wait running327 CI before publish to avoid cancelling long tutorial."
+        "baseline_full_ci_run": 46990376054,
+        "ui_uncertainty_fix": {
+          "source_commit": "e82f8a3c23c316cede1149f34721badd7a1b1132",
+          "rendered_tests": 6,
+          "review": "pass; combined uncertainty and mandatory free-text review"
+        }
       }
     },
     {
@@ -5885,8 +5889,8 @@
       },
       "all_types_followup_20261202": {
         "stage": "branch_only",
-        "source_commit": "32714cd37f0941b50cd1d523749b1b3193f0f868",
-        "tree": "26edfa6ecd23b139d43bd38eaef27c9efde1cfbe",
+        "source_commit": "e82f8a3c23c316cede1149f34721badd7a1b1132",
+        "tree": "88fa91902cf2fc623c5705587d778164d57def8e",
         "pull_request": 438,
         "scope": "All11normal pupil formats and14visual formats with free-input review;4teacher-lab adapter families kept separate; original attempt revision and compact task/reference context",
         "local_tests": {
@@ -5902,10 +5906,10 @@
         "production_approved": false,
         "production_unchanged_source": "6c09485637955520f7673cf1120d564392974cd1",
         "next_action": "Wait exact full CI; deploy reviewed source-only patches to existing isolated Stage endpoints and /wilma/; then max2small fictional model requests within unchanged monthly balance, normal UI saved receipt/reload acceptance. No real student provider transmission.",
-        "independent_review": "source327 and exact9 helper/archive preservation PASS; no Stage/Live claim",
-        "ci_run": 46990376054,
-        "ci_status": "Node22success; full browser job in progress at checkpoint",
-        "planned_additional_reservation_micros": 89329,
+        "independent_review": "Source e82 and exact9 helper/archive preservation PASS; no Stage or Live claim",
+        "ci_run": 46993968609,
+        "ci_status": "Exact e82 full CI running; previous327 fullCI46990376054success",
+        "planned_additional_reservation_micros": 99156,
         "actual_reserved_micros": 0,
         "stage_counter_before": 18,
         "stage_monthly_balance_micros": {
@@ -5914,8 +5918,12 @@
           "available": 11245776
         },
         "report": "docs/evidence/wilma-all-types-20261202/CAPABILITIES.md",
-        "local_pending_ui_commit": "79ab973dd17e6f0119d827e77c2bac46334302ab",
-        "pending_ui_reason": "Show explicit uncertainty alongside mandatory free-text review; rendered6tests pass, independent review pass; wait running327 CI before publish to avoid cancelling long tutorial."
+        "baseline_full_ci_run": 46990376054,
+        "ui_uncertainty_fix": {
+          "source_commit": "e82f8a3c23c316cede1149f34721badd7a1b1132",
+          "rendered_tests": 6,
+          "review": "pass; combined uncertainty and mandatory free-text review"
+        }
       }
     },
     {
