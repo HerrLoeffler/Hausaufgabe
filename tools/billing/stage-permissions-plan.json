@@ -94,8 +94,9 @@
     "sourceCommit": "6ad3367d7564658f3385827c376f27b280c65f56",
     "stageReady": true,
     "sampleOffersActivated": false,
-    "testAdminSelectionPending": true,
+    "testAdminSelectionPending": false,
     "newIamGrants": [],
-    "newSecrets": []
+    "newSecrets": [],
+    "existingTestAccountAdminApprovedAndConfigured": "2026-12-02"
   }
 }

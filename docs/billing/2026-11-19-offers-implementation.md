@@ -1,4 +1,5 @@
 # Angebote und kompakte Kontoseite – Teststand vom 19. November 2026
+**Nachtrag vom 2. Dezember 2026:** Martin hat das offizielle Testkonto ausdrücklich als Testadministrator freigegeben. Die Rolle ist eingerichtet und geprüft. Die damalige offene Adminentscheidung ist damit erledigt. Normale Anmeldung und anschließende Zahlungsabnahme stehen noch aus; private Rechnungsentwürfe und die Buchhaltungsvorbereitung liegen vor. Maßgeblicher aktueller Ablauf: [Adminzugang und Zahlungsabnahme](2026-12-02-admin-and-acceptance.md).
 
 Martin hat den Entwurf vom 18. November ausdrücklich für die getrennte Testumgebung freigegeben. Dieser Stand betrifft ausschließlich das Projekt `gradecrew-staging-2026`, den eigenen Vorschaukanal `billing-product` und das bereits verbundene Stripe-Testkonto. `gradecrew.de`, der kanonische fremde Vorschaukanal, bestehende Firmenkonten und Schlüssel bleiben unverändert.
 

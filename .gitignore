@@ -74,3 +74,6 @@ public/
 
 # Device-local review fixtures and evidence
 .review-local/
+
+# Private billing drafts contain seller/customer data and never belong in Git.
+/output/billing-private/

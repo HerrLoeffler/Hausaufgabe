@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-02",
+  "project": "gradecrew-staging-2026",
+  "existingTestAccountRole": "admin",
+  "explicitUserAuthorization": true,
+  "roleChangeVerified": true,
+  "accountAndPaymentConfigUnchanged": true,
+  "newUserAccounts": false,
+  "newApiKeys": false,
+  "newIamPermissions": false,
+  "testClockPrepared": true,
+  "existingCustomersAffectedByClockPreparation": 0,
+  "ownPreviewVersion": "sites/gradecrew-staging-2026/versions/b007208e3e47b0f1",
+  "canonicalStageVersionReadOnly": "sites/gradecrew-staging-2026/versions/2b656feaf8940a97",
+  "functions": [
+    {
+      "entryPoint": "billingPilot",
+      "revision": "billingpilot-00003-kog"
+    },
+    {
+      "entryPoint": "billingPayments",
+      "revision": "billingpayments-00002-rux"
+    },
+    {
+      "entryPoint": "billingStripeWebhook",
+      "revision": "billingstripewebhook-00002-tud"
+    }
+  ],
+  "invoiceDrafts": {
+    "pages": 3,
+    "private": true,
+    "allPagesVisuallyChecked": true,
+    "issuedInvoice": false,
+    "includedInPublicRepository": false
+  },
+  "stripeBranding": {
+    "logoUploaded": true,
+    "settingsApplied": false,
+    "blocker": "Own-account branding must be configured in Stripe Dashboard; update endpoint permits connected accounts only."
+  },
+  "localChecks": {
+    "tests": 24,
+    "passed": 24
+  },
+  "authenticatedBrowserAcceptance": false,
+  "actualPayPalRenewalAcceptance": false,
+  "schoolTransferAcceptance": false,
+  "realInvoiceEmailDelivered": false,
+  "accountingServiceConnected": false,
+  "productionChanged": false,
+  "nextUserStep": "Normal sign-in using the existing privately set test password on the prepared billing-product page."
+}
