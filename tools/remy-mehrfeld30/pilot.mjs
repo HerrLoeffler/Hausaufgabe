@@ -1,3 +1,4 @@
+import {mountLiveReview} from './live-review.mjs';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js';
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js';
 import {getFirestore,doc,getDoc} from 'https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js';
@@ -405,10 +406,12 @@ $('trainingDetails').onclick=async()=>{
     report.append(list);
   }catch{if(uid===owner&&tasks[index]===task)report.textContent='Prüfbericht konnte gerade nicht geladen werden.';}
 };
+const liveReview=mountLiveReview($('liveReview'),{readStatus:()=>api({action:'trainingAutoSummary'}),openDeck:load,getOwner:()=>uid});
 onAuthStateChanged(auth,async user=>{
   wishVoice.cancel();epoch++;uid=user?.uid||'';tasks=[];render();message('');
   $('login').hidden=!!uid;$('workspace').hidden=!uid;
-  if(!uid)return;
+  if(!uid){liveReview.stop();return;}
+  liveReview.start();
   const owner=uid;
   $('last').hidden=!saved('last');
   $('lastRecipe').hidden=!saved('last-recipe');

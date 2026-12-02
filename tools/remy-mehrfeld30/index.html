@@ -17,6 +17,30 @@
   <button>Anmelden</button>
 </form>
 <div id="workspace" hidden>
+  <section id="liveReview" class="live-review" aria-labelledby="liveReviewTitle">
+    <div class="bar split"><h2 id="liveReviewTitle">Prüflauf live</h2><button type="button" class="secondary" data-live="refresh">Status prüfen</button></div>
+    <p data-live="status" role="status">Noch nicht abgerufen.</p>
+    <details open><summary>Lernverlauf · bisheriger Pilot</summary>
+      <dl class="live-counts">
+        <div><dt>Verschiedene erzeugte Aufgaben</dt><dd data-live="historical-unique">Nicht erfasst</dd></div>
+        <div><dt>Durchläufe im Kernversuch</dt><dd data-live="executions">–</dd></div>
+        <div><dt>KI-Aufrufe inkl. Nachprüfungen</dt><dd data-live="calls">–</dd></div>
+        <div><dt>Ausgewählte Pilotaufgaben</dt><dd data-live="finalists">–</dd></div>
+      </dl>
+      <ol data-live="timeline" class="live-timeline"></ol>
+      <p data-live="archive-alert" role="status"></p>
+      <button type="button" class="secondary" data-live="open-archive">Geprüfte Beispiele des Piloten öffnen</button>
+    </details>
+    <details><summary>Prüfkriterien für die nächste Serie</summary>
+      <p>Offen bedeutet nicht bestanden. KI-Prüfung ist keine Freigabe durch eine Lehrkraft.</p>
+      <ol>
+        <li>Passendes Format zum konkreten Auftrag</li><li>Echte Lernleistung statt abschreiben</li>
+        <li>Lösbar ohne sichtbare Musterantwort</li><li>Richtige Punkte, Lösungen und Alternativen</li>
+        <li>Erlaubte Hilfe, keine vorweggenommene Lösung</li><li>Klare Sprache und passende Schwierigkeit</li>
+        <li>Lesbare und bedienbare Schüleransicht</li><li>Transfer auf neue, verdeckte Aufgabenfamilien</li>
+      </ol>
+    </details>
+  </section>
   <section id="trainingPanel">
     <h2>Felder und Pfeile</h2>
     <form id="trainingWish">

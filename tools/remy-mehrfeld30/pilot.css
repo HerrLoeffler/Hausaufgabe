@@ -76,3 +76,13 @@ progress{width:100%;height:12px;accent-color:#234d9e}
 @media(pointer:coarse){.pitch-staff{--pitch-step:26px}}
 
 .training-report{background:#f1f5fb;border:1px solid #d7e0ed;border-radius:12px;padding:1rem;margin:.75rem 0}.training-report p{margin:.4rem 0}.training-report li{margin:.35rem 0}
+
+.live-review { border-inline-start: .25rem solid #4567bd; }
+.live-review h2 { margin: 0; }
+.live-review details { margin-block: .7rem; }
+.live-counts { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap: .65rem; }
+.live-counts div { border: 1px solid #d5deef; border-radius: .65rem; padding: .6rem .75rem; min-width: 0; }
+.live-counts dt { font-size: .9rem; }
+.live-counts dd { margin: .2rem 0 0; font-weight: 700; }
+.live-timeline { display: grid; gap: .35rem; padding-inline-start: 1.4rem; }
+.live-timeline li p { margin: .15rem 0 .45rem; }

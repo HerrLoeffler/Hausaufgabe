@@ -1,6 +1,7 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {JSDOM}=require('/Users/martin/Documents/Codex/2026-10-21/setze-den-bestehenden-gradecrew-auftrag-aus/work/gradecrew/tools/ui/node_modules/jsdom');
+const {createRequire}=require('node:module');
+const {JSDOM}=createRequire(path.join(__dirname,'../ui/package.json'))('jsdom');
 function setup(){
  const dom=new JSDOM('<button>Einsprechen</button><textarea maxlength="500"></textarea><p></p>'),{window}=dom,document=window.document;
  let instance;
