@@ -450,6 +450,7 @@ module.exports = {
   ...existing,
   ...require("./admin-account-callables"),
   ...require("./review-mode-callables"),
+  ...require("./coco-voice-callables"),
   aggregateBugFeedback,
   getBugOpsSummary,
   recordCrewTelemetry,

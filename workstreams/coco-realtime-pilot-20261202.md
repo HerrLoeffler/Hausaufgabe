@@ -1,0 +1,17 @@
+# GC-CREW-AI-01 · Coco-Realtime-Pilot
+Stand 02.12.2026. Isolierter Implementierungskandidat aus dem dokumentierten Integrationsbranch; kein Merge, keine Bereitstellung. Die Zentrale bleibt Koordination; diese Übergabe ist keine Freigabe. Bei der aktiven Suche kein offener Coco-Realtime-PR gefunden; bestehende Coco-Arbeit und veröffentlichte Wilma-Teile bleiben erhalten.
+
+## Umfang
+- Bestehenden Coco-Textchat und Diktat erhalten. Separate Schaltfläche „Mit Coco sprechen“ nur für freigeschaltete Lehrkraft-/Adminkonten im isolierten Firebase-Staging. Deutschsprachiges browserbasiertes WebRTC-Gespräch. Mikrofon stoppt bei Ende, Seitenwechsel, Kontowechsel oder Zeitlimit.
+- Staging Function verwendet den vorhandenen serverseitigen OpenAI-Zugang. Kein API-Schlüssel, Zugangstoken oder Provider-Call-ID im Browser. Der schmale Aufruf erstellt eine Audio-Sitzung, die vorhandene Identität wird serverseitig geprüft. Private Ansichten/Fragen, Namen, Ergebnisse, Testcodes und Kontogedächtnis nicht übertragen. Optionaler Kontext beschränkt sich auf drei Sicht-/Startstatus-Felder eines eigenen Tests beim Gesprächsbeginn.
+- Versionsgebundener, redaktionell gepflegter Grundbestand zur GradeCrew-Hilfe. Fehlendes Wissen als solches benennen. Keine automatischen Schreib-/Bewertungs-/Veröffentlichungsfunktionen.
+- Freiwilliges Feedback besteht aus Ja/Nein und optionalem Thema. Gespeichert werden Zähler nach Wissensversion, keine Tonaufnahme, kein Gesprächstranskript und keine Schülerangaben in GradeCrew. Kein automatisches Modelltraining: Korrekturen gehören nach Review in den versionierten Wissensbestand.
+- Zwei Startversuche pro Tag/Konto, vier insgesamt pro UTC-Tag, ein Gespräch zur Zeit je Pilotkonto. Browser-Zielgrenze drei Minuten, serverseitiger Minuten-Aufräumjob als Rückfall. Das ist keine Garantie für einen festen Geldbetrag oder eine Abrechnung auf die Sekunde. Nach unbekanntem Ergebnis kein automatischer Neustart.
+
+## Daten-/Sicherheitsprüfung vor Aktivierung
+Relevanter Umfang: Konten- und Ressourcenberechtigung, serverseitige Secrets, missbrauchsbegrenzte Sitzungen, Datenminimierung, Transparenz und Aufbewahrung. Im Repository nicht abgenommene übergreifende Datenschutz-/Security-Kontrollen bleiben offen. Vor Nicht-Testbetrieb Dokudaten, Provider-/Schulfreigabe, Retention und Löschprozess separat prüfen. Pilot nur mit fiktiven Daten. Die Plattformbedingungen zur Verarbeitung bleiben unabhängig von GradeCrews Speicherverhalten.
+
+## Nächster Schritt
+Passende aktuelle Hosting- und Functions-Ausgangsstände auf Staging einzeln abgleichen; nichts aus einem älteren Komplettbuild überschreiben. Dann mit bestehender Staging-Identität den Zugriff auf `gpt-realtime-2.1` prüfen, nur `cocoVoicePilot` und `cleanupCocoVoicePilot` freigegeben bereitstellen und `COCO_VOICE_PILOT_UIDS` mit der vorgesehenen Testkonto-UID serverseitig setzen. Standard ist leer. Enger Hosting-Diff, keine Rules-/Liveänderung und keine Classroom-/Wilma-Releases überschreiben. Ersten echten Anruf auf Desktop und Zielgerät mit fiktivem eigenem Test starten und Zeitlimit, Stop, hörbare Antwort sowie Feedback belegen. Falls der bestehende Zugang nicht berechtigt ist, keinen neuen Schlüssel oder Modellwechsel ohne Abstimmung.
+
+Nicht geprüft: vorhandener Staging-Schlüssel in diesem Arbeitsumfeld nicht verfügbar; daher bisher kein echter Provideraufruf. Kein Deploy und keine Geräteabnahme. CI, Integration, isolierte Bereitstellung und Geräteabnahme getrennt belegen.
