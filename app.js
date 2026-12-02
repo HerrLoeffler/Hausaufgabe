@@ -74,7 +74,7 @@ import {createWilmaDecisionClient} from './wilma-decision-client.mjs';
 import {canonicalDecisionState,canonicalJson,decisionQuestionSnapshot} from './wilma-decision-state.mjs';
 import {questionSnapshot} from './wilma-review-source.mjs';
 import {createWilmaReviewClient} from './wilma-review-client.mjs';
-import {reviewTypes,reviewTask,extendedReference} from './wilma-task-contract.mjs';
+import {reviewTypes,reviewTask,extendedReference,extendedAnswerDisplay} from './wilma-task-contract.mjs';
 import {loadReviewContexts,reviewQuestionsFor,stripReviewContext} from './wilma-review-context.mjs';
 import {installWilmaAnswerReview,reviewItem} from './wilma-answer-review.mjs';
 import {writeWholeTeacherReview} from './teacher-review-write.mjs';
@@ -8293,7 +8293,7 @@ async function submitStudentQuiz(e, quiz, questions, { force = false, autoSubmit
 }
 
 function answerDisplay(q, given, contentLocale) {
-  if(['visual','diagram','recipe','rhythm','pitch'].includes(q.type)){const task=reviewTask(q,given);return task.state==='ready'?JSON.stringify(task.answer):task.reason;}
+  if(['visual','diagram','recipe','rhythm','pitch'].includes(q.type))return extendedAnswerDisplay(q,given);
   if (q.type === "text") return String(given || "(leer)");
   if (q.type === "number") return given === "" ? "(leer)" : `${given}${q.unit ? ` ${q.unit}` : ""}`;
   if (q.type === "truefalse") {

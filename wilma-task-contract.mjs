@@ -1,4 +1,4 @@
-import {reviewExtended,extendedReference} from './wilma-extended-contract.mjs';
+import {reviewExtended,extendedReference,extendedAnswerDisplay} from './wilma-extended-contract.mjs';
 // Pure teacher-side task/answer contract. No transport, quota or grade writes.
 export const reviewTypes=Object.freeze(['single','multi','dropdown','truefalse','number','text','gapfill','matching','ordering','grouping','markwords','visual','diagram','recipe','rhythm','pitch']);
 export const reviewTypeFields=Object.freeze({single:['options'],multi:['options'],dropdown:['options'],truefalse:['correctBoolean'],number:['numericAnswer','tolerance','unit'],matching:['pairs'],ordering:['items','acceptedOrders'],grouping:['groups'],markwords:['passage','targetWords','markGroups'],visual:['visualTask','trainingPolicy','trainingRelation'],diagram:['paths','branchRoot','fields'],recipe:['recipe','display','solution'],rhythm:['display','solution','audio'],pitch:['display','solution']});
@@ -60,4 +60,4 @@ export function reviewTask(q,raw){
  return out('ready','',answer,{proposal:score===null?null:proposal(score,reason),teacherReviewRequired});
 }
 
-export {extendedReference};
+export {extendedReference,extendedAnswerDisplay};

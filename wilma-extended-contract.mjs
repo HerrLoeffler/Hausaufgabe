@@ -62,3 +62,25 @@ export function reviewExtended(q,raw){
  }catch{return fail('context_missing','Originalaufbau oder Lösungsschlüssel ist unvollständig.');}
 }
 export function extendedReference(q){try{if(q.type==='visual')return visualEngine.core.solutionText(visualEngine.parseVisualTask(q.visualTask,{points:q.points}));if(q.type==='diagram')return q.fields.map(f=>f.label+': '+f.accepted.join(' / ')).join('\n');if(['recipe','rhythm','pitch'].includes(q.type))return Object.entries(q.solution).map(([k,v])=>k+': '+v).join('\n');}catch{}return 'Originalaufbau oder Lösungsschlüssel fehlt.';}
+export function extendedAnswerDisplay(q,raw){
+ const r=reviewExtended(q,raw);if(r.state!=='ready')return r.reason;const a=r.answer,show=v=>v===undefined||v===null||v===''?'Leer':String(v).replace('.',',');if(a===null)return 'Leer';
+ if(q.type==='diagram')return q.fields.map(f=>f.label+': '+show(a[f.id])).join(' · ');
+ if(q.type!=='visual')return Object.keys(q.solution).map((id,i)=>'Teil '+(i+1)+': '+show(a[id])).join(' · ');
+ const t=parseVisualTask(q.visualTask,{points:q.points}),s=t.spec;
+ switch(t.format){
+ case'labeling':return s.regions.map((id,i)=>'Feld '+(i+1)+': '+show(s.items.find(x=>x.id===a[id])?.text)).join(' · ');
+ case'timeline':return s.ticks.map(x=>x.label+': '+show(s.events.find(e=>e.id===a[x.id])?.text)).join(' · ');
+ case'sequence':return a.length?a.map(id=>s.items.find(x=>x.id===id)?.caption||'Unbekannter Baustein').join(' → '):'Leer';
+ case'scale':return show(a)+(s.unit?' '+s.unit:'');case'angle':return show(a)+'°';
+ case'grid':return a.length?a.map(n=>'Zeile '+(Math.floor(n/s.columns)+1)+', Spalte '+(n%s.columns+1)).join(' · '):'Leer';
+ case'chart':return s.categories.map(c=>c.label+': '+show(a[c.id])+(s.unit?' '+s.unit:'')).join(' · ');
+ case'connections':return a.length?a.map(edge=>edge.map(id=>s.nodes.find(n=>n.id===id)?.label||'Unbekannter Knoten').join(s.directed?' → ':' — ')).join(' · '):'Leer';
+ case'coordinate':return a.length?a.map((p,i)=>(s.labels[i]||'Punkt '+(i+1))+' ('+show(p.x)+' | '+show(p.y)+')').join(' · '):'Leer';
+ case'evidence':return a.length?a.map(id=>s.tokens.find(x=>x.id===id)?.text||'Unbekannte Textstelle').join(' '):'Leer';
+ case'range':return show(a.start)+' bis '+show(a.end)+(s.unit?' '+s.unit:'');
+ case'table':return t.solution.cells.map((c,i)=>'Feld '+(i+1)+': '+show(a[c.id])).join(' · ');
+ case'correction':return (a.id?'Zeile '+(s.rows.findIndex(row=>row.id===a.id)+1)+': ':'')+show(a.text);
+ case'hotspot':return a.length?a.map(id=>'Bereich '+(s.regions.indexOf(id)+1)).join(' · '):'Leer';
+ default:return 'Antwortformat prüfen.';
+ }
+}
