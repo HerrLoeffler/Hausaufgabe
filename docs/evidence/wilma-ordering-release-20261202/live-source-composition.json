@@ -1,0 +1,15 @@
+{
+  "commit": "6c09485637955520f7673cf1120d564392974cd1",
+  "base": "0ad0e2f350ceb98c97c5d4f4362bf5b77db69de1",
+  "changed": [
+    "lib/wilma/core.mjs",
+    "lib/wilma/fundus.mjs",
+    "lib/wilma/runtime.mjs",
+    "lib/wilma/scoring.mjs",
+    "lib/wilma/source.mjs",
+    "lib/wilma/system.json"
+  ],
+  "entries": 147,
+  "preservedEntries": 141,
+  "sha256": "3607e3efd7414abb54dc2c05e2fd65ac3770e0927a5de3839b4611d9f5eaec71"
+}
