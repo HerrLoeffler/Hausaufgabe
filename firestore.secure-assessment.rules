@@ -97,14 +97,15 @@ service cloud.firestore {
     }
 
     function billingPersonalWrite(userId) {
+      let account = get(/databases/$(database)/documents/billingV2Accounts/$(userId)).data;
       return exists(/databases/$(database)/documents/billingV2Accounts/$(userId))
-        && get(/databases/$(database)/documents/billingV2Accounts/$(userId)).data.get('emailVerified', false) == true
-        && (get(/databases/$(database)/documents/billingV2Accounts/$(userId)).data.get('writesUntilMs', 0) > request.time.toMillis()
-          || billingAccountSchoolWrite(userId));
+        && account.get('emailVerified', false) == true
+        && (account.get('writesUntilMs', 0) > request.time.toMillis()
+          || billingAccountSchoolWrite(userId, account));
     }
 
-    function billingAccountSchoolWrite(userId) {
-      let membershipId = get(/databases/$(database)/documents/billingV2Accounts/$(userId)).data.get('primarySchoolMembershipId', null);
+    function billingAccountSchoolWrite(userId, account) {
+      let membershipId = account.get('primarySchoolMembershipId', null);
       return membershipId is string && billingMembershipWrite(membershipId, userId, null);
     }
 

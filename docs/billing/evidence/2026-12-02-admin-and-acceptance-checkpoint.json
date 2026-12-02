@@ -44,11 +44,11 @@
   },
   "authenticatedBrowserAcceptance": true,
   "actualPayPalRenewalAcceptance": false,
-  "schoolTransferAcceptance": false,
+  "schoolTransferAcceptance": true,
   "realInvoiceEmailDelivered": false,
   "accountingServiceConnected": false,
   "productionChanged": false,
-  "nextUserStep": "Existing PayPal sandbox buyer login required by the opened sandbox.paypal.com window; do not enter GradeCrew or live PayPal credentials and do not create an account.",
+  "nextUserStep": "Locate an already existing PayPal Sandbox Personal buyer in the Developer dashboard; no new account or key authorized. Personal PayPal first payment and renewal remain unproven.",
   "passwordResetExplicitlyAuthorized": true,
   "passwordStoredInArtifacts": false,
   "normalTeacherPurchaseBaselineVerified": true,
@@ -65,15 +65,69 @@
     "subsequentMonthlyMinor": 1500,
     "checkoutOpenAndUnpaid": true,
     "paypalSelectionOpened": true,
-    "paypalSandboxBuyerCredentialsKnown": false
+    "paypalSandboxBuyerCredentialsKnown": false,
+    "normalPayPalAccountUsedByUser": true
   },
   "schoolInvoiceAttempt": {
     "normalUiAttempted": true,
     "existingDeterministicOrderOnly": true,
-    "stripeInvoicesFound": 0,
     "initialError": "send_invoice requires a valid customer email",
     "syntheticBuyerTestContactAdded": true,
-    "retryStillFailed": true,
-    "transfersSimulated": false
+    "cachedErrorReplayConfirmed": true,
+    "controlledRecoveryAudited": true,
+    "existingOrderAndPeriodBoundBeforeFinalization": true,
+    "finalStripeInvoiceCount": 1,
+    "transfersSimulated": true
+  },
+  "schoolPracticalSaveAcceptance": true,
+  "schoolTransfers": {
+    "invoiceTotalMinor": 5000,
+    "fundedMinorByStep": [
+      1000,
+      2000,
+      2000
+    ],
+    "afterFirstTwo": {
+      "cumulativeFundingMinor": 3000,
+      "cashBalanceMinor": 3000,
+      "invoicePaidMinor": 0,
+      "invoiceRemainingMinor": 5000,
+      "invoiceStatus": "open",
+      "schoolPeriodStatus": "open"
+    },
+    "afterFinal": {
+      "cumulativeFundingMinor": 5000,
+      "cashBalanceMinor": 0,
+      "invoicePaidMinor": 5000,
+      "invoiceRemainingMinor": 0,
+      "invoiceStatus": "paid",
+      "schoolPeriodStatus": "paid",
+      "paymentIntentStatus": "succeeded"
+    },
+    "invoicePaidAndPaymentSucceededEventsProcessed": true,
+    "manualPaidOverride": false,
+    "normalTeacherUiShowsSchoolPremium": true,
+    "displayedSchoolEndDate": "2027-11-18"
+  },
+  "schoolSaveAttempt": {
+    "normalTeacherRole": true,
+    "syntheticQuizHeaderCreated": true,
+    "savedQuestionDocuments": 1,
+    "result": "Test gespeichert / Auf dem Server gespeichert",
+    "rootCauseConfirmed": true,
+    "activeRulesReadOnly": true,
+    "rulesChanged": true,
+    "adminRoleRestored": true,
+    "localEmulatorExecuted": true,
+    "localEmulatorBlocker": null,
+    "ruleChangeScope": "Only two existing account-read helpers in Stage; all authorization predicates retained",
+    "unrelatedCurrentRulesPreserved": true,
+    "activeRulesSha256": "e970ac8880b5f2b2b140a5f8881bab76e0ca9e237e2ab7bb45b59fa3441af4be",
+    "regressionFailedBeforeFix": true,
+    "repositoryRuleTestsPassed": 13,
+    "actualStageRuleTestsPassed": 13,
+    "independentReview": "No important issues",
+    "syntheticDraftPublished": false,
+    "aiCalls": false
   }
 }

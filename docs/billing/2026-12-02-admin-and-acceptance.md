@@ -27,7 +27,7 @@ Eigene Hostingversion weiterhin `b007208e3e47b0f1`. Der inzwischen von anderen A
 
 ## Nächster manueller Schritt
 
-Die Anmeldung ist erledigt. Im bereits geöffneten Stripe-Checkout stehen **Sandbox**, **12 EUR heute** und anschließend **15 EUR monatlich**. Der PayPal-Knopf ließ sich nach einem fehlgeschlagenen Mausklick über die normale Tastaturbedienung öffnen. Das neue Fenster auf `www.sandbox.paypal.com` verlangt jetzt eine PayPal-Testkäuferanmeldung, nicht die früher beobachtete Stripe-Seite mit „Authorize Test Payment“. Keine Testkäuferdaten bekannt; kein neues PayPal-Konto angelegt und keine GradeCrew-Zugangsdaten an PayPal übergeben. Martin muss ein bereits bestehendes PayPal-Sandbox-Testkäuferkonto selbst dort anmelden oder bestätigen, dass keines vorhanden ist. Keine echten PayPal-Zugangsdaten eingeben. Erst nach tatsächlichem Abschluss die Stripe-Rechnung und den bestätigten Zahlungseingang prüfen.
+Die Anmeldung ist erledigt. Im bereits geöffneten Stripe-Checkout stehen **Sandbox**, **12 EUR heute** und anschließend **15 EUR monatlich**. Der PayPal-Knopf ließ sich nach einem fehlgeschlagenen Mausklick über die normale Tastaturbedienung öffnen. Das neue Fenster auf `www.sandbox.paypal.com` verlangt jetzt eine PayPal-Testkäuferanmeldung, nicht die früher beobachtete Stripe-Seite mit „Authorize Test Payment“. Martin hat anschließend bestätigt, sein normales PayPal-Konto verwendet zu haben. Der Stripe-Leseabgleich bestätigt weiterhin `open` und `unpaid`. PayPal zeigte eine neue Registrierung, die nicht abgeschlossen wurde; zurück zu „Log In“ gewechselt. Ein vorhandener Sandbox-Testkäufer ist weiterhin nicht bekannt. Kein neues PayPal-Konto angelegt und keine GradeCrew-Zugangsdaten an PayPal übergeben. Ein normales PayPal-Konto ersetzt keinen Sandbox-Testkäufer. Ohne vorhandenen Testkäufer oder ausdrückliche Ausnahme von der Vorgabe „keine neuen Konten“ bleibt diese Abnahme offen. Keine echten PayPal-Zugangsdaten eingeben. Erst nach tatsächlichem Abschluss die Stripe-Rechnung und den bestätigten Zahlungseingang prüfen.
 
 Eine einzige offene Bestellung ist vorhanden. Falls deren Checkout inzwischen abgelaufen ist, zuerst den vorhandenen Ablauf abgleichen; keine parallele Bestellung als Ersatz anlegen. Für administrative Änderungen bleibt eine höchstens 15 Minuten alte Anmeldung erforderlich.
 
@@ -47,15 +47,19 @@ Ein vorgezogener Stripe-Testzeitpunkt bewegt nicht die reale Uhr des GradeCrew-S
 
 ## Abnahme 2: Schulrechnung und Teilüberweisungen
 
-- [ ] Bestehende künstliche Schule und laufende Jahresperiode verwenden. Keine realen Klassen, ASV-Daten oder echten Schulen damit verknüpfen.
-- [ ] Rechnung über genau 50 EUR mit den Zahlungsdaten der Stripe-Simulation aus der normalen GradeCrew-Schulansicht anlegen.
-- [ ] Automatischen Teilzahlungsabgleich und Überweisungsverwendungszweck in der Sandbox prüfen. Stripe verlangt für den Teilabgleich die passende Rechnungsreferenz und die entsprechende Einstellung; nicht manuell als bezahlt markieren.
-- [ ] 10 EUR simulieren: Gesamtbetrag 50 EUR, noch 40 EUR offen; kein Schulzugang aus dieser Rechnung.
-- [ ] Weitere 20 EUR simulieren: noch 20 EUR offen; kein Schulzugang aus dieser Rechnung.
-- [ ] Letzte 20 EUR simulieren: erst jetzt `paid` und schulischer Zugang bis zum vereinbarten Periodenende.
-- [ ] Bei verzögerter Zuordnung den tatsächlichen Kundengeldbestand, die Rechnungsreferenz und Stripe-Ereignisse unterscheiden. Geld im Cash Balance ist noch kein Beleg, dass die Rechnung teilweise bezahlt wurde.
+- [x] Ausschließlich die vorhandene künstliche Schule mit einem Platz und ihrer bestehenden Jahresperiode verwendet. Keine ASV-/Klassenübernahme, keine neue Schule, kein zusätzlicher Benutzer.
+- [x] Normalen UI-Preis und Rechnungsaufruf geprüft; wegen fehlender Testkäufer-E-Mail und danach gespeicherter Stripe-Fehlerantwort war eine kontrollierte Wiederaufnahme derselben Bestellung erforderlich, siehe unten. Genau eine Testrechnung über 50 EUR angelegt und im normalen Schulbereich als Link sichtbar.
+- [x] Automatische Zuordnung und dieselbe Rechnungsreferenz für alle drei simulierten Eingänge geprüft. Keine Rechnung manuell auf bezahlt gesetzt und kein `paid_out_of_band` verwendet.
+- [x] 10 EUR simuliert und in Stripe als Eingang beim richtigen Testkunden bestätigt. Rechnung bleibt offen; Schulperiode bleibt offen.
+- [x] Weitere 20 EUR simuliert: kumuliert 30 EUR beim selben Kunden. Rechnung und Schulperiode bleiben offen; kein aktiver persönlicher Stripe-Grant vorhanden.
+- [x] Letzte 20 EUR simuliert: kumuliert 50 EUR. Stripe ordnet automatisch zu: Rechnung `paid`, bezahlter Betrag 5000 Cent, Rest 0, PaymentIntent `succeeded`, Kundenguthaben EUR 0.
+- [x] Reguläre signierte Ereignisse `invoice.paid` und `invoice.payment_succeeded` als `processed` im Zahlungseingang gefunden. GradeCrew-Bestellung und Schulperiode automatisch `paid`.
+- [x] Mit vorübergehend normalen Lehrerrechten im regulären Browser „Premium über deine Schule“ und „Gültig bis 18.11.2027“ bestätigt. Anschließend Adminrechte wiederhergestellt.
+- [x] Praktische Nutzung nach Korrektur des Regelhelfers abgenommen: Derselbe technische Test mit einer Aufgabe lässt sich als normale Lehrkraft speichern. Browser bestätigt „Test gespeichert“ und „Auf dem Server gespeichert“; serverseitig ein Aufgabendokument vorhanden. Kein KI-Aufruf, keine Veröffentlichung, keine Schülerdaten.
 
-Quelle: [Stripe: Banküberweisungen und Teilzahlungen](https://docs.stripe.com/invoicing/bank-transfer).
+**Wichtig für die Anzeige von Teilzahlungen:** Die früheren Sollformulierungen „40 EUR offen“ bzw. „20 EUR offen“ bezogen sich auf den wirtschaftlich noch fehlenden Betrag. Der tatsächliche Stripe-Rechnungsdatensatz blieb nach 10 bzw. 30 EUR zunächst bei `amount_paid=0`, `amount_remaining=5000`, `status=open`. Die Eingänge standen im separaten Cash Balance. Erst bei 50 EUR erfolgte die vollständige automatische Rechnungszahlung. Eine GradeCrew-Anzeige „bereits überwiesen“ muss deshalb diese Cash-Balance-Eingänge korrekt zuordnen und darf sie nicht mit dem bisherigen `invoice.amount_paid` gleichsetzen. Im Test wurde keine bisher fehlende Anzeige als vorhanden ausgegeben.
+
+Quelle: [Stripe: Banküberweisungen, Unterzahlungen und automatische Zuordnung](https://docs.stripe.com/invoicing/bank-transfer).
 
 ## Abnahme 3: Aktionen und Rabatte
 
@@ -68,11 +72,23 @@ Quelle: [Stripe: Banküberweisungen und Teilzahlungen](https://docs.stripe.com/i
 
 Keine zusätzlichen normalen Benutzerkonten allein für diese Tests anlegen. Ein Testkonto mit bereits laufendem persönlichen Abo kann nicht beliebig weitere parallele persönliche Abos abschließen. Gegebenenfalls zuerst die noch nicht gebundene Preisvorschau oder eine bewusst bestätigte Folgeperiodenänderung testen.
 
-### Tatsächlich gefundene Hürde bei der Schulrechnung
+### Wiederaufnahme der Schulrechnung und behobene Speicherhürde
 
-Die normale Schulansicht bestätigt einen belegten Platz, 50 EUR offen und Verlängerung nur nach Bestätigung. Der Rechnungsaufruf hat eine einzige deterministisch gebundene Schulbestellung und einen Testkäufer vorbereitet, aber noch keine Stripe-Rechnung erzeugt. Stripes konkrete Antwort auf denselben idempotenten Aufruf: `The customer needs a valid email when collection_method=send_invoice`.
+Der erste normale Rechnungsaufruf scheiterte mit `The customer needs a valid email when collection_method=send_invoice`. Beim bestehenden künstlichen Testschulkäufer wurden ausschließlich Testname und freigegebene Test-E-Mail ergänzt. Danach bestätigte Stripe beim identischen Aufruf ausdrücklich `idempotent-replayed: true`: Es war die gespeicherte alte Fehlerantwort, keine weiterhin fehlende Adresse.
 
-Beim bereits vorhandenen künstlichen Testschulkäufer wurden ausschließlich Testname und die freigegebene Test-E-Mail ergänzt. Der erneute normale Aufruf meldet weiterhin einen Anbieterfehler; der anschließende Stripe-Leseabgleich zeigt null Rechnungen. Deshalb wurden noch keine Überweisungen simuliert. Nicht mit einem neuen Bestellschlüssel oder manuellem „bezahlt“ umgehen: zuerst den vorhandenen fehlgeschlagenen Vorgang und die Wiederaufnahme prüfen. Für den allgemeinen Betrieb fehlen weiterhin die Erfassung und sichere Übergabe der tatsächlichen Rechnungs-E-Mail und Empfängeranschrift. Die Ergänzung des einzelnen Testkäufers ersetzt diese Produktfunktion nicht.
+Die Wiederaufnahme prüfte vorab, dass beim Kunden null Rechnungen vorhanden waren. Sie nutzte einen festen Wiederaufnahmeschlüssel ausschließlich für die vorhandene deterministische Bestellung. Der erhaltene Rechnungsentwurf wurde vor Positionserstellung/Finalisierung atomar mit Schreibvorbedingungen an genau diese Bestellung und die vorhandene Jahresperiode gebunden; ein Auditbeleg entstand im selben Commit. Anschließend eine Position mit dem unveränderten Preis/Zeitraum und derselbe Finalisierungsschlüssel wie im Produktadapter. Keine neue Bestellung, kein neuer Benutzer, keine manuelle Bezahlmarkierung. Die spätere Zahlungszuordnung und Freischaltung liefen über die bestehenden Stripe-Ereignisse. Diese kontrollierte Reparatur ist kein Nachweis einer schon implementierten allgemeinen Wiederaufnahmeoberfläche.
+
+**Für den allgemeinen Betrieb noch umzusetzen:** Rechnungs-E-Mail und Empfängeranschrift sicher erfassen und vor der Rechnungserstellung prüfen; nach einem gespeicherten Anbieterfehler einen ausdrücklich kontrollierten Wiederaufnahmeweg anbieten. Die Konfiguration des einzelnen künstlichen Testkäufers ersetzt diese Funktionen nicht.
+
+**Praktischer Speichertest und behobene Regelhürde:** Der erste Speicherversuch als normale Lehrkraft erzeugte bereits den Quizkopf (`billingCreationState=committed`), aber die anschließende Aufgabenanlage scheiterte mit `Missing or insufficient permissions`. Bezahlte Periode, aktiver zugewiesener Schulplatz und geschützte primäre Schulzuordnung waren korrekt. Der echte aktive Regelsatz wurde in einen lokalen Emulator übernommen und der Fehler mit den künstlichen Stage-Datensätzen reproduziert.
+
+Die wiederholten Kontodokumentzugriffe in `billingPersonalWrite` und `billingAccountSchoolWrite` wurden durch ein einmal geladenes `account` und dessen Übergabe an den Schulhelfer ersetzt. Alle Berechtigungsbedingungen bleiben gleich. Der neue dauerhafte Test für Anlage/Bearbeitung einer Frage ohne persönliches Premium schlägt vor der Änderung fehl und besteht danach; er prüft außerdem eine unbestätigte E-Mail und den sofortigen Rechteentzug nach Verlassen der Schule. Alle 13 Zugangsregeltests bestehen jeweils gegen den korrigierten Repository-Regelsatz und gegen den korrigierten aktuellen Cloud-Regelsatz: 26 Prüfungen, null Fehler. Die unabhängige Prüfung meldete keine wichtigen Beanstandungen.
+
+Bei der Stage-Übernahme wurde ausschließlich dieser zweifunktionale Helferblock im frisch gelesenen Cloud-Regelsatz ersetzt. Unabhängige aktuelle Kapitel-/Feedbackänderungen blieben bytegleich erhalten. Die aktive Version wurde nach Übernahme frisch gelesen und gegen die getestete Fassung geprüft, SHA256 `e970ac8880b5f2b2b140a5f8881bab76e0ca9e237e2ab7bb45b59fa3441af4be`. Vorherige Version und Rücksetzreferenz sind privat gesichert. Kein Funktions-/Website-Deploy, kein neues IAM-Recht, keine Liveänderung. Der erste Release-Aufruf mit falscher JSON-Struktur änderte nichts; der anschließend korrigierte Aufruf entspricht dem installierten offiziellen Firebase-CLI.
+
+Danach wurde **derselbe** Entwurf mit normalen Lehrerrechten im regulären Browser erfolgreich gespeichert. Ein tatsächliches Aufgabendokument ist vorhanden; UI zeigt „Test gespeichert“ und „Auf dem Server gespeichert“. Keine zweite Datei als Ersatz angelegt, keine KI-Kosten. Anschließend die freigegebene Adminrolle wiederhergestellt und im Browser bestätigt. Der technische Entwurf bleibt unveröffentlicht im offiziellen Testkonto erhalten. Die Stripe-Rechnungsseite zeigt nach Aktualisierung „Rechnung bezahlt“, Banküberweisung und den 2. Dezember 2026 als Zahlungsdatum.
+
+Die zunächst fehlende lokale Java-Laufzeit wurde ausschließlich temporär durch eine offizielle Azul-Zulu-JRE ersetzt, deren SHA256 mit den Anbietermetadaten übereinstimmt; keine Systeminstallation. Der vorherige Temurin-Downloadversuch war mit HTTP 403 gescheitert. Der Emulator wurde anschließend tatsächlich ausgeführt; die Testnachweise liegen privat vor.
 
 ## Abnahme 4: Rechnungen, Steuern, Logo und E-Mails
 

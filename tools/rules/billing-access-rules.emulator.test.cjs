@@ -66,6 +66,24 @@ test("school membership grants editing of own existing files and removal takes e
   await assertFails(updateDoc(doc(db, "quizzes/PAIDCODE"), { title: "Stale seat" }));
   await assertSucceeds(getDoc(doc(db, "quizzes/PAIDCODE")));
 });
+test("a paid school seat permits creating and editing questions without personal Premium", async () => {
+  await seed(0);
+  await env.withSecurityRulesDisabled(async ctx => {
+    const db = ctx.firestore();
+    await updateDoc(doc(db, "billingV2Accounts/teacher"), { primarySchoolMembershipId: "member-one" });
+    await setDoc(doc(db, "billingV2Memberships/member-one"), { personId: "teacher", schoolId: "school-one", status: "active", role: "school_admin", seatAssigned: true });
+    await setDoc(doc(db, "billingV2Schools/school-one"), { status: "active", currentPeriodId: "period-one" });
+    await setDoc(doc(db, "billingV2Periods/period-one"), { schoolId: "school-one", paymentStatus: "paid", startsAtMs: Date.now() - 10000, endsAtMs: Date.now() + 86400000 });
+  });
+  const db = env.authenticatedContext("teacher", {email_verified:true}).firestore();
+  await assertSucceeds(setDoc(doc(db, "quizzes/PAIDCODE/questions/q2"), { text: "New school-funded question", points: 1 }));
+  await assertSucceeds(updateDoc(doc(db, "quizzes/PAIDCODE/questions/q2"), { text: "Revised school-funded question" }));
+  await assertFails(setDoc(doc(env.authenticatedContext("teacher", {email_verified:false}).firestore(), "quizzes/PAIDCODE/questions/q3"), { text: "Unverified", points: 1 }));
+  await env.withSecurityRulesDisabled(ctx => updateDoc(doc(ctx.firestore(), "billingV2Memberships/member-one"), { status: "left", seatAssigned: false }));
+  await assertFails(setDoc(doc(db, "quizzes/PAIDCODE/questions/q3"), { text: "Removed member", points: 1 }));
+  await assertFails(updateDoc(doc(db, "quizzes/PAIDCODE/questions/q2"), { text: "Removed member" }));
+  await assertSucceeds(getDoc(doc(db, "quizzes/PAIDCODE/questions/q2")));
+});
 test("pre-pilot files remain editable without a new creation receipt or another credit", async () => {
   await seed();await env.withSecurityRulesDisabled(ctx=>setDoc(doc(ctx.firestore(),'quizzes/LEGACY02'),{ownerId:'teacher',title:'Old',published:false,ended:false,rightsHold:false}));
   await assertSucceeds(updateDoc(doc(env.authenticatedContext('teacher',{email_verified:true}).firestore(),'quizzes/LEGACY02'),{title:'Revised old file'}));
