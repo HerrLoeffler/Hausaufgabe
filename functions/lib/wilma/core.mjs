@@ -4,6 +4,9 @@ import {questionSnapshot,requiresOriginalMedia} from './source.mjs';
 import {reviewDetails,safeRequestId} from './failure.mjs';
 const digest=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const norm=value=>String(value??'').normalize('NFKC').trim().toLocaleLowerCase('de-DE').replace(/\s+/g,' ');
+function permutation(order,n){return Array.isArray(order)&&order.length===n&&order.every(i=>typeof i==='number'&&Number.isInteger(i)||typeof i==='string'&&/^(0|[1-9][0-9]*)$/.test(i))&&new Set(order.map(Number)).size===n&&order.every(i=>Number(i)>=0&&Number(i)<n);}
+function orderingReferences(q){return [q.items.map((_,i)=>i),...(q.acceptedOrders||[]).map(o=>Array.isArray(o)?o:o?.indices)].map(order=>order.map(Number));}
+function validOrdering(q,answer){return Array.isArray(q.items)&&q.items.length>=2&&q.items.length<=40&&q.items.every(s=>typeof s==='string'&&s.trim()&&s.length<=1000)&&JSON.stringify(q.items).length<=6000&&Array.isArray(q.acceptedOrders||[])&&(q.acceptedOrders||[]).length<=12&&(q.acceptedOrders||[]).every(o=>permutation(Array.isArray(o)?o:o?.indices,q.items.length))&&permutation(answer,q.items.length);}
 export class ReviewError extends Error{constructor(code,message,details){super(message);this.httpStatus=code;if(details)this.details=details;}}
 function fail(code,message,details){throw new ReviewError(code,message,details);}
 function id(value){if(typeof value!=='string'||! /^[A-Za-z0-9_-]{1,100}$/.test(value))fail(400,'Ungültige Testkennung.');return value;}
@@ -20,7 +23,7 @@ export function createReviewService({projectId,loadQuiz,loadQuestion,loadSubmiss
   if(!quiz||quiz.ownerId!==uid)fail(403,'Nur eigene Tests sind zugelassen.');
   if(quiz.isDeleted||quiz.rightsHold)fail(403,'Dieser Test ist nicht verfügbar.');
   const q=await loadQuestion(quizId,questionId);
-  if(!q||!['text','gapfill'].includes(q.type)||typeof q.text!=='string'||q.text.length>6000)fail(400,'Diese Aufgabe wird in der Vorschau nicht unterstützt.');
+  if(!q||!['text','gapfill','ordering'].includes(q.type)||typeof q.text!=='string'||q.text.length>6000)fail(400,'Diese Aufgabe wird in der Vorschau nicht unterstützt.');
   const snapshot=questionSnapshot(q);
   if(typeof data.expectedQuestion!=='string'||data.expectedQuestion!==snapshot)fail(409,'Die Aufgabenfassung wurde geändert. Bitte Ergebnisse aktualisieren.');
   const maximum=Number(q.points);
@@ -36,10 +39,11 @@ export function createReviewService({projectId,loadQuiz,loadQuestion,loadSubmiss
    if(!sub)fail(409,'Eine Abgabe ist nicht mehr verfügbar.');
    const answer=sub.answers?.[questionId]??'';
    if(JSON.stringify(answer)!==JSON.stringify(data.expectedAnswers[sid]??''))fail(409,'Antwort wurde geändert. Bitte Ergebnisse aktualisieren.');
-   if(typeof answer!=='string'&&!(Array.isArray(answer)&&answer.every(value=>typeof value==='string')))fail(400,'Antwortformat nicht unterstützt.');
+   if(typeof answer!=='string'&&!(Array.isArray(answer)&&answer.every(value=>typeof value==='string'||q.type==='ordering'&&Number.isInteger(value))))fail(400,'Antwortformat nicht unterstützt.');
    if(JSON.stringify(answer).length>4000)fail(400,'Eine Antwort ist zu lang für den Pilot.');
    source.push({id:sid,answer});
    if(sub.grading?.[questionId]?.reviewIssue==='incomplete-transfer'||requiresOriginalMedia(q)){direct.push({id:sid,points:null,status:'ungradable',reason:'Originalmaterial oder Übertragung prüfen.'});continue;}
+   if(q.type==='ordering'&&!validOrdering(q,answer)){direct.push({id:sid,points:null,status:'ungradable',reason:'Satzbausteine oder Reihenfolge nicht vollständig zugeordnet. Bitte Original prüfen.'});continue;}
    if(q.type==='text'&&!norm(answer)){direct.push({id:sid,points:0,status:'clear',reason:'Leer abgegeben.'});continue;}
    if(q.type==='gapfill'&&accepted.length){
     const values=Array.isArray(answer)?answer:[];
@@ -69,7 +73,7 @@ export function createReviewService({projectId,loadQuiz,loadQuestion,loadSubmiss
   }
   // Fingerprint uses the established task above; provider rubric contains criteria only.
   const criteria=data.criteria?.trim()?data.criteria:q.reviewCriteria||[];
-  const providerTask={...task,rubric:criteria,criteria,referenceAnswers:q.acceptedAnswers||[],...(q.type==='gapfill'?{referenceGaps:accepted}:{}),answerPolicy:'Reference answers are examples unless task or criteria explicitly require one fixed answer. Assess meaning and all submitted parts; do not invent missing context.'};
+  const providerTask={...task,...(q.type==='ordering'?{ordering:{items:q.items.map((text,index)=>({index,text})),referenceOrders:orderingReferences(q),policy:'Use the original item indices including repeated tokens. Judge the explicit task: a required target order is binding; otherwise consider grammatically valid alternatives. Do not invent partial-credit rules.'},answers:records.map(({id,answer})=>({id,answer,orderedItems:answer.map(index=>({index:Number(index),text:q.items[Number(index)]}))}))}:{}),rubric:criteria,criteria,referenceAnswers:q.acceptedAnswers||[],...(q.type==='gapfill'?{referenceGaps:accepted}:{}),answerPolicy:'Reference answers are examples unless task or criteria explicitly require one fixed answer. Assess meaning and all submitted parts; do not invent missing context.'};
   await reserve(fingerprint,providerTask);
   let result,receipt,stage='provider';
   try{

@@ -8628,7 +8628,7 @@ function openReview(id) {
     if (q.type === "ordering" && orderingNeedsReview(q)) {
       const hint = document.createElement("p");
       hint.className = "hint";
-      hint.textContent = "Satzbau: Weitere grammatikalisch richtige Reihenfolgen können möglich sein. Bitte die Antwort prüfen und Punkte gegebenenfalls anpassen.";
+      hint.textContent = "Satzbau prüfen: Maßgeblich sind der genaue Arbeitsauftrag und die hinterlegten Kriterien. Eine andere grammatisch richtige Reihenfolge ist nur zulässig, wenn die Aufgabe sie erlaubt.";
       div.querySelector(".reviewPoints")?.before(hint);
     }
     root.appendChild(div);
@@ -8718,7 +8718,7 @@ async function saveReview(submissionId) {
     }});
     toast("Bewertung gespeichert.");
     if(typeof app!=="undefined"&&["hausaufgabe-staging","gradecrew-staging-2026"].includes(app.options?.projectId)){
-      try{await requestWilma({action:'learn',quizId:panel.wilmaReviewScope.quizId,submissionId,expectedQuestionStates:Object.fromEntries(state.resultQuestions.filter(q=>['text','gapfill'].includes(q.type)).map(q=>[q.id,questionSnapshot(q)])),expectedAnswers:submission.answers||{}});}
+      try{await requestWilma({action:'learn',quizId:panel.wilmaReviewScope.quizId,submissionId,expectedQuestionStates:Object.fromEntries(state.resultQuestions.filter(q=>['text','gapfill','ordering'].includes(q.type)).map(q=>[q.id,questionSnapshot(q)])),expectedAnswers:submission.answers||{}});}
       catch{toast("Bewertung gespeichert. Fundus konnte noch nicht aktualisiert werden.","error");}
     }
     await openResults(state.currentResultsQuiz.id);

@@ -29,7 +29,7 @@ export function createTeacherWilmaRuntime({projectId,db,requireTeacher,requireAc
     const questions=(await tx.get(db.collection('quizzes/'+data.quizId+'/questions'))).docs.map(doc=>({id:doc.id,...doc.data()}));
     const entries=[];
     for(const q of questions){
-     if(!['text','gapfill'].includes(q.type))continue;
+     if(!['text','gapfill','ordering'].includes(q.type))continue;
      if(data.expectedQuestionStates?.[q.id]!==questionSnapshot(q))fail(409,'Bewertungsraster wurde geändert. Bitte aktualisieren.');
      const evidence=fundusEvidence({quizId:data.quizId,questionId:q.id,quiz,q,submission,submissionId:data.submissionId,now:now()});
      if(evidence){const ref=privateDoc('wilma-fundus',evidence.key);const old=(await tx.get(ref)).data();entries.push({ref,evidence,old});}

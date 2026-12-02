@@ -5,9 +5,9 @@ import {teacherResultSubmittedAt} from './teacher-grading-summary.mjs';
 // Answers predating the first recovery rollout require an explicit bounded action.
 // Refresh and scroll can inspect receipts but never turn an old cache miss into a bill.
 const legacyCutoff=Date.parse('2026-11-18T17:30:00Z');
-export function wilmaAutomaticPaidPolicy({context,submission}){
+export function wilmaAutomaticPaidPolicy({context,submission,question}){
  const submitted=teacherResultSubmittedAt(submission);
- return context.allowAutomaticPaid!==false&&Number.isFinite(submitted)&&submitted>=legacyCutoff;
+ return question?.type!=='ordering'&&context.allowAutomaticPaid!==false&&Number.isFinite(submitted)&&submitted>=legacyCutoff;
 }
 
 // Returning to an already open page must refresh saved evidence, not restart AI.
@@ -74,7 +74,7 @@ export function createWilmaAutoReview({getContext,parseGaps,analyzeAnswer,enable
   const retry=mode==='retry',resume=mode==='resume',savedOnly=mode==='saved',paid=retry||resume;
   if(running)return running;
   const ctx=getContext(),epoch=generation;if(!ctx.actor||!ctx.quiz||!enabled(ctx))return Promise.resolve();
-  const jobs=ctx.questions.filter(q=>q.id===questionId&&['text','gapfill'].includes(q.type)).flatMap(q=>ctx.submissions.filter(s=>!submissionId||s.id===submissionId).filter(s=>{const row=reviewItem(q,s,parseGaps);return row.requiresReview&&(!savedOnly||!row.proposal);}).map(s=>({q,s,key:identity(ctx,q,s)})));
+  const jobs=ctx.questions.filter(q=>q.id===questionId&&['text','gapfill','ordering'].includes(q.type)).flatMap(q=>ctx.submissions.filter(s=>!submissionId||s.id===submissionId).filter(s=>{const row=reviewItem(q,s,parseGaps);return row.requiresReview&&(!savedOnly||!row.proposal);}).map(s=>({q,s,key:identity(ctx,q,s)})));
   const operation=Promise.resolve().then(async()=>{for(const {q,s,key} of jobs){
    if(!enabled(getContext())||!same(epoch,ctx,q,s,key)||savedOnly&&!isEligible())break;
    const prior=states.get(key),reserved=reservedByActor.get(ctx.actor)||new Set();
@@ -139,7 +139,7 @@ export function createWilmaAutoReview({getContext,parseGaps,analyzeAnswer,enable
    if(pendingResumes.size)return Promise.resolve();
    const ctx=getContext(),epoch=generation;
    if(!ctx.actor||!ctx.quiz||!enabled(ctx))return Promise.resolve();
-   const jobs=ctx.questions.flatMap(q=>['text','gapfill'].includes(q.type)?ctx.submissions.filter(s=>{
+   const jobs=ctx.questions.flatMap(q=>['text','gapfill','ordering'].includes(q.type)?ctx.submissions.filter(s=>{
     const row=reviewItem(q,s,parseGaps);
     return ['submitted','review','graded'].includes(s.status)&&row.requiresReview&&row.semanticPending&&!row.confirmed&&!row.deferred&&!row.technical&&!row.sourceIssue&&row.proposal?.source!=='wilma-ai';
    }).map(s=>({q,s,key:identity(ctx,q,s)})):[]).filter(job=>!attempted.has(job.key));

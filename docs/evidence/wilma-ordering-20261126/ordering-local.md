@@ -1,0 +1,9 @@
+# Ordering review boundary · local candidate
+
+GC-PEDAGOGY-KB-01 / GC-WEB-REPAIR-20261007, existing PR438. Source baseline0ad0e2f. Local-only candidate: no public push, no provider transmission, no deployment, no grade write.
+
+Diagnosis supplied by root from private read-only inspection: ordering task with explicit target constituent order; not a free sentence-construction task. Public test fixtures use independent fictional content only. Prior text/gap-only boundary prevents a proposal. Ordering source snapshots previously excluded original items and acceptedOrders.
+
+Candidate binds original items/acceptedOrders in ordering snapshots only, preserving old text/gap fingerprints. Core accepts complete unique original-index permutations, including repeated token strings, and passes indices plus resolved original tokens and task/reference criteria to the provider. Invalid/missing mappings yield ungradable without provider invocation. Explicit task constraints take precedence over alternate grammar, missing rubric remains uncertain. Confirmed exact ordering evidence can be reused through existing teacher-fundus guards. No automatic paid start for newly supported ordering: free lookup then explicit first-start.
+
+Evidence: old baseline fails targeted ordering tests (red log private tmp); candidate all138 server Wilma tests pass; client targeted suite count in parent report. Synthetic provider response persists to fixture cache and a new service instance reloads it without another provider start. This verifies transport/persistence and binding, not actual model grammar accuracy. Real model semantic acceptance and root actual-button browser acceptance remain separate gates. Root owns app.js and UI scoring parity; point-input owner owns wilma-answer-review.mjs. No claim of integrated or staging deployment.

@@ -29,7 +29,7 @@ export function reviewItem(question, submission, parseGaps) {
   const acceptedByRule=validScore&&!explicitlyOpen&&(question.type!=='text'||grading.needsReview===false)&&(grading.correct===true||knownText||parts.length>0&&parts.every(part=>part.known))&&Number(grading.autoPoints)===max&&Number(rawPoints)===max;
   const emptyText=question.type==='text'&&!normalize(answer);
   const emptyRule=emptyText&&validScore&&Number(rawPoints)===0;
-  const semanticPending=!confirmed&&!acceptedByRule&&((question.type==='text'&&!emptyText)||unknown);
+  const semanticPending=!confirmed&&!acceptedByRule&&((question.type==='text'&&!emptyText)||(question.type==='ordering'&&(question.manualReview===true||grading.needsReview!==false||explicitlyOpen||!validScore))||unknown);
   const decided=confirmed||grading.needsReview===false||acceptedByRule||emptyRule;
   const requiresReview=technical||explicitlyOpen||!validScore||(!confirmed&&(!decided||semanticPending));
   const proposal = grading.reviewSuggestion;
