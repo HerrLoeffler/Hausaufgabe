@@ -1,3 +1,4 @@
+import {reviewTypes,reviewTask} from './task-contract.mjs';
 import {createHash} from 'node:crypto';
 import {createReviewService,ReviewError} from './core.mjs';
 import {quoteReview,reserveBalance,settleBalance,normalizeLegacyAllowance,normalizeLiveAllowance,LIVE_MONTHLY_MICROS,MODEL} from './budget.mjs';
@@ -29,7 +30,7 @@ export function createTeacherWilmaRuntime({projectId,db,requireTeacher,requireAc
     const questions=(await tx.get(db.collection('quizzes/'+data.quizId+'/questions'))).docs.map(doc=>({id:doc.id,...doc.data()}));
     const entries=[];
     for(const q of questions){
-     if(!['text','gapfill','ordering'].includes(q.type))continue;
+     if(!reviewTypes.includes(q.type))continue;
      if(data.expectedQuestionStates?.[q.id]!==questionSnapshot(q))fail(409,'Bewertungsraster wurde geändert. Bitte aktualisieren.');
      const evidence=fundusEvidence({quizId:data.quizId,questionId:q.id,quiz,q,submission,submissionId:data.submissionId,now:now()});
      if(evidence){const ref=privateDoc('wilma-fundus',evidence.key);const old=(await tx.get(ref)).data();entries.push({ref,evidence,old});}

@@ -70,3 +70,9 @@ test("unknown opaque ids decode to blanks instead of leaking or inventing indexe
   assert.deepEqual(decoded.order, []);
   assert.deepEqual(decoded.group, { g0_i0: "", g0_i1: "", g1_i0: "" });
 });
+
+test('colored markwords original word indices and colors survive teacher decoding',()=>{
+ const colored={id:'color',type:'markwords',text:'Farbwörter',passage:'Der Hund rennt.',points:2,markGroups:[{name:'Nomen',color:'blue',words:['Hund']},{name:'Verb',color:'green',words:['rennt']}]};
+ const answer={1:'blue',2:'green'};
+ assert.deepEqual(decodeSubmissionAnswers([colored],{color:answer},SECRET).color,answer);
+});

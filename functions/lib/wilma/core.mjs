@@ -1,3 +1,4 @@
+import {reviewTypes,reviewTask,reviewTypeFields} from './task-contract.mjs';
 import {createHash} from 'node:crypto';
 import {validateWilmaReceipt} from './receipt.mjs';
 import {questionSnapshot,requiresOriginalMedia} from './source.mjs';
@@ -23,7 +24,7 @@ export function createReviewService({projectId,loadQuiz,loadQuestion,loadSubmiss
   if(!quiz||quiz.ownerId!==uid)fail(403,'Nur eigene Tests sind zugelassen.');
   if(quiz.isDeleted||quiz.rightsHold)fail(403,'Dieser Test ist nicht verfügbar.');
   const q=await loadQuestion(quizId,questionId);
-  if(!q||!['text','gapfill','ordering'].includes(q.type)||typeof q.text!=='string'||q.text.length>6000)fail(400,'Diese Aufgabe wird in der Vorschau nicht unterstützt.');
+  if(!q||!reviewTypes.includes(q.type)||typeof q.text!=='string'||q.text.length>6000)fail(400,'Diese Aufgabe wird in der Vorschau nicht unterstützt.');
   const snapshot=questionSnapshot(q);
   if(typeof data.expectedQuestion!=='string'||data.expectedQuestion!==snapshot)fail(409,'Die Aufgabenfassung wurde geändert. Bitte Ergebnisse aktualisieren.');
   const maximum=Number(q.points);
@@ -37,12 +38,15 @@ export function createReviewService({projectId,loadQuiz,loadQuestion,loadSubmiss
   for(const [index,sid] of ids.entries()){
    const sub=await loadSubmission(quizId,sid);
    if(!sub)fail(409,'Eine Abgabe ist nicht mehr verfügbar.');
-   const answer=sub.answers?.[questionId]??'';
+   const rawAnswer=sub.answers?.[questionId];
+   const contract=reviewTask(q,rawAnswer);
+   const answer=rawAnswer??'';
    if(JSON.stringify(answer)!==JSON.stringify(data.expectedAnswers[sid]??''))fail(409,'Antwort wurde geändert. Bitte Ergebnisse aktualisieren.');
-   if(typeof answer!=='string'&&!(Array.isArray(answer)&&answer.every(value=>typeof value==='string'||q.type==='ordering'&&Number.isInteger(value))))fail(400,'Antwortformat nicht unterstützt.');
-   if(JSON.stringify(answer).length>4000)fail(400,'Eine Antwort ist zu lang für den Pilot.');
+   if(contract.state!=='ready'){source.push({id:sid,answer});direct.push({id:sid,...contract.proposal});continue;}
+   if(JSON.stringify(answer).length>16000)fail(400,'Eine Antwort ist zu lang für den Pilot.');
    source.push({id:sid,answer});
-   if(sub.grading?.[questionId]?.reviewIssue==='incomplete-transfer'||requiresOriginalMedia(q)){direct.push({id:sid,points:null,status:'ungradable',reason:'Originalmaterial oder Übertragung prüfen.'});continue;}
+   if(sub.grading?.[questionId]?.reviewIssue==='incomplete-transfer'){direct.push({id:sid,points:null,status:'ungradable',reason:'Originalmaterial oder Übertragung prüfen.'});continue;}
+   if(q.type==='ordering'&&Array.isArray(answer)&&answer.length===0){direct.push({id:sid,points:0,status:'clear',origin:'accepted-rule',reason:'Leer abgegeben · bitte bestätigen.'});continue;}
    if(q.type==='ordering'&&!validOrdering(q,answer)){direct.push({id:sid,points:null,status:'ungradable',reason:'Satzbausteine oder Reihenfolge nicht vollständig zugeordnet. Bitte Original prüfen.'});continue;}
    if(q.type==='text'&&!norm(answer)){direct.push({id:sid,points:0,status:'clear',reason:'Leer abgegeben.'});continue;}
    if(q.type==='gapfill'&&accepted.length){
@@ -53,7 +57,9 @@ export function createReviewService({projectId,loadQuiz,loadQuestion,loadSubmiss
    }
    const learned=await readFundus({quizId,questionId,quiz,q,answer,criteria:data.criteria});
    if(learned){direct.push({...learned,id:sid});continue;}
+   if(!['text','gapfill','ordering'].includes(q.type)&&contract.proposal){direct.push({id:sid,...contract.proposal});continue;}
    if(q.type==='text'&&Array.isArray(q.acceptedAnswers)&&q.acceptedAnswers.some(value=>norm(value)===norm(answer))){direct.push({id:sid,points:maximum,status:'clear',origin:'accepted-rule',reason:'Entspricht der hinterlegten Lösung · bitte bestätigen.'});continue;}
+   if(requiresOriginalMedia(q)){direct.push({id:sid,points:null,status:'ungradable',reason:'Originalmaterial für die fachliche Prüfung fehlt. Keine automatische Punkteannahme.'});continue;}
    records.push({id:'a'+index,sourceId:sid,answer});
   }
   const task={task:q.text,maximum,rubric:q.type==='gapfill'?{criteria:rubric,acceptedGaps:accepted}:rubric,answers:records.map(({id,answer})=>({id,answer}))};
@@ -73,7 +79,7 @@ export function createReviewService({projectId,loadQuiz,loadQuestion,loadSubmiss
   }
   // Fingerprint uses the established task above; provider rubric contains criteria only.
   const criteria=data.criteria?.trim()?data.criteria:q.reviewCriteria||[];
-  const providerTask={...task,...(q.type==='ordering'?{ordering:{items:q.items.map((text,index)=>({index,text})),referenceOrders:orderingReferences(q),policy:'Use the original item indices including repeated tokens. Judge the explicit task: a required target order is binding; otherwise consider grammatically valid alternatives. Do not invent partial-credit rules.'},answers:records.map(({id,answer})=>({id,answer,orderedItems:answer.map(index=>({index:Number(index),text:q.items[Number(index)]}))}))}:{}),rubric:criteria,criteria,referenceAnswers:q.acceptedAnswers||[],...(q.type==='gapfill'?{referenceGaps:accepted}:{}),answerPolicy:'Reference answers are examples unless task or criteria explicitly require one fixed answer. Assess meaning and all submitted parts; do not invent missing context.'};
+  const providerTask={...task,...(!['text','gapfill','ordering'].includes(q.type)?{taskContext:Object.fromEntries(Object.entries(q).filter(([k])=>['type','text','points','reviewCriteria','acceptedAnswers',...(reviewTypeFields[q.type]||[])].includes(k)))}:{}),...(q.type==='ordering'?{ordering:{items:q.items.map((text,index)=>({index,text})),referenceOrders:orderingReferences(q),policy:'Use the original item indices including repeated tokens. Judge the explicit task: a required target order is binding; otherwise consider grammatically valid alternatives. Do not invent partial-credit rules.'},answers:records.map(({id,answer})=>({id,answer,orderedItems:answer.map(index=>({index:Number(index),text:q.items[Number(index)]}))}))}:{}),rubric:criteria,criteria,referenceAnswers:q.acceptedAnswers||[],...(q.type==='gapfill'?{referenceGaps:accepted}:{}),answerPolicy:'Reference answers are examples unless task or criteria explicitly require one fixed answer. Assess meaning and all submitted parts; do not invent missing context.'};
   await reserve(fingerprint,providerTask);
   let result,receipt,stage='provider';
   try{

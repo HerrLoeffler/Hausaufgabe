@@ -30,7 +30,14 @@ function decodeQuestionAnswerFromShape(shape, given, secret) {
   const type = shape.type;
   const questionId = shape.id;
   if (["text", "number", "truefalse"].includes(type)) return stringValue(given);
-  if (type === "gapfill" || type === "markwords") return Array.isArray(given) ? given.map(stringValue) : [];
+  if (type === "gapfill") return Array.isArray(given) ? given.map(stringValue) : [];
+  if (type === "markwords") {
+    if (Array.isArray(given)) return given.map(stringValue);
+    // Color maps were already validated/sanitized against the private grading key.
+    // Preserve original word indices; never coerce a real map into an empty list.
+    if (given && typeof given === "object") return Object.fromEntries(Object.entries(given).filter(([index,color])=>/^(0|[1-9]\d*)$/.test(index)&&["blue","orange","green","purple"].includes(color)));
+    return [];
+  }
 
   if (["single", "dropdown"].includes(type)) {
     return optionIndexMapFromCount(questionId, shape.optionCount, secret).get(stringValue(given)) || "";

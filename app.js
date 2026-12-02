@@ -74,6 +74,7 @@ import {createWilmaDecisionClient} from './wilma-decision-client.mjs';
 import {canonicalDecisionState,canonicalJson,decisionQuestionSnapshot} from './wilma-decision-state.mjs';
 import {questionSnapshot} from './wilma-review-source.mjs';
 import {createWilmaReviewClient} from './wilma-review-client.mjs';
+import {reviewTypes,reviewTask,extendedReference} from './wilma-task-contract.mjs';
 import {installWilmaAnswerReview,reviewItem} from './wilma-answer-review.mjs';
 import {writeWholeTeacherReview} from './teacher-review-write.mjs';
 import {createWilmaAutoReview,wilmaAutomaticPaidPolicy,installWilmaReceiptRefresh,wilmaHasActiveInput} from './wilma-auto-review.mjs';
@@ -8291,6 +8292,7 @@ async function submitStudentQuiz(e, quiz, questions, { force = false, autoSubmit
 }
 
 function answerDisplay(q, given, contentLocale) {
+  if(['visual','diagram','recipe','rhythm','pitch'].includes(q.type)){const task=reviewTask(q,given);return task.state==='ready'?JSON.stringify(task.answer):task.reason;}
   if (q.type === "text") return String(given || "(leer)");
   if (q.type === "number") return given === "" ? "(leer)" : `${given}${q.unit ? ` ${q.unit}` : ""}`;
   if (q.type === "truefalse") {
@@ -8300,7 +8302,7 @@ function answerDisplay(q, given, contentLocale) {
   if (q.type === "gapfill") return Array.isArray(given) ? given.map((x, i) => `Lücke ${i + 1}: ${x || "(leer)"}`).join("; ") : "(leer)";
   if (q.type === "matching") {
     return (q.pairs || []).map((p, i) => {
-      const selected = q.pairs?.[Number(given?.[i])]?.right || "(leer)";
+      const raw=given?.[i]; const selected = raw === "" || raw === undefined || raw === null ? "(leer)" : q.pairs?.[Number(raw)]?.right || "(ungültige Zuordnung)";
       return `${p.left} → ${selected}`;
     }).join("; ");
   }
@@ -8328,7 +8330,8 @@ function answerDisplay(q, given, contentLocale) {
 }
 
 function correctDisplay(q, contentLocale) {
-  if (q.type === "text") return q.manualReview ? "wird von der Lehrkraft geprüft" : (q.acceptedAnswers || []).join(", ");
+  if(['visual','diagram','recipe','rhythm','pitch'].includes(q.type))return extendedReference(q);
+  if (q.type === "text") return (q.acceptedAnswers || []).join(", ") || "Kein Lösungstext hinterlegt · Lehrkraft prüft.";
   if (q.type === "number") return `${q.numericAnswer}${q.unit ? ` ${q.unit}` : ""}${Number(q.tolerance) ? ` (±${q.tolerance})` : ""}`;
   if (q.type === "truefalse") {
     const labels = assessmentContentLabels(contentLocale);
@@ -8718,7 +8721,7 @@ async function saveReview(submissionId) {
     }});
     toast("Bewertung gespeichert.");
     if(typeof app!=="undefined"&&["hausaufgabe-staging","gradecrew-staging-2026"].includes(app.options?.projectId)){
-      try{await requestWilma({action:'learn',quizId:panel.wilmaReviewScope.quizId,submissionId,expectedQuestionStates:Object.fromEntries(state.resultQuestions.filter(q=>['text','gapfill','ordering'].includes(q.type)).map(q=>[q.id,questionSnapshot(q)])),expectedAnswers:submission.answers||{}});}
+      try{await requestWilma({action:'learn',quizId:panel.wilmaReviewScope.quizId,submissionId,expectedQuestionStates:Object.fromEntries(state.resultQuestions.filter(q=>reviewTypes.includes(q.type)).map(q=>[q.id,questionSnapshot(q)])),expectedAnswers:submission.answers||{}});}
       catch{toast("Bewertung gespeichert. Fundus konnte noch nicht aktualisiert werden.","error");}
     }
     await openResults(state.currentResultsQuiz.id);
