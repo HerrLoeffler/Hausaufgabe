@@ -3,8 +3,11 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const core = require('../lib/assessment-core');
-const decoder = require('../lib/teacher-answer-decoder');
+const path = require('node:path');
+const assessmentSource=process.env.GC_ASSESSMENT_SOURCE?path.resolve(process.env.GC_ASSESSMENT_SOURCE):path.resolve(__dirname,'..');
+const sourceRequire=name=>require(path.join(assessmentSource,'lib',name));
+const core = sourceRequire('assessment-core');
+const decoder = sourceRequire('teacher-answer-decoder');
 
 // Execute the actual callable handlers with an in-memory Admin SDK adapter.
 // This verifies handler behavior, not just the presence of source-code strings.
@@ -76,21 +79,22 @@ function fixture() {
     exports, Buffer,
     Date: class extends Date { static now() { return now; } },
     require: name => {
-      if (name === './offline-recovery-policy') return require('../lib/offline-recovery-policy');
-      if (name === './observability') return require('../lib/observability');
-      if (name === './audio-release-gate') return require('../lib/audio-release-gate');
+      if (['./assessment-run-id','./classroom-binding','./classroom-actions'].includes(name)) return sourceRequire(name.slice(2));
+      if (name === './offline-recovery-policy') return sourceRequire('offline-recovery-policy');
+      if (name === './observability') return sourceRequire('observability');
+      if (name === './audio-release-gate') return sourceRequire('audio-release-gate');
       if (name === 'firebase-functions/logger') return { info() {}, warn() {}, error() {} };
       if (name === 'node:crypto') return require(name);
       if (name === 'firebase-admin/app') return { getApps: () => [{}] };
       if (name === 'firebase-admin/firestore') return { getFirestore: () => db, Timestamp: { now: () => now, fromMillis: n => n }, FieldValue: { delete: () => deleted } };
       if (name === 'firebase-functions/v2/https') return { onCall: (_, handler) => handler, HttpsError };
       if (name === './assessment-core') return core;
-      if (name === './teacher-review-snapshot') return require('../lib/teacher-review-snapshot');
+      if (name === './teacher-review-snapshot') return sourceRequire('teacher-review-snapshot');
       if (name === './teacher-answer-decoder') return decoder;
       throw Error(name);
     }
   };
-  vm.runInNewContext(fs.readFileSync(require.resolve('../lib/secure-lifecycle'), 'utf8'), context);
+  vm.runInNewContext(fs.readFileSync(path.join(assessmentSource,'lib/secure-lifecycle.js'), 'utf8'), context);
   const quizId = 'AUDIT1';
   const token = 'A'.repeat(43);
   const questions = [{ id: 'q1', position: 1, type: 'number', text: '2+2', points: 1, numericAnswer: 4 }];

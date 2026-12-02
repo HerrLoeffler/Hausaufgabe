@@ -5,7 +5,7 @@ const factories={
 
 // Closed data contract around the approved Prototype 02 deterministic model.
 // Kept in each independently deployed codebase; never evaluate task markup.
-const core = require("./visual/core");
+const core = require("core");
 const VISUAL_FORMATS = Object.freeze(core.formats.filter(format => !["single", "multi", "number"].includes(format)));
 const MAX_VISUAL_CHARS = 180000;
 const plain = value => value !== null && typeof value === "object" && !Array.isArray(value);
@@ -146,7 +146,7 @@ module.exports = { core, VISUAL_FORMATS, MAX_VISUAL_CHARS, parseVisualTask, publ
 },
 "core":(module,exports,require)=>{
 /* Shared task model and deterministic assessment. No eval, no remote assets. */
-(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require('./legacy-core.js'):root.GCPrototypeCore);if(typeof module==='object'&&module.exports)module.exports=api;else root.GC2=api;})(globalThis,function(L){
+(function(root,factory){const api=factory(typeof module==='object'&&module.exports?require("legacy"):root.GCPrototypeCore);if(typeof module==='object'&&module.exports)module.exports=api;else root.GC2=api;})(globalThis,function(L){
 'use strict';
 const formats=Object.freeze(['hotspot','labeling','scale','angle','grid','chart','connections','coordinate','evidence','range','table','correction','timeline','sequence','single','multi','number']);
 const names=Object.freeze({...L.names,timeline:'Ereignisse auf der Zeitachse',sequence:'Bilder in die richtige Reihenfolge',connections:'Verbindungen & Pfeile',coordinate:'Punkte & Strecken',evidence:'Textbelege markieren',range:'Bereich markieren',table:'Tabelle vervollständigen',correction:'Fehler finden & berichtigen',single:'Einfachauswahl',multi:'Mehrfachauswahl',number:'Zahl / Bruch eingeben'});
@@ -434,8 +434,8 @@ return Object.freeze({formats,names,scenes,generate,validateTask,publicTask,solu
 },
 "training":(module,exports,require)=>{
 'use strict';
-const {core,parseVisualTask}=require('../../../functions/lib/visual-task');
-const {equivalentOperation,valuesAtPivot}=require('./oracle.cjs');
+const {core,parseVisualTask}=require("visual-task");
+const {equivalentOperation,valuesAtPivot}=require("oracle");
 const op=value=>{
   const text=String(value||'').trim().toLowerCase();
   if(['×','·','*','mal','x'].includes(text))return '×';
@@ -588,5 +588,5 @@ module.exports={calculateBinary,solve,compareFacts,checkFit,equivalentOperation,
 
 },
 };
-const aliases={"visual-task":{"./visual/core":"core"},"core":{"./legacy-core.js":"legacy"},"legacy":{},"training":{"../../../functions/lib/visual-task":"visual-task","./oracle.cjs":"oracle"},"oracle":{}};const cache={};function load(id){if(cache[id])return cache[id].exports;const module={exports:{}};cache[id]=module;factories[id](module,module.exports,name=>{if(!aliases[id][name])throw Error("Unknown pure contract import");return load(aliases[id][name]);});return module.exports;}
+const aliases={"visual-task":["core"],"core":["legacy"],"legacy":[],"training":["visual-task","oracle"],"oracle":[]};const cache={};function load(id){if(cache[id])return cache[id].exports;const module={exports:{}};cache[id]=module;factories[id](module,module.exports,name=>{if(!aliases[id].includes(name))throw Error("Unknown pure contract import");return load(name);});return module.exports;}
 export const visualEngine=load("visual-task");export const scoreLearningTask=load("training").scoreLearningTask;

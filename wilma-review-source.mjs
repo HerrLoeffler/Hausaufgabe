@@ -11,6 +11,6 @@ export function reviewMediaContext(question){
  const image=!decorative&&typeof candidate==='string'&&(/^(data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+=*)$/.test(candidate)||/^https:\/\//.test(candidate))?candidate:null;
  const missingImage=!decorative&&!!(candidate||Object.keys(question.reviewMediaBinding||{}).some(k=>k.endsWith('imageDataUrl')))&&!image;
  const missingAudio=hasAudio&&!transcript;
- return {image,decorative,transcript,audioContext:hasAudio,missingReason:missingImage?'Das benötigte Originalbild ist nicht verfügbar. Originalmaterial wiederherstellen und Status aktualisieren.':missingAudio?'Zum Hörmaterial fehlt der ursprüngliche Hörtext. Originalkontext prüfen.':''};
+ return {image,displayImage:image?.startsWith('data:image/')?image:null,imageDisplayNotice:image&&!image.startsWith('data:image/')?'Originalbild: sichere Vorschau derzeit nicht verfügbar.':'',decorative,transcript,audioContext:hasAudio,missingReason:missingImage?'Das benötigte Originalbild ist nicht verfügbar. Originalmaterial wiederherstellen und Status aktualisieren.':missingAudio?'Zum Hörmaterial fehlt der ursprüngliche Hörtext. Originalkontext prüfen.':''};
 }
 export function requiresOriginalMedia(question){return !!reviewMediaContext(question).missingReason;}

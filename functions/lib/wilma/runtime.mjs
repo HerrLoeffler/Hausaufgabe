@@ -37,7 +37,7 @@ export function createTeacherWilmaRuntime({projectId,db,requireTeacher,requireAc
     const read=async path=>{const snap=await tx.get(db.doc(path));return snap.exists?snap.data():null;};
     const quiz=await read('quizzes/'+data.quizId);if(!quiz||quiz.ownerId!==uid||quiz.isDeleted||quiz.rightsHold)fail(403,'Nur eigene Tests sind zugelassen.');
     const contexts=[],sets={};let bytes=0;
-    for(const sid of data.submissionIds){const sub=await read('quizzes/'+data.quizId+'/submissions/'+sid);if(!sub)fail(409,'Abgabe nicht mehr vorhanden.');const questions=await questionsFor(data.quizId,sid,sub,read,async()=>null),revision=questions?digest(JSON.stringify(questions)):null;
+    for(const sid of data.submissionIds){const sub=await read('quizzes/'+data.quizId+'/submissions/'+sid);if(!sub){contexts.push({submissionId:sid,errorCode:'original_context_unavailable'});continue;}let questions;try{questions=await questionsFor(data.quizId,sid,sub,read,async()=>null);}catch(error){if(!(error instanceof ReviewError)||error.httpStatus!==409)throw error;contexts.push({submissionId:sid,state:decisionState(sub),errorCode:'original_context_unavailable'});continue;}const revision=questions?digest(JSON.stringify(questions)):null;
      if(revision&&!sets[revision]){bytes+=Buffer.byteLength(JSON.stringify(questions));if(bytes>800000)fail(400,'Kontextpaket zu groß. Bitte weniger Abgaben gemeinsam laden.');sets[revision]=questions;}
      contexts.push({submissionId:sid,state:decisionState(sub),revision});}
     return {contexts,sets,source:'private-original-snapshot',providerStarts:0};

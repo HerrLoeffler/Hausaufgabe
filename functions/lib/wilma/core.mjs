@@ -78,7 +78,7 @@ export function createReviewService({projectId,loadQuiz,loadQuestion,loadSubmiss
    try{validateCached(cached);}catch{fail(409,'Gespeicherter Vorschlag ist nicht sicher zugeordnet. Bitte selbst prüfen.',reviewDetails('receipt_invalid'));}
    return freshDirect(cached);
   }
-  const mediaContext=await prepareMedia(q);
+  const preparedMedia=await prepareMedia(q),mediaContext={image:preparedMedia.image,transcript:preparedMedia.transcript,audioContext:preparedMedia.audioContext,missingReason:preparedMedia.missingReason};
   if(mediaContext.missingReason)return {answers:[...direct,...records.map(r=>({id:r.sourceId,points:null,status:'ungradable',reason:mediaContext.missingReason}))],revision,questionSnapshot:snapshot,source:'wilma-ai',requestId:null};
   // Fingerprint uses the established task above; provider rubric contains criteria only.
   const criteria=data.criteria?.trim()?data.criteria:q.reviewCriteria||[];
