@@ -1,0 +1,14 @@
+{
+  "commit": "6c09485637955520f7673cf1120d564392974cd1",
+  "project": "hausaufgabe-staging",
+  "result": "pass",
+  "origins": [
+    "https://gradecrew.de/",
+    "https://hausaufgabe-staging.web.app/"
+  ],
+  "filesPerOrigin": 216,
+  "totalVerified": 432,
+  "mismatches": [],
+  "hostingVersion": "sites/hausaufgabe-staging/versions/ee2dc478ddb9c4c8",
+  "verifiedAt": "2026-12-02T20:17:01.175743+00:00"
+}

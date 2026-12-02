@@ -1,0 +1,251 @@
+{
+  "task_ids": [
+    "GC-PEDAGOGY-KB-01",
+    "GC-WEB-REPAIR-20261007"
+  ],
+  "stage": "production",
+  "commit": "6c09485637955520f7673cf1120d564392974cd1",
+  "tree": "f62180547d9d8700b52d846092057f4a1eec855b",
+  "branch": "fix/wilma-live-recovery-20261118",
+  "pull_request": 438,
+  "ci_run": 46952625846,
+  "ci_status": "success",
+  "runtime_merged_into_main": false,
+  "stage_acceptance": {
+    "commit": "6c09485637955520f7673cf1120d564392974cd1",
+    "result": "pass",
+    "model": {
+      "commit": "6c09485637955520f7673cf1120d564392974cd1",
+      "result": "pass",
+      "scope": "Actual published Stage UI/server/provider/persisted receipts; fictional only",
+      "receipts": [
+        {
+          "question": "q_strict",
+          "model": "gpt-5.6-luna",
+          "requestIdPresent": true,
+          "attempts": 1,
+          "settled": true,
+          "answers": [
+            {
+              "case": "alternative",
+              "points": 0,
+              "status": "clear",
+              "reason": "Die Reihenfolge lautet Zeitangabe – Prädikat – Subjekt – Akkusativobjekt und entspricht nicht der verlangten Grundstellung."
+            },
+            {
+              "case": "correct",
+              "points": 2,
+              "status": "clear",
+              "reason": "Alle vier Bausteine stehen vollständig in der verlangten Reihenfolge: Subjekt – Prädikat – Zeitangabe – Akkusativobjekt."
+            },
+            {
+              "case": "invalid",
+              "points": 0,
+              "status": "clear",
+              "reason": "Die Reihenfolge entspricht nicht der verlangten Grundstellung; außerdem steht das Prädikat nicht an zweiter Stelle."
+            }
+          ]
+        },
+        {
+          "question": "q_unclear",
+          "model": "gpt-5.6-luna",
+          "requestIdPresent": true,
+          "attempts": 1,
+          "settled": true,
+          "answers": [
+            {
+              "case": "correct",
+              "points": 2,
+              "status": "uncertain",
+              "reason": "Die Bausteine sind vollständig und in einer grammatisch passenden Reihenfolge angeordnet; ein Bewertungsraster fehlt."
+            }
+          ]
+        }
+      ],
+      "newProviderCalls": 2,
+      "actualUsageMicros": 4224,
+      "reservedMicros": 0,
+      "conservativeReservationMicros": 79251
+    },
+    "normalOrderingFirstStartButton": true,
+    "normalSingleCase": "q_unclear / fictional correct answer",
+    "normalSingleReloadBeforeManualDecision": true,
+    "normalPointsTypedConfirmedReloaded": [
+      "0",
+      "0,5",
+      "1",
+      "1,5",
+      "0.5"
+    ],
+    "pointValues": {
+      "q_unclear": {
+        "qa_alternative": 0,
+        "qa_invalid": 0.5,
+        "qa_correct": 1
+      },
+      "q_strict": {
+        "qa_alternative": 1.5,
+        "qa_invalid": 0.5
+      }
+    },
+    "ungradedControlRemainedEmpty": true,
+    "fictionalDecisionWrites": 5,
+    "realGradeWrites": 0,
+    "newProviderCalls": 2,
+    "reservedMicros": 0,
+    "functions": {
+      "commit": "6c09485637955520f7673cf1120d564392974cd1",
+      "project": "gradecrew-staging-2026",
+      "result": "pass",
+      "revision": "reviewwilmaanswers-00013-yak",
+      "source": {
+        "storageSource": {
+          "bucket": "gcf-v2-sources-840345136563-europe-west1",
+          "object": "reviewWilmaAnswers/function-source.zip",
+          "generation": "1796241103506747"
+        }
+      },
+      "serviceConfigPreserved": true,
+      "iamPreserved": true,
+      "unrelatedFunctionsUnchanged": 100,
+      "verifiedAt": "2026-12-02T19:53:23.294Z"
+    },
+    "hosting": {
+      "commit": "6c09485637955520f7673cf1120d564392974cd1",
+      "project": "gradecrew-staging-2026",
+      "result": "pass",
+      "version": "sites/gradecrew-staging-2026/versions/2b656feaf8940a97",
+      "changedPaths": [
+        "/wilma/app.js",
+        "/wilma/wilma-answer-review.mjs",
+        "/wilma/wilma-auto-review.mjs",
+        "/wilma/wilma-review-source.mjs",
+        "/wilma/wilma-release.json",
+        "/wilma/qa.html",
+        "/wilma/qa-ordering.mjs"
+      ],
+      "totalPaths": 669,
+      "unrelatedHashesPreserved": 662,
+      "configPreserved": true,
+      "verifiedAt": "2026-12-02T19:55:03.639Z"
+    },
+    "public": {
+      "commit": "6c09485637955520f7673cf1120d564392974cd1",
+      "project": "gradecrew-staging-2026",
+      "result": "pass",
+      "origins": [
+        "https://gradecrew-staging-2026.web.app/wilma/"
+      ],
+      "filesPerOrigin": 216,
+      "totalVerified": 216,
+      "mismatches": [],
+      "hostingVersion": "sites/gradecrew-staging-2026/versions/2b656feaf8940a97",
+      "verifiedAt": "2026-12-02T20:12:00.990621+00:00"
+    },
+    "receiptBoundary": "Strict case used3-answer batch receipt, bound to those IDs/order. Normal per-answer lookup has a different identity and does not reuse that batch receipt. No model proposal previously visible in normal strict single row was lost. Unclear-case single receipt reappeared in normal UI after reload before deliberate fictional manual score confirmation.",
+    "limits": [
+      "Few fictional cases do not establish universal model accuracy",
+      "Manual arbitrary point-input tests are not semantic AI scores",
+      "Physical phone/iPad acceptance remains separate"
+    ]
+  },
+  "live": {
+    "function": {
+      "commit": "6c09485637955520f7673cf1120d564392974cd1",
+      "project": "hausaufgabe-staging",
+      "result": "pass",
+      "revision": "reviewwilmaanswers-00008-cax",
+      "source": {
+        "storageSource": {
+          "bucket": "gcf-v2-sources-950775032930-europe-west1",
+          "object": "reviewWilmaAnswers/function-source.zip",
+          "generation": "1796242462750879"
+        }
+      },
+      "serviceConfigPreserved": true,
+      "iamPreserved": true,
+      "unrelatedFunctionsUnchanged": 61,
+      "verifiedAt": "2026-12-02T20:15:36.695Z"
+    },
+    "hosting": {
+      "commit": "6c09485637955520f7673cf1120d564392974cd1",
+      "project": "hausaufgabe-staging",
+      "result": "pass",
+      "version": "sites/hausaufgabe-staging/versions/ee2dc478ddb9c4c8",
+      "changedPaths": [
+        "/app.js",
+        "/wilma-answer-review.mjs",
+        "/wilma-auto-review.mjs",
+        "/wilma-review-source.mjs",
+        "/release.json"
+      ],
+      "totalPaths": 219,
+      "unrelatedHashesPreserved": 214,
+      "configPreserved": true,
+      "verifiedAt": "2026-12-02T20:16:51.727Z"
+    },
+    "public": {
+      "commit": "6c09485637955520f7673cf1120d564392974cd1",
+      "project": "hausaufgabe-staging",
+      "result": "pass",
+      "origins": [
+        "https://gradecrew.de/",
+        "https://hausaufgabe-staging.web.app/"
+      ],
+      "filesPerOrigin": 216,
+      "totalVerified": 432,
+      "mismatches": [],
+      "hostingVersion": "sites/hausaufgabe-staging/versions/ee2dc478ddb9c4c8",
+      "verifiedAt": "2026-12-02T20:17:01.175743+00:00"
+    },
+    "ui": {
+      "commit": "6c09485637955520f7673cf1120d564392974cd1",
+      "result": "pass",
+      "scope": "Own fictional Live test only; normal UI direct zero/comma-half, confirm and reload; same answer recovered free teacher Fundus without auto-confirmation",
+      "providerStarts": 0,
+      "baselineStarted": 162,
+      "liveCounterUnchanged": true,
+      "liveMonthlyLedgerUnchanged": true,
+      "fictionalDecisionWrites": 2,
+      "realGradeWrites": 0,
+      "rows": [
+        {
+          "id": "qa_zero",
+          "grading": {
+            "reviewState": "confirmed",
+            "maxPoints": 2,
+            "needsReview": false,
+            "awardedPoints": 0,
+            "autoPoints": 0
+          },
+          "revision": 1
+        },
+        {
+          "id": "qa_half",
+          "grading": {
+            "reviewState": "confirmed",
+            "autoPoints": 0,
+            "needsReview": false,
+            "awardedPoints": 0.5,
+            "maxPoints": 2
+          },
+          "revision": 1
+        },
+        {
+          "id": "qa_same",
+          "grading": {
+            "needsReview": true,
+            "autoPoints": 0,
+            "maxPoints": 2,
+            "awardedPoints": 0
+          }
+        }
+      ],
+      "verifiedAt": "2026-12-02T20:22:52.228Z"
+    }
+  },
+  "real_grade_writes": 0,
+  "physical_device_acceptance": "not performed; automated Chromium/WebKit phone/tablet contracts passed on exact source",
+  "report": "docs/evidence/wilma-ordering-release-20261202/REPORT.md",
+  "verified_at": "2026-12-02T20:24:30.762476+00:00"
+}

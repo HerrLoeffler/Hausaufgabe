@@ -1,0 +1,17 @@
+{
+  "commit": "6c09485637955520f7673cf1120d564392974cd1",
+  "project": "hausaufgabe-staging",
+  "result": "pass",
+  "version": "sites/hausaufgabe-staging/versions/ee2dc478ddb9c4c8",
+  "changedPaths": [
+    "/app.js",
+    "/wilma-answer-review.mjs",
+    "/wilma-auto-review.mjs",
+    "/wilma-review-source.mjs",
+    "/release.json"
+  ],
+  "totalPaths": 219,
+  "unrelatedHashesPreserved": 214,
+  "configPreserved": true,
+  "verifiedAt": "2026-12-02T20:16:51.727Z"
+}

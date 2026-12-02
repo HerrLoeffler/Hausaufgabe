@@ -1,0 +1,35 @@
+{
+  "commit": "6c09485637955520f7673cf1120d564392974cd1",
+  "result": "pass",
+  "files": {
+    "common.cjs": "83ccaaa85fe7f4fd2a7970195084d778ba6925a06d77da47c9fabd7b1739a0d7",
+    "function.cjs": "711021a36705115375e3e3fd9db1a00ba048f959cbae5c210de07db80c2c5ed5",
+    "hosting.cjs": "3d787050afa06f374e1305868bc12f25240c271a7da2a9db00a1645b84839a56",
+    "compose.py": "1256934de1d1314ff92655d8562624e1dacfb1b56b94c643293dfaa0a28948e0",
+    "snapshot.cjs": "4b77835ec6de18f5da4a8889c7acaa5c1848a97e57bba44e1f75bbd4bfa87ec6",
+    "qa.html": "286dd571f3ad5367fdf745ac817ca26147eda75274444994bf5a3b73e1b9d2a3",
+    "qa-ordering.mjs": "5a69b43558e00392f24eefa3949250bc1181adaa65e6e7452d2288240cce89db",
+    "fixture.cjs": "3b7df34b0369cb599f59a724b119dba8367abe425ec7f5b5b45f99b2fa431b23"
+  },
+  "reviewedAt": "2026-12-02T19:53:42.648822+00:00",
+  "scope": "Independent static helper and Stage-only fictional acceptance-surface review plus prior offline source archive comparison. No cloud requests, uploads, deployments or provider calls by reviewer.",
+  "checks": [
+    "fresh exact full CI and clean source required before mutations",
+    "helper bytes bound to this review",
+    "Live function and Hosting prepare/release require Stage acceptance",
+    "function patch limited to source and release labels; serviceConfig/IAM/unrelated functions verified separately",
+    "six allowlisted source entries changed; 141 remaining archive entries byte-identical in each project",
+    "Hosting clone preserves config and all hashes outside five Live owned paths / seven Stage owned paths; resumed inputs validated against source and gzip bytes",
+    "mutating API retries disabled; unresolved deployment/clone/release intents block repetition",
+    "QA artifacts uploaded only below Stage /wilma/; excluded from Live owned paths",
+    "QA hard-binds Stage hostname/project and QAWILMDEC02; requires owner and fictional fixture identifiers",
+    "QA paid review only by explicit UI batch action after saved-only cache miss; no retry flag; starting-once ledger restricts two starts per tab",
+    "Review receipt validates task snapshot, IDs, count and points before rendering; decisions retain existing authenticated client boundary",
+    "fixture.cjs independently reviewed: fixed Stage project and QAWILMDEC02 paths; active existing teacher owner; six create-only documents in one atomic commit; intent before commit and retries disabled; budgets read only",
+    "Post-deploy source verification follows actual Cloud Functions archived storage source with generation when present and requires exact ZIP SHA256 matching reviewed composition; deploy branch unchanged; no deployment retry introduced"
+  ],
+  "limits": [
+    "This review does not certify CI completion or Stage functional acceptance. Those remain separate runtime gates.",
+    "QA sessionStorage start cap is tab-local; approved total EUR0.10/two-provider-request cap remains the coordinator budget gate. Keep the two-question fixture unchanged, use one tab and do not clear ledger or retry unknown outcomes."
+  ]
+}

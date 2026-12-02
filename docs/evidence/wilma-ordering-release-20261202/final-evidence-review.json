@@ -1,0 +1,16 @@
+{
+  "source_commit": "6c09485637955520f7673cf1120d564392974cd1",
+  "result": "pass",
+  "reviewer": "independent existing wilma_ordering_points_review",
+  "scope": "Final offline evidence/status diff, public safety, batch/single boundary and limited accuracy/device claims; no cloud/provider actions",
+  "findings_p0_p2": 0,
+  "files": {
+    "REPORT.md": "05f9d1f88ea2878a73f31a8c2e68dff67ca568f827cde2ad365879233eecdec2",
+    "receipt.json": "7febfc00cf19354f88dcfcf995c050109f5d6e7b43b09f578e80fdd00ad4d5f9",
+    "live-ui-proof.json": "645349ed82e3eba71f7fb0283ce18a3b090ca531b41eb5326b0f5f099828d287",
+    "live-function-proof.json": "b7f9e25e170ba2cd4ed06676d205721442902de5372cba43089d002edb36f232",
+    "live-hosting-proof.json": "1f0ab84e71bef97b3f9fbf1fdd32d6f1812ee70f388075e733e7e09e9b5ae77c",
+    "live-public-proof.json": "ad4b7aaec30c32acea76bda2fbd91314acd37c4eac5c6b93d4de929aef6eca38",
+    "live-source-composition.json": "597943d3cadfa78e29d17e0120ff540901378850ad56103187493e664ccab77d"
+  }
+}

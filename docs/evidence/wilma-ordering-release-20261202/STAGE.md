@@ -1,0 +1,13 @@
+# Wilma Ordering-/Punkteabnahme auf Stage ·02.12.2026
+
+Exakte öffentliche Quelle6c09485637955520f7673cf1120d564392974cd1, vollständigeCI46952625846success. Stagefunktion reviewwilmaanswers-00013-yak ACTIVE, Hosting2b656feaf8940a97. Quellarchiv bytegenau bestätigt;6Module ersetzt,141Archivdateien unverändert. Ganze Servicekonfiguration/IAM und100weitereFunctions unverändert.662andereHostinghashes/ganzeConfig erhalten; kanonischerRoot/Classroom unberührt.216/216öffentlicheManifesthashes identisch.2Zusatzdateien nur zur Stageabnahme, keinTransfernachLive.
+
+Echter UI/Server/Provider/Speicherbeleg mit rein fiktiven Daten: strengeGrundstellung2/2; grammatischeUmstellungentgegendemAuftrag0/2;falscheStellung0/2 mit passenden Begründungen. BatchbelegnachReloadkostenlosgeladen. ZweiterRequest über tatsächlichen normalenEinzelknopf: anderesunbestimmtesRaster, Vorschlag2/2mitstatusuncertain und Hinweis auf fehlendesRaster. DerselbeEinzelbeleg erschiennachReloadimnormalenProdukt wieder, bevor gezielte manuelle Punktetests stattfanden. Kein allgemeiner Modellqualitätsbeweis.
+
+Beleggrenze: Batchfingerprint bindet3Antwort-IDs/Reihenfolge; einzelnerNormalabruf hat anderenFingerprint. Darum war q_strict/qa_correct imnormalenEinzelablaufweiterhin ungeprüft; dortwurde keinvorhernormalangezeigterVorschlagverloren. q_unclear/qa_correct war der normaleEinzelbeleg mit nachgewiesenerReloadpersistenz. SpätereBestätigung derfiktivenPunkteüberschreibt bewusst den angezeigtenPunktwert, nicht den ursprünglichenProviderbeleg.
+
+Normale Punktefelder: leer→0aktiviertBestätigen;0/0,5/1/1,5und0.5getippt,bestätigt,vomServerneugeladen.5fiktiveautoritativeSchreibvorgänge;unbewerteteKontrollantwortbleibtleer/offen. Dieseabsichtlichgesetzten technischenPunktwerte sindkeinefachlichenKI-Ergebnisse. VorhandeneBestätigungenbliebenbeimAufgabenwechsel/Reloaderhalten.
+
+Genau2neueRequests, beideattempt1completed/settled;Stagecounter16→18. KonservativeReservengesamt79251MikroEUR innerhalb100000Arbeitsgrenze. Usage4224MikroEUR (=0,004224EUR), offeneReserve0. Monatsbudget/Stageanteil undHistorieunverändert. KeinweitererProviderlauf erforderlich/zulässigfürWiederholung. KeineechtenSchülerantwortenoderNotenwrites.
+
+NächsterSchritt:bereitsfreigegebeneengeLivepromotion undfiktivekostenloseNormal-UI-Abnahme. Productionbisherunverändert, keineApp-/Rules-/unbeteiligtenFunctionsänderung.

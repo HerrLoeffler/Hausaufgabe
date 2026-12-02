@@ -1,0 +1,45 @@
+{
+  "commit": "6c09485637955520f7673cf1120d564392974cd1",
+  "result": "pass",
+  "scope": "Own fictional Live test only; normal UI direct zero/comma-half, confirm and reload; same answer recovered free teacher Fundus without auto-confirmation",
+  "providerStarts": 0,
+  "baselineStarted": 162,
+  "liveCounterUnchanged": true,
+  "liveMonthlyLedgerUnchanged": true,
+  "fictionalDecisionWrites": 2,
+  "realGradeWrites": 0,
+  "rows": [
+    {
+      "id": "qa_zero",
+      "grading": {
+        "reviewState": "confirmed",
+        "maxPoints": 2,
+        "needsReview": false,
+        "awardedPoints": 0,
+        "autoPoints": 0
+      },
+      "revision": 1
+    },
+    {
+      "id": "qa_half",
+      "grading": {
+        "reviewState": "confirmed",
+        "autoPoints": 0,
+        "needsReview": false,
+        "awardedPoints": 0.5,
+        "maxPoints": 2
+      },
+      "revision": 1
+    },
+    {
+      "id": "qa_same",
+      "grading": {
+        "needsReview": true,
+        "autoPoints": 0,
+        "maxPoints": 2,
+        "awardedPoints": 0
+      }
+    }
+  ],
+  "verifiedAt": "2026-12-02T20:22:52.228Z"
+}
