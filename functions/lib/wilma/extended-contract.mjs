@@ -63,7 +63,7 @@ export function reviewExtended(q,raw){
 }
 export function extendedReference(q){try{if(q.type==='visual')return visualEngine.core.solutionText(visualEngine.parseVisualTask(q.visualTask,{points:q.points}));if(q.type==='diagram')return q.fields.map(f=>f.label+': '+f.accepted.join(' / ')).join('\n');if(['recipe','rhythm','pitch'].includes(q.type))return Object.entries(q.solution).map(([k,v])=>k+': '+v).join('\n');}catch{}return 'Originalaufbau oder Lösungsschlüssel fehlt.';}
 export function extendedAnswerDisplay(q,raw){
- const r=reviewExtended(q,raw);if(r.state!=='ready')return r.reason;const a=r.answer,show=v=>v===undefined||v===null||v===''?'Leer':String(v).replace('.',',');if(a===null)return 'Leer';
+ const r=reviewExtended(q,raw);if(r.state!=='ready')return r.reason;const a=r.answer,show=v=>v===undefined||v===null||v===''?'Leer':typeof v==='number'?String(v).replace('.',','):String(v);if(a===null)return 'Leer';
  if(q.type==='diagram')return q.fields.map(f=>f.label+': '+show(a[f.id])).join(' · ');
  if(q.type!=='visual')return Object.keys(q.solution).map((id,i)=>'Teil '+(i+1)+': '+show(a[id])).join(' · ');
  const t=parseVisualTask(q.visualTask,{points:q.points}),s=t.spec;
