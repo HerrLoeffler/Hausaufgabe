@@ -22,3 +22,15 @@ Only after a real pilot rate/latency measurement expand towards 1,000 genuinely 
 Restore/reload, double dispatch, manual pause, duplicate generation, false acceptance, independent
 reviewer disagreement and high-risk failures need integration tests in the isolated project.
 No launch on the school site, and no new provider run without a bounded allowance.
+
+## Regression: sichtbare Begriffe direkt an nummerierten Auswahlpunkten
+
+The actual first post-release Biology task created a 1:1 mapping (Pinguin, Lachs,
+Molch → Fische, Vögel, Amphibien). It scored 1.5/1.5 but required reading a separate
+legend for these short terms, which Martin rejected. Short labels must be legible
+at the corresponding selectable point, without jumping between panels. This is a
+visual acceptance blocker even if the answer and score are correct. Preserve whole
+long labels and keyboard access. The compact rendering is opt-in in the Kreativlabor,
+not a change in the classroom runtime or grading. Include the failed-before /
+passes-after example alongside new screenshot and real input checks in later rounds.
+Check for avoidable cognitive and interaction steps as well as truncation and overflow.

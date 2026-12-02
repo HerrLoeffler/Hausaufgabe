@@ -114,7 +114,7 @@ function render(moveFocus=false){
   else if(task.rhythm)renderer=mountRhythm(host,task.rhythm,()=>api({action:'listenRhythm',...fields(task)}),value=>{answer=value;});
   else if(task.recipe)mountRecipe(host,task.recipe,value=>{answer=value;});
   else if(task.diagram)mountDiagram(host,task.diagram);
-  else if(task.visual)renderer=globalThis.GCRenderer.mount(host,task.visual,null,{onAnswer:value=>{answer=value;}});
+  else if(task.visual)renderer=globalThis.GCRenderer.mount(host,task.visual,null,{inlineConnectionLabels:true,onAnswer:value=>{answer=value;}});
   else if(!task.notice)task.options.forEach((text,i)=>{
     const label=document.createElement('label'),radio=document.createElement('input');
     label.className='choice';
