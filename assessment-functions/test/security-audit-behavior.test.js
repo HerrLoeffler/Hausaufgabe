@@ -3,8 +3,11 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
-const core = require('../lib/assessment-core');
-const decoder = require('../lib/teacher-answer-decoder');
+const path = require('node:path');
+const assessmentSource=process.env.GC_ASSESSMENT_SOURCE?path.resolve(process.env.GC_ASSESSMENT_SOURCE):path.resolve(__dirname,'..');
+const sourceRequire=name=>require(path.join(assessmentSource,'lib',name));
+const core = sourceRequire('assessment-core');
+const decoder = sourceRequire('teacher-answer-decoder');
 
 // Execute the actual callable handlers with an in-memory Admin SDK adapter.
 // This verifies handler behavior, not just the presence of source-code strings.
@@ -76,20 +79,22 @@ function fixture() {
     exports, Buffer,
     Date: class extends Date { static now() { return now; } },
     require: name => {
-      if (name === './offline-recovery-policy') return require('../lib/offline-recovery-policy');
-      if (name === './observability') return require('../lib/observability');
-      if (name === './audio-release-gate') return require('../lib/audio-release-gate');
+      if (['./assessment-run-id','./classroom-binding','./classroom-actions'].includes(name)) return sourceRequire(name.slice(2));
+      if (name === './offline-recovery-policy') return sourceRequire('offline-recovery-policy');
+      if (name === './observability') return sourceRequire('observability');
+      if (name === './audio-release-gate') return sourceRequire('audio-release-gate');
       if (name === 'firebase-functions/logger') return { info() {}, warn() {}, error() {} };
       if (name === 'node:crypto') return require(name);
       if (name === 'firebase-admin/app') return { getApps: () => [{}] };
       if (name === 'firebase-admin/firestore') return { getFirestore: () => db, Timestamp: { now: () => now, fromMillis: n => n }, FieldValue: { delete: () => deleted } };
       if (name === 'firebase-functions/v2/https') return { onCall: (_, handler) => handler, HttpsError };
       if (name === './assessment-core') return core;
+      if (name === './teacher-review-snapshot') return sourceRequire('teacher-review-snapshot');
       if (name === './teacher-answer-decoder') return decoder;
       throw Error(name);
     }
   };
-  vm.runInNewContext(fs.readFileSync(require.resolve('../lib/secure-lifecycle'), 'utf8'), context);
+  vm.runInNewContext(fs.readFileSync(path.join(assessmentSource,'lib/secure-lifecycle.js'), 'utf8'), context);
   const quizId = 'AUDIT1';
   const token = 'A'.repeat(43);
   const questions = [{ id: 'q1', position: 1, type: 'number', text: '2+2', points: 1, numericAnswer: 4 }];
@@ -99,7 +104,7 @@ function fixture() {
   const start = name => exports.startAssessmentAttempt(request({ studentName: name, clientAttemptId: name.padEnd(20, '_'), attemptToken: token }));
   const submit = (id, answers = { q1: '4' }) => exports.submitAssessmentAttempt(request({ attemptId: id, attemptToken: token, answers }));
   const receipt = id => exports.getAssessmentReceipt(request({ attemptId: id, attemptToken: token }));
-  return { exports, docs, quizId, token, now, request, start, submit, receipt,
+  return { exports, docs, db, quizId, token, now, request, start, submit, receipt,
     get questionReads() { return questionReads; },
     get assetReads() { return assetReads; },
     assetBatchSizes,
@@ -498,3 +503,29 @@ test('missing immutable audio can be repaired on authenticated start retry only 
   await f.start('repairmedia');
   assert.equal(f.docs.has('assessmentSolutionAssets/' + assetId), false);
 });
+
+
+// Real submit/receipt/decision implementations with fictional data and a simulated
+// provider. This verifies teacher confirmation, not language-model quality.
+test('new free text exact, different and empty stay provisional through submit/reload until teacher confirmation',async()=>{
+ const {fixture:runtimeFixture}=await import('../../functions/lib/wilma/runtime-fixture.mjs');
+ const {questionSnapshot}=await import('../../functions/lib/wilma/source.mjs');
+ const {decisionState}=await import('../../functions/lib/wilma/decision.mjs');
+ const {decisionQuestionSnapshot}=await import('../../functions/lib/wilma/decision-state.mjs');
+ for(const answer of ['Verb','Zeitwort','']){
+  const f=fixture(),original={id:'q1',position:1,type:'text',text:'Fiktiv: Nenne die Wortart.',acceptedAnswers:['Verb'],reviewCriteria:['Wortart korrekt benennen'],points:2,manualReview:false};
+  Object.assign(f.docs.get(`quizzes/${f.quizId}`),{ownerId:'owner',showSolutions:false});f.docs.set(`quizzes/${f.quizId}/questions/q1`,original);f.docs.set('users/owner',{role:'teacher',status:'active'});
+  const started=await f.start('fictional');
+  // The actual original private key/snapshot remains authoritative after editing.
+  f.docs.delete(`quizzes/${f.quizId}/questions/q1`);f.docs.set(`quizzes/${f.quizId}/questions/replaced`,{...original,id:'replaced',text:'Different later task'});
+  const submitted=await f.submit(started.attemptId,{q1:answer});assert.equal(submitted.receipt.needsReview,true);assert.equal(Object.hasOwn(submitted.receipt,'grade'),false);
+  assert.equal((await f.receipt(started.attemptId)).receipt.needsReview,true);
+  const runtime=runtimeFixture();runtime.deps.db=f.db;const handler=runtime.handler();
+  const review=await handler({auth:{uid:'owner'},data:{action:'review',quizId:f.quizId,questionId:'q1',answerIds:[started.attemptId],expectedQuestion:questionSnapshot(original),expectedAnswers:{[started.attemptId]:answer}}});
+  assert.ok(Number.isFinite(review.answers[0].points));assert.equal((await f.receipt(started.attemptId)).receipt.needsReview,true);
+  const current=f.docs.get(`quizzes/${f.quizId}/submissions/${started.attemptId}`);
+  await handler({auth:{uid:'owner'},data:{action:'decision',quizId:f.quizId,questionId:'q1',submissionId:started.attemptId,operationId:'fictional_confirmation_001',expectedState:decisionState(current),expectedQuestions:{q1:require('node:crypto').createHash('sha256').update(decisionQuestionSnapshot(original)).digest('hex')},decision:{status:'confirmed',points:answer?2:0}}});
+  const reloaded=(await f.receipt(started.attemptId)).receipt;assert.equal(reloaded.needsReview,false);assert.ok(Number.isFinite(reloaded.grade));
+ }
+});
+test('50 image tasks keep original private revision bounded through actual start and submit',async()=>{const f=fixture();f.docs.get(`quizzes/${f.quizId}`).showSolutions=false;f.docs.delete(`quizzes/${f.quizId}/questions/q1`);const image='data:image/png;base64,'+'A'.repeat(50000),answers={};for(let i=0;i<50;i++){const id='q'+i;f.docs.set(`quizzes/${f.quizId}/questions/${id}`,{id,position:i+1,type:'number',text:'Fiktive Bildaufgabe '+(i+1),points:1,numericAnswer:4,imageDataUrl:image});answers[id]='4';}const started=await f.start('fictional50');assert.equal(started.paper.length,50);assert.ok(Buffer.byteLength(JSON.stringify(started))<8500000);const key=`assessmentPrivate/${f.quizId}_${started.attemptId}`,before=f.docs.get(key);assert.equal(before.teacherReviewSnapshot.questions.length,50);assert.ok(Buffer.byteLength(JSON.stringify(before))<850000);assert.doesNotMatch(JSON.stringify(before.teacherReviewSnapshot),/AAAA{100}/);const result=await f.submit(started.attemptId,answers);assert.equal(result.receipt.needsReview,false);const after=f.docs.get(key);assert.equal(after.teacherReviewSnapshot.questions.length,50);assert.ok(Buffer.byteLength(JSON.stringify(after))<100000);assert.equal(f.docs.get(`quizzes/${f.quizId}/submissions/${started.attemptId}`).teacherReviewSnapshotVersion,1);});

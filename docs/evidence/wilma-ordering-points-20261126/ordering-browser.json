@@ -1,0 +1,104 @@
+[
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "actualButton": true,
+    "persistedReload": true,
+    "syntheticProviderStarts": 1,
+    "externalProviderStarts": 0,
+    "gradeWrites": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 820,
+    "height": 600,
+    "actualButton": true,
+    "persistedReload": true,
+    "syntheticProviderStarts": 1,
+    "externalProviderStarts": 0,
+    "gradeWrites": 0
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "height": 720,
+    "actualButton": true,
+    "persistedReload": true,
+    "syntheticProviderStarts": 1,
+    "externalProviderStarts": 0,
+    "gradeWrites": 0
+  },
+  {
+    "engine": "chromium",
+    "guard": "actor",
+    "staleResultNotApplied": true,
+    "externalProviderStarts": 0,
+    "gradeWrites": 0
+  },
+  {
+    "engine": "chromium",
+    "guard": "question",
+    "staleResultNotApplied": true,
+    "externalProviderStarts": 0,
+    "gradeWrites": 0
+  },
+  {
+    "engine": "chromium",
+    "guard": "submission",
+    "staleResultNotApplied": true,
+    "externalProviderStarts": 0,
+    "gradeWrites": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "height": 844,
+    "actualButton": true,
+    "persistedReload": true,
+    "syntheticProviderStarts": 1,
+    "externalProviderStarts": 0,
+    "gradeWrites": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 820,
+    "height": 600,
+    "actualButton": true,
+    "persistedReload": true,
+    "syntheticProviderStarts": 1,
+    "externalProviderStarts": 0,
+    "gradeWrites": 0
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "height": 720,
+    "actualButton": true,
+    "persistedReload": true,
+    "syntheticProviderStarts": 1,
+    "externalProviderStarts": 0,
+    "gradeWrites": 0
+  },
+  {
+    "engine": "webkit",
+    "guard": "actor",
+    "staleResultNotApplied": true,
+    "externalProviderStarts": 0,
+    "gradeWrites": 0
+  },
+  {
+    "engine": "webkit",
+    "guard": "question",
+    "staleResultNotApplied": true,
+    "externalProviderStarts": 0,
+    "gradeWrites": 0
+  },
+  {
+    "engine": "webkit",
+    "guard": "submission",
+    "staleResultNotApplied": true,
+    "externalProviderStarts": 0,
+    "gradeWrites": 0
+  }
+]

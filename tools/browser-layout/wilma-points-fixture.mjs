@@ -1,0 +1,6 @@
+import {installWilmaAnswerReview} from '/wilma-answer-review.mjs';
+if(!['127.0.0.1','localhost'].includes(location.hostname))throw Error('Local synthetic fixture only');
+const ctx={quiz:{id:'fiction'},questions:[{id:'q',type:'text',text:'Fiktive Aufgabe',points:2}],submissions:[{id:'s',studentName:'Fiktiv',answers:{q:'Fiktiv'},status:'review',grading:{q:{awardedPoints:null,maxPoints:2,needsReview:true}}}]};
+const saved=JSON.parse(localStorage.getItem('points-fixture')||'null');if(saved)ctx.submissions[0]=saved;let writes=0;
+const ui=installWilmaAnswerReview({document,getContext:()=>ctx,parseGaps:()=>[],answerDisplay:()=> 'Fiktive Antwort',correctDisplay:()=>'',notify:()=>{},saveDecision:async({decision})=>{writes++;ctx.submissions[0].grading.q={awardedPoints:decision.points,maxPoints:2,needsReview:false,reviewState:'confirmed'};localStorage.setItem('points-fixture',JSON.stringify(ctx.submissions[0]));}});
+ui.refresh();ui.openForQuestion('q');window.fixture={ui,ctx,get writes(){return writes;},reset(){localStorage.removeItem('points-fixture');ctx.submissions[0].grading.q={awardedPoints:null,maxPoints:2,needsReview:true};ui.clear();ui.refresh();ui.openForQuestion('q');}};document.body.dataset.fixtureReady='true';

@@ -29,3 +29,9 @@ Schüler-Zentrierung auf Wunsch korrigiert: adfb3bed nur Preview; kurzer Hinweis
 ## GC-WEB-REPAIR-20261007 — Admin-Smileys und Lernstatus, 06./07.11.2026
 
 - [x] Adminansicht auf gradecrew.de veröffentlicht: technische Fehler als Standard, Qualitätsfeedback/Lernsignale separat, Alle-Zugriff erhalten. Runtime6eee0a5d/CI42530563523 vollständig grün; Hostingee74030ea7f1b312, beide Origins215/215 geprüft und218Hostingpfade/Config bewahrt. Datumsanzeige korrigiert;17fokussierte/781Web-UI und355Functions geprüft.39echte Bewertungen vollständig gelesen;14persönlicheEinsatzprojektionen,einEinzelfall mitSignatur/Serverquittung und erfolgreichem technischenNutzungseintrag nachgeprüft.39gemeinsamePrüfungen weiterhin offen,keineautomatischeFachfreigabe/keinQualitätsgewinnbehauptet. KeinezusätzlicheProvideranfrage,keineBackend-/Rules-/Authänderung. PR413 gestapelt aufPR396,nichtnachmainmergen. [Übergabe](workstreams/feedback-gc39-release-20261013.md). LernplanPR399 und AnalyticsPR263 bleiben eigene Aufgaben.
+
+
+### 26.11.2026 · Wilma Ordering und direkte Null-/Halbpunkte · GC-PEDAGOGY-KB-01 / GC-WEB-REPAIR-20261007
+
+- [x] Ursache lesend am eigenen bereits geöffneten Satzgliedertest und Servermetadaten bestätigt; kein neuer Ergebnisaufruf, keine Providerübermittlung/Notenänderung.
+- [ ] Engen lokalen Ordering-/Punktekandidaten nach synthetischen Browser-/Persistenztests und unabhängigem Review getrennt auf Testumgebung bereitstellen. Live unverändert; kein pauschaler Klassenlauf. [Kandidatenbericht](docs/evidence/wilma-ordering-points-20261126/REPORT.md).

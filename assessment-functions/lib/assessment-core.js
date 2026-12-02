@@ -1,5 +1,6 @@
 "use strict";
 
+const {hasFreeText}=require('./teacher-review-snapshot');
 const { createHash, createHmac, timingSafeEqual } = require("node:crypto");
 
 const SUPPORTED_TYPES = new Set([
@@ -411,12 +412,12 @@ function resultShape(max, awarded, needsReview, correct) {
   return { autoPoints: awarded, awardedPoints: awarded, maxPoints: max, needsReview, correct };
 }
 
-function gradeQuestion(key, given) {
+function gradeQuestionRule(key, given) {
   const max = round1(key.points);
   const type = key.type;
 
   if (type === "text") {
-    if (!normalize(given)) return resultShape(max, 0, false, false);
+    if (!normalize(given)) return resultShape(max, 0, true, false);
     const ok = (key.acceptedAnswers || []).map(normalize).includes(normalize(given));
     return resultShape(max, ok ? max : 0, true, ok ? true : null);
   }
@@ -502,6 +503,13 @@ function gradeQuestion(key, given) {
   }
   const ok = correctIds.includes(String(given ?? ""));
   return resultShape(max, ok ? max : 0, false, ok);
+}
+
+function gradeQuestion(key,given){
+ const result=gradeQuestionRule(key,given);
+ // The private key/source contract is unchanged; this is a provisional outcome,
+ // not a new grading rubric or an automatic teacher confirmation.
+ return hasFreeText(key)?{...result,needsReview:true}:result;
 }
 
 function gradeSubmission(gradingKey, answers) {

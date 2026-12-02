@@ -1,0 +1,12 @@
+{
+  "repository": "HerrLoeffler/Hausaufgabe",
+  "source": "4895648",
+  "scope": "Existing visual14 closed formats and relation-v1/relation-choice-v1 training scoring; no Cloud/provider dependency",
+  "files": {
+    "visual-task.cjs": "16ee66cdd4cb1f4ed7673e6a0d7062b0b0c014a56805d24ef7a46f031184ade8",
+    "visual/core.cjs": "cf4ea8cd0a3915bf0978312e4166238c0ab68703ba9160a1517fbaca91587548",
+    "visual/legacy-core.cjs": "412d66b342e5c38d984000b6ea320afc54d286507052a040e9bd7543b5c91d86",
+    "training/scoring.cjs": "05b2eecd7b7bde9debe8170efaf85b12cac3aaee0ed4498866678ec5d36755a0",
+    "training/oracle.cjs": "816794c91f1269f01c13b2b96de3c9aca903a612361264490bf8487fda8762f8"
+  }
+}

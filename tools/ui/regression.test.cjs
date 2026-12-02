@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const { readFileSync, existsSync } = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
+let reviewContext;test.before(async()=>{reviewContext=await import('../../wilma-review-context.mjs');});
 const root = path.resolve(__dirname, '../..');
 const source = file => readFileSync(path.join(root, file), 'utf8');
 const app = source('app.js');
@@ -418,7 +419,7 @@ test('all static form controls, tabs and dialogs have explicit accessible names'
 
 test('student navigation tracks a long current question and the final question', async t => {
   const w = fixture(t);
-  w.matchMedia = () => ({ matches: true });
+  w.matchMedia = query => ({ matches: query.includes('prefers-reduced-motion') });
   w.$('studentView').classList.remove('hidden');
   w.$('studentQuizCard').innerHTML = '<div id="studentTimerBar"></div><div id="studentProgressBar"><div id="studentQuestionNav"><button class="questionNavDot">1</button><button class="questionNavDot">2</button></div></div><section class="studentQuestion" data-qid="a"></section><section class="studentQuestion" data-qid="b"></section>';
   const sections = [...w.document.querySelectorAll('.studentQuestion')];
@@ -497,7 +498,7 @@ test('grading keeps the question image, names the points field and restores focu
   w.getQuizScale = () => ({});
   w.gradeFromPercent = () => 2;
   w.eval(source('wilma-decision-state.mjs').replace(/^export /gm,'')+';Object.assign(window,{canonicalDecisionState,canonicalJson,decisionQuestionSnapshot});');
-  w.wilmaAnswerReview=null;w.wilmaAutoReview=null;w.reviewItem=()=>({requiresReview:false});w.parseGaps=()=>[];
+  w.reviewQuestionsFor=reviewContext.reviewQuestionsFor;w.wilmaAnswerReview=null;w.wilmaAutoReview=null;w.reviewItem=()=>({requiresReview:false});w.parseGaps=()=>[];
   w.eval(fn('openReview'));
   w.openReview('s1');
   assert.equal(w.document.activeElement, w.$('reviewHeading'));

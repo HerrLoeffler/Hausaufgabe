@@ -201,6 +201,7 @@ const submitAssessmentAttempt = onCall(callableOpts, async request => {
       studentName: attempt.studentName,
       // Existing teacher UI and CSV consume this legacy-shaped answer map.
       answers: teacherAnswers,
+      teacherReviewSnapshotVersion: privateData.teacherReviewSnapshot?.version || null,
       secureAnswerDigest,
       grading: result.grading,
       autoPoints: result.autoPoints,

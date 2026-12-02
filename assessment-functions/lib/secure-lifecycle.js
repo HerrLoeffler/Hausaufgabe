@@ -1,5 +1,6 @@
 "use strict";
 
+const {buildTeacherReviewSnapshot}=require('./teacher-review-snapshot');
 const { randomBytes } = require("node:crypto");
 const { initializeApp, getApps } = require("firebase-admin/app");
 const { getFirestore, Timestamp, FieldValue } = require("firebase-admin/firestore");
@@ -694,6 +695,7 @@ exports.startAssessmentAttempt = onCall(callableOpts, observed("startAssessmentA
       authoringFingerprint: newContract.authoringFingerprint,
       gradingKey: newContract.gradingKey,
       decoderShape: newDecoderShape,
+      teacherReviewSnapshot: buildTeacherReviewSnapshot({quizId,attemptId:id,sessionRunId:currentRunId,questions}),
       solutionSnapshot,
       solutionPolicy,
       solutionAudioRefs: audioSnapshot.refs,
@@ -875,6 +877,7 @@ exports.submitAssessmentAttempt = onCall(callableOpts, observed("submitAssessmen
       autoSubmitted,
       lateSeconds,
       secureAssessmentVersion: 2,
+      teacherReviewSnapshotVersion: privateData.teacherReviewSnapshot?.version || null,
       secureAnswerDigest: sha256(JSON.stringify(secureAnswers)),
       submittedAt
     };

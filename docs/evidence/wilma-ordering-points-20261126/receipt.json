@@ -1,0 +1,26 @@
+{
+  "tasks": [
+    "GC-PEDAGOGY-KB-01",
+    "GC-WEB-REPAIR-20261007"
+  ],
+  "stage": "branch_only",
+  "runtimeCommit": "e2b1e20c0e35d5faabaeb12f14e3fc1b3139ad85",
+  "browserFixtureCommit": "6eb54bab52f6588bd01c6e7f05c9bc82712d1531",
+  "baseLive": "0ad0e2f350ceb98c97c5d4f4362bf5b77db69de1",
+  "tests": {
+    "webRoot": 892,
+    "wilmaClientServer": 305,
+    "pointsBrowser": 66,
+    "orderingBrowser": 12
+  },
+  "independentProductReview": "pass after two reproduced P2 corrections; final input guard reviewed",
+  "providerCallsExternal": 0,
+  "realGradeWrites": 0,
+  "publicPush": false,
+  "deployment": false,
+  "limits": [
+    "Synthetic provider tests verify contract and persistence, not actual model quality",
+    "Local browser storage and service cache are synthetic, no deployed Stage receipt",
+    "Physical device acceptance and exact remote CI remain open"
+  ]
+}
