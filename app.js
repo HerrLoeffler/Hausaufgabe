@@ -75,6 +75,7 @@ import {canonicalDecisionState,canonicalJson,decisionQuestionSnapshot} from './w
 import {questionSnapshot} from './wilma-review-source.mjs';
 import {createWilmaReviewClient} from './wilma-review-client.mjs';
 import {reviewTypes,reviewTask,extendedReference} from './wilma-task-contract.mjs';
+import {loadReviewContexts,reviewQuestionsFor,stripReviewContext} from './wilma-review-context.mjs';
 import {installWilmaAnswerReview,reviewItem} from './wilma-answer-review.mjs';
 import {writeWholeTeacherReview} from './teacher-review-write.mjs';
 import {createWilmaAutoReview,wilmaAutomaticPaidPolicy,installWilmaReceiptRefresh,wilmaHasActiveInput} from './wilma-auto-review.mjs';
@@ -8075,7 +8076,7 @@ function readStudentAnswer(q) {
 function evaluateAnswer(q, given) {
   const max = round1(Number(q.points) || 0);
   if (q.type === "text") {
-    if (!normalize(given)) return { awarded: 0, max, needsReview: false, correct: false };
+    if (!normalize(given)) return { awarded: 0, max, needsReview: true, correct: false };
     const ok = (q.acceptedAnswers || []).map(normalize).includes(normalize(given));
     return { awarded: ok ? max : 0, max, needsReview: true, correct: ok ? true : null };
   }
@@ -8411,8 +8412,10 @@ async function openResults(code) {
     state.resultQuestions = qSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
     const sSnap = await getDocs(collection(db, "quizzes", code, "submissions"));
     state.submissions = sSnap.docs
-      .map((d) => ({ id: d.id, ...d.data() }))
+      .map((d) => stripReviewContext({ id: d.id, ...d.data() }))
       .sort((a, b) => toMillis(b.submittedAt || b.submittedAtLocal) - toMillis(a.submittedAt || a.submittedAtLocal));
+    state.resultQuestionSource=state.resultQuestions;
+    if(!await refreshWilmaOriginalContexts())return;
     $("resultsHeading").textContent = quiz.title;
     const timeMeta = Number(quiz.timeLimitMinutes) > 0 ? ` · Zeitlimit: ${Number(quiz.timeLimitMinutes)} Min.` : "";
     $("resultsMeta").textContent = `${state.submissions.length} Abgaben · ${quiz.totalPoints || 0} Punkte maximal · Notenschlüssel: ${getQuizScale(quiz).name || "Standard"}${timeMeta}`;
@@ -8426,6 +8429,12 @@ async function openResults(code) {
   }
 }
 
+async function refreshWilmaOriginalContexts(){
+ const code=state.currentResultsQuiz?.id,actor=state.user?.uid,epoch=wilmaReviewGeneration;if(!code)return false;
+ const isCurrent=()=>state.user?.uid===actor&&state.currentResultsQuiz?.id===code&&wilmaReviewGeneration===epoch;
+ if(!state.submissions.some(s=>s.teacherReviewSnapshotVersion===1))return true;
+ try{const resolved=await loadReviewContexts(state.resultQuestionSource||state.resultQuestions,state.submissions,{quizId:code,request:requestWilma,isCurrent});if(!isCurrent())return false;state.resultQuestions=resolved.questions;state.submissions=resolved.submissions;return true;}catch{return false;}
+}
 function submissionGrade(s) {
   const scoring = teacherGradingSummary(s);
   const savedGrade = s.grade !== null && s.grade !== "" ? Number(s.grade) : NaN;
@@ -8452,7 +8461,7 @@ async function saveWilmaDecision({questionId,submissionId,decision,restore,expec
   const key=uid+':'+quiz.id+':'+submissionId,last=wilmaSavedOperations.get(key);
   const selected=restore?last?.questionId:questionId;
   if(!selected||restore&&!last)throw new Error("Rückgängig-Beleg fehlt. Bitte Ergebnisse aktualisieren.");
-  const receipt=await persistWilmaDecision({quizId:quiz.id,submissionId,questionId:selected,questions:state.resultQuestions,expected,decision:restore?undefined:decision,undoOperationId:restore?last.operationId:undefined});
+  const receipt=await persistWilmaDecision({quizId:quiz.id,submissionId,questionId:selected,questions:reviewQuestionsFor(expected,state.resultQuestionSource||state.resultQuestions),expected,decision:restore?undefined:decision,undoOperationId:restore?last.operationId:undefined});
   if(authStateGeneration!==generation||state.user?.uid!==uid||state.currentResultsQuiz?.id!==quiz.id)return;
   wilmaSavedOperations.set(key,receipt);
   state.submissions=state.submissions.map(s=>s.id===submissionId?{...s,...receipt.patch}:s);
@@ -8462,19 +8471,22 @@ async function saveWilmaDecision({questionId,submissionId,decision,restore,expec
 async function analyzeWilmaQuestion(questionId,criteria="",onlySubmissionId=null,allowPaid=true,mustRemainVisible=false,recoveryOptions={}){
   const quiz=state.currentResultsQuiz,uid=state.user?.uid,generation=authStateGeneration,reviewGeneration=wilmaReviewGeneration,question=state.resultQuestions.find(q=>q.id===questionId);
   if(!quiz||!question||quiz.ownerId!==uid||guestTourRepo)throw new Error("Nur eigene Tests sind zugelassen.");
-  const questionVersion=questionSnapshot(question);
+
   const candidates=state.submissions.filter(s=>{const item=reviewItem(question,s,parseGaps);return (!onlySubmissionId||s.id===onlySubmissionId)&&item.requiresReview&&!item.confirmed&&!item.technical;});
   if(!candidates.length){toast("Keine offenen Antworten für Wilma.");return;}
+  const groups=new Map();for(const sub of candidates){const original=reviewItem(question,sub,parseGaps).question,key=questionSnapshot(original);if(!groups.has(key))groups.set(key,{question:original,submissions:[]});groups.get(key).submissions.push(sub);}
+  for(const group of groups.values()){const question=group.question,questionVersion=questionSnapshot(question),candidates=group.submissions;
   for(let offset=0;offset<candidates.length;offset+=10){
     if(mustRemainVisible&&!wilmaAutomaticPreview()||wilmaReviewGeneration!==reviewGeneration||authStateGeneration!==generation||state.user?.uid!==uid||state.currentResultsQuiz?.id!==quiz.id)throw Object.assign(new Error("Konto oder Test wurde gewechselt."),{code:"wilma-context-changed"});
     const batch=candidates.slice(offset,offset+10),expectedAnswers=Object.fromEntries(batch.map(s=>[s.id,s.answers?.[questionId]??""]));
     const receipt=await reviewWithWilma({quizId:quiz.id,questionId,expectedQuestion:questionVersion,maxPoints:Number(question.points),answerIds:batch.map(s=>s.id),expectedAnswers,criteria,allowPaid,...(recoveryOptions.retry===true?{retry:true,expectedFailureAt:recoveryOptions.expectedFailureAt}:{})});
-    if(mustRemainVisible&&!wilmaAutomaticPreview()||wilmaReviewGeneration!==reviewGeneration||authStateGeneration!==generation||state.user?.uid!==uid||state.currentResultsQuiz?.id!==quiz.id||questionSnapshot(state.resultQuestions.find(q=>q.id===questionId)||{})!==questionVersion)throw Object.assign(new Error("Test oder Aufgabe wurde gewechselt; Vorschläge nicht übernommen."),{code:"wilma-context-changed"});
+    if(mustRemainVisible&&!wilmaAutomaticPreview()||wilmaReviewGeneration!==reviewGeneration||authStateGeneration!==generation||state.user?.uid!==uid||state.currentResultsQuiz?.id!==quiz.id||batch.some(sub=>questionSnapshot(reviewItem(state.resultQuestions.find(q=>q.id===questionId)||{},state.submissions.find(s=>s.id===sub.id)||{},parseGaps).question)!==questionVersion))throw Object.assign(new Error("Test oder Aufgabe wurde gewechselt; Vorschläge nicht übernommen."),{code:"wilma-context-changed"});
     for(const proposal of receipt.answers){
       const current=state.submissions.find(s=>s.id===proposal.id);
       if(!current||JSON.stringify(current.answers?.[questionId]??"")!==JSON.stringify(expectedAnswers[proposal.id])||current.grading?.[questionId]?.reviewState==='confirmed')continue;
       state.submissions=state.submissions.map(s=>s.id===proposal.id?{...s,grading:{...s.grading,[questionId]:{...s.grading?.[questionId],reviewSuggestion:{...proposal,source:'wilma-ai',requestId:receipt.requestId,cached:receipt.cached===true,...(receipt.persistence==='volatile'?{persistence:'volatile',warning:receipt.warning}:{})}}}}:s);
     }
+  }
   }
   if(!recoveryOptions.savedOnly||!wilmaHasActiveInput(document))renderResultsTable();
   if(!recoveryOptions.savedOnly)toast("Wilma geprüft. Auffällige Antworten zuerst.");
@@ -8496,7 +8508,7 @@ wilmaAnswerReview=installWilmaAnswerReview({document,
   getContext:wilmaReviewContext,
   onOpen:()=>{const ctx=wilmaReviewContext();if(!['hausaufgabe-staging','gradecrew-staging-2026'].includes(firebaseConfig.projectId)||!ctx.actor||!ctx.quiz)return;wilmaReviewOpenConsent.add(ctx.actor+':'+ctx.quiz.id);wilmaAnswerReview.refresh();void wilmaAutoReview.run();},
   getPreparation:(qid,sid)=>wilmaPreparation.get(qid+':'+sid),isPreparing:()=>wilmaAutoReview.isRunning(),isAutomaticPreview:()=>wilmaAutomaticPreview(),
-  recoverQuestion:payload=>wilmaAutoReview.recover(payload),retryAnswer:payload=>wilmaAutoReview.retry(payload),resumeAnswer:payload=>wilmaAutoReview.resume(payload),
+  recoverQuestion:async payload=>{if(state.submissions.some(s=>s.reviewContextUnavailable)){if(!await refreshWilmaOriginalContexts())return;renderResultsTable();}return wilmaAutoReview.recover(payload);},retryAnswer:payload=>wilmaAutoReview.retry(payload),resumeAnswer:payload=>wilmaAutoReview.resume(payload),
   parseGaps,answerDisplay,correctDisplay,saveDecision:saveWilmaDecision,
   openSubmission:id=>{wilmaAnswerReview.collapse();openReview(id);},beforeOpen:confirmDiscardInlineReview,notify:toast,analyzeQuestion:analyzeWilmaQuestion
 });
@@ -8591,15 +8603,17 @@ function openReview(id) {
   if(wilmaAnswerReview?.isBusy()){toast("Bitte den laufenden Wilma-Vorgang abwarten.");return;}
   const s = state.submissions.find((x) => x.id === id);
   if (!s) return;
+  if(Array.isArray(s.reviewQuestions)&&s.reviewQuestions.some(original=>{const current=(state.resultQuestionSource||state.resultQuestions).find(q=>q.id===original.id);return !current||questionSnapshot(current)!==questionSnapshot(original);})){wilmaAnswerReview?.openForQuestion(s.reviewQuestions[0].id);toast('Diese Abgabe gehört zu einer früheren Aufgabenfassung. Bewerte sie direkt in Wilma.');return;}
+
   const panel = $("reviewPanel");
   const returnFocus = document.activeElement;
   placeInlineReview(id);
-  panel.wilmaReviewScope={uid:state.user?.uid,quizId:state.currentResultsQuiz?.id,submissionId:id,state:canonicalDecisionState(s),quizUpdatedAt:canonicalJson(state.currentResultsQuiz?.updatedAt??null),questions:state.resultQuestions.map(q=>({id:q.id,version:decisionQuestionSnapshot(q)}))};
+  panel.wilmaReviewScope={uid:state.user?.uid,quizId:state.currentResultsQuiz?.id,submissionId:id,state:canonicalDecisionState(s),quizUpdatedAt:canonicalJson(state.currentResultsQuiz?.updatedAt??null),questions:reviewQuestionsFor(s,state.resultQuestionSource||state.resultQuestions).map(q=>({id:q.id,version:decisionQuestionSnapshot(q)}))};
   panel.classList.remove("hidden");
   panel.setAttribute("aria-labelledby", "reviewHeading");
   panel.innerHTML = `<div class="reviewHeader"><div><span class="eyebrow">Manuelle Bewertung</span><h2 id="reviewHeading" tabindex="-1">${escapeHtml(teacherResultName(s).label)}</h2><p>${escapeHtml(fmtDate(s.submittedAt || s.submittedAtLocal))}</p></div><button id="closeReview" class="button ghost">Schließen</button></div><div id="reviewQuestions"></div><div class="reviewHeader"><strong id="reviewTotal"></strong><button id="saveReview" class="button primary">Bewertung speichern</button></div>`;
   const root = $("reviewQuestions");
-  state.resultQuestions.forEach((q, i) => {
+  reviewQuestionsFor(s,state.resultQuestionSource||state.resultQuestions).forEach((q, i) => {
     const g = s.grading?.[q.id] || { awardedPoints: 0, maxPoints: Number(q.points) || 0 };
     const div = document.createElement("div");
     div.className = "reviewQuestion";
@@ -8639,11 +8653,11 @@ function openReview(id) {
 
   const recompute = () => {
     const pts = Array.from(panel.querySelectorAll(".manualPoints")).reduce((sum, x) => {
-      const q = state.resultQuestions.find((item) => item.id === x.dataset.qid);
+      const q = reviewQuestionsFor(s,state.resultQuestionSource||state.resultQuestions).find((item) => item.id === x.dataset.qid);
       const max = Number(q?.points || 0);
       return sum + Math.max(0, Math.min(max, round1(Number(x.value) || 0)));
     }, 0);
-    const max = state.resultQuestions.reduce((sum, q) => sum + Number(q.points || 0), 0);
+    const max = reviewQuestionsFor(s,state.resultQuestionSource||state.resultQuestions).reduce((sum, q) => sum + Number(q.points || 0), 0);
     const pc = max ? Math.round((pts / max) * 100) : 0;
     const scale = s.gradeScaleSnapshot?.thresholds?.length === 6 ? s.gradeScaleSnapshot : getQuizScale(state.currentResultsQuiz);
     $("reviewTotal").textContent = `${round1(pts)}/${round1(max)} Punkte · ${pc}% · Note ${gradeFromPercent(pc, scale)}`;
@@ -8651,7 +8665,7 @@ function openReview(id) {
   panel.querySelectorAll(".manualPoints").forEach((x) => {
     x.addEventListener("input", recompute);
     x.addEventListener("change", () => {
-      const q = state.resultQuestions.find((item) => item.id === x.dataset.qid);
+      const q = reviewQuestionsFor(s,state.resultQuestionSource||state.resultQuestions).find((item) => item.id === x.dataset.qid);
       const max = round1(Number(q?.points || 0));
       x.value = Math.max(0, Math.min(max, round1(Number(x.value) || 0)));
       recompute();
@@ -8659,8 +8673,8 @@ function openReview(id) {
   });
   recompute();
   panel.wilmaReviewScope.points=Array.from(panel.querySelectorAll('.manualPoints')).map(x=>x.value);
-  const openCount=state.resultQuestions.filter(q=>reviewItem(q,s,parseGaps).requiresReview).length;
-  if(openCount&&!guestTourRepo){const notice=document.createElement('div');notice.className='wilmaSheetNotice';notice.textContent=openCount+' Antworten offen';const link=document.createElement('button');link.type='button';link.className='button secondary';link.textContent='Zur Wilma-Prüfliste';link.addEventListener('click',()=>wilmaAnswerReview.openForQuestion(state.resultQuestions.find(q=>reviewItem(q,s,parseGaps).requiresReview)?.id));notice.append(link);panel.querySelector('.reviewHeader').after(notice);}
+  const openCount=reviewQuestionsFor(s,state.resultQuestionSource||state.resultQuestions).filter(q=>reviewItem(q,s,parseGaps).requiresReview).length;
+  if(openCount&&!guestTourRepo){const notice=document.createElement('div');notice.className='wilmaSheetNotice';notice.textContent=openCount+' Antworten offen';const link=document.createElement('button');link.type='button';link.className='button secondary';link.textContent='Zur Wilma-Prüfliste';link.addEventListener('click',()=>wilmaAnswerReview.openForQuestion(reviewQuestionsFor(s,state.resultQuestionSource||state.resultQuestions).find(q=>reviewItem(q,s,parseGaps).requiresReview)?.id));notice.append(link);panel.querySelector('.reviewHeader').after(notice);}
   $("closeReview").addEventListener("click", () => {
     resetInlineReview();
     const target = returnFocus?.isConnected && !returnFocus.closest(".hidden") && returnFocus !== document.body ? returnFocus : $("resultsHeading");
@@ -8681,7 +8695,7 @@ async function saveReview(submissionId) {
   let total = 0;
   let max = 0;
   panel.querySelectorAll(".manualPoints").forEach((inp) => {
-    const q = state.resultQuestions.find((x) => x.id === inp.dataset.qid);
+    const q = reviewQuestionsFor(submission,state.resultQuestionSource||state.resultQuestions).find((x) => x.id === inp.dataset.qid);
     const qMax = Number(q?.points || 0);
     const awarded = Math.max(0, Math.min(qMax, round1(Number(inp.value) || 0)));
     grading[inp.dataset.qid] = {
@@ -8721,7 +8735,7 @@ async function saveReview(submissionId) {
     }});
     toast("Bewertung gespeichert.");
     if(typeof app!=="undefined"&&["hausaufgabe-staging","gradecrew-staging-2026"].includes(app.options?.projectId)){
-      try{await requestWilma({action:'learn',quizId:panel.wilmaReviewScope.quizId,submissionId,expectedQuestionStates:Object.fromEntries(state.resultQuestions.filter(q=>reviewTypes.includes(q.type)).map(q=>[q.id,questionSnapshot(q)])),expectedAnswers:submission.answers||{}});}
+      try{await requestWilma({action:'learn',quizId:panel.wilmaReviewScope.quizId,submissionId,expectedQuestionStates:Object.fromEntries(reviewQuestionsFor(submission,state.resultQuestionSource||state.resultQuestions).filter(q=>reviewTypes.includes(q.type)).map(q=>[q.id,questionSnapshot(q)])),expectedAnswers:submission.answers||{}});}
       catch{toast("Bewertung gespeichert. Fundus konnte noch nicht aktualisiert werden.","error");}
     }
     await openResults(state.currentResultsQuiz.id);

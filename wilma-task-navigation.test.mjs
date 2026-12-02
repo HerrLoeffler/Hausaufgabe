@@ -28,7 +28,7 @@ test('teacher completion follows every answer, proposals and deferred responses 
 });
 test('preparation failures and running requests are distinct from missing analysis and never green',t=>{
  const f=fixture(t),el=f.ui.element;
- for(const [phase,label] of [['queued','Warteschlange'],['running','läuft'],['waiting','Warte'],['error','fehlgeschlagen'],['blocked','pausiert']]){
+ for(const [phase,label] of [['queued','Warteschlange'],['running','läuft'],['waiting','Warte'],['error','unterbrochen'],['blocked','pausiert']]){
   f.preparations.set('q2:A',{phase,message:'Fiktiver Detailhinweis',reasonCode:'internal',retryAllowed:false});f.ui.refresh();
   assert.match(el.querySelector('tr[data-submission=A]').textContent,new RegExp(label,'i'));assert.doesNotMatch(el.querySelector('tr[data-submission=A]').textContent,/Fiktiver Detailhinweis/);if(['error','blocked'].includes(phase))assert.equal(el.querySelector('tr[data-submission=A] .wilmaProblem').dataset.phase,phase);
   assert.notEqual(el.querySelector('[data-question=q2]').dataset.state,'complete');
@@ -70,12 +70,12 @@ test('native overview disclosure keeps keyboard focus through a background updat
 });
 test('deferred answers still name a failed KI request rather than hiding its category',t=>{
  const f=fixture(t);f.ctx.submissions[0].grading.q2.reviewState='deferred';f.preparations.set('q2:A',{phase:'error',message:'Fiktiver Fehler',retryAllowed:false});f.ui.refresh();
- assert.match(f.ui.element.querySelector('tr[data-submission=A] .wilmaProblem').textContent,/fehlgeschlagen/);
+ assert.match(f.ui.element.querySelector('tr[data-submission=A] .wilmaProblem').textContent,/unterbrochen/);
  assert.match(f.ui.element.querySelector('tr[data-submission=A]').textContent,/Zurückgestellt/);
 });
 test('teacher rows show one short problem without duplicated provider/cache diagnostics',t=>{
  const f=fixture(t),el=f.ui.element;f.preparations.set('q2:A',{phase:'error',reasonCode:'unknown',message:'Erste KI-Prüfung fehlgeschlagen (unknown). Kein passender Fundus verfügbar; deshalb bleibt die Antwort offen.',retryAllowed:false});f.ui.refresh();
- const row=el.querySelector('tr[data-submission=A]');assert.equal(row.querySelectorAll('.wilmaProblem').length,1);assert.doesNotMatch(row.textContent,/unknown|Fundus verfügbar|Erste KI-Prüfung/);assert.match(row.textContent,/manuell bewerten/i);assert.equal(row.querySelectorAll('.wilmaPreparation,.wilmaCritical').length,0);assert.equal(f.writes,0);
+ const row=el.querySelector('tr[data-submission=A]');assert.equal(row.querySelectorAll('.wilmaProblem').length,1);assert.doesNotMatch(row.textContent,/unknown|Fundus verfügbar|Erste KI-Prüfung/);assert.match(row.textContent,/Status aktualisieren/i);assert.equal(row.querySelectorAll('.wilmaPreparation,.wilmaCritical').length,0);assert.equal(f.writes,0);
 });
 test('answer filter is a labelled open/all choice and retains completed answers without a dropdown',t=>{
  const f=fixture(t),el=f.ui.element;assert.equal(el.querySelector('select[data-wilma=filter]'),null);assert.equal(el.querySelector('[data-wilma=answers-open]').getAttribute('aria-pressed'),'true');

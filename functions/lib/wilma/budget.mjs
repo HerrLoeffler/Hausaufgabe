@@ -11,7 +11,7 @@ export function monthKey(now){return new Intl.DateTimeFormat('en-CA',{timeZone:'
 const integer=v=>Number.isSafeInteger(v)&&v>=0;
 export function quoteReview(task,model,now){
  if(model!==MODEL||!Number.isFinite(now)||now<Date.parse('2026-10-29')||now>=Date.parse('2027-01-27'))throw Error('Wilma-Kostentarif muss geprüft werden. Manuell bewerten.');
- const inputBound=Buffer.byteLength(JSON.stringify(task))+overhead;
+ const inputBound=Buffer.byteLength(JSON.stringify(task))+overhead+(task.mediaContext?.image?8192:0);
  if(inputBound>200000)throw Error('Wilma-Anfrage zu groß für die Kostenfreigabe.');
  return {version:PRICING_VERSION,month:monthKey(now),inputBound,outputBound:4500,maxMicros:inputBound+4500*6};
 }

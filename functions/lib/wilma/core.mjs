@@ -1,7 +1,7 @@
 import {reviewTypes,reviewTask,reviewTypeFields} from './task-contract.mjs';
 import {createHash} from 'node:crypto';
 import {validateWilmaReceipt} from './receipt.mjs';
-import {questionSnapshot,requiresOriginalMedia} from './source.mjs';
+import {questionSnapshot,requiresOriginalMedia,reviewMediaContext} from './source.mjs';
 import {reviewDetails,safeRequestId} from './failure.mjs';
 const digest=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const norm=value=>String(value??'').normalize('NFKC').trim().toLocaleLowerCase('de-DE').replace(/\s+/g,' ');
@@ -11,7 +11,7 @@ function validOrdering(q,answer){return Array.isArray(q.items)&&q.items.length>=
 export class ReviewError extends Error{constructor(code,message,details){super(message);this.httpStatus=code;if(details)this.details=details;}}
 function fail(code,message,details){throw new ReviewError(code,message,details);}
 function id(value){if(typeof value!=='string'||! /^[A-Za-z0-9_-]{1,100}$/.test(value))fail(400,'Ungültige Testkennung.');return value;}
-export function createReviewService({projectId,loadQuiz,loadQuestion,loadSubmission,reserve,finish,provider,readCache=async()=>null,readFundus=async()=>null,assertResultAccess=async()=>{},allowCustomCriteria=true}){
+export function createReviewService({projectId,loadQuiz,loadQuestion,loadSubmission,reserve,finish,provider,readCache=async()=>null,readFundus=async()=>null,assertResultAccess=async()=>{},allowCustomCriteria=true,prepareMedia=async q=>reviewMediaContext(q)}){
  if(!['gradecrew-staging-2026','hausaufgabe-staging'].includes(projectId))throw new Error('Wilma ist für dieses Cloudprojekt nicht zugelassen.');
  const memory=new Map();
  return async({uid,data})=>{
@@ -23,7 +23,7 @@ export function createReviewService({projectId,loadQuiz,loadQuestion,loadSubmiss
   const quiz=await loadQuiz(quizId);
   if(!quiz||quiz.ownerId!==uid)fail(403,'Nur eigene Tests sind zugelassen.');
   if(quiz.isDeleted||quiz.rightsHold)fail(403,'Dieser Test ist nicht verfügbar.');
-  const q=await loadQuestion(quizId,questionId);
+  const q=await loadQuestion(quizId,questionId,ids[0]);
   if(!q||!reviewTypes.includes(q.type)||typeof q.text!=='string'||q.text.length>6000)fail(400,'Diese Aufgabe wird in der Vorschau nicht unterstützt.');
   const snapshot=questionSnapshot(q);
   if(typeof data.expectedQuestion!=='string'||data.expectedQuestion!==snapshot)fail(409,'Die Aufgabenfassung wurde geändert. Bitte Ergebnisse aktualisieren.');
@@ -38,6 +38,8 @@ export function createReviewService({projectId,loadQuiz,loadQuestion,loadSubmiss
   for(const [index,sid] of ids.entries()){
    const sub=await loadSubmission(quizId,sid);
    if(!sub)fail(409,'Eine Abgabe ist nicht mehr verfügbar.');
+   const original=await loadQuestion(quizId,questionId,sid);
+   if(!original||questionSnapshot(original)!==snapshot)fail(409,'Antworten gehören zu unterschiedlichen Aufgabenfassungen. Bitte getrennt prüfen.');
    const rawAnswer=sub.answers?.[questionId];
    const contract=reviewTask(q,rawAnswer);
    const answer=rawAnswer??'';
@@ -59,7 +61,6 @@ export function createReviewService({projectId,loadQuiz,loadQuestion,loadSubmiss
    if(learned){direct.push({...learned,id:sid});continue;}
    if(!['text','gapfill','ordering'].includes(q.type)&&contract.proposal){direct.push({id:sid,...contract.proposal});continue;}
    if(q.type==='text'&&Array.isArray(q.acceptedAnswers)&&q.acceptedAnswers.some(value=>norm(value)===norm(answer))){direct.push({id:sid,points:maximum,status:'clear',origin:'accepted-rule',reason:'Entspricht der hinterlegten Lösung · bitte bestätigen.'});continue;}
-   if(requiresOriginalMedia(q)){direct.push({id:sid,points:null,status:'ungradable',reason:'Originalmaterial für die fachliche Prüfung fehlt. Keine automatische Punkteannahme.'});continue;}
    records.push({id:'a'+index,sourceId:sid,answer});
   }
   const task={task:q.text,maximum,rubric:q.type==='gapfill'?{criteria:rubric,acceptedGaps:accepted}:rubric,answers:records.map(({id,answer})=>({id,answer}))};
@@ -77,9 +78,11 @@ export function createReviewService({projectId,loadQuiz,loadQuestion,loadSubmiss
    try{validateCached(cached);}catch{fail(409,'Gespeicherter Vorschlag ist nicht sicher zugeordnet. Bitte selbst prüfen.',reviewDetails('receipt_invalid'));}
    return freshDirect(cached);
   }
+  const mediaContext=await prepareMedia(q);
+  if(mediaContext.missingReason)return {answers:[...direct,...records.map(r=>({id:r.sourceId,points:null,status:'ungradable',reason:mediaContext.missingReason}))],revision,questionSnapshot:snapshot,source:'wilma-ai',requestId:null};
   // Fingerprint uses the established task above; provider rubric contains criteria only.
   const criteria=data.criteria?.trim()?data.criteria:q.reviewCriteria||[];
-  const providerTask={...task,...(!['text','gapfill','ordering'].includes(q.type)?{taskContext:Object.fromEntries(Object.entries(q).filter(([k])=>['type','text','points','reviewCriteria','acceptedAnswers',...(reviewTypeFields[q.type]||[])].includes(k)))}:{}),...(q.type==='ordering'?{ordering:{items:q.items.map((text,index)=>({index,text})),referenceOrders:orderingReferences(q),policy:'Use the original item indices including repeated tokens. Judge the explicit task: a required target order is binding; otherwise consider grammatically valid alternatives. Do not invent partial-credit rules.'},answers:records.map(({id,answer})=>({id,answer,orderedItems:answer.map(index=>({index:Number(index),text:q.items[Number(index)]}))}))}:{}),rubric:criteria,criteria,referenceAnswers:q.acceptedAnswers||[],...(q.type==='gapfill'?{referenceGaps:accepted}:{}),answerPolicy:'Reference answers are examples unless task or criteria explicitly require one fixed answer. Assess meaning and all submitted parts; do not invent missing context.'};
+  const providerTask={...task,...(mediaContext.image||mediaContext.transcript?{mediaContext}:{}),...(!['text','gapfill','ordering'].includes(q.type)?{taskContext:Object.fromEntries(Object.entries(q).filter(([k])=>['type','text','points','reviewCriteria','acceptedAnswers',...(reviewTypeFields[q.type]||[])].includes(k)))}:{}),...(q.type==='ordering'?{ordering:{items:q.items.map((text,index)=>({index,text})),referenceOrders:orderingReferences(q),policy:'Use the original item indices including repeated tokens. Judge the explicit task: a required target order is binding; otherwise consider grammatically valid alternatives. Do not invent partial-credit rules.'},answers:records.map(({id,answer})=>({id,answer,orderedItems:answer.map(index=>({index:Number(index),text:q.items[Number(index)]}))}))}:{}),rubric:criteria,criteria,referenceAnswers:q.acceptedAnswers||[],...(q.type==='gapfill'?{referenceGaps:accepted}:{}),answerPolicy:'Reference answers are examples unless task or criteria explicitly require one fixed answer. Assess meaning and all submitted parts; do not invent missing context.'};
   await reserve(fingerprint,providerTask);
   let result,receipt,stage='provider';
   try{

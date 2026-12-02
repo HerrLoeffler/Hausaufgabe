@@ -29,10 +29,10 @@ export function reviewItem(question, submission, parseGaps) {
   }
   const unknown = question.type === 'gapfill' && (!parts.length || parts.some(part => !part.known && !part.empty));
   const knownText=question.type==='text'&&!!normalize(answer)&&(question.acceptedAnswers||[]).map(normalize).includes(normalize(answer));
-  const acceptedByRule=validScore&&!explicitlyOpen&&(!taskContract.teacherReviewRequired||grading.needsReview===false)&&(grading.correct===true||knownText||parts.length>0&&parts.every(part=>part.known))&&Number(grading.autoPoints)===max&&Number(rawPoints)===max;
+  const acceptedByRule=validScore&&!explicitlyOpen&&(!taskContract.teacherReviewRequired||submission.teacherReviewSnapshotVersion!==1&&grading.needsReview===false)&&(grading.correct===true||knownText||parts.length>0&&parts.every(part=>part.known))&&Number(grading.autoPoints)===max&&Number(rawPoints)===max;
   const emptyText=question.type==='text'&&!normalize(answer);
-  const emptyRule=false;
-  const semanticPending=!confirmed&&!acceptedByRule&&!technical&&(taskContract.teacherReviewRequired||question.type==='ordering'&&question.manualReview===true||unknown||grading.needsReview!==false||explicitlyOpen||!validScore);
+  const emptyRule=emptyText&&submission.teacherReviewSnapshotVersion!==1&&validScore&&Number(rawPoints)===0&&grading.needsReview===false;
+  const semanticPending=!confirmed&&!acceptedByRule&&!emptyRule&&!technical&&(taskContract.teacherReviewRequired||question.type==='ordering'&&question.manualReview===true||unknown||grading.needsReview!==false||explicitlyOpen||!validScore);
   const decided=confirmed||grading.needsReview===false||acceptedByRule||emptyRule;
   const requiresReview=technical||explicitlyOpen||!validScore||(!confirmed&&(!decided||semanticPending));
   const proposal = grading.reviewSuggestion || (semanticPending&&taskContract.proposal?{...taskContract.proposal,source:'wilma-rule'}:null);

@@ -2,7 +2,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {readFileSync}=require('node:fs');
 const {JSDOM}=require('jsdom');
-let typed;test.before(async()=>{typed=await import('../../wilma-task-contract.mjs');});
+let typed,reviewContext;test.before(async()=>{typed=await import('../../wilma-task-contract.mjs');reviewContext=await import('../../wilma-review-context.mjs');});
 const source=f=>readFileSync(__dirname+'/../../'+f,'utf8');
 const app=source('app.js');
 test('manual point labels stay accessible but consume no visible line',t=>{const w=setup(t);w.openReview('s1');const label=w.document.querySelector('label[for="review-points-0"]');assert.ok(label);assert.equal(label.getAttribute('class'),'visuallyHidden');assert.equal(label.control,w.document.querySelector('.manualPoints'));assert.match(label.textContent,/Punkte für Aufgabe 1/);});
@@ -11,7 +11,7 @@ function setup(t){
  const dom=new JSDOM('<style>'+source('styles.css')+source('review-mode.css')+'</style><h1 id="resultsHeading">Test</h1><div id="resultsTableWrap"></div><div id="reviewPanel" class="card reviewPanel hidden"></div><aside data-review-panel class="reviewPanel">Seite überarbeiten</aside>',{url:'https://example.test',runScripts:'outside-only',pretendToBeVisual:true});t.after(()=>dom.window.close());const w=dom.window;
  w.$=id=>w.document.getElementById(id);w.escapeHtml=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');w.round1=v=>Math.round(v*10)/10;w.fmtDate=()=>'';w.formatDuration=()=>'';w.submissionGrade=()=>'-';w.answerDisplay=(q,a)=>a||'';w.correctDisplay=()=>'';w.getQuestionImageSrc=()=>'';w.getQuizScale=()=>({thresholds:[91,77,57,39,25,0]});w.gradeFromPercent=()=>2;w.scrollBehavior=()=>'auto';w.HTMLElement.prototype.scrollIntoView=function(){};w.crewTour=null;w.guestTourRepo=null;w.wilmaAnswerReview=null;w.wilmaAutoReview=null;w.parseGaps=()=>[];
  w.eval(source('wilma-decision-state.mjs').replace(/^export /gm,'')+';Object.assign(window,{canonicalDecisionState,canonicalJson,decisionQuestionSnapshot});');
- w.reviewTask=typed.reviewTask;w.reviewTypes=typed.reviewTypes;
+ w.reviewQuestionsFor=reviewContext.reviewQuestionsFor;w.reviewTask=typed.reviewTask;w.reviewTypes=typed.reviewTypes;
  w.eval(source('wilma-answer-review.mjs').replace(/^import[^\n]+\n/gm,'').split('export function installWilmaAnswerReview')[0].replace(/^export /gm,'')+';Object.assign(window,{reviewItem});');
  w.eval(source('teacher-review-write.mjs').replace(/^import[^\n]+\n/,'').replace(/^export /gm,''));
  w.runTransaction=async(db,fn)=>fn({get:async ref=>({exists:()=>true,data:()=>ref.includes('submissions')?w.state.submissions.find(s=>s.id===ref.at(-1)):ref.includes('questions')?w.state.resultQuestions.find(q=>q.id===ref.at(-1)):w.state.currentResultsQuiz}),update:(ref,patch)=>w.updateDoc(ref,patch)});
@@ -74,7 +74,7 @@ test('Sortieren ist im normalen Ergebnisweg gebunden und schützt ungespeicherte
  assert.equal(JSON.parse(before)[0].totalPoints,w.state.submissions[0].totalPoints);
 });
 test('Statistik erklärt vorläufige Punkte und getrennte Nenner im normalen Ergebnisweg',t=>{
- const w=setup(t);const s=w.state.submissions[0];Object.assign(s,{totalPoints:3,percent:100,elapsedSeconds:60,grading:{q1:{awardedPoints:3,maxPoints:3,needsReview:false,correct:true}}});w.renderResultsTable();
+ const w=setup(t);const s=w.state.submissions[0];Object.assign(s,{status:'graded',reviewedAt:1,reviewedBy:'owner',totalPoints:3,percent:100,elapsedSeconds:60,grading:{q1:{awardedPoints:3,maxPoints:3,needsReview:false,correct:true}}});w.renderResultsTable();
  assert.match(w.document.querySelector('#resultsAveragesHint').textContent,/1 fertig bewerteten Abgaben/);
  assert.match(w.document.querySelector('.resultTable tfoot').textContent,/1 offen/);
  assert.equal(w.document.querySelector('.resultTable tfoot td').textContent,'3');

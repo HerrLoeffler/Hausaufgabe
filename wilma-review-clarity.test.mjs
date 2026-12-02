@@ -17,7 +17,7 @@ test('each gap pairs response with expected alternatives without inventing wrong
  const f=fixture(t),parts=f.ui.element.querySelectorAll('.wilmaGapComparison');assert.equal(parts.length,2);
  assert.match(parts[0].textContent,/Antwort[\s\S]*20 €[\s\S]*Erwartet[\s\S]*20 € oder 20 Euro/);
  assert.match(parts[0].textContent,/Stimmt überein/);assert.match(parts[1].textContent,/Abgleich offen/);assert.doesNotMatch(parts[1].textContent,/falsch/i);
- assert.match(f.ui.element.querySelector('.wilmaProblem').textContent,/fehlgeschlagen.*manuell bewerten/);assert.doesNotMatch(f.ui.element.textContent,/Antwortformat nicht unterstützt/);assert.equal(f.saved,0);assert.equal(f.s.grading.q.awardedPoints,0);assert.equal(f.ui.element.querySelector('[data-wilma="confirm"]').disabled,true);
+ assert.match(f.ui.element.querySelector('.wilmaProblem').textContent,/unterbrochen.*Status aktualisieren/);assert.doesNotMatch(f.ui.element.textContent,/Antwortformat nicht unterstützt/);assert.equal(f.saved,0);assert.equal(f.s.grading.q.awardedPoints,0);assert.equal(f.ui.element.querySelector('[data-wilma="confirm"]').disabled,true);
 });
 test('proposal points and reason are visible separately and remain unconfirmed',t=>{
  const f=fixture(t);f.s.grading.q.reviewSuggestion={source:'wilma-ai',points:1,status:'uncertain',reason:'Einheit der zweiten Lücke prüfen.',requestId:'fictional'};f.ui.refresh();
@@ -25,7 +25,7 @@ test('proposal points and reason are visible separately and remain unconfirmed',
 });
 test('empty and incomplete transfers differ from an unrecognised nonempty answer',t=>{
  const f=fixture(t);f.s.answers.q=['','100'];f.ui.refresh();assert.match(f.ui.element.querySelector('.wilmaGapComparison').textContent,/Leer[\s\S]*0 P\./);
- f.s.grading.q.reviewIssue='incomplete-transfer';f.ui.refresh();assert.match(f.ui.element.querySelector('.wilmaGapComparison').textContent,/Übertragung klären/);assert.equal(f.ui.element.querySelector('[data-wilma="confirm"]').disabled,true);
+ f.s.grading.q.reviewIssue='incomplete-transfer';f.ui.refresh();assert.match(f.ui.element.querySelector('.wilmaAnswerCell').textContent,/Keine sicher zugeordnete Antwort/);assert.equal(f.ui.element.querySelector('[data-wilma="confirm"]').disabled,true);
 });
 test('own validation failure survives refresh without contaminating another cache-miss row or permitting paid retry',async()=>{
  const q={id:'q',type:'text',text:'Begründe',points:2,reviewCriteria:['Begründung']};const ctx={actor:'fictional',quiz:{id:'fiction'},questions:[q],submissions:['a','b'].map(id=>({id,status:'review',answers:{q:id},grading:{q:{maxPoints:2,needsReview:true}}}))};const states=[],calls=[];

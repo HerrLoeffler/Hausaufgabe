@@ -1,5 +1,5 @@
 import {reviewTypes} from './wilma-task-contract.mjs';
-import {reviewItem} from './wilma-answer-review.mjs';
+import {reviewItem,contextOnlyProposal} from './wilma-answer-review.mjs';
 import {questionSnapshot} from './wilma-review-source.mjs';
 import {teacherResultSubmittedAt} from './teacher-grading-summary.mjs';
 
@@ -75,11 +75,11 @@ export function createWilmaAutoReview({getContext,parseGaps,analyzeAnswer,enable
   const retry=mode==='retry',resume=mode==='resume',savedOnly=mode==='saved',paid=retry||resume;
   if(running)return running;
   const ctx=getContext(),epoch=generation;if(!ctx.actor||!ctx.quiz||!enabled(ctx))return Promise.resolve();
-  const jobs=ctx.questions.filter(q=>q.id===questionId&&reviewTypes.includes(q.type)).flatMap(q=>ctx.submissions.filter(s=>!submissionId||s.id===submissionId).filter(s=>{const row=reviewItem(q,s,parseGaps);return row.requiresReview&&(!savedOnly||!row.proposal);}).map(s=>({q,s,key:identity(ctx,q,s)})));
+  const jobs=ctx.questions.filter(q=>q.id===questionId&&reviewTypes.includes(q.type)).flatMap(q=>ctx.submissions.filter(s=>!submissionId||s.id===submissionId).filter(s=>{const row=reviewItem(q,s,parseGaps);return row.requiresReview&&(!savedOnly||!row.proposal||contextOnlyProposal(row.proposal));}).map(s=>({q,s,key:identity(ctx,q,s)})));
   const operation=Promise.resolve().then(async()=>{for(const {q,s,key} of jobs){
    if(!enabled(getContext())||!same(epoch,ctx,q,s,key)||savedOnly&&!isEligible())break;
    const prior=states.get(key),reserved=reservedByActor.get(ctx.actor)||new Set();
-   if(resume&&(!submissionId||prior?.resumeAllowed!==true||s.grading?.[q.id]?.reviewSuggestion))continue;
+   if(resume&&(!submissionId||prior?.resumeAllowed!==true||s.grading?.[q.id]?.reviewSuggestion&&!contextOnlyProposal(s.grading[q.id].reviewSuggestion)))continue;
    if(resume&&!serverBudgeted&&!reserved.has(key)&&reserved.size+(retrySlotsByActor.get(ctx.actor)||0)>=maxRequests){publish(ctx,q,s,key,{phase:'blocked',reasonCode:'session_limit',message:'Testkontingent dieser Sitzung erreicht.',resumeAllowed:false});continue;}
    if(retry&&(!submissionId||prior?.retryAllowed!==true||prior.failedAt!==expectedFailureAt||!serverBudgeted&&reserved.size+(retrySlotsByActor.get(ctx.actor)||0)>=maxRequests))continue;
    if(retry){states.set(key,{...prior,retryAllowed:false});retrySlotsByActor.set(ctx.actor,(retrySlotsByActor.get(ctx.actor)||0)+1);}

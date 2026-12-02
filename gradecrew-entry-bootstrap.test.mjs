@@ -1,3 +1,5 @@
+import {reviewQuestionsFor,loadReviewContexts,stripReviewContext} from './wilma-review-context.mjs';
+import {reviewTypes,reviewTask,extendedReference} from './wilma-task-contract.mjs';
 import {createWilmaDecisionClient} from './wilma-decision-client.mjs';
 import {canonicalDecisionState,canonicalJson,decisionQuestionSnapshot} from './wilma-decision-state.mjs';
 import {questionSnapshot} from './wilma-review-source.mjs';
@@ -135,7 +137,7 @@ test('app bootstrap binds its real auth controls after public entry installation
     const announcementReads = [];
     const forbidden = () => { forbiddenCalls += 1; throw new Error('Guest tutorial reached a provider'); };
     const bindings = {
-      requestPublishReview, answerIsComplete, paintAnswerCompletion, ...teacherResults,createWilmaDecisionClient,canonicalDecisionState,canonicalJson,decisionQuestionSnapshot,questionSnapshot,createWilmaReviewClient,installWilmaAnswerReview,reviewItem,writeWholeTeacherReview,createWilmaAutoReview,wilmaAutomaticPaidPolicy,installWilmaReceiptRefresh,wilmaHasActiveInput,
+      reviewQuestionsFor,loadReviewContexts, stripReviewContext,reviewTypes,reviewTask,extendedReference,requestPublishReview, answerIsComplete, paintAnswerCompletion, ...teacherResults,createWilmaDecisionClient,canonicalDecisionState,canonicalJson,decisionQuestionSnapshot,questionSnapshot,createWilmaReviewClient,installWilmaAnswerReview,reviewItem,writeWholeTeacherReview,createWilmaAutoReview,wilmaAutomaticPaidPolicy,installWilmaReceiptRefresh,wilmaHasActiveInput,
       initializeApp: () => ({}), getAuth: () => ({}), getFirestore: () => ({}), createAiClient: () => new Proxy({}, { get: () => forbidden }), installReviewMode,
       firebaseSignIn: (...args) => { loginCalls.push(args); return Promise.resolve({ user: {} }); },
       createDiagnostics: () => ({ record: noop, setRelease: noop }), installDiagnostics: noop,

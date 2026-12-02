@@ -43,7 +43,7 @@ export function createDecisionService({projectId,transact,now=Date.now}){
    const current=await store.getSubmission(quizId,submissionId);
    if(!current)fail(404,'Abgabe nicht mehr vorhanden.');
    if(current.recoveryReviewRequired&&current.status!=='graded')fail(409,'Nachübertragung bitte in der vollständigen Abgabe prüfen.');
-   const questions=await store.getQuestions(quizId);
+   const questions=await store.getQuestions(quizId,submissionId);
    if(!Array.isArray(questions)||!questions.length||questions.length>100||new Set(questions.map(q=>q.id)).size!==questions.length)fail(409,'Aufgabenbestand unklar.');
    if(json(Object.fromEntries(questions.map(q=>[q.id,digestText(decisionQuestionSnapshot(q))])))!==json(data.expectedQuestions))fail(409,'Aufgabenfassung wurde inzwischen geändert. Bitte Ergebnisse aktualisieren.');
    const priorOp=await store.getOperation(opKey(operationId));

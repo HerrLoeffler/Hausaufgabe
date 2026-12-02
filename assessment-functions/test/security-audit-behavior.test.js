@@ -85,6 +85,7 @@ function fixture() {
       if (name === 'firebase-admin/firestore') return { getFirestore: () => db, Timestamp: { now: () => now, fromMillis: n => n }, FieldValue: { delete: () => deleted } };
       if (name === 'firebase-functions/v2/https') return { onCall: (_, handler) => handler, HttpsError };
       if (name === './assessment-core') return core;
+      if (name === './teacher-review-snapshot') return require('../lib/teacher-review-snapshot');
       if (name === './teacher-answer-decoder') return decoder;
       throw Error(name);
     }
@@ -99,7 +100,7 @@ function fixture() {
   const start = name => exports.startAssessmentAttempt(request({ studentName: name, clientAttemptId: name.padEnd(20, '_'), attemptToken: token }));
   const submit = (id, answers = { q1: '4' }) => exports.submitAssessmentAttempt(request({ attemptId: id, attemptToken: token, answers }));
   const receipt = id => exports.getAssessmentReceipt(request({ attemptId: id, attemptToken: token }));
-  return { exports, docs, quizId, token, now, request, start, submit, receipt,
+  return { exports, docs, db, quizId, token, now, request, start, submit, receipt,
     get questionReads() { return questionReads; },
     get assetReads() { return assetReads; },
     assetBatchSizes,
@@ -497,4 +498,29 @@ test('missing immutable audio can be repaired on authenticated start retry only 
   f.docs.get(`quizzes/${f.quizId}/audioScripts/q1`).solutionAudioDataUrl = 'data:audio/wav;base64,TkVX';
   await f.start('repairmedia');
   assert.equal(f.docs.has('assessmentSolutionAssets/' + assetId), false);
+});
+
+
+// Real submit/receipt/decision implementations with fictional data and a simulated
+// provider. This verifies teacher confirmation, not language-model quality.
+test('new free text exact, different and empty stay provisional through submit/reload until teacher confirmation',async()=>{
+ const {fixture:runtimeFixture}=await import('../../functions/lib/wilma/runtime-fixture.mjs');
+ const {questionSnapshot}=await import('../../functions/lib/wilma/source.mjs');
+ const {decisionState}=await import('../../functions/lib/wilma/decision.mjs');
+ const {decisionQuestionSnapshot}=await import('../../functions/lib/wilma/decision-state.mjs');
+ for(const answer of ['Verb','Zeitwort','']){
+  const f=fixture(),original={id:'q1',position:1,type:'text',text:'Fiktiv: Nenne die Wortart.',acceptedAnswers:['Verb'],reviewCriteria:['Wortart korrekt benennen'],points:2,manualReview:false};
+  Object.assign(f.docs.get(`quizzes/${f.quizId}`),{ownerId:'owner',showSolutions:false});f.docs.set(`quizzes/${f.quizId}/questions/q1`,original);f.docs.set('users/owner',{role:'teacher',status:'active'});
+  const started=await f.start('fictional');
+  // The actual original private key/snapshot remains authoritative after editing.
+  f.docs.delete(`quizzes/${f.quizId}/questions/q1`);f.docs.set(`quizzes/${f.quizId}/questions/replaced`,{...original,id:'replaced',text:'Different later task'});
+  const submitted=await f.submit(started.attemptId,{q1:answer});assert.equal(submitted.receipt.needsReview,true);assert.equal(Object.hasOwn(submitted.receipt,'grade'),false);
+  assert.equal((await f.receipt(started.attemptId)).receipt.needsReview,true);
+  const runtime=runtimeFixture();runtime.deps.db=f.db;const handler=runtime.handler();
+  const review=await handler({auth:{uid:'owner'},data:{action:'review',quizId:f.quizId,questionId:'q1',answerIds:[started.attemptId],expectedQuestion:questionSnapshot(original),expectedAnswers:{[started.attemptId]:answer}}});
+  assert.ok(Number.isFinite(review.answers[0].points));assert.equal((await f.receipt(started.attemptId)).receipt.needsReview,true);
+  const current=f.docs.get(`quizzes/${f.quizId}/submissions/${started.attemptId}`);
+  await handler({auth:{uid:'owner'},data:{action:'decision',quizId:f.quizId,questionId:'q1',submissionId:started.attemptId,operationId:'fictional_confirmation_001',expectedState:decisionState(current),expectedQuestions:{q1:require('node:crypto').createHash('sha256').update(decisionQuestionSnapshot(original)).digest('hex')},decision:{status:'confirmed',points:answer?2:0}}});
+  const reloaded=(await f.receipt(started.attemptId)).receipt;assert.equal(reloaded.needsReview,false);assert.ok(Number.isFinite(reloaded.grade));
+ }
 });

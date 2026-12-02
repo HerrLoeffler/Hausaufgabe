@@ -166,3 +166,7 @@
 .wilmaTaskPanel ul{margin:6px 0 0;padding-left:18px;font-size:12px}.wilmaSolutionPairs{margin:0;display:grid;gap:4px;font-size:12px;line-height:1.4}.wilmaSolutionPairs>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}.wilmaSolutionPairs dt,.wilmaSolutionPairs dd{margin:0;overflow-wrap:anywhere}.wilmaSolutionPairs dd{font-weight:650}.wilmaCriteria{border-top:1px solid #b9d1c0;margin-top:7px;padding-top:6px;font-size:12px}
 .wilmaOneQuestion>button,.wilmaOneQuestion>details{grid-column:1/-1}.wilmaTaskContext{position:relative;top:auto}.wilmaCritical{color:#795009;font-size:12px}
 @media(max-width:600px){.wilmaOneQuestion{grid-template-columns:minmax(0,1fr)}.wilmaTaskPanel,.wilmaSolutionPanel{padding:8px 9px}}
+
+.wilmaContextImage{display:block;max-width:100%;max-height:140px;object-fit:contain;margin:4px 0 7px}.wilmaOriginalVariant{padding:8px;border:1px solid #bfd0e7;border-radius:7px;background:#eff5fd;margin-bottom:8px;font-size:12px}.wilmaOriginalVariant p{margin:4px 0}
+
+.wilmaAnswerPairs{display:grid;gap:5px;margin:0;font-size:13px;line-height:1.45}.wilmaAnswerPairs>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}.wilmaAnswerPairs dt,.wilmaAnswerPairs dd{margin:0;overflow-wrap:anywhere}.wilmaAnswerPairs dd{font-weight:650}
