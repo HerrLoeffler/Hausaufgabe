@@ -2,6 +2,30 @@
 
 Martin hat das vorhandene Konto `testtest@test.de` ausdrücklich für den Adminzugang in der getrennten Testumgebung benannt und die Bearbeitung der fünf offenen Arbeitspunkte freigegeben. Die bestehende Grenze gilt weiter: keine Liveänderungen, keine neuen Benutzer-/Anbieterkonten oder API-Schlüssel. Insbesondere wird kein Buchhaltungsabo bestellt.
 
+## Ergänzung: Rechnungsdownload für die Schulverwaltung und nächste Schritte
+
+Martin hat den jederzeit auffindbaren Rechnungsdownload für die verwaltenden Lehrkräfte als feste Anforderung bestätigt. Der aktuelle Weg ist **Einstellungen → Meine Schule → Schule auswählen → Schulrechnung öffnen**. Die Stripe-Rechnungsseite bietet Rechnung und Zahlungsbeleg zum Download; für die bezahlte Testrechnung wurde dies im Browser bestätigt.
+
+Die bestehenden serverseitigen Rollen unterscheiden:
+
+- **Schulverwaltung (`school_admin`):** Schulrechnung und Zahlungsstand der eigenen Schule abrufen, zusätzlich die zugewiesenen Verwaltungsaufgaben erfüllen.
+- **Rechnungsstelle (`billing`):** Schulrechnung und Zahlungsstand der eigenen Schule abrufen, ohne dafür einen Lehrkraftplatz zu belegen; keine pauschale Einsicht in Unterrichtsdaten oder gesamte Mitgliederverwaltung.
+- **Normale Lehrkraft (`teacher`):** eigenen Zugang sehen; keine Schulrechnungslinks, Rechnungsbeträge oder fremden persönlichen Rechnungen erhalten.
+- **Plattformadministration:** berechtigte schulübergreifende Verwaltung im getrennten Testprojekt. Das ist eine andere Rolle als die schulische Verwaltung.
+
+Diese Rollen- und Rechnungsgrenzen sind im Anwendungscode vorhanden. Der aktuelle Bereich zeigt jedoch die Rechnung der ausgewählten laufenden Schulperiode, noch kein vollständiges mehrjähriges Rechnungsarchiv. Die separate Registerkarte „Rechnungen“ enthält derzeit persönliche Rechnungen und verweist für Schulrechnungen auf „Meine Schule“.
+
+**Als nächste Ausbaustufe vorgesehen:** Innerhalb der ausgewählten Schule einen klaren Bereich **Abrechnung / Rechnungen** mit Rechnungsnummer, Rechnungsdatum, Lizenzzeitraum, Gesamtbetrag, offen/bezahlt und Download anbieten. Die Historie soll frühere Schulperioden und vorhandene Korrekturbelege einbeziehen und auch nach Ablauf der bezahlten Lizenz für weiterhin aktiv zugeordnete berechtigte Verwaltungs-/Rechnungskonten erreichbar bleiben. Das Ende einer Lizenz darf die eigenen Finanzunterlagen nicht verstecken. Nach Entzug der schulischen Verwaltungs-/Rechnungsberechtigung darf die Person keine neuen Rechnungslinks mehr abrufen. Persönliche Rechnungen bleiben beim jeweiligen Käuferkonto; Schulrechnungen gehören zur Schule. Der Server prüft jede Anfrage auf die aktuelle Zuordnung und Rolle; ein ausgeblendeter Button allein reicht nicht. Keine Rechnungs-PDFs in öffentliche Projektdateien oder allgemein lesbare Speicherpfade kopieren.
+
+Die weiteren Arbeiten sind in dieser Reihenfolge vorgesehen:
+
+1. **Schulrechnungsablage vervollständigen:** Historie und eindeutige Downloadmöglichkeiten für Schulverwaltung/Rechnungsstelle; aktuelle Rechnung und späteres Verlängerungsjahr mit denselben Rollen prüfen. Bereits ausgestellte Rechnungen wiederverwenden, keine Ersatzrechnung beim Download erzeugen.
+2. **Rechnungserstellung vervollständigen:** Empfänger bzw. Schulträger, Rechnungsanschrift, Rechnungs-E-Mail und gegebenenfalls Bestellreferenz vor Erstellung erfassen; Steuerberechnung und Verkäuferangaben korrekt konfigurieren. Den heute notwendigen manuellen Wiederaufnahmeschritt durch einen geprüften Produktablauf ersetzen. Logo im Sandbox-Dashboard übernehmen und Rechnungs-/Zahlungsbeleggestaltung prüfen. Kein echter Mailversand als bereits getestet ausgeben.
+3. **Persönliches Abo abnehmen:** Mit einem vorhandenen PayPal-Sandbox-Testkäufer Erstzahlung, einmaligen Rabatt und anschließend die Verlängerung zum Normalpreis prüfen. Das normale PayPal-Konto ist kein Testkäufer. Keine zusätzlichen Testkäufer oder neuen API-Schlüssel ohne Änderung der bisherigen Freigabe anlegen.
+4. **Schullaufzeit und Plätze abnehmen:** Beitritt/Einladung, volle Platzkapazität, Entzug eines Platzes und bewusst bestätigte Jahresverlängerung prüfen. Rechnungshistorie beim Periodenwechsel erhalten. Keine echten Schulen, Klassen oder ASV-Daten still an die künstliche Zahlungstestschule binden.
+5. **Ausnahmen und Rabatte abnehmen:** Kündigung, fehlgeschlagene Folgezahlung, Erstattung/Korrektur, wiederholte oder verspätete Zahlungsereignisse; öffentliche, persönliche und codebasierte Angebote samt Ende und Folgepreis. Ungeklärte Vorgänge müssen in der Verwaltung sichtbar bleiben.
+6. **Betriebsunterlagen abschließen:** Tatsächlichen Rechnungsversand, Buchhaltungsübernahme und DATEV-/Dienstleisterübergabe getrennt vorbereiten und prüfen. Ein Dienstleister bzw. Konto ist noch nicht angebunden. Ein späterer Livebetrieb benötigt eine eigene Freigabe.
+
 ## Erledigter Stand
 
 - [x] Vorhandenen Google-Zugang geprüft und mit seinem bestehenden Anmeldeverfahren aktualisiert.
