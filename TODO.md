@@ -941,3 +941,8 @@ Production: f048ed1a, Hosting-only. Logo, Headline und Original-Crew bleiben bei
 
 - [x] 02.12.2026: ExakteCI46952625846 vollständig grün; Wilma-Stage6c094856 veröffentlicht, Function00013-yak/Hosting2b656feaf8940a97,216/216Dateihashes. Echte fiktive2Providerrequests,79251MikroEUR Gesamtreserve/4224tatsächliche Usage/Reserve0; normalerEinzelknopf undReload,5fiktivePunktewrites geprüft. Keine echtenNoten.
 - [x] **02.12.2026 Production:** dieselbe Quelle6c094856 selektiv live, Function00008-cax/Hostingee2dc478ddb9c4c8;432/432 öffentliche Hashes. Normale fiktive Live-Eingabe0/0,5 bestätigt und nach Reload gespeichert; identische Antwort gratis als Fundusvorschlag. Livezähler162/Monatsledger unverändert,0neue Live-KI-Aufrufe,0echte Notenänderungen. [Abschlussbericht](docs/evidence/wilma-ordering-release-20261202/REPORT.md). Physische Geräte und weitergehender Ein-Klick-Auftrag separat.
+
+
+### GC-PLUGINS-01 — Jarvis/Dot-Anschlussfrage (02.12.2026)
+- [x] Wunsch und geprüfte Integrations-Empfehlung als Vorschlag gesichert: Jarvis für Prioritäten/Nachverfolgung, genau ein Koordinator je Aufgabe, bestehende Fachchats und GitHub-Nachweise weiterverwenden. [Fähigkeiten, fehlende Steuerungsverbindung und Grenzen](workstreams/plugins-pdfcraft-pilot-20261011.md#02122026--jarvisdot-als-gradecrew-ansprechpartner-vorschlag).
+- Nächster vorgeschlagener Schritt, **nicht gestartet/noch nicht beschlossen**: begrenzter lesender Jarvis-Pilot an einem gespeicherten abgeschlossenen Wilma-Release; erst danach ggf. genau einen bereits autorisierten Fachauftrag fortsetzen. Keine Einrichtung, neue Zentrale, Rechteänderung, Automation oder Deployfreigabe.
