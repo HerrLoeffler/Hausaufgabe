@@ -48,7 +48,7 @@
   "realInvoiceEmailDelivered": false,
   "accountingServiceConnected": false,
   "productionChanged": false,
-  "nextUserStep": "Complete PayPal test authorization in the existing sandbox checkout; no real PayPal login.",
+  "nextUserStep": "Existing PayPal sandbox buyer login required by the opened sandbox.paypal.com window; do not enter GradeCrew or live PayPal credentials and do not create an account.",
   "passwordResetExplicitlyAuthorized": true,
   "passwordStoredInArtifacts": false,
   "normalTeacherPurchaseBaselineVerified": true,
@@ -63,7 +63,9 @@
     "invalidCodeRejected": true,
     "firstCheckoutMinor": 1200,
     "subsequentMonthlyMinor": 1500,
-    "checkoutOpenAndUnpaid": true
+    "checkoutOpenAndUnpaid": true,
+    "paypalSelectionOpened": true,
+    "paypalSandboxBuyerCredentialsKnown": false
   },
   "schoolInvoiceAttempt": {
     "normalUiAttempted": true,

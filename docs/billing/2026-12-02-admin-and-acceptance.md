@@ -27,7 +27,7 @@ Eigene Hostingversion weiterhin `b007208e3e47b0f1`. Der inzwischen von anderen A
 
 ## Nächster manueller Schritt
 
-Die Anmeldung ist erledigt. Im bereits geöffneten Stripe-Checkout stehen **Sandbox**, **12 EUR heute** und anschließend **15 EUR monatlich**. Der PayPal-Knopf liegt in einem geschützten verschachtelten Frame; das Browserwerkzeug konnte den Klick dort nicht sicher ausführen. Deshalb PayPal selbst auswählen und ausschließlich die simulierte Testautorisierung abschließen. Keine echten PayPal-Zugangsdaten eingeben. Erst danach die tatsächliche Stripe-Rechnung und den bestätigten Zahlungseingang prüfen.
+Die Anmeldung ist erledigt. Im bereits geöffneten Stripe-Checkout stehen **Sandbox**, **12 EUR heute** und anschließend **15 EUR monatlich**. Der PayPal-Knopf ließ sich nach einem fehlgeschlagenen Mausklick über die normale Tastaturbedienung öffnen. Das neue Fenster auf `www.sandbox.paypal.com` verlangt jetzt eine PayPal-Testkäuferanmeldung, nicht die früher beobachtete Stripe-Seite mit „Authorize Test Payment“. Keine Testkäuferdaten bekannt; kein neues PayPal-Konto angelegt und keine GradeCrew-Zugangsdaten an PayPal übergeben. Martin muss ein bereits bestehendes PayPal-Sandbox-Testkäuferkonto selbst dort anmelden oder bestätigen, dass keines vorhanden ist. Keine echten PayPal-Zugangsdaten eingeben. Erst nach tatsächlichem Abschluss die Stripe-Rechnung und den bestätigten Zahlungseingang prüfen.
 
 Eine einzige offene Bestellung ist vorhanden. Falls deren Checkout inzwischen abgelaufen ist, zuerst den vorhandenen Ablauf abgleichen; keine parallele Bestellung als Ersatz anlegen. Für administrative Änderungen bleibt eine höchstens 15 Minuten alte Anmeldung erforderlich.
 
