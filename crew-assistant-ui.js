@@ -1,3 +1,4 @@
+import { COCO_STAGING_PROJECT, makeCocoVoiceClient } from "./coco-voice-client.mjs";
 import { previewCallable } from "./visual-preview255.mjs";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-auth.js";
 import { getApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
@@ -21,6 +22,8 @@ let restartTimer = null;
 let stopTimer = null;
 let dictationBase = "";
 let dictationFinal = "";
+let liveVoice = null;
+let liveUiGeneration = 0;
 
 const $ = id => document.getElementById(id);
 const COCO = CREW_MEMBERS.coco;
@@ -53,6 +56,7 @@ function installStyles() {
     .gcCrewMessages{overflow:auto;padding:14px;background:#fbfcfe;scroll-behavior:smooth}.gcCrewMsg{max-width:88%;margin:0 0 9px;padding:9px 11px;border-radius:14px;font-size:13px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
     .gcCrewMsg.user{margin-left:auto;background:#2f64d6;color:#fff;border-bottom-right-radius:5px}.gcCrewMsg.assistant{background:#fff;border:1px solid #e2e7ed;border-bottom-left-radius:5px}.gcCrewMsg.pending{color:#68747e;font-style:italic}
     .gcCrewComposer{padding:10px 12px 12px;border-top:1px solid #edf0f4;background:#fff}.gcCrewComposerRow{display:grid;grid-template-columns:auto 1fr auto;gap:7px;align-items:end}
+    .gcCocoVoice{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.gcCocoVoice[hidden]{display:none}.gcCocoVoice button{border:1px solid #cfd8e5;border-radius:10px;background:#fff;color:#234f9f;font:inherit;padding:5px 8px;cursor:pointer}.gcCocoVoice button:disabled{opacity:.55}.gcCocoVoice span{font-size:12px;color:#42526b}.gcCocoVoice .gcCocoAudio{max-width:100%;height:34px}
     .gcCrewComposer textarea{resize:none;min-height:43px;max-height:110px;padding:10px 11px;border:1px solid #cfd8e5;border-radius:13px;font:inherit;font-size:13px;line-height:1.4}.gcCrewComposer textarea:focus{outline:2px solid rgba(47,100,214,.18);border-color:#2f64d6}
     .gcCrewMic,.gcCrewSend{width:43px;height:43px;border-radius:13px;border:1px solid #cfd8e5;background:#fff;font-size:18px;cursor:pointer}.gcCrewSend{background:#2f64d6;color:#fff;border-color:#2f64d6}.gcCrewMic.listening{background:#fff0f0;border-color:#e25b5b;color:#b42318;animation:gcCrewPulse 1.2s ease-in-out infinite}
     @keyframes gcCrewPulse{50%{transform:scale(.95);box-shadow:0 0 0 5px rgba(226,91,91,.12)}}
@@ -96,7 +100,8 @@ function setOpen(next) {
   if (!panel || !launcher) return;
   panel.hidden = !open;
   launcher.setAttribute("aria-expanded", String(open));
-  if (!open) stopDictation();
+  if (!open) { stopDictation(); void liveVoice?.stop(); }
+  else void checkLiveVoice();
   if (open) window.setTimeout(() => $("gcCrewInput")?.focus(), 0);
 }
 
@@ -130,6 +135,10 @@ function createUi() {
     </div>
     <div id="gcCrewMessages" class="gcCrewMessages" aria-live="polite"></div>
     <form id="gcCrewComposer" class="gcCrewComposer">
+      <div id="gcCocoVoice" class="gcCocoVoice" hidden>
+        <button id="gcCocoVoiceStart" type="button" aria-pressed="false">Mit Coco sprechen</button>
+        <span id="gcCocoVoiceStatus" role="status">Sprachpilot · keine Aufzeichnung in GradeCrew</span>
+      </div>
       <div class="gcCrewComposerRow">
         <button id="gcCrewMic" class="gcCrewMic" type="button" aria-label="Diktieren" title="Diktieren">🎙</button>
         <textarea id="gcCrewInput" rows="1" maxlength="2500" placeholder="Frag Coco …"></textarea>
@@ -151,6 +160,7 @@ function createUi() {
     }
   });
   $("gcCrewMic")?.addEventListener("click", toggleDictation);
+  $("gcCocoVoiceStart")?.addEventListener("click",toggleLiveVoice);
   addMessage("assistant", "Hi, ich bin Coco. Wobei kann ich dir helfen?");
   updateLauncherVisibility();
 }
@@ -215,6 +225,7 @@ async function searchTests(query,epoch) {
 }
 function installDurableMemory() {
  onAuthStateChanged(getAuth(getApp()),async user=>{
+  liveUiGeneration++;void liveVoice?.stop();liveVoice=null;if($("gcCocoVoice"))$("gcCocoVoice").hidden=true;
   const epoch=++memoryEpoch;memoryUid=user?.uid||"";memoryGeneration=0;conversation=[];requestEpoch++;
   $("gcCrewMessages")?.replaceChildren();if(!user)return;
   try{const m=await support("read");if(epoch!==memoryEpoch)return;memoryGeneration=Number(m.generation)||0;for(const message of m.history||[])addMessage(message.role,message.text);if(!m.history?.length)addMessage("assistant","Hi, ich bin Coco. Ich kann deine Tests suchen und mir deine Vorlieben dauerhaft merken.");}
@@ -222,6 +233,71 @@ function installDurableMemory() {
  });
 }
 
+async function checkLiveVoice(){
+  if(getApp().options?.projectId!==COCO_STAGING_PROJECT||!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection)return;
+  const uid=getAuth(getApp()).currentUser?.uid;
+  if(!uid)return;
+  const epoch=liveUiGeneration;
+  const endpoint=httpsCallable(getFunctions(getApp(),"europe-west1"),"cocoVoicePilot",{timeout:35000});
+  const call=async(operation,payload={})=>{
+    if(getAuth(getApp()).currentUser?.uid!==uid)throw Error("Das Konto wurde gewechselt.");
+    return (await endpoint({operation,accountId:uid,...payload})).data;
+  };
+  if(liveVoice)return;
+  try{
+    if(!(await call("status")).enabled||uid!==getAuth(getApp()).currentUser?.uid||epoch!==liveUiGeneration||liveVoice)return;
+  }catch{return;}
+  const wrap=$("gcCocoVoice"),button=$("gcCocoVoiceStart"),info=$("gcCocoVoiceStatus");
+  if(!wrap||!button||!info)return;
+  const note="Sprachpilot · Audio wird für das Gespräch an OpenAI übertragen. Bitte keine Schülerdaten nennen.";
+  info.textContent=note;
+  wrap.hidden=false;
+  liveVoice=makeCocoVoiceClient({
+    microphone:()=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false}),
+    peer:()=>new window.RTCPeerConnection(),
+    audio:()=>{const audio=document.createElement("audio");audio.className="gcCocoAudio";audio.autoplay=true;audio.hidden=true;audio.setAttribute("playsinline","");wrap.append(audio);return audio;},
+    reveal:audio=>{audio.hidden=false;audio.controls=true;},
+    call,now:Date.now,setTimer:(fn,ms)=>window.setTimeout(fn,ms),clearTimer:handle=>window.clearTimeout(handle),
+    state:(state,value)=>{
+      if(epoch!==liveUiGeneration)return;
+      const active=state==="starting"||state==="connected";
+      button.textContent=active?"Gespräch beenden":"Mit Coco sprechen";
+      button.setAttribute("aria-pressed",String(active));
+      if($("gcCrewMic"))$("gcCrewMic").disabled=active;
+      info.textContent=state==="starting"?"Mikrofon und Sprachverbindung werden geöffnet …":state==="connected"?"Coco hört zu. Du kannst direkt sprechen.":state==="failed"?(value?.name==="NotAllowedError"?"Bitte erlaube den Mikrofonzugriff.":value?.message||"Das Sprachgespräch konnte nicht starten."):note;
+      if(state==="ended"&&value)voiceFeedback(call,value,epoch);
+    }
+  });
+}
+function voiceFeedback(call,sessionId,epoch){
+  const root=$("gcCrewMessages");if(!root)return;
+  root.querySelector("[data-coco-voice-feedback]")?.remove();
+  const box=document.createElement("div");box.className="gcCrewMsg assistant";box.dataset.cocoVoiceFeedback="true";
+  const label=document.createElement("p");label.textContent="War das Sprachgespräch hilfreich?";
+  const responses=[["Ja","helpful"],["Noch nicht","not_helpful"]];
+  const topic=document.createElement("select");topic.setAttribute("aria-label","Thema für optionales Feedback");
+  for(const [id,title] of [["","Thema wählen (optional)"],["access","Testzugang"],["publish","Veröffentlichung"],["submission","Abgabe"],["creation","Testerstellung"],["editing","Bearbeitung"],["other","Sonstiges"]]){
+    const option=document.createElement("option");option.value=id;option.textContent=title;topic.append(option);
+  }
+  box.append(label,topic);
+  const buttons=responses.map(([text,rating])=>{
+    const button=document.createElement("button");button.type="button";button.textContent=text;
+    button.addEventListener("click",async()=>{
+      buttons.forEach(b=>{b.disabled=true;});
+      try{
+        await call("feedback",{sessionId,rating,topic:topic.value});
+        if(epoch===liveUiGeneration)box.replaceChildren(document.createTextNode("Danke! Nur deine Bewertung und das gewählte Thema wurden gespeichert."));
+      }catch{if(epoch===liveUiGeneration)label.textContent="Die Rückmeldung konnte nicht bestätigt werden.";}
+    });box.append(button);return button;
+  });
+  root.append(box);root.scrollTop=root.scrollHeight;
+}
+function toggleLiveVoice(){
+  if(!liveVoice)return;
+  if(liveVoice.isActive()){void liveVoice.stop();return;}
+  stopDictation();
+  void liveVoice.start(currentContext());
+}
 function requestGuideAction(action) {
   if(getAuth(getApp()).currentUser?.uid!==memoryUid)return Promise.reject(new Error("Das Konto wurde gewechselt."));
   return new Promise((resolve,reject) => {
@@ -374,10 +450,11 @@ function toggleDictation() {
 }
 
 function installVisibilityWatcher() {
+  window.addEventListener("pagehide",()=>{ void liveVoice?.stop(false); });
   const observer = new MutationObserver(updateLauncherVisibility);
   [$("userBar"), $("authView"), $("studentView")].filter(Boolean)
     .forEach(target => observer.observe(target, { attributes: true, attributeFilter: ["class"] }));
-  const resetConversation = () => {requestEpoch++;conversation=[];lastCrew="";sending=false;const root=$("gcCrewMessages");if(root)root.replaceChildren();const send=$("gcCrewComposer")?.querySelector(".gcCrewSend");if(send)send.disabled=false;};
+  const resetConversation = () => {liveUiGeneration++;void liveVoice?.stop();liveVoice=null;if($("gcCocoVoice"))$("gcCocoVoice").hidden=true;requestEpoch++;conversation=[];lastCrew="";sending=false;const root=$("gcCrewMessages");if(root)root.replaceChildren();const send=$("gcCrewComposer")?.querySelector(".gcCrewSend");if(send)send.disabled=false;};
   document.addEventListener("gradecrew:signed-out",resetConversation);
   document.addEventListener("gradecrew:account-changed", () => {
     resetConversation();
