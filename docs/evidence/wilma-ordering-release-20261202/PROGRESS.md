@@ -1,0 +1,11 @@
+# Wilma Ordering-/Punktefreigabe ·02.12.2026
+
+Tasks GC-PEDAGOGY-KB-01 / GC-WEB-REPAIR-20261007, bestehende PR438. Martin autorisiert diese öffentliche Quelle, isolierte Testbereitstellung und Live nach bestandenen Gates. Quelle6c09485637955520f7673cf1120d564392974cd1, Treef62180547d9d8700b52d846092057f4a1eec855b, inhaltlich exakt gleich lokal geprüftem11ac016. CI46952625846 Node22 erfolgreich, Browser/Tutorialmatrix läuft; noch kein neuer Deploy. Alte grüne Prüfungen nicht übertragen.
+
+Aktuell lesend bestätigt: Stage Wilmahostingaf43a68480f2363f, Function00012-pez,667Hostingpfade/101Functions; Livehosting3b894c3e2bcba8b4, Function00007-viz,219Hostingpfade/62Functions. Vorbereitet werden Source-only-Patch von genau6Wilma-Modulen bei je141unveränderten Archivdateien und Hostingclone mit4Webmodulen+Manifest. Nur Stage erhält zusätzlich2eigene authentifizierte Abnahmedateien; kein QA-Artefakt nach Live. Konfiguration, IAM/Secrets und unbeteiligte Pfade/Functions erhalten und vor/nach vergleichen. Helfer eng unabhängig geprüft.
+
+Keine neuen Provideraufrufe und keine Notenänderung. Höchstens2kleine fiktive Stage-Requests mit insgesamt höchstens100000MikroEUR zusätzlicher konservativer Reserve innerhalb des bestehenden freigegebenen20EUR-Monatsbudgets/Stageanteils. Die anfängliche20000-Grenze war eine interne Zusatzarbeitsgrenze; Rückfrage dazu war unnötig. Martin hat inzwischen auch diese konkrete0,10EUR-Arbeitsreserve direkt bestätigt. Keine Budgetschutzänderung oder Zähler-/Historyrücksetzung.
+
+Bisherige lokale Nachweise:892Web/305Wilma/66Punktebrowser/12Orderingbrowser und unabhängiger Review. Synthetischer Provider ist kein fachlicher KI-Nachweis. Neue Abnahme verlangt echte UI/Server/Provider/Persistenz mit ausschließlich fiktiven Daten; feste S–P–Zeit–Objekt-Vorgabe und explizites Raster. Bestehende echte18Abgaben weder öffnen/neuprüfen noch übermitteln. Erst nach bestandenen Gates Livepromotion.
+
+State/TODO werden jetzt im tatsächlichen Koordinations-main-Checkout gepflegt; früherer FileNotFoundError im Runtimecheckout war kein Statewrite. Offene Ein-Klick-/Gleichantwortenanforderung bleibt als eigener Wunsch erhalten, keine Sammelnotenübernahme aus diesem Fix.
