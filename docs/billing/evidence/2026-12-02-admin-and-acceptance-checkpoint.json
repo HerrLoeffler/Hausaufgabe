@@ -42,11 +42,36 @@
     "tests": 24,
     "passed": 24
   },
-  "authenticatedBrowserAcceptance": false,
+  "authenticatedBrowserAcceptance": true,
   "actualPayPalRenewalAcceptance": false,
   "schoolTransferAcceptance": false,
   "realInvoiceEmailDelivered": false,
   "accountingServiceConnected": false,
   "productionChanged": false,
-  "nextUserStep": "Normal sign-in using the existing privately set test password on the prepared billing-product page."
+  "nextUserStep": "Complete PayPal test authorization in the existing sandbox checkout; no real PayPal login.",
+  "passwordResetExplicitlyAuthorized": true,
+  "passwordStoredInArtifacts": false,
+  "normalTeacherPurchaseBaselineVerified": true,
+  "adminRoleRestored": true,
+  "offersAcceptance": {
+    "draftSaved": true,
+    "publishProviderConfirmed": true,
+    "audience": "one existing authorized test account",
+    "discountPercent": 20,
+    "duration": "first invoice only",
+    "redemptionCap": 1,
+    "invalidCodeRejected": true,
+    "firstCheckoutMinor": 1200,
+    "subsequentMonthlyMinor": 1500,
+    "checkoutOpenAndUnpaid": true
+  },
+  "schoolInvoiceAttempt": {
+    "normalUiAttempted": true,
+    "existingDeterministicOrderOnly": true,
+    "stripeInvoicesFound": 0,
+    "initialError": "send_invoice requires a valid customer email",
+    "syntheticBuyerTestContactAdded": true,
+    "retryStillFailed": true,
+    "transfersSimulated": false
+  }
 }

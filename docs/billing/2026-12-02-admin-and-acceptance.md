@@ -6,7 +6,11 @@ Martin hat das vorhandene Konto `testtest@test.de` ausdrücklich für den Adminz
 
 - [x] Vorhandenen Google-Zugang geprüft und mit seinem bestehenden Anmeldeverfahren aktualisiert.
 - [x] Genau das bestehende, bestätigte und aktive Testkonto anhand der E-Mail im Projekt `gradecrew-staging-2026` abgeglichen. Die zugehörige Konto-ID ist bereits in der geschützten Zahlungsfreigabe enthalten.
-- [x] Ausschließlich `users/<Testkonto>.role` von `teacher` auf `admin` geändert. Ein Prüfbeleg wurde atomar mit der Rollenänderung gespeichert. Passwort, Registrierungsdatum, Gratiszeitraum, Nutzungszähler und Zahlungskonfiguration blieben unverändert. Keine IAM-/Secretänderungen.
+- [x] Ausschließlich `users/<Testkonto>.role` von `teacher` auf `admin` geändert. Ein Prüfbeleg wurde atomar mit der Rollenänderung gespeichert. Registrierungsdatum, Gratiszeitraum, Nutzungszähler und Zahlungskonfiguration blieben unverändert. Keine IAM-/Secretänderungen.
+- [x] Auf Martins anschließenden ausdrücklichen Wunsch das Kennwort genau dieser bestehenden Testanmeldung über die Firebase-Admin-API zurückgesetzt. Normale Anmeldung im Browser erfolgreich, Angebotsverwaltung mit Adminrechten erreichbar. Kein Kennwort in Repository, Einrichtungsdatei oder Prüfbeleg gespeichert. Keine Live-Anmeldung geändert.
+- [x] Für die Kaufprüfung vorübergehend auf `teacher` umgeschaltet: normaler Gratisstatus nach Ablauf der Testphase bestätigt, keine Adminnavigation sichtbar. Anschließend die freigegebene Adminrolle mit eigenem Prüfbeleg wiederhergestellt.
+- [x] Im angemeldeten Adminbereich eine eindeutig benannte Testaktion gespeichert und veröffentlicht. Stripe-Synchronisierung im UI bestätigt. 20 % auf die erste Monatsrechnung, nur das offizielle Testkonto, Aktionscode, höchstens eine Einlösung, Einlösefenster 2. bis einschließlich 3. Dezember in Europe/Berlin. Keine öffentliche Aktion angelegt.
+- [x] Falscher Code in der normalen Kaufansicht abgewiesen; gültiger Code zeigt 12 EUR zuerst, 3 EUR Nachlass und danach 15 EUR/Monat. Ein bestehender Checkout mit genau diesen Konditionen in der richtigen Stripe-Sandbox geöffnet. Noch unbezahlt; keine Freischaltung behauptet.
 - [x] Die drei bisherigen Zahlungsdienstrevisionen und den bestehenden Stripe-Testschlüssel frisch geprüft. Konto `acct_1UYUaw1l0zkqOtXr`, Preise 15 / 120 / 50 EUR, inklusive Preisverhalten, aktivierter Zahlungseingang.
 - [x] Keine bestehenden persönlichen Bestellungen oder Käuferbindungen für dieses Testkonto gefunden. Vorhandene künstliche Schule: ein Platz, offene Periode, noch keine Schulrechnung. Keine neuen Bestellungen als Ersatz angelegt.
 - [x] Bestehende persönliche Testuhr auf den heutigen Testtag gestellt, erst nachdem die Kundenliste nachweislich leer war. Es wurden null bestehende Kunden/Abos bewegt. Damit beginnen neue simulierte Aboperioden nicht versehentlich am alten November-Testtag.
@@ -17,23 +21,23 @@ Der eigene Vorschaukanal ist weiterhin:
 
 https://gradecrew-staging-2026--billing-product-uiwqa85y.web.app/workspace.html?intent=login
 
-Die bisher geöffnete Adresse `billing-plan-01` ist eine ältere Vorschau und lieferte aktuell „Site Not Found“. Im Browser ist stattdessen die richtige Anmeldeseite geöffnet und die Testadresse eingetragen. Das Passwort wurde nicht ausgelesen, kopiert oder geändert.
+Die bisher geöffnete Adresse `billing-plan-01` ist eine ältere Vorschau und lieferte aktuell „Site Not Found“. Die richtige Vorschau ist inzwischen normal angemeldet. Das Kennwort wurde ausschließlich auf Martins ausdrücklichen Wunsch zurückgesetzt, ohne es in den Unterlagen zu hinterlegen.
 
 Eigene Hostingversion weiterhin `b007208e3e47b0f1`. Der inzwischen von anderen Arbeiten aktualisierte kanonische Testkanal wurde frisch als `2b656feaf8940a97` gelesen und nicht überschrieben. Zahlungsdienste: `billingpilot-00003-kog`, `billingpayments-00002-rux`, `billingstripewebhook-00002-tud`.
 
-## Was Martin jetzt selbst tun muss
+## Nächster manueller Schritt
 
-1. Auf der geöffneten neuen Testseite das selbst gesetzte **Testkennwort** eingeben und **Anmelden** wählen. Das Passwort nicht in den Chat schreiben.
-2. Danach **Konto** öffnen. Unter den Kontobereichen muss die Angebotsverwaltung sichtbar werden. Für administrative Änderungen verlangt der Server eine höchstens 15 Minuten alte Anmeldung; deshalb jetzt einmal frisch anmelden.
-3. Anschließend kurz „Angemeldet“ bestätigen. Es ist keine weitere Google-Cloud-Freigabe für diese Rollenänderung nötig.
+Die Anmeldung ist erledigt. Im bereits geöffneten Stripe-Checkout stehen **Sandbox**, **12 EUR heute** und anschließend **15 EUR monatlich**. Der PayPal-Knopf liegt in einem geschützten verschachtelten Frame; das Browserwerkzeug konnte den Klick dort nicht sicher ausführen. Deshalb PayPal selbst auswählen und ausschließlich die simulierte Testautorisierung abschließen. Keine echten PayPal-Zugangsdaten eingeben. Erst danach die tatsächliche Stripe-Rechnung und den bestätigten Zahlungseingang prüfen.
+
+Eine einzige offene Bestellung ist vorhanden. Falls deren Checkout inzwischen abgelaufen ist, zuerst den vorhandenen Ablauf abgleichen; keine parallele Bestellung als Ersatz anlegen. Für administrative Änderungen bleibt eine höchstens 15 Minuten alte Anmeldung erforderlich.
 
 Die Gratisphase des bestehenden Kontos kann inzwischen regulär abgelaufen sein. Eine Administratorrolle ist eine Verwaltungsberechtigung und keine kostenlose Premiumfreigabe; der Zugang wird weiterhin aus den tatsächlich gültigen Quellen berechnet.
 
 ## Abnahme 2: Persönlicher Kauf und Verlängerung
 
-- [ ] Nach den Verwaltungsprüfungen das Konto für die eigentliche Kaufabnahme vorübergehend als normale Lehrkraft führen und anschließend wieder zum freigegebenen Testadministrator machen. So werden mögliche Adminausnahmen älterer Testpfade nicht mit einem bezahlten Premiumzugang verwechselt.
-- [ ] Normal angemeldet den serverbestätigten Zugang vor dem Kauf dokumentieren.
-- [ ] Monats-/Jahrespreis und tatsächlich upfront fälligen Betrag prüfen; keine zweite Bestellung neben einem bereits offenen Kauf erzeugen.
+- [x] Normalen Lehrerstatus vor dem Kauf und anschließende Wiederherstellung der Adminrolle protokolliert. Die Prüfung nach Bezahlung muss die tatsächliche Stripe-Zugangsquelle belegen und darf keine Adminausnahme als Zahlungsbeweis verwenden.
+- [x] Normal angemeldet den Gratisstatus vor dem Kauf dokumentiert.
+- [x] Monatskauf mit einmaligem Rabatt: GradeCrew und Stripe stimmen mit 12 EUR zuerst und danach 15 EUR/Monat überein. Nur eine offene Bestellung vorhanden.
 - [ ] PayPal im ausdrücklich als Test gekennzeichneten Checkout abschließen. Keine echten PayPal-Zugangsdaten oder Überweisungen für die Simulation verwenden.
 - [ ] Tatsächliche Stripe-Rechnung und Zahlung prüfen, verifizierten Zahlungseingang und genau eine Premiumquelle in GradeCrew nachweisen. Browser-Rückkehr allein zählt nicht als Bezahlung.
 - [ ] Bestehende Testuhr nach Prüfung der daran gebundenen Kunden gezielt zur nächsten Abrechnung bewegen; zweite Rechnung und Verlängerung der bezahlten Periode nachweisen.
@@ -55,7 +59,7 @@ Quelle: [Stripe: Banküberweisungen und Teilzahlungen](https://docs.stripe.com/i
 
 ## Abnahme 3: Aktionen und Rabatte
 
-- [ ] Entwurf, Vorschau, Veröffentlichen und Beenden als frisch angemeldeter Testadministrator prüfen.
+- [x] Entwurf, Vorschau und Veröffentlichen als frisch angemeldeter Testadministrator geprüft. Beenden und Änderungen bestehender Abos noch offen.
 - [ ] Öffentliches Angebot, persönliche Zuweisung und Aktionscode mit Zielgruppe und Enddatum prüfen. Testaktionen eindeutig kennzeichnen und nicht unbeabsichtigt als allgemeine Werbung stehen lassen.
 - [ ] Begrenzte Einlösung, falscher Code, anderes Konto, Ende des Einlösefensters und Wiederholung ohne doppelte Einlösung prüfen.
 - [ ] Änderung eines bestehenden Abos nur mit eigener Vorschau und Grund für die nächste noch nicht berechnete Periode anwenden.
@@ -63,6 +67,12 @@ Quelle: [Stripe: Banküberweisungen und Teilzahlungen](https://docs.stripe.com/i
 - [ ] Ein Testkauf mit autorisiertem 100-%-Rabatt ist von einer nicht genehmigten Null-Euro-Rechnung zu unterscheiden.
 
 Keine zusätzlichen normalen Benutzerkonten allein für diese Tests anlegen. Ein Testkonto mit bereits laufendem persönlichen Abo kann nicht beliebig weitere parallele persönliche Abos abschließen. Gegebenenfalls zuerst die noch nicht gebundene Preisvorschau oder eine bewusst bestätigte Folgeperiodenänderung testen.
+
+### Tatsächlich gefundene Hürde bei der Schulrechnung
+
+Die normale Schulansicht bestätigt einen belegten Platz, 50 EUR offen und Verlängerung nur nach Bestätigung. Der Rechnungsaufruf hat eine einzige deterministisch gebundene Schulbestellung und einen Testkäufer vorbereitet, aber noch keine Stripe-Rechnung erzeugt. Stripes konkrete Antwort auf denselben idempotenten Aufruf: `The customer needs a valid email when collection_method=send_invoice`.
+
+Beim bereits vorhandenen künstlichen Testschulkäufer wurden ausschließlich Testname und die freigegebene Test-E-Mail ergänzt. Der erneute normale Aufruf meldet weiterhin einen Anbieterfehler; der anschließende Stripe-Leseabgleich zeigt null Rechnungen. Deshalb wurden noch keine Überweisungen simuliert. Nicht mit einem neuen Bestellschlüssel oder manuellem „bezahlt“ umgehen: zuerst den vorhandenen fehlgeschlagenen Vorgang und die Wiederaufnahme prüfen. Für den allgemeinen Betrieb fehlen weiterhin die Erfassung und sichere Übergabe der tatsächlichen Rechnungs-E-Mail und Empfängeranschrift. Die Ergänzung des einzelnen Testkäufers ersetzt diese Produktfunktion nicht.
 
 ## Abnahme 4: Rechnungen, Steuern, Logo und E-Mails
 
