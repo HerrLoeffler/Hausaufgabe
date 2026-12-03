@@ -79,3 +79,8 @@ Bei Ersatzchat zusätzlich [CHAT_RECOVERY.md](../docs/CHAT_RECOVERY.md) lesen.
 
 - Eigenständige gestaltete Demo „Stadt der Zukunft“ mit originalem Secure-App-Zeichen, gesprochenem Hörimpuls, animiertem Video-Impuls und beispielhafter Antwortwahl. Im Bild als Demoansicht und der Video-Impuls ausdrücklich als Konzept gekennzeichnet. Die bestätigte Höraufgabenfunktion und der Status der Secure-App ändern sich nicht.
 - Lokale MP4: `outputs/gradecrew-didacta-2027/GradeCrew-Secure-Didacta-10s.mp4`. Dekodiert und geprüft: exakt 10 Sekunden, 1280 × 720, H.264, 240 Bilder und AAC-Ton. Beispielbilder aus drei Phasen geprüft. Keine echten Schülerdaten, keine Produkt- oder Releaseänderung.
+
+### Secure-Aufgabendurchlauf als überarbeitete Clipfassung
+
+- Vier Aufgaben im vertikalen Wechsel bei durchgehend sichtbarem Countdown: Hörimpuls mit verfügbarem Ton, zwei Häkchen in der Mehrfachauswahl, Punkt P (3 | 2) und Bildfolge zur Schmetterlingsentwicklung. Für die Bildfolge vorhandene Secure-Bildmotive verwendet. Als gestaltete Demo gekennzeichnet. Die interaktiven Typen sind aus einem Secure-Staging-Browserlauf dokumentiert, kein neuer Gerätestatus.
+- Datei: `outputs/gradecrew-didacta-2027/GradeCrew-Secure-Durchlauf-10s.mp4`. 10,0 s, 1280 × 720, 24 Bilder/s, H.264 und AAC. Exportierte Bilder aus allen vier Aufgaben und einem Scrollwechsel gesichtet, Tonspur dekodiert und geprüft.
