@@ -1,0 +1,18 @@
+{
+  "source": "f723e71b1f91c17e39bb96f9e3eae4c6d5c9a450",
+  "reusedFrom": "50a0a2e7637a9ccfab9d952113082ee976ff3646/docs/evidence/shared-browser-20261118/diagnose.cjs",
+  "environment": "synthetic memory only; same 127.0.0.1 IP",
+  "assertions": [
+    "A submitted; credential remains submitted in localStorage",
+    "new client resumes A submitted receipt",
+    "B with A credential rejected",
+    "explicit credential rotation creates isolated B on same IP",
+    "A submission unchanged",
+    "B token cannot resume A",
+    "single shared-IP quota counts both starts normally",
+    "current old client follows replacement B credential: cross-tab guard required"
+  ],
+  "result": "PASS",
+  "productCodeChanged": false,
+  "cloudCalls": 0
+}

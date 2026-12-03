@@ -1,0 +1,13 @@
+{
+  "source": "f723e71b1f91c17e39bb96f9e3eae4c6d5c9a450",
+  "environment": "real client and real handler source with synthetic in-memory services only",
+  "result": "PASS",
+  "checks": [
+    "running attempt resumes A without rotation",
+    "waiting room resumes A without rotation",
+    "offline resume preserves exact credential and fictional draft; no new start/submit",
+    "lost submit response recovers same committed A receipt via resume, no duplicate submit or rotation"
+  ],
+  "productCodeChanged": false,
+  "cloudCalls": 0
+}
