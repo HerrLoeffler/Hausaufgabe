@@ -74,3 +74,8 @@ Bei Ersatzchat zusätzlich [CHAT_RECOVERY.md](../docs/CHAT_RECOVERY.md) lesen.
 - Preismodell in der vertieften Billing-Regel am Head a512e0c3 bestätigt und als geplante Einführungspreise beschriftet: 14 Tage mit bis zu fünf neuen Tests, 15 EUR monatlich oder 120 EUR jährlich, Schullizenz 50 EUR je Lehrkraftplatz für zwölf Monate. Frühere Preiseinschätzung war unvollständig. Quelle: `docs/billing/business-rules.md` in PR411.
 - Zehn Slides visuell in Spaces geprüft. Lokal bearbeitbare PPTX mit zehn Folien und 17 geprüften eingebetteten Bilddateien: `outputs/gradecrew-didacta-2027/GradeCrew_Didacta_2027.pptx`. Kein Login-Link für den Download erforderlich. Keine Anwendung, Release-Stufe oder Produktion verändert.
 - Empirische Nutzungszahlen und freigegebenes Zitat offen. Martin als Entwickler und Mittelschullehrer mit ersten Rückmeldungen aus seinem Kollegium genannt. Unternehmensangaben vor der Einreichung prüfen.
+
+## Secure-Clip für die Didacta vom 03.12.2026
+
+- Eigenständige gestaltete Demo „Stadt der Zukunft“ mit originalem Secure-App-Zeichen, gesprochenem Hörimpuls, animiertem Video-Impuls und beispielhafter Antwortwahl. Im Bild als Demoansicht und der Video-Impuls ausdrücklich als Konzept gekennzeichnet. Die bestätigte Höraufgabenfunktion und der Status der Secure-App ändern sich nicht.
+- Lokale MP4: `outputs/gradecrew-didacta-2027/GradeCrew-Secure-Didacta-10s.mp4`. Dekodiert und geprüft: exakt 10 Sekunden, 1280 × 720, H.264, 240 Bilder und AAC-Ton. Beispielbilder aus drei Phasen geprüft. Keine echten Schülerdaten, keine Produkt- oder Releaseänderung.
