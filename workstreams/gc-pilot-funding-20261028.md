@@ -87,3 +87,8 @@ Bei Ersatzchat zusätzlich [CHAT_RECOVERY.md](../docs/CHAT_RECOVERY.md) lesen.
 
 
 - Didacta-spezifische Endfassung des Durchlaufs: Hörfrage „Welche Messe dreht sich um Schule und Bildung?“ mit der sichtbaren Auswahl „didacta“. Doppeltes Tierbeispiel entfernt, vier Aufgaben und Countdown erhalten. Lokal: `outputs/gradecrew-didacta-2027/GradeCrew-Secure-Didacta-Durchlauf-10s.mp4`. 10,0 s und Hörton im exportierten MP4 geprüft.
+
+### Ruhigere 20-Sekunden-Fassung
+
+- Sechs Aufgaben bei gleichmäßigem Scrolltempo und durchgehend sichtbarem Countdown. Ergänzt: Wörter markieren und Länder zuordnen. Die neu erzeugte deutsche Sprachspur nutzt exakt den sichtbaren Satz „Welche Messe dreht sich um Schule und Bildung?“ und eine lokal verfügbare deutsche Neuralstimme mit reduziertem Sprechtempo.
+- Lokale MP4: `outputs/gradecrew-didacta-2027/GradeCrew-Secure-Didacta-Durchlauf-20s.mp4`. Dekodiert und geprüft: exakt 20 s, 1280 × 720, 480 Bilder, H.264 und AAC. Exportierte Bilder aus allen sechs Aufgaben und der Zuordnung geprüft. Gestaltete Demo ohne Produkt- oder Releaseänderung.
