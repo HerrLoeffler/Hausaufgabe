@@ -76,6 +76,8 @@ import {questionSnapshot} from './wilma-review-source.mjs';
 import {createWilmaReviewClient} from './wilma-review-client.mjs';
 import {reviewTypes,reviewTask,extendedReference,extendedAnswerDisplay} from './wilma-task-contract.mjs';
 import {loadReviewContexts,reviewQuestionsFor,stripReviewContext} from './wilma-review-context.mjs';
+import {installSchoolExports} from './school-export-ui.mjs';
+import {createWilmaSchoolExport} from './school-export-context.mjs';
 import {installWilmaAnswerReview,reviewItem} from './wilma-answer-review.mjs';
 import {writeWholeTeacherReview} from './teacher-review-write.mjs';
 import {createWilmaAutoReview,wilmaAutomaticPaidPolicy,installWilmaReceiptRefresh,wilmaHasActiveInput} from './wilma-auto-review.mjs';
@@ -8588,6 +8590,10 @@ function renderResultsTable() {
   html += `</tbody><tfoot aria-describedby="resultsAveragesHint"><tr><th scope="row" title="${escapeHtml(averageHint)}">Durchschnitt <small>(${averages.finalCount} bewertet)</small></th><td title="${averages.points.count} fertig bewertete Abgaben">${averageNumber(averages.points.value)}</td><td title="${averages.percent.count} fertig bewertete Abgaben">${averageNumber(averages.percent.value)}${averages.percent.count ? "%" : ""}</td><td></td><td>${averages.pendingCount ? `${averages.pendingCount} offen` : ""}</td><td title="${averages.duration.count} Abgaben mit gültiger Zeit">${averages.duration.value===null ? "–" : escapeHtml(formatDuration(Math.round(averages.duration.value)))}</td><td colspan="2"></td></tr></tfoot></table><p id="resultsAveragesHint" class="visuallyHidden">${escapeHtml(averageHint)}</p>`;
   wrap.innerHTML = html;
   wrap.querySelectorAll(".reviewBtn").forEach((btn) => btn.addEventListener("click", () => openReview(btn.dataset.id)));
+  if(!guestTourRepo&&state.currentResultsQuiz?.ownerId===state.user?.uid&&state.submissions.some(s=>s.teacherReviewSnapshotVersion===1)){
+    const getExportContext=()=>({quiz:state.currentResultsQuiz,submissions:state.submissions,actor:state.user?.uid,epoch:authStateGeneration});
+    installSchoolExports({container:wrap,getContext:getExportContext,request:createWilmaSchoolExport({getContext:getExportContext,request:requestWilma}),notify:toast});
+  }
   wrap.querySelectorAll("[data-results-sort]").forEach(button => button.addEventListener("click", () => {
     if (!confirmDiscardInlineReview()) return;
     const scrollLeft = wrap.scrollLeft, nextKey = button.dataset.resultsSort;

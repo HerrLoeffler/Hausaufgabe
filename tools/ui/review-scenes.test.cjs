@@ -3,7 +3,7 @@ const root=path.resolve(__dirname,'../..');
 const pause=()=>new Promise(r=>setTimeout(r,40));
 async function fixture(t){
  const errors=[];const dom=new JSDOM(await fs.readFile(path.join(root,'index.html'),'utf8'),{url:'http://127.0.0.1:8768',runScripts:'outside-only',pretendToBeVisual:true});const w=dom.window;
- t.after(()=>dom.window.close());w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};w.CSS={escape:s=>String(s)};w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});
+ t.after(()=>dom.window.close());w.TextEncoder=TextEncoder;w.TextDecoder=TextDecoder;w.scrollTo=()=>{};w.HTMLElement.prototype.scrollIntoView=()=>{};w.CSS={escape:s=>String(s)};w.matchMedia=()=>({matches:false,addEventListener(){},removeEventListener(){}});
  w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};w.console={...console,info(){},warn(){},error:(...args)=>errors.push(args.map(String).join(' '))};
  w.fetch=async (url,options)=>{if(String(url).includes('release.json'))return {ok:true,json:async()=>({commit:'local-test'})};if(url==='/__review/api'){const data=JSON.parse(options.body);return {ok:true,json:async()=>data.action==='access'?{admin:true,catalog:{checks:[]}}:{notes:[],checks:[]}};}throw new Error('Unexpected network: '+url);};
  const cache=new Map(),context=dom.getInternalVMContext();

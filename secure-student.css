@@ -119,3 +119,7 @@ html{scroll-padding-top:calc(var(--secure-header-height,88px) + var(--secure-tim
 }
 
 .studentSubmitConfirm{position:fixed;inset:0;margin:auto;width:min(520px,calc(100vw - 28px));max-height:calc(100dvh - 28px);overflow:auto;padding:24px}.studentSubmitConfirm label{display:block;margin-top:18px;font-weight:700}.studentSubmitConfirm input{display:block;width:100%;margin:8px 0 20px}.studentSubmitConfirm [data-submit-warning]{color:#92400e;line-height:1.5}.studentSubmitConfirm .button:disabled{opacity:.5;cursor:not-allowed}
+
+.secureResultActions>.button{flex:1 1 190px;display:inline-flex;align-items:center;justify-content:center;text-align:center}.secureParticipantStatus{font-size:13px;line-height:1.5;color:#475467;margin:10px 0 0}
+
+.secureIdentityPaused main{visibility:hidden;pointer-events:none}

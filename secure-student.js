@@ -738,8 +738,51 @@ function showReceipt(receipt) {
   const entry = new URL("./secure-student.html", location.href);
   entry.searchParams.set("lang", /^en(?:-|$)/i.test(document.documentElement.lang) ? "en" : "de");
   nextTest.href = entry.href;
-  actions.appendChild(nextTest);
-  host.appendChild(actions);
+  nextTest.className = "button secondary";
+  const nextPerson = document.createElement("button");
+  nextPerson.type = "button";
+  nextPerson.className = "button primary";
+  nextPerson.dataset.secureNextParticipant = "1";
+  nextPerson.textContent = /^en(?:-|$)/i.test(document.documentElement.lang) ? "Next person" : "Nächste Person";
+  const nextStatus = document.createElement("p");
+  nextStatus.dataset.secureNextStatus = "1";
+  nextStatus.className = "secureParticipantStatus";
+  nextStatus.setAttribute("role", "status");
+  nextStatus.textContent = /^en(?:-|$)/i.test(document.documentElement.lang)
+    ? "Same test code. Your submission stays saved."
+    : "Gleiche Testnummer. Deine Abgabe bleibt gespeichert.";
+  nextPerson.addEventListener("click", async () => {
+    if (nextPerson.disabled) return;
+    nextPerson.disabled = true;
+    nextStatus.textContent = "Abgabe wird geprüft …";
+    try {
+      const previous = api.readSession(quizId);
+      await api.beginNextParticipant(quizId, { expectedAttemptId: previous?.attemptId });
+      clearTimers();
+      confirmationPending?.abort();
+      const normalized = String(quizId).toUpperCase().replace(/[^A-Z0-9]/g, "");
+      // Remove only the confirmed previous person's draft and transient entry.
+      try {
+        for (const code of new Set([quizId, normalized])) {
+          const key = `gradecrew_secure_answers:v1:${code}:${previous.attemptId}`;
+          sessionStorage.removeItem(key);
+          sessionStorage.removeItem(key + ":ordering");
+        }
+        localStorage.removeItem(`gradecrew_secure_answers_persist:v1:${normalized}:${previous.attemptId}`);
+        const entry = JSON.parse(sessionStorage.getItem("gradecrew.studentEntry.v1") || "null");
+        if (entry?.quizId === normalized) sessionStorage.removeItem("gradecrew.studentEntry.v1");
+      } catch (_) { /* A new attempt has no access to the previous draft keys. */ }
+      host.replaceChildren();
+      $("secureAssessmentForm").replaceChildren();
+      $("secureStudentName").value = "";
+      location.reload();
+    } catch (error) {
+      nextStatus.textContent = error.message;
+      nextPerson.disabled = false;
+    }
+  });
+  actions.append(nextPerson, nextTest);
+  host.append(actions, nextStatus);
   const solutionNote = document.createElement("p");
   solutionNote.textContent = "Lösungen werden nicht automatisch mit der Abgabe freigegeben.";
   host.appendChild(solutionNote);
@@ -862,6 +905,46 @@ addEventListener("online", () => setConnection(true, "Verbunden"));
 addEventListener("offline", () => setConnection(false, "Offline"));
 addEventListener("beforeunload", saveDraft);
 
+function guardParticipantIdentity() {
+  if (!quizId) return true;
+  try { api.readSession(quizId); }
+  catch (error) {
+    if (error.code !== "session-replaced") return false;
+    clearTimers();
+    confirmationPending?.abort();
+    submitting = true;
+    frozenAnswers = null;
+    currentPaper = [];
+    currentAttempt = null;
+    $("secureAssessmentForm").inert = true;
+    $("secureAssessmentForm").replaceChildren();
+    $("secureResult").replaceChildren();
+    $("secureStudentName").value = "";
+    $("secureWaitingName").textContent = "";
+    showError(error);
+    return false;
+  }
+  return true;
+}
+addEventListener("storage", event => {
+  const normalized = String(quizId).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (event.key === `gradecrew_secure_assessment:v2:${normalized}` || event.key === null) guardParticipantIdentity();
+});
+// A cached/hidden page must not paint an old pupil's result on return.
+addEventListener("pagehide", () => document.documentElement.classList.add("secureIdentityPaused"));
+addEventListener("pageshow", () => {
+  guardParticipantIdentity();
+  document.documentElement.classList.remove("secureIdentityPaused");
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") document.documentElement.classList.add("secureIdentityPaused");
+  else {
+    guardParticipantIdentity();
+    document.documentElement.classList.remove("secureIdentityPaused");
+  }
+});
+
+
 $("secureJoinForm")?.addEventListener("submit", event => {
   event.preventDefault();
   const input = $("secureJoinCode");
@@ -910,6 +993,7 @@ async function bootstrap() {
   setConnection(navigator.onLine, navigator.onLine ? "Prüfungsserver wird geprüft …" : "Offline");
   try {
     const info = await api.getInfo(quizId);
+    if (info.sessionRunChanged) { location.reload(); return; }
     setConnection(true, "Verbunden");
     await restoreOrShowIntro(info);
   } catch (error) {

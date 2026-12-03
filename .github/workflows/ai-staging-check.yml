@@ -77,6 +77,9 @@ jobs:
       - name: Wilma teacher review contracts
         run: node --experimental-vm-modules --test teacher-grading-summary.test.mjs teacher-results-summary.test.mjs teacher-review-write.test.mjs wilma-*.test.mjs tools/ui/wilma-inline.test.cjs
 
+      - name: Shared-device handoff and school export contracts
+        run: node --experimental-vm-modules --test secure-participant-handoff.test.mjs school-export-context.test.mjs tools/school-work-export.test.mjs tools/school-class-export.test.mjs tools/school-export-context-ui.test.mjs
+
       - name: Practice solution publication tests
         run: node --test practice-solution-publication.test.mjs secure-offline-review-label.test.mjs
 
@@ -339,6 +342,7 @@ jobs:
       - run: node tools/browser-layout/student-timer-grid.cjs
       - run: node tools/browser-layout/student-submit.cjs
       - run: node tools/browser-layout/student-result-actions.cjs
+      - run: node tools/browser-layout/student-participant-handoff.cjs
       - run: node tools/browser-layout/wilma-review.cjs
         env:
           GC_LAYOUT_EVIDENCE: /tmp/gc-layout-evidence
