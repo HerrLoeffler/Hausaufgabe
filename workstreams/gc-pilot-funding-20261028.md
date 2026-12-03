@@ -67,3 +67,10 @@ Bei Ersatzchat zusätzlich [CHAT_RECOVERY.md](../docs/CHAT_RECOVERY.md) lesen.
 - Modell: `requested=gpt-6.1-sol/medium` für die zusammenhängende redaktionelle/visuelle Überarbeitung; beobachtetes Modell laut Host `gpt-6.1-sol`, tatsächlicher Aufwand `unknown`; kein Modellwechsel oder Agentstart.
 - Offene Punkte für eine Bewerbung: tatsächliche Gründungs-/Rechtsform-/Anteilsdaten und belastbare Nutzungs-/Geschäftszahlen. Diese Dokumentation ist keine Zulassungsbestätigung.
 - Genau ein nächster Schritt: Martin prüft die acht Folien; danach bestätigte Unternehmensdaten für die Einreichung ergänzen.
+
+## Didacta-Bewerbungsfassung vom 03.12.2026
+
+- Bestehendes Spaces-Deck, Page `page_9ecf918c6db881918b6b6b7aed6fe267`, auf zehn Folien weiterentwickelt. Problem und Vision vor der Produktdemo, Secure, Kompetenz-Feedback, Crew, Erprobung im Kollegium sowie Markt- und Vertriebsweg. Konkrete Bitte an die didacta: Schulleitungen und Träger für begleitete iPad-Piloten gewinnen.
+- Preismodell in der vertieften Billing-Regel am Head a512e0c3 bestätigt und als geplante Einführungspreise beschriftet: 14 Tage mit bis zu fünf neuen Tests, 15 EUR monatlich oder 120 EUR jährlich, Schullizenz 50 EUR je Lehrkraftplatz für zwölf Monate. Frühere Preiseinschätzung war unvollständig. Quelle: `docs/billing/business-rules.md` in PR411.
+- Zehn Slides visuell in Spaces geprüft. Lokal bearbeitbare PPTX mit zehn Folien und 17 geprüften eingebetteten Bilddateien: `outputs/gradecrew-didacta-2027/GradeCrew_Didacta_2027.pptx`. Kein Login-Link für den Download erforderlich. Keine Anwendung, Release-Stufe oder Produktion verändert.
+- Empirische Nutzungszahlen und freigegebenes Zitat offen. Martin als Entwickler und Mittelschullehrer mit ersten Rückmeldungen aus seinem Kollegium genannt. Unternehmensangaben vor der Einreichung prüfen.
