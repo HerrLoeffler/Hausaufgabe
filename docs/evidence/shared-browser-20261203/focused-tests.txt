@@ -1,0 +1,17 @@
+✔ secure assessment client uses callable functions and never imports Firestore (0.41225ms)
+✔ browser stores only its opaque attempt credential, never grading material (0.09575ms)
+✔ join codes keep legacy normalization semantics (0.076ms)
+✔ every new publication run clears the stale local attempt before resume (0.050791ms)
+✔ an ended public test can recover only an already-owned submitted attempt (0.059209ms)
+✔ submission sends answers but never client-computed points, grade or grading (0.060667ms)
+✔ normal public test link is canonicalized and handed to secure student page before app.js loads (0.32275ms)
+✔ secure handoff drops unrelated query/hash data (0.051042ms)
+✔ teacher preview remains inside the existing author application (0.072084ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 35.6675

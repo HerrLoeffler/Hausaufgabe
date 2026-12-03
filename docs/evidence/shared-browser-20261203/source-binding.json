@@ -1,0 +1,71 @@
+{
+  "source": "f723e71b1f91c17e39bb96f9e3eae4c6d5c9a450",
+  "laterSchoolSource": "6c09485637955520f7673cf1120d564392974cd1",
+  "preparedWilmaSourceUnchanged": "e82f8a3c23c316cede1149f34721badd7a1b1132",
+  "proofType": "local Git object and previously saved Live release manifest comparison; no new Cloud read or deployment",
+  "files": [
+    {
+      "path": "startup.js",
+      "sha256": "5a2da526587ff8e39a07a91b54610fe19d4a9e8461d5b732c6a04f480b34e838",
+      "identicalAcrossAllThreeSources": true,
+      "matchesPreviouslyReadLiveReleaseManifest": true
+    },
+    {
+      "path": "secure-student.js",
+      "sha256": "b8c44d27702d308b4bcf2963e2a959fe445782c4ca55b04977b0432f098c82cb",
+      "identicalAcrossAllThreeSources": true,
+      "matchesPreviouslyReadLiveReleaseManifest": true
+    },
+    {
+      "path": "secure-student.html",
+      "sha256": "1af3e0b54084a2b1e724ca66175210e3b71a4465b7ed46de5e91fdc8d0018a19",
+      "identicalAcrossAllThreeSources": true,
+      "matchesPreviouslyReadLiveReleaseManifest": true
+    },
+    {
+      "path": "secure-assessment-client.js",
+      "sha256": "3aeb30c8ea885c7a4214bf2a68c845b0c7843c22d0fa878a8e35aa95899141b5",
+      "identicalAcrossAllThreeSources": true,
+      "matchesPreviouslyReadLiveReleaseManifest": true
+    },
+    {
+      "path": "secure-draft-persistence.js",
+      "sha256": "2d6d137c2f089c489e4b9a28fc4ae6e4ce370b15ce15fac2c113ba6d3114a3a9",
+      "identicalAcrossAllThreeSources": true,
+      "matchesPreviouslyReadLiveReleaseManifest": true
+    },
+    {
+      "path": "student-attempt-guard.js",
+      "sha256": "8ba825354c11192a38c4bc99a017e17d383bbace4846ff7138aa567e217613f6",
+      "identicalAcrossAllThreeSources": true,
+      "matchesPreviouslyReadLiveReleaseManifest": true
+    }
+  ],
+  "handlerSourceComparison": [
+    {
+      "path": "assessment-functions/main.js",
+      "sha256": "d38c0d482229cd498c2bd737380d6d00cc333d18076318f72c8908c8aa3fbe92",
+      "identicalF723And6c": true
+    },
+    {
+      "path": "assessment-functions/lib/secure-lifecycle.js",
+      "sha256": "e57114b91a99a64e33a49e4f3a0787c58bab7d01712394a5d90b4195ed65a041",
+      "identicalF723And6c": true
+    },
+    {
+      "path": "assessment-functions/lib/offline-recovery-policy.js",
+      "sha256": "df9954614d815a8525bb02dd8d940bb087f23e551b1c6239a4b15ba271cbd662",
+      "identicalF723And6c": true
+    },
+    {
+      "path": "assessment-functions/lib/teacher-answer-decoder.js",
+      "sha256": "bbfa1e02e505d161110ad595fae69efec58ca5ff67a794319a6d9573d795f41e",
+      "identicalF723And6c": true
+    },
+    {
+      "path": "assessment-functions/lib/assessment-core.js",
+      "sha256": "ed24291ed5547d2c19cb185072a1e6161f05e699c48045b291d3e18a7aa34e4e",
+      "identicalF723And6c": true
+    }
+  ]
+}
