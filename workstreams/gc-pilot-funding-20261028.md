@@ -92,3 +92,8 @@ Bei Ersatzchat zusätzlich [CHAT_RECOVERY.md](../docs/CHAT_RECOVERY.md) lesen.
 
 - Sechs Aufgaben bei gleichmäßigem Scrolltempo und durchgehend sichtbarem Countdown. Ergänzt: Wörter markieren und Länder zuordnen. Die neu erzeugte deutsche Sprachspur nutzt exakt den sichtbaren Satz „Welche Messe dreht sich um Schule und Bildung?“ und eine lokal verfügbare deutsche Neuralstimme mit reduziertem Sprechtempo.
 - Lokale MP4: `outputs/gradecrew-didacta-2027/GradeCrew-Secure-Didacta-Durchlauf-20s.mp4`. Dekodiert und geprüft: exakt 20 s, 1280 × 720, 480 Bilder, H.264 und AAC. Exportierte Bilder aus allen sechs Aufgaben und der Zuordnung geprüft. Gestaltete Demo ohne Produkt- oder Releaseänderung.
+
+### Drei Crew-Clips für die Lehrkraftansicht
+
+- Drei gestaltete Clips im selben Stil wie die Secure-Demo. Gemeinsames Beispiel „At home“, Englisch Klasse 6. Remy führt von Unterrichtsmaterial und Testumfang zum Entwurf. Emmi präzisiert Aufgabe 1 von „Tür“ zu „Haustür“ und zeigt Vergleich und Speichern. Wilma zeigt neben der Auswertung per Lösungsschlüssel die fiktive Antwort „front“, den begründeten Teilpunktvorschlag und die Bestätigung durch die Lehrkraft.
+- Lokale Dateien unter `outputs/gradecrew-didacta-2027/`: `GradeCrew-Remy-Test-erstellen-20s.mp4`, `GradeCrew-Emmi-Aufgabe-ueberarbeiten-20s.mp4` und `GradeCrew-Wilma-Bewertung-20s.mp4`. Jede Datei dekodiert und visuell geprüft: exakt 20 s, 1280 × 720, 24 Bilder/s, H.264, AAC mit dezenten Interaktionsgeräuschen. Lokale Autorendateien unter `analysis/GC-PILOT-FUNDING-20261028/crew-clips/`. Keine Produkt- oder Releaseänderung.
