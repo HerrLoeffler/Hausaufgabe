@@ -97,3 +97,9 @@ Bei Ersatzchat zusätzlich [CHAT_RECOVERY.md](../docs/CHAT_RECOVERY.md) lesen.
 
 - Drei gestaltete Clips im selben Stil wie die Secure-Demo. Gemeinsames Beispiel „At home“, Englisch Klasse 6. Remy führt von Unterrichtsmaterial und Testumfang zum Entwurf. Emmi präzisiert Aufgabe 1 von „Tür“ zu „Haustür“ und zeigt Vergleich und Speichern. Wilma zeigt neben der Auswertung per Lösungsschlüssel die fiktive Antwort „front“, den begründeten Teilpunktvorschlag und die Bestätigung durch die Lehrkraft.
 - Lokale Dateien unter `outputs/gradecrew-didacta-2027/`: `GradeCrew-Remy-Test-erstellen-20s.mp4`, `GradeCrew-Emmi-Aufgabe-ueberarbeiten-20s.mp4` und `GradeCrew-Wilma-Bewertung-20s.mp4`. Jede Datei dekodiert und visuell geprüft: exakt 20 s, 1280 × 720, 24 Bilder/s, H.264, AAC mit dezenten Interaktionsgeräuschen. Lokale Autorendateien unter `analysis/GC-PILOT-FUNDING-20261028/crew-clips/`. Keine Produkt- oder Releaseänderung.
+
+### Crew-Clips mit ihren bisherigen Stimmen
+
+- Sprachliche Korrektur in Remys Entwurf und Emmis Ausgangsaufgabe: „Übersetze das Wort ‚Tür‘ ins Englische.“ Beide ursprünglichen 20-Sekunden-Dateien neu exportiert.
+- Je eine erweiterte Fassung mit großem animiert eingeblendetem Crew-Originalmotiv und rund drei Sekunden Ton aus der früheren GradeCrew-Präsentation. Verwendet wurden die vorhandenen Remy-, Emmi- und Wilma-Spuren aus `animation-v6/audio-elevenlabs/full-dialogue-v2/individual_tracks/`. Keine neue Stimme erzeugt.
+- Drei lokale MP4-Dateien im Didacta-Ausgabeordner mit Suffix `-mit-Crewintro.mp4`, jeweils 23,25 s bei 1280 × 720, H.264/AAC. Bildfolge und dekodierte Sprachspur geprüft. Keine Produktänderung.
