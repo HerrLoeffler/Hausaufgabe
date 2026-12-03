@@ -1,3 +1,5 @@
+> Aktueller Stand: e82f8a3 vollständig CI-grün, Stage veröffentlicht/abgenommen, enges Livepaket unabhängig geprüft; Livefreigabe noch offen. [Aktueller Abschlussbericht](REPORT.md). Die folgenden Zwischenstände bleiben als Historie erhalten.
+
 # Wilma-Typmatrix – gesicherter Zwischenstand 02.12.2026
 
 Task GC-PEDAGOGY-KB-01 / GC-WEB-REPAIR-20261007, bestehende PR438. **Unfertiger Quellkandidat, branch_only. Kein neuer Stage-/Live-Release.** Ausgangs-Live6c094856, Function00008-cax, Hostingee2dc478ddb9c4c8 bleibt unverändert. Neue Productionfreigabe liegt nicht vor.
