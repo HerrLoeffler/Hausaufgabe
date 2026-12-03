@@ -406,7 +406,7 @@ $('trainingDetails').onclick=async()=>{
     report.append(list);
   }catch{if(uid===owner&&tasks[index]===task)report.textContent='Prüfbericht konnte gerade nicht geladen werden.';}
 };
-const liveReview=mountLiveReview($('liveReview'),{readStatus:()=>api({action:'trainingAutoSummary'}),openDeck:load,getOwner:()=>uid});
+const liveReview=mountLiveReview($('liveReview'),{readStatus:()=>api({action:'trainingAutoSummary'}),readQuick:()=>api({action:'trainingQuickStatus'}),openDeck:load,getOwner:()=>uid});
 onAuthStateChanged(auth,async user=>{
   wishVoice.cancel();epoch++;uid=user?.uid||'';tasks=[];render();message('');
   $('login').hidden=!!uid;$('workspace').hidden=!uid;

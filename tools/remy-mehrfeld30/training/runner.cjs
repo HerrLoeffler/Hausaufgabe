@@ -303,6 +303,7 @@ async function recordTrainingFeedback({db,uid,quizId,q,data,event,latest,rating}
 }
 async function handleTraining(input){
   const {data}=input;
+  if(['trainingQuickRun','trainingQuickStatus'].includes(data.action))return require('./mapping-quick-run.cjs').handle(input,{providerCall});
   if(data.action.startsWith('trainingAuto'))return require('./auto-loop.cjs').handle({...input,engine:{providerCall,getRun}});
   if(data.action==='trainingCreate')return createRun(input);
   if(data.action==='trainingStep')return stepCase(input);

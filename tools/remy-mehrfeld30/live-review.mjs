@@ -54,7 +54,7 @@ export function historical(audit,outcome){
     holdoutTotal:outcome.transfer?.baseline?.total??null,timeline};
 }
 
-export function mountLiveReview(root,{readStatus,openDeck,getOwner,interval=20000}){
+export function mountLiveReview(root,{readStatus,readQuick,openDeck,getOwner,interval=20000}){
   const el=id=>root.querySelector('[data-live="'+id+'"]');
   let history,poll=0,historyError=false,epoch=0;
   const format=n=>Number.isSafeInteger(n)?n.toLocaleString('de-DE'):'Nicht erfasst';
@@ -96,6 +96,24 @@ export function mountLiveReview(root,{readStatus,openDeck,getOwner,interval=2000
         running:'Ein Laborlauf läuft. Der bisherige Server meldet noch keine Einzelstände.',paused:'Laborlauf pausiert.'};
       el('status').textContent=message[data?.status]??'Kein aktueller Lauf bestätigt.';
     }catch{if(owner===getOwner()&&generation===epoch)el('status').textContent='Aktueller Serverstatus nicht abrufbar. Die Zeitachse zeigt nur das Archiv.';}
+    const quick=el('quick-status'),list=el('quick-rows');
+    if(!quick||!list||!readQuick)return;
+    try{
+      const data=await readQuick();
+      if(owner!==getOwner()||generation!==epoch)return;
+      const rows=(data.batches||[]).flatMap(b=>b.rows||[]);
+      const outcomes={'machine-pass':'Schnelltest bestanden','route-only':'Zuordnung ausgeschlossen','blocked':'Gesperrt','missing':'Keine Antwort'};
+      const packs=(data.batches||[]).filter(b=>['screened','invalid-response','provider-failed'].includes(b.status)).length;
+      quick.textContent=data.status==='not-started'?'Noch nicht gestartet.':
+        packs+' von 4 Paketen abgeschlossen · '+rows.filter(r=>r.state==='machine-pass').length+' Zuordnungen grün im Schnelltest';
+      list.replaceChildren(...rows.map(r=>{
+        const li=root.ownerDocument.createElement('li');
+        li.textContent=(r.task?.text||r.id)+' · '+(outcomes[r.state]||'Offen');
+        return li;
+      }));
+    }catch{
+      if(owner===getOwner()&&generation===epoch)quick.textContent='Aktueller 20er-Schnelltest nicht abrufbar.';
+    }
   }
   el('refresh').onclick=()=>void refresh();
   el('open-archive').onclick=()=>{if(getOwner())void openDeck('training:auto-recipes-20261118-v1-final');};
