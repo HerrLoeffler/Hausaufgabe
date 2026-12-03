@@ -52,3 +52,18 @@ Martin/zentraler Owner wählt eine interessierte Schule und beantwortet die sieb
 - Genau ein nächster ausführbarer Schritt: konkrete Pilotschule und tatsächlichen Träger aus Martins Angaben bestimmen.
 
 Bei Ersatzchat zusätzlich [CHAT_RECOVERY.md](../docs/CHAT_RECOVERY.md) lesen.
+
+
+## Didacta-Pitchdeck: Überarbeitung vom 03.12.2026
+
+- Bestehende Task-ID fortgeführt, ausführender Fachchat dieser Recherche/Präsentation. Angefordert: klare, kurze GradeCrew-Vorstellung mit Original-Logo, kurzer Crew-Vorstellung und deutlichem Secure-Schwerpunkt.
+- Das bestehende Spaces-Deck wurde in place von zehn auf acht Folien verdichtet. Page-ID: `page_9ecf918c6db881918b6b6b7aed6fe267`. Bearbeitbarer Entwurf, keine Einreichung.
+- Originales GC-Zeichen aus `assets/gradecrew/brand-icon-v1.svg` unverändert groß auf dem Cover und klein auf jeder Inhaltsfolie. Bestehende Coco-/Remy-/Emmi-/Wilma-Figuren und eine Produktaufnahme aus der Kollegiumspräsentation weiterverwendet.
+- Inhalt: Produktablauf, Crew, Secure, Lehrkraftkontrolle, Gründer/Praxiserfahrung, geplantes Geschäftsmodell und Einführung/Wachstum. Jede Figur hat eine kurze Aufgabe. Secure hat eine eigene Folie mit ausdrücklich schematischer Testansicht; keine absolute Schummelsicherheit oder Store-Verfügbarkeit behauptet.
+- Quellen frisch geprüft: START_HERE, AGENTS, CHAT_CONTRACT, TODO, State und diese Übergabe auf main; Native-Übergabe `workstreams/secure-phone-compact-20261118.md`; Billing-Draft PR411 mit Head `a512e0c3faf7991b3b75df385f16d6f82b0a09dd`. Fünf kostenlose Tests, persönliches Premium und Schullizenzen als geplantes Modell. Keine verbindlichen Europreise gefunden.
+- Validierung: alle acht gespeicherten Folien gerendert und einzeln bei 1280×720 visuell auf Logo, Lesbarkeit, Abstände und inhaltliche Dopplungen geprüft. Produktgrafik und Text bleiben bearbeitbar; Marken-/Crew-Bilder sind Bildobjekte.
+- Reproduzierbare lokale Autorendatei: `analysis/GC-PILOT-FUNDING-20261028/revise-didacta-20261203.mjs`; lokales Protokoll im gleichen Aufgabenordner. Referenzdecks unverändert.
+- Dokumentationsbranch: `docs/gc-didacta-deck-20261203`, von frischem main erstellt. Kein App-Code, keine CI-/Deploy-Stufe geändert. Keine Bewerbung, Nachricht, Zahlung oder externe Veröffentlichung.
+- Modell: `requested=gpt-6.1-sol/medium` für die zusammenhängende redaktionelle/visuelle Überarbeitung; beobachtetes Modell laut Host `gpt-6.1-sol`, tatsächlicher Aufwand `unknown`; kein Modellwechsel oder Agentstart.
+- Offene Punkte für eine Bewerbung: tatsächliche Gründungs-/Rechtsform-/Anteilsdaten und belastbare Nutzungs-/Geschäftszahlen. Diese Dokumentation ist keine Zulassungsbestätigung.
+- Genau ein nächster Schritt: Martin prüft die acht Folien; danach bestätigte Unternehmensdaten für die Einreichung ergänzen.
