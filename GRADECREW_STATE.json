@@ -2923,7 +2923,7 @@
       "candidate_ci_job": 112587453495,
       "independent_review": "approved; two correction rounds preserved; final report analysis/web-acceptance-20261007/final-review.md",
       "no_scroll_story": true,
-      "next_action": "Close original revision/snapshot contract and remaining fixture; browser/review/exact CI and isolated Stage acceptance. No all-types completion claim.",
+      "next_action": "Await explicit Production approval for the prepared and independently reviewed e82f8a3 Live package (3 existing functions, 10 Hosting paths); no Live mutation before approval. Historical missing original-source recovery and physical device acceptance remain separate open items.",
       "previous_release": {
         "id": "web-repair-20261007",
         "stage": "staging_deployed",
@@ -5300,7 +5300,7 @@
         "staging_cap_legacy_requests": 7,
         "staging_monthly_budget_eur": 20
       },
-      "next_action": "Close original revision/snapshot contract and remaining fixture; browser/review/exact CI and isolated Stage acceptance. No all-types completion claim.",
+      "next_action": "Await explicit Production approval for the prepared and independently reviewed e82f8a3 Live package (3 existing functions, 10 Hosting paths); no Live mutation before approval. Historical missing original-source recovery and physical device acceptance remain separate open items.",
       "semantic_preview": {
         "stage": "staging_deployed",
         "source": "61a5e296adc4ac8421f0cea391e9dc6e6c0d46ec",
