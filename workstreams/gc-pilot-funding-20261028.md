@@ -84,3 +84,6 @@ Bei Ersatzchat zusätzlich [CHAT_RECOVERY.md](../docs/CHAT_RECOVERY.md) lesen.
 
 - Vier Aufgaben im vertikalen Wechsel bei durchgehend sichtbarem Countdown: Hörimpuls mit verfügbarem Ton, zwei Häkchen in der Mehrfachauswahl, Punkt P (3 | 2) und Bildfolge zur Schmetterlingsentwicklung. Für die Bildfolge vorhandene Secure-Bildmotive verwendet. Als gestaltete Demo gekennzeichnet. Die interaktiven Typen sind aus einem Secure-Staging-Browserlauf dokumentiert, kein neuer Gerätestatus.
 - Datei: `outputs/gradecrew-didacta-2027/GradeCrew-Secure-Durchlauf-10s.mp4`. 10,0 s, 1280 × 720, 24 Bilder/s, H.264 und AAC. Exportierte Bilder aus allen vier Aufgaben und einem Scrollwechsel gesichtet, Tonspur dekodiert und geprüft.
+
+
+- Didacta-spezifische Endfassung des Durchlaufs: Hörfrage „Welche Messe dreht sich um Schule und Bildung?“ mit der sichtbaren Auswahl „didacta“. Doppeltes Tierbeispiel entfernt, vier Aufgaben und Countdown erhalten. Lokal: `outputs/gradecrew-didacta-2027/GradeCrew-Secure-Didacta-Durchlauf-10s.mp4`. 10,0 s und Hörton im exportierten MP4 geprüft.
