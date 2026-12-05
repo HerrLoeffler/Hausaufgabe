@@ -52,3 +52,60 @@ Martin/zentraler Owner wählt eine interessierte Schule und beantwortet die sieb
 - Genau ein nächster ausführbarer Schritt: konkrete Pilotschule und tatsächlichen Träger aus Martins Angaben bestimmen.
 
 Bei Ersatzchat zusätzlich [CHAT_RECOVERY.md](../docs/CHAT_RECOVERY.md) lesen.
+
+
+## Didacta-Pitchdeck: Überarbeitung vom 03.12.2026
+
+- Bestehende Task-ID fortgeführt, ausführender Fachchat dieser Recherche/Präsentation. Angefordert: klare, kurze GradeCrew-Vorstellung mit Original-Logo, kurzer Crew-Vorstellung und deutlichem Secure-Schwerpunkt.
+- Das bestehende Spaces-Deck wurde in place von zehn auf acht Folien verdichtet. Page-ID: `page_9ecf918c6db881918b6b6b7aed6fe267`. Bearbeitbarer Entwurf, keine Einreichung.
+- Originales GC-Zeichen aus `assets/gradecrew/brand-icon-v1.svg` unverändert groß auf dem Cover und klein auf jeder Inhaltsfolie. Bestehende Coco-/Remy-/Emmi-/Wilma-Figuren und eine Produktaufnahme aus der Kollegiumspräsentation weiterverwendet.
+- Inhalt: Produktablauf, Crew, Secure, Lehrkraftkontrolle, Gründer/Praxiserfahrung, geplantes Geschäftsmodell und Einführung/Wachstum. Jede Figur hat eine kurze Aufgabe. Secure hat eine eigene Folie mit ausdrücklich schematischer Testansicht; keine absolute Schummelsicherheit oder Store-Verfügbarkeit behauptet.
+- Quellen frisch geprüft: START_HERE, AGENTS, CHAT_CONTRACT, TODO, State und diese Übergabe auf main; Native-Übergabe `workstreams/secure-phone-compact-20261118.md`; Billing-Draft PR411 mit Head `a512e0c3faf7991b3b75df385f16d6f82b0a09dd`. Fünf kostenlose Tests, persönliches Premium und Schullizenzen als geplantes Modell. Keine verbindlichen Europreise gefunden.
+- Validierung: alle acht gespeicherten Folien gerendert und einzeln bei 1280×720 visuell auf Logo, Lesbarkeit, Abstände und inhaltliche Dopplungen geprüft. Produktgrafik und Text bleiben bearbeitbar; Marken-/Crew-Bilder sind Bildobjekte.
+- Reproduzierbare lokale Autorendatei: `analysis/GC-PILOT-FUNDING-20261028/revise-didacta-20261203.mjs`; lokales Protokoll im gleichen Aufgabenordner. Referenzdecks unverändert.
+- Dokumentationsbranch: `docs/gc-didacta-deck-20261203`, von frischem main erstellt. Kein App-Code, keine CI-/Deploy-Stufe geändert. Keine Bewerbung, Nachricht, Zahlung oder externe Veröffentlichung.
+- Modell: `requested=gpt-6.1-sol/medium` für die zusammenhängende redaktionelle/visuelle Überarbeitung; beobachtetes Modell laut Host `gpt-6.1-sol`, tatsächlicher Aufwand `unknown`; kein Modellwechsel oder Agentstart.
+- Offene Punkte für eine Bewerbung: tatsächliche Gründungs-/Rechtsform-/Anteilsdaten und belastbare Nutzungs-/Geschäftszahlen. Diese Dokumentation ist keine Zulassungsbestätigung.
+- Genau ein nächster Schritt: Martin prüft die acht Folien; danach bestätigte Unternehmensdaten für die Einreichung ergänzen.
+
+## Didacta-Bewerbungsfassung vom 03.12.2026
+
+- Bestehendes Spaces-Deck, Page `page_9ecf918c6db881918b6b6b7aed6fe267`, auf zehn Folien weiterentwickelt. Problem und Vision vor der Produktdemo, Secure, Kompetenz-Feedback, Crew, Erprobung im Kollegium sowie Markt- und Vertriebsweg. Konkrete Bitte an die didacta: Schulleitungen und Träger für begleitete iPad-Piloten gewinnen.
+- Preismodell in der vertieften Billing-Regel am Head a512e0c3 bestätigt und als geplante Einführungspreise beschriftet: 14 Tage mit bis zu fünf neuen Tests, 15 EUR monatlich oder 120 EUR jährlich, Schullizenz 50 EUR je Lehrkraftplatz für zwölf Monate. Frühere Preiseinschätzung war unvollständig. Quelle: `docs/billing/business-rules.md` in PR411.
+- Zehn Slides visuell in Spaces geprüft. Lokal bearbeitbare PPTX mit zehn Folien und 17 geprüften eingebetteten Bilddateien: `outputs/gradecrew-didacta-2027/GradeCrew_Didacta_2027.pptx`. Kein Login-Link für den Download erforderlich. Keine Anwendung, Release-Stufe oder Produktion verändert.
+- Empirische Nutzungszahlen und freigegebenes Zitat offen. Martin als Entwickler und Mittelschullehrer mit ersten Rückmeldungen aus seinem Kollegium genannt. Unternehmensangaben vor der Einreichung prüfen.
+
+## Secure-Clip für die Didacta vom 03.12.2026
+
+- Eigenständige gestaltete Demo „Stadt der Zukunft“ mit originalem Secure-App-Zeichen, gesprochenem Hörimpuls, animiertem Video-Impuls und beispielhafter Antwortwahl. Im Bild als Demoansicht und der Video-Impuls ausdrücklich als Konzept gekennzeichnet. Die bestätigte Höraufgabenfunktion und der Status der Secure-App ändern sich nicht.
+- Lokale MP4: `outputs/gradecrew-didacta-2027/GradeCrew-Secure-Didacta-10s.mp4`. Dekodiert und geprüft: exakt 10 Sekunden, 1280 × 720, H.264, 240 Bilder und AAC-Ton. Beispielbilder aus drei Phasen geprüft. Keine echten Schülerdaten, keine Produkt- oder Releaseänderung.
+
+### Secure-Aufgabendurchlauf als überarbeitete Clipfassung
+
+- Vier Aufgaben im vertikalen Wechsel bei durchgehend sichtbarem Countdown: Hörimpuls mit verfügbarem Ton, zwei Häkchen in der Mehrfachauswahl, Punkt P (3 | 2) und Bildfolge zur Schmetterlingsentwicklung. Für die Bildfolge vorhandene Secure-Bildmotive verwendet. Als gestaltete Demo gekennzeichnet. Die interaktiven Typen sind aus einem Secure-Staging-Browserlauf dokumentiert, kein neuer Gerätestatus.
+- Datei: `outputs/gradecrew-didacta-2027/GradeCrew-Secure-Durchlauf-10s.mp4`. 10,0 s, 1280 × 720, 24 Bilder/s, H.264 und AAC. Exportierte Bilder aus allen vier Aufgaben und einem Scrollwechsel gesichtet, Tonspur dekodiert und geprüft.
+
+
+- Didacta-spezifische Endfassung des Durchlaufs: Hörfrage „Welche Messe dreht sich um Schule und Bildung?“ mit der sichtbaren Auswahl „didacta“. Doppeltes Tierbeispiel entfernt, vier Aufgaben und Countdown erhalten. Lokal: `outputs/gradecrew-didacta-2027/GradeCrew-Secure-Didacta-Durchlauf-10s.mp4`. 10,0 s und Hörton im exportierten MP4 geprüft.
+
+### Ruhigere 20-Sekunden-Fassung
+
+- Sechs Aufgaben bei gleichmäßigem Scrolltempo und durchgehend sichtbarem Countdown. Ergänzt: Wörter markieren und Länder zuordnen. Die neu erzeugte deutsche Sprachspur nutzt exakt den sichtbaren Satz „Welche Messe dreht sich um Schule und Bildung?“ und eine lokal verfügbare deutsche Neuralstimme mit reduziertem Sprechtempo.
+- Lokale MP4: `outputs/gradecrew-didacta-2027/GradeCrew-Secure-Didacta-Durchlauf-20s.mp4`. Dekodiert und geprüft: exakt 20 s, 1280 × 720, 480 Bilder, H.264 und AAC. Exportierte Bilder aus allen sechs Aufgaben und der Zuordnung geprüft. Gestaltete Demo ohne Produkt- oder Releaseänderung.
+
+### Drei Crew-Clips für die Lehrkraftansicht
+
+- Drei gestaltete Clips im selben Stil wie die Secure-Demo. Gemeinsames Beispiel „At home“, Englisch Klasse 6. Remy führt von Unterrichtsmaterial und Testumfang zum Entwurf. Emmi präzisiert Aufgabe 1 von „Tür“ zu „Haustür“ und zeigt Vergleich und Speichern. Wilma zeigt neben der Auswertung per Lösungsschlüssel die fiktive Antwort „front“, den begründeten Teilpunktvorschlag und die Bestätigung durch die Lehrkraft.
+- Lokale Dateien unter `outputs/gradecrew-didacta-2027/`: `GradeCrew-Remy-Test-erstellen-20s.mp4`, `GradeCrew-Emmi-Aufgabe-ueberarbeiten-20s.mp4` und `GradeCrew-Wilma-Bewertung-20s.mp4`. Jede Datei dekodiert und visuell geprüft: exakt 20 s, 1280 × 720, 24 Bilder/s, H.264, AAC mit dezenten Interaktionsgeräuschen. Lokale Autorendateien unter `analysis/GC-PILOT-FUNDING-20261028/crew-clips/`. Keine Produkt- oder Releaseänderung.
+
+### Crew-Clips mit ihren bisherigen Stimmen
+
+- Sprachliche Korrektur in Remys Entwurf und Emmis Ausgangsaufgabe: „Übersetze das Wort ‚Tür‘ ins Englische.“ Beide ursprünglichen 20-Sekunden-Dateien neu exportiert.
+- Je eine erweiterte Fassung mit großem animiert eingeblendetem Crew-Originalmotiv und rund drei Sekunden Ton aus der früheren GradeCrew-Präsentation. Verwendet wurden die vorhandenen Remy-, Emmi- und Wilma-Spuren aus `animation-v6/audio-elevenlabs/full-dialogue-v2/individual_tracks/`. Keine neue Stimme erzeugt.
+- Drei lokale MP4-Dateien im Didacta-Ausgabeordner mit Suffix `-mit-Crewintro.mp4`, jeweils 23,25 s bei 1280 × 720, H.264/AAC. Bildfolge und dekodierte Sprachspur geprüft. Keine Produktänderung.
+
+### Fertige PowerPoint für die Bewerbung vom 05.12.2026
+
+- Autorisierte Daten ergänzt: Martin Löffler ist Gründer und alleiniger Inhaber (100 %) des angemeldeten Einzelunternehmens. Eigene Unterrichtserprobung und qualitative Rückmeldungen der Kolleginnen und Kollegen bleiben als Praxisbeleg. Das Pflichtfeld Gründungsjahr wird im Bewerbungsformular gemäß Gewerbeanmeldung ausgefüllt. Der Verband nennt einen Bestand von etwa einem Jahr als Voraussetzung. [Formular](https://about.foundersfoundation.de/didacta-startup-2027-bewerbung), [offizielle Teilnahmebedingungen](https://www.didacta.de/didacta-start-up-award).
+- Datei: `outputs/gradecrew-didacta-2027/GradeCrew_Didacta_2027_Bewerbung.pptx`, SHA-256 `40fa60ad519fe910252c0e81cc30cc657a7a5e2e4ac43a7b1cda8ae52145b01d`. 14 bearbeitbare Folien mit Notizen und vier eingebetteten MP4s auf Folien 11 bis 14. Alle Clips in PowerPoint 365 für Mac gestartet. Endgültige Fassung bekam zusätzlich lesbare Folienverweise bei identischen Videos und Abspielknoten. Datei, Folienvorschaubilder und Paketvalidierung geprüft.
+- Bestehendes Design und Bewerbungsinhalt als Grundlage, mit den gestalteten Demonstrationen zu Remy, Emmi, Secure und Wilma im Anhang. Der Ausgangspunkt ist die lokale PPTX. Dieses Arbeitsergebnis hat keine Auswirkung auf Produkt oder Releases. Bewerbung noch nicht eingereicht.
