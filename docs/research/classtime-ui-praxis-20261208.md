@@ -1,3 +1,5 @@
+> **Aufsatzfortsetzung:** Zwei neue vergleichbare Aufträge und echte längere Abgaben auf beiden Plattformen geprüft. Vollständiger Classtime-Langtext, manuelle Teilpunkte und offener Reststatus; ältere Detaildiskrepanz im neuen Durchlauf nicht reproduziert. Kritischer GradeCrew-Textverlust6116→4000 separat belegt. [Aktuelle Aufsatzbefunde](classtime-aufsatzvergleich-20261208.md). Die damalige ungeklärte Beobachtung unten bleibt als Versuchshistorie erhalten.
+
 # Classtime praktisch erkundet: Layout, Struktur und Bedienung
 
 08.12.2026 · GC-EXTENDED-QUESTION-TYPES-01 · Ergänzung zur öffentlichen Quellenrecherche.
