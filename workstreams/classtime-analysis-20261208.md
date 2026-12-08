@@ -3,7 +3,7 @@
 - Auftrag: alle Einträge auf https://www.classtime.com/de/neuerungen und ihre Bedeutung für GradeCrew untersuchen, besonders Safe Exam Browser.
 - Verantwortlicher Chat: ausführender Recherchechat „Classtime-Konkurrenzanalyse“; Chat-Link unbekannt.
 - Bestehende fachliche Aufgabe: GC-EXTENDED-QUESTION-TYPES-01; Ergänzung zur [Marktrecherche](digital-task-market-research-20261022.md), deren offener Draft-PR290 und Historie erhalten bleiben. Kein neuer Laufzeit-Owner.
-- Arbeitszustand: Recherche abgeschlossen; Empfehlungen benötigen bei Umsetzung einen konkreten Fachauftrag.
+- Arbeitszustand: angemeldete Plattformerkundung aktiv; frühere Webrecherche erhalten.
 - Aufgabenbranch: docs/classtime-analysis-20261208; Basis: 4e09043cecda5003986c6db71d16b0b2f3447b30; Dokumentationsziel main.
 - Betroffene Dateien: docs/research/classtime-20261208.md, diese Übergabe, additive TODO-Zeile und ein Related-Branch im bestehenden Registry-Eintrag.
 - Primary Branch test/visual-24-pilot-20261025 und Integrationsziel feature/visual-prototype-ai-02-20261021 unverändert.
@@ -28,10 +28,23 @@ Verifiziert: vollständige23erInventarliste, Originalquellenzuordnung, lokale UT
 
 Auf GitHub gesichert durch den Commit dieses eigenen Dokumentationsbranches; exakter Abschlusscommit/PR in der Git-/PR-Historie. Kein Anwendungscode verändert. Zustand branch_only für diese Dokumentation, keine Integration behauptet. Kein Staging-/Productiondeploy, keine App-Store-Aktion, keine Kontaktaufnahme, kein Konto/Abokauf, keine bezahlten Generierungsrequests und keine neue Ausführungsbudgetreservierung. Bestehende Versuche/Budgets nicht verändert. Angefordertes/beobachtetes Runtime-Modell und Aufwand unknown; kein Modellwechsel oder Agentstart.
 
-## Genau nächster vorgeschlagener Fachschritt
+## Aktueller Nutzerauftrag und nächster Schritt
 
-Bestehenden Secure-/Assessment-Owner mit einer begrenzten SEB-Machbarkeitsprüfung an einem synthetischen Test auf Windows/Mac beauftragen: aktuelle Quellstände lesen, Zugang-/Config-/Clientnachweis, Abgabe, Unterbrechung und kontrollierten Ausstieg prüfen. Das ist eine Empfehlung aus der Analyse, kein bereits laufender Auftrag.
+Martin hat am08.12.2026 nach der Webrecherche ausdrücklich angeordnet: SEB vorerst nicht prüfen; manuelle Aufgabenerstellung als Ausgangspunkt; seinen angemeldeten Premiumzugang praktisch erkunden, besonders Layout, Struktur und Bedienung. Die frühere SEB-Empfehlung wird damit zurückgestellt und ist kein nächster Auftrag. Genau nächster Schritt dieser Erkundung: Fragensammlung/Suche, Ordner-/Mehrfachaktionen, Klassen- und Sessionübersicht praktisch lesen und anschließend die beobachteten Transferideen abschließend sichern.
 
 ## Wiederaufnahme
 
 Letzter gesicherter Teilschritt: vollständiger Bericht und dieses Dokumentationspaket. Ungesicherte Produktänderungen: keine. Laufende externe Produkt-/Provider-/Deployvorgänge aus diesem Auftrag: keine. Automatisch ausgelöste Dokumentationschecks gegebenenfalls im PR lesen; keine davon als Runtimeprüfung interpretieren. Vor Fortsetzung aktuellen Branch/PR und main lesen, Recherche nicht blind wiederholen. Keine Änderungen unter sources/.
+
+
+## Checkpoint: angemeldeter Testablauf, 08.12.2026
+
+- Autorisierung: Plattform praktisch erkunden; eigenes eindeutig benanntes Set „GradeCrew – Plattform-Erkundung (Testdaten)“ erstellt. Vorhandenes Set „test“ und Demo-Sets unverändert. Kein SEB geöffnet/aktiviert/geprüft.
+- Premium-Testzugang sichtbar bestätigt. Manuelle Erstellung im tatsächlich getesteten Ablauf; kein KI-Erstellungsweg gefunden. Elf Menüeinträge für Aufgabentypen gesehen. Kurzantwort: KI-Autoprüfung als verfügbar beschriftet. Aufsatz: ausdrücklich keine automatische KI-Validierung; Bewertungsraster laut Antwortdialog in Vorbereitung. Institutionellen Import aus älterer Webrecherche nicht als verfügbare Premium-Erstellung darstellen.
+- Eigenes synthetisches Set mit4Aufgaben/20Punkten (Einfachauswahl2, Kurzantwort4, Lücke4, Aufsatz10), Begleitmaterial, Lösungserläuterungen. Reale UI-Speicherung und Fragenwechsel geprüft. Beim Materialeingeben zunächst falsches Feld per Automationslocator getroffen, danach anhand gespeicherter Inhalte korrigiert und Material/Frage/Lösung separat nachgewiesen; kein Produktfehler daraus abgeleitet.
+- Testperson A als fiktiver Gast in eigener Session;4Antworten eingereicht und endgültige Abgabe im Lehrer-Dashboard bestätigt. Auswahl/Lücke automatisch6Punkte; Kurzantwort manuell4, Aufsatz manuell7,5; Lehrkraftgesamt17,5/20, Note2. Kommentar gespeichert, „Als Vorlage speichern“ sichtbar, keine globale Vorlage angelegt.
+- Ergebnisfreigabe getrennt von Bewertung praktisch geändert; Schülergesamt17,5/20,88%,Note2 sichtbar. Ergebnisübersicht zählt zunächst animiert hoch:0/3waren Zwischenstände, kein falscher Endgesamtwert. Auffälligkeit separat offen: Schüler-Aufsatzdetail zeigte danach0/10/leeren Text und Entwurfsstatus, obwohl Lehrkraft denselben Aufsatz mitText und7,5 sowie korrektem Gesamtwert zeigte; nach Neuladen gleich. Ursache/Verallgemeinerung ungeklärt, kein reproduzierter Fremdsystem-Bugfixauftrag.
+- Notenschlüssel-Dialog samt detaillierten Grenzen und Verteilung geöffnet; Standardtabelle für synthetische Session angewandt. Exportmenü mit Excel-/Session-PDF-/Schüler-PDF und Paketoptionen geprüft; keinen Export heruntergeladen. PDF-Inhalte laut Exportdialog an Schüleransicht gebunden.
+- Desktop sowie Browserbreiten820und390 betrachtet; Tablet komprimiert Seitenleiste, Handy nutzt Navigationsdrawer und Materialaufruf. Keine physische iPad-/Handyprüfung und keine Aussage über Bildschirmtastatur. Temporäre Viewportänderung zurückgesetzt.
+- Eigene Session ausdrücklich beendet, Beendet-Zustand und Reaktivieren-Knopf sichtbar. Keine echte Klasse eingeladen, keine E-Mail/Supportnachricht/öffentliche Bibliotheksveröffentlichung, kein Kauf und keine Kontoeinstellung geändert. Studenttab ist temporäre Erkundung; vorhandener Nutzertab bleibt offen. Screenshots nur angesehen, keine Screenshotdateien archiviert.
+- Browseraktivität vor diesem Checkpoint regulär abgeschlossen. Als nächste UI-Arbeit nur die noch offenen Strukturbereiche lesen. Keine automatische GradeCrew-Implementierung oder Veröffentlichung.
