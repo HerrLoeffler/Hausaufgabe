@@ -1,5 +1,7 @@
 # GradeCrew – gemeinsame To-do-Liste
 
+- [x] **GC-PILOT-FUNDING-20261028 · didacta-Juryfassung, 8. Dezember 2026.** Neue PowerPoint mit 14 Folien, vier eingebetteten Videos und bearbeitbarer XY-Modellrechnung nach Lehrkräftezahl. Gründerfolie am Ende. [Datei, Rechenbasis und Prüfungen](workstreams/gc-pilot-funding-20261028.md#juryfassung-nach-martins-neuordnung-vom-8-dezember-2026).
+
 - [x] **GC-PEDAGOGY-KB-01 · Automatische Wilma-Vorschläge Live und angenommen:** Quelle694/Hosting69a993a0, beide Origins215/215 Hashes,213 Dateien/Config und Tutorial ec7 erhalten; exakte CI40959952965 grün. Martin bestätigt Vorschläge ohne KI-Start; C1/2 per KI und D2/2 ohne API sind bestätigt gespeichert. Nur A/C haben Providerbelege: insgesamt2, konservativ2178MikroEUR, Reserve0. Neue Freitexte bleiben lehrerpflichtig. Weiterführende Qualitätstests und physische Geräteabnahme sind separat offen. [Beleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md).
 
 - [x] **GC-PEDAGOGY-KB-01 · Wilma Server-Präzisierung:** Backend54f ist veröffentlicht und durch den angenommenen Frontendstand694 ergänzt. Früherer Zwischenstand wird durch den aktuellen [Productionbeleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md) abgelöst.
