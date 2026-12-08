@@ -3,7 +3,7 @@
 - Auftrag: alle Einträge auf https://www.classtime.com/de/neuerungen und ihre Bedeutung für GradeCrew untersuchen, besonders Safe Exam Browser.
 - Verantwortlicher Chat: ausführender Recherchechat „Classtime-Konkurrenzanalyse“; Chat-Link unbekannt.
 - Bestehende fachliche Aufgabe: GC-EXTENDED-QUESTION-TYPES-01; Ergänzung zur [Marktrecherche](digital-task-market-research-20261022.md), deren offener Draft-PR290 und Historie erhalten bleiben. Kein neuer Laufzeit-Owner.
-- Arbeitszustand: Quellenrecherche und angemeldete Plattformerkundung abgeschlossen; Empfehlungen dokumentiert, keine Produktumsetzung.
+- Arbeitszustand: Recherche abgeschlossen; autorisierte Produktfortsetzung privat als branch_only umgesetzt und lokal geprüft. Neuer Kandidat noch nicht deployed.
 - Aufgabenbranch: docs/classtime-analysis-20261208; Basis: 4e09043cecda5003986c6db71d16b0b2f3447b30; Dokumentationsziel main.
 - Betroffene Dateien: docs/research/classtime-20261208.md, diese Übergabe, additive TODO-Zeile und ein Related-Branch im bestehenden Registry-Eintrag.
 - Primary Branch test/visual-24-pilot-20261025 und Integrationsziel feature/visual-prototype-ai-02-20261021 unverändert.
@@ -125,3 +125,21 @@ Jede Aufgabenfassung erhält vorher festgelegte Kriterien, alternative richtige 
 Private ursprüngliche Wilma-Quelle774f9053, isolierter Fortsetzungsbranch feat/wilma-essay-probe-20261208, gesicherte Commits b905fa9d/e1e83062/d9371895. Originalowner Wilma-Fachchat erhalten, keine Überschreibung seines Arbeitsbranches. Private Übergabe qa/essay-20261208/HANDOFF.md und bereinigte observations.json; keine Rohquittungen/Identitäten übertragen. Angefordert Sol/medium für komplexe Quell-/Bewertungsdiagnose, beobachtete tatsächliche Runtime unknown. Keine Modellumstellung behauptet.
 
 Öffentlicher Doku-PR462 bleibt Dokuarbeit; private UI branch_only,39lokaleTests, visuelle Abnahme blockiert, CI/integrated/staging/Production nicht erfolgt. Quellen-/Erstpraxisberichte und Versuchshistorie bleiben erhalten. Genau nächster Schritt: tatsächlichen Langtextverlust im vorhandenen Assessment-Workstream beheben und denselben vollständigen Fall wiederholen.
+
+
+## Autorisierte Produktfortsetzung09.12.2026 — branch_only
+
+Task GC-PEDAGOGY-KB-01 weiterverwenden; Recherchebezug GC-EXTENDED-QUESTION-TYPES-01. Privat gesicherter Kandidat33d01677d2bcee5bdfb89b9a6bdab600f74c1660, Branch feat/wilma-essay-probe-20261208. Produktsourcen bleiben privat; PR462 enthält ausschließlich Koordination. Vorherige offene Punkte oben sind historische Befunde; folgender Stand ersetzt die Aussage, der Textverlust sei noch völlig unbearbeitet.
+
+- Kritischer Langtextverlust im tatsächlichen Assessment-main.js→secure-lifecycle-Pfad behoben.6116Zeichen einschließlich Schluss/Unicode/Absätzen verlustfrei;20000Zeichen erlaubt,20001 mit expliziter Fehlermeldung abgewiesen. Keine Teilabgabe, bestehender Versuch bleibt offen. Serverseitige Aggregatgrenze und Clientzähler. Historische Versuchsfingerprints trotz neuer öffentlicher Limitmetadaten erhalten.
+- Aufsatz als auswählbares Format des bestehenden Freitexttyps. Individueller gespeicherter Bewertungsbogen mit Bereichen/Kriterien/Beschreibungen,0,5er-Punkten und0P-Rückmeldezeilen. Raster bestimmt Aufgabenmaximum; optional separater Aufsatz-Notenschlüssel. Editierbare Bildgeschichtevorlage22PInhalt+8PPlan, Sprache/Rechtschreibung0P. Eigener ursprünglicher Raster-Snapshot je neuem Aufsatzversuch, spätere Änderungen überschreiben ihn nicht. KI bekommt validierte Rasterregeln und den vollständigen Langtext; keine automatische volle Punktzahl durch Textgleichheit. Kriteriumsweise strukturierte KI-Punkte/Belege und vollständiger Handschrift-/OCR-Vergleich bleiben offen.
+- Dreisatz-Musterlösung und Antwort als lesbare Originaltabelle.360kg→100%,3,6kg→1%,54kg→15% mit÷100/×15 geprüft; keine r2c1-Kennungen/Aliaslisten in diesem Reviewpfad. Mathematikbewertung unverändert.
+- Veröffentlichte Prüfungen als vertikale Liste, getrennte Aktionen Live/Ergebnisse/Schülerlink und Veröffentlichungsregler. Bestehende bestätigte Beenden-Funktion verwenden; Ergebnisse erhalten, Liste bleibt geöffnet, Abbrechen/Fehler schalten nicht fälschlich aus. Auth-/Kontextprüfung und Fokus bei Aktualisierung. Laufzeitbereitstellung/Browserabnahme noch offen.
+
+Prüfbelege privat: Assessment167/167; UI88/88, zusätzlicher tatsächlicher End-handler-/Serializerlauf3/3 (zwei Serializerfälle bereits in88enthalten); neuer Wilma-Aufsatzkern3/3. Vollständige Wilma-Suite175/182, exakt dieselben sieben Fehler schon im isoliert archivierten Ausgangscommitcbf7a084 (Baseline172/179). Keine grüne Gesamtsuite behaupten. Tests mit synthetischem Provider,0neue kostenpflichtige Starts. Ältere2Starts dieser Untersuchung laut aktuellem Ownerhandoff im Zähler28bereits reconciliert, Reserve0; keine Rücksetzung.
+
+Aktuelle committete Wilma-Hinweisquelle2b3bc342 bewusst integriert; dessen Eulen-Hinweisleiste/Validierung erhalten. Fremde uncommittete All-Subject-/Fundusarbeit nicht übernommen oder verändert. Vor Integration frisch abgleichen.
+
+Release bleibt blockiert: erneute lesende DNS-Prüfung lieferte ENOTFOUND firestore.googleapis.com. Kein neuer Hosting-/Functions-/Rulesdeploy, keine Browser-/Geräteabnahme dieses Kandidaten. Vorherige file-/Socketfreigabegrenzen nicht umgangen. Hosting-Dateiliste muss die neuen Raster-/Tabellen-/Textlimitmodule einschließen; Assessment und Wilma brauchen ihre lokalen Vertragskopien. Backend zuerst ausrollen, danach zusammengehöriges Frontend; dann den ursprünglichen6116erFall und neue Aufsatzabgabe vollständig bis zur Lehrkraft prüfen. Aktuellen privaten Release-Train/Ownerstand davor prüfen. Production unverändert und nicht autorisiert.
+
+Nächster konkreter Schritt: privaten Kandidaten33d01677 im vorhandenen Releaseweg übernehmen, die sieben belegten Wilma-Baselinefehler mit dem aktiven Owner einordnen, gemeinsam auf isoliertem Staging ausrollen und die echte Durchlaufprüfung nachholen. Keine erneute kostenpflichtige Konkurrenz-/KI-Erkundung nötig. Vollständige private Übergabe: qa/essay-20261208/HANDOFF.md; Plan docs/superpowers/plans/2026-12-09-essay-rubric-lossless.md.

@@ -5958,6 +5958,37 @@
         ],
         "original_revision_stage_flow": "pass; Start animal -> own fictional editor color -> Submit animal -> original retained, provisional pupil receipt -> explicit teacher confirmation -> final receipt2",
         "live_package": "PASS independent exact3existingFunction/10Hostingpath composition;139/18/18 foreign archive entries and213foreign Hostinghashes/config preserved; rollback originals/IAM/config bound;36/36 actual-source tests each"
+      },
+      "essay_followup_20261209": {
+        "task_id": "GC-PEDAGOGY-KB-01",
+        "related_task": "GC-EXTENDED-QUESTION-TYPES-01",
+        "stage": "branch_only",
+        "source_visibility": "private_product_sources; public_documentation_only",
+        "branch": "feat/wilma-essay-probe-20261208",
+        "local_commit": "33d01677d2bcee5bdfb89b9a6bdab600f74c1660",
+        "coordination_pr": 462,
+        "scope": [
+          "lossless_text_submission",
+          "individual_essay_rubric_and_task_grade_scale",
+          "original_essay_rubric_snapshot",
+          "readable_dreisatz_reference",
+          "vertical_publication_list_actions"
+        ],
+        "verification": {
+          "assessment_tests": "167/167",
+          "ui_tests": "88/88",
+          "focused_actual_end_handler_and_serializer": "3/3; two serializer cases already included in88",
+          "new_wilma_essay_tests": "3/3",
+          "full_wilma_tests": "175/182; seven unchanged failures also reproduced at baseline cbf7a084172/179",
+          "paid_provider_starts": 0,
+          "visual_acceptance": "not_performed"
+        },
+        "preserved_wilma_source": "2b3bc342",
+        "foreign_uncommitted_work": "not_modified",
+        "staging": "not_deployed; ENOTFOUND firestore.googleapis.com",
+        "production": "unchanged; no_authorization",
+        "handoff": "workstreams/classtime-analysis-20261208.md",
+        "next_action": "Reconcile current private owner/release train and baseline failures, deploy assessment before matching Hosting/Wilma, then repeat exact6116-character end-to-end case and new essay rubric workflow on isolated staging."
       }
     },
     {
