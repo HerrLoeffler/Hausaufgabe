@@ -1,0 +1,22 @@
+[
+  {
+    "path": "/learning.html",
+    "status": 404
+  },
+  {
+    "path": "/games/",
+    "status": 404
+  },
+  {
+    "path": "/games/fast-quiz/",
+    "status": 404
+  },
+  {
+    "path": "/games/vocab-rush/",
+    "status": 404
+  },
+  {
+    "path": "/games/fehlerjagd/",
+    "status": 404
+  }
+]

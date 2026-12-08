@@ -1,0 +1,248 @@
+{
+  "observedAt": "2026-12-08T16:35:56.074Z",
+  "origin": "https://gradecrew.de",
+  "manifestCommit": "a066f56fe514001a96a338af86e85a05f45d50e0",
+  "manifestFileCount": 223,
+  "checks": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "sha256": "d22bd51587a8f1d34c7917276e8f315dc8610e6b6d8afbe8f7a2ff29625dc99a",
+      "manifestValue": "d22bd51587a8f1d34c7917276e8f315dc8610e6b6d8afbe8f7a2ff29625dc99a",
+      "matches": true
+    },
+    {
+      "file": "workspace.html",
+      "status": 200,
+      "sha256": "53fa5051dccf617fbed24913e13c1f80aa498ab12f1bf5c2c1e22ccb659e046d",
+      "manifestValue": "53fa5051dccf617fbed24913e13c1f80aa498ab12f1bf5c2c1e22ccb659e046d",
+      "matches": true
+    },
+    {
+      "file": "secure-student.html",
+      "status": 200,
+      "sha256": "1af3e0b54084a2b1e724ca66175210e3b71a4465b7ed46de5e91fdc8d0018a19",
+      "manifestValue": "1af3e0b54084a2b1e724ca66175210e3b71a4465b7ed46de5e91fdc8d0018a19",
+      "matches": true
+    },
+    {
+      "file": "homepage/app.js",
+      "status": 200,
+      "sha256": "8dc4b6e63eeb708d984b84e703d303ed542f4fe6f1a564cb5e639752109b5dc9",
+      "manifestValue": "8dc4b6e63eeb708d984b84e703d303ed542f4fe6f1a564cb5e639752109b5dc9",
+      "matches": true
+    },
+    {
+      "file": "homepage/entry-route.js",
+      "status": 200,
+      "sha256": "dcf9e99d65e4a9c30b135c8f5bc7df5bff94bdcd097a64b3444f66cbacb3b003",
+      "manifestValue": "dcf9e99d65e4a9c30b135c8f5bc7df5bff94bdcd097a64b3444f66cbacb3b003",
+      "matches": true
+    },
+    {
+      "file": "startup.js",
+      "status": 200,
+      "sha256": "5a2da526587ff8e39a07a91b54610fe19d4a9e8461d5b732c6a04f480b34e838",
+      "manifestValue": "5a2da526587ff8e39a07a91b54610fe19d4a9e8461d5b732c6a04f480b34e838",
+      "matches": true
+    },
+    {
+      "file": "app.js",
+      "status": 200,
+      "sha256": "52cd2852ec6f50fb722f491631ab9795c044d0b2cf99139061c4ea30544cae57",
+      "manifestValue": "52cd2852ec6f50fb722f491631ab9795c044d0b2cf99139061c4ea30544cae57",
+      "matches": true
+    },
+    {
+      "file": "secure-student.js",
+      "status": 200,
+      "sha256": "b8c44d27702d308b4bcf2963e2a959fe445782c4ca55b04977b0432f098c82cb",
+      "manifestValue": "b8c44d27702d308b4bcf2963e2a959fe445782c4ca55b04977b0432f098c82cb",
+      "matches": true
+    }
+  ],
+  "pages": [
+    {
+      "label": "public",
+      "route": "/",
+      "status": 200,
+      "url": "https://gradecrew.de/",
+      "links": [
+        {
+          "text": "GradeCrewTests. Einfach digital.",
+          "href": "#",
+          "visible": true
+        },
+        {
+          "text": "Schülerzugang",
+          "href": "/secure-student.html",
+          "visible": true
+        },
+        {
+          "text": "Anmelden",
+          "href": "/workspace.html?intent=login",
+          "visible": true
+        },
+        {
+          "text": "Konto erstellen",
+          "href": "/workspace.html?intent=register",
+          "visible": true
+        },
+        {
+          "text": "Datenschutz",
+          "href": "/datenschutz.html",
+          "visible": true
+        },
+        {
+          "text": "Impressum",
+          "href": "/impressum.html",
+          "visible": true
+        },
+        {
+          "text": "Support",
+          "href": "/support.html",
+          "visible": true
+        }
+      ],
+      "visibleText": "GradeCrew\nSchülerzugang\nDE\nEN\nAnmelden\nKonto erstellen\n\nFÜR LEHRKRÄFTE ALLER SCHULFORMEN\n\nGute Tests\nentstehen im Team.\n\nDeine Idee wird ein digitaler Test.\nDie Crew hilft beim Erstellen, Verbessern und Auswerten.\n\nCoco\nRemy\nEmmi\nWilma\n\nINTERAKTIVE VORSCHAU\n\nGradeCrew Testübersicht\nAufgabe 1 von 10 · Koordinaten\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n01\nMathematik / Koordinaten\nSetze A auf (−2 | 1) und B auf (2 | 3).\n-4\n-4\n-3\n-3\n-2\n-2\n-1\n-1\n1\n1\n2\n2\n3\n3\n4\n4\nA\nB\n01 / 10\nTest auswerten\n\nMit „Tests“ meinen wir digitale Aufgaben und Übungen. Die Lehrkraft entscheidet, ob und wie sie diese im Unterricht einsetzt und bewertet.\n\nDatenschutz\nImpressum\nSupport"
+    },
+    {
+      "label": "workspace-auth",
+      "route": "/workspace.html?intent=login",
+      "status": 200,
+      "url": "https://gradecrew.de/workspace.html?intent=login",
+      "links": [
+        {
+          "text": "Zum Inhalt springen",
+          "href": "#mainContent",
+          "visible": true
+        },
+        {
+          "text": "GradeCrewTests. Einfach digital.",
+          "href": "https://gradecrew.de/",
+          "visible": true
+        },
+        {
+          "text": "Schülerzugang",
+          "href": "https://gradecrew.de/secure-student.html",
+          "visible": true
+        },
+        {
+          "text": "Anmelden",
+          "href": "https://gradecrew.de/workspace.html?intent=login",
+          "visible": true
+        },
+        {
+          "text": "Konto erstellen",
+          "href": "https://gradecrew.de/workspace.html?intent=register",
+          "visible": true
+        },
+        {
+          "text": "← Zurück",
+          "href": "https://gradecrew.de/",
+          "visible": true
+        },
+        {
+          "text": "← Zurück",
+          "href": "https://gradecrew.de/",
+          "visible": false
+        },
+        {
+          "text": "Datenschutz",
+          "href": "https://gradecrew.de/datenschutz.html",
+          "visible": true
+        },
+        {
+          "text": "Impressum",
+          "href": "https://gradecrew.de/impressum.html",
+          "visible": true
+        },
+        {
+          "text": "Support",
+          "href": "https://gradecrew.de/support.html",
+          "visible": true
+        },
+        {
+          "text": "Firebase Console öffnen",
+          "href": "#",
+          "visible": false
+        },
+        {
+          "text": "Datenschutz lesen",
+          "href": "datenschutz.html",
+          "visible": false
+        },
+        {
+          "text": "Datenschutz",
+          "href": "datenschutz.html",
+          "visible": true
+        },
+        {
+          "text": "Impressum",
+          "href": "impressum.html",
+          "visible": true
+        },
+        {
+          "text": "Support",
+          "href": "support.html",
+          "visible": true
+        }
+      ],
+      "visibleText": "Zum Inhalt springen\nGradeCrew\nSchülerzugang\nDE\nEN\nAnmelden\nKonto erstellen\n\nFÜR LEHRKRÄFTE ALLER SCHULFORMEN\n\nGute Tests\nentstehen im Team.\n\nDeine Idee wird ein digitaler Test.\nDie Crew hilft beim Erstellen, Verbessern und Auswerten.\n\nCoco\nRemy\nEmmi\nWilma\n← Zurück\nWillkommen zurück in der Crew.\n\nMelde dich an und mach dort weiter, wo du aufgehört hast.\n\nE-Mail\nPasswort\nAnmelden\nPasswort vergessen?\n\nNeu bei GradeCrew? Konto erstellen\n\nMit „Tests“ meinen wir digitale Aufgaben und Übungen. Die Lehrkraft entscheidet, ob und wie sie diese im Unterricht einsetzt und bewertet.\n\nDatenschutz\nImpressum\nSupport\nDatenschutz\nImpressum\nSupport"
+    },
+    {
+      "label": "secure-entry",
+      "route": "/secure-student.html",
+      "status": 200,
+      "url": "https://gradecrew.de/secure-student.html",
+      "links": [
+        {
+          "text": "GradeCrewSicherer Leistungsnachweis",
+          "href": "https://gradecrew.de/",
+          "visible": false
+        },
+        {
+          "text": "GradeCrewTests. Einfach digital.",
+          "href": "https://gradecrew.de/",
+          "visible": true
+        },
+        {
+          "text": "Schülerzugang",
+          "href": "https://gradecrew.de/secure-student.html",
+          "visible": true
+        },
+        {
+          "text": "Anmelden",
+          "href": "https://gradecrew.de/workspace.html?intent=login",
+          "visible": true
+        },
+        {
+          "text": "Konto erstellen",
+          "href": "https://gradecrew.de/workspace.html?intent=register",
+          "visible": true
+        },
+        {
+          "text": "← Zurück",
+          "href": "https://gradecrew.de/",
+          "visible": true
+        },
+        {
+          "text": "Datenschutz",
+          "href": "https://gradecrew.de/datenschutz.html",
+          "visible": true
+        },
+        {
+          "text": "Impressum",
+          "href": "https://gradecrew.de/impressum.html",
+          "visible": true
+        },
+        {
+          "text": "Support",
+          "href": "https://gradecrew.de/support.html",
+          "visible": true
+        }
+      ],
+      "visibleText": "GradeCrew\nSchülerzugang\nDE\nEN\nAnmelden\nKonto erstellen\n\nFÜR LEHRKRÄFTE ALLER SCHULFORMEN\n\nGute Tests\nentstehen im Team.\n\nDeine Idee wird ein digitaler Test.\nDie Crew hilft beim Erstellen, Verbessern und Auswerten.\n\nCoco\nRemy\nEmmi\nWilma\nTest oder Übung öffnen\n\nGib deinen Testcode und Namen ein.\n\nTestcode\nDein Name\nZum Test\n← Zurück\n\nMit „Tests“ meinen wir digitale Aufgaben und Übungen. Die Lehrkraft entscheidet, ob und wie sie diese im Unterricht einsetzt und bewertet.\n\nDatenschutz\nImpressum\nSupport"
+    }
+  ]
+}

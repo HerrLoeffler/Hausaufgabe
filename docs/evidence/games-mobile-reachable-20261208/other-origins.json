@@ -1,0 +1,22 @@
+[
+  {
+    "origin": "https://hausaufgabe-staging.web.app",
+    "status": 200,
+    "sha256": "2cbcba9bce1b6cb4233052a7cc1ff674b79740461fe200bf7ac9f58ef8b5efb9",
+    "commit": "a066f56fe514001a96a338af86e85a05f45d50e0",
+    "project": "hausaufgabe-staging",
+    "environment": "production",
+    "fileCount": 223,
+    "gamePaths": []
+  },
+  {
+    "origin": "https://gradecrew-staging-2026.web.app",
+    "status": 200,
+    "sha256": "9dbb55eea1765c23c4473c6ca8fa05907582c1494776cdd53d33eda65c6af937",
+    "commit": "a066f56fe514001a96a338af86e85a05f45d50e0",
+    "project": "gradecrew-staging-2026",
+    "environment": "staging",
+    "fileCount": 260,
+    "gamePaths": []
+  }
+]
