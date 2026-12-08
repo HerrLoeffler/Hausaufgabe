@@ -1,10 +1,12 @@
 # Classtime und GradeCrew – vollständige Auswertung der Neuerungsseite
 
-Stand: 08.12.2026 · GC-EXTENDED-QUESTION-TYPES-01 · Recherche und Empfehlungen, keine Implementierungsfreigabe.
+Stand: 08.12.2026 · GC-EXTENDED-QUESTION-TYPES-01 · Öffentliche Quellenrecherche; aktueller Folgeauftrag im Praxisbericht.
+
+**Aktualisierung nach angemeldeter Erkundung:** Martin hat SEB ausdrücklich zurückgestellt. Der normale Premium-Erstellungsweg wurde praktisch als manuell bestätigt; institutioneller KI-Import ist davon getrennt. Für die aktuellen Layout-, Struktur- und Produktprioritäten gilt der [Praxisbericht](classtime-ui-praxis-20261208.md). Die nachfolgenden technischen SEB-Ausführungen dokumentieren die erste Quellenrecherche und erteilen keinen Prüfauftrag.
 
 **Bewertung: 9/10 als direkter Wettbewerber für digitale Leistungsnachweise.** Bewertet wird die dokumentierte Überschneidung mit GradeCrews Zielablauf: erstellen, durchführen, bewerten und zurückgeben. Die Zahl ist eine begründete Einschätzung der Wettbewerbsrelevanz, kein gemessener Marktanteil und keine Qualitätsnote nach Praxistest. Besonders stark ist die Verbindung aus Prüfungsumgebung, Unterrichtssteuerung, wiederverwendbarer Bewertung und schulischen Integrationen. [S1–S3, S8–S13]
 
-Geprüft wurden alle 23 auf der angegebenen Seite veröffentlichten Einträge von Juli 2021 bis August 2026 sowie die relevanten aktuellen Hilfen, Lizenzinformationen, KI-Erklärungen und SEB-Entwicklerunterlagen. Veraltete Hilfelinks wurden soweit möglich durch aktuelle Originalartikel ersetzt. Kein angemeldeter Classtime-Test, kein Sicherheitstest ihrer Systeme und keine vollständige Auswertung aller eingebetteten Videos. Dokumentierte Funktionen und eigene Schlussfolgerungen bleiben getrennt.
+Geprüft wurden alle 23 auf der angegebenen Seite veröffentlichten Einträge von Juli 2021 bis August 2026 sowie die relevanten aktuellen Hilfen, Lizenzinformationen, KI-Erklärungen und SEB-Entwicklerunterlagen. Veraltete Hilfelinks wurden soweit möglich durch aktuelle Originalartikel ersetzt. Diese erste Recherchephase enthielt keinen angemeldeten Classtime-Test, keinen Sicherheitstest ihrer Systeme und keine vollständige Auswertung aller eingebetteten Videos. Die anschließende angemeldete Erkundung ist separat dokumentiert. Dokumentierte Funktionen und eigene Schlussfolgerungen bleiben getrennt.
 
 **1. Vollständiges Inventar der Neuerungsseite**
 
@@ -143,15 +145,16 @@ Ein möglicher Positionierungssatz als Ziel, nicht als heutiges Leistungsverspre
 
 „Fachlich geprüft“ darf erst verwendet werden, wenn der konkrete Prüfvertrag tatsächlich greift. Weder unbelegte 99,99-Prozent-Qualität noch vollständige Betrugssicherheit versprechen.
 
-**7. Priorität und nächster ausführbarer Schritt**
+**7. Aktuelle Prioritäten nach Martins Folgeauftrag**
 
-1. **Prüfungsmodus klären:** bestehenden Secure-/Assessment-Owner mit einer begrenzten SEB-Machbarkeitsprüfung beauftragen; aktuelle Builds und Backendverträge lesen, dann Windows/Mac-Anbindung mit einem synthetischen Test praktisch nachweisen. Keine zweite Secure-App beginnen.
-2. **Kernablauf vergleichen:** identisches rechtlich nutzbares Material in beiden Produkten, gleiche Gerätegruppe, gleiche Aufgaben und transparente Bewertungsmaßstäbe. Ergebnis sind Zeit bis einsatzbereit, nötige Korrekturen, fehlende Inhalte, Abgabezuverlässigkeit und Rückgabequalität. Keine Vergleichszahlen vor Versuch.
-3. **Vorhandene Arbeit vervollständigen:** Import, Wilma, Schülernavigation, Noten und Export mit ihren Owners abgleichen. Bereits vorhandene PRs nicht neu implementieren; dieser Bericht erteilt keine Sammelfreigabe.
-4. **Ein klares Prüfungsprofil entwerfen:** sichere Voreinstellungen, individuelle Zeit/Hilfen und getrennte Ergebnisfreigabe; zunächst am bestehenden Produkt prüfen, welche Lücken tatsächlich bestehen.
-5. **Verkauf mit Belegen unterstützen:** wenige verständliche Anwendungsfälle, echte freigegebene Lehrkraftstimmen, überprüfbare Sicherheits-/Datenschutzaussagen. Sichtbare Produktneuerungen erst nach belegtem Release ankündigen.
+Die ursprüngliche Empfehlung einer SEB-Machbarkeitsprüfung ist zurückgestellt. SEB wurde im Folgeauftrag weder geöffnet noch aktiviert.
 
-Der unmittelbar nächste vorgeschlagene Fachauftrag ist Punkt 1. Die übrigen Punkte sind priorisierte Empfehlungen und lösen keine automatische Umsetzung aus. Production bleibt unverändert.
+1. Bestehende GradeCrew-Ansichten für Testmaterial, Durchführungen und Klassen gegen das beobachtete Strukturmodell abgleichen.
+2. Gemeinsamen Editor für manuelle und KI-erstellte Aufgaben, Aufgabenwechsel und verständliche Speicherung prüfen.
+3. Bestehende Wilma-Ansichten auf kompakten Antwortvergleich und nachvollziehbare kriteriale Teilpunkte ausrichten.
+4. Material und Aufgabenliste auf Tablet/Handy sowie Modusvoreinstellungen und Rückgabevorschau fachlich ausarbeiten.
+
+Konkrete Beobachtungen, tatsächlich ausgeführter Testablauf, Grenzen und Gestaltungsempfehlungen stehen im [Praxisbericht](classtime-ui-praxis-20261208.md). Genau nächster vorgeschlagener Fachschritt: begrenzter Soll-Ist-Abgleich der drei Kernansichten Tests, Editor und Wilma. Keine automatische Umsetzung oder Productionfreigabe.
 
 **Quellenverzeichnis – Originalquellen, am 08.12.2026 gelesen**
 

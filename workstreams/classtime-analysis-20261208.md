@@ -3,7 +3,7 @@
 - Auftrag: alle Einträge auf https://www.classtime.com/de/neuerungen und ihre Bedeutung für GradeCrew untersuchen, besonders Safe Exam Browser.
 - Verantwortlicher Chat: ausführender Recherchechat „Classtime-Konkurrenzanalyse“; Chat-Link unbekannt.
 - Bestehende fachliche Aufgabe: GC-EXTENDED-QUESTION-TYPES-01; Ergänzung zur [Marktrecherche](digital-task-market-research-20261022.md), deren offener Draft-PR290 und Historie erhalten bleiben. Kein neuer Laufzeit-Owner.
-- Arbeitszustand: angemeldete Plattformerkundung aktiv; frühere Webrecherche erhalten.
+- Arbeitszustand: Quellenrecherche und angemeldete Plattformerkundung abgeschlossen; Empfehlungen dokumentiert, keine Produktumsetzung.
 - Aufgabenbranch: docs/classtime-analysis-20261208; Basis: 4e09043cecda5003986c6db71d16b0b2f3447b30; Dokumentationsziel main.
 - Betroffene Dateien: docs/research/classtime-20261208.md, diese Übergabe, additive TODO-Zeile und ein Related-Branch im bestehenden Registry-Eintrag.
 - Primary Branch test/visual-24-pilot-20261025 und Integrationsziel feature/visual-prototype-ai-02-20261021 unverändert.
@@ -30,7 +30,7 @@ Auf GitHub gesichert durch den Commit dieses eigenen Dokumentationsbranches; exa
 
 ## Aktueller Nutzerauftrag und nächster Schritt
 
-Martin hat am08.12.2026 nach der Webrecherche ausdrücklich angeordnet: SEB vorerst nicht prüfen; manuelle Aufgabenerstellung als Ausgangspunkt; seinen angemeldeten Premiumzugang praktisch erkunden, besonders Layout, Struktur und Bedienung. Die frühere SEB-Empfehlung wird damit zurückgestellt und ist kein nächster Auftrag. Genau nächster Schritt dieser Erkundung: Fragensammlung/Suche, Ordner-/Mehrfachaktionen, Klassen- und Sessionübersicht praktisch lesen und anschließend die beobachteten Transferideen abschließend sichern.
+Martin hat am08.12.2026 nach der Webrecherche ausdrücklich angeordnet: SEB vorerst nicht prüfen; manuelle Aufgabenerstellung als Ausgangspunkt; seinen angemeldeten Premiumzugang praktisch erkunden, besonders Layout, Struktur und Bedienung. Die frühere SEB-Empfehlung wird damit zurückgestellt und ist kein nächster Auftrag. Die Fragensammlung/Suche, Ordner-/Mehrfachaktionen, Klassen- und Sessionübersicht wurden ebenfalls erkundet. Genau nächster vorgeschlagener Fachschritt: begrenzter Soll-Ist-Abgleich der bestehenden GradeCrew-Ansichten Tests, Editor und Wilma anhand des Praxisberichts; noch kein Implementierungsauftrag.
 
 ## Wiederaufnahme
 
@@ -48,3 +48,18 @@ Letzter gesicherter Teilschritt: vollständiger Bericht und dieses Dokumentation
 - Desktop sowie Browserbreiten820und390 betrachtet; Tablet komprimiert Seitenleiste, Handy nutzt Navigationsdrawer und Materialaufruf. Keine physische iPad-/Handyprüfung und keine Aussage über Bildschirmtastatur. Temporäre Viewportänderung zurückgesetzt.
 - Eigene Session ausdrücklich beendet, Beendet-Zustand und Reaktivieren-Knopf sichtbar. Keine echte Klasse eingeladen, keine E-Mail/Supportnachricht/öffentliche Bibliotheksveröffentlichung, kein Kauf und keine Kontoeinstellung geändert. Studenttab ist temporäre Erkundung; vorhandener Nutzertab bleibt offen. Screenshots nur angesehen, keine Screenshotdateien archiviert.
 - Browseraktivität vor diesem Checkpoint regulär abgeschlossen. Als nächste UI-Arbeit nur die noch offenen Strukturbereiche lesen. Keine automatische GradeCrew-Implementierung oder Veröffentlichung.
+
+
+## Abschluss der angemeldeten Erkundung
+
+[Praxisbericht](../docs/research/classtime-ui-praxis-20261208.md) mit tatsächlichem Ablauf, Bewertung8/10 im beobachteten Umfang und konkreten Layout-/Strukturvorschlägen abgeschlossen. Die erste Quellenanalyse erhielt einen Vorranghinweis und aktualisierte Prioritäten; SEB zurückgestellt. Manuelle Erstellung im Premiumablauf klar vom institutionellen KI-Import getrennt.
+
+Weitere tatsächlich gelesene UI: Sessionliste mit Status, Klassen-/Labelfilter, Datum und Archiv; leere Klassenübersicht und abgebrochene Klassenanlage; Ordnerdialog abgebrochen; Mehrfachauswahl mit kontextbezogenen Aktionen; Teilen-Dialog gelesen, keinen Link versandt; öffentliche Suche Prozentrechnung mit sechs Treffern und aufklappbare13-Fragen-Vorschau ohne Übernahme. Editorzähler öffnet im beobachteten Desktopstand ein Fragenmenü, keine permanent sichtbare Seitenliste. Leere/anfängliche Hilfen von späterer kompakter Inhaltsansicht getrennt.
+
+Premium-Kontoansicht zeigte14EURmonatlich,12EUR/Monat bei36EURvierteljährlicherAbrechnung,8EUR/Monat bei96EURjährlicherAbrechnung. Nur beobachtetes Angebot; kein Kauf/keine Rechnung/keine Steuerprüfung. Keine Kontodaten oder Freigabetokens in Bericht/Repo kopiert.
+
+Nach Prüfung ursprüngliche Browsergröße zurückgesetzt, temporären Schüler-Tab geschlossen, eigenen Nutzertab auf vier gespeicherten Fragen/20Punkten belassen und nach Neuladen bestätigt. Eigene Session bleibt beendet. Editor-Schließinteraktion nach offenem Fragenmenü führte im Automationsablauf zunächst nicht zur sauberen Übersicht; nach bestätigtem deaktiviertem Speichern neu geladen. Nicht als allgemeiner Produktdefekt gewertet. Keine ungespeicherten Produktdaten aus diesem Auftrag. Keine Screenshots gespeichert.
+
+Grenzen: kein SEB, kein Google-/IServ-Zugriff, kein institutioneller Import, kein automatisches KI-Qualitätsurteil, keine echten Klassen, keine Datei-Exports/physische Geräte/Last-/Offlineabnahme. Die Aufsatzdetail-Inkonsistenz bleibt ausdrücklich ungeklärt; Gesamtendwert17,5 wurde korrekt abgewartet. Eigenes synthetisches Material ist kein Lehrkraft-/Unterrichtswirksamkeitsnachweis.
+
+Aufgabenbranch/PR462 fortgeführt; Checkpoint88b9124 bleibt in Historie. Abschluss commit-basiert auf diesem Checkpoint, kein Zurücksetzen von Versuchen oder Budget. Bericht/Quellenanalyse/TODO/Übergabe sind die einzigen Änderungen dieses Teilschritts. Dokumentationsstatus branch_only; keine neue Runtime-CI, Integration oder Veröffentlichung behauptet. Browseraktivität regulär abgeschlossen. Genau nächster vorgeschlagener Schritt bleibt der enge Soll-Ist-Abgleich bestehender Ansichten.
