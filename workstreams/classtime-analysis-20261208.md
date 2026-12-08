@@ -1,0 +1,37 @@
+# GC-EXTENDED-QUESTION-TYPES-01 — Classtime-Konkurrenzanalyse, 08.12.2026
+
+- Auftrag: alle Einträge auf https://www.classtime.com/de/neuerungen und ihre Bedeutung für GradeCrew untersuchen, besonders Safe Exam Browser.
+- Verantwortlicher Chat: ausführender Recherchechat „Classtime-Konkurrenzanalyse“; Chat-Link unbekannt.
+- Bestehende fachliche Aufgabe: GC-EXTENDED-QUESTION-TYPES-01; Ergänzung zur [Marktrecherche](digital-task-market-research-20261022.md), deren offener Draft-PR290 und Historie erhalten bleiben. Kein neuer Laufzeit-Owner.
+- Arbeitszustand: Recherche abgeschlossen; Empfehlungen benötigen bei Umsetzung einen konkreten Fachauftrag.
+- Aufgabenbranch: docs/classtime-analysis-20261208; Basis: 4e09043cecda5003986c6db71d16b0b2f3447b30; Dokumentationsziel main.
+- Betroffene Dateien: docs/research/classtime-20261208.md, diese Übergabe, additive TODO-Zeile und ein Related-Branch im bestehenden Registry-Eintrag.
+- Primary Branch test/visual-24-pilot-20261025 und Integrationsziel feature/visual-prototype-ai-02-20261021 unverändert.
+
+## Ergebnis
+
+[Gesamte Analyse](../docs/research/classtime-20261208.md): 23 Neuerungseinträge vollständig inventarisiert; 25 Quellenpositionen plus zwei fixierte GradeCrew-Nachweise. Herstellerangaben, Widersprüche, eigene Bewertung und Vorschläge getrennt. Wettbewerbsrelevanz9/10, keine gemessene Qualität/Marktquote. SEB-Geräteabdeckung und Grenzen, sichere Integrationsanforderungen, Import, Bewertung, individuelle Hilfen, Noten, Material, Integrationen, Beschaffung und Prioritäten behandelt.
+
+Kern: SEB ist frei verfügbar; vorhandene native iPad-Arbeit mit kontrolliertem Windows/Mac-SEB-Weg kombinieren als Empfehlung9/10. Kein Schutz gegen Zweitgeräte; Classtime+SEB laut eigener Hilfe internetpflichtig. Der bestätigte GradeCrew-Offline-Abgabebeleg gilt für Secure1.0(1141), nicht pauschal für spätere Builds. Aktuelle Preisquelle enthält5und9USD; keine verifizierte Kaufpreisbehauptung. Zwölf Typen im Fachartikel zählen zwei Lückenvarianten separat; kein pauschaler Funktionsmangel aus elf/zwölf ableiten. Kein Alleinstellungsversprechen für KI, Korrekturlernen, Spiele oder kontoarmen Zugang.
+
+## Tatsächliche Prüfung und Überschneidungen
+
+START_HERE, AGENTS, STATE, TODO, Registry, Workstreams-README, CHAT_CONTRACT und Skill-Zuordnung frisch auf Remote-main gelesen; Task-Recherche-Übergabe/PR290 sowie kurze Produktauswahlgrenze und Aufgabenprinzipien berücksichtigt. Git-Shellnetz ohne DNS; verbundene GitHub-API funktionierte, somit kein GitHub-Zugriffsblocker.
+
+Live Development Status Run48131579519, Job147708860015, vom08.12.18:33UTC: success; Logs tatsächlich gelesen. Audit meldet28aktive Baustellen/36Überschneidungen/21veraltete kritische Branches. Das ist keine Produktfreigabe. Offene PRs tatsächlich gelesen; kein bestehender Classtime-/SEB-PR in den gezielten Suchtreffern. PR425(Schreibplan),435(Schülernavigation),438(Wilma) und374/426(Export) begrenzen Empfehlungen: keine parallele Implementierung gestartet. GitHub-Textsuche Classtime auf main ohne Treffer; keine Aussage über jeden historischen Branch.
+
+Remote-main 4e09043cecda5003986c6db71d16b0b2f3447b30 vor Dokumentation erneut bestätigt. TODO/Registry frisch gelesen und nur additiv geändert. Release Train staging-batch-2026-10-07-web-repair aus STATE gelesen; Aktualität einzelner Produktaussagen nicht aus seinem Namen abgeleitet. STATE bleibt unverändert, weil diese Arbeit keine Produkt-Release-Stufe ändert.
+
+Verifiziert: vollständige23erInventarliste, Originalquellenzuordnung, lokale UTF-8-Dokumente, unveränderte vorhandene TODO-/Registry-Inhalte bis auf gezielte Ergänzung. Keine Produkt-/Geräte-/Lasttests; keine CI-Grünbehauptung für Dokumentationscommit. Kein eigenes Sicherheitsreview von Classtime, kein angemeldeter Vergleich und keine vollständige Videoauswertung.
+
+## Sicherung, Budget und Release
+
+Auf GitHub gesichert durch den Commit dieses eigenen Dokumentationsbranches; exakter Abschlusscommit/PR in der Git-/PR-Historie. Kein Anwendungscode verändert. Zustand branch_only für diese Dokumentation, keine Integration behauptet. Kein Staging-/Productiondeploy, keine App-Store-Aktion, keine Kontaktaufnahme, kein Konto/Abokauf, keine bezahlten Generierungsrequests und keine neue Ausführungsbudgetreservierung. Bestehende Versuche/Budgets nicht verändert. Angefordertes/beobachtetes Runtime-Modell und Aufwand unknown; kein Modellwechsel oder Agentstart.
+
+## Genau nächster vorgeschlagener Fachschritt
+
+Bestehenden Secure-/Assessment-Owner mit einer begrenzten SEB-Machbarkeitsprüfung an einem synthetischen Test auf Windows/Mac beauftragen: aktuelle Quellstände lesen, Zugang-/Config-/Clientnachweis, Abgabe, Unterbrechung und kontrollierten Ausstieg prüfen. Das ist eine Empfehlung aus der Analyse, kein bereits laufender Auftrag.
+
+## Wiederaufnahme
+
+Letzter gesicherter Teilschritt: vollständiger Bericht und dieses Dokumentationspaket. Ungesicherte Produktänderungen: keine. Laufende externe Produkt-/Provider-/Deployvorgänge aus diesem Auftrag: keine. Automatisch ausgelöste Dokumentationschecks gegebenenfalls im PR lesen; keine davon als Runtimeprüfung interpretieren. Vor Fortsetzung aktuellen Branch/PR und main lesen, Recherche nicht blind wiederholen. Keine Änderungen unter sources/.

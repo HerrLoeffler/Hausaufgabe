@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-10-28T16:10:20.087Z",
+  "updatedAt": "2026-12-08T21:22:06Z",
   "canonicalBaseBranch": "main",
   "allowedStates": [
     "active",
@@ -739,7 +739,8 @@
         "feature/extended-question-types-20261020",
         "docs/visual-learning-principles-20261022",
         "feature/visual-prototype-ai-02-20261021",
-        "fix/visual-editor-no-json-20261021"
+        "fix/visual-editor-no-json-20261021",
+        "docs/classtime-analysis-20261208"
       ]
     },
     {
