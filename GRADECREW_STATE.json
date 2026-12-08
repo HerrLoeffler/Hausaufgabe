@@ -5985,10 +5985,27 @@
         },
         "preserved_wilma_source": "2b3bc342",
         "foreign_uncommitted_work": "not_modified",
-        "staging": "not_deployed; ENOTFOUND firestore.googleapis.com",
+        "staging": "not_deployed_by_this_chat; central_shared_integration_and_approval_required; prior_DNS_failure_preserved_as_history",
         "production": "unchanged; no_authorization",
         "handoff": "workstreams/classtime-analysis-20261208.md",
-        "next_action": "Reconcile current private owner/release train and baseline failures, deploy assessment before matching Hosting/Wilma, then repeat exact6116-character end-to-end case and new essay rubric workflow on isolated staging."
+        "next_action": "Integration specialist merges standalone P0 into current private shared staging candidate; central coordinates shared approval. Current UI/Wilma owners integrate essay reference deltas separately.",
+        "central_handoff": {
+          "status": "private_selective_package_ready; branch_only",
+          "p0_branch": "handoff/p0-lossless-20261209",
+          "p0_commit": "21319ea5716ae14c08fd20e9559110dfe39bb814",
+          "p0_base": "2b3bc342",
+          "p0_file_count": 9,
+          "p0_tests": {
+            "assessment": "163/163",
+            "client": "16/16"
+          },
+          "p0_patch_sha256": "60e02f79d71eb2409d724f55c2eca9edf24dc2d02271cd500427a0c3a740a429",
+          "package_commit": "c15170b370943a4aa6f8cfe3997ea45b6f1a644f",
+          "private_handoff": "qa/essay-20261208/central-handoff/README.md",
+          "independent_cloud_deploy_authorized": false,
+          "staging_acceptance": "not_performed; normal_student_teacher_reload_and_end_marker_plan_ready",
+          "next_action": "Integration specialist merges standalone P0 into current private shared staging candidate; central coordinates shared approval. Current UI/Wilma owners integrate essay reference deltas separately."
+        }
       }
     },
     {
