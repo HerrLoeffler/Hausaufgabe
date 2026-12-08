@@ -781,6 +781,15 @@
       "integrationTarget": "feature/gradecrew-app-integration",
       "state": "active",
       "handoff": "workstreams/auth-brand-alignment-20261026.md"
+    },
+    {
+      "id": "games-mobile-reachability-20261208",
+      "title": "GC-GAMES-01: öffentliche Games-Einstiegskontrolle Dezember",
+      "primaryBranch": "docs/games-mobile-reachable-20261208",
+      "integrationTarget": "main",
+      "state": "active",
+      "handoff": "workstreams/games-mobile-reachable-20261208.md",
+      "relatedBranches": []
     }
   ]
 }
