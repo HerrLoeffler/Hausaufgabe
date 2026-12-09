@@ -1,5 +1,10 @@
 # GradeCrew – gemeinsame To-do-Liste
 
+## 09.12.2026 — KorrekturKumpel: Aufsätze und Layout
+
+- [x] **GC-PEDAGOGY-KB-01 / GC-EXTENDED-QUESTION-TYPES-01 · Angemeldete Konkurrenzerkundung dokumentiert:** Zwei eigene fiktive Durchläufe, 6.716-Zeichen-Text mit vollständigem Schluss und bestätigter 0,5-Punkte-Änderung; Gegenprobe ohne Schreibplan erhält trotzdem 5/8 Planpunkte (17/30 gesamt), bewusst ungeprüft belassen. Aufgaben-/Kriterieneditor, Vorlagen, QR, PDF-Vorschau, Rückmeldung und Verwaltungs-/Berichtsbereiche geprüft; Handschrift und Gerätequalität offen. [Befunde und konkrete Layoutempfehlung](docs/research/korrekturkumpel-20261209.md) · [bestehende Übergabe](workstreams/classtime-analysis-20261208.md). Nur Forschung, keine neue GradeCrew-Implementierung oder Bereitstellung. Zwei Korrekturen im fremden Probekontingent; keine neue Zahlung.
+- [ ] **GC-PEDAGOGY-KB-01 · Abgeleitete Empfehlung zur bestehenden Aufsatzarbeit:** Fehlender Schreibplan / alleiniger Plan als getrennte Gegenfälle ins vorhandene Qualitätslabor aufnehmen; breiten Aufsatzbereich mit kompakter Kriterienleiste, kleiner Wilma-Eingabe und eindeutiger Speicher-/Freigabehandlung als eigenen Entwurf prüfen. Noch keine Umsetzung oder Stagingabnahme dieser Empfehlung behaupten.
+
 ## 08.12.2026 — Classtime-Konkurrenzanalyse
 
 - [ ] **GC-PEDAGOGY-KB-01 · Gemeinsame Aufsatz-/Wilma-/Admin-Komposition patchfertig:** Alle fünf Überschneidungen auf tatsächlicher00020-/wilma-Basis gelöst; Confirm-/Learning- und Admin-/Mehrregel-Nachtrag integriert. Private Quelle1a6aa84b, Paket0fe5b751 mit37gezielten Produktdateien und Quellhashes.383/383Wilma-/UI- und137/137effektive P0-/Essayprüfungen auch nach selektivem Paket-Replay grün. Keine gesamte Repository-/Classroom-CI behauptet. Gemeinsamer Release und echte Stage-/Rollen-/Geräteabnahme durch bestehende Releasefachrolle offen;0Clouddeploys/Providerstarts aus diesem Chat. [Übergabe](workstreams/classtime-analysis-20261208.md).
