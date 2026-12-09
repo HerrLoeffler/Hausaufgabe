@@ -1,0 +1,33 @@
+--- a/assessment-functions/lib/scan-service.js
++++ b/assessment-functions/lib/scan-service.js
+@@ -5,6 +5,7 @@
+ const {scanWindow}=require('./scan-window');
+ const {isPilotQuiz,isRecognitionSample,STAGING}=require('./scan-scope');
+ const {digest,identifier,imageBytes,scanMode,pageTurn,confirm,fail}=require('./scan-contract');
++const {isMemoryAction,rememberInScan}=require('./scan-ocr-memory');
+ function scanKey(quiz,attempt,question){return digest(JSON.stringify([quiz,attempt,question]));}
+ const timeMillis=value=>value?.toMillis?.()??value??null;
+ const publicConfirmation=record=>record?{...record,confirmedAt:timeMillis(record.confirmedAt)}:null;
+@@ -31,18 +32,20 @@
+   if (!data.quizId) fail('invalid-argument','Für den Scan fehlt die Kennung der Testarbeit.');
+   identifier(data.quizId);
+   if (!isPilotQuiz(data.quizId,projectId)) fail('permission-denied','Scans sind nur für ausdrücklich freigegebene fiktive Testarbeiten verfügbar.');
+-  const review = ['review','reviewOriginal','history','revision'].includes(action);
++  const memoryAction = isMemoryAction(action);
++  const review = memoryAction || ['review','reviewOriginal','history','revision'].includes(action);
+   if (review && !request.auth?.uid) fail('unauthenticated','Bitte als zuständige Lehrkraft anmelden.');
+   if (!review && !data.attemptToken) fail('unauthenticated','Bitte zuerst die fiktive Testarbeit starten.');
+   for(const key of ['attemptId','questionId'])identifier(data[key]);
+   const {quizId,attemptId,questionId}=data;
+   const ids={quizId,attemptId,questionId};
+   const teacher=review;
+-  if(!['list','add','recognize','confirm','original','review','reviewOriginal','history','revision'].includes(action))fail('invalid-argument','Unbekannte Aktion.');
++  if(!memoryAction&&!['list','add','recognize','confirm','original','review','reviewOriginal','history','revision'].includes(action))fail('invalid-argument','Unbekannte Aktion.');
+   const key=scanKey(quizId,attemptId,questionId), root=db.doc(`scanEvidence/${key}`);
+   const capture=id=>root.collection('captures').doc(id), version=id=>root.collection('confirmations').doc(id);
+   const auth=tx=>authorize(tx,db,data,request.auth?.uid,teacher);
+   const checked=work=>db.runTransaction(async tx=>{const mode=await auth(tx);const state=(await tx.get(root)).data();return work(tx,state,mode);});
++  if(memoryAction)return checked((tx,state)=>rememberInScan({action,tx,root,state,data,capture,version,actor:request.auth.uid,timestamp,identifier}));
+   if(action==='add'){
+     // Reject invalid sessions before decoding the supplied image or touching storage.
+     await checked(()=>null);

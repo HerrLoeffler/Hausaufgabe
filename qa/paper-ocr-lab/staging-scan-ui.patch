@@ -1,0 +1,66 @@
+--- a/scan/scan-ui.mjs
++++ b/scan/scan-ui.mjs
+@@ -42,6 +42,54 @@
+     field.addEventListener('change',()=>{const files=Array.from(field.files||[]);field.value='';void perform(()=>add(files,replacing));});wrap.append(field);return wrap;
+   }
+   async function showPhoto(page,kind){const result=await call({action:teacher?'reviewOriginal':'original',captureId:page.captureId,derivative:kind==='scan'});const blob=Uint8Array.from(atob(result.base64),c=>c.charCodeAt(0));clearPhoto();photoUrl=URL.createObjectURL(new Blob([blob],{type:result.contentType}));previewKind=kind;draw();}
++  function attachObservation(img,page,revision){
++    let start=null,area=null,drawing=false;
++    const tools=el('div'), label=el('label','Lesebefund'), issue=el('select');
++    for(const [key,value] of Object.entries({punctuation:'Satzzeichen',faint:'Blasse Schrift',margin:'Randnachtrag',strike:'Streichung',correction:'Korrekturzeichen',gap:'Ausgelassene Zeile',order:'Lesereihenfolge',umlaut:'Umlaut oder i-Punkt',spacing:'Wortgrenze oder Trennstrich',direction:'Drehung'})){
++      const opt=el('option',value); opt.value=key; issue.append(opt);
++    }
++    const glyphLabel=el('label','Satzzeichen, falls eindeutig'),glyph=el('select');
++    for(const char of ['',...Array.from('.,!?…:;–-„“”‚‘’()«»')]){
++      const opt=el('option',char||'Offen'); opt.value=char; glyph.append(opt);
++    }
++    label.append(issue);glyphLabel.append(glyph);
++    const save=button('Lesebefund bestätigen',()=>perform(async()=>{
++      if(!area)return;
++      const response=await call({action:'reviewOriginal',captureId:page.captureId,derivative:true});
++      const bytes=Uint8Array.from(atob(response.base64),c=>c.charCodeAt(0));
++      const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
++      const pageHash=Array.from(digest,byte=>byte.toString(16).padStart(2,'0')).join('');
++      await call({action:'ocrObserve',captureId:page.captureId,revision,pageHash,area,issue:issue.value,glyph:glyph.value||null,confirmed:true});
++      message.textContent='Lesebefund am privaten Scan gespeichert.';
++      save.disabled=true;
++    }));
++    save.disabled=true;
++    const pick=button('Ausschnitt markieren',()=>{drawing=true;start=null;area=null;save.disabled=true;message.textContent='Erste Ecke des Ausschnitts im Scan auswählen.';});
++    img.addEventListener('click',event=>{
++      if(!drawing)return;
++      const rect=img.getBoundingClientRect();
++      const p={x:(event.clientX-rect.left)/rect.width,y:(event.clientY-rect.top)/rect.height};
++      if(!start){start=p;message.textContent='Gegenüberliegende Ecke im Scan auswählen.';return;}
++      const width=Math.abs(p.x-start.x),height=Math.abs(p.y-start.y);
++      if(width<0.003||height<0.003){start=null;message.textContent='Ausschnitt zu klein. Bitte beide Ecken erneut auswählen.';return;}
++      area={x:Math.min(p.x,start.x),y:Math.min(p.y,start.y),width,height};
++      drawing=false;save.disabled=false;message.textContent='Ausschnitt gewählt. Lesebefund auswählen und bestätigen.';
++    });
++    const output=el('ul');
++    const load=button('Bestätigte Lesebefunde anzeigen',()=>perform(async()=>{
++      const result=await call({action:'ocrExamples'});
++      output.replaceChildren();
++      for(const row of result.observations.filter(item=>item.captureId===page.captureId)){
++        const option=Array.from(issue.options).find(item=>item.value===row.issue);
++        const item=el('li',`${option?.textContent||'Lesebefund'}${row.glyph?' · '+row.glyph:''}`);
++        item.append(button('Entfernen',()=>perform(async()=>{
++          await call({action:'ocrForget',observationId:row.id});item.remove();
++        })));
++        output.append(item);
++      }
++    }));
++    tools.append(pick,label,glyphLabel,save,load,output);content.append(tools);
++  }
+   function draw(){
+     controls.replaceChildren();content.replaceChildren();if(!state)return;
+     message.textContent=state.confirmation?'Abschrift bestätigt.':state.pages.length?`${state.pages.length} ${state.pages.length===1?'Seite':'Seiten'} · ${modes[state.mode]}`:teacher?'Keine Fotos für diese Aufgabe.':'Fotografiere jede Seite einzeln oder wähle mehrere Bilder aus.';
+@@ -55,7 +103,7 @@
+     if(teacher)imageTools.append(button('Original herunterladen',()=>perform(async()=>{const result=await call({action:'reviewOriginal',captureId:p.captureId});const bytes=Uint8Array.from(atob(result.base64),c=>c.charCodeAt(0));download(new Blob([bytes],{type:result.contentType}),`Original-Seite-${selected+1}.${result.contentType==='image/png'?'png':'jpg'}`);})));
+     if(p.hasScan)imageTools.append(button('Scan ansehen',()=>perform(()=>showPhoto(p,'scan'))));
+     if(!teacher)imageTools.append(picker('Neu fotografieren',{camera:true,replacing:true}));content.append(imageTools);
+-    if(photoUrl){const img=el('img');img.src=photoUrl;img.alt=`${previewKind==='scan'?'Entzerrter Scan':'Originalfoto'}, Seite ${selected+1}`;content.append(img);}
++    if(photoUrl){const img=el('img');img.src=photoUrl;img.alt=`${previewKind==='scan'?'Entzerrter Scan':'Originalfoto'}, Seite ${selected+1}`;content.append(img);if(teacher&&previewKind==='scan'&&state.confirmation)attachObservation(img, p, state.confirmation.revision);}
+     for(const warning of p.quality?.warnings||[])content.append(el('p',warning));
+     if(!p.firstTranscript){
+       if(p.state==='needsSinglePage')content.append(el('p',teacher?'Das vollständige Foto ist gespeichert.':'Das vollständige Foto bleibt gespeichert. Mit „Neu fotografieren“ ersetzt du die Aufnahme durch die erste Seite.'));
