@@ -6040,7 +6040,37 @@
         "production_apple": "unchanged",
         "handoff": "workstreams/classtime-analysis-20261208.md",
         "private_contract": "qa/essay-criterion-20261209/delivery/INTEGRATION.md",
-        "next_action": "Integration owner resolves the five core/task-contract/review JS/CSS overlaps, releases together through central, then proves normal pupil/teacher reload and criterion/zero/scan flows with actual Stage revisions and budget receipts."
+        "next_action": "Integration owner resolves the five core/task-contract/review JS/CSS overlaps, releases together through central, then proves normal pupil/teacher reload and criterion/zero/scan flows with actual Stage revisions and budget receipts.",
+        "integration_blocker_resolved_by": "essay_wilma_composition_20261209; source1a6aa84b"
+      },
+      "essay_wilma_composition_20261209": {
+        "task_id": "GC-PEDAGOGY-KB-01",
+        "stage": "branch_only",
+        "branch": "integrate/essay-wilma-00020-20261209",
+        "private_source": "1a6aa84b76b4ae4442058f632bdf3f9fb3bb8a74",
+        "private_delivery": "0fe5b751fdb9c1be0163f148773ceb9373c47d25",
+        "actual_base": "reviewwilmaanswers-00020-fey + verified /wilma source + active P0 submit source",
+        "local_base_commit": "82a55e41",
+        "conflicts_remaining": 0,
+        "admin_multiple_rule_supplement": "integrated_locally_from_verified_scope",
+        "original_snapshots": "essay fields added to actual private snapshot filter; legacy fingerprints preserved",
+        "confirmed_criteria_and_consent": "preserved and combined-regression verified",
+        "tests": {
+          "common_wilma_ui": "383/383",
+          "effective_P0_essay": "137/137",
+          "fresh_patch_replay": "both suites green; all candidate hashes match",
+          "whole_repository_ci": "not_asserted;26unchanged inherited Classroom expectations outside actual historical P0 archive"
+        },
+        "delivery_files": 37,
+        "private_artifact": "artifacts/essay-wilma-composition-20261209",
+        "private_package_sha256": "a656b7f2037c57bfaa7de3f3250711e066a1f4388e43846b9497b7a5e3665ee8",
+        "provider_starts": 0,
+        "cloud_deploys": 0,
+        "p0_redeploy": false,
+        "production_apple": "unchanged",
+        "stage_acceptance": "pending_shared_release; not performed for new composition",
+        "next_action": "Assigned release specialist fresh-checks each actual callable/Hosting base, preserves newer independent layers, releases the common candidate then proves normal pupil/teacher, consent/admin/revocation and device flows.",
+        "handoff": "workstreams/classtime-analysis-20261208.md"
       }
     },
     {
