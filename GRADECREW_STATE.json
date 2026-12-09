@@ -6005,6 +6005,25 @@
           "independent_cloud_deploy_authorized": false,
           "staging_acceptance": "not_performed; normal_student_teacher_reload_and_end_marker_plan_ready",
           "next_action": "Integration specialist merges standalone P0 into current private shared staging candidate; central coordinates shared approval. Current UI/Wilma owners integrate essay reference deltas separately."
+        },
+        "staging_support_20261209": {
+          "status": "read_only_staging_review_and_coordination_delivered; paper_import_pending",
+          "observed_surface": "https://gradecrew-staging-2026.web.app/wilma/workspace.html",
+          "observed_scope": "fictional existing essay: criterion scores, comments, frozen original rubric, confirmation and export controls; no grade writes",
+          "paper_case": {
+            "available_works": 9,
+            "announced_works": 12,
+            "rubric_criteria": 19,
+            "maximum_points": 27,
+            "plan_criterion": false,
+            "spelling_maximum": 1,
+            "original_scan_only_criterion": "cleanliness; 1 point; teacher review required"
+          },
+          "implementation_owner": "existing paper import specialist; existing case chat owns transcripts",
+          "handoff": "workstreams/classtime-analysis-20261208.md",
+          "new_provider_starts": 0,
+          "deploys_by_this_chat": 0,
+          "next_action": "Existing import specialist maps private nine-work candidate and unchanged rubric to current scan/essay contract; missing batch import and normal staging acceptance remain open."
         }
       },
       "essay_criterion_followup_20261209": {

@@ -2,6 +2,8 @@
 
 ## 09.12.2026 — OCR-Dokumentation und GradeCrew-Transfer
 
+- [ ] **GC-PEDAGOGY-KB-01 / GC-EXTENDED-QUESTION-TYPES-01 · Neun Papierarbeiten in bestehendes Staging übernehmen:** Aktive Fall-/Importchats gelesen und Abgleich sichtbar zugestellt; strukturierte Kriterienbewertung am vorhandenen fiktiven Stagingfall geprüft. Originalbogen19Kriterien/27P: kein Schreibplan, Rechtschreibung1P; Sauberkeit1P nur am Original beurteilen. Vollständige bestätigte Abschriften und berechtigter Lehrkraft-Batchimport noch offen; privater Importkandidat beim bestehenden Fachchat in Arbeit. Drei weitere angekündigte Arbeiten fehlen. [Prüfung und nächster Schritt](workstreams/classtime-analysis-20261208.md#staging-anschluss-der-neun-papierarbeiten--09122026). Keine neuen Providerstarts oder Deploys.
+
 - [ ] **GC-PEDAGOGY-KB-01 · Doppelerkennung und bestätigtes OCR-Gedächtnis:** Auf denselben fiktiven Laborseiten Azure und Google mit Originalausschnitten abgleichen. Nur bestätigte Befunde im privaten Scanfall und freigegebene Prüfhinweise für neue Aufsätze verwenden. Vorhandenen Wilma-Fundus für Bewertungen beibehalten. Sechs künstliche Entscheidungsfälle geprüft, echter Anbieter- und Wiederverwendungstest offen. [Ablage und Prüfschritte](workstreams/classtime-analysis-20261208.md#zwei-ocr-ergebnisse-und-ein-korrekturgedächtnis).
 
 
