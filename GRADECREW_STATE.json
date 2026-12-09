@@ -6047,6 +6047,21 @@
             "metadata_checked": "four distinct response IDs with usage, attemptCount=1, empty history, costSettled=true",
             "monthly_reserved_micros_observed": 46595
           }
+        },
+        "learning_overview_followup_20261209": {
+          "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
+          "related_task": "GC-PEDAGOGY-KB-01",
+          "status": "requirements_only; terminology_clarification_pending",
+          "scope": "class performance matrix and original essay criterion breakdown; derive reviewed follow-up exercises through existing Remy flow",
+          "name": "Lernüberblick proposed; not confirmed",
+          "reuses": "existing Wilma results and Remy authoring; image-hotspot is a separate existing question type",
+          "implementation": "not_performed",
+          "ci": "not_applicable; documentation only",
+          "staging": "no deployment evidence for this new end-to-end flow",
+          "production": "excluded",
+          "new_provider_starts": 0,
+          "next_action": "Clarify requested meaning, verify current runtime source and owners, then isolated confirmed-results-to-Remy implementation and synthetic acceptance.",
+          "handoff": "workstreams/classtime-analysis-20261208.md"
         }
       },
       "essay_criterion_followup_20261209": {
