@@ -920,6 +920,7 @@ Production: f048ed1a, Hosting-only. Logo, Headline und Original-Crew bleiben bei
 - [x] Verhaltenstest zuerst rot, danach31Python/29JS erfolgreich; native Vorschau40/40 und Lifecycle/Abgabe/Rückkehr grün, Bild visuell geprüft. Enger unabhängiger Review ohne Blocker.
 - [ ] Release44412446551: alle iPadgates grün; ein iPhone-Webfall zunächst nicht rechtzeitig bereit, Upload korrekt gesperrt. Lokaler unveränderter Gegenlauf216/12/6grün; genau ein gezielter Phone-Retry135195505743/attempt2 ist bei unverändertem Code vollständig grün. Alle Matrixgates bestanden; signierter/AAC-geprüfter **Secure1.0(1332)**-Upload135203252701 erfolgreich am18Nov23:28:34UTC. Tatsächliche1332-Verfügbarkeit noch offen;1321 hat noch das bisherige Einstiegslogo. Keine weitere Buildwiederholung oder AppStore-Revieweinreichung. [Übergabe](workstreams/secure-entry-logo-20261118.md).
 
+- [ ] **09.12.2026 · Secure-App-Review 1.0 (1332):** App Store Connect zeigt weiter „Rejected“ (2.1.0, App Completeness). Nach aktualisiertem Testzugang in Martins Antwort vom 02.12. wurde im selben Thread nachgehakt. Versand im Verlauf bestätigt. Apple soll den Zugang und den nächsten Schritt bestätigen, insbesondere ob derselbe Build erneut eingereicht werden muss. [Übergabe](workstreams/secure-entry-logo-20261118.md#app-review-follow-up--09122026).
 
 ### GC-PEDAGOGY-KB-01 / GC-WEB-REPAIR-20261007 · gespeicherte Vorschläge und erster Knopf ·19.11.2026
 
