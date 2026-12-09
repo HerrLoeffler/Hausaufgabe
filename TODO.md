@@ -1,5 +1,10 @@
 # GradeCrew – gemeinsame To-do-Liste
 
+## 09.12.2026 — OCR-Dokumentation und GradeCrew-Transfer
+
+- [x] **GC-PEDAGOGY-KB-01 / GC-EXTENDED-QUESTION-TYPES-01 · OCR-Vertiefung abgeschlossen:** Verlinkte KorrekturKumpel-Seite samt Technikglossar und offiziellen OCR-/Handschrift-/Qualitätsquellen untersucht; ausführlicher privater Bericht an Martin vorbereitet. OCR-Seite enthält keine überprüfbare Umsetzung oder Gütemessung. Vorhandenen privaten Scan-Pilot lesend abgeglichen; kein zweites System begonnen. Empfehlung: Original, bestätigte Abschrift und Kriterienbewertung trennen; Auflösung, Bildfundstellen und Unsicherheitsmarkierungen an passenden Handschriften messen. [Übergabe](workstreams/classtime-analysis-20261208.md). Keine neue OCR-Ausführung, Datenübermittlung an Erkennungsanbieter, Providerstarts oder Bereitstellung.
+- [ ] **GC-PEDAGOGY-KB-01 · OCR-Qualifizierung als empfohlener Folgeschritt:** Bestehende Scan-Facharbeit prüft geeignete Referenzseiten und Auflösungsvarianten, präzise Originalfundstellen und echte Fehlererkennung. Pilotgröße und Verfahren sind Vorschläge; keine Genauigkeitsquote oder Freigabe für echte Schülerdaten abgeleitet.
+
 ## 09.12.2026 — KorrekturKumpel: Aufsätze und Layout
 
 - [x] **GC-PEDAGOGY-KB-01 / GC-EXTENDED-QUESTION-TYPES-01 · Angemeldete Konkurrenzerkundung dokumentiert:** Zwei eigene fiktive Durchläufe, 6.716-Zeichen-Text mit vollständigem Schluss und bestätigter 0,5-Punkte-Änderung; Gegenprobe ohne Schreibplan erhält trotzdem 5/8 Planpunkte (17/30 gesamt), bewusst ungeprüft belassen. Aufgaben-/Kriterieneditor, Vorlagen, QR, PDF-Vorschau, Rückmeldung und Verwaltungs-/Berichtsbereiche geprüft; Handschrift und Gerätequalität offen. [Befunde und konkrete Layoutempfehlung](docs/research/korrekturkumpel-20261209.md) · [bestehende Übergabe](workstreams/classtime-analysis-20261208.md). Nur Forschung, keine neue GradeCrew-Implementierung oder Bereitstellung. Zwei Korrekturen im fremden Probekontingent; keine neue Zahlung.
