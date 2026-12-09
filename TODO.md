@@ -851,6 +851,8 @@ Production: f048ed1a, Hosting-only. Logo, Headline und Original-Crew bleiben bei
 
 **Planungsauftrag dokumentiert, keine Runtimeänderung.** Vorhandenen Plan PR425/`8844433d` gelesen und im [ausführlichen technischen Plan](docs/superpowers/plans/2026-11-18-longtext-handwriting.md) konkretisiert: getippte Schreibaufgabe zuerst, eigener verlustfreier Vertrag statt bisheriger 4.000-Zeichen-Kürzung; private Schülerfotos und überprüfbare originalgetreue Abschrift; Übung von formeller Prüfung/Abgabefrist trennen; versioniertes Kriterienraster, belegte Wilma-Vorschläge und echte Lehrkraftfreigabe. Bestehende Wilma-Entscheidungs-, Fundus- und Budgetlogik wiederverwenden. Keine OCR-/Langtextimplementierung, Migration, Schulfreigabe oder zusätzlichen Provideraufrufe. Nächster Schritt nach Umsetzungsauftrag: zwei exemplarische Aufgaben mit Raster und fiktiven Referenzantworten für Etappe A auswählen.
 
+- [ ] **Idee vom 09.12.2026 · Papierproben als Klassensatz importieren.** PDF-Upload in der gewählten Prüfung erproben, danach optional Kopierer-Direkteingang über Schul-Mailrelay oder lokalen Ordner. Papierbögen mit pseudonymen Seitencodes erleichtern die Zuordnung; Vollständigkeit, originalgetreue Abschrift und prüfbare Wilma-Vorschläge bleiben eigene Schritte. Vor einem Schulversuch mit fiktivem Klassensatz Scanfehler und tatsächliche Korrekturzeit prüfen. [Plan und Übergabe](docs/superpowers/plans/2026-11-18-longtext-handwriting.md#nachtrag--klassensätze-vom-schulkopierer-09122026).
+
 
 ### GC-WEB-REPAIR-20261007 · freigegebener Hostingteil auf Live · 18.11.2026
 
