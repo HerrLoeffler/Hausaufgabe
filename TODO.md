@@ -1,6 +1,9 @@
 # GradeCrew – gemeinsame To-do-Liste
 
 ## 09.12.2026 — OCR-Dokumentation und GradeCrew-Transfer
+
+- [ ] **GC-PEDAGOGY-KB-01 · Azure/Google im bestehenden Aufsatzkorrekturlabor vergleichen:** Anschluss an Apple-Vision-Pfad, unveränderte Erstabschrift, Seitenpolygone und konkrete Referenzfälle als [Prüfübergabe](workstreams/classtime-analysis-20261208.md#ocr-vergleich-im-mac-korrekturlabor) dokumentiert. Sieben Geometrie-/Schemafälle offline mit fiktiven Antworten geprüft. Echte Vergleichsläufe mit identischen fiktiven Scans und Messung von unmarkierten Lesefehlern und Nacharbeitszeit offen. Anbieterentscheidung ausstehend.
+
 - [x] **GC-PEDAGOGY-KB-01 / GC-EXTENDED-QUESTION-TYPES-01 · Gradescope-Studie und Fallübergabe:** Scanverwaltung, Stapeltrennung, Original-PDF/Antwortregionen und150dpi-Hinweis untersucht; privaten OCR-Bericht ergänzt. Fachliche Übergabe im laufenden Handschriftfall sichtbar zugestellt: Umfang zwölf/neun abgleichen, tatsächlichen27-Punkte-Bogen verwenden, offene Lesestellen und markierte PDFs samt Folgebericht. Zustellung ist keine fertige Fallkorrektur. [Übergabe](workstreams/classtime-analysis-20261208.md#gradescope-scans-und-abstimmung-des-ersten-handschriftfalls--09122026). Keine neue Erkennungsausführung oder Bereitstellung.
 
 - [x] **GC-PEDAGOGY-KB-01 / GC-EXTENDED-QUESTION-TYPES-01 · OCR-Anbieterübersicht recherchiert:** Google Lens und 20 weitere Optionen eingeordnet. Für den bestehenden deutschen Handschriftpilot sind Azure Read und Google Document AI die ersten API-Vergleichskandidaten. Seitenfundstellen, unmarkierte Lesefehler, Nacharbeitszeit und Seitenkosten anhand gleicher Referenzseiten messen. Dokumentationsvergleich ohne neuen OCR-Lauf, ohne Anbieterentscheidung oder Bereitstellung. [Übergabe](workstreams/classtime-analysis-20261208.md#ocr-anbieterübersicht-für-deutsche-schüleraufsätze--09122026).
