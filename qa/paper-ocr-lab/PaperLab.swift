@@ -256,6 +256,19 @@ import WebKit
             }
             return
         }
+        if arguments.count == 3 && arguments[1] == "--verify-google-ocr-replay" {
+            let raw = try Data(contentsOf: URL(fileURLWithPath: arguments[2]))
+            guard raw.count <= 20_000_000,
+                  let object = try JSONSerialization.jsonObject(with: raw) as? [String: Any] else {
+                throw PaperError.invalid
+            }
+            let payload = object["document"] == nil ? ["document": object] : object
+            let result = try PaperOCR.parseGoogle(JSONSerialization.data(withJSONObject: payload),resource:"synthetic-replay")
+            guard result.lines.map(\.text) == ["IM GARTEN", "LAG EIN BALL."],
+                  result.lines.allSatisfy({ $0.box != nil }) else { throw PaperError.invalid }
+            print("Google-Antwort der fiktiven Referenzseite im Laborkonverter geprüft: 2/2 Sollzeilen und 2/2 Fundstellen.")
+            return
+        }
         if arguments.count == 2 && arguments[1] == "--verify-ocr-contract" {
             let azure = Data(#"{"status":"succeeded","analyzeResult":{"apiVersion":"2024-11-30","modelId":"prebuilt-read","pages":[{"width":1700,"height":2200,"lines":[{"content":"weis,","polygon":[170,440,510,440,510,660,170,660]}]}]}}"#.utf8)
             let google = Data(#"{"document":{"text":"Äußerung: weis,\n","pages":[{"lines":[{"layout":{"textAnchor":{"textSegments":[{"startIndex":"10","endIndex":"16"}]},"boundingPoly":{"normalizedVertices":[{"x":0.1,"y":0.2},{"x":0.3,"y":0.2},{"x":0.3,"y":0.3},{"x":0.1,"y":0.3}]}}}]}]}}"#.utf8)

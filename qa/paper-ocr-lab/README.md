@@ -48,3 +48,16 @@ Lesebefunde im Labor: blasse Schrift, Randnachträge, Streichungen, Korrekturzei
 `assessment-functions/lib/scan-ocr-memory.js` und die zwei `staging-scan-*.patch` sind für die bisherige Scan-Kandidatenschicht bestimmt. Die Module verwenden die vorhandene Lehrkraftauthentifizierung. Der Befund gehört zur bestätigten Fassung, zum Scan-Hash und zur bestehenden privaten, rekursiv löschbaren Scan-Sammlung. Die Abfrage gibt nur Lesebefunde des berechtigten Falls zurück. Der Web-Patch ergänzt Markieren, Speichern, Rücklesen und Entfernen in der Scanansicht. Die lokale Mac-Cloud-Gegenprobe speichert beide Texte in der privaten Projektdatei; Staging und die projektübergreifende Synchronisierung der Formen benötigen die Integration und einen eigenen tatsächlichen Durchlauf. Das vorhandene Wilma-Bewertungssystem und die produktiven Speicherregeln werden aus diesem Zweig nicht ersetzt.
 
 `node --test qa/paper-ocr-lab/*.test.cjs` prüft das Formgedächtnis und den Firebase-Persistenzvertrag lokal. Das gebaute Mac-Binary akzeptiert `--verify-ocr-contract` und `--verify-ocr-pdf PFAD`. Die zweite Prüfung gibt nur Anzahl Seiten und Erkennungstatus aus, keine Schülertexte. Azure und Google wurden im beschriebenen Prüfauftrag nicht aufgerufen.
+
+### Reproduzierbare Staging-Übernahme
+
+Der Composer benötigt das tatsächlich aktive Archiv von `scanEvidenceAction`, die wirksame `scan/scan-ui.mjs` und ihre unabhängig überprüften SHA-256-Werte. Er erstellt ein schmales Uploadarchiv, eine einzelne Hostingdatei und ein Manifest:
+
+```sh
+python3 qa/paper-ocr-lab/compose-staging-ocr.py \
+  --live-scan-archive /pfad/zur/aktiven-funktion.zip --live-scan-sha256 GEPRUEFTER_SHA256 \
+  --live-scan-ui /pfad/zum/aktiven/scan-ui.mjs --live-ui-sha256 GEPRUEFTER_SHA256 \
+  --out /pfad/zu/neuem-kandidaten
+```
+
+Der Composer führt keinen Deploy aus. Entpacke sein Funktionsarchiv für den Anschlussprüfungslauf und setze `OCR_COMPOSED_CALLABLE_ROOT` auf dessen Verzeichnis. Die reale, fiktive Antwort aus dem Google-Konsolentest lässt sich am gebauten Mac-Binary mit `--verify-google-ocr-replay PFAD` nachvollziehen.
