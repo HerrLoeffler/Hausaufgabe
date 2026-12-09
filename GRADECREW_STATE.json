@@ -6006,6 +6006,41 @@
           "staging_acceptance": "not_performed; normal_student_teacher_reload_and_end_marker_plan_ready",
           "next_action": "Integration specialist merges standalone P0 into current private shared staging candidate; central coordinates shared approval. Current UI/Wilma owners integrate essay reference deltas separately."
         }
+      },
+      "essay_criterion_followup_20261209": {
+        "task_id": "GC-PEDAGOGY-KB-01",
+        "stage": "branch_only",
+        "branch": "feat/essay-criterion-review-20261209",
+        "private_source": "ce7509e32e906f207b732fefaf2d3c3665932bd6",
+        "private_delivery": "d1b480a8aa8755efcaee5d1bfdfa488dd1d4cd47",
+        "base": "cdf1f070",
+        "scope": "criterion_maxima_proposals_comments_exact_quotes_teacher_decision_scan_confirmation_fundus_and_zero_protection",
+        "new_modules": 4,
+        "hook_files": 12,
+        "verification": {
+          "criteria_runtime": "19/19",
+          "ui_runtime": "2/2",
+          "fresh_selective_replay": "21/21",
+          "broad_ui": "91/91",
+          "full_wilma": "194/201; same seven historic baseline failures",
+          "provider": "synthetic_only",
+          "paid_starts": 0,
+          "stage": "not_performed",
+          "devices": "not_performed"
+        },
+        "current_owner": {
+          "commit": "2b3bc342",
+          "uncommitted_work": "preserved",
+          "new_modules_patch_check": "clean",
+          "hooks_patch_check": "five concrete overlap files; manual owner integration required"
+        },
+        "budget": "existing model and ledger unchanged;4500output/store:false/maxRetries:0",
+        "p0_deploy_repeated": false,
+        "cloud_deploys": 0,
+        "production_apple": "unchanged",
+        "handoff": "workstreams/classtime-analysis-20261208.md",
+        "private_contract": "qa/essay-criterion-20261209/delivery/INTEGRATION.md",
+        "next_action": "Integration owner resolves the five core/task-contract/review JS/CSS overlaps, releases together through central, then proves normal pupil/teacher reload and criterion/zero/scan flows with actual Stage revisions and budget receipts."
       }
     },
     {
