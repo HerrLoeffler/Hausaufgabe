@@ -851,6 +851,8 @@ Production: f048ed1a, Hosting-only. Logo, Headline und Original-Crew bleiben bei
 
 **Planungsauftrag dokumentiert, keine Runtimeänderung.** Vorhandenen Plan PR425/`8844433d` gelesen und im [ausführlichen technischen Plan](docs/superpowers/plans/2026-11-18-longtext-handwriting.md) konkretisiert: getippte Schreibaufgabe zuerst, eigener verlustfreier Vertrag statt bisheriger 4.000-Zeichen-Kürzung; private Schülerfotos und überprüfbare originalgetreue Abschrift; Übung von formeller Prüfung/Abgabefrist trennen; versioniertes Kriterienraster, belegte Wilma-Vorschläge und echte Lehrkraftfreigabe. Bestehende Wilma-Entscheidungs-, Fundus- und Budgetlogik wiederverwenden. Keine OCR-/Langtextimplementierung, Migration, Schulfreigabe oder zusätzlichen Provideraufrufe. Nächster Schritt nach Umsetzungsauftrag: zwei exemplarische Aufgaben mit Raster und fiktiven Referenzantworten für Etappe A auswählen.
 
+- [ ] **Papierproben vom 09.12.2026 · Remy und Wilma verbinden.** Originalwortlaut, Material und Bogen als prüfbaren Entwurf übernehmen. Anschließend Lehrkraft-Upload in der gewählten Prüfung, getrennte Abschriftprüfung und Korrektur-PDF mit Scanvermerken. Bereits korrigierte Arbeiten blind vergleichen. Lokaler Mac-Pilot mit A4-Probe vorhanden, automatische lokale Erkennung im Agentenprozess ungeprüft und Staging-Anbindung offen. [Umsetzung und Übergabe](prototypes/paper-correction-local/README.md) · [Planung für Klassensätze](https://github.com/HerrLoeffler/Hausaufgabe/pull/463).
+
 
 ### GC-WEB-REPAIR-20261007 · freigegebener Hostingteil auf Live · 18.11.2026
 
