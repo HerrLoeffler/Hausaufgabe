@@ -6007,9 +6007,9 @@
           "next_action": "Integration specialist merges standalone P0 into current private shared staging candidate; central coordinates shared approval. Current UI/Wilma owners integrate essay reference deltas separately."
         },
         "staging_support_20261209": {
-          "status": "read_only_staging_review_and_coordination_delivered; paper_import_pending",
+          "status": "nine_texts_and_original_rubric_saved_in_normal_staging; criterion_ai_review_blocked",
           "observed_surface": "https://gradecrew-staging-2026.web.app/wilma/workspace.html",
-          "observed_scope": "fictional existing essay: criterion scores, comments, frozen original rubric, confirmation and export controls; no grade writes",
+          "observed_scope": "normal editor and published paper-transfer submissions; 9 stored / 9 open / 0 graded; 9/9 text readback matched; no confirmed score writes",
           "paper_case": {
             "available_works": 9,
             "announced_works": 12,
@@ -6017,13 +6017,29 @@
             "maximum_points": 27,
             "plan_criterion": false,
             "spelling_maximum": 1,
-            "original_scan_only_criterion": "cleanliness; 1 point; teacher review required"
+            "original_scan_only_criterion": "cleanliness; 1 point; teacher review required",
+            "grade_level": "4. Grundschule",
+            "stored_works": 9,
+            "text_readback_matches": 9,
+            "original_scan_binding": "pending",
+            "private_point_proposal_binding": "pending",
+            "final_grades": 0
           },
-          "implementation_owner": "existing paper import specialist; existing case chat owns transcripts",
+          "implementation_owner": "existing Wilma/release owner for failed review diagnosis; existing case/import chats for original and transcript binding",
           "handoff": "workstreams/classtime-analysis-20261208.md",
-          "new_provider_starts": 0,
+          "new_provider_starts": "unknown; existing UI triggered automatic review; four errors observed; no explicit retry",
           "deploys_by_this_chat": 0,
-          "next_action": "Existing import specialist maps private nine-work candidate and unchanged rubric to current scan/essay contract; missing batch import and normal staging acceptance remain open."
+          "next_action": "Existing Wilma owner reads exact failed job and usage/reserve before bounded fix/retry; import owner binds scans and private proposals to existing nine submissions without duplicate test.",
+          "new_provider_cost": "unknown; request logs alone do not reconcile usage or reserve",
+          "automatic_review": {
+            "status": "interrupted; four visible errors; no successful criterion proposals observed",
+            "request_log_statuses": [
+              503,
+              429
+            ],
+            "root_cause": "unknown; semantic failed-job/provider diagnostics pending",
+            "explicit_retry_started": false
+          }
         }
       },
       "essay_criterion_followup_20261209": {

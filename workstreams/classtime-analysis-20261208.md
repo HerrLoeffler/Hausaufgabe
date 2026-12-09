@@ -354,3 +354,28 @@ Der Importkandidat soll die bestehenden stabilen Fall-/Kriterienkennungen, PDF-/
 **Offen:** vollständige bestätigte Abschriften, tatsächlicher serverseitig berechtigter Lehrkraft-Papier-/Batchimport und normale Staging-Abnahme dieser neun Arbeiten. Drei weitere angekündigte Arbeiten bleiben fehlend. Noch keine Übernahme echter Arbeiten in Staging und keine Zwölferabnahme behauptet. Keine neue OCR-/Provider-/Budgetrunde und kein Deploy aus diesem Auftrag; Production unverändert.
 
 **Genau nächster Schritt:** Importfachchat bildet den vorhandenen27-Punkte-Bogen und die neun verknüpften Arbeiten als privaten Kandidaten auf den aktuellen Scan-/Aufsatzvertrag ab, markiert scanabhängige/offene Kriterien und übergibt den konkret fehlenden Batchimport dem bestehenden Releasefachweg; Fallchat ergänzt parallel die vollständigen Abschriften.
+
+
+## Neun Papieraufsätze im normalen Staging-Werkraum — 09.12.2026
+
+Fortsetzung derselben Aufgaben GC-PEDAGOGY-KB-01 / GC-EXTENDED-QUESTION-TYPES-01 und desselben Draft PR462. Dieser nachfolgende Befund ersetzt den obenstehenden Stand „noch keine Übernahme echter Arbeiten“; historische Nullaufruf-Angaben beziehen sich nur auf die jeweils beschriebenen früheren Schritte.
+
+### Erledigte Datenübernahme
+
+- Im angemeldeten normalen Lehrkräfteeditor genau einen eigenen Test für die 4. Grundschule mit einer Aufsatzaufgabe angelegt, gespeichert, wieder geöffnet und über den bestehenden Veröffentlichungsablauf bereitgestellt. Der ursprüngliche Bogen ist unverändert erhalten: 19 Kriterien, 27 Punkte, kein Schreibplan; Aufbau/Inhalt 10 Punkte und sprachliche Gestaltung 17 Punkte.
+- Alle neun vorhandenen vollständigen Abschriften einzeln über den normalen Abgabeweg als ausdrücklich gekennzeichnete **Papierübertragung · Lesung offen** gespeichert. Dies sind technische Übertragungen bereits geschriebener Papierarbeiten; die dabei erfassten Zeitdauern sind keine ursprünglichen Schreibzeiten. Keine zusätzliche Batch-Importfunktion behauptet.
+- Speicherung jeweils durch die reguläre Abgabebestätigung und anschließend in der Lehrkräfteansicht überprüft: **9 Abgaben, 9 offen, 0 bewertet**. Alle neun gespeicherten Texte aus der sichtbaren Wilma-Ansicht zurückgelesen und mit den Quelldaten verglichen: 9/9 stimmen in Länge und Prüfsumme überein. Nur PDF-Seitenkopfmetadaten wurden aus der Übertragungsfassung entfernt; Wortlaut, Absatzumbrüche und unsichere Lesestellen blieben erhalten.
+- Wilma zeigt die 19 Einzelkriterien und alle neun echten Antworttexte. Der tatsächliche Chrome-Admin-Tab ist als Ergebnis verfügbar gehalten. Der separat offene In-App-Tab zeigte zuletzt ein anderes Zahlungstestkonto; dessen fehlender Test ist kein Nachweis für verlorene Abgaben.
+- Originalscans und bereits vorhandene private Punktvorschläge sind noch nicht mit diesen neuen Abgaben verbunden. Ein lokal eingegebener Vorschlagsentwurf wurde nicht bestätigt und ging beim Ansichtswechsel verloren; keine gespeicherten Kriterienpunkte, Lehrkraftbestätigungen oder endgültigen Noten behauptet. Das scanabhängige Sauberkeitskriterium bleibt offen; kein Notenschlüssel erfunden.
+
+### Automatische Bewertung blockiert
+
+Beim ersten Öffnen der neuen echten Abgaben startete die bestehende Oberfläche entgegen der vorherigen Annahme eine automatische KI-Prüfung. Danach waren vier KI-Fehler bzw. unterbrochene Prüfstände sichtbar; erfolgreiche Kriterienvorschläge wurden nicht beobachtet. Normalen Überblick geöffnet, anschließend denselben sichtbaren Test aktualisiert und Wilma nur zur gespeicherten Statusansicht geöffnet; **keinen expliziten Wiederholungsversuch** ausgelöst. Die ausgelieferte Oberfläche begrenzt solche Starts sitzungsbezogen; daraus folgt keine verifizierte Zahl tatsächlich begonnener Anbieterrequests.
+
+Nur lesend geprüfte Cloud-Requestlogs enthalten HTTP503 und429 am bestehenden reviewwilmaanswers-Dienst im betreffenden Zeitraum. Diese Zugriffslogs liefern keinen belegten semantischen Fehlergrund, keine vollständigen Request-/Providerkennungen und keinen belastbaren Kosten- oder Quotenabgleich. **Tatsächliche neue Providerstarts und Kosten sind unbekannt**; ausdrücklich nicht als0 ausweisen. Keine Quoten-/Ledgeränderung, kein neuer Provider oder Ressourcenaufbau, kein Code-/Hosting-/Functions-/Rulesdeploy durch diesen Übertragungsschritt. Bestehende Versuchshistorie und Budgetgrenzen bleiben erhalten. Production unverändert.
+
+### Zuständigkeit und genau nächster Schritt
+
+Privater Fall-/Abgabeabgleich und genaue Browserbelege sind lokal in artifacts/anna-staging-intake-20261209/HANDOFF.md gesichert, ohne Schülertexte oder Kennungen in diesen öffentlichen Draft zu übernehmen. Bestehender Fallchat behält Abschriften/Lesebestätigung; Importchat ergänzt Originalreferenzen und private Vorschlagsbelege an den **bereits angelegten** neun Abgaben, ohne zweiten Test oder doppelte Abgaben zu erzeugen.
+
+Der bestehende Wilma-/Releasefachweg muss zunächst den konkreten unterbrochenen Prüfauftrag und dessen serverseitige Diagnose samt Verbrauch/Reserve lesen, erst danach einen eng begrenzten Fehlerfix und einen budgetkonformen Wiederholungsversuch planen. Die bereits gespeicherten Texte und der Originalbogen sind nutzbar; automatisierte Kriterienbewertung, Originalbindung und endgültige fachliche Freigabe bleiben offen. Drei zusätzlich angekündigte Arbeiten fehlen weiterhin; keine Zwölferabnahme.
