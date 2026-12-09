@@ -6051,7 +6051,7 @@
         "learning_overview_followup_20261209": {
           "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
           "related_task": "GC-PEDAGOGY-KB-01",
-          "status": "requirements_only; terminology_clarification_pending",
+          "status": "requirements_only; separate earlier user wish; terminology clarified",
           "scope": "class performance matrix and original essay criterion breakdown; derive reviewed follow-up exercises through existing Remy flow",
           "name": "Lernüberblick proposed; not confirmed",
           "reuses": "existing Wilma results and Remy authoring; image-hotspot is a separate existing question type",
@@ -6060,8 +6060,33 @@
           "staging": "no deployment evidence for this new end-to-end flow",
           "production": "excluded",
           "new_provider_starts": 0,
-          "next_action": "Clarify requested meaning, verify current runtime source and owners, then isolated confirmed-results-to-Remy implementation and synthetic acceptance.",
+          "next_action": "Current screenshot request means image hotspot; preserve learning-overview requirement separately, verify current runtime source and owners before isolated implementation.",
           "handoff": "workstreams/classtime-analysis-20261208.md"
+        },
+        "classtime_hotspot_material_20261209": {
+          "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
+          "related_task": "GC-PEDAGOGY-KB-01",
+          "status": "research_verified; GradeCrew implementation unchanged",
+          "stage": "branch_only",
+          "report": "docs/research/classtime-hotspot-material-20261209.md",
+          "terminology": "Current user screenshots mean image hotspot; learning overview is separate.",
+          "actual_verification": [
+            "normal editor save/reopen; two target polygons",
+            "one synthetic regular session, five score cases; final4/4 and teacher receipt; session ended",
+            "persisted companion text; desktop and emulated768/390 widths",
+            "two-page downloaded question PDF read; page2 rendered and viewed; image present, material QR/link only",
+            "six additional editor forms plus remaining main navigation inspected"
+          ],
+          "material_idea": "shared source beside questions with complete printable source sheet; scope not decided; reuse existing material work",
+          "limitations": [
+            "no physical device",
+            "full keyboard submission unverified",
+            "not every platform function tested end to end",
+            "no claim of new GradeCrew feature implementation"
+          ],
+          "deployment": "none from this research",
+          "production": "unchanged",
+          "next_action": "Compare existing current GradeCrew VIS01 path with recorded scoring and interaction cases, fix demonstrated gaps only; preserve MOD08 idea in existing material workstream."
         }
       },
       "essay_criterion_followup_20261209": {
