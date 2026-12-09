@@ -952,3 +952,13 @@ Production: f048ed1a, Hosting-only. Logo, Headline und Original-Crew bleiben bei
 - [x] Direkte0/0,5/1/1,5/Punkt-Dezimal-Eingabe bestätigt und wieder geladen. Neue echte Stage-Abgabe hält ursprüngliche Tierfrage trotz späterer fiktiver Editoränderung auf Farbe; Schülerergebnis zunächst vorläufig, nach ausdrücklicher Lehrkraftbestätigung2Punkte. Keine echten Schülerdaten/Noten geändert.
 - [ ] Enges Livepaket aus tatsächlichen Livequellen komponiert: nur3bestehende Funktionen/10Hostingpfade,213fremde Dateien und Konfiguration erhalten; je36komponierte Start-/Abgabetests grün. Unabhängiger finaler Paketreview PASS, keine offenen P0–P2; konkrete neue Productionfreigabe steht aus. Bisherige Livequelle6c094856 unverändert.
 - Historischer nicht rekonstruierbarer Aufgabenbezug bleibt offen; niemals als Leerabgabe/0 behandeln. Physische Geräte und universelle Modellqualität nicht behauptet. 4Lehrlaborfamilien bleiben ohne neuen Schülerhost. [Abnahme und Grenzen](docs/evidence/wilma-all-types-20261202/REPORT.md).
+
+
+## GC-DESIGN-05 · eingeloggter Hauptbildschirm · 09.12.2026
+
+- [x] **Erste Designstudie gesichert (branch_only):**19 Bildungsplattformen anhand offizieller öffentlicher Quellen verglichen; vorhandene Praxisberichte PR462 berücksichtigt.20 visuelle Layoutideen als PDF/HTML sowie3 konzeptionelle Stilbilder erstellt. Empfehlung01+14, Eignung9/10 nach Orientierung/Arbeitswegen/Skalierung/Gestaltung; kein gemessener Nutzertest. [Studie](docs/research/dashboard-design-20261209.md), [Übergabe](workstreams/dashboard-exploration-20261209.md).
+- [ ] **Nächster Schritt:** einen Referenzscreen aus01/14 mit vorhandenen Assets konkretisieren und5Kernabläufe prüfen. Klassen-/Durchführungsvertrag und aktive Design-/Klassenarbeit vorher abgleichen. Kalender, Team und persönliche Anordnung bleiben Ideen, keine Umsetzungsentscheidung. Keine neue Produktimplementierung oder Deployment; Production unverändert.
+
+### GC-DESIGN-05 · Rückmeldung zur Reduktion
+- [x] Nutzerfeedback gesichert: erste20Entwürfe noch zu unübersichtlich, keine Freigabe. Inhalt von Start/Klassen, adaptive Navigation sowie vorbereitete/durchgeführte/abgeschlossene/archivierte Tests präzisiert; nur Vorschlag, siehe [Studie](docs/research/dashboard-design-20261209.md).
+- [ ] Nächster Schritt ersetzt frühere01+14-Empfehlung: einen reduzierten Entwurf mit3Hauptzielen Start/Tests/Klassen, klarer Trennung von Testmaterial und Durchführung sowie archivübergreifender Suche ausarbeiten. Lernendenzugriff innerhalb der Klasse.5Kernaufgaben inkl. altem Test prüfen. Keine automatische Archivierung/Löschung oder Ergebnisfreigabe beschlossen. Kein Produktcode oder Deploy.
