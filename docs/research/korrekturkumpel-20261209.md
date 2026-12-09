@@ -44,7 +44,7 @@ Die KI vergibt5/8 Planpunkte, obwohl gar kein Plan abgegeben wurde. Ihre Begrün
 
 Die schwache Gegenprobe blieb absichtlich im Zustand Feedback prüfen. Schüleransicht nach Reload: Rückmeldung noch nicht bereit, keine Freigabe. Dort wurden jedoch0/0 Punkte und Keine Punkte statt eines neutralen Ausstehend-Status angezeigt. Die Freigabegrenze hielt im beobachteten Ablauf; ihre Darstellung kann verbessert werden.
 
-Bei der ersten Abgabe lautet das endgültige manuell bestätigte Ergebnis29,5/30, bei der zweiten bleibt 17/30 nur ein ungeprüfter KI-Vorschlag. Die Halbpunktänderung diente ausschließlich der Bedienprobe, nicht einer fachlich begründeten Neubewertung des guten Textes. Kein zweiter KI-Start und keine Regeneration der Bewertungen.
+Bei der ersten Abgabe lautet das endgültige manuell bestätigte Ergebnis29,5/30, bei der zweiten bleibt 17/30 nur ein ungeprüfter KI-Vorschlag. Die Halbpunktänderung diente ausschließlich der Bedienprobe, nicht einer fachlich begründeten Neubewertung des guten Textes. Jede Abgabe wurde einmal zur Korrektur eingereicht; keine Bewertung wurde neu generiert. Zusätzlich wurden zwei Rubrikaktionen ausgelöst. Die tatsächliche Zahl interner Provideraufrufe ist unbekannt.
 
 ## Abdeckung und Grenzen
 | Bereich | Tatsächlich untersucht | Grenze |
