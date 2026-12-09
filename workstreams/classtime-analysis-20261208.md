@@ -300,3 +300,29 @@ Der gemeinsam ergänzte private OCR-Bericht enthält diese Rückmeldung und ist 
 Nächster ausführbarer Schritt der bestehenden Fallverantwortung: vorhandene neun Abschriften mit offenen Lesestellen sichern und mit Original,27-Punkte-Raster und PDF-Vermerken in der bestehenden Oberfläche zusammenführen; drei fehlende Arbeiten erst nach Eingang ergänzen. Keine weitere Korrektur oder Bereitstellung aus diesem Recherchechat.
 
 Koordinationsnachtrag: Fortsetzungsauftrag zu vollständigen Abschriften und bestehendem Staging-/Importweg im Fallchat sichtbar zugestellt; Composer anschließend leer, Antwort läuft. Der laufende Empfänger behält die Fallverantwortung. Keine erneute OCR oder Integration durch den Recherchechat; Ergebnis der Fortsetzung noch unbekannt.
+
+## Zwei OCR-Ergebnisse und ein Korrekturgedächtnis
+
+**09.12.2026 · GC-PEDAGOGY-KB-01, Fortsetzung im Draft PR462.** Martin möchte Azure und Google für dieselben Seiten vergleichen, die plausiblere Lesart mit GradeCrews KI bestimmen und bestätigte Erkenntnisse für künftige Fälle anlegen. Entwurf für den laufenden Scan-/Wilma-Fachweg. Ausführender Recherchechat, Chatlink unbekannt. Angeforderter Modellwechsel keiner, beobachtete Modell-/Aufwandskonfiguration unbekannt.
+
+### Vergleich im Labor
+
+Beide Engines erhalten dieselbe referenzierte Bildfassung. Zeilen und Wörter über Seite, Lesereihenfolge und Polygone zuordnen. Fehlende Zeilen sichtbar einbeziehen; nicht nur übereinstimmende Zeilen zählen. Unterschiedliche Zeilenumbrüche vor der Anzeige abgleichen, Rohantworten und originalgetreue Schreibweise erhalten. Bei Differenzen sieht die bildfähige KI den ausreichend großen Originalausschnitt und beide Lesarten. Ausgabe: gewählter wortgetreuer Vorschlag mit Fundstelle oder „offen“. Keine sprachliche Glättung. Eine dritte Lesart, die keine Engine lieferte, bleibt im ersten Pilot zur manuellen Prüfung offen. Beispiel „weis“ gegen „weiß“: Die Bildspur entscheidet, die sprachlich korrekte Form ist für OCR kein Vorrang. Identische Lesarten vorbefüllen, aber regelmäßig gegen das Original prüfen, damit gemeinsame Fehler messbar bleiben. Ungeprüfte Annahmen bleiben von Lernbelegen getrennt.
+
+Im Labor doppelt auf den vereinbarten fiktiven Proben ausführen. Baseline Apple Vision und Einzelanbieter, Doppelerkennung und später gezielten Zweitanbieter getrennt vergleichen. Maßstab: falsch gelesene oder fehlende Zeilen, unmarkierte kritische Fehler, aktive Korrekturzeit und tatsächliche Kosten je bestätigter Seite. Nutzung der Zweiterkennung im späteren Alltag erst aus diesem Vergleich ableiten. Ausgaben je Anbieter mit Modellversion und Bildhash protokollieren; bestehende Reservierung, Idempotenz und Versuchshistorie weiterverwenden.
+
+### Dauerhafte Ablage und Abruf
+
+| Bestand | Inhalt | Nutzung |
+|---|---|---|
+| Bestehender privater Scanfall in Firebase | Unverändertes Original in privatem Storage. Referenz und Version der verarbeiteten Seite, Erstlesarten und Fundstellen, Vorschlag sowie endgültige Lehrkraftkorrektur mit Autor, Zeit und Version im vorhandenen Revisionspfad | Historie, Ausdruck und Rücknahme. Anhänge und Rohtext bleiben am berechtigten Fall, unterliegen der vorhandenen Löschkette und werden nicht zusätzlich im Fundus gespiegelt |
+| OCR-Fundus für neue Arbeiten | Aus bestätigten Fällen abgeleitete, beobachtete Fehlermuster und Trefferstatistik je Engine-/Modellversion und Scanmerkmal, z. B. blasse Randnachträge; kuratierte fiktive oder eigens freigegebene Beispiele mit eindeutiger Referenz | Beim nächsten Scan Warnhinweis, gezielte Zweiterkennung oder passendes Prüfbeispiel auswählen. Erst an unabhängigen Proben validieren; eine Einzelbeobachtung bleibt Hypothese. Kein dauerhafter Handschrift-Fingerabdruck pro Kind |
+| Bestehender Wilma-Fundus für Bewertung | An Test, Aufgabe, Rasterfassung und bestätigte Abschrift gebundene Punkte und Kriterienentscheidung nach vorhandenem Vertrag. Übertragbare Lehrkraftregel wie „Schreibplan getrennt prüfen“ als ausdrücklich bestätigter, passend begrenzter Hinweis | Wilma bewertet bestätigten Wortlaut. Ähnliche Geschichten übernehmen keine fremden Punkte oder Noten. Freigegebene Regeln dürfen als Prüfhinweis dienen |
+
+Firebase/Firestore bleibt die bestehende Anwendungsquelle. Speicherzugriff serverseitig an berechtigten Fall und Lehrkraft binden; Revisionsbezug und Löschung beibehalten. Kein zusätzlicher allgemeiner Rohdatenpool, kein automatisches Training von Modellgewichten. Übertragbares Wissen entsteht durch geprüfte Hinweise, messbare Auswahlregeln und separat versionierte Lernbeispiele. Bewertungsfehler und Lesefehler dürfen einander nicht als Lernsignal maskieren.
+
+### Nachweis und nächster Schritt
+
+Sechs kleine Entscheidungsfälle mit künstlichen Antwortobjekten offline geprüft: originaler Rechtschreibfehler, fehlende Zeile, erfundene dritte Lesart, ungeprüfte Übereinstimmung, gemeinsamer Lesefehler in der Kontrollstichprobe und bestätigte manuelle Korrektur. Keine neuen Provider- oder Bilderkennungsaufrufe und keine Produkt-/Release-Stufenänderung durch den Entwurf.
+
+Nächster ausführbarer Schritt im bestehenden Labor: Doppelerkennung auf den identischen fiktiven Referenzseiten ausführen und einen bestätigten Korrekturfall im bestehenden Scan-Revisionspfad rücklesen. Danach in einer getrennten fiktiven Abgabe nachweisen, dass nur der dafür freigegebene Prüfhinweis einmalig in den passenden Scan-Kontext gelangt, keine alte Note. Bis zu diesem Nachweis ist das OCR-Gedächtnis als Erweiterung geplant. Die neun realen Fallarbeiten und ihr 27-Punkte-Raster verbleiben im federführenden Korrekturchat.
