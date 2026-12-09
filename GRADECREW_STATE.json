@@ -6027,18 +6027,25 @@
           },
           "implementation_owner": "existing Wilma/release owner for failed review diagnosis; existing case/import chats for original and transcript binding",
           "handoff": "workstreams/classtime-analysis-20261208.md",
-          "new_provider_starts": "unknown; existing UI triggered automatic review; four errors observed; no explicit retry",
+          "new_provider_starts": 4,
           "deploys_by_this_chat": 0,
-          "next_action": "Existing Wilma owner reads exact failed job and usage/reserve before bounded fix/retry; import owner binds scans and private proposals to existing nine submissions without duplicate test.",
-          "new_provider_cost": "unknown; request logs alone do not reconcile usage or reserve",
+          "next_action": "Existing Wilma/release owner reproduces exact downstream receipt validation violation on current release source, preserves old reserve/history, then bounded fix/acceptance; import owner binds scans and proposals to existing nine submissions.",
+          "new_provider_cost": {
+            "ledger_micros": 71595,
+            "pricing_version": "luna-eur-ceiling-20261029",
+            "scope": "four new owner jobs in corresponding time window; internal budget calculation, not provider invoice"
+          },
           "automatic_review": {
             "status": "interrupted; four visible errors; no successful criterion proposals observed",
             "request_log_statuses": [
               503,
               429
             ],
-            "root_cause": "unknown; semantic failed-job/provider diagnostics pending",
-            "explicit_retry_started": false
+            "root_cause": "provider answered; downstream receipt validation failed; exact failing contract check unknown",
+            "explicit_retry_started": false,
+            "reason_code": "receipt_invalid",
+            "metadata_checked": "four distinct response IDs with usage, attemptCount=1, empty history, costSettled=true",
+            "monthly_reserved_micros_observed": 46595
           }
         }
       },
