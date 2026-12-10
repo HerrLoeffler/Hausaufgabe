@@ -140,3 +140,48 @@ Die Eingabe speichert Atome und Bindungen unabhängig von Bildposition und Numme
 - **DaZ, 1 Punkt.** Auf wen bezieht sich „ihm“? Auf den Jungen. Dies ist mit einer Zuordnung prüfbar.
 - **Ethik, 2 Punkte.** Welche Wirkung könnte die Geste des Jungen haben? Begründe eine mögliche Wirkung mit dem Text. Je 1 Punkt für plausible Wirkung und nachvollziehbaren Bezug. Keine einzig zulässige Emotion festlegen.
 - Das Material hat eine stabile Version. Nur zugewiesene Fragen zeigen es an. Auf dem Handy aufklappbar, am großen Bildschirm daneben, im Druck einmal mit Zeilennummern. Markierungen je Frage getrennt halten. Bei Textänderung Belege erneut validieren. Im Test dürfen andere Teilfragen die Antwort nicht vorwegnehmen.
+
+## 5 · Wie Remy gute Aufgaben erzeugen und Wilma fair korrigieren kann
+
+**Minimaler Lehrerweg.** „7a, Prozentrechnung, 10 Minuten, 20 Punkte, auch druckbar.“ Remy übernimmt bekannte Klassenangaben, zeigt das angenommene Lernziel und bietet eine Vorschau. Die Lehrkraft kann direkt „leichter“, „andere Zahlen“ oder „Material ändern“ wählen. Wenn das Zeitbudget für 20 Punkte zu knapp ist, weniger und gehaltvollere Teilaufgaben vorschlagen. Schwierigkeit über Denkschritte, Hilfen und Transfer steuern. Große Zahlen allein erzeugen keine höhere Anforderung.
+
+| Schritt | Verbindliches Ergebnis im vorgeschlagenen Verfahren | Wann der Entwurf zurückgeht |
+|---|---|---|
+| 1. Lernziel klären | Fach, Stufe, Lehrplanbezug soweit belegt, Vorwissen, beobachtbare Leistung, Modus, Zeit | Aufgabenformat verlangt eine andere Leistung als beauftragt |
+| 2. Bauplan wählen | Version, zulässige Werte und Einheiten, typische Fehler, erlaubte Hilfen, Bewertungsgrenze und Druckalternative | Kein qualifizierter Prüfer für eine verlangte automatische Note |
+| 3. Fachmodell erzeugen | Werte, Beziehungen, Darstellung und private Lösung aus konsistenten Daten. KI formuliert den Kontext | Unmögliche Größen, widersprüchliche Einheiten, ungeklärte Materialrechte |
+| 4. Unabhängig lösen | Zweiter Lösungsweg nur mit sichtbarer Schülerfassung. Bei eindeutigen Aufgaben exakter Sachprüfer, bei Deutung unabhängige Fachsicht | Kein Ergebnis, unbeabsichtigt mehrere Lösungen, fehlende Angaben, Unterschied zum Schlüssel |
+| 5. Bewertung angreifen | Richtige Alternative, plausible Fehlantwort, leere Eingabe, Teilantwort, Grenzwert, Folgefehler, geänderte Variante | Falsche Antwort erhält volle Punkte oder zulässige Antwort wird verworfen |
+| 6. Oberfläche prüfen | Lesbarkeit auf Handy, Tablet, Desktop und A4, Tastaturalternative, gleiche Einheiten, keine vorweggenommene Lösung | Abgeschnittene Achse, unbedienbarer Regler, farbabhängige Antwort, eingeblendete Lösung |
+| 7. Gesamtprüfung | Lernzielabdeckung, Punkte, Zeit, Wiederholungen, Querverweise, verratene Lösungen und Schwierigkeit der Parallelformen | Frage 4 löst Frage 2, fehlende Transferaufgabe, abweichende Gesamtpunkte |
+| 8. Freigabe und Rückmeldung | Prüfvermerk pro Version, Lehrkraft entscheidet, Wilma zeigt Kriterium und Beleg, strittige Antwort bleibt offen | Ungeklärter fachlicher Einwand. Mehrere KI-Stimmen dürfen ihn nicht überstimmen |
+
+**Emmi bei Änderungen.** Ändert sich eine Zahl, müssen Grafik, Aufgabe, Schlüssel, Alternativen, Toleranzen, Punkte und alle Fragen zur Quelle erneut geprüft werden. Unbetroffene Aufgaben erhalten. Änderungen nach einer Abgabe erzeugen eine neue Fassung, die alte bleibt nachvollziehbar. Kein selbstständiges Übernehmen einzelner Lehrkraftkorrekturen als allgemeine Regel.
+
+**Üben und Prüfen.** Im Üben zunächst eine Vorhersage, danach gezielte Variation genau einer Größe, Beobachtung, Erklärung und ein neuer Fall ohne Hilfe. Beispiel: Ein Behälter enthält 2 l, pro Minute kommt 1 l hinzu. Was ändert sich am Graphen, wenn er mit 5 l startet? Die Steigung bleibt, der Anfangswert steigt um 3 l. Als Transfer anschließend die Zuflussrate ändern. Nur innerhalb der angegebenen Kapazität modellieren. Im Test die begründete Antwort auf einen vorher festgelegten Fall bewerten. Zahl der Klicks und Versuchsdauer ergeben keine Fachpunkte.
+
+### Messplan für „fast 100 %“
+
+[Historischer Pilot](https://github.com/HerrLoeffler/Hausaufgabe/blob/021ef5c2d4bee1daa6d353635ae18f63bbe28c50/docs/evidence/visual-pilot-24-20261025/REPORT.md) und [PR 296](https://github.com/HerrLoeffler/Hausaufgabe/pull/296) dokumentieren 24 Tests mit 192 Aufgaben. 63 wurden redaktionell korrigiert oder präzisiert. Das sind 32,8 % Nacharbeit in dieser Serie. Weder waren damit 63 fachlich falsch noch sind die übrigen 129 automatisch einwandfrei. Die früheren 161 Anbieteranfragen und 67 Ersetzungen sind eigene Zählgrößen.
+
+1. Vor dem Versuch festlegen, was „gut“ heißt. Korrekt, relevant zum konkreten Lernziel, altersgerecht, eindeutig lösbar, fair bewertbar, zugänglich und in der vorgesehenen Zeit realistisch. Kritische Fehler sperren. Sprachliche Schönheitskorrekturen getrennt ausweisen.
+2. Unbekannte Lehreraufträge nach Fach, Stufe, Modus und Aufgabenfamilie vorab ziehen. Aufgaben eines gemeinsamen Bauplans und eines Tests als zusammengehörig markieren. Keine zehntausend Zahlenvarianten als ebenso viele unabhängige Bewährungsproben zählen.
+3. Zwei Fachpersonen lösen unabhängig ohne Schlüssel. Abweichungen werden begründet geklärt. Echte Lernende erproben Verständlichkeit und Bedienung in einer gesonderten, freigegebenen Erhebung. Technische Tests belegen keine Lernwirkung.
+4. Je 100 Wünsche getrennt ausweisen, wie viele sofort passen, nach Reparatur passen, zurückgewiesen werden oder menschliche Nacharbeit brauchen. Für ausgegebene Aufgaben Fehlbewertungen richtiger und falscher Antworten getrennt berichten. Ganze Tests ohne kritischen Fehler, Abdeckung der Wünsche, Zeit und Kosten ebenfalls ausweisen. Ein Generator, der alles ablehnt, hat keine nachgewiesene Qualität.
+5. Bei unabhängigen Aufgaben mit je 99 % Erfolgswahrscheinlichkeit sind nur 0,99²⁰ ≈ 81,8 % der 20er-Tests vollständig erfolgreich. Rechenbeispiel, keine Prognose. Für 299 von 299 unabhängigen repräsentativen Erfolgen liegt die einseitige exakte 95-%-Untergrenze bei 0,05^(1/299) ≈ 99,003 %. [Binomialverfahren](https://www.itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbino.htm). Das gilt nur für die vorab definierte Zielverteilung und Zähleinheit. Für eine Aussage über ganze Tests müssen ganze Tests untersucht werden.
+6. Bei jeder Änderung des Modells oder Bauplans die bekannten Fehler wiederholen und unbekannte Kontrollfälle zurückhalten. Keine stillen Wiederholungen bis zum besten Ergebnis. Bei ausgeschöpftem Budget geprüftes Ersatzbeispiel anbieten oder Entwurf offen lassen.
+
+### Kleinster aussagekräftiger Pilot
+
+Zuerst **ein** vollständiger Durchlauf mit Bauplan A. Dazu sechs vorbereitete Gegenproben. Sie prüfen den Ablauf, liefern keine Erfolgsquote.
+
+| Eingabe oder Änderung | Erwartetes Urteil |
+|---|---|
+| Punkte (1, 2,5) und (3, 7,5) in der Reihenfolge Masse, Preis | Volle Graphpunkte auch ohne angeklickten Ursprung |
+| Zweimal derselbe Punkt | Noch keine Gerade, Eingabe ergänzen lassen |
+| Richtige Steigung, Anfangspreis 1 € | Steigung anerkennen, Ursprung fehlt |
+| 750 Cent als Preis für 3 kg bei erlaubtem Einheitenwechsel | Gleichwertig mit 7,50 € |
+| Variante 3 kg für 7,20 €, Frage erneut nach 3 kg | Vor Ausgabe zurückweisen |
+| Ausdruck ohne lesbare Teilstriche oder Lösung als Hilfslinie | Druckfassung zurückweisen |
+
+Nach bestandener Einzelprobe zwölf unterschiedliche Aufträge je Familie für Daten, Text und Struktur als kleine Diagnose vorsehen, inklusive bewusst unpassender Aufträge. Erst danach über eine größere unabhängige Serie entscheiden. Kein neuer Anbieterauftrag durch dieses Dokument.
