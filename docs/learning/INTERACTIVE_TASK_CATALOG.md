@@ -65,3 +65,7 @@ Die freigegebene Startseite ist als öffentliches, lokal bewertetes Showcase auf
 ## Fachübergreifende Vertiefung · 10.12.2026
 
 [Aufgabenatlas](AUFGABENATLAS.md) mit 36 Ideen und vier Bauplänen für EXP03, VIS06/08/12, VIS09/EXP05 und VIS10/MOD08. Neu als Entwurfsregel: Bei Varianten die gesuchte Größe gegen alle sichtbaren Angaben und Nachbarfragen prüfen. Im Erkundungsmodus gekoppelte Darstellungen dürfen im Leistungsnachweis keine Zielantwort verraten. [Prüfstand und Grenzen](../../workstreams/aufgabenatlas-20261210.md). Keine Runtimefreigabe.
+
+## Lokale Gegenproben · 10.12.2026
+
+[Aufgabenatlas-Übergabe](../../workstreams/aufgabenatlas-20261210.md), privater Stand 399a0bd, Node 24, DOM-Simulation. Ergänzt EXP03/VIS08 um die Prüfung beliebiger mathematisch gleichwertiger Punktpaare. Zwei Stützpunkte belegen ohne Einschränkung auf Geraden keine Funktionsgleichheit. In EXP05/VIS09 beurteilt die Strukturprüfung einfache offenkettige C4/C5-Gerüste unabhängig von der Knotennummer. VIS10/MOD08 trennt Satzbeleg und fachliche Deutung. Im Vergleich identischer A4- und Digitalaufträge der Prozentprobe bleiben bei vollständig bearbeiteter Fassung 8 von 20 Punkten für Rechenwege und Begründungen offen. Ein unklarer Term außerhalb des zugelassenen Bereichs wird zur Sichtung vorgelegt. Keine allgemeine Zulassung der Modelle.
