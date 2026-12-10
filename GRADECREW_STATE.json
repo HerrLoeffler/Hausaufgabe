@@ -6086,7 +6086,45 @@
           ],
           "deployment": "none from this research",
           "production": "unchanged",
-          "next_action": "Compare existing current GradeCrew VIS01 path with recorded scoring and interaction cases, fix demonstrated gaps only; preserve MOD08 idea in existing material workstream."
+          "next_action": "Compare existing current GradeCrew VIS01 path with recorded scoring and interaction cases, fix demonstrated gaps only; preserve MOD08 idea in existing material workstream.",
+          "implementation_followup_20261210": {
+            "task_ids": [
+              "GC-EXTENDED-QUESTION-TYPES-01",
+              "GC-PEDAGOGY-KB-01"
+            ],
+            "user_request": "Implement hotspot improvements and compact companion material on normal staging, selected/multiple questions, quotation/marking example and printable sources.",
+            "stage": "branch_only",
+            "local_branch": "feature/companion-material-20261210",
+            "local_commit": "5099ab554856fa5270b462a4412662f86637ac58",
+            "private_packet_sha256": "35e9cdd846bbbbb5ce7bd5aca1ce8e3333cb68f570b44cb1a48bbfaca0d4a104",
+            "code_storage": "Private local Git checkpoint and persistent private file packet; no private product sources pushed to public repository.",
+            "verification": {
+              "node_and_jsdom_passed": 22,
+              "failed": 0,
+              "skipped": 0,
+              "syntax_files": 12,
+              "actual_browser_layout": "not_verified",
+              "print_pdf": "not_verified",
+              "cloud_source_reconciliation": "pending",
+              "independent_review": "pending"
+            },
+            "deployment": "no new confirmed staging receipt",
+            "production": "excluded",
+            "external_handoff": {
+              "target": "existing sole release operator",
+              "attempts": 1,
+              "outcome": "unknown; user interrupted tool before receipt; no message or turn identifier",
+              "repeat": "do not resend before reconciliation"
+            },
+            "blockers": [
+              "local network/server restricted",
+              "browser URL policy rejected file preview",
+              "Codex App connection failed; tools removed after interrupted handoff"
+            ],
+            "material_pilot": "existing separate material workshop and budget/pilot gates unchanged; no provider start from this task",
+            "report": "docs/research/companion-material-candidate-20261210.md",
+            "next_action": "Reconcile the single interrupted handoff with existing operator, then exact active-source rebase, independent real-browser acceptance and normal staging receipts."
+          }
         }
       },
       "essay_criterion_followup_20261209": {

@@ -429,3 +429,15 @@ Letzter öffentlicher Ausgangscommit3a11c563; eigener Branch weiterhin docs/clas
 Status: Recherchebefund praktisch verifiziert; Dokumentation branch_only bis neuer Checklauf. Keine Änderung an Produkt-/Release-Stufe, kein Deploy, kein neuer Providerstart für GradeCrew, keine Papierfallwiederholung. Production unverändert. Angefordertes Modell/Effort im laufenden Turn nicht umgestellt, tatsächlicher Runtimealias/Effort unknown; keine Einsparung/Usage erfunden.
 
 Genau nächster Schritt: den bestehenden aktuellen GradeCrew-Bildbereichsweg mit der gespeicherten Bewertungs-/Bedienmatrix abgleichen und belegte Abweichungen gezielt ergänzen; Materialidee im vorhandenen Materialfachweg erhalten.
+
+## Umsetzung beauftragt: Begleitmaterial und Hotspot — 10.12.2026
+
+Martin autorisiert jetzt ausdrücklich den normalen Stagingeinbau einschließlich gemeinsamer Lesequelle für ausgewählte/mehrere Fragen, kompakter Bedienung, fiktivem Zitat-/Markierbeispiel und Druckfassung. [Konkreter Kandidat, Belege und Grenzen](../docs/research/companion-material-candidate-20261210.md). Keine bloße Idee mehr; bestehende IDs/Owner/Releasegrenzen erhalten.
+
+Privater lokaler Produktcommit5099ab554856fa5270b462a4412662f86637ac58 auf feature/companion-material-20261210.17 Runtimepfade in einem privaten Delta-/Quellenpaket gesichert, SHA35e9cdd846bbbbb5ce7bd5aca1ce8e3333cb68f570b44cb1a48bbfaca0d4a104; synthetische Vorschau und Paket dauerhaft privat abgelegt.22/22 Node-/JSDOM-Fälle,0skip,12Syntaxprüfungen. Root und Wilma behalten bestehende Kriterien-/Teilrenderwege; keine privaten Produktquellen in öffentlichem PR462. Echte Browser-/PDF-/Hardwareabnahme und aktuelle Cloudbindung fehlen. Stagebranch_only, kein neuer bestätigter Stagingreceipt; Production ausgeschlossen.
+
+Wiederaufnahme: Ein Zustellversuch an den bestehenden einzigen Releaseoperator wurde nach172,9Sekunden unterbrochen. Ergebnis unbekannt, keine Message-/Turnkennung. Nicht erneut senden oder konkurrierend deployen. Codex-App-Werkzeuge nach Umgebungswechsel entfernt. CHAT_RECOVERY frisch gelesen, lokaler Produktcheckout vor neuem Zustellstatus sauber; Dokumentationsbranch vor diesem Nachtrag1584a18e. Keine neue Papierfallwiederholung oder Budgetänderung. Die gesonderte Materialwerkstatt-/Pilotfreigabe bleibt offen.
+
+Privater Einstieg: work/companion-material-20261210/{HANDOFF.md,DELIVERY-STATUS.md,RELEASE-NOTES.md}; artifacts/companion-material-20261210/{CANDIDATE.json,DELTA.patch,VALIDATION.txt}. Externe Zustellung ist kein bestätigter Auftragseingang; keine weiterlaufende Operatoraktion ausschließen. Modell/Effort im laufenden Turn nicht umgestellt, tatsächlicher Runtimealias/Effort unknown.
+
+Genau nächster Schritt: Zustellung/laufenden Stand beim bestehenden Operator abgleichen und anschließend nur aktive Quellenbindung, unabhängige echte Browserabnahme und normalen Stagingrelease mit Receipts fortsetzen.
