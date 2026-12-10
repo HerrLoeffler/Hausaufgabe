@@ -5958,6 +5958,239 @@
         ],
         "original_revision_stage_flow": "pass; Start animal -> own fictional editor color -> Submit animal -> original retained, provisional pupil receipt -> explicit teacher confirmation -> final receipt2",
         "live_package": "PASS independent exact3existingFunction/10Hostingpath composition;139/18/18 foreign archive entries and213foreign Hostinghashes/config preserved; rollback originals/IAM/config bound;36/36 actual-source tests each"
+      },
+      "essay_followup_20261209": {
+        "task_id": "GC-PEDAGOGY-KB-01",
+        "related_task": "GC-EXTENDED-QUESTION-TYPES-01",
+        "stage": "branch_only",
+        "source_visibility": "private_product_sources; public_documentation_only",
+        "branch": "feat/wilma-essay-probe-20261208",
+        "local_commit": "33d01677d2bcee5bdfb89b9a6bdab600f74c1660",
+        "coordination_pr": 462,
+        "scope": [
+          "lossless_text_submission",
+          "individual_essay_rubric_and_task_grade_scale",
+          "original_essay_rubric_snapshot",
+          "readable_dreisatz_reference",
+          "vertical_publication_list_actions"
+        ],
+        "verification": {
+          "assessment_tests": "167/167",
+          "ui_tests": "88/88",
+          "focused_actual_end_handler_and_serializer": "3/3; two serializer cases already included in88",
+          "new_wilma_essay_tests": "3/3",
+          "full_wilma_tests": "175/182; seven unchanged failures also reproduced at baseline cbf7a084172/179",
+          "paid_provider_starts": 0,
+          "visual_acceptance": "not_performed"
+        },
+        "preserved_wilma_source": "2b3bc342",
+        "foreign_uncommitted_work": "not_modified",
+        "staging": "not_deployed_by_this_chat; central_shared_integration_and_approval_required; prior_DNS_failure_preserved_as_history",
+        "production": "unchanged; no_authorization",
+        "handoff": "workstreams/classtime-analysis-20261208.md",
+        "next_action": "Integration specialist merges standalone P0 into current private shared staging candidate; central coordinates shared approval. Current UI/Wilma owners integrate essay reference deltas separately.",
+        "central_handoff": {
+          "status": "private_selective_package_ready; branch_only",
+          "p0_branch": "handoff/p0-lossless-20261209",
+          "p0_commit": "21319ea5716ae14c08fd20e9559110dfe39bb814",
+          "p0_base": "2b3bc342",
+          "p0_file_count": 9,
+          "p0_tests": {
+            "assessment": "163/163",
+            "client": "16/16"
+          },
+          "p0_patch_sha256": "60e02f79d71eb2409d724f55c2eca9edf24dc2d02271cd500427a0c3a740a429",
+          "package_commit": "c15170b370943a4aa6f8cfe3997ea45b6f1a644f",
+          "private_handoff": "qa/essay-20261208/central-handoff/README.md",
+          "independent_cloud_deploy_authorized": false,
+          "staging_acceptance": "not_performed; normal_student_teacher_reload_and_end_marker_plan_ready",
+          "next_action": "Integration specialist merges standalone P0 into current private shared staging candidate; central coordinates shared approval. Current UI/Wilma owners integrate essay reference deltas separately."
+        },
+        "staging_support_20261209": {
+          "status": "nine_texts_and_original_rubric_saved_in_normal_staging; criterion_ai_review_blocked",
+          "observed_surface": "https://gradecrew-staging-2026.web.app/wilma/workspace.html",
+          "observed_scope": "normal editor and published paper-transfer submissions; 9 stored / 9 open / 0 graded; 9/9 text readback matched; no confirmed score writes",
+          "paper_case": {
+            "available_works": 9,
+            "announced_works": 12,
+            "rubric_criteria": 19,
+            "maximum_points": 27,
+            "plan_criterion": false,
+            "spelling_maximum": 1,
+            "original_scan_only_criterion": "cleanliness; 1 point; teacher review required",
+            "grade_level": "4. Grundschule",
+            "stored_works": 9,
+            "text_readback_matches": 9,
+            "original_scan_binding": "pending",
+            "private_point_proposal_binding": "pending",
+            "final_grades": 0
+          },
+          "implementation_owner": "existing Wilma/release owner for failed review diagnosis; existing case/import chats for original and transcript binding",
+          "handoff": "workstreams/classtime-analysis-20261208.md",
+          "new_provider_starts": 4,
+          "deploys_by_this_chat": 0,
+          "next_action": "Existing Wilma/release owner reproduces exact downstream receipt validation violation on current release source, preserves old reserve/history, then bounded fix/acceptance; import owner binds scans and proposals to existing nine submissions.",
+          "new_provider_cost": {
+            "ledger_micros": 71595,
+            "pricing_version": "luna-eur-ceiling-20261029",
+            "scope": "four new owner jobs in corresponding time window; internal budget calculation, not provider invoice"
+          },
+          "automatic_review": {
+            "status": "interrupted; four visible errors; no successful criterion proposals observed",
+            "request_log_statuses": [
+              503,
+              429
+            ],
+            "root_cause": "provider answered; downstream receipt validation failed; exact failing contract check unknown",
+            "explicit_retry_started": false,
+            "reason_code": "receipt_invalid",
+            "metadata_checked": "four distinct response IDs with usage, attemptCount=1, empty history, costSettled=true",
+            "monthly_reserved_micros_observed": 46595
+          }
+        },
+        "learning_overview_followup_20261209": {
+          "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
+          "related_task": "GC-PEDAGOGY-KB-01",
+          "status": "requirements_only; separate earlier user wish; terminology clarified",
+          "scope": "class performance matrix and original essay criterion breakdown; derive reviewed follow-up exercises through existing Remy flow",
+          "name": "Lernüberblick proposed; not confirmed",
+          "reuses": "existing Wilma results and Remy authoring; image-hotspot is a separate existing question type",
+          "implementation": "not_performed",
+          "ci": "not_applicable; documentation only",
+          "staging": "no deployment evidence for this new end-to-end flow",
+          "production": "excluded",
+          "new_provider_starts": 0,
+          "next_action": "Current screenshot request means image hotspot; preserve learning-overview requirement separately, verify current runtime source and owners before isolated implementation.",
+          "handoff": "workstreams/classtime-analysis-20261208.md"
+        },
+        "classtime_hotspot_material_20261209": {
+          "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
+          "related_task": "GC-PEDAGOGY-KB-01",
+          "status": "research_verified; GradeCrew implementation unchanged",
+          "stage": "branch_only",
+          "report": "docs/research/classtime-hotspot-material-20261209.md",
+          "terminology": "Current user screenshots mean image hotspot; learning overview is separate.",
+          "actual_verification": [
+            "normal editor save/reopen; two target polygons",
+            "one synthetic regular session, five score cases; final4/4 and teacher receipt; session ended",
+            "persisted companion text; desktop and emulated768/390 widths",
+            "two-page downloaded question PDF read; page2 rendered and viewed; image present, material QR/link only",
+            "six additional editor forms plus remaining main navigation inspected"
+          ],
+          "material_idea": "shared source beside questions with complete printable source sheet; scope not decided; reuse existing material work",
+          "limitations": [
+            "no physical device",
+            "full keyboard submission unverified",
+            "not every platform function tested end to end",
+            "no claim of new GradeCrew feature implementation"
+          ],
+          "deployment": "none from this research",
+          "production": "unchanged",
+          "next_action": "Compare existing current GradeCrew VIS01 path with recorded scoring and interaction cases, fix demonstrated gaps only; preserve MOD08 idea in existing material workstream.",
+          "implementation_followup_20261210": {
+            "task_ids": [
+              "GC-EXTENDED-QUESTION-TYPES-01",
+              "GC-PEDAGOGY-KB-01"
+            ],
+            "user_request": "Implement hotspot improvements and compact companion material on normal staging, selected/multiple questions, quotation/marking example and printable sources.",
+            "stage": "branch_only",
+            "local_branch": "feature/companion-material-20261210",
+            "local_commit": "5099ab554856fa5270b462a4412662f86637ac58",
+            "private_packet_sha256": "35e9cdd846bbbbb5ce7bd5aca1ce8e3333cb68f570b44cb1a48bbfaca0d4a104",
+            "code_storage": "Private local Git checkpoint and persistent private file packet; no private product sources pushed to public repository.",
+            "verification": {
+              "node_and_jsdom_passed": 22,
+              "failed": 0,
+              "skipped": 0,
+              "syntax_files": 12,
+              "actual_browser_layout": "not_verified",
+              "print_pdf": "not_verified",
+              "cloud_source_reconciliation": "pending",
+              "independent_review": "pending"
+            },
+            "deployment": "no new confirmed staging receipt",
+            "production": "excluded",
+            "external_handoff": {
+              "target": "existing sole release operator",
+              "attempts": 1,
+              "outcome": "unknown; user interrupted tool before receipt; no message or turn identifier",
+              "repeat": "do not resend before reconciliation"
+            },
+            "blockers": [
+              "local network/server restricted",
+              "browser URL policy rejected file preview",
+              "Codex App connection failed; tools removed after interrupted handoff"
+            ],
+            "material_pilot": "existing separate material workshop and budget/pilot gates unchanged; no provider start from this task",
+            "report": "docs/research/companion-material-candidate-20261210.md",
+            "next_action": "Reconcile the single interrupted handoff with existing operator, then exact active-source rebase, independent real-browser acceptance and normal staging receipts."
+          }
+        }
+      },
+      "essay_criterion_followup_20261209": {
+        "task_id": "GC-PEDAGOGY-KB-01",
+        "stage": "branch_only",
+        "branch": "feat/essay-criterion-review-20261209",
+        "private_source": "ce7509e32e906f207b732fefaf2d3c3665932bd6",
+        "private_delivery": "d1b480a8aa8755efcaee5d1bfdfa488dd1d4cd47",
+        "base": "cdf1f070",
+        "scope": "criterion_maxima_proposals_comments_exact_quotes_teacher_decision_scan_confirmation_fundus_and_zero_protection",
+        "new_modules": 4,
+        "hook_files": 12,
+        "verification": {
+          "criteria_runtime": "19/19",
+          "ui_runtime": "2/2",
+          "fresh_selective_replay": "21/21",
+          "broad_ui": "91/91",
+          "full_wilma": "194/201; same seven historic baseline failures",
+          "provider": "synthetic_only",
+          "paid_starts": 0,
+          "stage": "not_performed",
+          "devices": "not_performed"
+        },
+        "current_owner": {
+          "commit": "2b3bc342",
+          "uncommitted_work": "preserved",
+          "new_modules_patch_check": "clean",
+          "hooks_patch_check": "five concrete overlap files; manual owner integration required"
+        },
+        "budget": "existing model and ledger unchanged;4500output/store:false/maxRetries:0",
+        "p0_deploy_repeated": false,
+        "cloud_deploys": 0,
+        "production_apple": "unchanged",
+        "handoff": "workstreams/classtime-analysis-20261208.md",
+        "private_contract": "qa/essay-criterion-20261209/delivery/INTEGRATION.md",
+        "next_action": "Integration owner resolves the five core/task-contract/review JS/CSS overlaps, releases together through central, then proves normal pupil/teacher reload and criterion/zero/scan flows with actual Stage revisions and budget receipts.",
+        "integration_blocker_resolved_by": "essay_wilma_composition_20261209; source1a6aa84b"
+      },
+      "essay_wilma_composition_20261209": {
+        "task_id": "GC-PEDAGOGY-KB-01",
+        "stage": "branch_only",
+        "branch": "integrate/essay-wilma-00020-20261209",
+        "private_source": "1a6aa84b76b4ae4442058f632bdf3f9fb3bb8a74",
+        "private_delivery": "0fe5b751fdb9c1be0163f148773ceb9373c47d25",
+        "actual_base": "reviewwilmaanswers-00020-fey + verified /wilma source + active P0 submit source",
+        "local_base_commit": "82a55e41",
+        "conflicts_remaining": 0,
+        "admin_multiple_rule_supplement": "integrated_locally_from_verified_scope",
+        "original_snapshots": "essay fields added to actual private snapshot filter; legacy fingerprints preserved",
+        "confirmed_criteria_and_consent": "preserved and combined-regression verified",
+        "tests": {
+          "common_wilma_ui": "383/383",
+          "effective_P0_essay": "137/137",
+          "fresh_patch_replay": "both suites green; all candidate hashes match",
+          "whole_repository_ci": "not_asserted;26unchanged inherited Classroom expectations outside actual historical P0 archive"
+        },
+        "delivery_files": 37,
+        "private_artifact": "artifacts/essay-wilma-composition-20261209",
+        "private_package_sha256": "a656b7f2037c57bfaa7de3f3250711e066a1f4388e43846b9497b7a5e3665ee8",
+        "provider_starts": 0,
+        "cloud_deploys": 0,
+        "p0_redeploy": false,
+        "production_apple": "unchanged",
+        "stage_acceptance": "pending_shared_release; not performed for new composition",
+        "next_action": "Assigned release specialist fresh-checks each actual callable/Hosting base, preserves newer independent layers, releases the common candidate then proves normal pupil/teacher, consent/admin/revocation and device flows.",
+        "handoff": "workstreams/classtime-analysis-20261208.md"
       }
     },
     {
