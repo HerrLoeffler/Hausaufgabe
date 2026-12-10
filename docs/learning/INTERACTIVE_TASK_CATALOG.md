@@ -60,3 +60,8 @@ Bestehende ID fortführen; Lernziel/Zielgruppe, eigene Aufgabenidee, Interaktion
 ## GradeCrew-Homepage: kuratierte Beispiele und Erstellungsweise —25Oct2026
 
 Die freigegebene Startseite ist als öffentliches, lokal bewertetes Showcase auf gradecrew.de veröffentlicht (GC-DESIGN-05, f8274f06,Hosting-only). [Arbeitsweise und Grenzen](HOMEPAGE_QUESTION_CREATION.md), [zehn maschinenlesbare Baupläne](homepage-task-blueprints.v1.json), [Nachweise](../../workstreams/homepage-release-20261025.md). VIS08,MOD01,VIS02,VIS04,EXP05 undVIS07-Variante sind zugeordnet; Standardmarkierung/Gruppe/Reihenfolge nutzen vorhandene Typen. Das ist keine Zulassung zum pädagogischen Laufzeitpool und kein Nachweis, dass Remy alle Demo-Widgets produktiv erzeugt. Das getrennt belegte echte KI-Labor PR296 für die nächste Anbindung wiederverwenden.
+
+
+## Fachübergreifende Vertiefung · 10.12.2026
+
+[Aufgabenatlas](AUFGABENATLAS.md) mit 36 Ideen und vier Bauplänen für EXP03, VIS06/08/12, VIS09/EXP05 und VIS10/MOD08. Neu als Entwurfsregel: Bei Varianten die gesuchte Größe gegen alle sichtbaren Angaben und Nachbarfragen prüfen. Im Erkundungsmodus gekoppelte Darstellungen dürfen im Leistungsnachweis keine Zielantwort verraten. [Prüfstand und Grenzen](../../workstreams/aufgabenatlas-20261210.md). Keine Runtimefreigabe.
