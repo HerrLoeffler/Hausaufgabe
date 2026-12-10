@@ -55,3 +55,88 @@ Stand der Recherche 10.12.2026. Auswahl aus öffentlich dokumentierten Funktione
 - [H5P](https://h5p.org/licensing) nennt für eigene Seiteninhalte grundsätzlich CC BY 4.0 mit Ausnahmen und für Code unterschiedliche Lizenzen. Auf anderen Seiten veröffentlichte H5P-Pakete und enthaltene Medien einzeln prüfen. Hier ist auch bei permissiver Lizenz keine Codeübernahme vorgesehen.
 - [§ 69a UrhG](https://www.gesetze-im-internet.de/urhg/__69a.html) trennt Programmideen und Ausdruck. Eigenes Programmieren allein klärt weder [Werkbearbeitung und Abstand](https://www.gesetze-im-internet.de/urhg/__23.html) noch [Datenbankrechte](https://www.gesetze-im-internet.de/urhg/__87b.html). Keine Serienextraktion, nachgezeichneten Ansichten, übersetzten Aufgabenserien, fremden Logos oder ungeprüften Medien. Keine fremden Sammlungen als KI-Korpus.
 - Praktischer Ablauf für Eigenentwicklungen. Fachperson beschreibt Lernziel, mathematische Regeln und typische Fehler. Entwurf arbeitet mit eigenen Werten, Motiven, Formulierungen und Bedienwegen. Zweite Person prüft Eigenständigkeit und dokumentiert Quellen. Bei Fremdmaterial getrennt Urheber, Objekt, Version, Lizenzbeleg, Bearbeitung, kommerzielle Nutzung, Weitergabe in PDF, KI-Verarbeitung und erforderliche Hinweise prüfen. Bei unklarer Befugnis gesperrt lassen und eigenes Ersatzmaterial wählen. Das ist eine Produktentscheidung, keine verbindliche Rechtsfreigabe.
+
+## 3 · 36 eigene Aufgabenideen von der Grundschule bis zur Hochschule
+
+Die Stufen dienen der Orientierung. **A** bedeutet regelbasiert prüfbar, sobald der betreffende Prüfer qualifiziert ist. **T** bedeutet automatische Teilprüfung mit fachlicher Sichtung. **L** bedeutet Entscheidung durch die Lehrkraft. Die Buchstaben beschreiben den Entwurf, keine heute garantierte Produktfunktion. Im Üben kann nach der ersten Antwort ein Hinweis erscheinen. Im Leistungsnachweis bleiben Hilfen und Lösung bis zum freigegebenen Zeitpunkt verborgen.
+
+| Nr. | Fach und Stufe | Aufgabe für Lernende | Erwartung und Grenze | Anschluss |
+|---|---|---|---|---|
+| 01 | Mathe 1–2 | Lege 13 Plättchen in zwei Zehnerfelder. Wie viele fehlen bis 20? | A · 13 belegte Plätze und 7 fehlende, jede Anordnung | VIS05 |
+| 02 | Mathe 3–4 | Baue mit 12 Kästchen zwei Rechtecke mit verschiedenem Umfang. | A · z. B. 3×4 und 2×6 mit 14 und 16 Einheiten, Drehung zählt einmal | EXP02 |
+| 03 | HSU 3–4 | Die Bibliothek zählt Mo 6, Di 9, Mi 5 Besuche. Ergänze zwei Säulen und finde den Unterschied Di–Mi. | A · Säulenwerte und Differenz 4 getrennt | VIS06 |
+| 04 | Deutsch 2–4 | „Lea verlegt den Schlüssel. Ihr Bruder findet ihn.“ Verbinde beide Fürwörter mit ihren Bezugswörtern. | A · Ihr → Lea, ihn → Schlüssel | VIS09/10 |
+| 05 | Englisch 3–4 | Auf einer eigenen Zeichnung liegt ein Ball unter dem Tisch. Wähle die passende Ortsangabe und markiere den Ball. | A · under the table und Zielregion, Alternativdarstellung prüfen | VIS01 |
+| 06 | Sachunterricht 3–4 | Ordne vier eigene Zeichnungen einer Bohnenpflanze vom Samen bis zur Blüte. Begründe den ersten Wechsel. | T · Reihenfolge und Erklärung getrennt | MOD08 |
+| 07 | Mathe 5–6 | Markiere 5/8 von 16 Feldern und setze denselben Anteil auf die Skala von 0 bis 1. | A · 10 Felder, 0,625 | VIS03/05 |
+| 08 | Mathe 7 | 2 kg Äpfel kosten 5 €. Fester Kilopreis. Zeichne den Preis bis 4 kg und lies 3 kg ab. | A · Ursprung, Steigung 2,50 €/kg, 7,50 € | EXP03 |
+| 09 | Mathe 7–8 | Ein Rucksack kostet erst 50 €, dann 20 % weniger und danach 20 % mehr. Korrigiere „wieder 50 €“. | T · 40 €, 48 €, wechselnder Grundwert | VIS13 |
+| 10 | Mathe 8–9 | Zeichne die Spiegelung von A(3,−2) an der y-Achse und erkläre, welche Koordinate gleich bleibt. | T · (−3,−2), y bleibt gleich | VIS08 |
+| 11 | Mathe 9–10 | Zwei Tarife kosten 2x+6 und 3x Euro für x Stunden. Wann sind beide gleich teuer? | A · 6 h und 18 €, unterschiedliche Eingabeformen | VIS08/12 |
+| 12 | Physik 7–9 | Eine Strecke wächst in 4 s gleichmäßig von 0 auf 12 m, bleibt 2 s gleich. Zeichne und markiere die Pause. | A · Anstieg 3 m/s, waagerechtes Stück von 4 bis 6 s | VIS08/11 |
+| 13 | Physik 8–10 | Ein ideales Modell setzt 60 J vollständig in Lage- und Bewegungsenergie um. Ergänze zu 35 J Lageenergie den fehlenden Anteil. | A · 25 J, außerhalb dieses Modells keine Verallgemeinerung | VIS06/EXP04 |
+| 14 | Chemie 8–10 | Ergänze die kleinsten positiven ganzen Koeffizienten von Al + O₂ → Al₂O₃. | A · 4, 3, 2. Verdoppelung ist ausgeglichen, erfüllt die Zusatzbedingung nicht | VIS12 |
+| 15 | Chemie Sek II | Baue zwei verschiedene offenkettige Gerüste für C₄H₁₀. | A · unverzweigt und verzweigt, Drehung ist kein neues Gerüst | VIS09/EXP05 |
+| 16 | Biologie 5–7 | Verbinde in einem vereinfachten Nahrungsnetz Gras, Kaninchen und Fuchs. Pfeile zeigen zum Verbraucher. | A · zwei gerichtete Kanten im vorgegebenen Modell | VIS09 |
+| 17 | Biologie 9–10 | Von 40 beobachteten Vögeln sind 10 beringt, später 12 von 60. Hat der Anteil zugenommen? | T · 25 % → 20 %, absolute Zahl und Anteil unterscheiden | VIS12 |
+| 18 | Geografie 7–9 | Im Modellplan entsprechen 3 cm genau 1,5 km. Wie weit sind 8 cm? | A · 4 km. Digitale Abstände über eingeblendeten Maßstab | VIS03 |
+| 19 | GPG 7–9 | Zwei fiktive Gemeinden wachsen von 1000 auf 1100 bzw. 2000 auf 2150. Welche wächst relativ stärker? | A · erste Gemeinde, 10 % gegenüber 7,5 % | VIS06/12 |
+| 20 | Geschichte 8–10 | Eine fiktive Fabrikanzeige verspricht gute Löhne. Was könnte ein Lohnbuch belegen, was bleibt offen? | L · Anspruch, dokumentierte Zahlung und Kaufkraft unterscheiden. Keine erfundene Originalquelle | MOD08 |
+| 21 | Deutsch 7 | Markiere in der Miniatur unten den Wendepunkt und begründe, warum eine frühere Vermutung zu kurz greift. | T · Beleg und Schluss getrennt, alternative Spannen zulassen | VIS10 |
+| 22 | DaZ A2 | „Der Bus fährt um 8 Uhr ab. Komm zehn Minuten vorher.“ Gib die Treffzeit an. | A · 7:50, 07.50 Uhr und gleichwertige Schreibweisen | MOD08 |
+| 23 | Englisch B1 | „I used to walk to school. Now I cycle.“ Belege die frühere Gewohnheit und beschreibe den Wechsel. | T · Zeitbezug und Bedeutungswechsel, eigene Formulierung zulassen | VIS10 |
+| 24 | Französisch A2 | „Le musée ferme à dix-sept heures. La visite dure une heure.“ Bestimme den spätesten Beginn ohne Puffer. | A · 16 Uhr, sofern Eintritt bis dahin möglich | MOD08 |
+| 25 | Ethik/Religion 7–10 | Eine Klasse verteilt den letzten freien Ausflugsplatz. Entwirf je eine Regel nach Bedarf und nach Gleichbehandlung. | L · beide Prinzipien, Konsequenz und Abwägung. Keine Gesinnungsnote | MOD05 |
+| 26 | WiB 8–10 | 750 g kosten 3 €, 1,2 kg kosten 4,56 €. Entscheide nach Kilopreis. | A · 4 €/kg und 3,80 €/kg, zweite Packung | VIS12 |
+| 27 | Informatik 7–9 | Starte mit 2. Wiederhole dreimal „verdoppeln und dann 1 addieren“. Fülle die Zustandstabelle. | A · 5, 11, 23. Folgefehler separat erkennen | VIS12 |
+| 28 | Technik 7–9 | Ein Brett ist 90 cm lang. Plane drei gleich lange Teile bei zwei Schnitten mit je 3 mm Verlust. | A · 298 mm je Teil, einheitliche Maße | VIS03/12 |
+| 29 | Kunst 5–9 | Markiere in einer eigenen Straßenansicht zwei Fluchtlinien und ihren Schnitt. | T · geometrische Lage prüfen, Bildwirkung separat beurteilen | VIS08 |
+| 30 | Sport 5–8 | Drei Staffelläufe dauern 64, 61 und 63 s. Ordne und erkläre, weshalb der kleinste Wert gewinnt. | T · 61, 63, 64. Keine Aussage über Einzelpersonen | VIS06 |
+| 31 | Musik 5–8 | Ordne Instrumente nach der Art der Schallerzeugung und erkläre einen Grenzfall wie das Klavier. | L · angeschlagene Saiten und Bedienung über Tasten unterscheiden | VIS09 |
+| 32 | Mathematik Sek II | Zeichne eine Parabel mit vertikaler Achse und Scheitel (2,−1), die durch (3,1) verläuft. Gib die Funktionsgleichung an. | A · bei vertikaler Achse 2(x−2)²−1, auch ausmultipliziert | EXP03 |
+| 33 | Statistik Hochschule | Untersuche 2, 3, 4, 5, 26. Vergleiche Mittelwert und Median vor und nach Weglassen von 26. | T · 8 und 4, danach jeweils 3,5. Ausschluss begründen | VIS12 |
+| 34 | Analysis Hochschule | Prüfe, ob (x²−1)/(x−1) und x+1 mit maximalem reellem Definitionsbereich dieselbe Funktion sind. | T · gleiche Werte für x≠1, unterschiedliche Definitionsbereiche | EXP03 |
+| 35 | Wirtschaft Hochschule | Erlös 12q, Kosten 120+7q. Markiere für ganzzahlige q≥0 die erste Menge mit positivem Gewinn. | A · 25, bei 24 ist Gewinn null | VIS11 |
+| 36 | Wissenschaftliches Arbeiten Hochschule | In zwei freiwillig gewählten Kursen weichen Prüfungsmittelwerte ab. Prüfe „Kurs A verursacht den Vorteil“. | L · Selbstselektion, Vorwissen und geeigneter Vergleich. Keine automatische Kausalbehauptung | MOD08 |
+
+## 4 · Vier ausgearbeitete Baupläne
+
+### A · Ein Datensatz, drei unabhängige Kompetenzen
+
+**Lehrerwunsch:** „Mathe, 7. Klasse Mittelschule, proportionale Zuordnung, 6 Punkte, auch auf Papier.“ Remy zeigt eine Aufgabe mit Unterteilen. Die Lehrkraft sieht Lernziel, Vorschau, Lösung und Punkte. Erweiterte Einstellungen erscheinen nur auf Wunsch.
+
+**Schülerblatt.** Auf dem Markt kosten 2 kg Äpfel 5 €. Der Preis pro Kilogramm bleibt gleich. Auch Teilmengen sind möglich.
+
+1. Ergänze die Preise für 1 kg und 4 kg. Je 1 Punkt.
+2. Zeichne den Preisgraphen für 0 bis 4 kg. Waagerecht steht die Masse in kg, senkrecht der Preis in €. Je 1 Punkt für Ursprung und richtige Steigung.
+3. Welcher Preis gehört zu 3 kg? Erkläre an der Grafik, was mit dem Preis passiert, wenn sich die Masse verdoppelt. Je 1 Punkt.
+
+**Privater Schlüssel.** 2,50 €, 10 €, Strecke von (0|0) bis (4|10), 7,50 €, doppelte Masse ergibt doppelten Preis. Preisachse bis 12 €, Teilung 0,50 €. Zwei frei gewählte verschiedene Punkte bestimmen die Strecke im festgelegten Bereich. Alternativ Koordinaten eintippen. Wird die Strecke automatisch erzeugt, darf das System weder den Ursprung erzwingen noch die Steigung verraten. Sonst wäre ein Punkt geschenkt. Folgefehler bei konsistenter Weiterarbeit markieren und vor Benotung nach festgelegter Regel behandeln.
+
+**Neue Variante.** 3 kg kosten 7,20 €. Achse passend auf 0,20 € umstellen. Preise für 1 kg und 4 kg sind 2,40 € und 9,60 €. Da 3 kg nun im Aufgabentext stehen, muss die Ablesefrage auf 2,5 kg wechseln, Lösung 6 €. Genau diesen Fehler muss der Generator selbst erkennen.
+
+### B · Funktionen eingeben, zeichnen und untersuchen
+
+Zeige eine Gerade mit Punkten (−1|0) und (2|6). „Gib eine Funktionsgleichung an. Zeichne anschließend eine parallele Gerade durch (0|−1).“ Schlüssel 2x+2 und 2x−1. Je ein Punkt für Steigung und Achsenabschnitt der ersten Geraden, je einer für Parallelität und geforderten Punkt. Eine parallele Gerade zur eigenen fehlerhaften Lösung als Folgefehler kennzeichnen.
+
+- Eingabe über Tastatur oder kleine Leiste für Hochzahl, Bruch, Wurzel und Klammern. x^2 als x² darstellen. Dezimalkomma unterstützen. Bei mehrdeutiger Schreibweise eine Vorschau zur Bestätigung zeigen. Nur Werkzeuge anbieten, deren Ausdrücke im jeweiligen Profil verarbeitet werden können.
+- Zunächst lineare Terme mit rationalen Zahlen und Klammern. 2(x+1), 2x+2 und x+x+2 gleich behandeln. Form gesondert bewerten, wenn explizit verlangt. Reine Wertestichproben können täuschen. 2x+2+(x+1)(x−2) trifft beide Vorgabepunkte und ist keine Gerade.
+- Zeichnen als „Gerade durch zwei Punkte“, „Streckenzug“ oder später „Parabel mit Scheitel und Punkt“. Freihand zum Skizzieren nur mit Kriterien wie Verlauf, Extremstellen und Vorzeichen. Keine automatische Pixelnote. Zwei identische Punkte ergeben keine Gerade. Senkrechte Geraden sind in diesem Funktionsprofil unzulässig.
+- Beim Erkunden sind Tabelle, Graph und Term gekoppelt. In der Prüfung bleibt die jeweils gesuchte Darstellung ausgeblendet. Beim Ausdruck leeres Koordinatenfeld mit denselben Skalen. Für eine Regleraufgabe zwei gedruckte Zustände nur dann als Ersatz, wenn das Lernziel der Vergleich ist.
+
+### C · Moleküle als Struktur
+
+„Verbinde vier Kohlenstoffatome durch Einfachbindungen zu zwei verschiedenen zusammenhängenden, offenen Gerüsten. Ergänze die fehlenden Wasserstoffatome. Erkläre, weshalb bloßes Drehen keine neue Verbindung erzeugt.“
+
+Privater Schlüssel mit je 1 Punkt pro gültigem verschiedenem Gerüst, 1 für beide korrekten Ergänzungen und 1 für die Erklärung. Bei **n-Butan** tragen die C-Atome entlang der Kette 3, 2, 2, 3 H. Bei **2-Methylpropan** trägt das Zentrum 1 H und die drei äußeren C-Atome je 3 H. Beide ergeben C₄H₁₀. [Fachlicher Vergleich](https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Organic_Chemistry_-Part_1_Fundamentals_%28Malik%29/03%253A_Steriochemistry/3.01%253A_Introduction_to_stereochemistry).
+
+Die Eingabe speichert Atome und Bindungen unabhängig von Bildposition und Nummerierung. Prüfen auf zulässige Elemente, Bindigkeiten, Zusammenhang, Zyklenfreiheit und Gleichheit der beschrifteten Struktur unter Umnummerierung. Die Anzahl der Nachbarn allein reicht für größere Moleküle nicht allgemein. Wenn H automatisch ergänzt wird, entfällt dieser Bewertungspunkt. Alternative zur Ziehbewegung über Auswahl zweier Atome. Ringe, Ladungen, Mehrfachbindungen und räumliche Konfigurationen erst als eigene Fachprofile.
+
+### D · Ein Text für drei Fächer und mehrere Aufgaben
+
+**Eigener fiktiver Text.** „Mira wollte den Vorleseabend absagen. Als sie die leeren Stuhlreihen sah, blieb sie in der Tür stehen. Dann zog ein Junge einen zweiten Stuhl neben seinen. Mira setzte sich zu ihm und schlug ihr Buch auf.“
+
+- **Deutsch, 3 Punkte.** Markiere eine Stelle, die zeigt, dass Mira ihren Plan ändert. Erkläre den Gegensatz zum Anfang. 1 Punkt für passenden Beleg, 1 für die ursprüngliche Absicht und 1 für das spätere Verhalten. „Absagen“ allein reicht nicht. Sowohl Hinsetzen als auch Aufschlagen des Buches können die Deutung stützen. Der Text beweist nicht, dass sie tatsächlich vorgelesen hat.
+- **DaZ, 1 Punkt.** Auf wen bezieht sich „ihm“? Auf den Jungen. Dies ist mit einer Zuordnung prüfbar.
+- **Ethik, 2 Punkte.** Welche Wirkung könnte die Geste des Jungen haben? Begründe eine mögliche Wirkung mit dem Text. Je 1 Punkt für plausible Wirkung und nachvollziehbaren Bezug. Keine einzig zulässige Emotion festlegen.
+- Das Material hat eine stabile Version. Nur zugewiesene Fragen zeigen es an. Auf dem Handy aufklappbar, am großen Bildschirm daneben, im Druck einmal mit Zeilennummern. Markierungen je Frage getrennt halten. Bei Textänderung Belege erneut validieren. Im Test dürfen andere Teilfragen die Antwort nicht vorwegnehmen.
