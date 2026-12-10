@@ -1,6 +1,6 @@
 # GradeCrew – gemeinsame To-do-Liste
 
-- [ ] **GC-EXTENDED-QUESTION-TYPES-01 · Aufgabenatlas 10.12.2026** · [Recherche und 36 Ideen](docs/learning/AUFGABENATLAS.md) dokumentiert. M7-Prozentplanung, weitere Fachpläne und getrenntes Labor mit 20 Profilen privat lokal erprobt, cc573da. Release-Abgleich und echter M7-Durchlauf offen. Kein Staging- oder Live-Nachweis. [Übergabe](workstreams/aufgabenatlas-20261210.md).
+- [ ] **GC-EXTENDED-QUESTION-TYPES-01 · Aufgabenatlas 10.12.2026** · [Recherche und 36 Ideen](docs/learning/AUFGABENATLAS.md) dokumentiert. M7-Prozentplanung, weitere Fachpläne und getrenntes Labor mit 20 Profilen privat lokal erprobt, cc573da. Ergänzend drei manipulierbare Modelle (Gleichungswaage, Molekülbau, geometrische Zugprobe) und getrennte Laborprüfung, 6b264b0 privat, 33 lokale Tests. Reale Bedienprobe, Release-Abgleich und echter M7-Durchlauf offen. Kein Staging- oder Live-Nachweis. [Übergabe](workstreams/aufgabenatlas-20261210.md).
 
 - [x] **GC-PEDAGOGY-KB-01 · Automatische Wilma-Vorschläge Live und angenommen:** Quelle694/Hosting69a993a0, beide Origins215/215 Hashes,213 Dateien/Config und Tutorial ec7 erhalten; exakte CI40959952965 grün. Martin bestätigt Vorschläge ohne KI-Start; C1/2 per KI und D2/2 ohne API sind bestätigt gespeichert. Nur A/C haben Providerbelege: insgesamt2, konservativ2178MikroEUR, Reserve0. Neue Freitexte bleiben lehrerpflichtig. Weiterführende Qualitätstests und physische Geräteabnahme sind separat offen. [Beleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md).
 
