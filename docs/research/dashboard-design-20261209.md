@@ -436,3 +436,32 @@ https://developer.android.com/develop/ui/views/layout/build-responsive-navigatio
 Quellen begründen adaptive Navigation allgemein; die konkrete Dreierstruktur und Bewertungen sind unsere Designempfehlung, keine Behauptung einer extern bestätigten GradeCrew-Usability.
 
 **Offen/Abnahmekriterien für den nächsten Entwurf:** nur einen reduzierten Referenzscreen plus zugehörige Klassen-/Testsansicht in Desktop/iPad/Handy darstellen; fünf Aufgaben prüfen: offene Korrektur wiederfinden, Klasse öffnen, Lernendenabgabe finden, einen alten archivierten Test über normale Suche finden, neuen Durchgang ohne Veränderung alter Ergebnisse beginnen. Bestehende Bibliotheks-/Klassen-/Releaseverträge vor Umsetzung prüfen. Keine weiteren20 Varianten oder Produktänderung aus dieser Rückmeldung ableiten. Historische PDF/HTML bleiben unverändert als erste Studie; dieser Abschnitt präzisiert die neue Richtung.
+
+## Sieben Screenshots vom 14.12.2026 · GC-DESIGN-05
+
+Analyse und Vorschläge für den reduzierten Entwurf. 103 Positionen, davon 102 mit sichtbarem Inhalt einschließlich Wiederholungen. Keine Rekonstruktion des beworbenen Prompts. Bewertet wurde die Eignung für GradeCrew anhand von häufigen Arbeitswegen, Fehlervermeidung, Prüfungstauglichkeit und Aufwand. Keine Messung am Produkt. Die ausführliche Filteransicht wurde Martin separat als GradeCrew-UX-Analyse.html bereitgestellt.
+
+| Bild | Anzahl | Entscheidung für den Entwurf |
+|---|---:|---|
+| IMG_2923 | 19 | Rückmeldungen sichtbar halten. Bestätigte Abgabe 10/10, erfundene Wartephasen 1/10. Eine Quittung lässt sich auch später prüfen, eine Animation belegt keinen Empfang. |
+| IMG_2922 | 14 | Bestehende Technik behalten. GitHub 10/10 zur Codeverwaltung, separate Restore-Proben für Daten. Figma 8/10 für einen klickbaren Ablauf. PostHog und Sentry je 7/10 nur für konkrete Messlücken. Stripe 7/10 über PR411 für spätere Abos. Keine neue Doppelstruktur für Backend, Konten, Hosting oder KI-Jobs. |
+| IMG_2921 | 10 | Höchste Priorität. Fester Hauptknopf, Rückkehr zur richtigen Stelle und konkrete Fehlerbehebung je 10/10, weil sie pro Arbeit wiederholt helfen. Fehler direkt mit dem betroffenen Feld verknüpfen. |
+| IMG_2920 | 20 | Auswahl reduzieren und Touch-Ziele vergrößern 10/10. Bei Hotspots Bediengriffe und fachliche Toleranz trennen. Wenn möglich Alternative zum Ziehen anbieten. Originalschreibweise in Texten erhalten. |
+| IMG_2919 | 10 | Dynamische Höhe bei Tastatur, Zoom und Split View 10/10, da verdeckte Felder die Bearbeitung verhindern. Keine Farbfilter auf Vorlagen oder Originalscans. |
+| IMG_2918 | 9 + 1 | Details an derselben Stelle aufklappen 9/10. Antwort und Position erhalten. Tipp 10 ist ein Aufruf zum Kommentieren, ohne bewertbaren Inhalt. |
+| IMG_2917 | 20 | Idempotente Abgabe 10/10, weil Doppeltipp oder unklarer Empfang keine zweite Abgabe erzeugen dürfen. Rückgängig beim Archivieren 9/10. Keine vorgetäuschte Freigabe und keine alte Quittung für eine neue Person. |
+
+### Ein Ablauf je Rolle
+
+- Lehrkraft startet bei Start, Tests, Klassen. Start priorisiert aktive Durchführung oder offene Arbeit. Maximal drei offene und drei zuletzt verwendete Einträge als Hypothese. Über „Alle“ und Suche bleibt der Rest erreichbar. In Tests bleiben Vorlagen und Durchführungen getrennt. Nach Korrektur aus der offenen Liste nehmen, keine automatische Archivierung oder Veröffentlichung. Archiv in normaler Suche kenntlich machen. Auf breiten Fenstern Navigation links, auf mittleren oben und auf schmalen unten. Keine doppelte Navigation.
+- Schüleransicht ruhig halten. Beantwortet, auf diesem Gerät erfasst, übertragen und vollständig eingegangen sind unterschiedliche Zustände. Beispiel „Seite 2 unten abgeschnitten“ mit „Nur Seite 2 neu aufnehmen“, sofern der Fehler zuverlässig erkannt ist. Fortsetzen bei unklarer Verbindung im gleichen Versuch. Erst bei bestätigter Gesamtabgabe eine Quittung mit Uhrzeit. Übergabe an nächste Person separat. Keine Vorwegnahme fachlicher Korrektheit.
+- Wilma öffnet bei einem unklaren Kriterium die zugehörige Originalstelle, soweit zuverlässig verknüpft. Sonst die Seite mit offener Lesefrage zeigen. Kein automatischer Nullpunkt für unleserliche Stellen. „Nächste offene Arbeit“ vorhersagbar positionieren. Lehrkraftentscheidung und Freigabe getrennt halten.
+- Für Zentrale und KI technische Fehler, ungeklärte Abgaben und blockierte Aufträge sichtbar machen. Keine Textinhalte, Bilder oder Sitzungsaufnahmen für Standardstatistiken vorsehen. Keine neue Anbieteranbindung oder Kostenfreigabe aus der Bewertung.
+
+### Prüfung und vorhandene Arbeiten
+
+Bestehende Testliste GC-DESIGN-01, Aufgabeninteraktionen GC-DESIGN-02 und lokale Schulrechner-Übergabe 0000befb vor Umsetzung abgleichen. PR430 hat bereits eine veröffentlichte Beantwortet-Anzeige laut TODO. PR435 ist Vorschau, PR470 enthält lokal erprobte Kamera-Ergänzungen. Geräte- und Deploy-Nachweise einzeln prüfen. PR295, PR411, PR468 und GC-TELEMETRY-POSTHOG-01 vor Überlegungen zu neuen Diensten lesen.
+
+Für die fünf Kernaufgaben des reduzierten Entwurfs Erfolg ohne Hilfe, Zeit und Fehlwege gegen den bisherigen Ablauf protokollieren. Zusätzlich im späteren Prüfumfang ein synthetischer Dreiseitenscan mit Austausch der mittleren Seite, Verbindungsabbruch mit Doppeltipp und anschließendem Personenwechsel sowie eine unleserliche Originalstelle. Zusätzlich reduzierte Bewegung, Tastaturfokus und gleichwertige Touch-Bedienung prüfen.
+
+Externe Einordnung über [W3C Statusmeldungen](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html), [W3C Alternativen zum Ziehen](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) und [Stripe als Beispiel für wiederholbare Anfragen](https://docs.stripe.com/api/idempotent_requests). Projektziel 44 px/pt laut Design Bible. Keine externe Bestätigung des GradeCrew-Verhaltens.
