@@ -63,3 +63,16 @@ test('misleading aggregate, multiple finals, refusals, unexpected actions and in
  assert.equal(x.delegated,false);
  assert.equal(x.spawns,0);
 });
+test('only a completed child linked by name to its own root acknowledgement proves delegation',()=>{
+ const spec=build(job(),source());
+ for(const mutate of [
+  a=>a.output[1].call_id='unrelated',a=>a.output[1].output=[],
+  a=>a.output[1].action='wait_agent',a=>a.output[2].agent.agent_name='/root/anderer',
+  a=>a.output[2].role='user',a=>a.output[2].phase='commentary',
+  a=>a.output[1].output=[{type:'output_text',text:'not JSON'}],
+  a=>a.output[1].output=[{type:'output_text',text:'{"error":"not created"}'}]
+ ]){
+  const a=answer();mutate(a);
+  assert.equal(decode(spec,a).delegated,false);
+ }
+});

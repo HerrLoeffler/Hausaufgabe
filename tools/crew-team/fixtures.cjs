@@ -13,9 +13,9 @@ function answer(team=true,data={ideas:[]}){
  const final={type:'message',role:'assistant',content:[{type:'output_text',text:JSON.stringify(data)}]};
  return {status:'completed',id:'resp_test',model:'gpt-6.2-sol',service_tier:'default',output_text:'interne Daten',
  usage:{input_tokens:300,output_tokens:300,total_tokens:600},
- output:team?[{type:'multi_agent_call',call_id:'1',action:'spawn_agent'},
- {type:'multi_agent_call_output',call_id:'1',content:[{type:'output_text',text:'/root/fach'}]},
- {type:'message',agent:{agent_name:'/root/fach'},phase:'final_answer',content:[{type:'output_text',text:'interne Prüfung'}]},
+ output:team?[{type:'multi_agent_call',call_id:'1',action:'spawn_agent',agent:{agent_name:'/root'}},
+ {type:'multi_agent_call_output',agent:{agent_name:'/root'},action:'spawn_agent',call_id:'1',output:[{type:'output_text',text:'{"task_name":"/root/fach"}'}]},
+ {type:'message',role:'assistant',agent:{agent_name:'/root/fach'},phase:'final_answer',content:[{type:'output_text',text:'interne Prüfung'}]},
  {type:'message',agent:{agent_name:'/root'},phase:'commentary',content:[{type:'output_text',text:'interne Zusammenfassung'}]},
  {...final,agent:{agent_name:'/root'},phase:'final_answer'}]:[final]};
 }

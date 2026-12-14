@@ -9,7 +9,7 @@ const key=randomBytes(32);
 const example=n=>({method:'Belege abgleichen '+n,student:'Prüfe die Behauptung und nenne zwei passende Belege.',
  solution:'Beide Datenreihen widersprechen sich in der zweiten Zeile.',points:'Ein Punkt für jeden zutreffenden Beleg.',counter:'Eine markierte Antwort würde die Lösung verraten.'});
 function records(){
- return cases.flatMap((c,i)=>['single','team'].map((mode,j)=>({id:c.id,mode,scope:prepare(c.id,mode).spec.scope,
+ return cases.flatMap((c,i)=>['single','team'].map((mode,j)=>({id:c.id,mode,scope:prepare(c.id,mode).spec.scope,terms:'0'.repeat(64),
  state:'received',delegated:j===1,data:example(2*i+j),costMicros:j?4000:2000,ms:200})));
 }
 const score=r=>({id:r.id,revision:r.revision,correct:true,independent:true,fair:true,novel:true,transfer:true,critical:false,minutes:3});
@@ -57,9 +57,34 @@ test('one trial per explicit request through real router, unknown results never 
  for(const mode of ['single','team']){
   const id=cases[0].id,{ctx,req}=prepare(id,mode);
   const x=fixture({context:ctx,req,mode,respond:()=>answer(mode==='team',example(1))});
+  x.params.env={GCLOUD_PROJECT:ctx.project};
   const result=await trial(id,mode,x.params);
   assert.equal(result.state,'received');assert.equal(result.costMicros,3600);
   assert.equal(result.delegated,mode==='team');
   await assert.rejects(trial(id,mode,x.params));assert.equal(x.calls.length,1);
  }
+});
+test('all 24 controlled requests use the shared ledger once, carry comparable terms and support blind review',async()=>{
+ const {database}=require('./test-support.cjs');
+ const {createRoutingStore}=require('../../ai-gateway/lib/routing-store.js');
+ const db=database(),store=createRoutingStore(db.db),rows=[];
+ for(const c of cases)for(const mode of ['single','team']){
+  const {ctx,req}=prepare(c.id,mode);
+  const x=fixture({context:ctx,req,mode,respond:()=>answer(mode==='team',example(rows.length))});
+  const params={...x.params,store,env:{GCLOUD_PROJECT:ctx.project}};
+  await assert.rejects(trial(c.id,mode,{...params,env:{GCLOUD_PROJECT:'hausaufgabe-40294'}}),/STAGE/);
+  const r=await trial(c.id,mode,params);
+  assert.equal(r.state,'received');assert.equal(r.delegated,mode==='team');
+  assert.match(r.terms,/^[a-f0-9]{64}$/);assert.equal(x.calls.length,1);
+  assert.ok(!JSON.stringify(x.calls).includes(c.holdout));
+  rows.push(r);
+ }
+ assert.equal(db.operations().length,24);
+ const pack=blind(rows,key),marks=pack.map(score),summary=report(rows,marks,key);
+ assert.equal(summary.completedPairs,12);
+ assert.equal(summary.team.costPerAcceptedMicros,3600);
+ assert.equal(summary.single.knownCostMicros,43200);
+ for(const p of pack)assert.deepEqual(Object.keys(p).sort(),['data','holdout','id','material','revision','subject']);
+ rows[1].terms='1'.repeat(64);
+ assert.throws(()=>blind(rows,key),/TERMS/);
 });

@@ -32,12 +32,16 @@ function prepare(id,mode){
 }
 const valid=data=>data&&Object.keys(data).length===fields.length&&fields.every(k=>typeof data[k]==='string'&&data[k].trim().length>=5&&data[k].length<=1000);
 async function trial(id,mode,{uid,client,db,store,signal,policy,env=process.env}){
+ check(env.GCLOUD_PROJECT===stage&&(!db?.projectId||db.projectId===stage),'STAGE');
  const {req,spec}=prepare(id,mode);
  const scope={ctx,uid,req,mode};
  const plan=policy?approve({...scope,policy}):configured(scope,env);
  check(plan,'NOT_APPROVED');
  let receipt;
- const row={id,mode,scope:spec.scope};
+ const price=plan.route.price;
+ const terms=digest([plan.profile.actorHash,plan.amount,plan.profile.deadlineMs,spec.body.model,spec.body.max_output_tokens,
+   price.currency,price.input,price.output,price.cacheRead,price.cacheWrite]);
+ const row={id,mode,scope:spec.scope,terms};
  try{
   const result=await perform(plan,{client,db,store,signal,onSettled:value=>{receipt=value}});
   const ok=valid(result.data);
@@ -54,6 +58,8 @@ function packets(rows,key){
    const matches=rows.filter(r=>r.id===c.id&&r.mode===mode);
    const r=matches[0];
    check(matches.length===1&&r.scope===prepare(c.id,mode).spec.scope&&typeof r.delegated==='boolean'&&int(r.ms),'BINDING');
+   check(/^[0-9a-f]{64}$/.test(r.terms)&&rows.find(x=>x.id===c.id&&x.mode!==mode)?.terms===r.terms,'TERMS');
+   check(mode==='team'||!r.delegated,'MODE');
    check((r.state==='received'&&valid(r.data)&&int(r.costMicros))||(r.state==='rejected'&&r.data===null&&int(r.costMicros))||
     (r.state==='unknown'&&r.costMicros===null&&r.data===null),'RESULT');
    const mac=value=>createHmac('sha256',key).update(JSON.stringify(value)).digest('hex');

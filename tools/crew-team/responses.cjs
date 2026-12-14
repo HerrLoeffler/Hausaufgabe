@@ -19,10 +19,23 @@ function decode(spec,result){
   let data;
   try{data=JSON.parse(bits[0].text)}catch{throw Error('CREW_FORMAT')}
   if(!data||typeof data!=='object'||Array.isArray(data))throw Error('CREW_FORMAT');
-  const calls=new Set(items.filter(x=>x.type==='multi_agent_call'&&x.action==='spawn_agent'&&typeof x.call_id==='string'&&x.call_id).map(x=>x.call_id));
-  const finished=new Set(items.filter(x=>x.type==='message'&&x.phase==='final_answer'&&
-    /^\/root\/.+/.test(x.agent?.agent_name||'')).map(x=>x.agent.agent_name));
-  const acknowledged=items.some(x=>x.type==='multi_agent_call_output'&&calls.has(x.call_id));
-  return {data,spawns:calls.size,finished:finished.size,delegated:acknowledged&&finished.size>0};
+  // Link the provider's spawn receipt to the exact child. Unrelated messages are not evidence.
+  const calls=new Set(),created=new Set(),finished=new Set();
+  for(const item of items){
+    if(item.type==='message'&&item.role==='assistant'&&item.phase==='final_answer'&&created.has(item.agent?.agent_name)){
+      finished.add(item.agent.agent_name);
+    }
+    if(item.agent?.agent_name!=='/root'||item.action!=='spawn_agent'||typeof item.call_id!=='string'||!item.call_id)continue;
+    if(item.type==='multi_agent_call')calls.add(item.call_id);
+    if(item.type!=='multi_agent_call_output'||!calls.has(item.call_id)||!Array.isArray(item.output))continue;
+    for(const bit of item.output){
+      if(bit?.type!=='output_text'||typeof bit.text!=='string')continue;
+      try{
+        const name=JSON.parse(bit.text)?.task_name;
+        if(typeof name==='string'&&/^\/root\/[^/]+$/.test(name))created.add(name);
+      }catch{ /* no verifiable attribution */ }
+    }
+  }
+  return {data,spawns:calls.size,finished:finished.size,delegated:finished.size>0};
 }
 module.exports={send,decode,beta};
