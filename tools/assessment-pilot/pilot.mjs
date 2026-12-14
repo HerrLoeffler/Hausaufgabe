@@ -98,10 +98,16 @@ export async function makeDraft({seed,policy,available,call,validate,allowLocal,
       if(preference(history,teacher,key).needsReview)avoid.add(key);
     }
   }
-  const slots=recipes.map((recipe,i)=>({i,recipe,origin:'Fundus',review:!(allowLocal(recipe)===true),
-    reason:'Lokal berechnet',q:materialize(i,{seed})}));
+  const slots=recipes.map((recipe,i)=>{
+    const reserve=recipe+'-reserve';
+    const better=teacher&&!avoid.has(recipe)&&!avoid.has(reserve)&&
+      preference(history,teacher,reserve).score>preference(history,teacher,recipe).score;
+    if(better)return {i,recipe,origin:'Reserve',review:true,reason:'Positiv bewertete Alternative',q:alternate(i,seed)};
+    return {i,recipe,origin:'Fundus',review:!(allowLocal(recipe)===true),
+      reason:'Lokal berechnet',q:materialize(i,{seed})};
+  });
   const trace=[];
-  const need=slots.filter(s=>s.review&&!avoid.has(s.recipe));
+  const need=slots.filter(s=>s.review&&s.origin!=='Reserve'&&!avoid.has(s.recipe));
   let generator;
   const ask=async(role,payload,exclude)=>{
     const route=select(policy,role,available,exclude);
