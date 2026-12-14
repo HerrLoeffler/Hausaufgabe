@@ -49,9 +49,7 @@ function build({STAGE,APP,BEFORE,WORKSPACE_HTML,RELEASE,RECEIPT},out){
   assert.ok(app.includes("import {installLabEntry} from './lab-entry.mjs'") && app.includes('labEntry=installLabEntry('));
   for (const id of ['adminPanelOverview','adminTopBtn','adminView','refreshAdminBtn']) assert.ok(workspace.includes('id="'+id+'"'));
   assert.equal(hash(check(m.hostingPath,BEFORE)),m.hostingBefore);
-  let source=read(path.join(__dirname,'workspace.mjs'),'utf8');
-  source=replace(source,'__OSKAR_BINDING__',m.binding);
-  source=replace(source,'__OSKAR_SCOPE__',m.trial.scope);
+  const source=workspaceSource(m.binding,m.trial.scope);
   const joined=replace(entry,"button.addEventListener('click',open);refresh();return{element:button,refresh,destroy(){dead=true;",
     "button.addEventListener('click',open);const oskar=installOskar({document,getScope});refresh();return{element:button,refresh(){refresh();oskar.refresh()},destroy(){oskar.destroy();dead=true;")+'\n'+source;
   const pilot=read(RELEASE+'/hosting'+m.hostingPath);
@@ -74,5 +72,32 @@ function build({STAGE,APP,BEFORE,WORKSPACE_HTML,RELEASE,RECEIPT},out){
   fs.writeFileSync(out+'/workspace-release.json',JSON.stringify(plan,null,2)+'\n',{flag:'wx'});
   return plan;
 }
-module.exports={build};
+function workspaceSource(binding,scope) {
+  let source=read(path.join(__dirname,'workspace.mjs'),'utf8');
+  source=replace(source,'__OSKAR_BINDING__',binding);
+  return replace(source,'__OSKAR_SCOPE__',scope);
+}
+
+// The normal Staging build and the selective hosting patch use the same admin surface.
+// Load it only for admins. Never delay sign-in, pupil sessions or the other admin tabs.
+function attachToStaging(output,files) {
+  const appFile=path.join(output,'app.js');
+  const app=read(appFile,'utf8'), html=read(path.join(output,'workspace.html'),'utf8');
+  for(const name of ['appEnvironment','guestTourRepo','authStateGeneration','extendedPreview'])
+    assert.ok(app.includes(name),'Reconcile workspace state: '+name);
+  for(const id of ['adminPanelOverview','adminTopBtn','adminView','studentView','refreshAdminBtn'])
+    assert.ok(html.includes('id="'+id+'"'),'Reconcile admin panel: '+id);
+  assert.doesNotMatch(app,/installLabEntry|oskar-admin\.mjs|installOskar/, 'Reconcile existing lab entry first');
+  const binding='c1239df1f6810e28c4fa3554f08fc8410557256ec5b8244c13ca656713bbc6e8';
+  const scope='b482fe90fe1345328d0c77c984cb5d9710e6a250d316cc1d3d67b7f4dd73f35a';
+  const moduleSource=workspaceSource(binding,scope)+'\nexport {installOskar};\n';
+  const anchor='  $("adminTopBtn")?.classList.toggle("hidden", !loggedIn || !isAdmin());';
+  const hook=read(path.join(__dirname,'workspace-entry.js'),'utf8');
+  const installed=replace(app,anchor,anchor+'\n  syncOskarAdmin();');
+  const result=replace(installed,'function setTeacherBar() {',hook+'\nfunction setTeacherBar() {');
+  fs.writeFileSync(path.join(output,'oskar-admin.mjs'),moduleSource,{flag:'wx'});
+  fs.writeFileSync(appFile,result);
+  files.push('oskar-admin.mjs');
+}
+module.exports={build,attachToStaging};
 if(require.main===module) console.log(JSON.stringify(build(process.env,process.argv[2])));
