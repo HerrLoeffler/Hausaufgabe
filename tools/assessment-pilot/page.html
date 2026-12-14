@@ -1,0 +1,74 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'">
+<title>GradeCrew · Aufgabenlabor</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142942;background:#f4f6fb;font:16px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main,header{max-width:1070px;margin:auto;padding:20px}header{display:flex;align-items:center;gap:12px;border-bottom:1px solid #dfe5ef}header strong{font-size:21px;letter-spacing:-.7px}header b{background:#304cdc;color:white;border-radius:12px;padding:7px 12px}header span{margin-left:auto;color:#53617c;font-size:13px}h1{font-size:clamp(28px,4vw,40px);letter-spacing:-1.4px;margin:12px 0 2px;line-height:1.15}p{margin:8px 0 16px}small,label{font-size:13px;font-weight:600;color:#52637c}button,select{border:1px solid #cdd7e6;background:white;color:#1c3556;border-radius:10px;font:inherit;font-weight:550;padding:11px 14px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:#304cdc}button:focus-visible,select:focus-visible{outline:3px solid #8a9bff}button.active{background:#304cdc;border-color:#304cdc;color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0}article,aside{border-radius:16px;background:white;border:1px solid #dfe5f0;padding:20px;min-width:0}section{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px;align-items:start}select{width:100%;margin:5px 0 14px}h2{font-size:21px;letter-spacing:-.5px;margin:0 0 8px}h3{font-size:16px;margin:0 0 6px}aside p,aside div{font-size:14px}aside div{background:#f0f3ff;border-radius:10px;padding:12px;margin:8px 0 14px;overflow-wrap:anywhere;white-space:pre-line}.line{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.item{padding:16px 0;border-top:1px solid #e6eaf1}.item p{margin:6px 0 9px}.ok,.warn{font-size:13px;background:#e6f7f0;color:#11644e;padding:5px 9px;border-radius:7px;display:inline-block}.warn{background:#fff0d5;color:#874800}aside button{font-size:15px;margin:4px 0;width:100%}.muted{color:#51637d}blockquote{margin:18px 0;padding:16px;border-left:4px solid #3751d9;background:#f3f5ff}footer{font-size:13px;color:#51637d;margin:20px 0}#print{font-size:14px}
+@media(max-width:740px){section{grid-template-columns:1fr}main,header{padding:13px}article,aside{padding:16px}header span{max-width:142px;text-align:right}nav button{font-size:14px}aside div{margin-bottom:6px}}
+@media print{aside,nav,header,footer,button,#sum,.ok,.warn,.muted{display:none!important}body,article{background:white;border:0}section{display:block}.item{break-inside:avoid;padding:12px 0 32px}.item p{border-bottom:1px dotted #999;padding-bottom:24px}main,article{padding:0}h1{display:none}}
+</style></head>
+<body><header><b>G</b><strong>GradeCrew</strong><span>Lokales Labor · Simulation</span></header>
+<main><h1>Was passiert, wenn die KI ausfällt?</h1><p class="muted">Probiere zehn Situationen aus. Alle Modellantworten und Freigaben sind simuliert. Keine API-Kosten.</p>
+<nav><button id="remy" class="active">Remy · Probe</button><button id="wilma">Wilma · Aufsatz</button><button id="pool">Fundus · Qualität</button></nav>
+<section><aside id="control"></aside><article aria-live="polite" id="result"></article></section>
+<footer>Die Vorschau spielt lokal geprüfte Fälle ab. Keine Verbindung zu Schülerkonten, keine Veröffentlichung oder Notenübernahme.</footer></main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id);
+let mode='normal',seed=0,avoid=false;
+function tab(name){
+ for(const id of ['remy','wilma','pool'])el(id).className=id===name?'active':'';
+ el('control').replaceChildren();el('result').replaceChildren();
+}
+function add(parent,tag,text,cls=''){
+ const e=document.createElement(tag);e.className=cls;e.textContent=text;parent.append(e);return e
+}
+const c=el('control'),r=el('result');
+function choose(title,options,initial,action){
+ const l=add(c,'label',title),s=add(c,'select','');l.htmlFor=s.id='scenario';
+ for(const [k,v] of Object.entries(options))add(s,'option',v).value=k;
+ s.value=initial;s.onchange=()=>action(s.value)
+}
+function remy(){
+ tab('remy');choose('Situation',data.modes,mode,v=>{mode=v;remy()});
+ const {slots:original,route,count}=data.cases[mode][seed],slots=original.slice();
+ if(avoid)slots[0]=data.alternatives[seed];
+ const open=slots.filter(s=>s[2]).length,n=slots.filter(s=>s[4]).length;
+ add(c,'button','Neue Zahlen ausprobieren','active').onclick=()=>{seed=(seed+1)%64;remy()};
+ add(c,'div','Variante '+(seed+1)+' von 64 · '+count+' simulierte Anfragen');
+ add(c,'h3','So wurde ausgewählt');
+ add(c,'p',mode==='local'?'Die Zahlen werden für alle Aufgaben lokal berechnet.':mode==='offline'?'Kein Anbieter erreichbar. Die letzten drei Aufgaben kommen aus der lokalen Reserve und benötigen deine Prüfung.':mode==='budget'?'Das Budget stoppt den Aufruf vor dem Versand. Die Aufgaben werden lokal ergänzt.':'Drei Grundaufgaben kommen aus dem Fundus. Für die weiteren Aufgaben darf ein Modell Zahlen auswählen. Ein anderer Anbieter löst sie ohne Musterlösung.');
+ if(count)add(c,'div',route.map((x,i)=>(i?'Gegenprüfung':'Zahlenauswahl')+'\n'+x).join('\n\n'));
+ add(c,'h3','Persönliches Feedback');
+ add(c,'button',avoid?'Kinobeispiel wieder zulassen':'Kinobeispiel ablehnen').onclick=()=>{avoid=!avoid;remy()};
+ add(c,'p',avoid?'Deine Ablehnung wirkt für Aufgabe 1 bis zum Neuladen. Die Reserve braucht deine Prüfung.':'Lehne die Vorlage ab und erzeuge neue Zahlen. Aufgabe 1 wechselt für dich den Kontext.');
+ add(c,'small','Die Modellnamen zeigen die Testkonfiguration. Eine bessere Qualität ist damit noch nicht belegt.');
+ add(r,'small','MATHEMATIK   /   KLASSE 7');add(r,'h2','Prozentrechnung');
+ const top=add(r,'div','','line');add(top,'b',n+' von 6 Aufgaben · '+slots.reduce((a,s)=>a+s[5],0)+' Punkte');
+ if(n===6){const b=add(top,'button','Entwurf drucken');b.id='print';b.onclick=()=>window.print()}
+ add(r,'p',open?open+' × bitte prüfen'+(n<6?' · Entwurf unvollständig':''):'Keine Abweichung im Beispiel · Entwurf','muted');
+ slots.forEach(([name,origin,review,why,q,points],i)=>{
+ const box=add(r,'div','','item'),line=add(box,'div','','line');
+ add(line,'b',(i+1)+'. '+name);add(line,'small',q?points+' P':'Offen');
+ add(box,'p',q||'Die Aufgabe fehlt. Ergänze sie vor der Freigabe.');
+ add(box,'span',(review?'Bitte prüfen · ':'')+origin+' · '+why,review?'warn':'ok')});
+}
+function wilma(v='1'){
+ tab('wilma');choose('Beurteilung',{'0':'Beide stimmen überein','1':'Unterschiedliche Punkte','2':'Eine Rückmeldung fehlt'},v,wilma);
+ add(c,'p','Beispiel mit einem erfundenen Text. Die Lehrkraft entscheidet auch bei Übereinstimmung.');
+ add(r,'h2','Spannung aufbauen · 2 Punkte');add(r,'blockquote',data.source);
+ const g=data.grades[+v];add(r,'span',g.attention,v==='0'?'ok':'warn');
+ add(r,'p','Erste Einschätzung · 2 von 2. „Unter mir knackte das Eis.“ macht die Gefahr hörbar.');
+ add(r,'p',v==='2'?'Zweite Einschätzung fehlt. Es gibt keinen automatischen Punktabzug.':v==='0'?'Zweite Einschätzung · 2 von 2. Das Knacken verstärkt die Spannung.':'Zweite Einschätzung · 1 von 2. „Dann sprang ich.“ löst die Szene sehr abrupt auf.');
+ add(r,'b','Entscheidung der Lehrkraft offen');
+}
+function pool(v='0'){
+ tab('pool');choose('Beispiel für eine Vorlage',{'0':'500-mal verwendet','1':'100 geprüfte Fälle','2':'299 geprüfte Fälle','3':'Kritischer Fehler'},v,pool);
+ add(c,'p','Beispiel für eine einzige, vorab festgelegte Prüfung. Wiederholungen derselben Aufgabe zählen nicht mehrfach.');
+ add(r,'h2','Wann ist eine Vorlage verlässlich?');
+ add(r,'p',['500 Einsätze ohne Rückmeldung. Die Vorlage ist beliebt, ihre Qualität bleibt unklar.','100 unabhängige Prüfungen ohne Fehler. Die statistische Untergrenze beträgt rund 97,05 %.','299 unabhängige Prüfungen ohne Fehler. Die Untergrenze liegt knapp über 99 %. Jetzt kann die fachliche Freigabe geprüft werden.','Ein falscher Lösungsschlüssel sperrt diese Version. Der korrigierte Stand braucht neue Nachweise.'][+v]);
+ add(r,'span',v==='2'?'Fachliche Prüfung möglich':'Keine automatische Freigabe',v==='2'?'ok':'warn');
+ add(r,'p','Die Rechnung setzt repräsentative, unabhängige Prüfungen und ein einseitiges Konfidenzniveau von 95 % voraus. Sie ist keine Garantie für einen vollständigen Test.');
+}
+el('remy').onclick=remy;el('pool').onclick=()=>pool();el('wilma').onclick=()=>wilma();remy();
+</script></body></html>
