@@ -1,6 +1,41 @@
 # GC-EXTENDED-QUESTION-TYPES-01 · Oskar auf Staging
 14.12.2026 · interner Auftrag für den bestehenden Betreiber. PR #474 · Basis #456. Release branch_only. Keine Produktionsfreigabe. Kein anderer Chat startet parallel eine Veröffentlichung.
 
+## Maßgeblicher Stand für OSKAR-0b9f576c · 14.12.2026 ab 22:39 MEZ
+
+**Dieser Abschnitt ersetzt die älteren Versions- und Startangaben weiter unten.** Ein einziger Vorgang, kein neuer Startauftrag. Kein erneuter Versand eines Modellauftrags, keine Freigabe für Produktion oder Nachtbetrieb. Für die bestehende einmalige Maßnahme einschließlich Rückweg und einer fiktiven KI-Abnahme gilt unverändert der gemeinsame Höchstbetrag von zusätzlich 3 EUR. Der ursprüngliche Eingang, bisherige Reservierungen und Verbrauch sind ungeklärt. Vor einer Umsetzung den aktuellen Betriebsstand und die Abnahmebedingungen aus den Projektregeln abgleichen.
+
+**Weg in der Anwendung**
+
+In GradeCrew auf Staging unter Administration → Übersicht → Oskars Kreativlabor. Die bestehende app.js lädt lab-entry.mjs. Kontokontext, bestehende Firebase-Anmeldung und die Adminprüfung des Servers bleiben erhalten. Nur der Klick auf „10 Ideen mit KI erstellen“ löst den ersten Modellauftrag aus. Beim Öffnen und bei „Stand prüfen“ wird ausschließlich gelesen. Die Varianten und die Auswahl zum Verwerfen verwenden die gespeicherten Ideen. Das bereits vorhandene Studio öffnet sich in einem isolierten Dialog innerhalb der Administration. Keine eigenständige Webseite. Oskar-Auftragscheck.html ist ein historischer Entwurf und kein Bestandteil der Lieferung.
+
+### Geprüfte gemeinsame Fassung
+
+| Gegenstand | Beleg |
+| --- | --- |
+| #474 · Integration in die bestehende Seite | d7cfe268754393dda06c39edc72398020197edf0 |
+| #475 · Astra, Zusammenstellung, Vorabprüfung | 8398bf20df5844d7d5973b839d7fbf5e86e36b56 |
+| Grundlage Hosting | bdd76419576adc3b · 858 Dateien, 856 unverändert |
+| Grundlage Labor, Aufgabenerstellung | remyMehrfeld30Review 00029-leg und processAiTestJob 00016-tiz |
+| Seitenpaket | bbd625e4466100a9026e277c304785f9aa54bc20bb8713c131d9ca429d695d6f |
+| Gemeinsame composition.json | aa9722a2fef1b4019938a057300ec5d03ead2914fcb12e41a0d1d511a6d5a330 |
+| Laborarchiv | 5bcf41540b6ec31d10f73a5f1d791c9c0e1739c8b1f40729e3e24ae9d2c4e559 |
+| Aufgabenerstellung mit bestehenden Bewertungskriterien | c94472fc1b88c71ab4d61ba2e629d755857266b37721640fd189dadeff278d7e |
+| Laborbindung | c1239df1f6810e28c4fa3554f08fc8410557256ec5b8244c13ca656713bbc6e8 |
+| Erster Auftrag für gpt-6.3-astra | b482fe90fe1345328d0c77c984cb5d9710e6a250d316cc1d3d67b7f4dd73f35a |
+
+Private Ausgabe unter `artifacts/oskar-transfer-20261214/admin-integration/current` relativ zur Projektwurzel. Beide Archive und die beiden Hosting-Dateien einzeln abgeglichen. Der Dienststand 00029-leg enthält noch keinen trainingStudio-Zweig. Der aktuelle Betrieb ist damit kein Nachweis für Oskar. Die parallelen Änderungen für Scanner, Blattansicht und Bewertungskriterien bleiben erhalten. Die einzige Änderung am Hosting betrifft /lab-entry.mjs und /remy-labor/pilot.mjs. Das Archiv mit der früheren Basis 00015-wuh allein ist überholt.
+
+### Nachvollziehen und prüfen
+
+1. Für den lokalen Zusammenbau workspace-build.cjs mit privatem Ausgabeziel aufrufen. STAGE benennt die geprüfte Basis 16349aed mit receipt/after.json und candidate/app.js. RECEIPT ist die vollständige aktuelle Hostingkarte. APP enthält die tatsächliche lab-entry.mjs. WORKSPACE_HTML und BEFORE benennen die vorhandene workspace.html und die frühere pilot.mjs. RELEASE enthält die Astra-Montage von #475 mit manifest.json c5ee999d. Vor jedem Einsatz Versionen, Rollen, ausstehende Aktionen, genaue CI, unabhängige Prüfung und Rückweg verifizieren. Bei einer Abweichung die Komponenten neu abgleichen.
+2. Für den lokalen Test SERVICE auf das entpackte Laborarchiv und CREW auf die Testhilfen im Verzeichnis tools/crew-team von #475 setzen. ROOT wie bisher für die Oskar-Testbasis. Mit `node --test tools/oskar/*.test.cjs` müssen 39 Tests ohne übersprungene Fälle laufen. Die SDK-Prüfung ruft den tatsächlichen Firebase-onCall-Export und den originalen OpenAI-Client auf. Die Datenbank und die HTTP-Antwort sind isolierte Testdaten. Kein Testbeleg ist eine Anbieterbestätigung.
+3. Die [Betriebsanleitung von #475](https://github.com/HerrLoeffler/Hausaufgabe/blob/8398bf20df5844d7d5973b839d7fbf5e86e36b56/tools/crew-team/OPERATIONS.md) beschreibt compose_oskar.py und die bestehende private Prüfung inspectOskar. Vor Freigabe des einzelnen Starts müssen tatsächliches Testkonto, aktive Konfiguration, vorherige Reservierungen und die genaue Route übereinstimmen. Ausschließlich der integrierte Einstieg über die Administration sendet direkt den geprüften leeren ersten Auftrag. Vorher kein Quellenabruf, keine freie Eingabe und kein anderes Modell. Ein Quellenabruf kann die freigegebene Anfrage verändern.
+4. Eine unklare Antwort nur über Stand prüfen und den bestehenden Vorgang klären. Keine weiteren Versuche. Direkt nach der ersten Antwort vor Variantenbildung im Betreiberkontext mit bestehendem Firestore-Objekt, Testkonto und entpacktem Dienst `await checkReceipt({db,uid,labDir})` aus receipt-check.cjs aufrufen. Die Funktion vergleicht Routingvorgang, Kosten, Auftragsereignis, gespeicherte Auswahl und Fortschritt in einer einzigen lesenden Transaktion. internal_match bezeichnet ausschließlich interne Übereinstimmung. Die vom Betreiber separat bestätigte Antwortkennung kann im selben Prozess als providerId abgeglichen werden. Sie wird nie ausgegeben. Ein Abgleich beweist weder didaktische Qualität noch den Erfolg späterer Lernschritte. Für die Gegenprobe, echte Lehrerentscheidung und Übernahme in Remy gelten weiterhin die unten genannten Abnahmekriterien.
+5. Sichtprüfung auf schmalem Handy, Tablet und Desktop sowie tatsächlicher Anbieteraufruf stehen aus. Die aktuelle Umgebung erlaubte weder den Start der Testbrowser noch die Verbindung zum Betreiberchat. Der reine Versions- und Statusnachtrag um 22:37 MEZ hat keine bestätigte Zustellung. Er war kein neuer Startauftrag.
+
+## Archiv der bisherigen Versuche und Freigabe
+
 ## Ergänzung zum bereits übermittelten Vorgang vom 14.12.2026
 
 **Kein weiterer Start.** Der einzige bisher übermittelte Auftrag OSKAR-0b9f576c bleibt bis zur Klärung seines Eingangs und seiner Kosten offen. Der frühere Abschnitt dokumentiert die zugrunde liegende Freigabe. Die folgenden Prüfsummen gehören zur späteren Fortsetzung auf #474, Code 6f0d3daa961e1c07171d03316b661557e5b9a1a2. Für diesen Stand liegt kein eigener Versand, Deploy oder Verbrauchsnachweis vor. Den früheren Vorgang weder duplizieren noch während einer laufenden Ausführung austauschen.

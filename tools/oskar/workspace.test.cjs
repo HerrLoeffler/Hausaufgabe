@@ -61,6 +61,35 @@ async function fixture(t,opts={}) {
     if(opts.withoutId) delete out.id;
     return out;
   }}};
+  let invoke=msg=>handle({db,uid:actor,data:msg,teamClient,transport:()=>{throw Error('wrong route');}});
+  const wire=[];
+  if(opts.sdk) {
+    // Execute the actual Firebase onCall handler and the original OpenAI client.
+    // Replace storage and outbound HTTP only. Never read or require a real secret in this suite.
+    const entry=top+'remy-mehrfeld30/server.cjs';
+    const from=require('node:module').createRequire(entry);
+    const file=fs.readFileSync(entry,'utf8');
+    assert.equal(require('node:crypto').createHash('sha256').update(file).digest('hex'),
+      JSON.parse(fs.readFileSync(RELEASE+'/manifest.json')).services.remyMehrfeld30Review.changes['tools/remy-mehrfeld30/server.cjs']);
+    const functions={};
+    db.getAll=(...refs)=>Promise.all(refs.map(ref=>ref.get()));
+    const modules={
+      'firebase-admin/app':{initializeApp:()=>({options:{projectId:stage}})},
+      'firebase-admin/firestore':{getFirestore:()=>db},
+      'firebase-functions/params':{defineSecret:name=>({name,value:()=> 'simulation-only'})}
+    };
+    t.mock.method(globalThis,'fetch',async(url,params)=>{
+      const headers=new Headers(params.headers);
+      const body=JSON.parse(params.body);
+      wire.push({url:String(url),method:params.method,beta:headers.get('OpenAI-Beta'),body});
+      if(opts.unavailable) return Response.json({error:{message:'unavailable'}},{status:503});
+      return Response.json({...await teamClient.responses.create(body,{maxRetries:0}),object:'response'});
+    });
+    Function('exports','require',file)(functions,id=>modules[id]??from(id));
+    const callable=functions.remyMehrfeld30Review;
+    await assert.rejects(callable.run({data:{action:'trainingStudio',op:'access'}}),e=>e.code==='unauthenticated');
+    invoke=msg=>callable.run({auth:{uid:actor},data:msg});
+  }
   const page=new JSDOM(fs.readFileSync(WORKSPACE_HTML),{url:opts.site || 'https://'+stage+'.web.app/workspace.html'});
   const w=page.window,doc=w.document,el=id=>doc.getElementById(id);
   Object.defineProperty(w.crypto,'subtle',{value:webcrypto.subtle});
@@ -77,7 +106,7 @@ async function fixture(t,opts={}) {
       assert.equal(a,app);assert.equal(name,'remyMehrfeld30Review');assert.equal(timeout,85000);
       assert.equal(msg.action,'trainingStudio');
       calls.push(msg);
-      const data=await handle({db,uid:actor,data:msg,teamClient,transport:()=>{throw Error('wrong route');}});
+      const data=await invoke(msg);
       if (msg.op==='access' && opts.override) Object.assign(data,opts.override);
       if (msg.op==='generateTen' && opts.drop) throw Error('reply lost');
       return {data};
@@ -106,7 +135,7 @@ async function fixture(t,opts={}) {
   show();
   if (opts.site) await new Promise(r=>setTimeout(r,5)); else await wait();
   const start=()=>find('10 Ideen mit KI erstellen');
-  return {rootEl,start,el,w,find,calls,sent,imports,spec,messages,port:()=>connected,plan,operations,wait,rows,c,doc,
+  return {rootEl,start,el,w,find,calls,sent,imports,spec,messages,wire,db,actor,port:()=>connected,plan,operations,wait,rows,c,doc,
     switch:()=>{scope=null;auth.currentUser=null;entry.refresh();},
     reload:async()=>{entry.destroy();entry=install(args);await wait();}};
 }
@@ -202,4 +231,61 @@ integration('Production, wrong project, wrong version, reviewer, reservation, ex
   x.start().click();await x.wait();
   assert.ok(!x.start());
   assert.equal(x.sent.length,0);
+});
+integration('Admin click runs the actual onCall export and OpenAI SDK until the HTTP boundary',async t=>{
+  const x=await fixture(t,{sdk:true});
+  assert.equal(x.wire.length,0);
+  x.start().click();await x.wait();
+  assert.equal(x.wire.length,1);
+  const event=x.wire[0];
+  assert.equal(event.url,'https://api.openai.com/v1/responses');
+  assert.equal(event.method,'POST');
+  assert.equal(event.beta,'responses_multi_agent=v1');
+  assert.deepEqual(event.body,x.spec.body);
+  assert.equal(event.body.model,x.plan.model);
+  assert.deepEqual(event.body.multi_agent,{enabled:true,max_concurrent_subagents:3});
+  assert.equal(event.body.store,false);
+  assert.equal(event.body.text.format.strict,true);
+  assert.ok(!JSON.stringify(event.body).includes('test-teacher'));
+  assert.match(x.rootEl().textContent,/10 von 10 KI-Ideen/);
+  assert.match(x.rootEl().textContent,/zusätzlichem KI-Agenten/);
+  x.find('10 Varianten').click();await x.wait();
+  assert.match(x.rootEl().textContent,/· 10 Varianten/);
+  assert.equal(x.wire.length,1);
+});
+integration('HTTP 503 from the SDK sends just once and never uses local examples',async t=>{
+  const x=await fixture(t,{sdk:true,unavailable:true});
+  x.start().click();await x.wait();await x.reload();
+  assert.equal(x.wire.length,1);
+  assert.equal(x.start(),undefined);
+  assert.match(x.rootEl().textContent,/Abrechnung ungeklärt/);
+  assert.doesNotMatch(x.rootEl().textContent,/KI-Ideen sind spielbar|Beispiele/);
+});
+integration('Operator check joins one committed selection to its exact event, counter, provider ID and operation, without writes',async t=>{
+  const x=await fixture(t,{sdk:true});
+  const {checkReceipt}=require('./receipt-check.cjs');
+  const db={projectId:'gradecrew-staging-2026',doc:x.db.doc,runTransaction:(fn,options)=>{
+    assert.deepEqual(options,{readOnly:true});
+    return x.db.runTransaction(tx=>fn({get:tx.get}));
+  }};
+  const check=providerId=>checkReceipt({db,uid:x.actor,labDir:SERVICE,providerId});
+  assert.equal((await check()).status,'no_matching_operation');
+  x.start().click();await x.wait();
+  const saved=structuredClone(x.rows);
+  const proof=await check();
+  assert.equal(proof.status,'internal_match');
+  assert.equal(proof.ideas,10);
+  assert.equal(proof.tokens,600);
+  assert.equal(proof.delegated,true);
+  assert.equal((await check('resp_different')).matched,false);
+  assert.equal((await check('resp_test')).status,'provider_id_match');
+  assert.doesNotMatch(JSON.stringify(proof),/test-teacher|resp_test|token_id/);
+  assert.deepEqual(x.rows,saved);
+  x.rows.get(x.c).spent++;
+  assert.equal((await check()).status,'check_studio');
+  x.rows.get(x.c).spent--;
+  const event=Array.from(x.rows.keys()).find(k=>k.includes('/events/'));
+  x.rows.get(event).receipt.input++;
+  assert.equal((await check()).status,'inconsistent_receipts');
+  assert.equal(x.wire.length,1);
 });
