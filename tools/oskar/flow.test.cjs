@@ -204,3 +204,32 @@ test('Werkstatt · Kombination aus getrennten Fächern und Ansichten, kein ausf�
  assert.throws(()=>P.compile(G,{...tool,second:tool.first}));
  assert.throws(()=>P.compile(G,{...tool,mode:'unbekannt'}));
 });
+test('Adminoberfläche öffnet den Fundus und übergibt eine geprüfte Methode mit Rücknahme. Testkonto bleibt getrennt.',async t=>{
+ const {JSDOM,VirtualConsole}=require('jsdom');
+ const f=fixture();await prepare(f);
+ const {invoke,db}=f,errors=[];
+ const admin=async uid=>{
+  const vc=new VirtualConsole().on('jsdomError',e=>errors.push(e.message));
+  const html=(await handle({db,uid,data:{action:'trainingStudio',op:'open'}})).html;
+  function parent(){}
+  const dom=new JSDOM(html,{url:'about:blank',runScripts:'dangerously',virtualConsole:vc,beforeParse(w){Object.defineProperty(w,'parent',{value:parent})}});
+  const w=dom.window,d=w.document,tick=()=>new Promise(r=>setImmediate(r));w.confirm=()=>true;
+  t.after(()=>w.close());
+  const channel={async postMessage({ticket,msg}){
+   try{const payload=await handle({db,uid,data:{...msg,action:'trainingStudio'}});channel.onmessage({data:{ticket,payload}})}
+   catch(e){errors.push(e.message);channel.onmessage({data:{ticket,error:e.message}})}
+  }};
+  w.dispatchEvent(new w.MessageEvent('message',{source:parent,data:'studio-connect-v1',ports:[channel]}));await tick();
+  const press=async label=>{const x=[...d.querySelectorAll('#lab button')].find(x=>x.textContent===label);assert(x&&!x.disabled,label);x.click();await tick();await tick()};
+  return {d,press}
+ };
+ const {d,press}=await admin('a');
+ await press('Mein Fundus');
+ assert(d.querySelector('.osk-board'));
+ assert.match(d.querySelector('.osk-list').textContent,/Bereit zur Integration/);
+ await press('Für Remy freigeben');assert((await invoke('state')).oskar.cards.some(x=>x.live));
+ await press('Zurückziehen');assert(!(await invoke('state')).oskar.cards.some(x=>x.live));
+ await press('‹ Entdecken');
+ const pupil=await admin('t');assert(pupil.d.querySelector('.pp-sheet'));assert(!pupil.d.querySelector('.osk-bar'));
+ assert.deepEqual(errors,[])
+});
