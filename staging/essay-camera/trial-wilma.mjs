@@ -40,3 +40,18 @@ export async function isTrialCode(code,pin){
   const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(code));
   return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')===pin;
 }
+
+// Bind only the already saved original. This never saves a question or calls a model.
+export async function allowScan({call,sourceHash,question,current}){
+  const valid=()=>current()&&question.type==='text'&&question.scanMode==='extend'&&
+    question.answerFormat==='essay'&&question.essayRubric?.criteria?.length===19&&question.points===27;
+  if(!valid())throw Error('Stand prüfen');
+  const hash=await sourceHash(question);
+  if(!valid()||!/^[a-f0-9]{64}$/.test(hash))throw Error('Fassung prüfen');
+  const matches=r=>valid()&&r?.version===1&&r.questionId===question.id&&r.sourceHash===hash;
+  const before=await call({action:'configuration'});
+  if(!matches(before))throw Error('Fassung prüfen');
+  if(before.enabled===true)return;
+  const result=await call({action:'configure',enabled:true,confirm:true,expectedSourceHash:hash});
+  if(!matches(result)||!result.enabled||!Number.isInteger(result.revision))throw Error('Freigabe prüfen');
+}
