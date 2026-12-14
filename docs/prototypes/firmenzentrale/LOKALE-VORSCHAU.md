@@ -1,24 +1,34 @@
-# Firmenzentrale – gemeinsame Tagesübersicht
+# GradeCrew Firmenzentrale
+
+Die Übersicht öffnet die aktuell dokumentierten Vorhaben. Über „Prüfen“ siehst du die Meldung. „Gesehen“ quittiert nur den erfassten Vorfall. Neue Fehler bleiben sichtbar. „Plan bearbeiten“ hält Zuständigkeit, Termin, Priorität und nächsten Schritt fest. Der Balken zählt Planschritte. Eine Freigabe erfordert einen eigenen Nachweis.
+
+„Tagesliste“ unter Arbeit führt zu den bisherigen Testabläufen und dem Statusimport. „Vollständige Akte öffnen“ führt zum bisherigen Vorgang mit Detailverlauf, Kosten und Tests. „Lagebericht“ erstellt lokal einen datierten Bericht. Der Versand bleibt dir überlassen.
+
+Diese Mac-Vorschau speichert Änderungen ausschließlich in ihrem eigenen Ordner. „Aktualisieren“ liest den eigenen Bestand. Sie öffnet keine externen Verbindungen. In der separaten HTML-Fassung kann man unter „Datenquellen“ öffentliche GitHub-Meldungen abgleichen und eine private Sicherung exportieren. Die Arbeitsstände der Datei und der Mac-Vorschau werden getrennt geführt.
+
+## Bisherige Funktionen
+
+### Gemeinsame Tagesübersicht
 
 Diese getrennte Entwicklungsvorschau verwendet den vorhandenen Aufgabenbestand.
 Entscheidungen, Blocker, mögliche Tests, lokale Abschlüsse und gemeldete Arbeit sind
 Filter auf dieselben Vorgänge. Ein Vorgang bleibt einmal gespeichert, mit derselben Kennung
 und demselben Verlauf in allen Ansichten.
 
-## Getesteter Startweg auf dem Mac
+## Startweg auf dem Mac
 
-1. ZIP `Firmenzentrale-Kostenakte-20261214.zip` in einen eigenen Ordner entpacken.
+1. ZIP `GradeCrew-Mac.zip` in einen eigenen Ordner entpacken.
 2. In diesem Ordner `tools/start_firmenzentrale_preview.command` doppelklicken.
-3. `http://127.0.0.1:8899/#/heute` öffnen. Das Terminal offen lassen.
+3. `http://127.0.0.1:8916/#/heute` öffnen. Das Terminal offen lassen.
 
-Alternativ im entpackten Ordner: `python3 tools/serve_firmenzentrale.py --offline-preview --port 8899`.
+Alternativ im entpackten Ordner: `python3 tools/serve_firmenzentrale.py --offline-preview --port 8916`.
 Python ab 3.9 genügt; keine Paketinstallation. Beenden mit Ctrl+C im zugehörigen Terminal.
 Wenn die Vorschau bereits läuft, direkt die Adresse öffnen. Bei belegtem Port wird kein anderer Prozess beendet.
-Die früheren Vorschauen auf8894/8895/8897/8898 und die installierte Mac-App auf8796 bleiben getrennt. Es wird kein vorhandener Datenbestand migriert.
+Die früheren Vorschauen auf8894/8895/8897/8898/8899 und die installierte Mac-App auf8796 bleiben getrennt. Es wird kein vorhandener Datenbestand migriert.
 
 ## Optionale Kostenakte am selben Vorgang
 
-Dies ist die eine neue aktuelle Startfassung auf8899. Frühere Vorschauen bleiben unberührt;
+Die Vorschau verwendet Port 8916. Frühere Vorschauen bleiben unberührt;
 keine Daten werden von dort übernommen. Der sichere exklusive Starter bleibt erhalten.
 
 1. Einen Vorgang öffnen und „Kostenrahmen und Istkosten (optional)“ aufklappen.

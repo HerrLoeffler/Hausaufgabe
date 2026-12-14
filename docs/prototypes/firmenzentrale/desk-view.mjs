@@ -196,7 +196,7 @@ export function mountDesk(parent,client,brand,section='',sub=''){
   q('.gc-nav').innerHTML=`<a class="gc-brand" href="#/heute"><img src="${esc(brand)}" alt=""><span>GradeCrew<small>Firmenzentrale</small></span></a>
   <div class="gc-navset">${nav('overview','home')}${nav('needs','ask',b.issues.length)}${nav('projects','list')}${nav('areas','grid')}</div>
   <div class="gc-navset"><small>Kontrolle</small>${nav('ops','run',bad)}${nav('release','cloud')}${nav('changes','git')}${nav('cost','cost')}${nav('journal','clock')}</div>${more}
-  <div class="gc-navset gc-bottom">${nav('sources','sync')}<div class="gc-user"><b>ML</b><span>Martin Löffler<small>Geschäftsführung</small></span></div></div>`;
+  <div class="gc-navset gc-bottom">${nav('sources','sync')}<div class="gc-user"><b>ML</b><span>Martin<small>Geschäftsführung</small></span></div></div>`;
   q('.gc-top').innerHTML=`<button class="gc-mobile gc-btn" data-act="menu" aria-label="Menü" aria-controls="gc-nav">${ico('menu')}</button>
    <button class="gc-search" data-act="search" aria-label="Suchen">${ico('search',17)}<span>Durchsuchen</span><kbd>⌘ K</kbd></button>
    <div class="gc-line">${btn('sync',client.busy?'Prüfe …':client.portable?'GitHub abgleichen':'Aktualisieren','sync','text gc-sync')}
