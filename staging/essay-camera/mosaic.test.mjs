@@ -68,3 +68,21 @@ test('overlapping close-ups track positions even when corners leave frame',()=>{
  }
 });
 
+test('a zoomed and shifted view replaces only the unfinished lower half',()=>{
+ const {first,next,out}=start(top);
+ const upper=out.getContext('2d').getImageData(80,100,1130,760).data;
+ let result;
+ for(let i=1;i<=8;i++)result=next(shot({zoom:1+i*.032,ty:-i*28,blur:'top'}));
+ const near=shot({zoom:1.256,ty:-224,blur:'top'});
+ for(let i=0;i<4;i++)result=next(near);
+ assert.equal(result.complete,true,JSON.stringify(result));
+ assert.deepEqual(out.getContext('2d').getImageData(80,100,1130,760).data,upper);
+ const restored=gray(out.getContext('2d').getImageData(430,1250,350,240));
+ assert.ok(quality(restored,[0,0,350,240]).focused);
+});
+test('a bright reflection blocks the affected area instead of declaring the page complete',()=>{
+ const frame=shot(),ctx=frame.c.getContext('2d');
+ ctx.fillStyle='white';ctx.fillRect(500,500,252,205);
+ const {first}=start(frame);
+ assert.equal(first.complete,false);assert.match(first.hint,/spiegelt/);
+});
