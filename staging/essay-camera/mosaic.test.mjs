@@ -136,3 +136,27 @@ test('a zoomed moving pass upgrades green regions on both ends of a sheet',()=>{
  for(let i=8;i>=-10;i--)advance(shot({zoom:1.36,ty:i*24}));
  assert.ok([...upgraded].some(i=>i<4)&&[...upgraded].some(i=>i>=20),JSON.stringify([...upgraded]));
 });
+
+function live(frame){
+  const video=createCanvas(W,H);video.videoWidth=W;video.videoHeight=H;
+  const out=createCanvas(1,1),scanner=collect(out,video,frame.im,frame.result.box,{continuous:true});
+  const next=({c,im,result})=>{video.getContext('2d').drawImage(c,0,0);return scanner.update(im,result.box)};
+  return {next,out,scanner,first:next(frame)};
+}
+test('live mode cannot complete from one still even if perfectly sharp',()=>{
+ const {first,next}=live(base);
+ assert.equal(first.complete,false);assert.equal(first.good.filter(Boolean).length,0);
+ assert.equal(next(base).complete,false);
+ const last=next(base);
+ assert.ok(last.complete);assert.ok(last.sources>=2);
+});
+test('a saved close-up taken BEFORE overview contributes sharp strokes to the final page',()=>{
+ const near=shot({zoom:1.55,ty:-368,tx:32});
+ const {next,out,scanner}=live(top);
+ const part=scanner.update(near.im,undefined,near.c);
+ assert.ok(part?.m,'cannot register close-up');
+ assert.ok(part.owners.slice(12).includes(2),'no pixels recovered');
+ next(top);next(top);
+ const crop=out.getContext('2d').getImageData(430,1250,350,240);
+ assert.ok(quality(gray(crop),[0,0,350,240]).focused);
+});
