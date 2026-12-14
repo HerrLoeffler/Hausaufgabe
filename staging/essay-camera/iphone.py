@@ -12,7 +12,7 @@ def replace(s,a,b):
     if s.count(a)!=1:raise ValueError(a)
     return s.replace(a,b)
 camera=(src/'scan/essay-camera.mjs').read_text()
-assert sha(camera)=='d3e693dfa9c686c8ead928cc7e65003ae924699eb31b6849d9cd05077fc892c8'
+assert sha(camera)=='0fc7770a83c22307bbfcb9a268f323af92e92efab42dd22a3bf258483195243d'
 camera=replace(camera,'scanPage({number,previous,signal})','scanPage({number,previous,signal,practice=false})')
 camera=replace(camera,"element('small','Nur Testblätter", "element('small',practice?'Nur Vorschau auf diesem Gerät · kein Upload':'Nur Testblätter")
 camera=camera.replace("control('Seite speichern',","control(practice?'In die Vorschau':'Seite speichern',").replace("control('Speichern & nächste Seite',","control(practice?'Vorschau & nächste Seite':'Speichern & nächste Seite',")
