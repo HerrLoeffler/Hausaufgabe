@@ -1,5 +1,6 @@
 import {recipes,version,preference,makeDraft} from './pilot.mjs';
 import {stage,hash,bind,once,importFeedback,firestore} from './storage.mjs';
+import {configured} from './configuration.mjs';
 import {gatewayCall} from './adapter.mjs';
 
 export function matches(job){
@@ -52,5 +53,5 @@ export async function routeRemy({project,uid,job,jobId,db,validate,allow,consume
 // The deployment hook is invoked only inside the already-authorized Remy worker.
 export async function workerHook({db,job,jobId,uid,validate,consume},env=process.env){
  if(env.GCLOUD_PROJECT!==stage||!matches(job)||!uid||env.GC_REMY_POOL_UID_SHA256!==hash(uid))return null;
- return routeRemy({project:stage,uid,job,jobId,db,validate,consume,allow:true});
+ return routeRemy({project:stage,uid,job,jobId,db,validate,consume,allow:true,gateway:configured(db,env)});
 }
