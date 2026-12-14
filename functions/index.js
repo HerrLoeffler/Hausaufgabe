@@ -1,4 +1,5 @@
 "use strict";
+const { requireLab, syntheticLab, SCHOOL_MESSAGE } = require("./lib/school-privacy");
 
 const { randomUUID, randomBytes, createHash } = require("node:crypto");
 const { initializeApp } = require("firebase-admin/app");
@@ -223,7 +224,7 @@ async function reviewDraft(test, memory, { input, materialContent = [] } = {}) {
 
 exports.getAiStatus = onCall(callableOpts, async request => {
   const { profile } = await requireAiUser(request);
-  return { enabled: true, beta: true, role: profile.role, models: { text: TEXT_MODEL, audio: AUDIO_MODEL }, promptVersion: PROMPT_VERSION, schemaVersion: AI_SCHEMA_VERSION, qualityMemoryVersion: MEMORY_VERSION };
+  return { enabled: syntheticLab(), beta: true, role: profile.role, models: { text: TEXT_MODEL, audio: AUDIO_MODEL }, promptVersion: PROMPT_VERSION, schemaVersion: AI_SCHEMA_VERSION, qualityMemoryVersion: MEMORY_VERSION };
 });
 
 const QUICK_REMY_PROMPT_VERSION = "quick-remy-v2";
@@ -266,7 +267,10 @@ const quickRemy = createQuickRemyService({
 
 function quickRemyCallable(handler, phase) {
   return async request => {
-    try { return await handler(request); }
+    try {
+      if (phase !== "recover") requireLab();
+      return await handler(request);
+    }
     catch (error) {
       if (error instanceof HttpsError) throw error;
       if (["invalid-argument", "unauthenticated", "permission-denied", "resource-exhausted", "failed-precondition", "unavailable"].includes(error?.code)) {
@@ -282,6 +286,7 @@ exports.submitQuickRemy = onCall({ region: REGION, timeoutSeconds: 60, memory: "
 exports.getQuickRemySubmission = onCall({ region: REGION, timeoutSeconds: 30, memory: "256MiB", enforceAppCheck: false }, quickRemyCallable(request => quickRemy.recover(request), "recover"));
 
 async function generateTestForUser(uid, data, onProgress = async () => {}) {
+  requireLab();
   const requestId = String(data?.clientRequestId || randomUUID().slice(0, 8))
     .replace(/[^a-zA-Z0-9-]/g, "").slice(0, 40);
   const startedAt = Date.now();
@@ -477,6 +482,7 @@ async function enqueueAiTestJob(jobRef) {
 }
 
 async function startAiTestJobForUser(uid, requestData = {}) {
+  requireLab();
   const variant = requestData.generationMode === "variant";
   const sourceQuizId = variant ? String(requestData?.sourceQuizId || "") : String(requestData?.sourceQuizId || "").slice(0, 40);
   if (variant && (!/^[a-zA-Z0-9_-]{1,40}$/.test(sourceQuizId) || !/^[a-zA-Z0-9-]{1,40}$/.test(String(requestData.clientRequestId || "")))) throw new HttpsError("invalid-argument", "Für eine Variante sind Ausgangstest und eindeutige Anfrage-ID erforderlich.");
@@ -572,6 +578,12 @@ exports.processAiTestJob = onTaskDispatched({
   let activePosition = null;
   let activeStage = "starting";
   try {
+    if (!syntheticLab()) {
+      // Retire old queued jobs without exporting data or copying prompts to diagnostics.
+      await jobRef.update({ status: "failed", stage: "failed", progressMessage: SCHOOL_MESSAGE,
+        errorCode: "failed-precondition", updatedAt: Timestamp.now() });
+      return;
+    }
     const { profile } = await requireAiUser({ auth: { uid } });
     const sourceSnap = job.sourceQuizId ? await db.collection("quizzes").doc(job.sourceQuizId).get() : null;
     if (sourceSnap && (!sourceSnap.exists || sourceSnap.data().ownerId !== uid || sourceSnap.data().rightsHold || sourceSnap.data().isDeleted)) throw new HttpsError("permission-denied", "Ausgangstest nicht verfügbar.");
@@ -750,6 +762,7 @@ exports.purgeRightsReportRates = onSchedule({ schedule: "every day 04:00", timeZ
 });
 
 exports.regenerateQuestion = onCall(callableOpts, async request => {
+  requireLab();
   try {
   const { uid } = await requireAiUser(request); await consumeQuota(uid, "question");
   const question = request.data?.question; if (!question) throw new HttpsError("invalid-argument", "Aufgabe fehlt.");
@@ -808,6 +821,7 @@ exports.regenerateQuestion = onCall(callableOpts, async request => {
 });
 
 exports.analyzeMaterial = onCall(callableOpts, async request => {
+  requireLab();
   const { uid } = await requireAiUser(request); await consumeQuota(uid, "material");
   const materials = sanitizeMaterials(request.data?.materials, uid);
   if (!materials.length) throw new HttpsError("invalid-argument", "Kein Material ausgewählt.");
@@ -822,6 +836,7 @@ exports.analyzeMaterial = onCall(callableOpts, async request => {
 });
 
 exports.generateQuestionAudio = onCall(callableOpts, async request => {
+  requireLab();
   const { uid } = await requireAiUser(request).catch(err => { throw reportAiError(err, "audio-access"); });
   const quizId = String(request.data?.quizId || "");
   const questionId = String(request.data?.questionId || "");
@@ -843,6 +858,7 @@ exports.generateQuestionAudio = onCall(callableOpts, async request => {
 });
 
 exports.generateQuestionMedia = onCall(callableOpts, async request => {
+  requireLab();
   if (request.data?.purpose === "option") throw new HttpsError("invalid-argument", "Die KI erzeugt keine Antwortbilder mehr.");
   const { uid } = await requireAiUser(request).catch(err => { throw reportAiError(err, "image-access"); });
   if (request.data?.requesterUid && request.data.requesterUid !== uid) throw new HttpsError("failed-precondition", "Das Konto wurde geändert. Bitte den Bildauftrag im ursprünglichen Konto prüfen.");

@@ -1,4 +1,5 @@
 "use strict";
+const { syntheticLab } = require("./lib/school-privacy");
 const {onCall,HttpsError}=require("firebase-functions/v2/https");
 const {defineSecret}=require("firebase-functions/params");
 const {getAuth}=require("firebase-admin/auth");
@@ -23,7 +24,7 @@ async function handler(request){
   const {createTeacherWilmaRuntime}=await import("./lib/wilma/runtime.mjs");
   const {createWilmaProvider}=await import("./lib/wilma/provider.mjs");
   const {safeReviewDetails}=await import("./lib/wilma/failure.mjs");
-  const runtime=createTeacherWilmaRuntime({projectId,monthlyBudget:true,model:TEXT_MODEL,db:getFirestore(),requireTeacher:requireAiUser,requireAccountWrite,consumeQuota,resultStore:privateResultStore(),provider:async(task,actor)=>createWilmaProvider({client:getOpenAI(),model:TEXT_MODEL,recordUsage})(task,actor)});
+  const runtime=createTeacherWilmaRuntime({projectId,schoolMode:!syntheticLab(),monthlyBudget:true,model:TEXT_MODEL,db:getFirestore(),requireTeacher:requireAiUser,requireAccountWrite,consumeQuota,resultStore:privateResultStore(),provider:async(task,actor)=>createWilmaProvider({client:getOpenAI(),model:TEXT_MODEL,recordUsage})(task,actor)});
   try{return await runtime(request);}catch(error){
     if(error instanceof HttpsError)throw error;
     const code=statusCodes[error.httpStatus]||"unavailable";

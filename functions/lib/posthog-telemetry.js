@@ -1,4 +1,5 @@
 "use strict";
+const { syntheticLab } = require("./school-privacy");
 
 const crypto = require("node:crypto");
 
@@ -38,7 +39,7 @@ function projectToken(env = process.env) {
 }
 
 function isPosthogExportEnabled(env = process.env) {
-  return runtimeProjectId(env) === STAGING_PROJECT_ID && Boolean(projectToken(env));
+  return syntheticLab(env) && runtimeProjectId(env) === STAGING_PROJECT_ID && Boolean(projectToken(env));
 }
 
 function safeDay(value) {
@@ -106,6 +107,7 @@ function buildPosthogCapture({ uid, day, eventId, metric = {}, metricVersion = "
 async function captureCrewMetricToPosthog(input = {}, options = {}) {
   const env = options.env || process.env;
   if (runtimeProjectId(env) !== STAGING_PROJECT_ID) return { sent: false, reason: "not-staging" };
+  if (!syntheticLab(env)) return { sent: false, reason: "school-mode" };
   if (!projectToken(env)) return { sent: false, reason: "not-configured" };
 
   const fetchImpl = options.fetchImpl || globalThis.fetch;
