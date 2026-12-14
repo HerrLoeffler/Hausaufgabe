@@ -72,3 +72,14 @@ writeFileSync(join(out,'remy/index.js'),worker);
 writeFileSync(join(out,'wilma/lib/wilma/core.mjs'),core);
 writeFileSync(join(out,'wilma/lib/wilma/runtime.mjs'),runtime);
 console.log('Staging candidates only. Wilma is a lib overlay. No deployment.');
+
+if(process.argv[5]){
+ const web=resolve(process.argv[5]);
+ const review=read(web,'essay-criterion-review.mjs','e516378c1f22c3a9e912fcb8e48ce8b07d13ed2d3ac1fe6142f161b0c2e25050');
+ const client=read(web,'wilma-review-client.mjs','392fcfa308bab0e355be5acc27a32316b635da45df58a218608815c488b63d87');
+ const panel=readFileSync(join(here,'tools/assessment-pilot/criterion-panel.mjs'),'utf8');
+ mkdirSync(join(out,'web'));
+ writeFileSync(join(out,'web/essay-criterion-review.mjs'),panel+'\n'+edit(review,'</td></tr>`;}).join(', '${secondOpinion(item,c,esc)}</td></tr>`;}).join('));
+ writeFileSync(join(out,'web/wilma-review-client.mjs'),edit(client,'Object.assign(row,normalized);',
+   "Object.assign(row,normalized);if(row.secondReview?.teacherRequired===true&&row.status==='clear')row.status='uncertain';"));
+}
