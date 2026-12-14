@@ -1,10 +1,33 @@
 # GC-EXTENDED-QUESTION-TYPES-01 · Oskar auf Staging
 14.12.2026 · interner Auftrag für den bestehenden Betreiber. PR #474 · Basis #456. Release branch_only. Keine Produktionsfreigabe. Kein anderer Chat startet parallel eine Veröffentlichung.
 
-## Auftrag
+## Ergänzung zum bereits übermittelten Vorgang vom 14.12.2026
+
+**Kein weiterer Start.** Der einzige bisher übermittelte Auftrag OSKAR-0b9f576c bleibt bis zur Klärung seines Eingangs und seiner Kosten offen. Der frühere Abschnitt dokumentiert die zugrunde liegende Freigabe. Die folgenden Prüfsummen gehören zur späteren Fortsetzung auf #474, Code 6f0d3daa961e1c07171d03316b661557e5b9a1a2. Für diesen Stand liegt kein eigener Versand, Deploy oder Verbrauchsnachweis vor. Den früheren Vorgang weder duplizieren noch während einer laufenden Ausführung austauschen.
+
+| Geprüfte Eingabe | SHA-256 |
+| --- | --- |
+| Manifest mit 16 Dateien einschließlich worker/lib/oskar/planner.cjs | `31204927a55709535d83b996b92febaab9cf7eeeeb8355a2cac4b3701094b07a` |
+| Laborbindung vor eventueller Team-Montage | `0e633d603693a870d502d70ca9cac0bf21e1e43a184fd15de5d7eea74f87c3d7` |
+| studio-service.cjs | `c1beca146b1a25561aed6fd5cdb886341de756a6d04504229ba83d50b71128ef` |
+| Worker vor Team-Montage | `183a1464f32387ceffba90844c2b7ead9b77978a277b5d0fa975d87daef7cdbb` |
+| Worker mit OSKAR_BINDING als Platzhalter | `d4223b1db39a99e425614d17bc64eb88d5aa32c8d696b194ccffa1fdb9151383` |
+
+Der eigenständige lokale Aufbau verwendet ROOT auf einem getrennten Arbeitsverzeichnis. Die Eingangsarchive entsprechen der vorherigen Montage. Nur die 16 im Manifest genannten Änderungen gehören zur Auswahl. Die private Ausgabe der Fortsetzung liegt unter `artifacts/oskar-transfer-20261214/artifacts/oskar-20261214` der Projektwurzel. Erstellungswerkzeug, Quelldateien und Tests stehen im PR. Private Archive, vollständige Funktionsquellen und die lokale Vorschau gehören nicht in die Veröffentlichung. Die Version der Prüfsummen vor einer gemeinsamen Montage neu abgleichen. #475 bei 0656d33d akzeptiert im aktuellen Paar noch b1374956 und 24e7b8f8. In einer getrennten Kopie mit den obigen zwei neuen Werten und unveränderten Prüfungen bestehen alle neun Integrationstests. Diese Anpassung ist in #475 separat zu prüfen. Nach einer Kombination gelten neue Prüfsummen.
+
+### Nachweis für die tatsächliche Abnahme
+
+1. Zuerst Status, alte Reservierungen und aktive Revisionen abgleichen. Nur innerhalb des bereits freigegebenen einmaligen Umfangs fortfahren. Keine fiktiven Kontingente, Freigaben oder Belege einspielen. Der unten beschriebene erste Anbieteraufruf reicht für die Abnahme des gesamten Kreislaufs allein nicht aus.
+2. Unter „Mein Fundus“ die Herkunft jedes Durchgangs prüfen. API-Antwort und Verbrauch anhand des vorhandenen Betreiberbelegs zuordnen. Die gekürzten Prüfsummen dienen dem Vergleich. Ein Hash lässt keine Aussage über die fachliche Qualität zu. Eine eigenständige Kennung der Gegenprobe ist für die Bestätigung erforderlich.
+3. In einer offenen Prozentprobe prüfen, ob eine vorherige sechsfache automatische Tabellenplanung bis auf den ersten Platz geöffnet wurde und alle ursprünglichen Punkte erhalten sind. Individuelle Vorgaben, Materialaufträge und Varianten gesondert vergleichen. Zählhinweise zu Häufungen sind Forschungsfragen. Die Oberfläche zeigt getrennt, was geplant und im Ergebnis erkannt wurde.
+4. Bei einer tatsächlich erprobten Freigabe die Forschung, Ideen, zwei Gegenfälle je Serie und den neuen Entwurf getrennt abgleichen. Die letzte Forschungsfrage wird über den Bezug der ausgewählten Serie verknüpft. Prüfen, ob die Aufgabe nach der Fachprüfung an der ausgewiesenen Position vorliegt, keine Einwände hat und das verlangte Denken tatsächlich erfordert. Textmerkmale sind ein technischer Hinweis. Beim Zurückziehen oder bei eindeutiger negativer Lehrkraftrückmeldung muss der Hinweis beim nächsten passenden Abruf verschwinden.
+5. Die separat erzeugte Datei Oskar-Auftragscheck.html enthält fiktive Freigaben und eine feste Beispielprobe. Sie belegt keine Anbieterantwort, keine Veröffentlichung und keine Verbesserung des Modells. Die Nachtplanung bleibt aus.
+
+## Ursprüngliche Übergabe für OSKAR-0b9f576c
+
 Martin hat die interne Übergabe und **zusätzlich maximal 3 EUR insgesamt** für den einmaligen Staging-Vorgang einschließlich Rückweg und einer echten fiktiven KI-Abnahme freigegeben. Keine Mehrfachausführung, keine Erneuerung älterer Kontingente. Vor Ausführung den Status von d24108f, b3adf74, Labor- und Remy-Jobs sowie den laufenden gemeinsamen Batch prüfen. Nur die abgestimmte neueste Änderung auf die aktive Version übertragen. Kein Zeitplan oder Dauerbudget durch diese Freigabe. Bei unbekanntem Eingang einer Anforderung erst Belege prüfen. Für eine technische Veröffentlichung, die sich mit laufenden Aufträgen überschneidet, gilt ein gemeinsamer Vorgang.
 
-## Ziel und Abgleich
+### Frühere Basis und Abgleich
 Ausschließlich gradecrew-staging-2026 in europe-west1. Geprüfter Quellstand f9bdc1d8 (Studio b3adf74, Bindung 8b723cb9), private Ausgabe artifacts/oskar-20261214/manifest.json. Grundlagen sind archivierte Quellen, kein aktueller Cloud-Beleg. Die Montage im privaten Projekt über ROOT auf Projektwurzel und NODE_PATH mit bestehenden Testabhängigkeiten, danach im Zweig python3 tools/oskar/assemble.py. Sie prüft die ursprüngliche Sechser-Montage und die Worker-Quelle d8c0d0b1. 15 Dateien in artifacts/oskar-20261214/atlas/studio/admin/build/overlay. Die Werkzeuge aus PR 468 und der parallele Crew-Aufbau sind separate Schritte. Vor Nutzung einer kombinierten Fassung deren endgültige Bindung und neue Hashes prüfen. Alte Fassung e1f63bc0 verworfen. Die Quelle unter build/test-source ist KEIN vollständiges Release.
 
 1. Hosting-Inventar, Function-Generationen, Rollen, Quoten und gesicherte Rückversionen erneut prüfen. Ausgangspunkte 15938eb9bc4f520d, remyMehrfeld30Review 00029-leg, Worker-Index 095e1e1d. Bei Abweichung die wenigen Änderungen neu auf die tatsächlichen Quellen montieren. Keine ältere Website oder vollständige Branchkopie ausrollen. Bestehende Prüfungs- und Laborstände unverändert sichern.
