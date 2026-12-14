@@ -16,8 +16,9 @@ const knownBefore={
   '/remy-labor/pilot.mjs':'ac0795b46058ce5403d5faa4a5c89a3a675888fed4a4598edf3269a72da3b7cd'
 };
 const services=['remyMehrfeld30Review','processAiTestJob'];
-async function hosting() {
-  return Object.fromEntries(await Promise.all(Object.entries(assets).map(async ([name,expected])=>{
+async function hosting(plan) {
+  const expectedFiles={...assets,'/app.js':plan.appSha256 || assets['/app.js']};
+  return Object.fromEntries(await Promise.all(Object.entries(expectedFiles).map(async ([name,expected])=>{
     try {
       const r=await fetch('https://'+project+'.web.app'+name,{method:'GET',cache:'no-store',
         credentials:'omit',redirect:'error',signal:AbortSignal.timeout(10000)});
@@ -30,7 +31,11 @@ async function hosting() {
 function auditBundle(dir){
   const read=name=>fs.readFileSync(path.join(dir,name));
   const file=read('composition.json');
-  if(hash(file)!=='aa9722a2fef1b4019938a057300ec5d03ead2914fcb12e41a0d1d511a6d5a330') throw Error('composition');
+  const verifiedPlans=[
+    'aa9722a2fef1b4019938a057300ec5d03ead2914fcb12e41a0d1d511a6d5a330',
+    '0dba9fb8975c72d76aee40d558c1c6866370c8c5ed88820aefcf833a6f4eb5f5'
+  ];
+  if(!verifiedPlans.includes(hash(file))) throw Error('composition');
   const plan=JSON.parse(file);
   if(plan.request!==request||plan.execute!==false||plan.budgetChange!==0) throw Error('request');
   for(const name of services) if(hash(read(name+'.private.zip'))!==plan.services[name].archive) throw Error('service');
@@ -55,7 +60,7 @@ async function reconcile({dir,revisions={},account}){
   let plan;
   try { plan=auditBundle(dir); } catch {return {...result,status:'package_mismatch'};}
   result.receipt=account?await checkReceipt(account):{status:'not_checked',matched:false};
-  result.assets=await hosting();
+  result.assets=await hosting(plan);
   result.services=Object.fromEntries(services.map(name=>[name,serviceStatus(revisions[name],name,plan)]));
   const ready=group=>Object.values(group).every(value=>value==='match');
   result.status=!ready(result.assets)?'check_hosting':!ready(result.services)?'check_services':

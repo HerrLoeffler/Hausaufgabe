@@ -331,7 +331,7 @@ acceptance('One read-only reconciliation ties hosting and the two service archiv
   const db={projectId:'gradecrew-staging-2026',doc:x.db.doc,runTransaction:fn=>x.db.runTransaction(tx=>fn({get:tx.get}))};
   const account={db,uid:x.actor,labDir:SERVICE,providerId:'resp_test'};
   const files={
-    '/workspace.html':WORKSPACE_HTML,'/app.js':process.env.STAGE+'/candidate/app.js',
+    '/workspace.html':WORKSPACE_HTML,'/app.js':(plan.appSha256?process.env.CURRENT:process.env.STAGE)+'/candidate/app.js',
     '/lab-entry.mjs':dir+'/hosting/lab-entry.mjs','/remy-labor/pilot.mjs':dir+'/hosting/remy-labor/pilot.mjs'
   };
   const queries=[];
@@ -362,6 +362,15 @@ acceptance('One read-only reconciliation ties hosting and the two service archiv
   assert.equal(after.receipt.matched,true);
   assert.equal(after.execute,false);
   assert.equal(queries.length,16);
+  if (plan.appSha256) {
+    files['/lab-entry.mjs']=dir+'/hosting/lab-entry.mjs';
+    files['/app.js']=process.env.STAGE+'/candidate/app.js';
+    const old=await read();
+    assert.equal(old.assets['/app.js'],'different');
+    assert.equal(old.status,'check_hosting');
+    assert.equal(old.receipt.matched,true);
+    assert.equal(x.sent.length,1);
+  }
   for(const [origin,name,method,credentials,redirect] of queries){
     assert.equal(origin,'https://gradecrew-staging-2026.web.app');
     assert.ok(Object.hasOwn(files,name));
@@ -370,5 +379,5 @@ acceptance('One read-only reconciliation ties hosting and the two service archiv
   assert.equal(x.sent.length,1);
   assert.deepEqual(x.rows,saved);
   assert.equal((await reconcile({dir:temp(t),revisions,account})).status,'package_mismatch');
-  assert.equal(queries.length,16);
+  assert.equal(queries.length,plan.appSha256?20:16);
 });

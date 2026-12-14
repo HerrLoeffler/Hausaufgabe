@@ -1,7 +1,7 @@
 # GC-EXTENDED-QUESTION-TYPES-01 · Oskar auf Staging
 14.12.2026 · interner Auftrag für den bestehenden Betreiber. PR #474 · Basis #456. Release branch_only. Keine Produktionsfreigabe. Kein anderer Chat startet parallel eine Veröffentlichung.
 
-## Fortsetzung desselben Vorgangs ab 22:51 MEZ
+## Fortsetzung desselben Vorgangs ab 23:04 MEZ
 
 Der Nutzer hat ausdrücklich die Fortsetzung bis zur echten KI-Abnahme auf Staging verlangt. Die genehmigte interne Übergabe und die insgesamt höchstens 3 EUR zusätzlich für Auslieferung, Rückweg und einen Test mit erfundenen Daten gehören zu **OSKAR-0b9f576c**. Die App hat die erneute Zustellung nach 48,4 Sekunden ohne Eingangskennung mit -32000 beendet. Die Freigabe im Nutzerverlauf ist dokumentiert. Die Wirkung des Zustellversuchs ist unbekannt. Die angemeldete Übersicht zeigte um 22:48 MEZ den bisherigen Stand ohne Oskar.
 
@@ -9,7 +9,7 @@ Der zuständige Betreiber kann direkt an diesem Vorgang weiterarbeiten. Zuerst t
 
 ### Lesende Prüfung nach einer Unterbrechung
 
-Die letzte gemeinsame Lieferung bleibt unverändert. `tools/oskar/staging-check.cjs` und `receipt-check.cjs` sind externe Betreiberprüfungen. Ihr Einsatz erfordert keine Änderung der Dienste. Das Verzeichnis mit der bestätigten composition.json ist unten bezeichnet. REV enthält die aktuellen Dienstnachweise als remyMehrfeld30Review-verified.json und processAiTestJob-verified.json im bestehenden Betreiberformat. Der Befehl überprüft die lokalen Prüfsummen, die öffentlichen GradeCrew-Dateien über vier Lesezugriffe und die angegebenen Nachweise. Er startet keine Veröffentlichung oder Modellausführung.
+Für die Freigabe gilt ausschließlich die unten bezeichnete Zusammenstellung. Die Prüfung kann auch den früheren Stand zur Wiederaufnahme lesen. `tools/oskar/staging-check.cjs` und `receipt-check.cjs` sind externe Betreiberprüfungen. Ihr Einsatz erfordert keine Änderung der Dienste. Das Verzeichnis mit der bestätigten composition.json ist unten bezeichnet. REV enthält die aktuellen Dienstnachweise als remyMehrfeld30Review-verified.json und processAiTestJob-verified.json im bestehenden Betreiberformat. Der Befehl überprüft die lokalen Prüfsummen, die öffentlichen GradeCrew-Dateien über vier Lesezugriffe und die angegebenen Nachweise. Er startet keine Veröffentlichung oder Modellausführung.
 
 ```sh
 node tools/oskar/staging-check.cjs "$COMPOSITION" "$REV"
@@ -17,7 +17,7 @@ node tools/oskar/staging-check.cjs "$COMPOSITION" "$REV"
 
 Der Aufruf ohne Datenbank meldet den KI-Beleg als not_checked. Für die vollständige lesende Prüfung im privaten Betreiberprozess `await reconcile({dir, revisions, account: {db, uid, labDir, providerId}})` aus dem gleichen Modul verwenden. revisions enthält die beiden frischen Nachweise unter den Funktionsnamen. Die optionale providerId stammt ausschließlich aus der unabhängigen Anbieterprüfung im Betreiberprozess. Die Funktion gibt weder diese Kennung noch Konto, Aufgaben oder Antworten aus. Bei einem früheren Rückbau bleibt der Beleg unabhängig vom aktuellen Hosting prüfbar. Die Ereigniskette verfolgt bei 10er- und 20er-Serien die ursprüngliche Generierung. Fehlt eine Zuordnung oder gibt es widersprüchliche Daten, ist der Fall manuell zu klären. Selbst ein vollständig positiver Abgleich erteilt keine Startberechtigung.
 
-## Maßgeblicher Stand für OSKAR-0b9f576c · 14.12.2026 ab 22:39 MEZ
+## Maßgeblicher Stand für OSKAR-0b9f576c · 14.12.2026 ab 23:04 MEZ
 
 **Dieser Abschnitt ersetzt die älteren Versions- und Startangaben weiter unten.** Ein einziger Vorgang, kein neuer Startauftrag. Kein erneuter Versand eines Modellauftrags, keine Freigabe für Produktion oder Nachtbetrieb. Für die bestehende einmalige Maßnahme einschließlich Rückweg und einer fiktiven KI-Abnahme gilt unverändert der gemeinsame Höchstbetrag von zusätzlich 3 EUR. Der ursprüngliche Eingang, bisherige Reservierungen und Verbrauch sind ungeklärt. Vor einer Umsetzung den aktuellen Betriebsstand und die Abnahmebedingungen aus den Projektregeln abgleichen.
 
@@ -29,23 +29,29 @@ In GradeCrew auf Staging unter Administration → Übersicht → Oskars Kreativl
 
 | Gegenstand | Beleg |
 | --- | --- |
-| #474 · Integration in die bestehende Seite | d7cfe268754393dda06c39edc72398020197edf0 |
+| #474 · Integration in die bestehende Seite | 235181febf67471c1e36e0d2adba972403a56ffc |
 | #475 · Astra, Zusammenstellung, Vorabprüfung | 8398bf20df5844d7d5973b839d7fbf5e86e36b56 |
-| Grundlage Hosting | bdd76419576adc3b · 858 Dateien, 856 unverändert |
-| Grundlage Labor, Aufgabenerstellung | remyMehrfeld30Review 00029-leg und processAiTestJob 00016-tiz |
+| Grundlage Hosting | c3ded0deb9bb010f · 858 Dateien, 856 unverändert |
+| Grundlage Labor, Aufgabenerstellung | remyMehrfeld30Review 00029-leg und processAiTestJob 00017-buj |
 | Seitenpaket | bbd625e4466100a9026e277c304785f9aa54bc20bb8713c131d9ca429d695d6f |
-| Gemeinsame composition.json | aa9722a2fef1b4019938a057300ec5d03ead2914fcb12e41a0d1d511a6d5a330 |
+| Gemeinsame composition.json | 0dba9fb8975c72d76aee40d558c1c6866370c8c5ed88820aefcf833a6f4eb5f5 |
 | Laborarchiv | 5bcf41540b6ec31d10f73a5f1d791c9c0e1739c8b1f40729e3e24ae9d2c4e559 |
-| Aufgabenerstellung mit bestehenden Bewertungskriterien | c94472fc1b88c71ab4d61ba2e629d755857266b37721640fd189dadeff278d7e |
+| Aufgabenerstellung mit bestehenden Bewertungskriterien | 11a407e5dec2ab2604d74ab9015ea82d27b4cd351180c05877561bfc3b469dc4 |
 | Laborbindung | c1239df1f6810e28c4fa3554f08fc8410557256ec5b8244c13ca656713bbc6e8 |
 | Erster Auftrag für gpt-6.3-astra | b482fe90fe1345328d0c77c984cb5d9710e6a250d316cc1d3d67b7f4dd73f35a |
 
-Private Ausgabe unter `artifacts/oskar-transfer-20261214/admin-integration/current` relativ zur Projektwurzel. Beide Archive und die beiden Hosting-Dateien einzeln abgeglichen. Der Dienststand 00029-leg enthält noch keinen trainingStudio-Zweig. Der aktuelle Betrieb ist damit kein Nachweis für Oskar. Die parallelen Änderungen für Scanner, Blattansicht und Bewertungskriterien bleiben erhalten. Die einzige Änderung am Hosting betrifft /lab-entry.mjs und /remy-labor/pilot.mjs. Das Archiv mit der früheren Basis 00015-wuh allein ist überholt.
+Private Ausgabe unter `artifacts/oskar-transfer-20261214/admin-integration/c3ded0de` relativ zur Projektwurzel. Beide Archive und die beiden Hosting-Dateien einzeln abgeglichen. Der Dienststand 00029-leg enthält noch keinen trainingStudio-Zweig. Der aktuelle Betrieb ist damit kein Nachweis für Oskar. Die parallelen Änderungen für Scanner, Blattansicht, Kriterien und Lösungen der Digitalisierung bleiben erhalten. Die einzige Änderung am Hosting betrifft /lab-entry.mjs und /remy-labor/pilot.mjs. Die früheren Zusammenstellungen mit 00015-wuh oder 00016-tiz sind überholt. Die lokale Änderung des regulären Builds von #456 sichert den Einstieg künftig auch dort. Diesen Gesamtbuild mit nur 209 Dateien nicht über die 858 vorhandenen Dateien ausliefern.
 
 ### Nachvollziehen und prüfen
 
-1. Für den lokalen Zusammenbau workspace-build.cjs mit privatem Ausgabeziel aufrufen. STAGE benennt die geprüfte Basis 16349aed mit receipt/after.json und candidate/app.js. RECEIPT ist die vollständige aktuelle Hostingkarte. APP enthält die tatsächliche lab-entry.mjs. WORKSPACE_HTML und BEFORE benennen die vorhandene workspace.html und die frühere pilot.mjs. RELEASE enthält die Astra-Montage von #475 mit manifest.json c5ee999d. Vor jedem Einsatz Versionen, Rollen, ausstehende Aktionen, genaue CI, unabhängige Prüfung und Rückweg verifizieren. Bei einer Abweichung die Komponenten neu abgleichen.
-2. Für den lokalen Test SERVICE auf das entpackte Laborarchiv und CREW auf die Testhilfen im Verzeichnis tools/crew-team von #475 setzen. ROOT wie bisher für die Oskar-Testbasis, COMPOSITION auf das Verzeichnis mit der bestätigten composition.json setzen. Mit `node --test tools/oskar/*.test.cjs` müssen 41 Tests ohne übersprungene Fälle laufen. Die SDK-Prüfung ruft den tatsächlichen Firebase-onCall-Export und den originalen OpenAI-Client auf. Die Datenbank und die HTTP-Antwort sind isolierte Testdaten. Kein Testbeleg ist eine Anbieterbestätigung.
+1. Vor dem Einsatz tatsächliche Hostingkarte, laufende Vorgänge, Berechtigungen, beide Dienste, CI, unabhängige Prüfung und Rückweg abgleichen. Seit der Vorversion haben sich der Scanner, die Digitalisierung und der Worker geändert. Die Bestätigung vom 14.12. um 22:57 MEZ ist eine Basis, kein späterer Live-Beleg. Falls die Basis abweicht, erneut abgleichen. Die folgende lokale Reproduktion mit einem noch nicht vorhandenen Ziel übernimmt ausschließlich die vier Oskar-Dateien in den Worker. LABOP bezeichnet artifacts/staging-parity-20261209/lab-operation-20261214 und TGT bezeichnet artifacts/oskar-transfer-20261214/admin-integration.
+
+   ```sh
+   export CURRENT="$LABOP/repair-bdd76419-solution"
+   python3 -B tools/oskar/refresh.py "$TGT/current" "$LABOP/repair-16349aed-criteria" "$CURRENT" "$OUT"
+   ```
+
+2. Für den lokalen Test SERVICE auf das entpackte Laborarchiv und CREW auf die Testhilfen im Verzeichnis tools/crew-team von #475 setzen. ROOT wie bisher für die Oskar-Testbasis, COMPOSITION auf das Verzeichnis mit der bestätigten composition.json setzen. Mit `node --test tools/oskar/*.test.cjs` müssen 43 Tests ohne übersprungene Fälle laufen. Die SDK-Prüfung ruft den tatsächlichen Firebase-onCall-Export und den originalen OpenAI-Client auf. Die Datenbank und die HTTP-Antwort sind isolierte Testdaten. Kein Testbeleg ist eine Anbieterbestätigung.
 3. Die [Betriebsanleitung von #475](https://github.com/HerrLoeffler/Hausaufgabe/blob/8398bf20df5844d7d5973b839d7fbf5e86e36b56/tools/crew-team/OPERATIONS.md) beschreibt compose_oskar.py und die bestehende private Prüfung inspectOskar. Vor Freigabe des einzelnen Starts müssen tatsächliches Testkonto, aktive Konfiguration, vorherige Reservierungen und die genaue Route übereinstimmen. Ausschließlich der integrierte Einstieg über die Administration sendet direkt den geprüften leeren ersten Auftrag. Vorher kein Quellenabruf, keine freie Eingabe und kein anderes Modell. Ein Quellenabruf kann die freigegebene Anfrage verändern.
 4. Eine unklare Antwort nur über Stand prüfen und den bestehenden Vorgang klären. Keine weiteren Versuche. Nach der ersten Antwort im Betreiberkontext mit bestehendem Firestore-Objekt, Testkonto und entpacktem Dienst `await checkReceipt({db,uid,labDir})` aus receipt-check.cjs aufrufen. Die Funktion vergleicht Routingvorgang, Kosten, Auftragsereignis, gespeicherte Auswahl und Fortschritt in einer einzigen lesenden Transaktion. internal_match bezeichnet ausschließlich interne Übereinstimmung. Die vom Betreiber separat bestätigte Antwortkennung kann im selben Prozess als providerId abgeglichen werden. Sie wird nie ausgegeben. Ein Abgleich beweist weder didaktische Qualität noch den Erfolg späterer Lernschritte. Für die Gegenprobe, echte Lehrerentscheidung und Übernahme in Remy gelten weiterhin die unten genannten Abnahmekriterien.
 5. Sichtprüfung auf schmalem Handy, Tablet und Desktop sowie tatsächlicher Anbieteraufruf stehen aus. Die aktuelle Umgebung erlaubte weder den Start der Testbrowser noch die Verbindung zum Betreiberchat. Der reine Versions- und Statusnachtrag um 22:37 MEZ hat keine bestätigte Zustellung. Er war kein neuer Startauftrag.
