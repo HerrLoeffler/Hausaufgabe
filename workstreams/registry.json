@@ -25,6 +25,17 @@
   ],
   "workstreams": [
     {
+      "id": "school-privacy-20261214",
+      "handoff": "workstreams/privacy-controls-integration-20261010.md",
+      "title": "GC-LAUNCH-CONTROLS-01-PRIVACY · Schulmodus und Nachweise Bayern",
+      "primaryBranch": "feat/gc-school-privacy-20261214",
+      "integrationTarget": "fix/wilma-live-recovery-20261118",
+      "state": "active",
+      "relatedBranches": [
+        "docs/gc-privacy-school-20261214"
+      ]
+    },
+    {
       "id": "gc-pilot-funding-20261028",
       "title": "GC-PILOT-FUNDING-20261028: Pilotschulen und öffentliche Finanzierung (Recherche)",
       "primaryBranch": "docs/gc-pilot-funding-20261028",
