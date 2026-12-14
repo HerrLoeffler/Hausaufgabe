@@ -172,3 +172,31 @@ test('signed Wilma selection uses the real provider adapter and routing ledger, 
  await assert.rejects(read({input,ctx,operationId:'extra'}),/BUDGET_EXHAUSTED/);
  assert.equal(calls,1);sql.close();
 });
+
+test('visible criterion keeps first score and displays competing evidence only to reviewer',async()=>{
+ const web=dir+'/web-test';
+ const {mkdirSync,copyFileSync}=require('node:fs');
+ mkdirSync(web,{recursive:true});
+ for(const name of ['essay-criterion-review.mjs','wilma-review-client.mjs'])copyFileSync(dir+'/web/'+name,web+'/'+name);
+ for(const name of ['essay-contract.js','essay-rubric.mjs','essay-criterion-contract.mjs','wilma-teacher-hints.mjs',
+  'wilma-review-source.mjs','wilma-task-contract.mjs','wilma-extended-contract.mjs','wilma-visual-contract.mjs'])
+  copyFileSync(resolve(process.env.GC_WEB_ROOT,name),web+'/'+name);
+ const {createWilmaReviewClient}=await import(web+'/wilma-review-client.mjs');
+ const {essayDraft,renderEssayCriteria}=await import(web+'/essay-criterion-review.mjs');
+ const sql=database(),secondReview=await reviewTwice({...wilArgs(sql),read:async()=>{
+   const p=proposal(1);p.criteria[0].comment='<Bild> & noch ein Hinweis';
+   return {provider:'anthropic',proposal:p};
+ }});
+ const client=createWilmaReviewClient({request:async()=>({source:'wilma-ai',answers:[{id:'one',status:'uncertain',reason:'Prüfen',points:2,essayAssessment:first,secondReview}]})});
+ const received=await client({expectedAnswers:{one:text},answerIds:['one'],maxPoints:2,essayQuestion:question});
+ const item={question,answer:text,submission:{},proposal:received.answers[0]};
+ assert.equal(item.proposal.status,'uncertain');
+ const draft=essayDraft(item),html=renderEssayCriteria(item,draft);
+ assert.equal(draft.criteria[0].points,2);assert.match(html,/Abweichung · 2 und 1 P/);
+ assert.match(html,/&lt;Bild&gt; &amp;/);assert.match(html,/Möglicher Notenwechsel/);
+ assert.ok(!html.includes('<Bild>'));assert.equal(draft.criteria[0].points,2);
+ secondReview.items[0].secondEvidence[0].quote='Unbelegt';
+ assert.match(renderEssayCriteria(item,draft),/Zweitprüfung offen/);
+ assert.doesNotMatch(renderEssayCriteria({...item,confirmed:true,grading:{}},draft),/Zweitprüfung offen/);
+ sql.close();
+});
