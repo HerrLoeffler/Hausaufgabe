@@ -1,6 +1,6 @@
 # GradeCrew – gemeinsame To-do-Liste
 
-- [ ] **GC-AI-ROUTING-02 · Vorschlag 14.12.2026** · [Blindvergleich für Remy und Wilma](workstreams/ai-routing-pruefungen-20261214.md) im Planungscommit 2e006f35. Vier Anbieter historisch auf Staging belegt (Run 37197597670). Evaluator und Budget abgleichen, fachliche Referenzen vorbereiten, Wilma-Validierung separat klären. Keine Modellumschaltung oder neuen Versuche.
+- [ ] **GC-AI-ROUTING-02 · 14.12.2026** · [Pilot #468](https://github.com/HerrLoeffler/Hausaufgabe/pull/468) e5b04338 branch_only. 16 lokale Prüfungen mit Remy-Validator, synthetische Ausfälle, Feedback und Fundusreserve. [Übergabe und Vergleichsplan](workstreams/ai-routing-pruefungen-20261214.md). Geschütztes Staging-Labor, dauerhafte Evidenz und reale Modellprüfung offen. Kein Deployment.
 
 - [x] **GC-PEDAGOGY-KB-01 · Automatische Wilma-Vorschläge Live und angenommen:** Quelle694/Hosting69a993a0, beide Origins215/215 Hashes,213 Dateien/Config und Tutorial ec7 erhalten; exakte CI40959952965 grün. Martin bestätigt Vorschläge ohne KI-Start; C1/2 per KI und D2/2 ohne API sind bestätigt gespeichert. Nur A/C haben Providerbelege: insgesamt2, konservativ2178MikroEUR, Reserve0. Neue Freitexte bleiben lehrerpflichtig. Weiterführende Qualitätstests und physische Geräteabnahme sind separat offen. [Beleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md).
 
