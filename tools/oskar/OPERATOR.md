@@ -1,9 +1,17 @@
 # GC-EXTENDED-QUESTION-TYPES-01 · Oskar auf Staging
 14.12.2026 · interner Auftrag für den bestehenden Betreiber. PR #474 · Basis #456. Release branch_only. Keine Produktionsfreigabe. Kein anderer Chat startet parallel eine Veröffentlichung.
 
-## Einziger aktueller Stand für OSKAR-0b9f576c · 14.12.2026 um 23:13 MEZ
+## Einziger aktueller Stand für OSKAR-0b9f576c · 14.12.2026 um 23:18 MEZ
 
 Martin hat die interne Übergabe an den bisherigen Staging-Betreiber und insgesamt bis zu 3 EUR zusätzlich für diese eine Auslieferung, den Rückweg und einen fiktiven KI-Test bestätigt. Die Zentrale koordiniert denselben Vorgang. Nur der bestehende Betreiber prüft und veröffentlicht auf gradecrew-staging-2026 in europe-west1. Keine zweite Ausführung, kein Nachtbetrieb, keine Produktion. Diese Fassung ersetzt alle älteren Versionsangaben. Versandversuche aus dem Fachchat endeten mit -32000 ohne Zustellbeleg. Ihre Wirkung ist ungeklärt.
+
+**Letzter Abgleich um 23:18 MEZ.** Die beiden Oskar-Pfade liegen laut Staging-Karte von 23:16 MEZ noch in ihrer vorherigen Fassung vor. Nach der Paketbasis 95e68de7 hat sich ausschließlich die Arbeitsblattvorschau geändert. Für 1fbc8e6b3aaf049e ist die Bedingung für den selektiven Abgleich erfüllt. Die neuere Vorschau bleibt auch beim Rückweg erhalten. Die aktuelle Karte direkt vor der Auslieferung als LIVE_MAP lesen und mit dem folgenden rein lesenden Aufruf gegen die Paketbasis prüfen.
+
+```sh
+node tools/oskar/hosting-plan.cjs "$TGT/95e68de7" "$SITE/hosting/after.json" "$LIVE_MAP"
+```
+
+Bei already_present nur die Dienste und den vorhandenen Lauf prüfen. Bei previous zuerst die Versions-, Kosten- und Freigabenachweise unten prüfen. Teilstände und Überschneidungen sperren den automatischen Vergleich. Die beim Vergleich ausgegebene Version muss beim Ausführen noch aktiv sein. Die bedingten Ersetzungen sind je Pfad an die jeweilige Quellprüfsumme gebunden.
 
 ### Vorgehen
 
@@ -41,7 +49,7 @@ node tools/oskar/hosting-overlay.cjs "$OUT/guarded" "$CURRENT" "$SITE" "$OUT/rea
 node tools/oskar/staging-check.cjs "$OUT/ready" "$REV"
 ```
 
-Der letzte Befehl liest öffentliche Webdateien und prüft je Dienst eine frische Datei mit dem Suffix -verified.json unter REV. Ohne Betreiberkonto bleibt der Anbieterbeleg ungeprüft. Verzeichnis und Prüfsumme sind kein Release-Nachweis. Lokale Prüfung mit `node --test tools/oskar/*.test.cjs` ergab 47/47 mit COMPOSITION im finalen Verzeichnis, SERVICE im entpackten Labor, CREW und RELEASE bei den Quellen von #475, der bestehenden WORKSPACE_HTML, STAGE, ROOT und den obigen Umgebungswerten. Zusätzlich 360/360 Tests der Aufgabenerstellung je vor und nach dem Einbau mit identischen Ergänzungen im Testkontext. Die OpenAI-Anfrage wurde vor dem Versand im Test abgefangen. Ein tatsächlicher API-Beleg und Geräteabnahmen stehen aus.
+Der letzte Befehl liest öffentliche Webdateien und prüft je Dienst eine frische Datei mit dem Suffix -verified.json unter REV. Ohne Betreiberkonto bleibt der Anbieterbeleg ungeprüft. Verzeichnis und Prüfsumme sind kein Release-Nachweis. Lokale Prüfung mit `node --test tools/oskar/*.test.cjs` ergab 48/48 mit COMPOSITION im finalen Verzeichnis, SERVICE im entpackten Labor, CREW und RELEASE bei den Quellen von #475, der bestehenden WORKSPACE_HTML, STAGE, ROOT und den obigen Umgebungswerten. Zusätzlich 360/360 Tests der Aufgabenerstellung je vor und nach dem Einbau mit identischen Ergänzungen im Testkontext. Die OpenAI-Anfrage wurde vor dem Versand im Test abgefangen. Ein tatsächlicher API-Beleg und Geräteabnahmen stehen aus.
 
 ## Archiv vom 14.12. um 23:04 MEZ · frühere Zusammenstellung
 

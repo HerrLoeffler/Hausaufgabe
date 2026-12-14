@@ -441,3 +441,32 @@ integration('Normal build and the two-asset update contain the same protected ad
   }
   assert.equal(sha(fs.readFileSync((process.env.SITE||process.env.CURRENT)+'/hosting/after.json')),plan.hostingInput);
 });
+integration('A later worksheet change survives Oskar installation and rollback. Mixed releases stop.',()=>{
+  const {compare}=require('./hosting-plan.cjs');
+  const dir=process.env.COMPOSITION;
+  const baseline=fs.readFileSync(process.env.SITE+'/hosting/after.json');
+  const current=JSON.parse(baseline);
+  current.files['/worksheet-preview.mjs']='a'.repeat(64);
+  const status=()=>compare({dir,baseline,current:JSON.stringify(current)});
+  const before=status();
+  assert.deepEqual(before.preserved,['/worksheet-preview.mjs']);
+  assert.equal(before.unrelated,857);
+  assert.equal(before.execute,false);
+  assert.equal(before.modelCalls,0);
+  const updates=Object.keys(before.patch);
+  assert.deepEqual(updates,['/lab-entry.mjs','/remy-labor/pilot.mjs']);
+  current.files[updates[0]]=before.patch[updates[0]].replace;
+  assert.throws(status,/Incomplete release/);
+  current.files[updates[1]]=before.patch[updates[1]].replace;
+  assert.deepEqual(status().patch,{});
+  for(const key of updates){
+    assert.equal(current.files[key],before.rollback[key].expected);
+    current.files[key]=before.rollback[key].replace;
+  }
+  assert.deepEqual(status().patch,before.patch);
+  assert.equal(current.files['/worksheet-preview.mjs'],'a'.repeat(64));
+  current.files['/app.js']='a'.repeat(64);
+  assert.throws(status,/Reconcile \/app/);
+  current.name='projects/production/sites/production/versions/123456780000abcd';
+  assert.throws(status,/Wrong hosting/);
+});
