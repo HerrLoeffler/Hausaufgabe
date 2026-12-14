@@ -224,6 +224,24 @@ export function track(reference,box){
       if(checked<1000||different>Math.max(14,ink*.33))continue;
       pose=m;misses=0;return {m,chosen};
     }
+    // A one-line last page cannot span enough landmarks to estimate a
+    // free affine transform. Use the four detected edges only if the
+    // high-pass writing pattern independently confirms the same sheet.
+    if(overview){
+      const m=attempts[0];
+      if(Math.abs(m[0]-m[3])<.055&&m[0]>.78&&m[0]<1.24){
+        let aa=0,bb=0,ab=0,n=0;
+        for(let y=t+9;y<b-9;y++)for(let x=l+9;x<r-9;x++){
+          const u=m[0]*x+m[4],v=m[3]*y+m[5];
+          const k=y*frame.width+x,src=reference.values;
+          const p=Math.max(0,Math.max(src[k-4],src[k+4],src[k-frame.width*4],src[k+frame.width*4])-src[k]-9);
+          const q=Math.max(0,Math.max(sample(frame,u-4,v),sample(frame,u+4,v),sample(frame,u,v-4),sample(frame,u,v+4))-sample(frame,u,v)-9);
+          if(!p&&!q)continue;
+          n++;aa+=p*p;bb+=q*q;ab+=p*q;
+        }
+        if(n>45&&ab/Math.sqrt(aa*bb)>.88){pose=m;misses=0;return {m,chosen:[]};}
+      }
+    }
     if(++misses>=4)pose=identity;
   };
 }
@@ -235,7 +253,7 @@ export function region(box,i){
 // never count as focus. Flat paper is only accepted alongside sharp writing.
 export function quality(im,rect){
   const [x,y,w,h]=rect,src=im.values,s=im.width;
-  let n=0,sum=0,dark=0,clipped=0,soft=0,strong=0,features=0,contrast=0,peak=0,edge=0;
+  let n=0,sum=0,dark=0,clipped=0,soft=0,strong=0,features=0,contrast=0,peak=0,edge=0,across=0,down=0;
   const stopX=Math.floor(x+w)-3,stopY=Math.floor(y+h)-3;
   for(let j=Math.ceil(y)+3;j<stopY;j+=2)for(let i=Math.ceil(x)+3;i<stopX;i+=2){
     const k=j*s+i,v=src[k];sum+=v;n++;
@@ -244,7 +262,7 @@ export function quality(im,rect){
     const dx=Math.abs(src[k+2]-src[k-2]),dy=Math.abs(src[k+2*s]-src[k-2*s]);
     const d=dx>dy?1:s,wide=Math.max(dx,dy);
     if(wide<14)continue;
-    features++;contrast+=wide;
+    features++;contrast+=wide;if(dx>dy)across++;else down++;
     const sharp=Math.max(Math.abs(src[k]-src[k-d]),Math.abs(src[k+d]-src[k]),Math.abs(src[k+2*d]-src[k+d]),Math.abs(src[k-d]-src[k-2*d]));
     edge+=Math.min(wide,sharp);
     if(sharp>peak)peak=sharp;
@@ -258,7 +276,7 @@ export function quality(im,rect){
   const focused=!flat&&score>=.37&&soft<features*.45&&peak>19&&contrast/features>20;
   // Include normalized edge steepness even when the binary focus test saturates.
   const detail=flat?0:score*.55+edge/contrast*.45;
-  return {flat,light,focused,shaded,glare,score,detail,features,clipped:clipped/n};
+  return {flat,light,focused,shaded,glare,score,detail,features,axes:Math.min(across,down),clipped:clipped/n};
 }
 
 
@@ -295,7 +313,7 @@ function align(ref,next,[x,y,w,h]){
     aa+=u*u;bb+=v*v;ab+=u*v;sa+=u;sb+=v;n++;
   }
   const normalized=(ab-sa*sb/n)/Math.sqrt((aa-sa*sa/n)*(bb-sb*sb/n));
-  if(!(normalized>(min>45?.90:.81)))return;
+  if(!(normalized>(min>45 ? .90 : .81)))return;
   return [dx,dy];
 }
 function sameStrokes(ref,other,[x,y,w,h],[dx,dy]){
@@ -345,7 +363,7 @@ export function collect(photo,video,refFrame,box,{continuous=false}={}){
     const finder=saved?track(refFrame,box):locate;
     const solution=first?{m:identity}:finder(frame,overview,!!saved||tries%6===2);
     if(!solution&&saved)return;
-    if(solution)tries=0;else tries++;
+    if(!saved)tries=solution?0:tries+1;
     if(!solution){previousPose=null;observations.fill(0);return {good,hint:'Zeig wieder das ganze Blatt. Halte es gerade.'};}
     const {m}=solution;
     const drift=first||saved?0:!previousPose?Infinity:Math.max(...[[l,t],[l,b],[r,t],[r,b]].map(([x,y])=>{
