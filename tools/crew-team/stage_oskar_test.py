@@ -52,8 +52,9 @@ class OskarRelease(unittest.TestCase):
                 self.assertIn(b'crew.admitLab',after['tools/remy-mehrfeld30/training/studio-service.cjs'])
                 self.assertIn(b'Teilantwort',after['tools/remy-mehrfeld30/training/studio.html'])
                 self.assertNotIn('tools/crew-team/test-support.cjs',after)
-        self.assertEqual(m['trial']['model'],'gpt-6.2-sol')
-        self.assertEqual(len(m['trial']['scope']),64)
+        self.assertEqual(m['trial']['model'],'gpt-6.3-astra')
+        self.assertEqual(m['trial']['scope'],'b482fe90fe1345328d0c77c984cb5d9710e6a250d316cc1d3d67b7f4dd73f35a')
+        self.assertEqual(m['binding'],'c1239df1f6810e28c4fa3554f08fc8410557256ec5b8244c13ca656713bbc6e8')
         self.assertNotIn('actorHash',str(m))
         self.assertNotIn('privateKey',str(m))
     def test_wrong_input_never_writes_a_candidate(self):

@@ -26,13 +26,13 @@ test('Oskar converts a verified response back to the existing structured format 
  const a=await labResult(approve(x.params),{db:x.db,client:x.params.client});
  assert.equal(a.output_text,'{"ideas":[]}');
  assert.equal(a.team.delegated,true);
- assert.equal(a.costMicros,3600);assert.equal(x.calls.length,1);
+ assert.equal(a.costMicros,14400);assert.equal(x.calls.length,1);
 });
 test('Oskar received malformed content is billed and rejected, unknown status stays unknown',async()=>{
  for(const bad of [{output:[]},{usage:null}]){
   const x=fixture({respond:()=>({...answer(),...bad})});
   const result=await labResult(approve(x.params),{db:x.db,client:x.params.client});
-  if(bad.output)assert.equal(result.costMicros,3600);else assert.equal(result,null);
+  if(bad.output)assert.equal(result.costMicros,14400);else assert.equal(result,null);
   assert.ok(!result?.output_text);
  }
 });

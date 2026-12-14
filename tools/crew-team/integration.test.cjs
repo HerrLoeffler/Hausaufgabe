@@ -38,7 +38,7 @@ integration('Oskar uses manual studio admission, no blind judge reuse, stores on
  enable(t,spec);
  let calls=0;
  const client={responses:{create:async(body,opts)=>{
-  calls++;assert.equal(rows.get(c).reserved,300000);assert.equal(opts.maxRetries,0);
+  calls++;assert.equal(rows.get(c).reserved,480000);assert.equal(opts.maxRetries,0);
   assert.deepEqual(body,spec.body);
   return answer(true,{ideas:G.discovery.examples().plans.map(({note,...p})=>p),neu:'Tonspuren auf einer Zeitleiste anordnen.'});
  }}};
@@ -54,9 +54,9 @@ integration('Oskar uses manual studio admission, no blind judge reuse, stores on
  }
  assert.equal(JSON.stringify(a).includes('resp_test'),false);
  await invoke(data);assert.equal(calls,1);
- assert.equal(rows.get(c).starts,1);assert.equal(rows.get(c).spent,3600);assert.equal(rows.get(c).reserved,0);
+ assert.equal(rows.get(c).starts,1);assert.equal(rows.get(c).spent,14400);assert.equal(rows.get(c).reserved,0);
  assert.equal(operations().length,1);
- assert.equal(operations()[0].actualMicros,3600);
+ assert.equal(operations()[0].actualMicros,14400);
  assert.equal(JSON.stringify(a).includes('interne Prüfung'),false);
 });
 integration('worker and whole-test hooks are scoped to first draft and revision, all later validators intact',()=>{
@@ -88,7 +88,7 @@ function createEnv(){
    reviewDraft:async()=>{env.reviews=(env.reviews||0)+1;return {data:{issues:[]},usage:{input_tokens:10,output_tokens:5,total_tokens:15}}},
    getOpenAI:()=>({responses:{create:async(body,opts)=>{
      calls.push({body,opts});
-     if(body.multi_agent)return answer(true,env.reply);
+     if(body.multi_agent)return answer(true,env.reply,body.model);
      return {...answer(false,env.reply),model:body.model,output_text:JSON.stringify(env.reply)};
    }}})
  };
@@ -215,10 +215,98 @@ integration('unconfirmed provider cost still locks the original claim with no re
  const result=await x.run({},{responses:{create:async()=>{attempts++;throw Error('ambiguous')}}});
  assert.match(result.error,/unklar/);await x.run();
  assert.equal(attempts,1);
- assert.equal(x.rows.get(x.c).reserved,300000);
+ assert.equal(x.rows.get(x.c).reserved,480000);
  assert.equal(x.operations().length,1);
  assert.equal(x.operations()[0].costKnown,false);
  assert.equal(x.rows.get(x.c).starts,3);
  assert.equal(x.rows.get(x.c).spent,7900);
+ assert.deepEqual(x.starts(),{calls:0,other:0});
+});
+integration('Mein Fundus distinguishes a confirmed assistant answer from a root-only answer',async t=>{
+ const {JSDOM,VirtualConsole}=require('jsdom');
+ const lib=labDir+'/tools/remy-mehrfeld30/training/';
+ const {handle}=require(lib+'studio-service.cjs');
+ const G=require(lib+'studio-core.cjs');
+ for(const delegated of [true,false]){
+  const x=oskarBudget(t);
+  const api={responses:{create:async()=>{
+   const r=answer(true,{ideas:G.discovery.examples().plans.map(({note,...p})=>p),neu:'Tonspuren auf einer Zeitleiste anordnen.'});
+   if(!delegated)r.output=r.output.filter(o=>o.agent?.agent_name==='/root');
+   return r;
+  }}};
+  const v=await x.run({},api);
+  assert.equal(v.state.oskar.last.receipt.team.finished,Number(delegated));
+  const read=msg=>handle({db:x.db,uid:actor,data:{...msg,action:'trainingStudio'}});
+  const html=(await read({op:'open'})).html;
+  const parent={},errors=[],vc=new VirtualConsole().on('jsdomError',e=>errors.push(e.message));
+  const dom=new JSDOM(html,{url:'about:blank',runScripts:'dangerously',virtualConsole:vc,
+   beforeParse(w){Object.defineProperty(w,'parent',{value:parent})}});
+  const w=dom.window,d=w.document,tick=()=>new Promise(resolve=>setImmediate(resolve));
+  t.after(()=>w.close());
+  const channel={async postMessage({ticket,msg}){
+   try{
+    assert.equal(msg.op,'state');
+    channel.onmessage({data:{ticket,payload:await read(msg)}});
+   }catch(e){errors.push(e.message)}
+  }};
+  w.dispatchEvent(new w.MessageEvent('message',{source:parent,data:'studio-connect-v1',ports:[channel]}));
+  await tick();
+  const tab=[...d.querySelectorAll('#lab button')].find(x=>x.textContent==='Mein Fundus');
+  assert.ok(tab,errors.join(', '));tab.click();await tick();
+  const board=d.querySelector('.osk-board').textContent;
+  assert.ok(board.includes(delegated?'Oskars Team · 1 bestätigte Teilantwort':'Keine bestätigte Teilantwort.'));
+  assert.equal(board.includes('Oskars Team ·'),delegated);
+  assert.doesNotMatch(board,/resp_test|interne Prüfung/);
+  assert.deepEqual(errors,[]);
+  assert.equal(x.operations().length,1);
+ }
+});
+const releaseTest=process.env.CREW_RELEASE_LAB&&root?test:test.skip;
+releaseTest('read-only operator check reuses the active budget and distinguishes an existing or uncertain operation',async t=>{
+ const {inspectOskar}=require('./inspect-oskar.cjs');
+ const x=oskarBudget(t);
+ const db={...x.db,projectId:stage,runTransaction:(fn,opts)=>{
+  assert.deepEqual(opts,{readOnly:true});
+  return x.db.runTransaction(tx=>fn({get:tx.get}));
+ }};
+ const check=()=>inspectOskar({db,uid:actor,labDir});
+ const before=structuredClone(x.rows);
+ assert.deepEqual(await check(),{result:'checks_passed',reservedByCheck:0,run:false});
+ assert.deepEqual(x.rows,before);
+ assert.deepEqual(x.starts(),{calls:0,other:0});
+ await x.run();
+ const saved=structuredClone(x.rows);
+ assert.equal((await check()).result,'already_recorded');
+ assert.deepEqual(x.rows,saved);
+ for(const [k,v] of x.rows)if(k.startsWith('aiRouting/operations/items/'))x.rows.set(k,{...v,costKnown:false});
+ assert.equal((await check()).result,'reconcile');
+ assert.deepEqual(x.starts(),{calls:1,other:0});
+});
+releaseTest('operator check separates technical setup, spent allowance, period limit, and wrong project',async t=>{
+ const {inspectOskar}=require('./inspect-oskar.cjs');
+ const x=oskarBudget(t,(p,a)=>a.budgets.evaluation.dailyMicros=0);
+ const db={...x.db,projectId:stage};
+ const check=async patch=>(await inspectOskar({db,uid:actor,labDir,...patch})).result;
+ assert.equal(await check({db:{}}),'wrong_project');
+ assert.equal(await check({env:{GCLOUD_PROJECT:stage}}),'configuration');
+ assert.equal(await check(),'period_limit');
+ x.rows.set(x.c,{...x.account,spent:310000});
+ assert.equal(await check(),'lab_limit');
+ x.rows.set(x.c,{...x.account,reserved:100});
+ assert.equal(await check(),'reconcile');
+ x.rows.delete(x.c);
+ assert.equal(await check(),'lab_configuration');
+ assert.equal(x.operations().length,0);
+ assert.deepEqual(x.starts(),{calls:0,other:0});
+});
+integration('switching Oskar to Astra cannot give the signed Sol trial a second attempt',async t=>{
+ const x=oskarBudget(t);
+ const old=digest([stage,x.spec.profileId,{...x.spec.body,model:'gpt-6.2-sol'}]);
+ assert.notEqual(old,x.spec.scope);
+ const prior=digest(['crew-v1',actor,x.spec.profileId+'-'+old.slice(0,20),old]);
+ x.rows.set('aiRouting/operations/items/'+digest(prior),{fingerprint:old,state:'reserved'});
+ const before=structuredClone(x.rows);
+ await assert.rejects(x.run(),/OPERATION_ID_CONFLICT/);
+ assert.deepEqual(x.rows,before);
  assert.deepEqual(x.starts(),{calls:0,other:0});
 });

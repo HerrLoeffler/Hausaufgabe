@@ -33,7 +33,7 @@ test('at most one debit across simultaneous deliveries and later restarts',async
  assert.equal(x.calls.length,1);
  await assert.rejects(run(x.params),/ALREADY_CLAIMED/);
  const rec=x.operations()[0];
- assert.equal(rec.actualMicros,3600);assert.equal(rec.costKnown,true);
+ assert.equal(rec.actualMicros,14400);assert.equal(rec.costKnown,true);
  assert.equal(rec.team.delegated,true);
  assert.equal(rec.team.spawns,1);
  assert.equal(JSON.stringify(rec).includes('erfundener'),false);
@@ -45,13 +45,14 @@ test('a budget refusal performs zero calls and no other paid fallback',async()=>
  assert.equal(x.calls.length,0);
 });
 test('unknown charge retained, malformed content charged, no automatic retries, late result ignored',async()=>{
- for(const [respond,known] of [[()=>{throw Error('no reply')},false],[()=>({...answer(),usage:null}),false],[()=>({...answer(),model:'other'}),false],
+ for(const [respond,known] of [[()=>{throw Error('no reply')},false],[()=>({...answer(),usage:null}),false],
+  [()=>({...answer(),usage:{input_tokens:272001,output_tokens:1,total_tokens:272002}}),false],[()=>({...answer(),model:'other'}),false],
   [()=>({...answer(),usage:{input_tokens:30,output_tokens:13,total_tokens:0}}),false],
   [()=>({...answer(),output:[]}),true],[()=>({...answer(),status:'incomplete'}),true],[()=>new Promise(r=>setTimeout(()=>r(answer()),160)),false]]){
    const x=fixture({respond,edit:p=>p.deadlineMs=100});
    await assert.rejects(run(x.params));assert.equal(x.calls.length,1);
    const op=x.operations()[0];assert.equal(op.costKnown,known);
-   assert.equal(op.chargedMicros,known?3600:op.reservedMicros);
+   assert.equal(op.chargedMicros,known?14400:op.reservedMicros);
    assert.notEqual(op.outcome,'accepted');
  }
 });

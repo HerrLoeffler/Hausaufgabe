@@ -1,7 +1,7 @@
 'use strict';
 const {digest}=require('../../ai-gateway/lib/routing-policy.js');
 const stage='gradecrew-staging-2026';
-const model='gpt-6.2-sol';
+const model='gpt-6.2-sol',oskarModel='gpt-6.3-astra';
 const profiles=Object.freeze({
   oskar:Object.freeze([
     'Erfindung und Didaktik. Entwickle verschiedene Kombinationen aus Denkhandlung, Darstellung und Eingabe. Benenne die überprüfbare Leistung.',
@@ -49,7 +49,7 @@ function build(ctx,request,mode='team'){
     ...roles,
     'Gib ausschließlich einen vollständigen Entwurf im vorgegebenen Schema zurück. Bei Konflikten haben fachliche Korrektheit und explizite Vorgaben Vorrang.'
   ].join('\n');
-  const body={model,store:false,service_tier:'default',reasoning:{effort:'low'},
+  const body={model:profile.role==='oskar'?oskarModel:model,store:false,service_tier:'default',reasoning:{effort:'low'},
     max_output_tokens:profile.op==='experiment'?3000:profile.op==='investigate'?3500:profile.role==='oskar'?8000:12000,
     input:[{role:'developer',content:instruction},...input.map(({role,content})=>({role,content:typeof content==='string'?content:content.map(({type,text})=>({type,text}))}))],
     text:{format:{type:fmt.type,name:fmt.name,strict:true,schema:structuredClone(fmt.schema)}},
@@ -60,4 +60,11 @@ function build(ctx,request,mode='team'){
   // Scope includes all input, schema and prompt bytes. Approved synthetic cases cannot be repurposed.
   return {body,bytes,mode,role:profile.role,profileId,scope:digest([stage,profileId,body]),prompt:digest(instruction)};
 }
-module.exports={select,build,profiles,stage,model};
+// Preserve the existing operation key across the pilot model change. The new
+// model still needs its own signed scope. A different fingerprint at the
+// existing key stops before admission, even if a new UI request ID is used.
+function claimId(uid,spec){
+  const scope=spec.role==='oskar'?digest([stage,spec.profileId,{...spec.body,model:'gpt-6.2-sol'}]):spec.scope;
+  return digest(['crew-v1',uid,spec.profileId+'-'+scope.slice(0,20),scope]);
+}
+module.exports={select,build,profiles,stage,model,oskarModel,claimId};

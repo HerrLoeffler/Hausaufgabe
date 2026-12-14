@@ -7,13 +7,16 @@ const {createRoutingStore}=require('../../ai-gateway/lib/routing-store.js');
 const actor='test-teacher';
 function policyFor(spec,edit=()=>{}){
   const {privateKey,publicKey}=generateKeyPairSync('ed25519'),now=Date.now(),expiresAt=now+120000;
+  const astra=spec.body.model==='gpt-6.3-astra';
   const route={id:'reviewed-route',provider:'openai',model:spec.body.model,dataPolicyId:'synthetic-only',scopeDigest:spec.scope,
     validatorVersion:'crew-v1',evidenceId:'local-contract-test',evidenceDigest:digest('technical-test'),qualityEligible:true,enabled:true,
-    expiresAt,forecastMicros:30000,price:{input:2000000,output:10000000,cacheRead:100000,cacheWrite:2500000,id:'test',currency:'USD',expiresAt}};
+    expiresAt,forecastMicros:30000,price:{...(astra?
+      {input:8000000,output:40000000,cacheRead:400000,cacheWrite:10000000}:
+      {input:2000000,output:10000000,cacheRead:100000,cacheWrite:2500000}),id:'test',currency:'USD',expiresAt}};
   const profile={id:spec.profileId+'-'+spec.scope.slice(0,20),job:'crew-'+spec.role,dataPolicyId:'synthetic-only',bucket:'evaluation',modality:'text',
     scopeDigest:spec.scope,promptDigest:spec.prompt,validatorVersion:'crew-v1',maxCalls:1,maxInputBytes:100000,
     maxOutputTokens:spec.body.max_output_tokens,deadlineMs:1000,baselineRouteId:route.id,routes:[route],
-    actorHash:digest(actor),reservationMicros:300000,aggregateUsageVerified:true,limitEvidence:'test-limit'};
+    actorHash:digest(actor),reservationMicros:astra?480000:300000,aggregateUsageVerified:true,limitEvidence:'test-limit'};
   const data={id:'local-test',version:1,issuedAt:now,expiresAt,currency:'USD',profiles:[profile],
     budgets:{evaluation:{dailyMicros:500000,monthlyMicros:500000,dailyCalls:25},production:{dailyMicros:0,monthlyMicros:0,dailyCalls:0}}};
   edit(profile,data);

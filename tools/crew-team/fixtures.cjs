@@ -9,9 +9,9 @@ function source(role='oskar'){
  text:{format:{type:'json_schema',name:{oskar:'gc_discover',emmi:'gradecrew_emmi_whole_test_v1',remy:'testify_test_v2'}[role],strict:true,
  schema:{type:'object',properties:{ideas:{type:'array',items:{type:'string'}}},additionalProperties:false,required:['ideas']}}}};
 }
-function answer(team=true,data={ideas:[]}){
+function answer(team=true,data={ideas:[]},model='gpt-6.3-astra'){
  const final={type:'message',role:'assistant',content:[{type:'output_text',text:JSON.stringify(data)}]};
- return {status:'completed',id:'resp_test',model:'gpt-6.2-sol',service_tier:'default',output_text:'interne Daten',
+ return {status:'completed',id:'resp_test',model,service_tier:'default',output_text:'interne Daten',
  usage:{input_tokens:300,output_tokens:300,total_tokens:600},
  output:team?[{type:'multi_agent_call',call_id:'1',action:'spawn_agent',agent:{agent_name:'/root'}},
  {type:'multi_agent_call_output',agent:{agent_name:'/root'},action:'spawn_agent',call_id:'1',output:[{type:'output_text',text:'{"task_name":"/root/fach"}'}]},

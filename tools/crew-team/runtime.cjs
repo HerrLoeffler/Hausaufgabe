@@ -4,7 +4,7 @@ const {createPublicKey}=require('node:crypto');
 const {readSignedPolicy,digest,chooseRoutes,int,fail,id}=require('../../ai-gateway/lib/routing-policy.js');
 const {priceUsage,reserveForRoute}=require('../../ai-gateway/lib/routing-cost.js');
 const {createRoutingStore}=require('../../ai-gateway/lib/routing-store.js');
-const {build,select,stage}=require('./roles.cjs');
+const {build,select,stage,claimId}=require('./roles.cjs');
 const {send,decode}=require('./responses.cjs');
 
 const issued=new WeakSet();
@@ -29,7 +29,7 @@ function approve({ctx,req,mode='team',uid,policy}){
     !route.price.input||!route.price.output||route.evidenceId==='simulation'||!id(p.limitEvidence)||
     p.aggregateUsageVerified!==true||!int(p.reservationMicros,1)||
     p.reservationMicros<reserveForRoute(route,spec.bytes,p.maxOutputTokens))fail('CREW_UNQUALIFIED');
-  const prepared=freeze({spec,profile:p,route,policy,amount:p.reservationMicros,operationId:digest(['crew-v1',uid,key,spec.scope])});
+  const prepared=freeze({spec,profile:p,route,policy,amount:p.reservationMicros,operationId:claimId(uid,spec)});
   issued.add(prepared);
   return prepared;
 }
@@ -44,7 +44,7 @@ function costOf(spec,route,r){
   const u=r?.usage;
   if(r?.model!==spec.body.model||r?.service_tier!=='default'||!int(u?.input_tokens,1)||!int(u.output_tokens)||
       !int(u.total_tokens,1)||u.total_tokens!==u.input_tokens+u.output_tokens||
-      (u.input_tokens_details?.cache_write_tokens??0)!==0)return null;
+      u.input_tokens>272000||(u.input_tokens_details?.cache_write_tokens??0)!==0)return null;
   return priceUsage('openai',u,route.price);
 }
 function reservation({spec,operationId,profile,policy,amount},now){

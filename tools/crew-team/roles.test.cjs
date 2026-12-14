@@ -21,7 +21,7 @@ test('keeps strict schema and messages, strips unrelated settings, buckets 6 per
   assert.deepEqual(orig,copy);
   assert.deepEqual(a.body.text,orig.text);
   assert.equal(a.body.store,false);
-  assert.equal(a.body.model,'gpt-6.2-sol');
+  assert.equal(a.body.model,'gpt-6.3-astra');
   assert.equal(a.body.multi_agent.max_concurrent_subagents,3);
   assert.equal(a.body.input.at(-1).content,b.body.input.at(-1).content);
   assert.equal(a.body.max_output_tokens,b.body.max_output_tokens);

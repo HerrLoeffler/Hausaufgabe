@@ -59,7 +59,7 @@ test('one trial per explicit request through real router, unknown results never 
   const x=fixture({context:ctx,req,mode,respond:()=>answer(mode==='team',example(1))});
   x.params.env={GCLOUD_PROJECT:ctx.project};
   const result=await trial(id,mode,x.params);
-  assert.equal(result.state,'received');assert.equal(result.costMicros,3600);
+  assert.equal(result.state,'received');assert.equal(result.costMicros,14400);
   assert.equal(result.delegated,mode==='team');
   await assert.rejects(trial(id,mode,x.params));assert.equal(x.calls.length,1);
  }
@@ -70,7 +70,9 @@ test('all 24 controlled requests use the shared ledger once, carry comparable te
  const db=database(),store=createRoutingStore(db.db),rows=[];
  for(const c of cases)for(const mode of ['single','team']){
   const {ctx,req}=prepare(c.id,mode);
-  const x=fixture({context:ctx,req,mode,respond:()=>answer(mode==='team',example(rows.length))});
+  // Synthetic, in-memory comparison only. Model 24 receipts plus the peak single hold.
+  const x=fixture({context:ctx,req,mode,respond:()=>answer(mode==='team',example(rows.length)),
+   edit:(_,p)=>{const cap=23*14400+480000;p.budgets.evaluation.dailyMicros=cap;p.budgets.evaluation.monthlyMicros=cap}});
   const params={...x.params,store,env:{GCLOUD_PROJECT:ctx.project}};
   await assert.rejects(trial(c.id,mode,{...params,env:{GCLOUD_PROJECT:'hausaufgabe-40294'}}),/STAGE/);
   const r=await trial(c.id,mode,params);
@@ -82,8 +84,8 @@ test('all 24 controlled requests use the shared ledger once, carry comparable te
  assert.equal(db.operations().length,24);
  const pack=blind(rows,key),marks=pack.map(score),summary=report(rows,marks,key);
  assert.equal(summary.completedPairs,12);
- assert.equal(summary.team.costPerAcceptedMicros,3600);
- assert.equal(summary.single.knownCostMicros,43200);
+ assert.equal(summary.team.costPerAcceptedMicros,14400);
+ assert.equal(summary.single.knownCostMicros,12*14400);
  for(const p of pack)assert.deepEqual(Object.keys(p).sort(),['data','holdout','id','material','revision','subject']);
  rows[1].terms='1'.repeat(64);
  assert.throws(()=>blind(rows,key),/TERMS/);
