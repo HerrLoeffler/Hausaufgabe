@@ -702,6 +702,9 @@ Domainabhängigkeitgradecrew.de: keineNativeURLumstellungausunverifiziertemKaufh
 
 ## GC-EXTENDED-QUESTION-TYPES-01 — gemeinsamer Aufgabenfundus, 22.10.2026
 
+- 14.12.2026 · [Fächerübergreifende Entwurfsserie](workstreams/modellstudio-20261214.md) im privaten Stand b3adf74, branch_only. 53 lokale Prüfungen, Zehnerauswahl in Chrome geprüft. Betreiberempfang ungeklärt. Vor Staging laufende Vorgänge abgleichen. Reale KI, Klassenweg und physisches iPad offen.
+
+
 14.12.2026 · Würfelbau im Kreativauftrag, branch_only. Vor dem Verbindungsabbruch Teilcommit b816a73 und danach 28 lokale Tests am Arbeitsstand. Letzter Schreibversuch unbestätigt. Zuerst privaten Arbeitsbaum und Zugriff wieder prüfen, UI und Modellvergleich erneut verifizieren, Änderungen sichern, dann genau einen passenden Kandidaten mit dem bisherigen Betreiber koordinieren. Kein neuer Deploybeleg.
 
 14.12.2026 · Kreativauftrag im vorhandenen Aufgabenlabor, privater Kandidat d24108f, branch_only. Rollen, Editorübernahme, Vorschau und Rückfluss lokal geprüft. Unabhängige Prüfung und Empfang durch Betreiber, Staging, echte synthetische Modellserie und Geräteprüfung offen. Übergabe in workstreams/modellstudio-20261214.md.

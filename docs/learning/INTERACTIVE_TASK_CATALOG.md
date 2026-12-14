@@ -78,3 +78,9 @@ Lernziel, Schüleransicht und Lösung getrennt halten. Für die Zweitprüfung nu
 ### Geometrie · Umbau und Transfer
 
 Bei einem zusätzlichen Würfel auf einem vorhandenen Stapel ersetzt die neue Oberseite eine bisher offene Fläche. Seitliche Kontakte verändern die Bilanz. Lernende können eine Behauptung anhand eines Gegenbeispiels prüfen und anschließend einen Ort mit minimalem oder maximalem Anstrich suchen. Alle gleichwertigen Orte anerkennen. Plan, Standort und Maße separat prüfen. Die beste bisherige Fassung behalten, wenn ein neuer Vorschlag nur Zahlen oder Titel verändert. Lokaler Versuch im Kreativauftrag, keine Freigabe.
+
+### Fachübergreifender Methodenwechsel · GC-EXTENDED-QUESTION-TYPES-01 · 14.12.2026
+
+Ein Lernziel mit drei Prüfweisen untersuchen. Erst selbst lösen, dann einen fremden Vorschlag bestätigen oder korrigieren, schließlich zwei Fälle vergleichen. In der Quellenarbeit einen Widerspruch rekonstruieren, im Rhythmus überlagerte Muster vergleichen und in einer Planungsentscheidung bei geänderten Prioritäten die Wahl prüfen. Die digitale Oberfläche muss alle nötigen Angaben auch nach einem Wechsel liefern. Eine Zahl oder Geschichte auszutauschen reicht als neue Denkhandlung nicht aus. Kritische Befunde aus dem Test müssen auch ein zuvor angenommenes Vorbild zurücknehmen können.
+
+[Privater Prototyp und Nachweis](../../workstreams/modellstudio-20261214.md) · 53 lokale Prüfungen und Bedienprobe mit zehn Beispielen in Chrome. Die technischen Prüfungen belegen keine Lernwirkung. Cloud- und Klassenabnahme stehen aus.
