@@ -22,6 +22,13 @@ function setup(mode){
  win.HTMLDialogElement.prototype.showModal=function(){this.open=true};
  Object.defineProperties(win.HTMLVideoElement.prototype,{videoWidth:{get:()=>1536},videoHeight:{get:()=>2048},readyState:{get:()=>4},currentTime:{get:()=>performance.now()/1000}});
  let stream,stops=0,opens=0;
+ if(mode==='vfc'){
+   let n=0;
+   win.HTMLVideoElement.prototype.requestVideoFrameCallback=fn=>setTimeout(()=>{
+     fn(performance.now(),{mediaTime:++n/24});
+   },40);
+   win.HTMLVideoElement.prototype.cancelVideoFrameCallback=id=>clearTimeout(id);
+ }
  win.HTMLVideoElement.prototype.play=async function(){assert.equal(this.srcObject,stream);assert.ok(this.playsInline&&this.muted);};
  navigator.mediaDevices={getUserMedia:async()=>{
    opens++;if(mode==='deny')throw Error('refused');
@@ -103,8 +110,9 @@ for(const mode of ['pilot','delayed','cancel','deny','manual','wrong','error']){
   await wait(()=>f.opens()===1);
   if(mode==='deny'){await ready();assert.ok(host.textContent.includes('Seite fotografieren'));assert.equal(document.querySelector('dialog'),null);return;}
   if(mode==='cancel'){await click('Abbrechen');await ready();assert.equal(f.stops(),1);assert.deepEqual(calls,['list']);return;}
-  await wait(()=>btn('Noch mal'));assert.equal(f.stops(),1);
-  assert.match(document.querySelector('dialog span').textContent,/100 % gescannt|[2-9] Bilder kombiniert/);
+  await click('Fertig');await wait(()=>btn('Noch mal'));assert.equal(f.stops(),1);
+  assert.equal(document.querySelector('dialog span').textContent,'Vorschau');
+  assert.match(document.querySelector('[data-scan-stats]').textContent,/[2-9] im Ergebnis/);
   assert.deepEqual(calls,['list']);
   await click(mode==='manual'?'Seite speichern':'Speichern und lesen lassen');await ready();
   if(['wrong','manual'].includes(mode)){assert.ok(!calls.includes('recognize'));return;}
@@ -168,9 +176,10 @@ for(const mode of ['split','close']){
     await new Promise(resolve=>setTimeout(resolve,480));
     f.expose('bottom');
   }
+  await wait(()=>label()==='100 % gescannt');
   await f.click('Fertig');
   await wait(()=>f.btn('Speichern und lesen lassen'));
-  assert.match(label(),/Bilder kombiniert/);
+  assert.match(document.querySelector('[data-scan-stats]').textContent,/[2-9] im Ergebnis/);
   assert.deepEqual(f.calls,['list']);
   await f.click('Speichern und lesen lassen');await f.ready();
   const jpeg=await loadImage(f.img()),c=createCanvas(jpeg.width,jpeg.height),g=c.getContext('2d');
@@ -182,3 +191,39 @@ for(const mode of ['split','close']){
   }
  });
 }
+
+test('frame callbacks stay live beyond 100%, permit preview/resume and end only on request',async t=>{
+  const f=setup('vfc');t.after(f.close);
+  const stats=()=>document.querySelector('[data-scan-stats]').textContent;
+  const measured=()=>Number(stats().match(/(\d+) geprüft/)?.[1]);
+  await f.click('Aufsatz live scannen');
+  await wait(()=>f.btn('Fertig'));
+  const early=measured();
+  await new Promise(resolve=>setTimeout(resolve,3550));
+  assert.equal(f.stops(),0);assert.ok(measured()>early+10);
+  assert.equal(document.querySelector('progress').value,15645);
+  assert.deepEqual(f.calls,['list']);
+  await f.click('Fertig');
+  assert.equal(f.stops(),1);
+  const paused=measured();
+  await f.click('Weiter scannen');
+  await wait(()=>measured()>paused);
+  assert.equal(f.opens(),2);
+  assert.equal(document.querySelector('progress').value,15645);
+  await f.click('Abbrechen');await f.ready();
+  assert.equal(f.stops(),2);assert.deepEqual(f.calls,['list']);
+});
+test('late strokes improve incomplete preview after resume without losing the first half',async t=>{
+  const f=setup('split');t.after(f.close);
+  await f.click('Aufsatz live scannen');await f.click('Fertig');
+  assert.ok(f.btn('Weiter scannen'));
+  const count=document.querySelector('progress').value;
+  assert.ok(count>0&&count<15645);
+  f.expose('top');
+  await f.click('Weiter scannen');
+  await wait(()=>document.querySelector('progress').value===15645);
+  await f.click('Fertig');
+  assert.match(document.querySelector('[data-scan-stats]').textContent,/[2-9] im Ergebnis/);
+  assert.deepEqual(f.calls,['list']);
+  await f.click('Abbrechen');await f.ready();
+});
