@@ -25,6 +25,15 @@
   ],
   "workstreams": [
     {
+      "id": "oskar-kreativlabor-20261214",
+      "title": "GC-EXTENDED-QUESTION-TYPES-01 · Oskars Kreativlabor mit Remy",
+      "primaryBranch": "feature/oskar-kreativlabor-20261214",
+      "integrationTarget": "feature/remy-live-review-20261202",
+      "state": "blocked",
+      "handoff": "workstreams/oskar-20261214.md",
+      "relatedBranches": []
+    },
+    {
       "id": "gc-pilot-funding-20261028",
       "title": "GC-PILOT-FUNDING-20261028: Pilotschulen und öffentliche Finanzierung (Recherche)",
       "primaryBranch": "docs/gc-pilot-funding-20261028",

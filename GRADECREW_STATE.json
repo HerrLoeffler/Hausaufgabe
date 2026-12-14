@@ -1983,6 +1983,21 @@
   },
   "workstreams": [
     {
+      "id": "oskar-kreativlabor-20261214",
+      "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
+      "branch": "feature/oskar-kreativlabor-20261214",
+      "stage": "branch_only",
+      "owner": "Oskars Kreativlabor",
+      "handoff": "workstreams/oskar-20261214.md",
+      "integration_target": "feature/remy-live-review-20261202",
+      "observed_head": "0f879f9d6da2bd9550decd6b3aea44f71b46aca5",
+      "pull_request": 474,
+      "verification_scope": "Lokaler Aufbau mit ersetzten Diensten. 53 Studio- und 11 Labortests, Worker-Vergleich laut Übergabe. Kein echter API-Beleg.",
+      "staging": "operator_receipt_unconfirmed",
+      "user_test": "not_performed",
+      "next_action": "Eingang des einzelnen Auftrags OSKAR-0b9f576c und aktuelle Revisionen beim bestehenden Betreiber abgleichen. Nur einmal gemeinsam abnehmen. Kein Nachtbetrieb oder Production."
+    },
+    {
       "id": "launch-controls-20261010",
       "task_id": "GC-LAUNCH-CONTROLS-01",
       "branch": "docs/gc-launch-controls-integration-20261010",
