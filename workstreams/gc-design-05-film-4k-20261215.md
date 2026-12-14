@@ -16,3 +16,11 @@ Erkenntnisse aus [Crystal Palace](https://github.com/tamoghnakabi-wq/crystal-pal
 ## Fortsetzung
 
 Vor erneutem Rendern aktive Prozesse und die neue Filmdatei prüfen. Als nächsten Schritt die fertige Datei vollständig dekodieren und die Ergebnisse im lokalen Medienpaket sichern. Das Vorhandensein der älteren Ausgabe belegt keine neue Blender-Ausgabe.
+
+## Fortsetzung am 14.12.2026 um 23:33 UTC
+
+Die Zuständigkeit bleibt beim Fachchat für den 4K-Film. Geprüft wurden [007adbbb](https://github.com/HerrLoeffler/Hausaufgabe/commit/007adbbb169090b6a21b69f4f9ab629ec84a38bc), der [projektweite Entwicklungsstatus](https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/49417529832) und die aktuelle Branch- und PR-Liste. Der Filmstand lag einen Commit vor und keinen hinter main. Es gab keinen PR und keinen CI-Lauf für den Film. Beide lokal vorgemerkten Dateien entsprachen dem Remote-Stand. Bei der Übernahme lagen bis 23:33 UTC keine weiteren Schreibänderungen daran vor.
+
+Der Mac-Absturzbericht vom 15.12. um 00:23:46 Uhr Ortszeit zeigt in Blender 5.2.2 den Aufruf von `supports_barycentric_whitelist` aus `MTLBackend::metal_is_supported` während `WM_init`. Das Python-Skript war noch nicht gestartet. Änderungen an der Szene oder der späteren Rendergerätewahl greifen in diesem Stadium zu spät. Die bereits gestartete Blender-App antwortet auf die Versionsabfrage. Ein aktiver Renderauftrag lässt sich daran allein nicht erkennen. Die Prozess- und Chatliste waren hier nicht zugänglich.
+
+Nächster Schritt im Fachchat ist die Prüfung einer separaten Filmszene über die laufende App. Der frühere CLI-Start wird nicht unverändert wiederholt. Dokumentation bleibt auf `branch_only`. Produkt- und Releaseprüfungen sind für diese isolierte Mediendokumentation nicht einschlägig. Bei späterer Einbindung in die Website sind Medienrechte und Bedienbarkeit erneut zu prüfen.
