@@ -174,6 +174,7 @@ export function scanPage({number,previous,signal}){
         const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920}},audio:false});
         if(token!==serial){media.getTracks().forEach(t=>t.stop());return;}
         stream=media;track=media.getVideoTracks()[0];track.onended=fail;
+        video.srcObject=media;
         watch=setTimeout(fail,12000);
         await video.play();
         if(token!==serial)return;
