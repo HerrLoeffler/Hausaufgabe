@@ -3,8 +3,8 @@ import base64,gzip,hashlib,json,pathlib,re,subprocess,sys,time,urllib.request,ur
 project='gradecrew-staging-2026'
 site='projects/'+project+'/sites/'+project
 channel=site+'/channels/live'
-base=site+'/versions/a67e2e98e497d07e'
-release=channel+'/releases/1797263035104000'
+base=site+'/versions/53b66029d0ac8050'
+release=channel+'/releases/1797266559544000'
 api='https://firebasehosting.googleapis.com/v1beta1/'
 pinned={'/scan/scan-ui.mjs':'9c0e08170543b434b471a800b4a5e8b1667bf11033cab1d4ba66fe87771a1e33',
         '/scan/essay-camera.mjs':'d3e693dfa9c686c8ead928cc7e65003ae924699eb31b6849d9cd05077fc892c8'}
@@ -65,7 +65,7 @@ def guard(extra=None):
         for row in d['versions']:
             v=qualified(row['name'])
             seen|=v==base
-            if row['status']=='CREATED' or row['createTime']>'2026-12-14T15:43:55.104Z':
+            if row['status']=='CREATED' or row['createTime']>'2026-12-14T16:42:39.544Z':
                 if row['status']=='FINALIZED' and (v.split('/')[-1],row['createTime']) in reviewed_previews:continue
                 print('version audit',v.split('/')[-1],row['status'],row['createTime'])
                 check(v==extra or (row['status']=='CREATED' and (v.split('/')[-1],row['createTime']) in
@@ -92,7 +92,7 @@ def run(mode):
     def record(name,value):
         with (folder/name).open('x') as out:json.dump(value,out)
     old=inventory(base,'FINALIZED')
-    check(len(old)==819 and digest(old)=='4542bce1f1ee0b6cc06a33b3856995234643fa394a836a92e4624509d87d94cf','base mismatch')
+    check(len(old)==819 and digest(old)=='b35050a71b74feb6122eb225bacccf9be86b273daf5d274440ffaba00bcea9ba','base mismatch')
     target={**old,**{k:sha(b) for k,b in files.items()}}
     check(len(target)==820 and sum(old.get(k)!=v for k,v in target.items())==2,'unexpected diff')
     if mode in ['check','prepare']:
