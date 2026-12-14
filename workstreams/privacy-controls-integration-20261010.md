@@ -29,3 +29,12 @@ PR186@70f420498c26f26ad2920bc061cce78d9b0f75a2 entfernt Chat-Memoryeditor, Ziel 
 Aktuelle Stufe: **branch_only**, Admincheck vorhanden, FullCombinedCI fehlt. Registry/STATE ordnen den Workstream zu, keine Freigabe daraus ableiten.
 
 Genau nächster Schritt: Zentrale erhält diese begrenzte Gatevorlage und entscheidet/beauftragt den echten nächsten Integrationslauf; bis dahin keine Runtimeänderung, keinen Test-/Scan-/Deploy-Retry oder neue bezahlte Runde starten.
+
+## 14.12.2026 · GC-LAUNCH-CONTROLS-01-PRIVACY · Schulbetrieb
+
+Fachchat Datenschutz „mache gradecrew DSGVO“, Link unbekannt, aktiv ab 16:36 UTC. Folgeauftrag unabhängig von der weiterhin offenen Coco-Kontoverwaltung #191. Requested/actual Modell und Aufwand unbekannt, kein Wechsel, keine bezahlten Aufrufe, Reserven/Versuche unverändert.
+
+- main 4e09043c, Projektregeln und Release-Train geprüft. git fetch --all --prune lokal DNS-Fehler, Development Status mit lokalen Refs, GitHub-API für main, Ziele, PRs und Dateilisten ergänzt. 36 potenzielle parallele Überschneidungen im lokalen Stand, Teilcheckout kann fehlende Pfade melden. #191 bb1c6bee +2/-119 gegenüber Web 5e45e9df, offen, konfligiert, keine Übernahme. #366 dokumentiert Schulprüfung. #468, #466 und #470 haben getrennte KI-/OCR-/Kamerapfade. #462 und #466 ebenfalls TODO-Änderungen in getrennten PRs.
+- Basis für diese Functions: #438 e82f8a3c23c316cede1149f34721badd7a1b1132 (+20/-0 zu 12b38768), Stage-Beleg in docs/evidence/wilma-all-types-20261202/REPORT.md und PR, abweichender Livebeleg 6c094856. Eigener Folgebranch feat/gc-school-privacy-20261214 auf #438, Koordination docs/gc-privacy-school-20261214 auf main. Überschneidung Wilma bewusst auf dem bestehenden Head, kein Umschreiben des Quell-PR. Keine Aussage über private neuere Builds.
+- Ziel: standardmäßig keine externe KI/optionale Crew-Statistik und keine lernende Übernahme von Bewertungen im Functions-Schulprofil, manuelle Entscheidungen erhalten. Scope functions/{index,main,wilma-review-callables}.js, lib, Tests, zugehörige Datenschutzunterlagen. Keine Änderungen an Auth, Regeln, Abgaben, Budget, Produktions- oder Stagingkonfiguration. PRIV01/04/07/08/12/17/20 und SEC05/07/14/17 betroffen, unabhängige Prüfung und Betreiber-/Schulnachweise offen. Keine neue Gesamtprüfung der übrigen Kontrollen.
+- Checkpoint vor Umsetzung. Nächster Schritt: synthetische Tests für Sperre vor Kosten und Weiterverwendung sowie manuelle Notenentscheidung ausführen.
