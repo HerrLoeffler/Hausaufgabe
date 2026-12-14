@@ -102,7 +102,8 @@ edit(A/'panel.js',"if(op==='generateTen'&&", "if(op==='investigate'&&data.oskar?
 edit(A/'panel.js',"statusLine=op==='refresh'?", "statusLine=({release:'Freigabe für passende Remy-Entwürfe gespeichert.',withdraw:'Die Methode ist zurückgezogen.',revise:'Neue Fassung. Frühere Belege bleiben archiviert.',confirmFit:'Einsatz bestätigt. Oskar hat die Stufen aktualisiert.',investigate:'Neue Hypothese gespeichert.'})[op]||(op==='refresh'?")
 edit(A/'panel.js',"Export ist bereit.':'';","Export ist bereit.':'');")
 edit(A/'panel.js'," if(admin()&&mode==='Fundus')"," if(admin()&&mode==='Morgenauswahl')return oskarMorning(main);\n if(admin()&&mode==='Fundus')")
-edit(A/'panel.js',"// Nested", (P/'ui.js').read_text()+'\n// Nested')
+planner=(P/'planner.cjs').read_text().split('module.exports=oskarPlanner;')[0]
+edit(A/'panel.js',"// Nested", planner+'\n'+(P/'ui.js').read_text()+'\n// Nested')
 save(A/'discovery.css',(A/'discovery.css').read_text()+'\n'+(P/'ui.css').read_text())
 run(sys.executable,'assemble.py')
 overlay=B/'overlay'
@@ -118,7 +119,7 @@ worker=overlay/'worker'
 with zipfile.ZipFile(W) as z:
  index=worker/'index.js'
  save(index,z.read('index.js'))
- for name in ['remy.cjs','evidence.cjs']:
+ for name in ['remy.cjs','evidence.cjs','planner.cjs']:
   assert 'lib/oskar/'+name not in z.namelist()
   save(worker/'lib/oskar'/name,(P/name).read_bytes())
  beforeIndex=H(index.read_bytes())
@@ -146,10 +147,10 @@ edit(index,'    }, {concurrency:plan.profiles.length',"""      if(trace)tracing.
 edit(index,'    const response = await generateTestForUser(uid, { ...job.input,',"""    const oskarContext=job.generationMode==='generated'&&!job.sourceQuizId?{}:null;
     const response = await generateTestForUser(uid, { ...job.input,""")
 edit(index,'}, progress, profile?.settings?.defaultDescription);','}, progress, profile?.settings?.defaultDescription,oskarContext);')
-edit(index,'    console.info("KI-Hintergrundauftrag fertig:"',"""    if(oskarContext?.selected)await require('./lib/oskar/remy.cjs').record(db,oskarContext.selected,jobId,questions,uid,quiz.code);
+edit(index,'    console.info("KI-Hintergrundauftrag fertig:"',"""    if(oskarContext?.selected)await require('./lib/oskar/remy.cjs').record(db,oskarContext.selected,jobId,questions,uid,quiz.code,readyPatch.qualityIssues);
     console.info("KI-Hintergrundauftrag fertig:" """ .rstrip())
 manifest={**pristine,'studio':SOURCE,'binding':binding,'workerCandidate':H(W.read_bytes()),'workerIndexBefore':beforeIndex,'changed':{str(f.relative_to(overlay)):H(f.read_bytes()) for f in sorted(overlay.rglob('*')) if f.is_file()}}
-assert len(manifest['changed'])==15
+assert len(manifest['changed'])==16
 for f in overlay.rglob('*'):
  if f.suffix in ['.js','.mjs','.cjs']: run('node','--check',str(f))
 with zipfile.ZipFile(W) as z:

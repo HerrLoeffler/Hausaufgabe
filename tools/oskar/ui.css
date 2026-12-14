@@ -18,3 +18,13 @@
 .osk-bar{flex-wrap:wrap;padding:12px}.osk-bar .gc-row{width:100%}.osk-numbers{grid-template-columns:1fr 1fr}.osk-row{grid-template-columns:1fr;gap:7px}.osk-badge{justify-self:start}
 #lab .gc-body{padding:10px}#lab .ds-intro,#lab .ds-paper,#lab .ds-side{padding:12px}
 }
+.osk-request{border:1px solid var(--line);border-radius:16px;background:white;padding:18px;min-width:0}
+.osk-request h2{margin:0}.osk-request small,.osk-result strong{display:block}
+.osk-request small{color:var(--muted);line-height:1.55}.osk-request p{max-width:76ch}
+.osk-try-form{display:grid;grid-template-columns: minmax(140px,1fr) 92px minmax(180px,3fr) auto;align-items:end;gap:12px}
+#lab .osk-try-form :is(button,input,select){min-height:46px;width:100%;margin:0;font:inherit;min-width:0;box-sizing:border-box}
+#lab .osk-try-form input,#lab .osk-try-form select{background:#fff;border:1px solid #becbda;border-radius:10px;padding:8px 11px;font-size:16px;font-weight:400;color:#142744}
+.osk-result:not(:empty){border-left:4px solid var(--accent);padding:14px 18px;margin-top:16px;background:#edf7f4}
+.osk-result strong{font-size:18px}.osk-result .gc-row{margin:14px 0 6px}
+@media(max-width:900px){.osk-try-form{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.osk-try-form .osk-goal,.osk-try-form button{grid-column:1/-1}}
+@media(max-width:520px){.osk-request{padding:12px}.osk-result:not(:empty){padding:12px}.osk-result button{width:100%;white-space:normal}}

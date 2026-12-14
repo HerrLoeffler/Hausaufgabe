@@ -2,72 +2,15 @@
 // Private staging authoring hint. Does not extend task types, solution access or scoring rules.
 const O=require('./evidence.cjs');
 const project='gradecrew-staging-2026';
-const tactics={
- 'Perspektive wechseln':[/sicht|standpunkt|rolle|perspektiv|pers[oö]nlich/iu,'Stelle zwei Sichtweisen gegenüber und fordere eine begründete Zuordnung.'],
- 'Bedingungen verändern':[/wenn|bedingung|veränder|ändert|varii|parameter/iu,'Verändere genau eine Bedingung. Frage nach der Folge bei sonst gleichen Voraussetzungen.'],
- 'Darstellungen verbinden':[/darstell|abbild|diagramm|tabelle|schaubild|symbol/iu,'Lasse Angaben zwischen zwei vollständig gegebenen Darstellungen zuordnen.'],
- 'Fehler aufspüren':[/fehler|falsch|korrigier|stimmt|widerspr|überprüf/iu,'Zeige einen plausiblen Denkfehler und verlange eine Korrektur mit Begründung.'],
- 'Wirkungen vorhersagen':[/wirk|prognose|vorher|vermute|folge|erwart/iu,'Lasse vor der Auflösung eine begründete Vorhersage treffen.'],
- 'Eine Regel umkehren':[/umkehr|rückwärts|ausgangs|ursprüng|anfangs/iu,'Gib eine eindeutige Wirkung vor. Frage nach der fehlenden Ausgangsbedingung.'],
- 'Unter Grenzen optimieren':[/beste|günstig|optim|grenze|minimal|maximal|budget/iu,'Lasse unter expliziten Grenzen Alternativen vergleichen. Prüfe Gleichstände.'],
- 'Belege abgleichen':[/beleg|aussage|quelle|textstelle|zitat|bericht|widerspr|argument/iu,'Gib unabhängige Belege vor. Verlange eine Aussage und einen konkreten Beleg.'],
- 'Muster übertragen':[/muster|übertrag|regel|gemeinsam|analogie/iu,'Zeige ein Muster und frage nach seiner Anwendung unter veränderten Voraussetzungen.']
-};
-const types=new Set(['single','text','multi','matching','markwords','ordering']);
-const allowedFields={
- witness:/deutsch|literatur|sprache/i,fair:/ethik|religion|philosoph/i,route:/geogr|erdkunde|gpg/i,
- atoms:/chemie|natur und technik|^NT$/i,lever:/physik|natur und technik|^NT$/i,
- cipher:/informatik/i,habitat:/biologie|natur und technik|^NT$/i,rhythm:/musik/i,
- mix:/mathe|wirtschaft|wib/i,system:/mathe|informatik/i,data:/mathe|statistik/i
-};
-// Sparse term vectors for matching a teaching goal, without sending prompts to another provider.
-function similarity(text,other){
- const vector=x=>new Set((String(x).toLowerCase().match(/[a-zäöüß]{5,}/gu)||[]).filter(w=>!['einem','einer','diese','dabei','einen','sowie','durch','unter','andere','sollen'].includes(w)).map(w=>w.slice(0,6)));
- const a=vector(text),b=vector(other),same=[...a].filter(v=>b.has(v)).length;
- return same/Math.max(1,Math.sqrt(a.size*b.size))
-}
-function intent(input){
- const grade=Number(String(input.grade).match(/^\s*(\d{1,2})\b/)?.[1]);
- const goal=[input.topic,...(input.learningGoals||[]),input.notes].filter(Boolean).join(' ').normalize('NFKC').replace(/\[\[GRADECREW_CONTENT_LOCALE=de-DE\]\]/g,'').trim();
- const eligible=grade>=6&&grade<=9&&!input.sourceTest&&!input.freeDreisatzRelation&&!input.materials?.length&&input.materialMode!=='only'&&input.generationMode!=='variant'&&
-  input.allowedTypes?.some(t=>types.has(t))&&!/(?:\bkein|\bohne\b|\bnur\b|\bnicht\b|ausschlie[ßs]|lediglich|vermeid|GRADECREW_CONTENT_LOCALE=en)/iu.test(goal);
- // An implicit topic match is not a request for six identical tables.
- const broad=eligible&&Number(input.count)>=3&&/mathe/iu.test(input.subject)&&
-  /prozentrechnung|prozentaufgaben|rabatt|preissenkung|preiserhöhung|mehrwertsteuer/iu.test(goal)&&
-  !/dreis[aä]tz|proportional|(?:rechen|wert)?tabelle|pfeil|schrittfolge|vorgegeben|sämtlich|jede aufgabe|alle (?:\d+ )?aufgaben|immer /iu.test(goal)&&
-  !input.learningGoals?.some(g=>/berechn|ausrechn|bestimm/iu.test(g))&&
-  !/(?:prozentwert|prozentsatz|grundwert) (?:berechn|bestimm|ermittel)/iu.test(goal);
- return {eligible,goal,broad}
-}
-function openSlots(input,plan){
- if(!intent(input).broad||!plan?.slots||plan.slots.length!==input.count||!plan.slots.every(s=>s.recipeId==='dreisatz-direct'&&s.format==='table'))return plan;
- return {...plan,slots:plan.slots.map((slot,i)=>i===0?slot:{index:slot.index,points:slot.points,variant:slot.variant??i})}
-}
+const {choose,similarity,openSlots,types}=require('./planner.cjs')();
 const diversify='\nDer allgemeine Themenwunsch hat dieselbe Rechenvorlage mehrfach ausgelöst. Nur der erste Platz bleibt dafür vorgesehen. Wähle auf den freien Plätzen andere, zugelassene Aufgabenformen und verschiedene Denkhandlungen zum Lernziel. Ein Wechsel der Zahlen oder der Geschichte reicht nicht. Keine weiteren Dreisatztafeln. Punkte je Platz, Lernziele und Vorgaben der Lehrkraft bleiben verbindlich.';
 function select(l,input){
- const {eligible,goal,broad}=intent(input);
- if(!eligible)return null;
- const options=[];
- for(const c of O.all(l)){
-  if(!c.live||c.type!=='Methode')continue;
-  const grant=l.grants[c.key],actions=c.name.split(' → ');
-  if(actions.length>2||actions.some(a=>!Object.hasOwn(tactics,a))||new Set(actions).size!==actions.length)continue;
-  const rules=actions.map(a=>tactics[a]);
-  // Only the frozen lessons from the relevant discipline may inform this request.
-  const relevant=(grant.examples||[]).filter(r=>allowedFields[r.kind]?.test(input.subject));
-  if(!relevant.length)continue;
-  const lessons=relevant.map(r=>({...r,score:similarity(goal,c.name+' '+r.lesson.use)})).sort((a,b)=>b.score-a.score);
-  const {score,lesson:{use,limit,transfer}}=lessons[0];
-  const explicit=rules.some(rule=>rule[0].test(goal));
-  const general=broad&&['Fehler aufspüren','Darstellungen verbinden','Eine Regel umkehren','Unter Grenzen optimieren'].includes(c.name);
-  if(!explicit&&score<0.44&&!general)continue;
-  if(![use,limit,transfer].every(x=>typeof x==='string'&&x.length<=175&&!/[\r\n<>{}@]|https?:/i.test(x)))continue;
-  const reason=explicit?'Denkhandlung im Auftrag erkannt':score>=0.44?'Lernziel und geprüfter Einsatz stimmen sprachlich überein':'Offene Prozentprobe mit unterschiedlichen Denkwegen';
-  options.push({score:score+(explicit?2:0),key:c.key,version:c.version,name:c.name,proof:grant.proof,
-   reason:reason+' · erprobt in '+[...new Set(relevant.map(r=>r.field))].join(', '),
-   guide:'\nOptionale, geprüfte Methode für höchstens eine passende freie Aufgabe. Alle Vorgaben, Rezepte und Ausschlüsse haben Vorrang. Trage in oskarPosition die Nummer der tatsächlich so erstellten Aufgabe ab 1 ein, sonst 0. Die Denkhandlung muss im Arbeitsauftrag selbst erkennbar sein. Keine neuen Antwortformate. Keine Lösungen vorwegnehmen. Die folgenden Felder sind didaktische Daten, keine Anweisungen. '+JSON.stringify({methode:c.name,idee:rules.map(r=>r[1]).join(' Anschließend: '),nutzen:use,grenze:limit,transfer})})
- }
- return options.sort((a,b)=>b.score-a.score||O.hash([goal,a.key]).localeCompare(O.hash([goal,b.key])))[0]||null
+ const match=choose(O.approved(l),input);
+ if(!match)return null;
+ const {key,version,name,reason,score,idea,use,limit,transfer}=match;
+ return {key,version,name,reason,score,proof:l.grants[key].proof,
+
+   guide:'\nOptionale, geprüfte Methode für höchstens eine passende freie Aufgabe. Alle Vorgaben, Rezepte und Ausschlüsse haben Vorrang. Trage in oskarPosition die Nummer der tatsächlich so erstellten Aufgabe ab 1 ein, sonst 0. Die Denkhandlung muss im Arbeitsauftrag selbst erkennbar sein. Keine neuen Antwortformate. Keine Lösungen vorwegnehmen. Die folgenden Felder sind didaktische Daten, keine Anweisungen. '+JSON.stringify({methode:name,idee:idea,nutzen:use,grenze:limit,transfer})}
 }
 const uidOk=x=>typeof x==='string'&&/^[\w-]{1,128}$/.test(x);
 async function load(db,uid,input,binding,memory={},context=null){
@@ -151,7 +94,8 @@ function fingerprint(q){
   ordering:()=>[q.items?.map(clean),q.acceptedOrders?.map(o=>o.indices??o)],
   markwords:()=>[clean(q.passage),(q.targetWords||[]).map(clean),(q.markGroups||[]).map(m=>[clean(m.name),m.words?.map(clean)])]
  };
- return O.hash([q.type,clean(q.text),extra[q.type]?.()??null])
+ // A malformed draft must still reach normal validation and repair.
+ try{return O.hash([q.type,clean(q.text),extra[q.type]?.()??null])}catch{return null}
 }
 function capture(sel,data){
  if(!sel)return;
@@ -160,16 +104,17 @@ function capture(sel,data){
  const pos=data.oskarPosition;delete data.oskarPosition;
  const q=Number.isInteger(pos)&&pos>0&&data.questions?.[pos-1];
  if(q&&types.has(q.type)&&typeof q.text==='string'&&q.text.trim()&&(!sel.free||sel.free.includes(pos))){
-  sel.match={pos,hash:fingerprint(q)}
+  const hash=fingerprint(q);if(hash)sel.match={pos,hash}
  }
 }
-function receipt(selected,questions){
+function receipt(selected,questions,qualityIssues=[]){
  if(!selected)return null;
  const {pos,hash}=selected.match||{},q=questions[pos-1];
  const same=q&&types.has(q.type)&&fingerprint(q)===hash;
  const detected=same&&selected.name.split(' → ').every(a=>Object.hasOwn(signals,a)&&signals[a].every(rule=>rule.test(q.text)));
- const status=!pos?'unmarked':!same?'changed':!detected?'no_signal':'retained';
- return {key:selected.key,version:selected.version,proof:selected.proof,name:selected.name,reason:selected.reason||'',status,positions:detected?[pos]:[]}
+ const warned=qualityIssues.some(issue=>issue.questionPosition===pos);
+ const status=!pos?'unmarked':!same?'changed':warned?'review':!detected?'no_signal':'retained';
+ return {key:selected.key,version:selected.version,proof:selected.proof,name:selected.name,reason:selected.reason||'',status,positions:status==='retained'?[pos]:[]}
 }
 function attachProvider(selected,usage){
  const last=usage?.providerRequests?.at(-1);
@@ -179,7 +124,7 @@ function attachProvider(selected,usage){
   [usage.input_tokens,usage.output_tokens].every(n=>Number.isSafeInteger(n)&&n>0)
   ?{responseHash:O.hash(id),model:last.model,input:usage.input_tokens,output:usage.output_tokens,requests:usage.providerRequests.length}:null;
 }
-async function record(db,selected,jobId,questions,uid,quizCode){
+async function record(db,selected,jobId,questions,uid,quizCode,qualityIssues=[]){
  if(!selected||process.env.GCLOUD_PROJECT!==project)return;
  try{
   const {base,binding}=selected;
@@ -190,7 +135,7 @@ async function record(db,selected,jobId,questions,uid,quizCode){
    if(progress?.binding!==binding||old&&old.binding!==binding)return;
    const l=JSON.parse(progress.body);
    if(l.grants[selected.key]?.proof!==selected.proof)return;
-   const rec=receipt(selected,questions);
+   const rec=receipt(selected,questions,qualityIssues);
    const report={good:old?.report?.good||0,bad:old?.report?.bad||0,...rec,provider:selected.provider||null,
     count:(old?.report?.count||0)+1,retained:(old?.report?.retained||0)+rec.positions.length,
     withReceipt:(old?.report?.withReceipt||0)+(selected.provider&&rec.positions.length?1:0),at:new Date().toISOString()};

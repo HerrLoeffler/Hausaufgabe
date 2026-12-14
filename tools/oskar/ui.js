@@ -38,18 +38,32 @@ function oskarBoard(main){
  'Für eine Bestätigung braucht es zwei unabhängig gelöste Stichproben, einen getrennten Testzugang mit allen drei Denkaufträgen und das fachliche Urteil.',
  'Ab drei bestätigten Situationen mit mindestens zwei Denkaufträgen wird die Integration geprüft. Methoden müssen sich in zwei Fächern bewähren. Ansichten, Eingaben und Baukästen brauchen zwei unterschiedliche Schrittfolgen.',
  'Nur freigegebene Methoden darf Remy für passende Entwürfe nutzen. Neue Werkzeuge benötigen eine eigene technische Integration. Ein Fehler stoppt die betroffene Freigabe. Die Prüfungen belegen keine Lernwirkung.'])add(info,'p','',s);
+ if(o?.approved?.length)oskarTry(board,o.approved);
  const api=details(board,'KI und Verbrauch');
- add(api,'p','',!cloud?'KI nicht verfügbar · lokale Vorschau':data.pending?.uncertain?'KI nicht verfügbar · Beleg unklar':!cap.enabled?'KI nicht verfügbar · kein gültiges Kontingent':!o?.last?'Kontingent aktiv · noch kein API-Beleg':'Letzter belegter Aufruf · '+shortDate(o.last.at));
- if(o?.last?.receipt){
-  const v=o.last.receipt;
-  add(api,'p','',v.model+' · '+v.input+' Eingabe- und '+v.output+' Ausgabetokens · '+(v.cost/1e6).toFixed(6)+' USD errechnet · '+(o.last.status==='done'?'verarbeitet':'verworfen'))
+ const last=o?.last,v=last?.receipt;
+ const message=!cloud?'Lokale Vorschau ohne KI':data.pending?.uncertain?'Abrechnung unklar. Kein Neustart.':!cap.enabled?'Kein aktives Kontingent':!last?'Kontingent aktiv. Noch keine Antwort.':'Letzte Antwort am '+shortDate(last.at);
+ add(api,'p','',message);
+ if(v){
+  add(api,'strong','',v.model+' · '+(last.status==='done'?'verarbeitet':'verworfen'));
+  add(api,'p','',v.input+' Eingabe- und '+v.output+' Ausgabetokens · '+(v.cost/1e6).toFixed(6)+' USD errechnet');
+  add(api,'small','',v.responseHash?'Antwortkennung erfasst · '+v.responseHash.slice(0,12):'Keine Antwortkennung belegt. Ein Verbrauchseintrag allein bestätigt keine KI-Verbindung.')
  }
+ if(o?.activity)add(api,'p','',o.activity.done+' verarbeitet · '+o.activity.rejected+' verworfen · '+o.activity.identified+' mit Antwortkennung');
  add(api,'p','',o?.night?'Nachtlauf · '+o.night.phase:'Nachtlauf nicht aktiviert.');
- if(cloud)add(api,'p','',cap.starts+' Starts · '+(cap.spent/1e6).toFixed(6)+' USD Verbrauch · '+(cap.reserved/1e6).toFixed(6)+' USD reserviert · '+(data.notes||[]).length+' Hinweise im Verlauf');
+ if(cloud)add(api,'p','',cap.starts+' Starts · '+(cap.spent/1e6).toFixed(6)+' USD Verbrauch · '+(cap.reserved/1e6).toFixed(6)+' USD reserviert');
  const deck=data.discovery;
- add(api,'p','',deck?.receipt?'Letzte Auswahl · '+deck.plans.length+' von 10 KI-Entwürfen spielbar':'Beispiele · keine KI-Erstellung für diese Auswahl');
- add(api,'p','',o?.usage?'Remy hat '+o.usage.count+' Entwürfe mit Methodenhinweisen erstellt. Zuletzt „'+o.usage.name+'“ · '+shortDate(o.usage.at)+'. '+(o.usage.positions.length?'Von Remy ausgewiesen und im Entwurf erhalten · Aufgabe '+o.usage.positions.join(', ')+'. Fachliche Prüfung offen.':'Keine eindeutige Umsetzung erkannt.'):'Noch kein belegter Abruf durch Remy.');
- if(o?.usage)add(api,'p','',o.usage.good+' positive und '+o.usage.bad+' negative Rückmeldungen zu kürzlich zugeordneten Aufgaben.');
+ add(api,'p','',deck?.receipt&&deck.origin==='Remy'?'Letzte Auswahl · '+deck.plans.length+' von 10 Entwürfen spielbar':deck?.origin==='Nacht'?'Aus der Morgenauswahl':'Beispiele · keine KI-Erstellung für diese Auswahl');
+ const u=o?.usage;
+ if(u){
+  const trace=details(board,'Remys letzter Entwurf · '+u.name);
+  const states={changed:'Die markierte Aufgabe wurde überarbeitet.',unmarked:'Keine passende Aufgabe markiert.',no_signal:'Die verlangte Denkhandlung war im Text nicht erkennbar.',review:'Die Fachprüfung hat einen Einwand.'};
+  add(trace,'strong','',u.positions.length?'Aufgabe '+u.positions[0]+' enthält die erwarteten Merkmale.':states[u.status]||'Kein zuordenbarer Einsatz.');
+  add(trace,'p','',u.reason||'Kein Auswahlgrund hinterlegt.');
+  add(trace,'p','',u.count+' Hinweise · '+(u.retained||0)+' passende Textmerkmale · '+(u.withReceipt||0)+' davon mit Antwortkennung');
+  if(u.provider)add(trace,'p','',u.provider.model+' · '+shortDate(u.at)+' · '+u.provider.input+' Eingabe- und '+u.provider.output+' Ausgabetokens im Erstellungsblock · '+u.provider.responseHash.slice(0,12));
+  else add(trace,'p','','Kein Anbieternachweis für diesen Entwurf.');
+  add(trace,'p','',u.good+' positive und '+u.bad+' negative Rückmeldungen zu kürzlich zugeordneten Aufgaben. Textmerkmale allein belegen keine fachliche Eignung.')
+ }else add(api,'p','','Noch kein belegter Abruf durch Remy.');
  const labNote=box(board,'osk-research');
  add(labNote,'h2','','Oskars Forschungsfrage');
  const recent=o?.recent.find(x=>x.reason);
@@ -150,4 +164,56 @@ function oskarPrototype(host,prototype){
   }
  }
  render()
+}
+
+// No writes, no navigation to a teacher account, no network requests.
+function oskarTry(host,approved,{demo=false}={}){
+ const area=box(host,'osk-request');
+ const planner=oskarPlanner();
+ const intro=box(area,'gc-row gc-between');
+ add(intro,'h2','','Welche Methode passt?');
+ add(intro,'small','',demo?'Beispielfundus · ohne KI':'Dein Fundus · ohne KI');
+ add(area,'p','','Probiere einen neuen Auftrag für sechs Aufgaben aus. Die Auswahl läuft hier im Browser. Erst bei der Testerstellung prüft Remy die verfügbaren Plätze und deine Vorgaben.');
+ const defaults={Mathematik:'Prozentrechnung mit Rabatt',Deutsch:'Zwei widersprüchliche Zeugenaussagen mit Textstellen belegen',Ethik:'Zwei Standpunkte zu einer fairen Entscheidung vergleichen',Physik:'Was ändert sich, wenn ein Hebelarm länger wird?'};
+ const form=box(area,'osk-try-form');
+ const field=(title,choices,initial,change)=>{
+  const label=add(form,'label','ds-prompt');
+  add(label,'span','',title);
+  return select(label,choices,initial,change,title)
+ };
+ const subjects=['Mathematik','Deutsch','Ethik','Physik','Chemie','Biologie','Geografie','Informatik','Musik','GPG','NT'];
+ const subject=field('Fach',subjects,'Mathematik',v=>{
+  if(!input.value||Object.values(defaults).includes(input.value))input.value=defaults[v]||'';
+  clear()
+ });
+ const grade=field('Klasse',['6','7','8','9'],'7',()=>clear());
+ const label=add(form,'label','ds-prompt osk-goal');add(label,'span','','Thema und Lernziel');
+ const input=add(label,'input');input.type='text';input.value=defaults.Mathematik;input.maxLength=320;input.placeholder='Dein Auftrag';input.autocomplete='off';
+ const button=btn(form,'Auswahl prüfen',run,'gc-main');
+ const result=box(area,'osk-result');result.setAttribute('role','status');
+ const blocked=new Set();
+ const clear=()=>{result.replaceChildren();button.disabled=!input.value.trim()};
+ input.addEventListener('input',clear);
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();run()}});
+ function run(){
+  clear();if(button.disabled)return;
+  const task={subject:subject.value,grade:grade.value,topic:input.value.trim(),count:6,allowedTypes:['visual','text','single','multi','matching','markwords','ordering']};
+  const match=planner.choose(approved.filter(c=>!blocked.has(c.key)),task);
+  if(match){
+   add(result,'strong','',match.name);
+   add(result,'small','',match.reason);
+   add(result,'p','',match.use);
+   add(result,'small','','Grenze · '+match.limit);
+  }else{
+   add(result,'strong','','Kein Methodenhinweis für diesen Auftrag');
+   add(result,'p','',!planner.intent(task).eligible?'Die Einschränkung im Auftrag hat Vorrang.':blocked.size?'Für diese Auswahl ist keine weitere passende Methode freigegeben.':'Für Fach und Lernziel liegt keine passende Freigabe vor. Remy kann den Entwurf trotzdem erstellen.')
+  }
+  if(demo){
+   const actions=box(result,'gc-row');
+   if(match)btn(actions,'Freigabe zurückziehen',()=>{blocked.add(match.key);run()},'gc-choice');
+   if(blocked.size)btn(actions,'Beispielfreigaben wiederherstellen',()=>{blocked.clear();run()},'gc-choice');
+   add(result,'small','','Nur für diese Vorschau. Die Entscheidungen verändern keine echten Freigaben.')
+  }
+ }
+ if(demo)run()
 }

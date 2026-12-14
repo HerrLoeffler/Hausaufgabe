@@ -228,7 +228,19 @@ test('Adminoberfläche öffnet den Fundus und übergibt eine geprüfte Methode m
  assert(d.querySelector('.osk-board'));
  assert.match(d.querySelector('.osk-list').textContent,/Bereit zur Integration/);
  await press('Für Remy freigeben');assert((await invoke('state')).oskar.cards.some(x=>x.live));
+ const starts=f.read(limits).starts,rev=f.read(base).revision;
+ const ask=d.querySelector('.osk-request input');
+ assert(ask);
+ const subject=d.querySelector('.osk-request select');
+ subject.value='Deutsch';subject.dispatchEvent(new d.defaultView.Event('change'));
+ ask.value='Zeitungsbericht mit zwei widersprüchlichen Aussagen belegen';await press('Auswahl prüfen');
+ assert.match(d.querySelector('.osk-result').textContent,/Belege abgleichen/);
+ ask.value='Nur Wortarten bestimmen';await press('Auswahl prüfen');
+ assert.doesNotMatch(d.querySelector('.osk-result').textContent,/Belege abgleichen/);
+ assert.equal(f.read(limits).starts,starts);
+ assert.equal(f.read(base).revision,rev);
  await press('Zurückziehen');assert(!(await invoke('state')).oskar.cards.some(x=>x.live));
+ assert(!d.querySelector('.osk-request input'));
  await press('‹ Entdecken');
  const pupil=await admin('t');assert(pupil.d.querySelector('.pp-sheet'));assert(!pupil.d.querySelector('.osk-bar'));
  assert.deepEqual(errors,[])

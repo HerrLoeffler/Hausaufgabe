@@ -116,9 +116,15 @@ function observe(G,l,state,d,at){
  }
  write(l,row);
 }
+function approved(l,cards=all(l)){
+ return cards.filter(c=>c.type==='Methode'&&c.live).map(({key,name,version})=>({
+  key,name,version,examples:l.grants[key].examples||[]
+ }))
+}
 function summary(l,state,usage){
  const current=l.rows.find(r=>r.id===state.discovery?.id);
- return {cards:all(l),total:l.rows.length,current:current?{blind:current.blind,trial:current.trial,teacher:current.teacher,issue:current.issue||'',keys:tags(current).map(([t,n])=>key(t,n))}:null,
+ const cards=all(l);
+ return {cards,approved:approved(l,cards),total:l.rows.length,current:current?{blind:current.blind,trial:current.trial,teacher:current.teacher,issue:current.issue||'',keys:tags(current).map(([t,n])=>key(t,n))}:null,
  usage:usage||null,recent:l.rows.slice(-6).reverse().map(r=>({title:r.title,field:r.field,mode:r.lens,reason:r.issue||'',ok:!!good(r)}))}
 }
-module.exports={responseHash,hash,lenses,schema,empty,goal,situation,all,write,decide,observe,summary};
+module.exports={approved,responseHash,hash,lenses,schema,empty,goal,situation,all,write,decide,observe,summary};

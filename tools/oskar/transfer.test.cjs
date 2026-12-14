@@ -107,3 +107,16 @@ test('Nur der berechtigte Staging-Autor darf den gemischten Plan sehen. Rücknah
  assert.equal(await R.load(db,'a',math,'new',memory),null);
  assert.equal(data.get(base+'/oskar/usage').report.bad,1)
 });
+test('Ein fachlicher Einwand stoppt nur den betroffenen Nutzungsbeleg',()=>{
+ const sel=R.select(qualified(),math),q={type:'text',text:'Finde den Fehler und korrigiere die Rechnung.'};
+ R.capture(sel,{oskarPosition:2,questions:[{},q]});
+ const result=R.receipt(sel,[{},q],[{questionPosition:2}]);
+ assert.equal(result.status,'review');
+ assert.deepEqual(result.positions,[]);
+ assert.deepEqual(R.receipt(sel,[{},q],[{questionPosition:1}]).positions,[2]);
+});
+test('Unvollständige Modellantworten gehen ohne Oskar-Beleg an Remys Validierung weiter',()=>{
+ const sel=R.select(qualified(),math),q={type:'text',text:'Finde den Fehler und korrigiere die Rechnung.',acceptedAnswers:'nicht geparst'};
+ R.capture(sel,{oskarPosition:1,questions:[q]});
+ assert.deepEqual(R.receipt(sel,[q]).positions,[]);
+});
