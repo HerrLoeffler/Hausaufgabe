@@ -151,7 +151,7 @@ export function region(box,i){
 // never count as focus. Flat paper is only accepted alongside sharp writing.
 export function quality(im,rect){
   const [x,y,w,h]=rect,src=im.values,s=im.width;
-  let n=0,sum=0,dark=0,clipped=0,soft=0,strong=0,features=0,contrast=0,peak=0;
+  let n=0,sum=0,dark=0,clipped=0,soft=0,strong=0,features=0,contrast=0,peak=0,edge=0;
   const stopX=Math.floor(x+w)-3,stopY=Math.floor(y+h)-3;
   for(let j=Math.ceil(y)+3;j<stopY;j+=2)for(let i=Math.ceil(x)+3;i<stopX;i+=2){
     const k=j*s+i,v=src[k];sum+=v;n++;
@@ -162,6 +162,7 @@ export function quality(im,rect){
     if(wide<14)continue;
     features++;contrast+=wide;
     const sharp=Math.max(Math.abs(src[k]-src[k-d]),Math.abs(src[k+d]-src[k]),Math.abs(src[k+2*d]-src[k+d]),Math.abs(src[k-d]-src[k-2*d]));
+    edge+=Math.min(wide,sharp);
     if(sharp>peak)peak=sharp;
     if(sharp>=12&&sharp>=wide*.4)strong++;
     if(sharp<wide*.32)soft++;
@@ -171,7 +172,9 @@ export function quality(im,rect){
   const glare=clipped>n*.35&&clipped<n*.99&&light<248;
   const score=flat?0:strong/features;
   const focused=!flat&&score>=.37&&soft<features*.45&&peak>19&&contrast/features>20;
-  return {flat,light,focused,shaded,glare,score,features,clipped:clipped/n};
+  // Include normalized edge steepness even when the binary focus test saturates.
+  const detail=flat?0:score*.55+edge/contrast*.45;
+  return {flat,light,focused,shaded,glare,score,detail,features,clipped:clipped/n};
 }
 
 
@@ -227,6 +230,7 @@ export function collect(photo,video,refFrame,box){
   });
   const locate=track(refFrame,box);
   const good=Array(total).fill(false),observations=Array(total).fill(0);
+  const best=Array(total).fill(null);
   let ref,initial,previousPose,frames=0;
   function paint([a,b,c,d,e,f]){
     const s=scale/(a*d-b*c);
@@ -239,12 +243,14 @@ export function collect(photo,video,refFrame,box){
     const first=!ref,solution=first?{m:identity}:locate(frame,overview);
     if(!solution){previousPose=null;observations.fill(0);return {good,hint:'Zeig wieder das ganze Blatt. Halte es gerade.'};}
     const {m}=solution;
-    const steady=first||previousPose&&[[l,t],[l,b],[r,t],[r,b]].every(([x,y])=>{
+    const drift=first?0:!previousPose?Infinity:Math.max(...[[l,t],[l,b],[r,t],[r,b]].map(([x,y])=>{
       const [u,v]=project(m,x,y),[p,q]=project(previousPose,x,y);
-      return Math.hypot(u-p,v-q)<4;
-    });
+      return Math.hypot(u-p,v-q);
+    }));
     previousPose=m;
-    if(!steady){observations.fill(0);return {good,m,hint:'Kurz stillhalten.'};}
+    // A slow pan is valid if the strokes still align. Pausing controls auto-finish only.
+    if(drift>14){observations.fill(0);return {good,m,resting:false,hint:'Bewege dich etwas langsamer.'};}
+    const improved=[];
     const current=paint(m);
     if(first){ref=current;out.drawImage(stage,0,0);}
     const measures=rects.map(([x,y,w,h],i)=>{
@@ -260,26 +266,31 @@ export function collect(photo,video,refFrame,box){
     for(const q of measures)if(q&&q.clipped>typical+.32)q.glare=true;
     if(first)initial=measures;
     const hasFocus=measures.some(q=>q?.focused&&!q.shaded&&!q.glare);
-    const allClear=hasFocus&&measures.every(q=>q&&!q.shaded&&!q.glare&&(q.focused||q.flat))&&
-      initial.every((q,i)=>!q||q.flat||!measures[i].flat);
-    if(allClear&&m[0]<=1.02&&m[3]<=1.02&&
-      [[l-pad,t-pad],[r+pad,t-pad],[r+pad,b+pad],[l-pad,b+pad]].every(([x,y])=>{
-        const [u,v]=project(m,x,y);return u>=0&&v>=0&&u<frame.width&&v<frame.height;
-      })){
-      // Prefer a complete sharp exposure. No seams for the common case.
-      out.drawImage(stage,0,0);good.fill(true);
-    }else measures.forEach((q,i)=>{
-      if(good[i])return;
+    // The full first exposure already fills the canvas. Never overwrite the
+    // mosaic wholesale later: a sharp bottom must not degrade a sharper top.
+    measures.forEach((q,i)=>{
+      const prior=best[i];
       if(!q||!hasFocus||q.shaded||q.glare||!initial[i]||
         !(q.focused||q.flat&&initial[i].flat&&!initial[i].shaded&&!initial[i].glare)){
         observations[i]=0;return;
       }
-      if(first||q.flat&&initial[i].flat){good[i]=true;return;}
+      if(prior){
+        // Keep green sticky. Reject focus noise, large illumination changes,
+        // new markings on blank paper and strokes lost to clipping.
+        if(!prior.focused||!q.focused||q.detail<prior.detail+.032||
+            Math.abs(q.light-initial[i].light)>19||q.clipped>prior.clipped+.09||
+            q.features<prior.features*.48||q.features>prior.features*1.6){
+          observations[i]=0;return;
+        }
+      }
+      if(first||q.flat&&initial[i].flat){good[i]=true;best[i]=q;return;}
       if(++observations[i]<2)return;
       const offset=align(ref,current,rects[i]);
       if(!offset)return;
       const [x,y,w,h]=rects[i];
-      out.drawImage(stage,x+offset[0],y+offset[1],w,h,x,y,w,h);good[i]=true;
+      out.drawImage(stage,x+offset[0],y+offset[1],w,h,x,y,w,h);
+      if(prior)improved.push(i);
+      good[i]=true;best[i]=q;observations[i]=0;
     });
     frames++;
     const pending=good.map((done,i)=>done?-1:i).filter(i=>i>=0);
@@ -290,7 +301,7 @@ export function collect(photo,video,refFrame,box){
     const hint=!pending.length?'Alles grün. Geschafft!':!q?'Geh etwas zurück. Zeig das ganze Blatt.':
         q.shaded?'Mach Licht. Nimm die Hand vom Blatt.':q.glare?'Kippe das Gerät ein wenig. Es spiegelt.':
         frames<4||q.focused&&observations[next]<3?'Halt kurz still.':'Zeig mir '+where+' '+side+' etwas näher.';
-    return {good,m,hint,next,complete:!pending.length};
+    return {good,m,hint,next,improved,resting:drift<2.6,complete:!pending.length};
   }
   return {update,release(){stage.width=stage.height=0;ref=null;}};
 }
