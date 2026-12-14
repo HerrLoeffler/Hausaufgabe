@@ -21,8 +21,8 @@ swap('833 files, 829 preserved, four','850 files, 848 preserved, two')
 swap('Four pinned files verified','Two pinned files verified')
 i=src.index('pinned=')
 j=src.index('sha=lambda',i)
-src=src[:i]+"""import operator_trial as op
-pinned=op.m['hosting']
+src=src[:i]+"""import operator_trial as server
+pinned=server.m['hosting']
 payload={k:base64.b64encode(gzip.compress(pathlib.Path('hosting'+k).read_bytes(),mtime=0)) for k in pinned}
 """+src[j:]
 i=src.index('        for path,h in ')
@@ -31,8 +31,8 @@ src=src[:i]+"""        for path,h in {'/secure-student.js':'419ff01ff83b73d4d2cb
 """+src[j:]
 swap("    old=inventory(base,'FINALIZED')","""    check(re.fullmatch(r'\\d{16}',sys.argv[3]),'release id')
     if mode in ('prepare','release'):
-        check(all(op.have(n+'-verified') for n in op.services),'server receipts')
-        op.auth();op.validate()
+        check(all(server.have(n+'-verified') for n in server.services),'server receipts')
+        server.auth();server.validate()
     old=inventory(base,'FINALIZED')""")
 Path('trial-host.py').write_text(src)
 
