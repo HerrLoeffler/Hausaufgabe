@@ -110,11 +110,81 @@ function soften(im){
     values[i]=(4*src[i]+2*(src[i+1]+src[i-1]+src[i+w]+src[i-w])+src[i-w-1]+src[i-w+1]+src[i+w-1]+src[i+w+1])>>4;
   return {...im,values};
 }
+// Re-acquire after the user starts close or moves faster than the local tracker.
+// Search coarse scales with a sparse contrast template, then use the normal
+// landmark consensus, stroke and local alignment checks before accepting pixels.
+function recover(reference,frame,[l,t,r,b]){
+  const {width:w,height:h}=frame;
+  const samples=[];
+  for(let y=22;y<h-16;y+=Math.floor(h/22))for(let x=19;x<w-16;x+=Math.floor(w/18)){
+    const a=sample(frame,x,y);
+    if(a>75)samples.push([x-w/2,y-h/2,a]);
+  }
+  if(samples.length<80)return [];
+  const mean=samples.reduce((s,p)=>s+p[2],0)/samples.length;
+  const byInk=samples.map(p=>[p[0],p[1],p[2]-mean]).sort((a,b)=>a[2]-b[2]);
+  if(byInk[5][2]>-6)return [];
+  const subset=byInk.slice(0,32).concat(byInk.filter((_,i)=>i>=32&&i%12===0));
+  const avg=subset.reduce((s,p)=>s+p[2],0)/subset.length;
+  const weights=subset.map(p=>p[2]-avg),n=weights.length;
+  const energy=weights.reduce((s,v)=>s+v*v,0);
+  const guesses=[],src=reference.values;
+  for(let z=.94;z<2.66;z*=1.039){
+    const offsets=subset.map(([x,y])=>Math.round(x/z)+Math.round(y/z)*w);
+    const edgeX=Math.ceil((w/2-12)/z),edgeY=Math.ceil((h/2-12)/z);
+    const peaks=[];
+    for(let y=Math.max(t,edgeY);y<Math.min(b,h-edgeY);y+=2){
+      let top=.33,px;
+      for(let x=Math.max(l,edgeX);x<Math.min(r,w-edgeX);x+=2){
+        let s=0,ss=0,dot=0;
+        for(let i=0,k=y*w+x;i<n;i++){
+          const v=src[k+offsets[i]];
+          s+=v;ss+=v*v;dot+=v*weights[i];
+        }
+        if(dot<=0||ss-s*s/n<12*n)continue;
+        const score=dot/Math.sqrt(energy*(ss-s*s/n));
+        if(score>top){top=score;px=x;}
+      }
+      if(px)peaks.push({top,px,py:y});
+    }
+    peaks.sort((a,b)=>b.top-a.top);
+    for(const {px,py} of peaks.slice(0,6)){
+    let score=.15,m;
+    // Refine the offset with the full template. Repeated lines can give a
+    // strong but horizontally displaced coarse match.
+    const all=samples.map(([x,y])=>Math.round(x/z)+Math.round(y/z)*w);
+    const wt=samples.map(p=>p[2]-mean),power=wt.reduce((v,k)=>v+k*k,0);
+    for(let y=Math.max(edgeY,py-5);y<=Math.min(h-edgeY-1,py+5);y++)
+      for(let x=Math.max(edgeX,px-22);x<=Math.min(w-edgeX-1,px+22);x++){
+        let s=0,ss=0,dot=0;
+        for(let i=0,k=y*w+x;i<all.length;i++){
+          const v=src[k+all[i]];
+          s+=v;ss+=v*v;dot+=wt[i]*v;
+        }
+        const corr=dot/Math.sqrt(power*(ss-s*s/all.length));
+        if(corr>score){score=corr;m=[z,0,0,z,w/2-x*z,h/2-y*z];}
+      }
+    if(m){
+      let mismatch=0,checked=0;
+      for(let y=5;y<h;y+=12)for(let x=5;x<w;x+=12){
+        const u=(x-m[4])/z,v=(y-m[5])/z;
+        const margin=Math.min(u-l,r-u,v-t,b-v);
+        if(margin>10||Math.abs(margin)<4)continue;
+        checked++;
+        if((margin<0)!==(frame.values[y*w+x]<110))mismatch++;
+      }
+      if(mismatch<Math.max(8,checked*.18))guesses.push({score,m});
+    }
+    }
+  }
+  return guesses.sort((a,b)=>b.score-a.score).slice(0,4).map(g=>g.m);
+}
+
 export function track(reference,box){
   reference=soften(reference);
   const features=landmarks(reference,box);
   let pose=identity,misses=0;
-  return (frame,overview)=>{
+  return (frame,overview,wide=false)=>{
     if(frame.width!==reference.width||frame.height!==reference.height)return;
     frame=soften(frame);
     const [l,t,r,b]=box;
@@ -124,10 +194,24 @@ export function track(reference,box){
       const a=(w-x)/(r-l),d=(h-y)/(b-t);
       attempts.unshift([a,0,0,d,x-l*a,y-t*d]);
     }
+    if(wide)attempts.push(...recover(reference,frame,box));
     for(const prediction of attempts){
       const solution=estimate(features.map(p=>match(frame,prediction,p)).filter(Boolean),box);
       if(!solution)continue;
       const {m,chosen}=solution;
+      // Do not jump a paragraph on repeated text. Dark table beyond a
+      // candidate edge must agree with the overview, even if the text repeats.
+      let outside=0,wrong=0;
+      for(let j=6;j<frame.height;j+=9)for(let i=6;i<frame.width;i+=9){
+        const [a,b1,c,d,e,f]=m,det=a*d-b1*c;
+        const x=((i-e)*d-(j-f)*c)/det,y=((j-f)*a-(i-e)*b1)/det;
+        const border=Math.min(x-l,r-x,y-t,b-y);
+        if(Math.abs(border)<6)continue;
+        const value=frame.values[j*frame.width+i];
+        if(border<0){outside++;if(value>140)wrong++;}
+        else if((i<=7||j<=7||i>=frame.width-10||j>=frame.height-10)&&value<80)wrong++;
+      }
+      if(wrong>Math.max(16,outside*.26))continue;
       // Reject a new sheet with an identical printed heading or ruling.
       let checked=0,different=0,ink=0;
       for(let y=t+5;y<b-5;y+=3)for(let x=l+5;x<r-5;x+=3){
@@ -214,7 +298,16 @@ function align(ref,next,[x,y,w,h]){
   if(!(normalized>.81))return;
   return [dx,dy];
 }
-export function collect(photo,video,refFrame,box){
+function sameStrokes(ref,other,[x,y,w,h],[dx,dy]){
+  const stride=ref.width;
+  let diff=0,n=0;
+  for(let j=y+5;j<y+h-5;j+=2)for(let i=x+5;i<x+w-5;i+=2){
+    const k=j*stride+i,p=ref.values[k],q=other.values[k+dx+stride*dy];
+    if(Math.min(p,q)<170){n++;if(Math.abs(p-q)>30)diff++;}
+  }
+  return n>15&&diff<n*.035;
+}
+export function collect(photo,video,refFrame,box,{continuous=false}={}){
   const [l,t,r,b]=box,sx=video.videoWidth/refFrame.width,sy=video.videoHeight/refFrame.height;
   const scale=Math.min(sx,sy,2050/(b-t)),pad=Math.ceil(.055*(r-l));
   const ox=l-pad,oy=t-pad;
@@ -231,27 +324,39 @@ export function collect(photo,video,refFrame,box){
   const locate=track(refFrame,box);
   const good=Array(total).fill(false),observations=Array(total).fill(0);
   const best=Array(total).fill(null);
-  let ref,initial,previousPose,frames=0;
-  function paint([a,b,c,d,e,f]){
+  const owners=Array(total).fill(0);
+  let ref,initial,previousPose,frames=0,tries=0,sequence=0;
+  function evidence(){
+    const counts=new Set(owners.filter(Boolean));
+    if(owners.some(Boolean))counts.add(1); // the full-page reference also supplies the rim
+    return {sources:counts.size,owners:owners.slice(),frames};
+  }
+  function paint([a,b,c,d,e,f],source){
+    const sx=(source.videoWidth||source.width)/refFrame.width,sy=(source.videoHeight||source.height)/refFrame.height;
     const s=scale/(a*d-b*c);
     ctx.setTransform(s*d/sx,-s*b/sx,-s*c/sy,s*a/sy,s*(c*f-d*e)-ox*scale,s*(b*e-a*f)-oy*scale);
     ctx.fillStyle='white';ctx.fillRect(-video.videoWidth,-video.videoHeight,video.videoWidth*3,video.videoHeight*3);
-    ctx.drawImage(video,0,0);
+    ctx.drawImage(source,0,0);
     return gray(ctx.getImageData(0,0,stage.width,stage.height));
   }
-  function update(frame,overview){
-    const first=!ref,solution=first?{m:identity}:locate(frame,overview);
+  function update(frame,overview,saved){
+    const id=++sequence;
+    const first=!ref;
+    const finder=saved?track(refFrame,box):locate;
+    const solution=first?{m:identity}:finder(frame,overview,!!saved||tries%6===2);
+    if(!solution&&saved)return;
+    if(solution)tries=0;else tries++;
     if(!solution){previousPose=null;observations.fill(0);return {good,hint:'Zeig wieder das ganze Blatt. Halte es gerade.'};}
     const {m}=solution;
-    const drift=first?0:!previousPose?Infinity:Math.max(...[[l,t],[l,b],[r,t],[r,b]].map(([x,y])=>{
+    const drift=first||saved?0:!previousPose?Infinity:Math.max(...[[l,t],[l,b],[r,t],[r,b]].map(([x,y])=>{
       const [u,v]=project(m,x,y),[p,q]=project(previousPose,x,y);
       return Math.hypot(u-p,v-q);
     }));
-    previousPose=m;
+    if(!saved)previousPose=m;
     // A slow pan is valid if the strokes still align. Pausing controls auto-finish only.
     if(drift>14){observations.fill(0);return {good,m,resting:false,hint:'Bewege dich etwas langsamer.'};}
     const improved=[];
-    const current=paint(m);
+    const current=paint(m,saved||video);
     if(first){ref=current;out.drawImage(stage,0,0);}
     const measures=rects.map(([x,y,w,h],i)=>{
       const [px,py,pw,ph]=region(box,i);
@@ -270,6 +375,10 @@ export function collect(photo,video,refFrame,box){
     // mosaic wholesale later: a sharp bottom must not degrade a sharper top.
     measures.forEach((q,i)=>{
       const prior=best[i];
+      // The first image fixes the geometry and supplies the margins. For a live
+      // scan, require another exposure for every tile. Keep a sharper first
+      // tile when later ones blur. Never infer coverage from a single still.
+      if(first&&continuous)return;
       if(!q||!hasFocus||q.shaded||q.glare||!initial[i]||
         !(q.focused||q.flat&&initial[i].flat&&!initial[i].shaded&&!initial[i].glare)){
         observations[i]=0;return;
@@ -283,12 +392,34 @@ export function collect(photo,video,refFrame,box){
           observations[i]=0;return;
         }
       }
-      if(first||q.flat&&initial[i].flat){good[i]=true;best[i]=q;return;}
-      if(++observations[i]<2)return;
+      if(first||q.flat&&initial[i].flat){
+        if(!first){
+          const [x,y,w,h]=rects[i];
+          if(Math.abs(q.light-initial[i].light)>18)return;
+          if(!continuous){owners[i]=1;good[i]=true;best[i]=q;return;}
+          out.save();out.globalAlpha=.5;out.drawImage(stage,x,y,w,h,x,y,w,h);out.restore();
+        }
+        owners[i]=id;good[i]=true;best[i]=q;return;
+      }
+      if(!saved&&++observations[i]<(continuous&&!prior&&initial[i].focused?1:2))return;
       const offset=align(ref,current,rects[i]);
       if(!offset)return;
       const [x,y,w,h]=rects[i];
+      const original=initial[i];
+      if(continuous&&!prior&&original.focused&&!original.shaded&&!original.glare&&
+          (original.detail>q.detail+.012||Math.abs(original.detail-q.detail)<=.012&&
+            Math.abs(original.light-q.light)<12)){
+        // Denoise two genuinely aligned exposures for equally sharp writing.
+        // Do not blend if motion or an occlusion changed the stroke pixels.
+        if(Math.abs(original.detail-q.detail)<=.012&&sameStrokes(ref,current,rects[i],offset)){
+          out.save();out.globalAlpha=.5;
+          out.drawImage(stage,x+offset[0],y+offset[1],w,h,x,y,w,h);out.restore();
+          owners[i]=id;
+        }else owners[i]=1;
+        good[i]=true;best[i]=original;return;
+      }
       out.drawImage(stage,x+offset[0],y+offset[1],w,h,x,y,w,h);
+      owners[i]=id;
       if(prior)improved.push(i);
       good[i]=true;best[i]=q;observations[i]=0;
     });
@@ -301,8 +432,8 @@ export function collect(photo,video,refFrame,box){
     const hint=!pending.length?'Alles grün. Geschafft!':!q?'Geh etwas zurück. Zeig das ganze Blatt.':
         q.shaded?'Mach Licht. Nimm die Hand vom Blatt.':q.glare?'Kippe das Gerät ein wenig. Es spiegelt.':
         frames<4||q.focused&&observations[next]<3?'Halt kurz still.':'Zeig mir '+where+' '+side+' etwas näher.';
-    return {good,m,hint,next,improved,resting:drift<2.6,complete:!pending.length};
+    return {good,m,hint,next,improved,resting:drift<2.6,complete:!pending.length&&(!continuous||frames>=3),...evidence()};
   }
-  return {update,release(){stage.width=stage.height=0;ref=null;}};
+  return {update,evidence,release(){stage.width=stage.height=0;ref=null;}};
 }
 
