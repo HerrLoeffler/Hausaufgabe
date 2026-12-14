@@ -6460,8 +6460,24 @@
       "previous_version": "1fbc8e6b3aaf049e",
       "verified_files": 860,
       "unchanged_files": 857,
-      "device_test": "physical_ios_retest_pending",
+      "device_test": "physical_ios_failed_lost_closeup_85",
       "evidence": "staging/essay-camera/HANDOFF.md · Synchronized projective mask, lower-left zoom and complementary JPEG tests. 72 local cases. Three HTTP hashes verified. No new OCR or submission."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX",
+      "verified_commit": "09f7b8f1c702da37eba4be6ea0eb857097665c91",
+      "version": "b7c87155a49f2cec",
+      "release": "1797288035186000",
+      "previous_version": "382a1bb002237539",
+      "verified_files": 860,
+      "unchanged_files": 858,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Continuous tracking, manual finish and resume, reacquisition and projected outline. 79 local cases. Both HTTP hashes verified. No new OCR or submission."
     }
   ],
   "blockers": [
