@@ -1,5 +1,5 @@
 'use strict';
-// Run only in the existing operator context, directly after the single attempt.
+// Run only in the existing operator context, after the single attempt, including after local variant selection.
 // One consistent read, no model access, no writes and no provider/account identifiers in output.
 const {createHash}=require('node:crypto');
 const path=require('node:path');
@@ -8,6 +8,28 @@ const expectedBinding='c1239df1f6810e28c4fa3554f08fc8410557256ec5b8244c13ca65671
 const expectedScope='b482fe90fe1345328d0c77c984cb5d9710e6a250d316cc1d3d67b7f4dd73f35a';
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const absent=status=>({status,matched:false});
+const requestId=v=>typeof v==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(v);
+// tryIdeas assigns a new ID to each series. Follow only the recorded parent,
+// never count a variant as an additional model result or look up a different owner.
+async function generationEvent(read,base,state,deck) {
+  let id=deck.id,revision=state.rev+1;
+  const seen=new Set();
+  while(requestId(id) && !seen.has(id) && seen.size<16) {
+    seen.add(id);
+    const event=await read(base+'/events/'+id);
+    if(event?.status!=='done'||event.role!=='admin'||!Number.isSafeInteger(event.revision)||
+       event.revision<1||event.revision>=revision||typeof event.record!=='string') return null;
+    const record=JSON.parse(event.record);
+    if(record?.id!==id||record.origin!=='Remy'||record.receipt?.requestHash!==expectedScope||
+       !record.receipt.responseHash||record.receipt.responseHash!==deck.receipt?.responseHash||
+       JSON.stringify(record.plans)!==JSON.stringify(deck.plans)) return null;
+    if(event.op==='generateTen') return event;
+    if(event.op!=='tryIdeas'||![10,20].includes(record.batch?.length)) return null;
+    revision=event.revision;
+    id=event.sourceId;
+  }
+  return null;
+}
 async function checkReceipt({db,uid,labDir,providerId}) {
   if (db?.projectId!==project || typeof uid!=='string' || !/^[a-zA-Z0-9_-]{1,128}$/.test(uid)) return absent('wrong_context');
   try {
@@ -40,9 +62,9 @@ async function checkReceipt({db,uid,labDir,providerId}) {
         return absent('check_studio');
       const s=JSON.parse(board.body),last=JSON.parse(progress.body).last,d=s.discovery;
       if(s.pending||last?.op!==op||last.status!=='done'||d?.origin!=='Remy'||d.brief!==''||
-         !Array.isArray(d.plans)||!d.plans.length||d.plans.length>10||!/^[a-f0-9-]{36}$/.test(d.id))
+         !Array.isArray(d.plans)||!d.plans.length||d.plans.length>10||!requestId(d.id))
         return absent('no_current_selection');
-      const event=await read(base+'/events/'+d.id);
+      const event=await generationEvent(read,base,s,d);
       if(event?.op!==op||event.status!=='done'||event.requestHash!==spec.scope||event.starts!==1||
          event.amount!==claim.reservedMicros||event.spent!==0||event.revision!==1) return absent('other_event');
       const digest=responseHash({id:claim.responseId,status:'completed'}),u=claim.tokens;

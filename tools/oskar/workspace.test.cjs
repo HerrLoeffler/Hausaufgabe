@@ -289,3 +289,86 @@ integration('Operator check joins one committed selection to its exact event, co
   assert.equal((await check()).status,'inconsistent_receipts');
   assert.equal(x.wire.length,1);
 });
+integration('A series keeps the first model receipt across reloads, a missing or circular parent never counts',async t=>{
+  const x=await fixture(t,{sdk:true});
+  const {checkReceipt}=require('./receipt-check.cjs');
+  const db={projectId:'gradecrew-staging-2026',doc:x.db.doc,runTransaction:fn=>x.db.runTransaction(tx=>fn({get:tx.get}))};
+  const check=()=>checkReceipt({db,uid:x.actor,labDir:SERVICE,providerId:'resp_test'});
+  x.start().click();await x.wait();
+  const first=await check();
+  assert.equal(first.status,'provider_id_match');
+  x.find('20 Varianten').click();await x.wait();await x.reload();
+  const series=await check();
+  assert.equal(series.status,'provider_id_match');
+  assert.equal(series.answerHash,first.answerHash);
+  const eventKey=[...x.rows.keys()].find(k=>k.includes('/events/')&&x.rows.get(k).op==='tryIdeas');
+  const e=x.rows.get(eventKey);
+  const original=e.sourceId;
+  e.sourceId=eventKey.split('/').at(-1);
+  assert.equal((await check()).matched,false);
+  e.sourceId='00000000-0000-0000-0000-000000000000';
+  assert.equal((await check()).matched,false);
+  e.sourceId=original;
+  const before=JSON.parse(e.record);
+  before.receipt.responseHash='0'.repeat(64);
+  e.record=JSON.stringify(before);
+  assert.equal((await check()).matched,false);
+  assert.equal(x.wire.length,1);
+});
+const acceptance=process.env.COMPOSITION && SERVICE && WORKSPACE_HTML && CREW && RELEASE?test:test.skip;
+acceptance('One read-only reconciliation ties hosting and the two service archives to the paid operation even after a rollback',async t=>{
+  const {auditBundle,reconcile}=require('./staging-check.cjs');
+  const dir=process.env.COMPOSITION;
+  const x=await fixture(t);
+  const plan=auditBundle(dir);
+  const revisions={};
+  for(const [name,service] of Object.entries(plan.services)){
+    const project='gradecrew-staging-2026',revision=name.toLowerCase()+'-sample',sha256=service.archive;
+    const size=fs.statSync(path.join(dir,name+'.private.zip')).size;
+    revisions[name]={n:name,project,summary:{project,n:name,revision,traffic:[[revision,100]],sha256,size,generation:'g',
+      ready:true,state:'ACTIVE',ok:true,sameSource:true},effective:{sameEntireZip:true,generation:'g',sha256,bytes:size}};
+  }
+  const db={projectId:'gradecrew-staging-2026',doc:x.db.doc,runTransaction:fn=>x.db.runTransaction(tx=>fn({get:tx.get}))};
+  const account={db,uid:x.actor,labDir:SERVICE,providerId:'resp_test'};
+  const files={
+    '/workspace.html':WORKSPACE_HTML,'/app.js':process.env.STAGE+'/candidate/app.js',
+    '/lab-entry.mjs':dir+'/hosting/lab-entry.mjs','/remy-labor/pilot.mjs':dir+'/hosting/remy-labor/pilot.mjs'
+  };
+  const queries=[];
+  t.mock.method(globalThis,'fetch',async(url,options)=>{
+    const u=new URL(url);
+    queries.push([u.origin,u.pathname,options.method,options.credentials,options.redirect]);
+    return new Response(fs.readFileSync(files[u.pathname]));
+  });
+  const read=()=>reconcile({dir,revisions,account});
+  const initial=await read();
+  assert.equal(initial.status,'check_operation');
+  assert.equal(initial.receipt.status,'no_matching_operation');
+  assert.equal(x.sent.length,0);
+  assert.equal(initial.execute,false);
+  x.start().click();await x.wait();
+  x.find('10 Varianten').click();await x.wait();
+  const saved=structuredClone(x.rows);
+  const completed=await read();
+  assert.equal(completed.status,'provider_id_match');
+  assert.equal(completed.receipt.ideas,10);
+  assert.doesNotMatch(JSON.stringify(completed),/resp_test|test-teacher/);
+  revisions.processAiTestJob.summary.traffic[0][1]=75;
+  assert.equal((await read()).status,'check_services');
+  files['/lab-entry.mjs']=process.env.APP+'/lab-entry.mjs';
+  const after=await read();
+  assert.equal(after.status,'check_hosting');
+  assert.equal(after.assets['/lab-entry.mjs'],'previous');
+  assert.equal(after.receipt.matched,true);
+  assert.equal(after.execute,false);
+  assert.equal(queries.length,16);
+  for(const [origin,name,method,credentials,redirect] of queries){
+    assert.equal(origin,'https://gradecrew-staging-2026.web.app');
+    assert.ok(Object.hasOwn(files,name));
+    assert.deepEqual([method,credentials,redirect],['GET','omit','error']);
+  }
+  assert.equal(x.sent.length,1);
+  assert.deepEqual(x.rows,saved);
+  assert.equal((await reconcile({dir:temp(t),revisions,account})).status,'package_mismatch');
+  assert.equal(queries.length,16);
+});
