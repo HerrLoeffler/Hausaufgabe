@@ -1,0 +1,111 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+import {mountScan} from './build-green/scan/scan-ui.mjs';
+const require=createRequire(import.meta.url);
+const {JSDOM}=require(process.env.JSDOM_PATH||'jsdom');
+const {createCanvas,loadImage}=require('@napi-rs/canvas');
+const wait=async cond=>{
+ for(let i=0;i<320;i++){
+  if(cond())return;
+  await new Promise(resolve=>setTimeout(resolve,20));
+ }
+ throw Error('timeout '+document.body.textContent.slice(0,350));
+};
+function setup(mode){
+ const dom=new JSDOM('<main class="essayScanArea"></main><textarea></textarea>',{pretendToBeVisual:true,url:'https://gradecrew-staging-2026.web.app/secure-student.html?test='+(mode==='manual'?'OTHER':process.env.TRIAL_CODE)});
+ const win=dom.window;
+ for(const key of ['window','location','document','navigator','Event','HTMLDialogElement','MutationObserver'])Object.defineProperty(globalThis,key,{value:win[key],configurable:true,writable:true});
+ globalThis.FileReader=class{async readAsDataURL(f){this.result='data:image/jpeg;base64,'+Buffer.from(await f.arrayBuffer()).toString('base64');this.onload()}};
+ win.HTMLDialogElement.prototype.showModal=function(){this.open=true};
+ Object.defineProperties(win.HTMLVideoElement.prototype,{videoWidth:{get:()=>1536},videoHeight:{get:()=>2048},readyState:{get:()=>4},currentTime:{get:()=>performance.now()/1000}});
+ let stream,stops=0,opens=0;
+ win.HTMLVideoElement.prototype.play=async function(){assert.equal(this.srcObject,stream);assert.ok(this.playsInline&&this.muted);};
+ navigator.mediaDevices={getUserMedia:async()=>{
+   opens++;if(mode==='deny')throw Error('refused');
+   const track={stop(){stops++}};return stream={getTracks:()=>[track],getVideoTracks:()=>[track]};
+ }};
+ const sheet=createCanvas(1536,2048),ctx=sheet.getContext('2d');
+ ctx.fillStyle='#324656';ctx.fillRect(0,0,1536,2048);
+ ctx.fillStyle='#f0eee6';ctx.fillRect(184,176,1168,1680);ctx.fillStyle='#173653';ctx.font='48px Arial';
+ for(let i=0;i<21;i++)ctx.fillText('Der Igel geht fort. Es wahr ein mal. '+i,238,270+i*73);
+ const backing=new WeakMap();
+ function bitmap(node){
+   if(node instanceof win.HTMLVideoElement)return sheet;
+   let c=backing.get(node);
+   if(!c||node.width!==c.width||node.height!==c.height){
+     c=createCanvas(node.width||1,node.height||1);backing.set(node,c);
+   }
+   return c;
+ }
+ win.HTMLCanvasElement.prototype.getContext=function(){
+   return new Proxy({},{
+      get:(_,key)=>(...args)=>{const a=bitmap(this).getContext('2d');if(key==='drawImage')args[0]=bitmap(args[0]);return a[key](...args)},
+      set:(_,key,v)=>{bitmap(this).getContext('2d')[key]=v;return true}
+   });
+ };
+ win.HTMLCanvasElement.prototype.toBlob=function(fn){fn(new Blob([bitmap(this).toBuffer('image/jpeg',93)],{type:'image/jpeg'}))};
+ const host=document.querySelector('main'),answer=document.querySelector('textarea');
+ const state={revision:0,mode:'extend',pages:[]},calls=[];
+ let img,checks=0;
+ async function call(data){
+   calls.push(data.action);
+   if(data.action==='list'){
+     if(state.pages.length&&state.pages[0].state==='ready'&&++checks>=3)state.pages[0].state='prepared';
+     return structuredClone(state);
+   }
+   if(data.action==='add'){
+     assert.equal(data.expectedRevision,state.revision);assert.equal(data.page,++state.revision);
+     img=Buffer.from(data.original,'base64');
+     const captureId='page'+state.revision,sha256=createHash('sha256').update(img).digest('hex');
+     state.pages.push({captureId,original:{sha256:mode==='wrong'?'wrong':sha256},state:mode==='delayed'?'ready':'prepared'});
+     return {captureId};
+   }
+   if(data.action==='recognize'){
+     assert.equal(data.consent,true);
+     if(mode==='error')throw Error('Fehler in der Verbindung');
+     const p=state.pages.find(p=>p.captureId===data.captureId);p.firstTranscript={lines:[{text:'Der Igel'},{text:''},{text:'Ich wahr da.',uncertain:true}]};
+     p.state='recognized';return;
+   }
+   if(data.action==='confirm'){
+     return state.confirmation={revision:'a'.repeat(64),sourceRevision:state.revision,pageOrder:state.pages.map(p=>p.captureId),pages:data.texts.map((text,i)=>({captureId:state.pages[i].captureId,text})),text:data.texts.join('\n\n')};
+   }
+   throw Error(data.action);
+ }
+ const btn=t=>[...document.querySelectorAll('button')].find(x=>x.textContent===t);
+ const click=async t=>{await wait(()=>btn(t)&&!btn(t).disabled);btn(t).click()};
+ const ready=()=>wait(()=>!host.querySelector('[aria-busy]'));
+ const dispose=mountScan(host,{call,answer});
+ return {host,answer,click,btn,ready,dispose,calls,state,img:()=>img,stops:()=>stops,opens:()=>opens,close:()=>{dispose();win.close();}};
+}
+for(const mode of ['pilot','delayed','cancel','deny','manual','wrong','error']){
+ test('live student '+mode,async t=>{
+  const f=setup(mode);t.after(f.close);
+  const {click,btn,calls,host,ready,answer}=f;
+  if(mode==='manual'){await click('Handschrift erfassen');await ready();}
+  await click('Aufsatz live scannen');
+  await wait(()=>f.opens()===1);
+  if(mode==='deny'){await ready();assert.ok(host.textContent.includes('Seite fotografieren'));assert.equal(document.querySelector('dialog'),null);return;}
+  if(mode==='cancel'){await click('Abbrechen');await ready();assert.equal(f.stops(),1);assert.deepEqual(calls,['list']);return;}
+  await wait(()=>btn('Noch mal'));assert.equal(f.stops(),1);
+  assert.equal(document.querySelector('dialog span').textContent,'24 von 24 erfasst');
+  assert.deepEqual(calls,['list']);
+  await click(mode==='manual'?'Seite speichern':'Speichern und lesen lassen');await ready();
+  if(['wrong','manual'].includes(mode)){assert.ok(!calls.includes('recognize'));return;}
+  if(mode==='error'){await f.dispose.refresh();assert.equal(calls.filter(v=>v==='recognize').length,1);return;}
+  await wait(()=>host.querySelector('textarea'));await ready();
+  assert.equal(calls.filter(v=>v==='recognize').length,1);
+  const stored=await loadImage(f.img());assert.ok(stored.width>=1168&&stored.height>=1680);
+  const copy=createCanvas(stored.width,stored.height),c=copy.getContext('2d');c.drawImage(stored,0,0);
+  const bytes=c.getImageData(0,0,stored.width,stored.height).data;
+  for(let i=0;i<bytes.length;i+=40)if(bytes[i+1]>bytes[i]+50&&bytes[i+1]>bytes[i+2]+30)assert.fail('overlay leaked into upload');
+  const field=host.querySelector('textarea');
+  assert.equal(field.value,'Der Igel\n\nIch wahr da.');
+  field.value='Der Igel\n\nIch wahr hier.';field.dispatchEvent(new Event('input'));
+  await click('Abschrift bestätigen');await ready();
+  assert.equal(answer.value,'Der Igel\n\nIch wahr hier.');
+  assert.equal(f.dispose.getLeaveState().hasDraft,false);
+  assert.deepEqual(calls.filter(c=>c!=='list'),['add','recognize','confirm']);
+ });
+}
