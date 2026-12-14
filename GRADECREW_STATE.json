@@ -6414,6 +6414,22 @@
       "unchanged_files": 855,
       "device_test": "physical_ios_pending",
       "evidence": "staging/essay-camera/HANDOFF.md · Verified live mosaic, camera, scan UI hashes. 56 local tests. Chrome resumed 181-character confirmed answer and next-page control. No submission. Wilma rubric outcome pending."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX",
+      "verified_commit": "4ba128f19c62b4806ca56df31d512897070cd08d",
+      "version": "590ec7301466a5db",
+      "release": "1797284538901000",
+      "previous_version": "bdd76419576adc3b",
+      "verified_files": 858,
+      "unchanged_files": 856,
+      "device_test": "physical_ios_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Continuous focus comparison and overview. Two public SHA-256 confirmed. 61 local tests including 31 simulated camera poses. No new OCR or submission."
     }
   ],
   "blockers": [
