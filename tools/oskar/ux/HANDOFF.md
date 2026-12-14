@@ -1,0 +1,13 @@
+# GC-EXTENDED-QUESTION-TYPES-01 · OSKAR-0b9f576c · Aufgabenlabor
+15.12.2026 · Fachchat Staging-Bedienung. Chat-Link unbekannt. Eigener Zweig feature/oskar-ux-0b9f576c ab PR 474 (93360b30). Gleichnamiger privater Mac-Arbeitsbereich work/oskar-ux-0b9f576c auf private/oskar-ux-0b9f576c ab 516e087. Tatsächliches Modell unbekannt, kein Wechsel. Kein eigenständiger Gesamtdeploy dieses Branches. Nur gemeinsame selektive Montage beim bestehenden Staging-Betreiber. Änderungen der parallelen Lernrunde, Remy, Preisrechnung und Scanner erhalten.
+
+## Ausgangslage und Bedienprobe
+- main 4e09043c, Development Status 49306028392 / 151710595731 älter als PR 474 (+27/-0 zu feature/remy-live-review-20261202) und 475 (8398bf20, +13/-0 zu feature/gc-ai-routing-02-fundus-20261214). Beide Entwürfe. Abgleich extra zu unregistrierten Branches. Oskar-Quittung vor dieser Arbeit 00034-jej / 00022-yen und Hosting a36a117061aa735f, 860 Pfade. Kein neuer Lauf angenommen.
+- Auf gradecrew-staging-2026 führt Aufgabenlabor zur alten Dreisatzsammlung. Chrome mit Anzeigename Admin, kein sichtbarer Administrationsknopf. Bereits laufende synthetische Serie ohne KI-Kosten über „Offene Fälle“ geprüft. Alle 16 sichtbaren Schnellprüfungen erfolgreich, 4 weitere zurückgehalten, Gesamtprüfung offen. Deutsch Satzfunktionen, alle drei Verbindungen richtig, 1,5 von 1,5. Kein Lehrkrafturteil, keine Freigabe.
+- SEC14/15/17 und PRIV12/13/15/19. Eigene Freigabe, Rücknahme, Kontowechsel, Text statt HTML, keine Schülereingaben übertragen. VIS02 Zuordnung, VIS04 Zeitachse, VIS06 Tabellendaten. Keine didaktische Abnahme aus einem Schnelltest ableiten. Bestehende alte Reservierung von 0,60 USD nicht anfassen. Keine neue Modellanfrage, kein Nachtbetrieb, keine Budgetänderung, keine Produktion.
+
+## TODO · branch_only
+- [x] Angemeldete Prüfung des Vorgängers und isolierter Arbeitsbereich. Letzter bestätigter lokaler Commit 7bddcc3. Mac-Verbindung während weiterer Sicherung abgerissen. Letzteren Commit und ungesicherten Zustand vor jeder Übernahme prüfen, ohne Überschreiben des lokalen Standes. GitHub-Wiederherstellung separat abgleichen.
+- [ ] Zusammenhängender Zugang von der Testübersicht, Prüfläufe als Start, nächste Aktion je Zustand. Keine Erweiterung von Rollen.
+- [ ] Oskars Lernrunde mit fokussierter Entscheidung, echter lokaler Probeantwort vor Lösungsvergleich, direktem Zugriff auf Freigaben, Rücknahme und Kostenstatus. Original-/Varianten-Zahlen trennen.
+- [ ] Schmal, Tablet und Desktop prüfen. Geschützte Einzelmontage mit Dateinachweis an vorhandenen Betreiber übergeben und anschließend live abnehmen. Keine isolierte Probe als Livebeleg anrechnen.
