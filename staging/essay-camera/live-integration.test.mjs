@@ -30,6 +30,9 @@ function setup(mode){
  ctx.fillStyle='#324656';ctx.fillRect(0,0,1536,2048);
  ctx.fillStyle='#f0eee6';ctx.fillRect(184,176,1168,1680);ctx.fillStyle='#173653';ctx.font='48px Arial';
  for(let i=0;i<21;i++)ctx.fillText('Der Igel geht fort. Es wahr ein mal. '+i,238,270+i*73);
+ const master=createCanvas(1536,2048);
+ master.getContext('2d').drawImage(sheet,0,0);
+ const move=y=>{ctx.fillStyle='#324656';ctx.fillRect(0,0,1536,2048);ctx.drawImage(master,0,y);};
  const backing=new WeakMap();
  function bitmap(node){
    if(node instanceof win.HTMLVideoElement)return sheet;
@@ -77,7 +80,7 @@ function setup(mode){
  const click=async t=>{await wait(()=>btn(t)&&!btn(t).disabled);btn(t).click()};
  const ready=()=>wait(()=>!host.querySelector('[aria-busy]'));
  const dispose=mountScan(host,{call,answer});
- return {host,answer,click,btn,ready,dispose,calls,state,img:()=>img,stops:()=>stops,opens:()=>opens,close:()=>{dispose();win.close();}};
+ return {move,host,answer,click,btn,ready,dispose,calls,state,img:()=>img,stops:()=>stops,opens:()=>opens,close:()=>{dispose();win.close();}};
 }
 for(const mode of ['pilot','delayed','cancel','deny','manual','wrong','error']){
  test('live student '+mode,async t=>{
@@ -109,3 +112,20 @@ for(const mode of ['pilot','delayed','cancel','deny','manual','wrong','error']){
   assert.deepEqual(calls.filter(c=>c!=='list'),['add','recognize','confirm']);
  });
 }
+test('page map stays visible during a long sweep after full green, finish only opens preview',async t=>{
+ const f=setup('pilot');t.after(f.close);
+ await f.click('Aufsatz live scannen');
+ await wait(()=>f.btn('Fertig'));
+ const map=document.querySelector('dialog canvas[aria-hidden=true][width="96"]');
+ assert.ok(map&&!map.hidden);
+ for(let i=1;i<=16;i++){
+   f.move(-i*24);
+   await new Promise(resolve=>setTimeout(resolve,177));
+ }
+ assert.equal(f.stops(),0);assert.ok(!map.hidden);
+ assert.equal(document.querySelector('dialog span').textContent,'24 von 24 erfasst');
+ await f.click('Fertig');await wait(()=>f.btn('Speichern und lesen lassen'));
+ assert.equal(f.stops(),1);assert.ok(map.hidden);
+ await f.click('Abbrechen');await f.ready();
+ assert.deepEqual(f.calls,['list']);
+});
