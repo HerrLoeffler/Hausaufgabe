@@ -10,7 +10,7 @@ export function inspect({data,width:w,height:h}) {
   }
   const light=median(middle),dark=median(rim);
   if(light<135)return {hint:'Mach mehr Licht und lege das Blatt in die Mitte.'};
-  if(light-dark<34)return {hint:'Zeig alle vier Ecken auf einem dunkleren Tisch.'};
+  if(light-dark<34)return {hint:'Geh etwas zurück. Zeig alle vier Ecken auf einem dunklen Tisch.'};
   const threshold=(light+dark)/2;
   if(rim.filter(v=>v>threshold).length>rim.length*.018)return {hint:'Geh etwas weiter weg. Zeig alle vier Ecken.'};
   // Locate the four edges on several independent cross sections.
@@ -218,7 +218,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         stream=media;track=media.getVideoTracks()[0];track.onended=fail;
         video.srcObject=media;await video.play();
         if(token!==serial)return;
-        let last=-1,started=0,misses=0;
+        let last=-1,started=0,misses=0,sourceWidth=0,sourceHeight=0;
         function tick(){
           if(token!==serial)return;
           try{
@@ -227,7 +227,8 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               last=video.currentTime;clearTimeout(watch);watch=setTimeout(fail,8000);
               const scale=512/Math.max(w,h),now=performance.now();
               const width=Math.round(w*scale),height=Math.round(h*scale);
-              if(probe.width!==width||probe.height!==height){
+              if(sourceWidth!==w||sourceHeight!==h){
+                sourceWidth=w;sourceHeight=h;
                 clear();hold({},now);probe.width=width;probe.height=height;actions.replaceChildren(exit);
               }
               ctx.drawImage(video,0,0,width,height);
@@ -244,7 +245,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 const state=mosaic.update(im,result.box);
                 text=state.hint;drawOverlay(overlay,im,anchor.box,state);
                 bar.value=state.good.filter(Boolean).length;
-                count.textContent=bar.value+' von '+total+' scharf';
+                count.textContent=bar.value+' von '+total+' erfasst';
                 if(state.complete){
                   hint.textContent=text;actions.replaceChildren(exit);
                   timer=setTimeout(()=>{if(token===serial)review(true);},460);
