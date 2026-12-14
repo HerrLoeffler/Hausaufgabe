@@ -51,3 +51,5 @@ Vorgeschlagener Test mit fünf Lehrkräften ohne Einführung. Nach fünf Sekunde
 ## Übergabe
 
 Grundlage PR 473, offener Entwurf, Stand 0e9217b7, bestehender Hosting-Nachweis laut Übergabe a5128d5e. Öffentliche Ansichten beider URLs im Browser und Übergang zu Arbeit 19 der lokalen Demo geprüft. Kein angemeldeter Test, keine Änderung an App, Release-Stufe der bestehenden Demo, Hosting oder Budget. Dieser Vorschlag ist noch nicht abgenommen. Nächster Schritt wäre ein isolierter Klickentwurf der beiden Beispielkorrekturen samt Rückgabe und Vergleich mit der heutigen Vorschau. Die Geräteabnahme aus PR 473 bleibt separat offen.
+
+- [ ] GC-DESIGN-05 · Galerie design/GradeCrew-20.html 84127dd8 branch_only. 20 Layoutideen, Auswahl offen. Navigation und Favoriten in Node simuliert, visuelle Geräteprüfung offen. Keine Veröffentlichung. Nächster Schritt ist die Auswahl für einen Funktionsprototyp.
