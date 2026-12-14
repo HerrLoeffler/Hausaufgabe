@@ -438,6 +438,65 @@
         "at": "2026-10-26",
         "label": "Martins neuer Auftrag zur Testübersicht, 26.10.2026; nur initiale Zuordnung."
       }
+    },
+    {
+      "key": "evidence-lab-20261214",
+      "title": "Aufgabenlabor: nächste Prüfrunde abnehmen",
+      "domainId": "learning",
+      "topicId": "aufgabenlabor",
+      "ownerId": "formats",
+      "externalTaskId": "GC-EXTENDED-QUESTION-TYPES-01",
+      "priority": 1,
+      "scope": "Journal und Kalibrieranfragen sind vorbereitet. Erneute Prüfungen behalten dieselbe Aufgabenkennung. Adapter, verbindliche Reservierung und echte visuelle Abnahme fehlen im belegten Journalstand.",
+      "acceptance": "Fiktiven Fall, Quelle, Ergebnis und Reload bezeugen; keine Gesamt- oder Livefreigabe.",
+      "next": "Aktuellen Laborkandidaten mit geprüftem Request-/Receiptadapter verbinden; danach einen freigegebenen fiktiven Fall abnehmen.",
+      "gap": "Adapter, verbindliche Reservierung und echte visuelle Abnahme fehlen im belegten Journalstand.",
+      "environment": "local; Staging-Abnahme offen",
+      "assignmentReviewRequired": true,
+      "source": {
+        "kind": "pinned_handoff",
+        "at": "2026-12-14",
+        "label": "Feste Quellenauszüge in company-evidence.json; historische Fachzuordnung noch bestätigen."
+      }
+    },
+    {
+      "key": "evidence-handwriting-20261214",
+      "title": "Handschrift: Befund speichern und wiederfinden",
+      "domainId": "web",
+      "topicId": "handschrift",
+      "ownerId": "editor",
+      "externalTaskId": "GC-PEDAGOGY-KB-01",
+      "priority": 1,
+      "scope": "Lokales PDF-/Befundlabor und Speicherkontrakte sind laut Übergabe geprüft. Vollständiger OCR-Vergleich und aktueller Staging-Rücklesetest sind noch nicht belegt.",
+      "acceptance": "Fiktiven Fall, Quelle, Ergebnis und Reload bezeugen; keine Gesamt- oder Livefreigabe.",
+      "next": "Engen Firebase-Kandidaten mit der aktuellen Quelle abgleichen und einen fiktiven Befund speichern sowie nach Reload rücklesen.",
+      "gap": "Vollständiger OCR-Vergleich und aktueller Staging-Rücklesetest sind noch nicht belegt.",
+      "environment": "local; Staging-Abnahme offen",
+      "assignmentReviewRequired": true,
+      "source": {
+        "kind": "pinned_handoff",
+        "at": "2026-12-14",
+        "label": "Feste Quellenauszüge in company-evidence.json; historische Fachzuordnung noch bestätigen."
+      }
+    },
+    {
+      "key": "evidence-central-20261214",
+      "title": "Firmenzentrale: bezeugten Arbeitsstand lokal prüfen",
+      "domainId": "central",
+      "topicId": "belegter-stand",
+      "ownerId": "brain",
+      "externalTaskId": "GC-BRAIN-01",
+      "priority": 1,
+      "scope": "Drei Fragen mit festen Quellen sowie lokale Rückfrage, Wiederaufnahme und Ergebnisnotiz in isolierter Vorschau.",
+      "acceptance": "Browser/Reload und Quellenauszüge mit fiktiven Notizen prüfen; keine Fach- oder Livefreigabe.",
+      "next": "Eine lokale Rückfrage speichern, neu laden und anschließend den nächsten Schritt vormerken.",
+      "gap": "Menschliche Bedienabnahme und separate Produktanschlüsse bleiben offen.",
+      "environment": "local",
+      "source": {
+        "kind": "human_brief",
+        "at": "2026-12-14",
+        "label": "Beauftragte isolierte Überarbeitung der vorhandenen Firmenzentrale, GC-BRAIN-01."
+      }
     }
   ],
   "domainIds": [

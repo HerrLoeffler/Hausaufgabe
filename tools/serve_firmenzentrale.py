@@ -8,6 +8,11 @@ from central_desktop import identity
 ROOT=Path(__file__).resolve().parents[1]
 APP=ROOT/'docs/prototypes/firmenzentrale'
 
+def preview_data_dir(root,requested=None):
+ root=Path(root).resolve();base=root/'.preview';target=Path(requested) if requested else base/'runtime'
+ if base.resolve()!=base or not target.resolve().is_relative_to(base):raise ValueError('Die Vorschau benötigt einen eigenen Datenordner innerhalb von .preview. Originaldaten sind nicht zulässig.')
+ return target.resolve()
+
 class Handler(SimpleHTTPRequestHandler):
  protocol_version='HTTP/1.1'
  def allowed(self, write=False):
@@ -15,7 +20,10 @@ class Handler(SimpleHTTPRequestHandler):
   if self.headers.get('Host')!=expected:return False
   origin=self.headers.get('Origin')
   if origin is not None and origin!='http://'+expected:return False
-  if self.headers.get('Sec-Fetch-Site')=='cross-site':return False
+  if self.headers.get('Sec-Fetch-Site')=='cross-site':
+   # Opening the UI from Chrome is a top-level navigation, not an API read or write.
+   navigation=not write and self.headers.get('Sec-Fetch-Mode')=='navigate' and self.headers.get('Sec-Fetch-Dest')=='document' and not urlsplit(getattr(self,'path','/')).path.startswith('/api/')
+   if not navigation:return False
   if write and (origin!='http://'+expected or not secrets.compare_digest(self.headers.get('X-Central-Token',''),self.server.token)):return False
   return True
  def json(self,data,status=200):
@@ -39,11 +47,14 @@ class Handler(SimpleHTTPRequestHandler):
    if self.headers.get_content_type()!='application/json':raise ValueError('JSON erwartet')
    data=json.loads(self.rfile.read(size));path=urlsplit(self.path).path;service=self.server.service
    if not isinstance(data,dict):raise ValueError('Objekt erwartet')
+   if getattr(self.server,'offline_preview',False) and path not in ['/api/intake','/api/work-items/review','/api/work-items/change','/api/work-items/decision']:
+    return self.json({'error':'Isolierte Vorschau: nur lokale Notizen und Vormerken. Kein Chat-/Providerstart oder Quellenabruf.'},409)
    if path=='/api/intake':return self.json(service.intake.submit(data),201)
    if path=='/api/intake/answer':return self.json(service.intake.router.answer(data))
    if path=='/api/work-items':return self.json(service.operations.create(data),201)
    if path=='/api/work-items/change':return self.json(service.operations.change(data))
    if path=='/api/work-items/decision':return self.json(service.operations.decide(data))
+   if path=='/api/work-items/review':return self.json(service.operations.record_review(data))
    if path=='/api/work-items/progress':return self.json(service.operations.progress(data))
    if path=='/api/work-items/prepare':return self.json(service.operations.prepare_handoff(data))
    if path=='/api/work-items/dispatch':return self.json(service.operations.dispatch(data),202)
@@ -70,17 +81,24 @@ class Handler(SimpleHTTPRequestHandler):
   resolved=candidate.resolve()
   if not resolved.is_relative_to(allowed.resolve()) or not resolved.is_file():return str(APP/'__not_found__')
   return str(resolved)
+ def guess_type(self,path):
+  mime=super().guess_type(path)
+  return mime+'; charset=utf-8' if mime.startswith('text/') or mime in ['application/json','application/javascript'] else mime
  def end_headers(self):
   self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");super().end_headers()
  def log_message(self,*args):pass
 
 if __name__=='__main__':
- parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=8796);parser.add_argument('--data-dir',type=Path,default=ROOT.parent/'.gradecrew-central');parser.add_argument('--codex');args=parser.parse_args()
+ parser=argparse.ArgumentParser();parser.add_argument('--port',type=int);parser.add_argument('--data-dir',type=Path);parser.add_argument('--codex');parser.add_argument('--offline-preview',action='store_true');args=parser.parse_args()
+ if args.offline_preview:
+  if args.codex or args.port==8796:parser.error('Die isolierte Vorschau verwendet keinen Codex-Anschluss und nicht den aktiven App-Port8796.')
+  args.data_dir=preview_data_dir(ROOT,args.data_dir);args.port=8894 if args.port is None else args.port
+ else:args.data_dir=args.data_dir or ROOT.parent/'.gradecrew-central';args.port=8796 if args.port is None else args.port
  args.data_dir.mkdir(parents=True,exist_ok=True);lock=(args.data_dir/'service.lock').open('w')
  try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
  except BlockingIOError:raise SystemExit('Für diesen Datenbestand läuft bereits ein Dienst.')
- server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler);server.token=secrets.token_urlsafe(32);server.service=Service(ROOT,args.data_dir,args.codex)
- print(f'Firmenzentrale: http://127.0.0.1:{args.port}',flush=True)
+ server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler);server.token=secrets.token_urlsafe(32);server.offline_preview=args.offline_preview;server.service=Service(ROOT,args.data_dir,args.codex,start=not args.offline_preview);server.service.preview=args.offline_preview
+ print(f'Firmenzentrale: http://127.0.0.1:{server.server_port}',flush=True)
  try:server.serve_forever()
  except KeyboardInterrupt:pass
  finally:server.service.close();server.server_close()

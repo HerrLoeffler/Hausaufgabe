@@ -1,0 +1,5 @@
+Firmenzentrale: geerbter und erneut geprüfter Bestand
+Quelle PR295, Head4a175c8bacdaf04e20eec3ebbd0e8de41680959c
+Baseline am14.12.2026: 70Python- und44JavaScript-Verhaltenstests erfolgreich.
+
+Bestehende Vorgangskennungen, lokale Speicherung, Zuordnung und Verbindungswege werden übernommen. Die isolierte Vorschau verwendet einen eigenen Datenordner und startet keine Chat-/Providerverbindung. Diese Aussage erteilt keine Produkt-, Geräte- oder Livefreigabe.

@@ -232,7 +232,7 @@ const sendTask=button('Bearbeitung starten',async()=>{
 sendTask.id='send-task';$('#editor .dialog-foot').append(sendTask);
 central.subscribe((state,error)=>{
  sendTask.disabled=!state?.connected||Boolean(error);
- document.querySelector('.footnote span').textContent=error?'Verbindung unterbrochen · letzter bekannter Stand':state?.connected?'Codex verbunden · Live unverändert':'Chatanschluss wird geprüft';
+ document.querySelector('.footnote span').textContent=error?'Verbindung unterbrochen · letzter bekannter Stand':state?.preview?.enabled?'Isolierte Vorschau · kein Chatversand':state?.connected?'Codex verbunden · Live unverändert':'Chatanschluss wird geprüft';
  // Keep uncertain submissions bound to their original ID until the dialog acknowledges them.
 
 });

@@ -7,7 +7,8 @@ export function taskView(task,now=Date.now()){
  if(task.assessment?.state&&task.delivery!=='unknown')state=assessed[task.assessment.state]||state;
  const needsReview=Boolean(task.assessment?.sourceItemId&&obs.lastMessage?.id&&task.assessment.sourceItemId!==obs.lastMessage.id);if(needsReview&&task.delivery!=='unknown')state='Neue Meldung prüfen';
  const activity=stale?'Stand erneut prüfen':obs.live&&obs.activity==='active'?'Chatlauf aktiv':obs.live&&obs.activity==='idle'?'Chat wartet':'Aktivität unbestätigt';
- return {state,activity,stale,needsReview,complete:false,release:task.release?.label||'Veröffentlichung nicht bestätigt',lastMessage:obs.lastMessage?.text||'Noch keine zugeordnete Fachmeldung gelesen.',canSend:!['sending','sent','unknown'].includes(task.delivery),needsHuman:task.decision?.state==='open'||task.assessment?.state==='waiting_human'};
+ if(task.assignmentReviewRequired)state='Fachzuordnung bestätigen';
+ return {state,activity,stale,needsReview,complete:false,release:task.release?.label||'Veröffentlichung nicht bestätigt',lastMessage:obs.lastMessage?.text||'Noch keine zugeordnete Fachmeldung gelesen.',canSend:!task.assignmentReviewRequired&&!['sending','sent','unknown'].includes(task.delivery),needsHuman:task.decision?.state==='open'||task.assessment?.state==='waiting_human'||task.review?.question?.state==='open'};
 }
 export function workFor(items,domainId,topicId){return (items||[]).filter(t=>!t.archived&&(!domainId||t.domainId===domainId)&&(!topicId||t.topicId===topicId)).sort((a,b)=>a.priority-b.priority);}
 export function scopedRequests(requests,domainId,topicId){return (requests||[]).filter(r=>r.domainId===domainId&&r.topicId===(topicId||'all'));}

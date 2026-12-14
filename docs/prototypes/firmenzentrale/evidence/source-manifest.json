@@ -1,0 +1,44 @@
+{
+  "capturedAt": "2026-12-14",
+  "sources": [
+    {
+      "id": "lab",
+      "url": "./evidence/lab.txt",
+      "extractSha256": "bd86c69b3bea075f4c73bca2b122ec78f60189ca0ba6ada4074de20bf979124d",
+      "inputSha256": "f0ddbf42ac4e15d670fa8b435ec50d8ba771abffc209ec4716d7a22a04f711b9",
+      "commit": "2f8355c0e01520e64169b2ce2ee6222d77190949"
+    },
+    {
+      "id": "ocr",
+      "url": "./evidence/ocr.txt",
+      "extractSha256": "1bba9c19aba7245e8cbd9b367f41935e46cb32362a0a766f783dfe1cf86eb316",
+      "inputSha256": "83a22b7ebb1953370b03ca03aac67b76846321c8e9690af97d32d8b03db3330a",
+      "commit": "fe7fd41f9df43ded16e3792890ffe36e9a3ab6cf"
+    },
+    {
+      "id": "hosting",
+      "url": "./evidence/hosting.txt",
+      "extractSha256": "884a81cee4a9a7db9a09fe774f43e32c48bf6c4dee0b399349cc56e5b26e743f",
+      "inputSha256": "61d78d8480ba93ede3bba456186f034416cf7c4a48ba6ea14b90d011f9c41c68",
+      "version": "projects/gradecrew-staging-2026/sites/gradecrew-staging-2026/versions/7f4d0912898a1bed"
+    },
+    {
+      "id": "central",
+      "url": "./evidence/central.txt",
+      "extractSha256": "2e711f81f828716fdfede339ed23be26c7559c3c65f15853ebf1e6cc38eff318",
+      "commit": "4a175c8bacdaf04e20eec3ebbd0e8de41680959c"
+    },
+    {
+      "id": "expired-lab",
+      "url": "./evidence/expired-lab.txt",
+      "extractSha256": "3641ce743ea29d9ced320050cdfa29b7c9aa9aaac46dd60a7065f88f546c6ffc"
+    },
+    {
+      "id": "lab-update",
+      "url": "./evidence/lab-update.txt",
+      "extractSha256": "b0629e6a540733190c301c4511d6a1ec5557ed73ad5618696919cbc10c5f74c6",
+      "inputSha256": "2ab3b076188311157f7f5bec0ce26baec369e21f2e85cf9622b1304505f1ae54",
+      "commit": "736d6a79d74d9202b9da5955feac2490c8d53033"
+    }
+  ]
+}

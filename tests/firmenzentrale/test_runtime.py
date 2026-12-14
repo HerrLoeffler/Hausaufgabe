@@ -79,6 +79,12 @@ class HTTPBoundaryTests(unittest.TestCase):
   h=self.handler()
   for path in ['/../../tools/central_runtime/store.py','/%2e%2e/%2e%2e/central.sqlite','/assets/gradecrew/../../../../START_HERE.md','/api/../central.sqlite']:
    self.assertTrue(h.translate_path(path).endswith('__not_found__'))
+ def test_chrome_document_navigation_can_open_ui_but_not_api_or_cross_site_writes(self):
+  h=self.handler();h.path='/';h.headers['Sec-Fetch-Site']='cross-site';h.headers['Sec-Fetch-Mode']='navigate';h.headers['Sec-Fetch-Dest']='document'
+  self.assertTrue(h.allowed())
+  h.path='/api/state';self.assertFalse(h.allowed())
+  h.path='/';self.assertFalse(h.allowed(True))
+  h.headers.replace_header('Sec-Fetch-Mode','cors');self.assertFalse(h.allowed())
 
 class ModelChoiceTests(unittest.TestCase):
  def test_bounded_model_selection_without_fallback(self):

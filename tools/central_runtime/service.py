@@ -9,6 +9,7 @@ from .operations import Operations
 from .desktop_host import DesktopHost
 from .intake import Intake
 from .intake_routing import LocalCoordinator
+from .evidence import load_evidence
 
 def choose_model(brief):
  if brief.get('context',{}).get('executionRole')=='coordination':return 'gpt-6-luna'
@@ -42,7 +43,7 @@ class Service:
    threading.Thread(target=self.loop,daemon=True).start()
   except Exception as e:self.error=str(e)[:500];self.ready=False
  def state(self):
-  return {'connected':self.ready and self.rpc is not None and self.rpc.process.poll() is None,'error':self.error,'version':self.version,'profile':'Analyse, Konzepte und Berichte. Produktcode, externe Nachrichten und Liveänderungen sind nicht freigegeben.','models':[{'id':m.get('id'),'model':m.get('model')} for m in self.models],'requests':[{k:v for k,v in r.items() if k!='context'} for r in self.store.list()],'sources':self.sources.public(),'releases':self.releases.public(),'operations':self.operations.public(),'intake':{'items':self.intake.items(),'connected':self.ready,'mode':'own-specialists','profile':'Analyse, Konzepte und quellengebundene Berichte. Produktänderungen und Livefreigaben sind nicht enthalten.'}}
+  return {'evidence':load_evidence(self.root),'preview':{'enabled':bool(getattr(self,'preview',False))},'connected':self.ready and self.rpc is not None and self.rpc.process.poll() is None,'error':self.error,'version':self.version,'profile':'Analyse, Konzepte und Berichte. Produktcode, externe Nachrichten und Liveänderungen sind nicht freigegeben.','models':[{'id':m.get('id'),'model':m.get('model')} for m in self.models],'requests':[{k:v for k,v in r.items() if k!='context'} for r in self.store.list()],'sources':self.sources.public(),'releases':self.releases.public(),'operations':self.operations.public(),'intake':{'items':self.intake.items(),'connected':self.ready,'mode':'own-specialists','profile':'Analyse, Konzepte und quellengebundene Berichte. Produktänderungen und Livefreigaben sind nicht enthalten.'}}
  def submit(self,payload,role=None,user_intent=None):
   # Existing ID can always be recovered, including while disconnected.
   try:

@@ -46,13 +46,13 @@ class Operations:
    if 'priority' in payload:
     if type(payload['priority']) is not int or not 1<=payload['priority']<=99:raise ValueError('Ungültige Priorität')
     changes['priority']=payload['priority']
-   if 'ownerId' in payload and payload['ownerId']!=value['ownerId']:
+   if 'ownerId' in payload and (payload['ownerId']!=value['ownerId'] or value.get('assignmentReviewRequired')):
     owner=self.owners.get(payload['ownerId'])
     if not owner or owner['role']!='implementer' or value['domainId'] not in owner['domains']:raise ValueError('Dieser Chat ist für diese Umsetzung nicht zuständig. Zentralen koordinieren ausschließlich.')
     cp=payload.get('checkpoint')
     if not isinstance(cp,dict) or not re.fullmatch(r'[a-f0-9]{7,40}',cp.get('commit','')) or any(not isinstance(cp.get(k),str) or not cp[k].strip() for k in ['branch','handoff','files','attempts','unfinished']) or not payload.get('scope'):raise ValueError('Vor dem Wechsel: Commit, Branch, Übergabe, Dateigrenzen, Versuche und offene Läufe sichern; neuen Umfang angeben.')
     if value.get('delivery') in ['sending','sent','unknown']:raise ValueError('Eine offene Übermittlung zuerst im bisherigen Chat klären. Kein zweiter Start.')
-    changes.update(ownerId=owner['id'],ownerConversationId=owner['conversationId'],checkpoint=cp,delivery='assigned',originTurnId=None,acknowledgementItemId=None)
+    changes.update(ownerId=owner['id'],ownerConversationId=owner['conversationId'],checkpoint=cp,assignmentReviewRequired=False,delivery='assigned',originTurnId=None,acknowledgementItemId=None)
    if not changes:raise ValueError('Keine Änderung angegeben')
    return self.save(dict(value,**changes),'assignment_changed',changes)
  def decide(self,payload):
@@ -60,6 +60,25 @@ class Operations:
    value=self.checked(payload);answer=payload.get('answer','').strip()
    if not value.get('decision') or not answer or len(answer)>4000:raise ValueError('Bitte die konkrete Frage beantworten.')
    decision=dict(value['decision'],answer=answer,state='answered',answeredAt=now(),actor='Martin');return self.save(dict(value,decision=decision),'human_decision',decision)
+ def record_review(self,payload):
+  """Local working notes only; never dispatch, resume a worker or award release."""
+  with self.lock,self.store.lock,self.store.db:
+   item=self.checked(payload);action=payload.get('action');text=payload.get('text','')
+   if action not in ['question','answer','pause','resume','result']:raise ValueError('Unbekannte lokale Handlung.')
+   if not isinstance(text,str) or len(text)>4000 or (action!='resume' and not text.strip()):raise ValueError('Bitte einen Text mit höchstens 4000 Zeichen eingeben.')
+   review=json.loads(json.dumps(item.get('review',{'state':'open'})));stamp=self.clock()
+   if action=='question':
+    if review.get('question',{}).get('state')=='open':raise ValueError('Die bestehende Rückfrage zuerst beantworten.')
+    review['question']={'text':text.strip(),'state':'open','at':stamp,'kind':'local_note'}
+   elif action=='answer':
+    if review.get('question',{}).get('state')!='open':raise ValueError('Es gibt keine offene lokale Rückfrage.')
+    review['question'].update(state='answered',answer=text.strip(),answeredAt=stamp)
+   elif action=='pause':review.update(state='paused',resumeNext=text.strip(),pausedAt=stamp)
+   elif action=='resume':
+    if review.get('state')!='paused':raise ValueError('Dieser lokale Vorgang ist nicht vorgemerkt.')
+    review.update(state='open',resumedAt=stamp)
+   elif action=='result':review['result']={'text':text.strip(),'at':stamp,'kind':'local_note','accepted':False}
+   return self.save(dict(item,review=review),'local_'+action,{'text':text.strip(),'kind':'local_note'})
  def create(self,payload):
   if not isinstance(payload,dict):raise ValueError('Auftrag fehlt')
   try:ident=str(uuid.UUID(payload['id']))
@@ -154,6 +173,7 @@ class Operations:
    try:request_id=str(uuid.UUID(payload.get('requestId','')))
    except (ValueError,TypeError):raise ValueError('Übermittlungskennung fehlt')
    owner=self.owners[value['ownerId']]
+   if value.get('assignmentReviewRequired'):raise ValueError('Die aktuelle Fachzuständigkeit ist noch nicht bestätigt. Kein Versand.')
    if owner['role']!='implementer':raise ValueError('Zentralen koordinieren; keine Implementierung an diesen Chat senden.')
    if value.get('delivery') in ['prepared','sending','sent','unknown']:raise ValueError('Diese Übermittlung zuerst im zugeordneten Chat prüfen. Kein Doppelstart.')
    if not self.host or not self.host.ready:raise ValueError('Desktop-Steueranschluss nicht erreichbar. Zuordnung gespeichert; Nachricht noch nicht gesendet. Den bestehenden Fachchat öffnen oder Anschluss prüfen.')
@@ -225,6 +245,7 @@ class Operations:
  def prepare_handoff(self,payload):
   with self.lock,self.store.lock,self.store.db:
    task=self.checked(payload);message=payload.get('message','')
+   if task.get('assignmentReviewRequired'):raise ValueError('Die aktuelle Fachzuständigkeit zuerst bestätigen. Noch keine Übergabe vorbereiten.')
    if not isinstance(message,str) or not message.strip() or len(message)>12000:raise ValueError('Bitte eine konkrete Nachricht eingeben.')
    if task.get('delivery') in ['sending','sent','unknown']:raise ValueError('Vorige Übermittlung zuerst im Fachchat klären. Kein zweiter Auftrag.')
    fingerprint=digest(message)

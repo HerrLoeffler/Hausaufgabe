@@ -2,11 +2,15 @@ import {domains} from './portfolio.mjs';
 import {statusName} from './runtime-view.mjs';
 import {taskView,scopedRequests,date,plainSummary,evidenceLinks} from './operations-model.mjs';
 import {el,add,link,button,field,details,textPair,act,chatLink} from './operations-ui.mjs';
+import {renderCaseReview} from './case-review.mjs';
+import {renderEvidenceSources} from './evidence-view.mjs';
 export function renderWorkDetail(root,client,ops,id,life){
  const task=ops.items.find(x=>x.id===id);if(!task){add(root,el('h1','Auftrag nicht gefunden'),link('Alle Aufträge','#/arbeit/auftraege'));return;}
  const owner=ops.owners.find(x=>x.id===task.ownerId),v=taskView(task),d=domains.find(x=>x.id===task.domainId);
  add(root,link('Alle Aufträge','#/arbeit/auftraege','ops-text-link'),add(el('header',undefined,'ops-heading'),add(el('div'),link(d?.name||task.domainId,`#/arbeit/bereich/${task.domainId}`,'ops-domain-label'),el('h1',task.title),el('p',v.state,'ops-status')),chatLink(owner)));
  const facts=el('section',undefined,'ops-work-facts');add(facts,textPair('Zuständig',owner.title),textPair('Nächster Schritt',task.next),textPair('Noch offen',task.gap));root.append(facts);
+ const pinned=client.state?.evidence?.items?.find(x=>x.workKey===task.key);if(pinned)root.append(renderEvidenceSources(client.state.evidence,pinned));
+ renderCaseReview(root,client,task);
  let questionPanel=null;
  if(v.needsReview)root.append(el('p','Seit dem festgehaltenen Stand liegt eine neue Meldung vor. Nächsten Schritt und offene Punkte damit abgleichen.','ops-connection-note'));
  const stateLine=el('div',undefined,'ops-evidence-line');add(stateLine,el('span',task.acknowledgement?'Übernahme mit Meldung belegt':'Aufnahme noch nicht bestätigt'),el('span',v.activity),el('span',v.release));root.append(stateLine);
@@ -16,7 +20,7 @@ export function renderWorkDetail(root,client,ops,id,life){
  if(questionPanel)aside.append(questionPanel);add(aside,el('h2','Auftragsakte'),textPair('Beauftragt',task.source?.at||date(task.createdAt)),textPair('Ziel',task.acceptance||task.scope),textPair('Zuletzt festgehaltener Fortschritt',task.progressEvidence?.text?plainSummary(task.progressEvidence.text,260):'Noch kein Schritt ausdrücklich als Fortschritt bestätigt.'),el('p',task.lastProgressAt?date(task.lastProgressAt):'Neue Meldungen werden separat angezeigt.','ops-muted'));
  const next=field('Nächsten Schritt ändern','next',task.next),err=el('p',undefined,'error');next.input.dataset.keep='next-'+id;
  aside.append(details('Nächsten Schritt bearbeiten',next.label,button('Änderung speichern',()=>act(client,'/api/work-items/change',{id,revision:task.revision,next:next.input.value},err)),err));
- const changeOwner=ownerForm(client,ops,task);aside.append(details('Zuständigkeit übergeben',changeOwner));add(body,conversation,aside);root.append(body);
+ const changeOwner=ownerForm(client,ops,task);aside.append(details(task.assignmentReviewRequired?'Fachzuordnung bestätigen oder übergeben':'Zuständigkeit übergeben',changeOwner));add(body,conversation,aside);root.append(body);
  renderDispatch(conversation,client,ops,task,owner,v);
  const analysis=el('section',undefined,'ops-area-analysis');root.append(analysis);renderAnalysis(analysis,client,{domainId:task.domainId,topicId:task.topicId,title:task.title,area:d?.area||'tech'},task.id);
  root.append(details('Verbrauch und Modellangaben',el('p','Der Verbrauch der Fachchats ist hier nicht als Abrechnung belegt. Zuordnen, Quellen lesen und Status berechnen lösen keinen neuen Modellauftrag aus. Analyseaufträge verwenden das im Auftrag angegebene Modell; tatsächliche Laufangaben bleiben beim jeweiligen Ergebnis. Es werden keine Token- oder Kosteneinsparungen geschätzt.','ops-muted')));
@@ -54,14 +58,15 @@ function renderDispatch(parent,client,ops,task,owner,v){
    catch{const copy=field('Vorbereitete Übergabe zum Kopieren','prepared-envelope',result.text);copy.input.readOnly=true;box.append(copy.label);error.textContent='Das Briefing ist gespeichert. Bitte den angezeigten Text kopieren und im bestehenden Fachchat einfügen.';}
    await client.refresh();
   }catch(e){error.textContent=e.message;}finally{manual.disabled=false;}
- },'button primary');manual.disabled=!v.canSend||task.delivery==='prepared';
+ },'button primary');manual.disabled=Boolean(client.state?.preview?.enabled)||!v.canSend||task.delivery==='prepared';
  add(box,manual,chatLink(owner),error);
- if(ops.host.connected){const send=button('Direkt an Fachchat senden',async()=>{send.disabled=true;await act(client,'/api/work-items/dispatch',{id:task.id,revision:task.revision,requestId:crypto.randomUUID(),message:message.input.value},error);send.disabled=!v.canSend;});send.disabled=!v.canSend||task.delivery==='prepared';box.append(send);}
+ if(client.state?.preview?.enabled)box.append(el('p','In dieser isolierten Vorschau sind Übergabe und Versand gesperrt. Lokale Arbeitsnotizen bleiben nutzbar.','ops-connection-note'));
+ else if(ops.host.connected){const send=button('Direkt an Fachchat senden',async()=>{send.disabled=true;await act(client,'/api/work-items/dispatch',{id:task.id,revision:task.revision,requestId:crypto.randomUUID(),message:message.input.value},error);send.disabled=!v.canSend;});send.disabled=!v.canSend||task.delivery==='prepared';box.append(send);}
  else box.append(el('p','Der direkte Desktopversand ist noch nicht verbunden. Die vorbereitete Übergabe wird erst nach dem Einfügen und Absenden im richtigen Fachchat als angekommen bestätigt.','ops-connection-note'));
  if(task.delivery==='prepared'){box.append(el('p','Die Übergabe ist gespeichert, aber ihre Zustellung ist noch nicht bestätigt. Im Fachchat einfügen und bewusst absenden.','ops-connection-note'));
   const copy=button('Vorbereitetes Briefing erneut anzeigen',async()=>{try{const r=await fetch('/api/work-items/'+task.id);const d=await r.json();const f=field('Gespeicherte Übergabe','prepared-copy',d.item.preparedEnvelope||'');f.input.readOnly=true;box.append(f.label);}catch{error.textContent='Gespeicherte Übergabe nicht erreichbar.';}});box.append(copy);
  }
- if(!v.canSend)box.append(el('p','Die frühere Übermittlung zuerst im zugeordneten Chat prüfen. Ein weiterer Start ist gesperrt.','ops-connection-note'));
+ if(!v.canSend)box.append(el('p',task.assignmentReviewRequired?'Die aktuelle Fachzuständigkeit ist noch nicht bestätigt. Noch keine Übergabe vorbereiten.':'Die frühere Übermittlung zuerst im zugeordneten Chat prüfen. Ein weiterer Start ist gesperrt.','ops-connection-note'));
  parent.append(box);
 }
 export function renderAnalysis(parent,client,scope,workItemId){
