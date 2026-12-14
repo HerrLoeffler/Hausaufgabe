@@ -30,7 +30,7 @@ async function open({tx,db,base,binding,owner,G,state,admin,at}){
    const item=night.top[d.index],p=item.p;
    item.decision=d.vote;
    if(d.vote==='reject'){
-    const existing=state.discovery;
+    
     const temp={...state,discovery:{id:d.requestId,plans:[p],batch:[],selected:-1,skipped:{}}};
     G.discovery.apply(temp,{op:'skipIdea',id:d.requestId,index:0,vote:'Unklar'},d.requestId);
     O.observe(G,ledger,temp,{op:'skipIdea',index:0,requestId:d.requestId,vote:'Zurückgestellt'},at);
@@ -66,6 +66,6 @@ async function open({tx,db,base,binding,owner,G,state,admin,at}){
   ledger.last={op:d.op,status,receipt,at};
   save()
  }
- return {enrich,local,after,before,accept,finish}
+ return {enrich,local,after,before,accept,finish,lookup:{serial:ledger.serial,rows:ledger.rows.slice(-6).map(r=>({issue:r.issue||'',kind:r.kind})),studies:[]}}
 }
 module.exports={open,manual};

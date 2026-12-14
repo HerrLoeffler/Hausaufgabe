@@ -91,7 +91,9 @@ test('Quelle → überprüfbare Hypothese → neuartiger nächster Auftrag, kein
  await assert.rejects(()=>invoke('investigate',{confirm:true}));
  assert.equal(calls.length,0);
  await invoke('refresh');
- const x=await invoke('investigate',{confirm:true},'a',()=>({source:'WWC Algebra',hypothesis:'Mit zwei Wegen wird die Wahl beobachtbar.',counter:'Der erste Weg ist immer richtig.',cause:'Eine Wahlmöglichkeit fehlt.',experiment:'Gegenprobe mit zwei verschiedenen Wegen.'}));
+ const x=await invoke('investigate',{confirm:true},'a',()=>({tool:{first:{kind:'witness',lens:'Direkt'},second:{kind:'fair',lens:'Gegenprobe'},mode:'Vorhersage festhalten'},source:'WWC Algebra',hypothesis:'Mit zwei Wegen wird die Wahl beobachtbar.',counter:'Der erste Weg ist immer richtig.',cause:'Eine Wahlmöglichkeit fehlt.',experiment:'Gegenprobe mit zwei verschiedenen Wegen.'}));
+ assert.equal(x.oskar.studies[0].prototype.parts.length,2);
+ assert(!JSON.stringify(x.oskar.studies[0].prototype).includes('"key"'));
  assert(x.oskar.studies[0].url.startsWith('https://ies.ed.gov'));
  await invoke('generateTen',{brief:'',confirm:true},'a',()=>({ideas:D.examples().plans.map(({note,...p})=>p),neu:'Tonspuren auf einer Zeitleiste anordnen.'}));
  assert.match(calls[1].input[1].content,/Mit zwei Wegen/);
@@ -104,7 +106,7 @@ function nightFixture(){
  const state=()=>JSON.parse(read(ref)?.body||'{}');
  const a={db,binding,G,project:'gradecrew-staging-2026',owner:'a',now:new Date(),parse:JSON.parse,
   refresh:async()=>[{name:'WWC Algebra',url:'https://ies.ed.gov/ncee/wwc/practiceguide/20',checked:stamp(),state:'current',methods:['Algebra']}],
-  runner:{...require(root+'/test-source/tools/remy-mehrfeld30/training/runner.cjs'),sendReserved:async req=>{
+  runner:{getLiterature:async()=>{throw Error("offline")},...require(root+'/test-source/tools/remy-mehrfeld30/training/runner.cjs'),sendReserved:async req=>{
     const n=state();
     let x={source:'WWC Algebra',hypothesis:'Mit zwei Wegen wird die Wahl beobachtbar.',counter:'Der erste Weg ist immer richtig.',cause:'Eine Wahlmöglichkeit fehlt.',experiment:'Gegenprobe mit zwei verschiedenen Wegen.'};
     if(n.phase===2)x={ideas:D.examples().plans.map(({note,...p})=>({...p,lens:D.stages[n.round%3]})),neu:'Tonspuren auf einer Zeitleiste anordnen.'};
@@ -185,4 +187,20 @@ test('Montierter Worker · Auswahl bis zur konkreten strukturierten Provideranfr
  assert(!await Remy.load(db,'a',input,binding,memory));assert(!await creation());
  assert.equal((await invoke('state')).oskar.usage.bad,1);
  assert(!sent[2].userPrompt.includes('Belege abgleichen'))
+});
+test('Literaturrecherche überträgt ausschließlich redaktionelle Suchbegriffe und speichert begrenzte Titelfunde',async()=>{
+ const {lookup}=require('./literature.cjs');
+ const found=await lookup({rows:[{kind:'fair',issue:'Fachfehler',title:'Private Eingabe'}]},async(url,params)=>{
+  assert(!url.includes('Private'));assert.equal(params.redirect,'error');
+  const paper={DOI:'10.1234/abcd',title:['Educational research in schools'],published:{'date-parts':[[2020]]}};
+  return Response.json({message:{items:[paper,paper,{...paper,DOI:'http://outside'}]}})
+ });
+ assert.equal(found.length,1);assert.equal(found[0].metadataOnly,true);assert.equal(found[0].url,'https://doi.org/10.1234/abcd');
+});
+test('Werkstatt · Kombination aus getrennten Fächern und Ansichten, kein ausführbarer Modellcode',()=>{
+ const P=require('./prototype.cjs');
+ const tool={mode:'Vergleichen und überarbeiten',first:{kind:'witness',lens:'Direkt'},second:{kind:'habitat',lens:'Gegenprobe'}};
+ assert.equal(P.compile(G,tool).parts.length,2);
+ assert.throws(()=>P.compile(G,{...tool,second:tool.first}));
+ assert.throws(()=>P.compile(G,{...tool,mode:'unbekannt'}));
 });

@@ -32,12 +32,14 @@ B=A/'build'
 pristine=json.loads((R/'artifacts/kreativlabor-entdecken-20261214/manifest.json').read_text())
 assert json.loads((B/'manifest.json').read_text())==pristine
 svc=A/'studio-service.cjs'
-support=['evidence.cjs','research.cjs','service.cjs','night.cjs']
+support=['evidence.cjs','research.cjs','service.cjs','night.cjs','prototype.cjs','literature.cjs']
 edit(svc,"const now=","const Oskar=require('./service.cjs');\nconst now=")
 edit(svc,"['./studio-core.cjs'",str(['./'+s for s in support])[:-1]+",'./studio-core.cjs'")
 edit(svc,"const discovery=['generateTen','learnTen']","const discovery=['generateTen','learnTen','investigate']")
 for f in (svc,A/'mount.js'):
  edit(f,"'generateTen','learnTen','pupilSave'","'morning','confirmFit','release','revise','withdraw','investigate','generateTen','learnTen','pupilSave'")
+edit(svc,'amount,previous:state.sources','amount,previous:state.sources,lookup:journal.lookup')
+edit(svc,'else sources=await refresh(previous,get);',"else sources=await require('./literature.cjs').update(refresh,result.lookup,previous,get);")
 edit(svc,"  if(d.op==='state')","  const journal=await Oskar.open({tx,db,base,binding,owner,G:GC,state,admin,at:now()});\n  if(d.op==='state')")
 edit(svc,'data:view(state,role,c,owner,uid)','data:journal.enrich(view(state,role,c,owner,uid))',3)
 edit(svc,"  if(discovery||d.op==='remy'", """  if(Oskar.manual.includes(d.op)){
@@ -56,10 +58,12 @@ edit(svc,"return validAdmin?view(state,'admin',c,owner,uid)","return validAdmin?
 edit(svc,"record:JSON.stringify(discovery?state.discovery", "record:JSON.stringify(d.op==='investigate'?journal.enrich({state:{}}).state.oskar.studies[0]||null:discovery?state.discovery")
 edit(A/'sources.cjs',"const feeds=[","""const feeds=[
  ['WWC Algebra','https://ies.ed.gov/ncee/wwc/practiceguide/20',{'intentionally choose from alternative algebraic strategies':'Algebra · verschiedene Lösungswege bewusst auswählen'}],""")
-edit(A/'tests.cjs','a.equal(urls.length,9)','a.equal(urls.length,10)')
+edit(A/'tests.cjs','a.equal(urls.length,9)','a.equal(urls.length,11)')
 edit(A/'tests.cjs',"b.state.sources[1].state","b.state.sources[2].state")
 edit(A/'tests.cjs','again[0]','again[1]',2)
 edit(A/'panel.js','neun freigegebene','zehn freigegebene')
+edit(A/'panel.js','neu abrufen. Er erkennt','neu abrufen und über Crossref nach Fachartikeln suchen. Literaturtitel sind Suchhinweise und keine Wirksamkeitsbelege. Der Dienst erkennt')
+edit(A/'panel.js'," if(!admin()&&data.pupil)", " if(!admin()&&data.pupil)")
 edit(A/'mount.js',"Kreativlabor öffnen","Oskars Kreativlabor öffnen")
 edit(A/'mount.js',"frame.title='GradeCrew Modellatelier'","frame.title=view.role==='admin'?'Oskars Kreativlabor':'Aufgabe testen'")
 edit(A/'mount.js','height:40px','height:44px')
@@ -127,7 +131,7 @@ edit(index,'}, progress, profile?.settings?.defaultDescription);','}, progress, 
 edit(index,'    console.info("KI-Hintergrundauftrag fertig:"',"""    if(oskarContext?.selected)await require('./lib/oskar/remy.cjs').record(db,oskarContext.selected,jobId,questions,uid,quiz.code);
     console.info("KI-Hintergrundauftrag fertig:" """ .rstrip())
 manifest={**pristine,'studio':SOURCE,'binding':binding,'workerCandidate':H(W.read_bytes()),'workerIndexBefore':beforeIndex,'changed':{str(f.relative_to(overlay)):H(f.read_bytes()) for f in sorted(overlay.rglob('*')) if f.is_file()}}
-assert len(manifest['changed'])==13
+assert len(manifest['changed'])==15
 for f in overlay.rglob('*'):
  if f.suffix in ['.js','.mjs','.cjs']: run('node','--check',str(f))
 with zipfile.ZipFile(W) as z:

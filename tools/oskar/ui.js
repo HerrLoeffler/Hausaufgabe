@@ -65,6 +65,8 @@ function oskarBoard(main){
  for(const [i,s] of (o?.studies||[]).entries()){
   const b=details(labNote,s.hypothesis);if(!i)b.open=true;
   for(const [k,v] of [['Vermutete Ursache',s.cause],['Gegenprobe',s.counter],['Nächster Versuch',s.experiment],['Anregung',s.signal]]){add(b,'strong','',k);add(b,'p','',v)}
+  add(b,'p','',s.scope+' · '+s.limit);
+  if(s.prototype)oskarPrototype(b,s.prototype);
   const a=add(b,'a','',s.source+' · '+shortDate(s.checked)+' ↗');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';
  }
  if(!cards.length){
@@ -105,7 +107,7 @@ function oskarMorning(main){
  if(!n)return add(board,'p','','Kein Nachtlauf hinterlegt.');
  add(board,'h2','','Morgenauswahl · '+n.day);
  add(board,'p','',n.phase+' · '+n.total+' Entwürfe · '+n.valid+' eigenständige Ideen · '+n.tried+' Serien · '+n.review+' Gegenprüfungen · '+n.starts+' KI-Starts · '+(n.spent/1e6).toFixed(6)+' USD errechnet');
- if(n.study){add(board,'strong','',n.study.hypothesis);add(board,'p','',n.study.counter+' · '+n.study.source)}
+ if(n.study){if(n.study.prototype)oskarPrototype(board,n.study.prototype);add(board,'strong','',n.study.hypothesis);add(board,'p','',n.study.counter+' · '+n.study.source)}
  for(const [index,item] of n.top.entries()){
   const b=box(board,'gc-card'),p=item.p;
   add(b,'small','gc-kicker',GC.discovery.fields[p.kind]+' · '+p.lens);
@@ -127,4 +129,25 @@ function oskarMorning(main){
  }
  if(!n.top.length)add(board,'p','','Noch keine unabhängig geprüften Vorschläge.');
  if(n.notes.length){const ideas=details(board,'Ideen für neue Werkzeuge');for(const note of n.notes)add(ideas,'p','',note)}
+}
+function oskarPrototype(host,prototype){
+ const body=details(host,'Werkzeug ausprobieren · '+prototype.mode),sheet=box(body,'gc-card'),answers=[[],[]];
+ let page=0;
+ function render(){
+  sheet.replaceChildren();
+  add(sheet,'small','gc-kicker','Prototyp · ohne Benotung · '+(page+1)+' / 2');
+  const p=prototype.parts[page];
+  add(sheet,'h3','',p.title);add(sheet,'p','',p.scene);
+  GC.creative.render(box(sheet,'cx-student'),p,answers[page]);
+  const actions=box(sheet,'gc-row'),msg=add(sheet,'output');msg.setAttribute('role','status');
+  if(!page)btn(actions,prototype.mode==='Vorhersage festhalten'?'Festlegen und übertragen':'Zum Vergleich',()=>{
+   if(!p.steps.every((s,i)=>answers[0][i])){msg.textContent='Probiere zuerst beide Schritte aus.';return}
+   page=1;render()
+  },'gc-main');
+  else{
+   if(prototype.mode==='Vergleichen und überarbeiten')btn(actions,'Erste Entscheidung prüfen',()=>{page=0;render()},'gc-choice');
+   btn(actions,'Neu beginnen',()=>{answers[0]=[];answers[1]=[];page=0;render()},'gc-link')
+  }
+ }
+ render()
 }

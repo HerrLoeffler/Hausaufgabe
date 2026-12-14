@@ -74,7 +74,6 @@ function accept(G,n,l,x,receipt,at){
   n.study=tmp.studies[0];return
  }
  if(n.phase===2){
-  const state=G.memory.defaults();
   if(!Array.isArray(x?.ideas)||x.ideas.length!==10)throw Error('Zehnerauftrag unvollständig');
   n.received+=10;
   const seen=new Set([...l.rows.map(O.situation),...n.ideas.map(O.situation)]);
@@ -136,7 +135,7 @@ async function tick({db,owner,binding,G,runner,parse,refresh,secret,now=new Date
  if(!t)return 'idle';
  const {req,id,amount,event,ledger,c}=t;
  let answer;
- try{answer=req?await runner.sendReserved(req,secret):await refresh([])}catch{}
+ try{answer=req?await runner.sendReserved(req,secret):await require('./literature.cjs').update(refresh,ledger,[],runner.getLiterature)}catch{}
  return db.runTransaction(async tx=>{
   const doc=(await tx.get(ref)).data(),n=JSON.parse(doc.body),current=(await tx.get(cap)).data(),ev=(await tx.get(event)).data(),user=await active(tx);
   if(doc.binding!==binding||n.pending!==id||ev?.status!=='reserved')return 'held';
