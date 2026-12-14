@@ -100,7 +100,15 @@ class Sources:
   targets={g['approval']['base'] for g in audit['groups'] if g.get('approval') and g['approval'].get('base')}
   from urllib.parse import quote
   heads={base:get('git/ref/heads/'+quote(base,safe='/'))['object']['sha'] for base in targets}
-  return {'revision':revision,'commit':sha,'prs':prs,'branchHeads':heads,'files':files,'count':len(prs)}
+  # A status feed failure must never drop the previous observations or invalidate PR data.
+  extra={}
+  try:
+   rows=get('actions/runs?per_page=50')['workflow_runs']
+   extra['runs']=[[r['id'],r['name'],r['head_branch'],r['conclusion'] or r['status'],r['updated_at'],r['path'],r['head_sha']] for r in rows]
+   extra['runTime']=now()
+  except (OSError,ValueError,TypeError,KeyError,RuntimeError):
+   extra={**{k:previous[k] for k in ('runs','runTime') if k in previous},'runError':'Prüfläufe nicht erreichbar'}
+  return {**extra,'revision':revision,'commit':sha,'prs':prs,'branchHeads':heads,'files':files,'count':len(prs)}
  def context(self, title='', area=''):
   source=self.status();github=(source['sources']['github'] or {}).get('data',{});codex=(source['sources']['codex'] or {}).get('data',{})
   terms=[x.lower() for x in (title+' '+area).split() if len(x)>3]

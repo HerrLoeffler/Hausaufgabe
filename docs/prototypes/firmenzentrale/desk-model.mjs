@@ -15,7 +15,7 @@ export function projectSource(s){
  if(!live?.prs)return snapshot;
  return {...snapshot,prs:live.prs.map(p=>[p.number,p.title,p.updatedAt,p.draft]),seenAt:github.lastSuccess,
   streams:live.workstreams?.map(w=>[w.id,w.title,w.stage,w.owner,w.next])||snapshot.streams,registerDate:live.observedAt||snapshot.registerDate,
-  sha:live.commit||snapshot.sha,runs:live.runs||snapshot.runs,runTime:live.runs?github.lastSuccess:snapshot.seenAt,issue:github.error||live.runError};
+  sha:live.commit||snapshot.sha,runs:live.runs||snapshot.runs,runTime:live.runTime||snapshot.seenAt,issue:github.error||live.runError};
 }
 export function workflowGroups(runs){
  const groups=new Map();
