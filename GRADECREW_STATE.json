@@ -4392,6 +4392,7 @@
     },
     {
       "id": "extended-question-types-01",
+      "local_model_studio": {"stage": "branch_only", "branch": "feature/modellstudio-20261214", "private_commit": "3c974583f92c858113391f4c2904d9ee46ebf908", "handoff": "workstreams/modellstudio-20261214.md", "next": "Visual, audio, touch and teacher review"},
       "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
       "stage": "staging_deployed",
       "scope": "isolated visual255 preview only; canonical staging/school/Production unchanged",

@@ -737,6 +737,7 @@
       "handoff": "workstreams/visual-pilot-24-20261025.md",
       "relatedBranches": [
         "feature/extended-question-types-20261020",
+        "docs/modellstudio-20261214",
         "docs/visual-learning-principles-20261022",
         "feature/visual-prototype-ai-02-20261021",
         "fix/visual-editor-no-json-20261021"

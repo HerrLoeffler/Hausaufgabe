@@ -3,4 +3,10 @@ Fachchat Modellstudio 14.12.2026. Ziel ist eine lokale Lehrkraftansicht mit gepr
 
 Privater Stand feature/modellstudio-20261214 ab ec9054d, nur atlas/studio. Quellencheckpoint 7201138. Öffentlich nur Koordination auf docs/modellstudio-20261214 gegen main 4e09043c. Audit 49306028392 / 151710595731, bestehende Rezepte +0/−3, fremde Überlappungen in App, Schülerpfad und Build bleiben unangetastet. #468 getrennt. Bestehende Stagingstufe der Rezepte gilt nicht für diesen Entwurf. Keine Freigabe für Klassen, keine externen Modellversuche, kein Budget- oder Deploywechsel. SEC14/15/17 und PRIV12/13/15/19 nur für die lokale Lehrkraftvorschau betrachtet. Keine Cloud-Einstufung.
 
-Status branch_only. Nächster Schritt ist der lokale Vergleich mit Positiv- und Negativfällen.
+## Lokaler Nachweis
+
+Privater Codecommit 3c974583f92c858113391f4c2904d9ee46ebf908. Stufe branch_only. 13 Modellfamilien und 21 Vorlagen mit 1085 verschiedenen Aufgabeninstanzen in der lokalen Lehrkraftausgabe. 42 Ideen mit Quellen und Bewertungshinweisen. Der konkrete Inhalt der verlinkten meinUnterricht-Aufgabe war nicht zugänglich. H5P-Katalog und Hilfe einbezogen. Ausschließlich manueller KI-Auftrag. Keine eigenständige Hintergrundarbeit oder Modellschnittstelle aktiviert.
+
+Node 24 und jsdom, zwei lokale Prüfläufe über publish.cjs. Vollständige Musterantwort, Gegenbeispiel, leere Eingabe, fehlende Teilantworten und geschützte Feldnamen im technischen Export. 4896 Zusatzprüfungen im Prüfskript, unter anderem Rechen- und Strukturkontrollen. Alle Vorlagen in den Editor übernommen und in der Vorschau geprüft. Absichtlich verfälschte Lösung sperrt die betroffene Vorlage. Identischer Zweitbuild lässt den Stand unangetastet. Nur technisch geprüft, kein Beleg für Lernwirksamkeit, keine automatische fachliche Abnahme.
+
+Lokaler Dateizugriff im gesteuerten Browser blockiert. Nächster Schritt ist der Sicht-, Ton- und Touchtest, dann fachliche Auswahl anhand der markierten Beispiele. HTML enthält Lösungsdaten für Lehrkräfte. Kein sicherer Schülerhost. Keine App-CI oder Bereitstellung. Keine Änderung der früheren Staging-Einträge.
