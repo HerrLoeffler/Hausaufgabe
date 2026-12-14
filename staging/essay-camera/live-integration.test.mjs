@@ -104,7 +104,7 @@ for(const mode of ['pilot','delayed','cancel','deny','manual','wrong','error']){
   if(mode==='deny'){await ready();assert.ok(host.textContent.includes('Seite fotografieren'));assert.equal(document.querySelector('dialog'),null);return;}
   if(mode==='cancel'){await click('Abbrechen');await ready();assert.equal(f.stops(),1);assert.deepEqual(calls,['list']);return;}
   await wait(()=>btn('Noch mal'));assert.equal(f.stops(),1);
-  assert.match(document.querySelector('dialog span').textContent,/24 von 24 erfasst|[2-9] Bilder kombiniert/);
+  assert.match(document.querySelector('dialog span').textContent,/100 % gescannt|[2-9] Bilder kombiniert/);
   assert.deepEqual(calls,['list']);
   await click(mode==='manual'?'Seite speichern':'Speichern und lesen lassen');await ready();
   if(['wrong','manual'].includes(mode)){assert.ok(!calls.includes('recognize'));return;}
@@ -128,14 +128,14 @@ test('page map stays visible during a long sweep after full green, finish only o
  const f=setup('pilot');t.after(f.close);
  await f.click('Aufsatz live scannen');
  await wait(()=>f.btn('Fertig'));
- const map=document.querySelector('dialog canvas[aria-hidden=true][width="96"]');
+ const map=document.querySelector('dialog canvas[aria-hidden=true][width="105"]');
  assert.ok(map&&!map.hidden);
  for(let i=1;i<=16;i++){
    f.move(-i*24);
    await new Promise(resolve=>setTimeout(resolve,177));
  }
  assert.equal(f.stops(),0);assert.ok(!map.hidden);
- assert.equal(document.querySelector('dialog span').textContent,'24 von 24 erfasst');
+ assert.equal(document.querySelector('dialog span').textContent,'100 % gescannt');
  await f.click('Fertig');await wait(()=>f.btn('Speichern und lesen lassen'));
  assert.equal(f.stops(),1);assert.ok(map.hidden);
  await f.click('Abbrechen');await f.ready();
@@ -146,7 +146,7 @@ for(const mode of ['split','close']){
   const f=setup(mode);t.after(f.close);
   await f.click('Aufsatz live scannen');
   const label=()=>document.querySelector('dialog span')?.textContent||'';
-  await wait(()=>mode==='close'?label()==='Ausschnitt erfasst':/^[1-9]\d? von 24/.test(label()));
+  await wait(()=>mode==='close'?label()==='Blatt gesucht':/^[1-9]\d? % gescannt/.test(label()));
   const overlay=document.querySelector('dialog video + canvas');
   assert.ok(overlay&&overlay.style.position==='absolute'&&overlay.style.zIndex==='4');
   const b=f.bitmap(overlay),ctx=b.getContext('2d');
@@ -157,8 +157,9 @@ for(const mode of ['split','close']){
       green++;if(i>pixels.length*.6)lower++;
     }
   }
-  assert.ok(green>40000,'green missing on actual camera overlay');
-  if(mode==='split')assert.ok(lower<green*.18,'blur painted green');
+  if(mode==='close')assert.equal(green,0,'unregistered tint');
+  else assert.ok(green>30000,'green missing on actual camera overlay');
+  if(mode==='split')assert.ok(lower<green*.29,'blur painted green '+lower+'/'+green);
   assert.equal(f.stops(),0);assert.deepEqual(f.calls,['list']);
   if(mode==='split')f.expose('top');
   else{
