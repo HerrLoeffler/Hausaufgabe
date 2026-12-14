@@ -2264,6 +2264,16 @@
     },
     {
       "id": "ai-orchestration-v1",
+      "assessment_pilot_20261214": {
+        "task_id": "GC-AI-ROUTING-02",
+        "branch": "feature/gc-ai-routing-02-fundus-20261214",
+        "observed_head": "e5b043381ef2f37f0fb760968cde883469c5dcf6",
+        "pull_request": 468,
+        "stage": "branch_only",
+        "integration_target": "integration/ai-gateway-staging",
+        "handoff": "workstreams/ai-routing-pruefungen-20261214.md",
+        "evidence": "16 local tests with Remy candidate validator; simulated providers; no release or model qualification"
+      },
       "task_ids": [
         "GC-AI-ROUTING-02",
         "GC-AI-OBS-02"
