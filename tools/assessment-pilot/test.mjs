@@ -68,3 +68,15 @@ test('Wilma never issues final grade or invents zero',()=>{
   assert.deepEqual(reconcile('Am Bach',3,null,null).scores,[]);
   assert.equal(reconcile('Am Bach',3,a,{...a,score:1}).attention,'Abweichung');
 });
+
+test('an explicit personal rejection picks a reserve, not silence or a different account',async()=>{
+  const event={version,teacher:'demo',draft:'D1',recipe:recipes[0],verdict:'bad'};
+  for(let n=0;n<64;n++){
+    const r=await simulate('local',n,validate,[event]);
+    assert.ok(r.complete&&r.slots[0].origin==='Reserve'&&r.slots[0].review);
+    assert.equal(r.reservations,0);
+  }
+  for(const e of [{...event,teacher:'else'},{...event,verdict:'used'},{...event,version:'old'}]){
+    assert.equal((await simulate('local',1,validate,[e])).slots[0].origin,'Fundus');
+  }
+});
