@@ -1,4 +1,4 @@
-"""Materialize the verified three-file, staging-only overlay for the released scan host."""
+"""Materialize the verified two-file, staging-only overlay for the released scan host."""
 from pathlib import Path
 import base64,gzip,json,sys,hashlib,re
 source=Path('hosting.py').read_text()
@@ -9,15 +9,15 @@ def swap(old,new):
 sha=lambda b:hashlib.sha256(b).hexdigest()
 digest=lambda d:sha(json.dumps(d,sort_keys=True,separators=(',',':')).encode())
 snapshot=json.loads(Path(sys.argv[1]).read_text())
-version='1fbc8e6b3aaf049e'
-release='1797286571180000'
+version='dea73b6f21e7c9ae'
+release='1797286935020000'
 base='projects/gradecrew-staging-2026/sites/gradecrew-staging-2026/versions/'
 if snapshot['name']!=base+version:raise ValueError('version')
-raw={'/scan/essay-camera.mjs':'be8c5ef25964b8def0bb0ebd1f9b31ea5b45e66a0253b3bd3d1611914a070062',
-     '/scan/page-mosaic.mjs':'695f5db36a57d9e581278b2059c5289af34f200e7bade82932a4ab82d4252e7e'}
+raw={'/scan/essay-camera.mjs':'1af59d052d03df851418cf544cc9b222bb05d30b8b0db113d63826e8b22a535a',
+     '/scan/sheet-plane.mjs':'331f4f9dacbc902da13620bc013045d100a3eae04380f71b8e06a5189ec82b95'}
 old=snapshot['files']
-if old['/scan/essay-camera.mjs']!='bc7ffd61f746fbe4c7c6440841d45daf84b26dcfc65f9c34b15c5794690eea03' or old['/scan/page-mosaic.mjs']!='8aa72815b3c41aefc58dce7ba17f36c3ec628dce3703b32435307f5d85d0e110':raise ValueError('scan baseline')
-if len(old)!=859 or digest(old)!='b4298c793e1cb686a8fa411dabb2e2ad70ba9c73075a6e1c0cec890f144618b7':raise ValueError('map')
+if old['/scan/essay-camera.mjs']!='1e0aaea0e3032e1aef254aeec8942fa6640046099f99f98469a35154f5f00df9' or old['/scan/sheet-plane.mjs']!='8f26820734ca205d8d235e7b408531bae92ff0f53e6c7cd4656f4e26c4ccc7ac':raise ValueError('scan baseline')
+if len(old)!=860 or digest(old)!='6be8cbf98ea226f8804030b6900d293bcc22c638cb27d1faa1f7ddbd70de0b87':raise ValueError('map')
 commit=sys.argv[2]
 if not re.fullmatch('[a-f0-9]{40}',commit):raise ValueError('missing commit')
 swap('da8235d1109ae73f',version)
@@ -26,17 +26,17 @@ swap("row['createTime']>'2026-12-14T17:00:55.146Z'","row['createTime']>cutoff")
 swap('    seen=False',"    cutoff=request(base)['createTime']\n    seen=False")
 swap('read(100000)','read(1000000)')
 swap('.gc-iphone-61a6','.gc-mosaic-'+commit[:10])
-swap('len(old)==832','len(old)==859')
+swap('len(old)==832','len(old)==860')
 swap('80be6733285e114d0e8ff48962c91e9908263916012a82dfe5657fac49de0f90',digest(old))
 swap('len(target)==833','len(target)==860')
-swap('target.items())==4','target.items())==3')
-swap('base,832','base,859')
-swap('iPhone scan 61a6e88b · four files','Live partial essay capture '+commit+' · three files')
-swap('833 files, 829 preserved, four','860 files, 857 preserved, three')
-swap('Four pinned files verified','Three pinned files verified')
+swap('target.items())==4','target.items())==2')
+swap('base,832','base,860')
+swap('iPhone scan 61a6e88b · four files','Live partial essay capture '+commit+' · two files')
+swap('833 files, 829 preserved, four','860 files, 858 preserved, two')
+swap('Four pinned files verified','Two pinned files verified')
 i=source.index('pinned=')
 j=source.index('sha=lambda',i)
-files={k:Path('build-green'+k).read_bytes() for k in [*raw,'/scan/sheet-plane.mjs']}
+files={k:Path('build-green'+k).read_bytes() for k in raw}
 pinned={k:sha(b) for k,b in files.items()}
 packed={k:gzip.compress(b,mtime=0) for k,b in files.items()}
 payload={k:base64.b64encode(b).decode() for k,b in packed.items()}
