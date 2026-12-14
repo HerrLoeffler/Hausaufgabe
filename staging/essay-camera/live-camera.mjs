@@ -154,7 +154,7 @@ function cacheDetails(video,im,canvas,cache,now){
   const regions=[];
   for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
     const q=quality(raw,[x*dx+2,y*dy+2,dx-4,dy-4]);
-    if(q.focused&&!q.shaded&&!q.glare&&q.features>=14&&q.light>142){
+    if(q.focused&&!q.shaded&&!q.glare&&q.features>=14&&q.axes>=6&&q.light>142){
       regions.push([x,y]);
     }
   }
