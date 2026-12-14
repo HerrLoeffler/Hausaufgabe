@@ -146,6 +146,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     top.append(title,count);dialog.append(top,frame,bar,live,guide,actions,note);
     const ctx=probe.getContext('2d',{willReadFrequently:true});
     let stream,timer,done=false,anchor,track,watch,serial=0,mosaic;
+    let scheduleGeneration=0,frameSequence=0;
     function control(label,run,primary=false){
       const btn=element('button',label);btn.type='button';
       btn.style.cssText='min-height:46px;padding:10px 13px;border:0;border-radius:13px;font:650 16px system-ui;color:#10273a;background:'+(primary?'#65ecd0;flex:1 0 95%':'#eef5fc');
@@ -162,7 +163,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       mosaic?.release();mosaic=null;anchor=null;overlay.width=0;bar.value=0;count.textContent='';
     }
     function stop(preserve=false){
-      serial++;dropDetails();shot.width=0;clearTimeout(timer);clearTimeout(watch);
+      serial++;scheduleGeneration++;dropDetails();shot.width=0;clearTimeout(timer);clearTimeout(watch);
       if(callback!=null)video.cancelVideoFrameCallback?.(callback);
       callback=null;
       if(track)track.onended=null;
@@ -232,41 +233,73 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       frame.replaceChildren(video,overlay);actions.replaceChildren(exit);
       hint.textContent='Die Kamera startet …';
       note.textContent='Zeig zuerst das ganze Blatt auf einem dunklen Tisch.';
-      const fail=()=>finish(null,'Kamera nicht verfügbar. Bitte nutze „Seite fotografieren“ oder wähle ein Bild.');
+      const fail=error=>{
+        const name=String(error?.name||'Kamerafehler');
+        const text=name==='NotAllowedError'||name==='SecurityError'?
+          'Kamerazugriff nicht erlaubt. Erlaube die Kamera in Safari und versuche es erneut.':
+          name==='NotFoundError'||name==='OverconstrainedError'?
+          'Keine passende Kamera gefunden. Du kannst stattdessen eine Seite fotografieren.':
+          name==='NotReadableError'||name==='AbortError'?
+          'Die Kamera ist gerade belegt. Schließe andere Kamera-Apps und versuche es erneut.':
+          'Die Kamera konnte nicht gestartet werden ('+name+'). Versuche es erneut oder nutze „Seite fotografieren“.';
+        finish(null,text);
+      };
       try{
-        watch=setTimeout(fail,15000);
         const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920}},audio:false});
         if(token!==serial){media.getTracks().forEach(t=>t.stop());return;}
-        stream=media;track=media.getVideoTracks()[0];track.onended=fail;
-        video.srcObject=media;await video.play();
+        stream=media;track=media.getVideoTracks()[0];track.onended=()=>fail({name:'NotReadableError'});
+        video.srcObject=media;
+        let playError;
+        try{await video.play();}catch(error){playError=error;}
         if(token!==serial)return;
-        let last=-1,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0;
+        let last='',lastClock=NaN,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0,analysisErrors=0;
         const restart=control('Neu starten',()=>start());
         let canFinish=false;
 
         const finishScan=control('Fertig',()=>review(mosaic.count===N));
         finishScan.style.background='#65ecd0';
-        // At most one outstanding callback. A watchdog falls back to the
-        // media clock if a browser stops delivering video-frame callbacks.
+        // At most one callback generation may advance the pipeline. Safari
+        // may repeat mediaTime for a live MediaStream, while presentedFrames
+        // continues to identify genuinely new camera frames.
+        function clockTick(){
+          const clock=video.currentTime;
+          if(clock===lastClock){schedule();return;}
+          lastClock=clock;tick('clock:'+clock);
+        }
         function schedule(){
           if(token!==serial)return;
+          const generation=++scheduleGeneration;
           if(typeof video.requestVideoFrameCallback==='function'){
-            callback=video.requestVideoFrameCallback((_,metadata)=>{
-              if(token!==serial)return;
-              callback=null;clearTimeout(timer);tick(metadata.mediaTime);
-            });
-            timer=setTimeout(()=>{
-              if(token!==serial)return;
-              video.cancelVideoFrameCallback?.(callback);callback=null;tick();
-            },350);
-          }else timer=setTimeout(tick,35);
+            try{
+              callback=video.requestVideoFrameCallback(()=>{
+                if(token!==serial||generation!==scheduleGeneration)return;
+                callback=null;clearTimeout(timer);
+                if(Number.isFinite(video.currentTime))lastClock=video.currentTime;
+                // Every rVFC invocation represents a newly presented frame.
+                // A local sequence remains safe even when WebKit reports 0
+                // for both mediaTime and presentedFrames on a live stream.
+                const stamp='frame:'+ ++frameSequence;
+                tick(stamp);
+              });
+              timer=setTimeout(()=>{
+                if(token!==serial||generation!==scheduleGeneration)return;
+                const pending=callback;callback=null;
+                if(pending!=null)video.cancelVideoFrameCallback?.(pending);
+                clockTick();
+              },500);
+              return;
+            }catch{}
+          }
+          timer=setTimeout(()=>{
+            if(token===serial&&generation===scheduleGeneration)clockTick();
+          },70);
         }
-        function tick(stamp=video.currentTime){
+        function tick(stamp){
           if(token!==serial)return;
           try{
             const w=video.videoWidth,h=video.videoHeight;
             if(w&&h&&video.readyState>=2&&stamp!==last){
-              last=stamp;clearTimeout(watch);watch=setTimeout(fail,8000);
+              last=stamp;clearTimeout(watch);
               const scale=512/Math.max(w,h),now=performance.now();
               const width=Math.round(w*scale),height=Math.round(h*scale);
               if(!overlay.width||sourceWidth!==w||sourceHeight!==h){
@@ -344,6 +377,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               }
               shown.putImageData(pixels,0,0);
               outline(shown,pose||edges.H,!!pose&&mosaic.count===N);
+              analysisErrors=0;delete live.dataset.scanError;
               lastPaint=now;
               if(now-lastStats>=220){
                 live.textContent='LIVE · '+examined+' geprüft · '+(mosaic?.registered||0)+' zugeordnet · '+(mosaic?.improvements||0)+' verbessert';
@@ -356,10 +390,25 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               lastPaint=0;live.textContent='Warte auf Kamerabild …';
             }
             schedule();
-          }catch{fail();}
+          }catch(error){
+            analysisErrors++;
+            const name=String(error?.name||'Bildfehler');
+            live.dataset.scanError=name;
+            live.textContent='Kamera läuft · Bild wird neu gelesen · '+name;
+            hint.textContent=analysisErrors<4?'Kurz stillhalten. Ich lese das Bild neu.':'Die Kamera läuft, aber die Bildanalyse hakt. Technikcode: '+name;
+            schedule();
+          }
         }
-        tick();
-      }catch{if(token===serial)fail();}
+        watch=setTimeout(()=>{
+          if(token!==serial||examined)return;
+          const name=String(playError?.name||'kein Kamerabild');
+          live.dataset.scanError=name;
+          live.textContent='Kamera geöffnet · warte auf erstes Bild · '+name;
+          hint.textContent='Halte das Gerät kurz still. Die Kamera liefert noch kein Bild.';
+        },8000);
+        // Do not draw the video before WebKit has delivered its first frame.
+        schedule();
+      }catch(error){if(token===serial)fail(error);}
     }
     start();
   });
