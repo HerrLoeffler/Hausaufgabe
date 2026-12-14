@@ -5,3 +5,5 @@
 [Plan](PLAN.md) · Development Status 49306028392 / 151710595731, main 4e09043c, Router +5/−0, 340 unklassifizierte Zweige, Überschneidungen im Gateway. #456, #468, #469 und separater aktiver Oskar-Zweig c7d5ba12 geprüft. Dienstintegration nur über Kopien mit Versionsprüfung. Kein Merge, kein aktueller Cloudnachweis. Vorgabe Sol medium für Architektur, requested/actual unknown. SEC14, SEC15, SEC17, PRIV08, PRIV10, PRIV12 im eigenen Codeumfang. Keine Änderungen von Rollen, Regeln, Freigaben oder Klassen. Vor allem unbekannte Ausgaben, private Daten und Prüfungsinhalte schützen.
 
 Nächster Schritt ist der lokale Test des Rollenvertrags vor dem Transport. Keine externe Modellanfrage, kein Budget angelegt. Änderungen an Staging sind dem bisherigen Betreiber vorbehalten.
+
+Rollenvertrag und Transport. RED wegen fehlendem Modul, anschließend 4/4 mit node --test tools/crew-team/roles.test.cjs. Geprüft sind die Entscheidung, der HTTP-Beta-Parameter im Clientaufruf und die Beschränkung auf eine finale Hauptantwort. Kein echtes Modell. Als Nächstes folgt die signierte und budgetierte Ausführung.
