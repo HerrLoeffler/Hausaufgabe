@@ -160,3 +160,13 @@ test('a saved close-up taken BEFORE overview contributes sharp strokes to the fi
  const crop=out.getContext('2d').getImageData(430,1250,350,240);
  assert.ok(quality(gray(crop),[0,0,350,240]).focused);
 });
+test('tight portrait with tilted edges and a diagonal shadow can enter the scanner',()=>{
+ const c=createCanvas(384,512),g=c.getContext('2d');
+ g.fillStyle='#25262a';g.fillRect(0,0,384,512);
+ g.translate(0,5);g.beginPath();g.moveTo(32,31);g.lineTo(355,21);g.lineTo(365,496);g.lineTo(25,491);
+ g.fillStyle='#d3d1c5';g.fill();g.fillStyle='#272938';g.font='9px Arial';
+ for(let i=0;i<14;i++)g.fillText('Der Igel geht fort '+i+'. Es wahr ein mal.',57,186+11*i);
+ g.fillStyle='rgba(55,56,70,.24)';g.beginPath();g.moveTo(25,88);g.lineTo(281,480);g.lineTo(25,480);g.fill();
+ const result=inspect(g.getImageData(0,0,384,512));
+ assert.ok(result.box,result.hint);
+});
