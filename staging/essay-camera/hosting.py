@@ -1,0 +1,129 @@
+"""One-shot Firebase Hosting overlay for GradeCrew Staging only. No account or role changes."""
+import base64,gzip,hashlib,json,pathlib,re,subprocess,sys,time,urllib.request,urllib.parse,urllib.error
+project='gradecrew-staging-2026'
+site='projects/'+project+'/sites/'+project
+channel=site+'/channels/live'
+base=site+'/versions/a67e2e98e497d07e'
+release=channel+'/releases/1797263035104000'
+api='https://firebasehosting.googleapis.com/v1beta1/'
+pinned={'/scan/scan-ui.mjs':'9c0e08170543b434b471a800b4a5e8b1667bf11033cab1d4ba66fe87771a1e33',
+        '/scan/essay-camera.mjs':'d3e693dfa9c686c8ead928cc7e65003ae924699eb31b6849d9cd05077fc892c8'}
+payload={} # packed by build script
+sha=lambda b:hashlib.sha256(b).hexdigest()
+digest=lambda x:sha(json.dumps(x,sort_keys=True,separators=(',',':')).encode())
+def check(test,msg):
+    if not test:raise RuntimeError(msg)
+def qualified(name):
+    if name.startswith('sites/'):name='projects/'+project+'/'+name
+    check(re.fullmatch(site+'/versions/[a-f0-9]{16}',name),'wrong project or version')
+    return name
+def request(path,method='GET',data=None,query=None):
+    binary=isinstance(data,bytes)
+    if binary:
+        u=urllib.parse.urlsplit(path)
+        check(u.scheme=='https' and u.netloc=='upload-firebasehosting.googleapis.com','unexpected upload destination')
+    else:
+        check(path.startswith(site+'/') or re.fullmatch('projects/840345136563/operations/[a-zA-Z0-9_=-]+',path),'unexpected resource')
+    url=path if binary else api+path
+    if query:url+='?'+urllib.parse.urlencode(query)
+    body=data if binary or data is None else json.dumps(data).encode()
+    req=urllib.request.Request(url,method=method,data=body,headers={'Authorization':'Bearer '+token,'Content-Type':'application/octet-stream' if binary else 'application/json'})
+    class NoRedirect(urllib.request.HTTPRedirectHandler):
+        def redirect_request(self,*args):return None
+    try:
+        with urllib.request.build_opener(NoRedirect).open(req,timeout=40) as res:
+            b=res.read()
+            return {} if binary else json.loads(b or b'{}')
+    except urllib.error.HTTPError as e:raise RuntimeError(method+' HTTP '+str(e.code)) from None
+def current(v,r):
+    a=request(channel)['release']
+    check(qualified(a['version']['name'])==v and a['name']==r,'live release changed')
+def inventory(v,status):
+    info=request(qualified(v))
+    check(info['status']==status and qualified(info['name'])==v,'unexpected version state')
+    check(digest(info['config'])=='2483e5d9c2e4aeeb83b2f789247dd69c2ff93f588df205964b9c50b741998c9a','hosting config changed')
+    files={};q={'pageSize':1000}
+    for _ in range(5):
+        d=request(v+'/files',query=q)
+        for f in d.get('files',[]):
+            check(f['path'] not in files,'duplicate path')
+            files[f['path']]=f['hash']
+        if not d.get('nextPageToken'):return files
+        q['pageToken']=d['nextPageToken']
+    raise RuntimeError('excessive file pages')
+def guard(extra=None):
+    current(base,release)
+    q={'pageSize':100,'fields':'versions(name,status,createTime),nextPageToken'}
+    seen=False
+    for _ in range(15):
+        d=request(site+'/versions',query=q)
+        for row in d['versions']:
+            v=qualified(row['name'])
+            seen|=v==base
+            if row['status']=='CREATED' or row['createTime']>'2026-12-14T15:43:55.104Z':
+                check(v==extra or (row['status']=='CREATED' and (v.split('/')[-1],row['createTime']) in
+                    [('2174ec7a772de81b','2026-12-09T08:30:50.536953Z'),('a0bba909b6612d8d','2026-12-09T01:16:42.270942Z')]),'concurrent or unreviewed deployment')
+        if not d.get('nextPageToken'):break
+        q['pageToken']=d['nextPageToken']
+    else:raise RuntimeError('excessive version count')
+    check(seen,'missing baseline')
+    current(base,release)
+def public(path,want):
+    req=urllib.request.Request('https://'+project+'.web.app'+path,headers={'Accept-Encoding':'identity','Cache-Control':'no-cache'})
+    with urllib.request.urlopen(req,timeout=25) as res:
+        data=res.read(100000)
+        if res.headers.get('Content-Encoding')=='gzip':data=gzip.decompress(data)
+        check(res.url==req.full_url and sha(data)==want,'public mismatch '+path)
+def run(mode):
+    global token
+    files={k:base64.b64decode(v,validate=True) for k,v in payload.items()}
+    check({k:sha(gzip.decompress(b)) for k,b in files.items()}==pinned,'wrong build')
+    if mode=='offline':print('Two pinned modules verified');return
+    check(mode in ['check','prepare','release','verify'],'invalid mode')
+    token=subprocess.check_output(['gcloud','auth','print-access-token'],text=True).strip()
+    folder=pathlib.Path.home()/'.gc-essay-2470a317'
+    def record(name,value):
+        with (folder/name).open('x') as out:json.dump(value,out)
+    old=inventory(base,'FINALIZED')
+    check(len(old)==819 and digest(old)=='4542bce1f1ee0b6cc06a33b3856995234643fa394a836a92e4624509d87d94cf','base mismatch')
+    target={**old,**{k:sha(b) for k,b in files.items()}}
+    check(len(target)==820 and sum(old.get(k)!=v for k,v in target.items())==2,'unexpected diff')
+    if mode in ['check','prepare']:
+        guard()
+        public('/scan/scan-ui.mjs','0f71fea4b8e76f8dab36027ccb03a28cb97be53cd664deee837cec0780bb0e56')
+        print('Staging confirmed',base,819,'paths, configuration and source verified')
+        if mode=='check':return
+        folder.mkdir(mode=0o700)
+        record('intent',{'project':project,'base':base,'release':release,'target':digest(target)})
+        op=request(site+'/versions:clone','POST',{'sourceVersion':base,'finalize':False})
+        record('clone',op['name'])
+        for _ in range(15):
+            if op.get('done'):break
+            time.sleep(1.5);op=request(op['name'])
+        check(op.get('done') and not op.get('error'),'clone unconfirmed')
+        v=qualified((op['response'].get('version') or op['response'])['name'])
+        check(v!=base and inventory(v,'CREATED')==old,'clone differs')
+        record('version',v)
+        p=request(v+':populateFiles','POST',{'files':{k:target[k] for k in files}})
+        for h in set(p.get('uploadRequiredHashes',[])):
+            blob={sha(b):b for b in files.values()}[h]
+            u=urllib.parse.urlsplit(p['uploadUrl'])
+            request(u._replace(path=u.path.rstrip('/')+'/'+h).geturl(),'POST',blob)
+        check(inventory(v,'CREATED')==target,'prepared diff mismatch')
+        guard(v);record('prepared',v);print('Prepared only:',v,digest(target));return
+    v=qualified(json.loads((folder/'prepared').read_text()))
+    if mode=='release':
+        guard(v)
+        check(inventory(v,'CREATED')==target,'unexpected staged files')
+        record('finalize-intent',v)
+        request(v,'PATCH',{'status':'FINALIZED'},{'updateMask':'status'})
+        check(inventory(v,'FINALIZED')==target,'final diff mismatch')
+        guard(v);record('release-intent',v)
+        r=request(channel+'/releases','POST',{'message':'Essay live camera 2470a31740dd · two files'},{'versionName':v})
+        check(qualified(r['version']['name'])==v and r['name'].startswith(channel+'/releases/'),'release mismatch')
+        record('released',r['name']);print('Released:',r['name'],v)
+    r=json.loads((folder/'released').read_text())
+    current(v,r);check(inventory(v,'FINALIZED')==target,'published files differ')
+    for k,h in pinned.items():public(k,h)
+    current(v,r);print('Verified',r,v,'820 files, 818 preserved, both public hashes match')
+if __name__=='__main__':run(sys.argv[1] if len(sys.argv)>1 else 'check')
