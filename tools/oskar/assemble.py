@@ -129,6 +129,7 @@ edit(index,'    const planGuide = recipePlan.planPrompt(plan);',"""    const lab
     const oskar = oskarContext && !materials.length && !input.freeDreisatzRelation
       ? await require('./lib/oskar/remy.cjs').load(getFirestore(),uid,input,'"""+binding+"""', memory,laboratory) : null;
     plan=laboratory.plan;
+    if(laboratory.probe)oskarContext.probe=laboratory.probe;
     const planGuide = recipePlan.planPrompt(plan)+laboratory.guide;
     if(oskar) {
       oskarContext.selected=oskar;

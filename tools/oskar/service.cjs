@@ -64,7 +64,7 @@ async function open({tx,db,base,binding,owner,G,state,admin,at}){
    if(d.op==='generateTen'){
     const study=ledger.studies?.[0],args=JSON.parse(req.input[1].content);
     ledger.researchDeck=study?.receipt?.requestHash&&args.forschung?.hypothese===study.hypothesis
-     ?{id:state.discovery.id,studyHash:study.receipt.requestHash}:null
+     ?{id:state.discovery.id,studyHash:study.receipt.requestHash,responseHash:study.receipt.responseHash||null}:null
    }
    if(d.op==='learnTen')O.observe(G,ledger,state,d,at)
   }

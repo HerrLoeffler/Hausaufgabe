@@ -61,7 +61,7 @@ function choose(approved,input){
   if(!explicit&&score<0.44&&!general)continue;
   if(![use,limit,transfer].every(x=>typeof x==='string'&&x.length<=175&&!/[\r\n<>{}@]|https?:/i.test(x)))continue;
   const reason=explicit?'Denkhandlung im Auftrag erkannt':score>=0.44?'Lernziel und geprüfter Einsatz stimmen sprachlich überein':'Offene Prozentprobe mit unterschiedlichen Denkwegen';
-  options.push({score:score+(explicit?2:0),key:c.key,version:c.version,name:c.name,use,limit,transfer,studyHash:lessons[0].studyHash||null,idea:rules.map(r=>r[1]).join(" "),
+  options.push({score:score+(explicit?2:0),key:c.key,version:c.version,name:c.name,use,limit,transfer,studyHash:lessons[0].studyHash||null,origin:lessons[0].origin||null,idea:rules.map(r=>r[1]).join(" "),
    reason:reason+' · erprobt in '+[...new Set(relevant.map(r=>r.field))].join(', ')})
  }
  return options.sort((a,b)=>b.score-a.score||a.key.localeCompare(b.key))[0]||null

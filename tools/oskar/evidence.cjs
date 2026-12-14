@@ -2,7 +2,10 @@
 // A series is one observation. Never award success per question, per click or per correct answer.
 const {createHash}=require('node:crypto');
 const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
-const responseHash=v=>v?.status==='completed'&&typeof v.id==='string'&&/^resp_[A-Za-z0-9._:-]{3,170}$/.test(v.id)?hash(v.id):null;
+function responseHash(v){
+ const id=v?.id??(v?.team?v?.usage?.providerRequests?.at(-1)?.responseId:null);
+ return v?.status==='completed'&&typeof id==='string'&&/^resp_[A-Za-z0-9._:-]{3,170}$/.test(id)?hash(id):null
+}
 const lenses=['Direkt','Fehlersuche','Gegenprobe'];
 const tools={choice:'Auswahl',number:'Zahlenfeld',signed:'Zahlenfeld mit Vorzeichen',order:'Reihenfolge',particle:'Teilchenbild',molecule:'Teilchenzahl',lever:'Hebelposition',text:'Textfeld'};
 const schema='oskar.1';
@@ -78,7 +81,7 @@ function decide(l,d){
   const unique=new Map();
   for(const r of l.rows)if(r.tactic===c.name&&good(r)&&r.lesson&&r.seq>(l.versions[c.key]?.after||0)){
    const {kind,field,lens,lesson}=r;
-   unique.set(kind+'/'+lens,{kind,field,lens,lesson,studyHash:r.studyHash||null})
+   unique.set(kind+'/'+lens,{kind,field,lens,lesson,studyHash:r.studyHash||null,origin:r.origin||null})
   }
   const examples=[...unique.values()];
   l.grants[c.key]={version:c.version,lesson:c.lesson,fields:c.fields,modes:c.modes,examples,proof:hash([c.key,c.version,c.lesson,c.examples,examples])};
@@ -99,10 +102,13 @@ function observe(G,l,state,d,at){
  if(!p||(!skip&&!deck.batch.length))return;
  const report=!skip&&deck.report||null,t=!skip&&G.pupilSummary(state);
  const previous=l.rows.find(r=>r.id===deck.id);
+ const research=l.researchDeck?.id===deck.id?l.researchDeck:null;
+ const origin={study:research?.responseHash||null,ideas:deck.receipt?.responseHash||null,review:report?.receipt?.responseHash||null};
+ const separate=origin.review&&origin.review!==origin.ideas&&origin.review!==origin.study;
  const row={id:skip?d.requestId:deck.id,at,kind:p.kind,label:G.creative.kinds[p.kind][0],field:G.discovery.fields[p.kind],title:p.title,
   tools:distinct(G.creative.sample(p,skip?13:deck.batch[0].i).student.steps.map(s=>s.type)),view:p.view,steps:p.steps,lens:p.lens||'Direkt',
-  studyHash:l.researchDeck?.id===deck.id?l.researchDeck.studyHash:null,
-  n:skip?0:deck.batch.length,tactic:report?.tactic||null,blind:Boolean(report?.ok&&report.receipt?.requestHash&&report.matches.every(Boolean)),
+  studyHash:research?.studyHash||null,origin,
+  n:skip?0:deck.batch.length,tactic:report?.tactic||null,blind:Boolean(report?.ok&&report.receipt?.requestHash&&report.matches.every(Boolean)&&separate),
   trial:!skip&&trialOf(state),teacher:!skip&&!!previous?.teacher,
   lesson:report?.ok?{use:report.use,limit:report.limit,transfer:report.transfer}:null};
  if(skip){
@@ -110,6 +116,7 @@ function observe(G,l,state,d,at){
   for(const r of negatives)r.issue=d.vote;
   row.issue=d.vote
  }else if(t?.blocked)row.issue=Object.keys(t.issues).filter(k=>t.issues[k]).join(', ');
+ else if(report?.ok&&!separate)row.issue='Eigene Antwortkennung der Gegenprobe fehlt';
  else if(report&&!report.ok)row.issue=report.matches.every(Boolean)?'Fachprüfung':'Lösungen uneinig';
  if(d.op==='confirmFit'){
   if(!row.blind||!row.trial||row.issue||d.id!==deck.id||d.confirm!==true||previous?.issue||previous?.teacher)throw Error('Zuerst Gegenprobe und drei Prüfweisen im Testzugang abschließen.');

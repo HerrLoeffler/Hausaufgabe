@@ -109,6 +109,9 @@ function demo(host){
 const input=fs.readFileSync(root+'/Oskar.html','utf8');
 let html=input.replace('GradeCrew · Remys Modellatelier','GradeCrew · Oskars Kreativlabor')
  .replace('gradecrew.studio.board.v1','gradecrew.oskar.preview.dec14.v1')
+ .replace("cloud=window!==window.parent&&location.protocol==='about:'","cloud=false")
+ .replace('"gradecrew-model-studio-v1"','"gradecrew-oskar-demo-editor-v1"')
+ .replace('"gradecrew-model-studio-runtime-v1"','"gradecrew-oskar-demo-runtime-v1"')
  .replace('gc.studio.feedback.v2','gc.oskar.preview.feedback.v1')
  .replace("data.rounds[0]);mode='Entdecken'","data.rounds[0]);mode='Auftrag'")
  .replace("mode==='Entdecken'||mode==='Kreativauftrag'?'Oskars Kreativlabor'","['Auftrag','Beispiel','Probe','Entdecken','Kreativauftrag'].includes(mode)?'Oskars Kreativlabor'")
@@ -133,6 +136,9 @@ const {JSDOM,VirtualConsole}=require('jsdom'),assert=require('node:assert/strict
 const vc=new VirtualConsole(),errors=[];vc.on('jsdomError',e=>errors.push(e.message));
 const dom=new JSDOM(html,{url:'https://demo.invalid/',runScripts:'dangerously',virtualConsole:vc});
 const doc=dom.window.document;
+const direct=new JSDOM(html,{url:'file:///Oskar-Auftragscheck.html',runScripts:'dangerously',virtualConsole:vc});
+assert.match(direct.window.document.querySelector('.osk-result').textContent,/Fehler aufspüren/);direct.window.close();
+assert(html.includes("connect-src 'none'")&&html.includes('cloud=false'));
 function press(label){const b=[...doc.querySelectorAll('#lab button')].find(x=>x.textContent===label);assert(b&&!b.disabled,label);b.click()}
 assert.match(doc.querySelector('.osk-result').textContent,/Fehler aufspüren/);
 press('Beispielprobe öffnen');assert.equal(doc.querySelectorAll('.osk-sheet fieldset').length,6);

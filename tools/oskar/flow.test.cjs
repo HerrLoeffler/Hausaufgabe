@@ -28,7 +28,7 @@ function fixture(){
   const result=await handle({db,uid,data:{action:'trainingStudio',op,requestId:randomUUID(),rev,...fields},
    get:async()=>new Response('intentionally choose from alternative algebraic strategies',{headers:{'content-type':'text/html'}}),
    transport:async r=>{
-    calls.push(r);return {service_tier:'default',model:r.model,status:'completed',output_text:JSON.stringify(mock(r)),usage:{input_tokens:1873,output_tokens:234}}
+    calls.push(r);return {id:'resp_fixture_'+calls.length,service_tier:'default',model:r.model,status:'completed',output_text:JSON.stringify(mock(r)),usage:{input_tokens:1873,output_tokens:234}}
    }});
   assert(!result.error,result.error);return result.state
  }
@@ -285,8 +285,15 @@ test('Neue Prozentprobe · vom getrennten Testkonto bis zur speicherbaren, gepr�
   preparePedagogicalPool:()=>({meta:{}}),loadQualityMemory:async()=>({negativeQuestions:[],stats:{},recipeEvidence:{}}),
   deleteUploadedMaterials:async()=>{},consumeQuota:async()=>{},recordUsage:async(_uid,_kind,_usage,meta)=>charges.push(meta),reportAiError:e=>e};
  const run=require('node:vm').runInNewContext(source,ctx);
+ const afterReady=take('    if(oskarContext?.selected||oskarContext?.probe)','    console.info("KI-Hintergrundauftrag fertig:"');
+ let job=0;
  const create=async()=>{
   const details={},response=await run('a',q,undefined,'',details);
+  assert.equal(details.probe?.planned,6,'Der Worker muss den Zählhinweis bis zum fertigen Entwurf mitführen.');
+  await require('node:vm').runInNewContext('(async()=>{'+afterReady+'})()',{
+   require:workerRequire,oskarContext:details,db,jobId:'percent-'+ ++job,questions:response.test.questions,
+   uid:'a',quiz:{code:'SYNTHETIC'},readyPatch:{qualityIssues:response.meta.qualityIssues}
+  });
   const qs=response.test.questions;
   assert.equal(qs.length,6);assert.equal(qs.reduce((sum,x)=>sum+x.points,0),20);
   assert.equal(qs.filter(x=>x.type==='visual').length,1);assert.equal(response.meta.qualityReviewPasses,1);
@@ -295,11 +302,11 @@ test('Neue Prozentprobe · vom getrennten Testkonto bis zur speicherbaren, gepr�
   return {stored,sel:details.selected}
  };
  assert.equal((await create()).sel,undefined);
+ assert.deepEqual((await invoke('state')).oskar.plan.beobachtung,{serial:1,name:'Dreisatz',total:6,planned:6,detected:1});
  await invoke('release',req);
  const {stored,sel}=await create();
  assert.match(sel.reason,/Prozent/);assert.equal(sel.provider.model,'fixture');
  assert.deepEqual(Remy.receipt(sel,stored).positions,[2]);
- await Remy.record(db,sel,'fictional-percent',stored,'a','FICTIONAL');
  const usage=(await invoke('state')).oskar.usage;
  assert.equal(usage.retained,1);assert.equal(usage.withReceipt,1);
  await invoke('withdraw',req);
@@ -387,10 +394,60 @@ test('Doppelter Plan → Forschungsfrage → zwei Fächer → neuer Auftrag mit 
  const next={plan:recipe.prepare(second)};
  const selected=await Remy.load(db,'a',second,binding,{},next);
  assert.equal(selected.studyHash,proof);
+ assert.equal(new Set(Object.values(selected.origin)).size,3);
+ assert(Object.values(selected.origin).every(h=>/^[a-f0-9]{64}$/.test(h)));
  assert(!selected.guide.includes(proof));
  Remy.capture(selected,{oskarPosition:2,questions:draft});
  await Remy.record(db,selected,'new-example-job',draft,'a','PRIVATE2',[],next.probe);
  const after=await invoke('state');assert.equal(after.oskar.usage.studyHash,proof);
  assert.deepEqual(after.oskar.usage.positions,[2]);
  assert.equal(after.oskar.plan.beobachtung,null,'Derselbe korrigierte Plan allein soll die Forschung nicht erneut auslösen.');
+});
+test('Fiktiver HTTP-Endpunkt · SDK, Zehnerauftrag, Inhaltsprüfung und Antwortkennung einschließlich Einmalabrechnung',async()=>{
+ const {db,read}=fixture(),OpenAI=require('openai');
+ const {sendReserved}=require(root+'/test-source/tools/remy-mehrfeld30/training/runner.cjs');
+ const calls=[];
+ const client=new OpenAI({apiKey:'test-only',baseURL:'https://fixture.invalid/v1',maxRetries:0,fetch:async(url,params)=>{
+  const req=JSON.parse(params.body);calls.push({url:String(url),method:params.method,req});
+  const data={ideas:D.examples().plans.map(({note,...p})=>p),neu:'Tonspuren auf einer Zeitleiste anordnen.'};
+  return Response.json({id:'resp_sdk_fixture',model:req.model,status:'completed',object:'response',service_tier:'default',
+   output:[{role:'assistant',type:'message',content:[{type:'output_text',text:JSON.stringify(data),annotations:[]}]}],
+   usage:{input_tokens:1850,output_tokens:213,total_tokens:2063}})
+ }});
+ const data={action:'trainingStudio',op:'generateTen',rev:0,brief:'',requestId:randomUUID(),confirm:true};
+ const send=()=>handle({db,uid:'a',data,transport:req=>sendReserved(req,null,client)});
+ const first=await send();await send();
+ assert.equal(calls.length,1);assert.equal(calls[0].url,'https://fixture.invalid/v1/responses');
+ assert.equal(calls[0].method,'POST');assert.equal(calls[0].req.store,false);
+ assert.equal(calls[0].req.text.format.type,'json_schema');assert.equal(calls[0].req.text.format.strict,true);
+ assert.equal(first.state.discovery.plans.length,10);
+ assert.equal(first.state.oskar.activity.identified,1);
+ assert.equal(first.state.oskar.last.receipt.responseHash,require('./evidence.cjs').hash('resp_sdk_fixture'));
+ assert.equal(read(limits).starts,1);assert.equal(read(limits).spent,first.state.oskar.last.receipt.cost);
+ assert(!JSON.stringify(first.state.oskar).includes('resp_sdk_fixture'))
+});
+test('Unklare Verbindung · der reservierte Auftrag bleibt einmalig und blockiert einen neuen Start',async()=>{
+ const {db,read}=fixture(),OpenAI=require('openai');
+ const {sendReserved}=require(root+'/test-source/tools/remy-mehrfeld30/training/runner.cjs');
+ let sent=0;
+ const client=new OpenAI({apiKey:'test-only',baseURL:'https://fixture.invalid/v1',maxRetries:0,fetch:async()=>{sent++;throw Error('offline')}});
+ const data={action:'trainingStudio',op:'generateTen',rev:0,brief:'',requestId:randomUUID(),confirm:true};
+ const send=d=>handle({db,uid:'a',data:d,transport:r=>sendReserved(r,null,client)});
+ const first=await send(data);assert.match(first.error,/Beleg unklar/);
+ assert(read(limits).reserved>0);assert.equal(read(limits).spent,0);
+ const replay=await send(data);assert(replay.state.pending.uncertain);
+ await assert.rejects(()=>send({...data,rev:replay.state.rev,requestId:randomUUID()}));
+ assert.equal(sent,1);assert.equal(read(limits).starts,1)
+});
+test('Kein positiver Gegenbeleg ohne eigene Antwortkennung der unabhängigen Prüfung',async()=>{
+ const {db,invoke}=fixture();
+ const deck=await invoke('generateTen',{brief:'',confirm:true},'a',()=>({ideas:D.examples().plans.map(({note,...p})=>p),neu:'Tonspuren auf einer Zeitleiste anordnen.'}));
+ const state=await invoke('tryIdeas',{id:deck.discovery.id,index:0,count:10});
+ const item=state.discovery;
+ const result=await handle({db,uid:'a',data:{action:'trainingStudio',op:'learnTen',id:item.id,confirm:true,requestId:randomUUID(),rev:state.rev},
+  transport:async r=>({service_tier:'default',model:r.model,status:'completed',output_text:JSON.stringify(critique(item)),usage:{input_tokens:1800,output_tokens:210}})});
+ assert(result.state.discovery.report.ok);
+ assert.equal(result.state.oskar.current.blind,false);
+ assert.match(result.state.oskar.current.issue,/Antwortkennung/);
+ assert.equal(result.state.oskar.last.receipt.responseHash,null);
 });

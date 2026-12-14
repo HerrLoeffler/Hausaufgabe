@@ -59,6 +59,10 @@ function oskarBoard(main){
   const states={changed:'Die markierte Aufgabe wurde überarbeitet.',unmarked:'Keine passende Aufgabe markiert.',no_signal:'Die verlangte Denkhandlung war im Text nicht erkennbar.',review:'Die Fachprüfung hat einen Einwand.'};
   add(trace,'strong','',u.positions.length?'Aufgabe '+u.positions[0]+' enthält die erwarteten Merkmale.':states[u.status]||'Kein zuordenbarer Einsatz.');
   add(trace,'p','',u.reason||'Kein Auswahlgrund hinterlegt.');
+  const trail=details(trace,'Antwortkennungen vergleichen');
+  const stages=[['Forschung',u.origin?.study],['Ideen',u.origin?.ideas],['Gegenprobe',u.origin?.review],['Remy',u.provider?.responseHash]];
+  for(const [label,digest] of stages)add(trail,'p','',label+' · '+(digest?digest.slice(0,12):'keine Kennung erfasst'));
+  add(trail,'small','','Gekürzte Prüfsummen der Antworten für das ausgewählte Beispiel. Eine Kennung allein belegt weder einen Live-Test noch die Qualität der Aufgabe.');
   const study=u.studyHash&&o.studies?.find(s=>s.receipt?.requestHash===u.studyHash);
   if(study)add(trace,'p','','Forschungsfrage der Prüfserie · '+study.hypothesis+' ('+study.source+')');
   add(trace,'p','',u.count+' Hinweise · '+(u.retained||0)+' passende Textmerkmale · '+(u.withReceipt||0)+' davon mit Antwortkennung');
