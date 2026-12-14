@@ -35,7 +35,8 @@ export async function routeRemy({project,uid,job,jobId,db,validate,allow,consume
      allowLocal:recipe=>gateway.localRecipes.includes(recipe)});
    return next.complete?next:local;
  }});
- const draft=result.data;
+ const revoked=result.data.slots.some(s=>s.q&&blocked.includes(s.recipe+(s.origin==='Reserve'?'-reserve':'')));
+ const draft=revoked?local:result.data;
 
  const rows=draft.slots.filter(s=>s.q).map(s=>({q:s.q,recipe:s.recipe+(s.origin==='Reserve'?'-reserve':'')}));
  const warnings=['Staging · Entwurf aus dem Aufgabenfundus. Bitte vor dem Einsatz fachlich prüfen.'];
@@ -53,5 +54,7 @@ export async function routeRemy({project,uid,job,jobId,db,validate,allow,consume
 // The deployment hook is invoked only inside the already-authorized Remy worker.
 export async function workerHook({db,job,jobId,uid,validate,consume},env=process.env){
  if(env.GCLOUD_PROJECT!==stage||!matches(job)||!uid||env.GC_REMY_POOL_UID_SHA256!==hash(uid))return null;
- return routeRemy({project:stage,uid,job,jobId,db,validate,consume,allow:true,gateway:configured(db,env)});
+ const blocked=(env.GC_REMY_BLOCKED_RECIPES||'').split(',').map(s=>s.trim()).filter(Boolean);
+ if(blocked.some(k=>!recipes.some(r=>k===r||k===r+'-reserve')))throw Error('Unbekannte Vorlagensperre');
+ return routeRemy({blocked,project:stage,uid,job,jobId,db,validate,consume,allow:true,gateway:configured(db,env)});
 }
