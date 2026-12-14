@@ -5,3 +5,5 @@ Aktiv, branch_only. Geprüftes Ziel einer neuen privaten Vorschau, noch kein Dep
 
 ## Arbeitsstand
 ba60d666 sichert Ziel und Zuständigkeit. Erster lokaler Entwurf mit Markenicon, Originalcrew aus dem Webpaket, Lucide 1.8.0 mit Lizenz und eigenem Panorama. Testmodell mit VIS05, Koordinaten, Text und manueller Rubrik auf fiktiven Daten. Kein Lösungsschlüssel im Schulkontext. Die Herkunftskarten enthalten 228 Live- und 850 Staging-Pfade, 146 identische, 31 nur im Wurzelvergleich auf Live. Die Installation auf gradecrewnew soll keine Produktiv-Konfiguration erben. Nächster Schritt ist der Bedienweg von der Übersicht zur Abgabe.
+
+8a8c4c5a belegt Grundgerüst und Assets. Ergänzt sind Layout, Schülervorschau und Arbeitsansichten, Zwischenstand noch nicht vollständig bedienbar. Nächster Schritt ist die lokale Ereignisverarbeitung mitsamt Funktionstests.
