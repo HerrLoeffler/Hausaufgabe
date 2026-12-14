@@ -1,7 +1,51 @@
 # GC-EXTENDED-QUESTION-TYPES-01 · Oskar auf Staging
 14.12.2026 · interner Auftrag für den bestehenden Betreiber. PR #474 · Basis #456. Release branch_only. Keine Produktionsfreigabe. Kein anderer Chat startet parallel eine Veröffentlichung.
 
-## Fortsetzung desselben Vorgangs ab 23:04 MEZ
+## Einziger aktueller Stand für OSKAR-0b9f576c · 14.12.2026 um 23:13 MEZ
+
+Martin hat die interne Übergabe an den bisherigen Staging-Betreiber und insgesamt bis zu 3 EUR zusätzlich für diese eine Auslieferung, den Rückweg und einen fiktiven KI-Test bestätigt. Die Zentrale koordiniert denselben Vorgang. Nur der bestehende Betreiber prüft und veröffentlicht auf gradecrew-staging-2026 in europe-west1. Keine zweite Ausführung, kein Nachtbetrieb, keine Produktion. Diese Fassung ersetzt alle älteren Versionsangaben. Versandversuche aus dem Fachchat endeten mit -32000 ohne Zustellbeleg. Ihre Wirkung ist ungeklärt.
+
+### Vorgehen
+
+1. Vor dem Versionswechsel frühere Aufträge, Reservierungen, verbleibende Mittel, Nutzerfreigabe und Nachweise zu d24108f, b3adf74, OSKAR-0b9f576c sowie parallele Veröffentlichungen abgleichen. Bereits gestartete Aufträge nur nachverfolgen. Bei ungeklärtem Ergebnis kein neuer Aufruf. Vorhandene Belege mit dem jeweils passenden Laborstand auswerten. Vorhandene Daten und Limits unverändert lassen.
+2. Die Eingaben zum Staging-Stand, beide Dienstarchive, die Freigabe und den Rückweg nochmals mit den aktiven Versionen und Prüfsummen abgleichen. Unabhängige Prüfung und CI für den konkreten Stand sowie den gemeinsamen Kostenrahmen einschließlich aller Agenten verifizieren. Bei zwischenzeitlichen Änderungen ausschließlich die betroffenen Pfade neu abgleichen. Den Vollbuild des älteren Arbeitszweiges mit 209 Dateien niemals über den aktuellen Bestand schreiben.
+3. Der private Kandidat liegt ab Projektwurzel unter `artifacts/oskar-transfer-20261214/admin-integration/95e68de7`. In der Hostingkarte nur `/lab-entry.mjs` und `/remy-labor/pilot.mjs` ersetzen. Bestehende Konfiguration und die übrigen 857 Dateien einschließlich Kamera, Vorschau und app.js erhalten. Die Dienständerungen beschränken sich auf remyMehrfeld30Review und processAiTestJob. Das vorhandene Rücksetzverfahren muss fremde Änderungen erhalten.
+4. Den bestehenden Serverzugang mit der signierten Richtlinie aus [#475, Abschnitt 3](https://github.com/HerrLoeffler/Hausaufgabe/blob/8398bf20df5844d7d5973b839d7fbf5e86e36b56/tools/crew-team/OPERATIONS.md) für genau das vorgesehene Testkonto und den unveränderten Auftragsumfang prüfen. Die neue Laborbindung gilt in beiden Diensten und in der Administration. Keine Simulation als Freigabe verwenden. Bei abweichendem oder ungeklärtem altem Stand vor der Umstellung die Kompatibilität klären. Der alte Helfer inspectOskar von #475 prüft die frühere Bindung. Für diese Version im privaten Betreiberkontext mit dem tatsächlich entpackten Labor und dessen Konfiguration `await require('./tools/oskar/inspect.cjs').inspectFirst({dir,db,uid,labDir})` ausführen. Die lesende Prüfung nutzt den ausgelieferten Handler. Ausschließlich checks_passed meldet eine passende technische Konfiguration. Die Prüfung startet nichts und erteilt keine Freigabe.
+5. Nach den Prüfungen und bei zweifelsfrei fehlendem Versuch in GradeCrew auf Staging unter Administration → Übersicht → Oskars Kreativlabor einmal „10 Ideen mit KI erstellen“ auslösen. Das Öffnen und „Stand prüfen“ lesen nur den Stand. Bei einer unklaren Antwort ausschließlich abgleichen. Den Anbieterbeleg, das gespeicherte Ergebnis und die zugeordnete Buchung kontrollieren. In der privaten Umgebung `await require('./tools/oskar/staging-check.cjs').reconcile({dir,revisions,account:{db,uid,labDir,providerId}})` aufrufen. providerId stammt aus der unabhängigen Anbieterprüfung. Das Ergebnis internal_match belegt nur interne Übereinstimmung. Den tatsächlichen Lauf, übernommene Anzahl, Modell, Abrechnung und eventuelle Restprobleme datensparsam zurückmelden.
+
+### Prüfsummen und Rückweg
+
+| Gegenstand | Geprüfte Grundlage |
+| --- | --- |
+| #474 · Administration und Anfrageschutz | ee4a2acae72276caa82302429ab4d26f1477b0d5 |
+| #475 · Astra-Ausgangsstand | 8398bf20df5844d7d5973b839d7fbf5e86e36b56 |
+| Hosting | 95e68de7d32da6ba · 859 Dateien, 857 bleiben erhalten |
+| Dienste vor dem Einbau | remyMehrfeld30Review 00029-leg und processAiTestJob 00017-buj |
+| composition.json | c064a60a4a0137b4dde28cba5c116cdc24e17180eee4a58566589d2452840700 |
+| Laborarchiv | e2f3f094438a393c6e16665ec9276409af395487aec90ea6ed49ed40593078c6 |
+| Aufgabenerstellung | 9192aa5f0339aa7b23db8dc89baaacdd2a9a5d29b77c9bdef3b544d18906192e |
+| Laborbindung | e55d2a3b87e8cf13725715039588abb4c9a97f6591c5ed24df0ede0b14edce40 |
+| Erster Auftrag für gpt-6.3-astra | b482fe90fe1345328d0c77c984cb5d9710e6a250d316cc1d3d67b7f4dd73f35a |
+
+### Reproduktion ohne Veröffentlichung
+
+Unter TGT liegt die oben genannte private admin-integration. LABOP steht für artifacts/staging-parity-20261209/lab-operation-20261214. APP verweist auf website-5b58d399-working-basis/root in LABOP. Die Vorgängerpakete und vorherigen Hostingkarten dienen nur dem Zusammenbau. Ein noch nicht belegtes Prüfverzeichnis als OUT verwenden.
+
+```sh
+export CURRENT="$LABOP/repair-bdd76419-solution"
+export SITE="$LABOP/static-1490b9c9-worksheet-preview"
+export APP="$LABOP/website-5b58d399-working-basis/root"
+python3 -B tools/oskar/refresh.py "$TGT/current" "$LABOP/repair-16349aed-criteria" "$CURRENT" "$OUT/base"
+python3 -B tools/oskar/secure-package.py "$OUT/base" "$OUT/guarded"
+node tools/oskar/hosting-overlay.cjs "$OUT/guarded" "$CURRENT" "$SITE" "$OUT/ready"
+node tools/oskar/staging-check.cjs "$OUT/ready" "$REV"
+```
+
+Der letzte Befehl liest öffentliche Webdateien und prüft je Dienst eine frische Datei mit dem Suffix -verified.json unter REV. Ohne Betreiberkonto bleibt der Anbieterbeleg ungeprüft. Verzeichnis und Prüfsumme sind kein Release-Nachweis. Lokale Prüfung mit `node --test tools/oskar/*.test.cjs` ergab 47/47 mit COMPOSITION im finalen Verzeichnis, SERVICE im entpackten Labor, CREW und RELEASE bei den Quellen von #475, der bestehenden WORKSPACE_HTML, STAGE, ROOT und den obigen Umgebungswerten. Zusätzlich 360/360 Tests der Aufgabenerstellung je vor und nach dem Einbau mit identischen Ergänzungen im Testkontext. Die OpenAI-Anfrage wurde vor dem Versand im Test abgefangen. Ein tatsächlicher API-Beleg und Geräteabnahmen stehen aus.
+
+## Archiv vom 14.12. um 23:04 MEZ · frühere Zusammenstellung
+
+### Protokoll zum selben Vorgang ab 23:04 MEZ
 
 Der Nutzer hat ausdrücklich die Fortsetzung bis zur echten KI-Abnahme auf Staging verlangt. Die genehmigte interne Übergabe und die insgesamt höchstens 3 EUR zusätzlich für Auslieferung, Rückweg und einen Test mit erfundenen Daten gehören zu **OSKAR-0b9f576c**. Die App hat die erneute Zustellung nach 48,4 Sekunden ohne Eingangskennung mit -32000 beendet. Die Freigabe im Nutzerverlauf ist dokumentiert. Die Wirkung des Zustellversuchs ist unbekannt. Die angemeldete Übersicht zeigte um 22:48 MEZ den bisherigen Stand ohne Oskar.
 
@@ -17,7 +61,7 @@ node tools/oskar/staging-check.cjs "$COMPOSITION" "$REV"
 
 Der Aufruf ohne Datenbank meldet den KI-Beleg als not_checked. Für die vollständige lesende Prüfung im privaten Betreiberprozess `await reconcile({dir, revisions, account: {db, uid, labDir, providerId}})` aus dem gleichen Modul verwenden. revisions enthält die beiden frischen Nachweise unter den Funktionsnamen. Die optionale providerId stammt ausschließlich aus der unabhängigen Anbieterprüfung im Betreiberprozess. Die Funktion gibt weder diese Kennung noch Konto, Aufgaben oder Antworten aus. Bei einem früheren Rückbau bleibt der Beleg unabhängig vom aktuellen Hosting prüfbar. Die Ereigniskette verfolgt bei 10er- und 20er-Serien die ursprüngliche Generierung. Fehlt eine Zuordnung oder gibt es widersprüchliche Daten, ist der Fall manuell zu klären. Selbst ein vollständig positiver Abgleich erteilt keine Startberechtigung.
 
-## Maßgeblicher Stand für OSKAR-0b9f576c · 14.12.2026 ab 23:04 MEZ
+### Damaliger Stand für OSKAR-0b9f576c · 14.12.2026 ab 23:04 MEZ
 
 **Dieser Abschnitt ersetzt die älteren Versions- und Startangaben weiter unten.** Ein einziger Vorgang, kein neuer Startauftrag. Kein erneuter Versand eines Modellauftrags, keine Freigabe für Produktion oder Nachtbetrieb. Für die bestehende einmalige Maßnahme einschließlich Rückweg und einer fiktiven KI-Abnahme gilt unverändert der gemeinsame Höchstbetrag von zusätzlich 3 EUR. Der ursprüngliche Eingang, bisherige Reservierungen und Verbrauch sind ungeklärt. Vor einer Umsetzung den aktuellen Betriebsstand und die Abnahmebedingungen aus den Projektregeln abgleichen.
 

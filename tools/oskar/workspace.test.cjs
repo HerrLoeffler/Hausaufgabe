@@ -20,7 +20,7 @@ async function fixture(t,opts={}) {
   const root=temp(t);
   const dir=process.env.COMPOSITION;
   const plan=require('./staging-check.cjs').auditBundle(dir);
-  const receipt=JSON.parse(fs.readFileSync(process.env.CURRENT+'/hosting/after.json'));
+  const receipt=JSON.parse(fs.readFileSync((process.env.SITE||process.env.CURRENT)+'/hosting/after.json'));
   assert.equal(plan.unchanged,Object.keys(receipt.files).length-2);
   assert.equal(plan.base,receipt.name);
   assert.deepEqual(Object.keys(plan.changes),['/lab-entry.mjs','/remy-labor/pilot.mjs']);
@@ -334,7 +334,7 @@ acceptance('One read-only reconciliation ties hosting and the two service archiv
   const db={projectId:'gradecrew-staging-2026',doc:x.db.doc,runTransaction:fn=>x.db.runTransaction(tx=>fn({get:tx.get}))};
   const account={db,uid:x.actor,labDir:SERVICE,providerId:'resp_test'};
   const files={
-    '/workspace.html':WORKSPACE_HTML,'/app.js':(plan.appSha256?process.env.CURRENT:process.env.STAGE)+'/candidate/app.js',
+    '/workspace.html':WORKSPACE_HTML,'/app.js':(plan.appSha256?(process.env.SITE||process.env.CURRENT):process.env.STAGE)+'/candidate/app.js',
     '/lab-entry.mjs':dir+'/hosting/lab-entry.mjs','/remy-labor/pilot.mjs':dir+'/hosting/remy-labor/pilot.mjs'
   };
   const queries=[];
@@ -426,4 +426,18 @@ integration('Private preflight uses the delivered server check, reads only and d
   x.start().click();await x.wait();
   assert.equal((await check()).result,'review_history');
   assert.equal(x.sent.length,1);
+});
+integration('Normal build and the two-asset update contain the same protected admin module and binding',t=>{
+  const dir=process.env.COMPOSITION;
+  const plan=require('./staging-check.cjs').auditBundle(dir);
+  const out=temp(t);
+  require('node:child_process').execFileSync(process.execPath,[path.join(__dirname,'../build-staging.mjs'),out,'staging']);
+  const normal=fs.readFileSync(out+'/public/oskar-admin.mjs','utf8');
+  assert.ok(normal.includes(plan.binding) && normal.includes(plan.scope));
+  assert.ok(fs.readFileSync(dir+'/hosting/lab-entry.mjs','utf8').endsWith(normal.replace('\nexport {installOskar};\n','')));
+  const sha=b=>require('node:crypto').createHash('sha256').update(b).digest('hex');
+  for(const [name,expected] of Object.entries(plan.services.remyMehrfeld30Review.changes)){
+    assert.equal(sha(fs.readFileSync(path.join(SERVICE,name))),expected,name);
+  }
+  assert.equal(sha(fs.readFileSync((process.env.SITE||process.env.CURRENT)+'/hosting/after.json')),plan.hostingInput);
 });

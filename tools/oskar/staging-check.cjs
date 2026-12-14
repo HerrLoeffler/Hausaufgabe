@@ -34,6 +34,7 @@ function auditBundle(dir){
   const read=name=>fs.readFileSync(path.join(dir,name));
   const file=read('composition.json');
   const verifiedPlans=[
+    'c064a60a4a0137b4dde28cba5c116cdc24e17180eee4a58566589d2452840700',
     '9f57a6735ec6325cba734e0aff14ff828959fad0d0e673bb6e86ad1dab089a71',
     'aa9722a2fef1b4019938a057300ec5d03ead2914fcb12e41a0d1d511a6d5a330',
     '0dba9fb8975c72d76aee40d558c1c6866370c8c5ed88820aefcf833a6f4eb5f5'
