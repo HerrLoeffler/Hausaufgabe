@@ -1,0 +1,4 @@
+# Private isolated preview state and Python caches
+.preview/
+__pycache__/
+*.pyc

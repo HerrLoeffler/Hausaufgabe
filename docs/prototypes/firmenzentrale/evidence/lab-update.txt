@@ -1,0 +1,6 @@
+Aufgabenlabor: neuer gesicherter Offline-Quellstand
+Commit: 736d6a79d74d9202b9da5955feac2490c8d53033
+Datei: tools/remy-mehrfeld30/training/lab-series.mjs
+Gelesen: 14.12.2026
+
+Der am14.12. gesicherte Quellstand enthält eine Offline-Reihe mit stabilen Fallkennungen, Pause/Wiederaufnahme, getrennten Entwicklungs-/Holdoutphasen und historischen Gegenfällen. Der Code kennzeichnet seine Eingaben als synthetische Fixtures und zählt keine Providerstarts. Das belegt vorhandenen Quellcode, keine echte Modellqualität, API-Abnahme oder erreichbare Laboroberfläche. Neuere ungesicherte Anpassungen sind nicht Bestandteil dieses Belegs.

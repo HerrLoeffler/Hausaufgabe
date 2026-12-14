@@ -1,0 +1,393 @@
+[
+  {
+    "key": "homepage-gate",
+    "domainId": "operations",
+    "topicId": "management",
+    "externalTaskId": null,
+    "title": "Freigabe der Startseite",
+    "scope": "Ermitteln, ob die unveränderte Startseite automatisch zur nächsten Prüfung zugelassen werden kann.",
+    "next": "Gültigkeit von Modell und Preis prüfen und neu belegen.",
+    "gap": "Die automatische Freigabe wurde gestoppt. Eine Störung der öffentlichen Seite ist damit nicht belegt.",
+    "priority": 1,
+    "ownerId": "local-preview",
+    "localOnly": true,
+    "environment": "local",
+    "source": {
+      "kind": "project_record",
+      "label": "GitHub Actions",
+      "at": "2026-12-14T07:47:23Z",
+      "run": 49238196880
+    },
+    "desk": {
+      "responsible": "Release-Team",
+      "steps": [
+        {
+          "label": "Prüflauf ausgewertet",
+          "done": true,
+          "source": "project",
+          "at": "2026-12-14T07:47:23Z"
+        },
+        {
+          "label": "Modell und Preis bestätigt",
+          "done": false,
+          "source": "",
+          "at": null
+        },
+        {
+          "label": "Freigabeschritt geprüft",
+          "done": false,
+          "source": "",
+          "at": null
+        }
+      ]
+    }
+  },
+  {
+    "key": "remy-routing",
+    "domainId": "web",
+    "topicId": "management",
+    "externalTaskId": "GC-AI-ROUTING-02",
+    "title": "Remy · Modellwahl & Fundus",
+    "scope": "Aufgaben aus dem Fundus nutzen und schwierige Fälle gezielt ein zweites Mal prüfen.",
+    "next": "Den Pilot mit der aktuellen Testseite abgleichen.",
+    "gap": "16 lokale Tests mit synthetischen Fällen. Die Prüfung im Schulbetrieb steht aus.",
+    "priority": 2,
+    "ownerId": "local-preview",
+    "localOnly": true,
+    "environment": "local",
+    "source": {
+      "kind": "project_record",
+      "label": "PR #468",
+      "at": "2026-12-14T14:28:06Z",
+      "pr": 468,
+      "sha": "e5b043381ef2f37f0fb760968cde883469c5dcf6"
+    },
+    "desk": {
+      "responsible": "Aufgabenerstellung",
+      "steps": [
+        {
+          "label": "Pilot umgesetzt",
+          "done": true,
+          "source": "project",
+          "at": "2026-12-14T14:28:06Z"
+        },
+        {
+          "label": "Lokale Fälle geprüft",
+          "done": true,
+          "source": "project",
+          "at": "2026-12-14T14:28:06Z"
+        },
+        {
+          "label": "Testseite abgeglichen",
+          "done": false,
+          "source": "",
+          "at": null
+        },
+        {
+          "label": "Unterrichtsablauf geprüft",
+          "done": false,
+          "source": "",
+          "at": null
+        }
+      ]
+    }
+  },
+  {
+    "key": "wilma-results",
+    "domainId": "web",
+    "topicId": "management",
+    "externalTaskId": "GC-PEDAGOGY-KB-01",
+    "title": "Wilma · Papierkorrektur",
+    "scope": "Handschriftliche Abgaben nach der Übertragung zuverlässig bewerten.",
+    "next": "Die vier vorhandenen Antworten ohne neuen KI-Aufruf prüfen.",
+    "gap": "Die Validierung hat vier Antworten abgewiesen. Die Ursache ist noch offen. Keine Anfrage wiederholen.",
+    "priority": 1,
+    "ownerId": "local-preview",
+    "localOnly": true,
+    "environment": "local",
+    "source": {
+      "kind": "project_record",
+      "label": "PR #462",
+      "at": "2026-12-10T00:14:12Z",
+      "pr": 462,
+      "sha": "8696a9b95546217cff0c53d07da4d50745d42e20"
+    },
+    "desk": {
+      "responsible": "Korrekturlabor",
+      "steps": [
+        {
+          "label": "Übertragung gespeichert",
+          "done": true,
+          "source": "project",
+          "at": "2026-12-10T00:14:12Z"
+        },
+        {
+          "label": "9 Texte zurückgelesen",
+          "done": true,
+          "source": "project",
+          "at": "2026-12-10T00:14:12Z"
+        },
+        {
+          "label": "Fehlerursache geklärt",
+          "done": false,
+          "source": "",
+          "at": null
+        },
+        {
+          "label": "Bewertung geprüft",
+          "done": false,
+          "source": "",
+          "at": null
+        }
+      ],
+      "sourceBlocker": {
+        "step": 2,
+        "reason": "Vier Ergebnisse abgewiesen"
+      }
+    }
+  },
+  {
+    "key": "secure-review",
+    "domainId": "native",
+    "topicId": "management",
+    "externalTaskId": null,
+    "title": "Secure · App Store",
+    "scope": "Freigabe von GradeCrew Secure für die Installation auf Apple-Geräten.",
+    "next": "Antwort von Apple im bestehenden Vorgang prüfen.",
+    "gap": "Zuletzt wurde Build 1332 abgelehnt. Die Nachfrage ist dokumentiert.",
+    "priority": 2,
+    "ownerId": "local-preview",
+    "localOnly": true,
+    "environment": "local",
+    "source": {
+      "kind": "project_record",
+      "label": "PR #465",
+      "at": "2026-12-09T14:49:45Z",
+      "pr": 465,
+      "sha": "18e60e9db29a80d96d90d74c03142568ccae6f6f"
+    },
+    "desk": {
+      "responsible": "Apple-App",
+      "steps": [
+        {
+          "label": "Build eingereicht",
+          "done": true,
+          "source": "project",
+          "at": "2026-12-09T14:49:45Z"
+        },
+        {
+          "label": "Bei Apple nachgefragt",
+          "done": true,
+          "source": "project",
+          "at": "2026-12-09T14:49:45Z"
+        },
+        {
+          "label": "Neue Antwort geprüft",
+          "done": false,
+          "source": "",
+          "at": null
+        },
+        {
+          "label": "Freigabe belegt",
+          "done": false,
+          "source": "",
+          "at": null
+        }
+      ]
+    }
+  },
+  {
+    "key": "fair-pitch",
+    "domainId": "strategy",
+    "topicId": "management",
+    "externalTaskId": null,
+    "title": "Didacta · Bewerbung",
+    "scope": "Die Bewerbung mit vier Produktdemos für die Didacta vorbereiten.",
+    "next": "Teilnahmebedingungen vor dem Einreichen abgleichen.",
+    "gap": "17 Folien und vier Demos sind lokal vorbereitet. Eine Einreichung ist nicht belegt.",
+    "priority": 3,
+    "ownerId": "local-preview",
+    "localOnly": true,
+    "environment": "local",
+    "source": {
+      "kind": "project_record",
+      "label": "PR #459",
+      "at": "2026-12-08T15:03:40Z",
+      "pr": 459,
+      "sha": "41a6b13300b798f280f9ae935fb18a0a134e72c3"
+    },
+    "desk": {
+      "responsible": "Geschäftsführung",
+      "steps": [
+        {
+          "label": "Präsentation erstellt",
+          "done": true,
+          "source": "project",
+          "at": "2026-12-08T15:03:40Z"
+        },
+        {
+          "label": "Vier Demos eingebettet",
+          "done": true,
+          "source": "project",
+          "at": "2026-12-08T15:03:40Z"
+        },
+        {
+          "label": "Bedingungen geprüft",
+          "done": false,
+          "source": "",
+          "at": null
+        },
+        {
+          "label": "Einreichung bestätigt",
+          "done": false,
+          "source": "",
+          "at": null
+        }
+      ]
+    }
+  },
+  {
+    "key": "workspace-study",
+    "domainId": "design",
+    "topicId": "management",
+    "externalTaskId": "GC-DESIGN-05",
+    "title": "Lehrkräfte · Tagesübersicht",
+    "scope": "Klassen, Tests und Korrekturen von einem Einstieg aus zugänglich machen.",
+    "next": "Den ersten Entwurf in fünf Kernabläufen prüfen.",
+    "gap": "Die Studie vergleicht 19 Plattformen und enthält 20 Entwürfe.",
+    "priority": 3,
+    "ownerId": "local-preview",
+    "localOnly": true,
+    "environment": "local",
+    "source": {
+      "kind": "project_record",
+      "label": "PR #467",
+      "at": "2026-12-09T16:37:08Z",
+      "pr": 467,
+      "sha": "585ecc5d13e52c486766107c0d37eff1ec77dd44"
+    },
+    "desk": {
+      "responsible": "Produktdesign",
+      "steps": [
+        {
+          "label": "Plattformen verglichen",
+          "done": true,
+          "source": "project",
+          "at": "2026-12-09T16:37:08Z"
+        },
+        {
+          "label": "Entwürfe erstellt",
+          "done": true,
+          "source": "project",
+          "at": "2026-12-09T16:37:08Z"
+        },
+        {
+          "label": "Referenzansicht umgesetzt",
+          "done": false,
+          "source": "",
+          "at": null
+        },
+        {
+          "label": "Kernabläufe geprüft",
+          "done": false,
+          "source": "",
+          "at": null
+        }
+      ]
+    }
+  },
+  {
+    "key": "games-mobile",
+    "domainId": "games",
+    "topicId": "management",
+    "externalTaskId": "GC-GAMES-01",
+    "title": "Lernspiele auf dem Handy",
+    "scope": "Einen verifizierbaren mobilen Einstieg in die Lernspiele finden.",
+    "next": "Einen erreichbaren Spieleinstieg mit dem zuständigen Team bestätigen.",
+    "gap": "Der dokumentierte Test fand keinen eigenen Einstieg für die Spiele.",
+    "priority": 4,
+    "ownerId": "local-preview",
+    "localOnly": true,
+    "environment": "local",
+    "source": {
+      "kind": "project_record",
+      "label": "PR #461",
+      "at": "2026-12-08T16:40:06Z",
+      "pr": 461,
+      "sha": "cb4971ba12464a2a57208d8943fa186244dd0b1d"
+    },
+    "desk": {
+      "responsible": "Lernspiele",
+      "steps": [
+        {
+          "label": "Öffentliche Einstiege geprüft",
+          "done": true,
+          "source": "project",
+          "at": "2026-12-08T16:40:06Z"
+        },
+        {
+          "label": "Spieleinstieg zugeordnet",
+          "done": false,
+          "source": "",
+          "at": null
+        },
+        {
+          "label": "Mobil ausprobiert",
+          "done": false,
+          "source": "",
+          "at": null
+        }
+      ]
+    }
+  },
+  {
+    "key": "licenses",
+    "domainId": "strategy",
+    "topicId": "management",
+    "externalTaskId": null,
+    "title": "Schullizenzen & Abrechnung",
+    "scope": "Persönliche Konten und Schullizenzen im selben Abrechnungsmodell verwalten.",
+    "next": "Kontingente und Lizenzregeln am Entwurf prüfen.",
+    "gap": "Es liegt ein Entwurf vor. Ein produktiver Zahlungsweg ist damit nicht bestätigt.",
+    "priority": 4,
+    "ownerId": "local-preview",
+    "localOnly": true,
+    "environment": "local",
+    "source": {
+      "kind": "project_record",
+      "label": "PR #411",
+      "at": "2026-11-18T17:39:34Z",
+      "pr": 411,
+      "sha": "a512e0c3faf7991b3b75df385f16d6f82b0a09dd"
+    },
+    "desk": {
+      "responsible": "Vertrieb",
+      "steps": [
+        {
+          "label": "Lizenzentwurf erstellt",
+          "done": true,
+          "source": "project",
+          "at": "2026-11-18T17:39:34Z"
+        },
+        {
+          "label": "Regeln geklärt",
+          "done": false,
+          "source": "",
+          "at": null
+        },
+        {
+          "label": "Testkauf geprüft",
+          "done": false,
+          "source": "",
+          "at": null
+        },
+        {
+          "label": "Einführung abgenommen",
+          "done": false,
+          "source": "",
+          "at": null
+        }
+      ]
+    }
+  }
+]

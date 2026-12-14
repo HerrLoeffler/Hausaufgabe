@@ -1,0 +1,7 @@
+Handschrift: lokale Verträge und offene Anschlüsse
+Belegdatum: 2026-12-09
+Geprüfter Quellcommit: fe7fd41f9df43ded16e3792890ffe36e9a3ab6cf
+Datei: workstreams/ocr-memory-lab-20261209.md
+Art: datensparsamer redaktioneller Auszug aus einer Übergabe, keine eigene Runtimeabnahme.
+
+GC-PEDAGOGY-KB-01: Das bestehende Mac-Labor importiert PDFs und speichert bewusst bestätigte Lesebefunde. Die Übergabe meldet sieben lokale Node-Tests für den eng zusammengesetzten Firebase-Kandidaten. Ein fiktiver Google-Konsolentest bestätigte zwei Sollzeilen und Fundstellen. Azure-Anmeldung, vollständiger Zwei-Provider-Vergleich, aktuelle Staging-Laufzeitabnahme und automatische Synchronisierung sind nicht belegt. Ein lokaler Build oder ein einzelner Konsolentest ist keine Gesamtfreigabe.

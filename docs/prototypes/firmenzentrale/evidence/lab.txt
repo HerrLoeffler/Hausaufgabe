@@ -1,0 +1,7 @@
+Aufgabenlabor: Journal und Prüfrunden
+Belegdatum: 2026-12-03
+Geprüfter Quellcommit: 2f8355c0e01520e64169b2ce2ee6222d77190949
+Datei: workstreams/remy-experiment-journal-20261203.md
+Art: datensparsamer redaktioneller Auszug aus einer Übergabe, keine eigene Runtimeabnahme.
+
+GC-EXTENDED-QUESTION-TYPES-01: 30 unterschiedliche Kalibrierwünsche sind vorbereitete Prüfanfragen, keine erzeugten oder abgenommenen Aufgaben. Das lokale Journal erhält alte Fassungen, Fehlversuche, Kostenbelege und verworfene Änderungen. Wiederholte Prüfung zählt keine neue Aufgabe. Anschluss an verifizierte Request-/Receiptadapter, transaktionale Budgetreservierung und tatsächliche Screenshotprüfungen stehen noch aus. Offline-Replay ist kein Provider-Durchsatznachweis.
