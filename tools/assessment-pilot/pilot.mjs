@@ -90,12 +90,18 @@ function alternate(i,seed){
   ][i];
   return {type:'number',text,unit,points:families[i][3],numericAnswer,tolerance:0};
 }
-export async function makeDraft({seed,policy,available,call,validate,allowLocal,blocked=[],timeout=3000}){
+export async function makeDraft({seed,policy,available,call,validate,allowLocal,blocked=[],history=[],teacher,timeout=3000}){
   if(!Number.isInteger(seed)||seed<0||seed>63||typeof validate!=='function')throw Error('invalid plan');
+  const avoid=new Set(blocked);
+  if(teacher)for(const recipe of recipes){
+    for(const key of [recipe,recipe+'-reserve']){
+      if(preference(history,teacher,key).needsReview)avoid.add(key);
+    }
+  }
   const slots=recipes.map((recipe,i)=>({i,recipe,origin:'Fundus',review:!(allowLocal(recipe)===true),
     reason:'Lokal berechnet',q:materialize(i,{seed})}));
   const trace=[];
-  const need=slots.filter(s=>s.review&&!blocked.includes(s.recipe));
+  const need=slots.filter(s=>s.review&&!avoid.has(s.recipe));
   let generator;
   const ask=async(role,payload,exclude)=>{
     const route=select(policy,role,available,exclude);
@@ -129,12 +135,12 @@ export async function makeDraft({seed,policy,available,call,validate,allowLocal,
       }catch{for(const s of pending)s.reason='Zweitprüfung fehlt'}
     }
   }
-  for(const s of slots)if(blocked.includes(s.recipe)){
+  for(const s of slots)if(avoid.has(s.recipe)){
     s.review=true;
-    if(blocked.includes(s.recipe+'-reserve')){
+    if(avoid.has(s.recipe+'-reserve')){
       s.q=null;s.origin='Gesperrt';s.reason='Kein sicherer Ersatz · manuell ergänzen';
     }else{
-      s.q=alternate(s.i,seed);s.origin='Reserve';s.reason='Gesperrte Vorlage ersetzt';
+      s.q=alternate(s.i,seed);s.origin='Reserve';s.reason=blocked.includes(s.recipe)?'Gesperrte Vorlage ersetzt':'Abgelehnte Vorlage ersetzt';
     }
   }
   const test={title:'Prozentrechnung · Klasse 7',questions:slots.filter(s=>s.q).map(s=>s.q)};
