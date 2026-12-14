@@ -43,11 +43,14 @@ for(const dir of process.argv.slice(2)){
   globalThis.FileReader=class{async readAsDataURL(f){this.result='data:image/jpeg;base64,'+Buffer.from(await f.arrayBuffer()).toString('base64');this.onload()}};
   win.HTMLDialogElement.prototype.showModal=function(){this.open=true};
   Object.defineProperties(win.HTMLVideoElement.prototype,{videoWidth:{get:()=>1536},videoHeight:{get:()=>2048},readyState:{get:()=>4},currentTime:{get:()=>performance.now()/1000}});
-  win.HTMLVideoElement.prototype.play=async()=>{};
+  let currentStream;
+  win.HTMLVideoElement.prototype.play=async function(){
+    assert.ok(currentStream && this.srcObject===currentStream,'A real preview needs the current MediaStream');
+  };
   let stops=0,opens=0;
   navigator.mediaDevices={getUserMedia:async()=>{
     opens++;const track={stop(){stops++}};
-    return {getTracks:()=>[track],getVideoTracks:()=>[track]};
+    return currentStream={getTracks:()=>[track],getVideoTracks:()=>[track]};
   }};
   win.HTMLCanvasElement.prototype.getContext=()=>({drawImage(){},getImageData:()=>sample()});
   win.HTMLCanvasElement.prototype.toBlob=fn=>fn(new Blob(['page'+opens],{type:'image/jpeg'}));
