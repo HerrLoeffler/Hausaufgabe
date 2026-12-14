@@ -23,3 +23,13 @@ node series.cjs "$B" "$ROOT/outputs/Oskar-Kreativlabor.html"
 | Manifest | 0b9f576cac5ca18943809cc244e0e6d9f0041eaa981ca8d2f9e69e6cb430ba35 |
 | Studio-Kern | 106c7eb6896b73c09417b86ca0cee96f26eb7b8146d3155888f729518985088b |
 | HTML-Vorschau | ba2c7d9e34ca41e1888323ad6c6ba276b66f573d756015067bdebad9619353b2 |
+
+## Wiederholung am 14.12.2026 für die ergänzte Remy-Planung
+
+[PR 474, Fassung 46a008cc](https://github.com/HerrLoeffler/Hausaufgabe/tree/46a008cc64e3a9a8787b3f938e94bd1d76533c78/tools/oskar) aus einer eigenen Kopie erneut montiert. Die geänderten Skripte und Tests stimmen über die Git-Objektkennungen mit dem Remote-Stand überein. Das neue Manifest hat SHA-256 `2fefcc0e2897a48978a11e82c3d9d41f9a612e3e31c071711dbe522dd090abb7`, die Dienstbindung lautet `674f338e0864a92d23b7931752af6620dc3df55d0bce8722d7124d62bf8f07e4`. Der Studio-Kern und die eigenständige Vorschau sind bytegleich mit den oben genannten Fassungen.
+
+Die beiden Prüfskripte ergaben auf diesem Aufbau wieder 3.000 Fälle mit 6.600 Teilantworten sowie 300 Seiten mit 660 Eingabeschritten. Zusätzlich 18/18 Oskar- und 53/53 Studio-Tests bestanden. Bei der ersten isolierten Ausführung fehlte der Katalog im separat entpackten Unterordner für die Rezeptprüfung. Zweite Ausführung mit vollständigem Originalkatalog aus der Montage, ohne Änderung der Prüfungen. Der Worker-Vergleich mit den in regression.py dokumentierten Ergänzungen des Testkontexts ergab für beide Kopien 360/360. Datenbank, externe Modellantworten und Transport sind in diesen Tests ersetzt.
+
+Eine offene Prozentprobe der Jahrgangsstufe 7 mit sechs Aufgaben und 20 Punkten führte in drei Formulierungen zu sechs Dreisatztafeln im alten Plan. Für den berechtigten Pilot lässt die neue Planung eine davon bestehen und fünf Plätze offen. Punkte je Platz, eine ausdrücklich geforderte Dreisatzaufgabe und feste Materialvorgaben bleiben erhalten. Eine erfundene Aufgabenposition oder nachträglich veränderte Antwortauswahl zählen nicht als Beleg. Die tatsächliche Vielfalt der vom Anbieter erzeugten Probe bleibt zu prüfen.
+
+Für den Betrieb gilt weiterhin nur der ursprüngliche Auftrag. Die Bindung eines abgeschlossenen Tests ist keine Erlaubnis, eine bestehende Fassung zu überschreiben oder neu abzurechnen. Bei Folgeständen und Kombinationen mit PR 475 den genauen Dienst- und Worker-Stand erneut prüfen.
