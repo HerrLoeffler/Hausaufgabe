@@ -196,7 +196,7 @@ $('#editor').addEventListener('cancel',event=>{if(editorDirty()){event.preventDe
 $('#editor-form').addEventListener('input',()=>{if(closeRequested){closeRequested=false;$('#editor-message').textContent='';}});
 window.addEventListener('beforeunload',event=>{if($('#editor').open&&editorDirty()){event.preventDefault();event.returnValue='';}});
 $('.skip').addEventListener('click',event=>{event.preventDefault();$('#content').focus();});
-$('#new-button').textContent='+ An die Zentrale';$('#new-button').addEventListener('click',()=>{if(location.hash==='#/heute'||!location.hash)document.querySelector('[name="central-intake"]')?.focus();else location.hash='/heute';});
+$('#new-button').textContent='+ An die Zentrale';$('#new-button').addEventListener('click',()=>{if(central.state?.preview?.enabled){const create=document.querySelector('.day-create');if(create){create.open=true;create.querySelector('input')?.focus();}else{sessionStorage.setItem('gradecrew-open-local-case','1');location.hash='/heute';}return;}if(location.hash==='#/heute'||!location.hash)document.querySelector('[name="central-intake"]')?.focus();else location.hash='/heute';});
 function search(){const results=$('#search-results'),q=$('#global-search').value;results.replaceChildren();const term=q.trim().toLocaleLowerCase('de');for(const d of domains){if(JSON.stringify([d,recordsFor(inventory,d.id)]).toLocaleLowerCase('de').includes(term)){const a=link(d.name,`#/arbeit/landkarte/${d.id}`,'source');a.addEventListener('click',()=>$('#search-dialog').close());results.append(a);}}const matches=searchTopics(topics,q);matches.forEach(t=>{const a=topicRow(t);a.addEventListener('click',()=>$('#search-dialog').close());results.append(a);});const locals=drafts.filter(d=>`${d.title} ${d.body}`.toLocaleLowerCase('de').includes(q.trim().toLocaleLowerCase('de')));locals.forEach(d=>results.append(button(`${d.title} · lokaler Entwurf`,()=>{$('#search-dialog').close();openEditor(d);},'source search-result')));if(!results.children.length)results.append(empty('Keine Treffer','Versuche einen anderen Begriff.'));}
 function openSearch(){$('#global-search').value='';search();$('#search-dialog').showModal();$('#global-search').focus();}
 $('#global-search').addEventListener('input',search);$('#search-button').addEventListener('click',openSearch);$('#close-search').addEventListener('click',()=>$('#search-dialog').close());
@@ -231,6 +231,7 @@ const sendTask=button('Bearbeitung starten',async()=>{
 },'button primary');
 sendTask.id='send-task';$('#editor .dialog-foot').append(sendTask);
 central.subscribe((state,error)=>{
+ $('#new-button').textContent=state?.preview?.enabled?'+ Eigener Vorgang':'+ An die Zentrale';
  sendTask.disabled=!state?.connected||Boolean(error);
  document.querySelector('.footnote span').textContent=error?'Verbindung unterbrochen · letzter bekannter Stand':state?.preview?.enabled?'Isolierte Vorschau · kein Chatversand':state?.connected?'Codex verbunden · Live unverändert':'Chatanschluss wird geprüft';
  // Keep uncertain submissions bound to their original ID until the dialog acknowledges them.

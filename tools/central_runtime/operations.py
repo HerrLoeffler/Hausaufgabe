@@ -8,6 +8,7 @@ class Operations:
   self.reminders=reminders;self.clock=clock;self.store=store;self.root=Path(root);self.rpc=rpc;self.host=host;self.lock=threading.RLock();self.refresh_lock=threading.Lock();self.stop=threading.Event();self.error='';self.busy=False
   self.catalog=json.loads((self.root/'docs/prototypes/firmenzentrale/operations.json').read_text());self.owners={x['id']:x for x in self.catalog['owners']};self.domains=set(self.catalog.get('domainIds',[]))
   with store.lock,store.db:store.db.execute('CREATE TABLE IF NOT EXISTS work_items(id TEXT PRIMARY KEY,value TEXT NOT NULL)')
+  self.owners['local-preview']={'id':'local-preview','title':'Eigener lokaler Vorgang','role':'local','conversationId':None,'domains':['central'],'scope':'Nur in dieser getrennten Vorschau gepflegt.'}
   self.seed()
   if start:threading.Thread(target=self.loop,daemon=True).start()
  def seed(self):
@@ -138,6 +139,7 @@ class Operations:
    try:
     for ident,owner in self.owners.items():
      if self.stop.is_set():break
+     if owner.get('role')=='local':continue
      if not any(t['ownerId']==ident for t in self.items()):continue
      try:
       meta=reader.call('thread/read',{'threadId':owner['conversationId'],'includeTurns':False},timeout=15)
@@ -173,6 +175,7 @@ class Operations:
    try:request_id=str(uuid.UUID(payload.get('requestId','')))
    except (ValueError,TypeError):raise ValueError('Übermittlungskennung fehlt')
    owner=self.owners[value['ownerId']]
+   if value.get('localOnly'):raise ValueError('Dieser Vorgang bleibt lokal. Kein Versand oder Fachchatanschluss.')
    if value.get('assignmentReviewRequired'):raise ValueError('Die aktuelle Fachzuständigkeit ist noch nicht bestätigt. Kein Versand.')
    if owner['role']!='implementer':raise ValueError('Zentralen koordinieren; keine Implementierung an diesen Chat senden.')
    if value.get('delivery') in ['prepared','sending','sent','unknown']:raise ValueError('Diese Übermittlung zuerst im zugeordneten Chat prüfen. Kein Doppelstart.')
@@ -243,6 +246,7 @@ class Operations:
   item=self.get(ident);source=self.store.source('ops:'+item['ownerId']) or {};return {'item':item,'owner':self.owners[item['ownerId']],'observation':source.get('data',{}),'error':source.get('error'),'events':self.store.events('work/'+ident)}
 
  def prepare_handoff(self,payload):
+  if self.get(payload.get('id')).get('localOnly'):raise ValueError('Dieser Vorgang bleibt lokal. Keine Übergabe.')
   with self.lock,self.store.lock,self.store.db:
    task=self.checked(payload);message=payload.get('message','')
    if task.get('assignmentReviewRequired'):raise ValueError('Die aktuelle Fachzuständigkeit zuerst bestätigen. Noch keine Übergabe vorbereiten.')

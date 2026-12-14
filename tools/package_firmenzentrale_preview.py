@@ -2,7 +2,7 @@
 import argparse,hashlib,json,shutil,subprocess,zipfile
 from pathlib import Path
 FOLDERS=['docs/prototypes/firmenzentrale','assets/gradecrew','shared/gradecrew-design','tools/central_runtime']
-FILES=['tools/serve_firmenzentrale.py','tools/central_desktop.py','tools/start_firmenzentrale_preview.command']
+FILES=['docs/prototypes/firmenzentrale/STATUSDATEI.md','tools/serve_firmenzentrale.py','tools/central_desktop.py','tools/start_firmenzentrale_preview.command']
 EXTENSIONS={'.py','.mjs','.js','.css','.html','.json','.svg','.png','.icns','.txt','.woff2','.woff'}
 
 def build(root,out):

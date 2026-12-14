@@ -4,6 +4,10 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import argparse, fcntl, json, secrets
 from central_runtime.service import Service
+from central_runtime.local_cases import LocalCases
+from central_runtime.status_import import StatusImport
+from central_runtime.cost_accounts import CostAccounts
+from central_runtime.preview_start import exclusive_preview_server, PreviewStartError
 from central_desktop import identity
 ROOT=Path(__file__).resolve().parents[1]
 APP=ROOT/'docs/prototypes/firmenzentrale'
@@ -47,8 +51,23 @@ class Handler(SimpleHTTPRequestHandler):
    if self.headers.get_content_type()!='application/json':raise ValueError('JSON erwartet')
    data=json.loads(self.rfile.read(size));path=urlsplit(self.path).path;service=self.server.service
    if not isinstance(data,dict):raise ValueError('Objekt erwartet')
-   if getattr(self.server,'offline_preview',False) and path not in ['/api/intake','/api/work-items/review','/api/work-items/change','/api/work-items/decision']:
+   if getattr(self.server,'offline_preview',False) and path not in ['/api/intake','/api/work-items/review','/api/work-items/change','/api/work-items/decision','/api/local-cases','/api/local-cases/update','/api/local-cases/test','/api/status-import/preview','/api/status-import/apply','/api/status-import/resolve','/api/cost-accounts']:
     return self.json({'error':'Isolierte Vorschau: nur lokale Notizen und Vormerken. Kein Chat-/Providerstart oder Quellenabruf.'},409)
+   if path=='/api/cost-accounts':
+    if not getattr(self.server,'offline_preview',False):return self.json({'error':'Kostenvermerke nur in der getrennten Offline-Vorschau.'},409)
+    return self.json(CostAccounts(service.operations).save(data))
+   if path.startswith('/api/status-import/'):
+    if not getattr(self.server,'offline_preview',False):return self.json({'error':'Statusimport nur in der getrennten lokalen Vorschau.'},409)
+    importer=StatusImport(service.operations)
+    if path=='/api/status-import/preview':return self.json(importer.preview(data))
+    if path=='/api/status-import/apply':return self.json(importer.apply(data))
+    if path=='/api/status-import/resolve':return self.json(importer.resolve(data))
+   if path.startswith('/api/local-cases'):
+    if not getattr(self.server,'offline_preview',False):return self.json({'error':'Eigene Vorgänge sind hier nur in der getrennten Vorschau verfügbar.'},409)
+    local=LocalCases(service.operations)
+    if path=='/api/local-cases':return self.json(local.create(data),201)
+    if path=='/api/local-cases/update':return self.json(local.update(data))
+    if path=='/api/local-cases/test':return self.json(local.record_test(data))
    if path=='/api/intake':return self.json(service.intake.submit(data),201)
    if path=='/api/intake/answer':return self.json(service.intake.router.answer(data))
    if path=='/api/work-items':return self.json(service.operations.create(data),201)
@@ -94,11 +113,20 @@ if __name__=='__main__':
   if args.codex or args.port==8796:parser.error('Die isolierte Vorschau verwendet keinen Codex-Anschluss und nicht den aktiven App-Port8796.')
   args.data_dir=preview_data_dir(ROOT,args.data_dir);args.port=8894 if args.port is None else args.port
  else:args.data_dir=args.data_dir or ROOT.parent/'.gradecrew-central';args.port=8796 if args.port is None else args.port
- args.data_dir.mkdir(parents=True,exist_ok=True);lock=(args.data_dir/'service.lock').open('w')
- try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
- except BlockingIOError:raise SystemExit('Für diesen Datenbestand läuft bereits ein Dienst.')
- server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler);server.token=secrets.token_urlsafe(32);server.offline_preview=args.offline_preview;server.service=Service(ROOT,args.data_dir,args.codex,start=not args.offline_preview);server.service.preview=args.offline_preview
- print(f'Firmenzentrale: http://127.0.0.1:{server.server_port}',flush=True)
- try:server.serve_forever()
- except KeyboardInterrupt:pass
- finally:server.service.close();server.server_close()
+ def run(server):
+  server.token=secrets.token_urlsafe(32);server.offline_preview=args.offline_preview;server.service=Service(ROOT,args.data_dir,args.codex,start=not args.offline_preview);server.service.preview=args.offline_preview
+  print(f'Firmenzentrale: http://127.0.0.1:{server.server_port}',flush=True)
+  try:server.serve_forever()
+  except KeyboardInterrupt:pass
+  finally:server.service.close()
+ if args.offline_preview:
+  try:
+   with exclusive_preview_server(ROOT,args.data_dir,args.port,Handler) as server:run(server)
+  except PreviewStartError as error:raise SystemExit(str(error))
+ else:
+  args.data_dir.mkdir(parents=True,exist_ok=True);lock=(args.data_dir/'service.lock').open('w')
+  try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+  except BlockingIOError:raise SystemExit('Für diesen Datenbestand läuft bereits ein Dienst.')
+  server=ThreadingHTTPServer(('127.0.0.1',args.port),Handler)
+  try:run(server)
+  finally:server.server_close()

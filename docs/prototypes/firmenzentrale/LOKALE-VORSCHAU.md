@@ -1,43 +1,147 @@
-# Firmenzentrale lokal ausprobieren
+# Firmenzentrale – gemeinsame Tagesübersicht
 
-Diese Entwicklungsvorschau zeigt den bezeugten Stand, Blocker und testbare Abläufe.
-Aufgabenlabor, Korrektur/Handschrift und die Firmenzentrale sind mit festen Quellen verbunden.
-Weitere vorhandene Vorgänge und Bereiche bleiben aufklappbar erhalten.
+Diese getrennte Entwicklungsvorschau verwendet den vorhandenen Aufgabenbestand.
+Entscheidungen, Blocker, mögliche Tests, lokale Abschlüsse und gemeldete Arbeit sind
+Filter auf dieselben Vorgänge. Ein Vorgang bleibt einmal gespeichert, mit derselben Kennung
+und demselben Verlauf in allen Ansichten.
 
-## Öffnen
+## Getesteter Startweg auf dem Mac
 
-1. Das ZIP in einen eigenen Ordner entpacken.
-2. Unter `tools` die Datei `start_firmenzentrale_preview.command` doppelklicken.
-3. Die angezeigte Adresse `http://127.0.0.1:8894` im Browser öffnen. Das Terminal offen lassen.
+1. ZIP `Firmenzentrale-Kostenakte-20261214.zip` in einen eigenen Ordner entpacken.
+2. In diesem Ordner `tools/start_firmenzentrale_preview.command` doppelklicken.
+3. `http://127.0.0.1:8899/#/heute` öffnen. Das Terminal offen lassen.
 
-Voraussetzung ist Python ab 3.9 auf dem Mac; auf dem geprüften Mac vorhanden.
-Es werden keine Pakete installiert. Zum Beenden im zugehörigen Terminal Ctrl+C drücken.
-Falls die Vorschau bereits läuft, direkt die Adresse öffnen. Eine Portbelegung wird nicht durch Prozessabbruch gelöst.
+Alternativ im entpackten Ordner: `python3 tools/serve_firmenzentrale.py --offline-preview --port 8899`.
+Python ab 3.9 genügt; keine Paketinstallation. Beenden mit Ctrl+C im zugehörigen Terminal.
+Wenn die Vorschau bereits läuft, direkt die Adresse öffnen. Bei belegtem Port wird kein anderer Prozess beendet.
+Die früheren Vorschauen auf8894/8895/8897/8898 und die installierte Mac-App auf8796 bleiben getrennt. Es wird kein vorhandener Datenbestand migriert.
 
-## In zwei Minuten prüfen
+## Optionale Kostenakte am selben Vorgang
 
-1. „Jetzt testbar“ wählen. Nur der qualifizierte lokale Ablauf der Firmenzentrale bleibt sichtbar.
-2. „Vorgang öffnen“ wählen. Unter „Lokale Arbeitsnotizen“ eine fiktive Rückfrage speichern.
-3. Seite neu laden: die Frage bleibt erhalten. Eine fiktive Antwort speichern.
-4. Unter „Später fortsetzen“ einen nächsten Schritt vormerken. Neu laden und wieder aufnehmen.
-5. Eine Ergebnisnotiz speichern, neu laden und über „Heute“ zur Übersicht zurückkehren.
-6. Beim Aufgabenlabor „Quelle, Stand und Grenzen“ öffnen. Belegdatum, Umgebung, Quellenauszug
-   und Prüfsumme sind getrennt sichtbar. Der alte visual255-Kanal wird als historisch gezeigt.
+Dies ist die eine neue aktuelle Startfassung auf8899. Frühere Vorschauen bleiben unberührt;
+keine Daten werden von dort übernommen. Der sichere exklusive Starter bleibt erhalten.
 
-Eine lokale Notiz ist keine Nachricht an einen Fachchat, kein ausgeführter Labortest und keine Fachfreigabe.
-Beim Aufgabenlabor und bei Handschrift bleiben aktuelle Fachzuordnung und fachliche Abnahmen offen.
-Es werden keine neuen Erfolgsquoten oder Produktabschlüsse aus den alten Berichten errechnet.
+1. Einen Vorgang öffnen und „Kostenrahmen und Istkosten (optional)“ aufklappen.
+2. Einen getrennten Bereich, etwa Google Cloud oder OpenAI-API, und EUR oder USD wählen.
+3. Umfang/Begrenzung, Meldungsstand und Grund dokumentieren.
+4. Beträge getrennt als angefragt, dokumentiert freigegeben, belegt angefallen oder Reservierung vermerkt
+   eintragen. Zu jeder bekannten Zahl einschließlich0 gehören Belegkennung und Datum. Leer ist unbekannt.
+5. Fehlt ein Nachweis, dies mit eigener Notiz und optional unklarem Betrag markieren. Der unklare Betrag
+   wird nicht zu belegten Istkosten addiert; ein belastbarer Rest bleibt offen.
+6. Änderungen mit neuem Grund speichern. Datum/Umfang/alte Beträge bleiben im gemeinsamen Verlauf
+   derselben Akte lesbar. Bereich und Währung eines bestehenden Vermerks bleiben fest.
 
-## Daten und Grenzen
+Der „Rechnerische Rest“ wird nur für **diesen** Bereich/diese Währung aus dokumentiertem Rahmen minus
+belegtem Betrag minus Vormerkung berechnet, wenn alle Werte bekannt und keine Belege offen sind.
+Er ist keine Kreditzusage oder tatsächliche Freigabe. Bereits belegte Überschreitungen oder Ausschöpfung
+bleiben auch bei weiterem unklarem Rest sichtbar. Zwischen Bereichen oder EUR/USD wird nichts addiert
+und nichts umgerechnet. In der Tagesansicht steht nur eine kurze Einordnung, keine Gesamtsumme.
 
-Nur fiktive Notizen verwenden. Der eigene Speicher entsteht unter `.preview/runtime` im entpackten Ordner.
-Das Paket enthält keine SQLite-Daten, Konten, privaten Chatverläufe, Tokens oder Schülerarbeiten. Die aktive Mac-App
-und ihr Datenbestand werden weder gelesen noch ersetzt. Port8796 der installierten App ist in diesem Modus gesperrt.
+Alte EUR-Meldungen bleiben unverändert als historisch/unzugeordnet erkennbar, auch0. Neue Kostenakten
+überschreiben weder diese alten Meldungen noch Sachentscheidungen, Statusimport, Tests oder Freigaben.
+Nur fiktive Beträge/Belegkennungen verwenden; Belege werden nicht abgefragt oder unabhängig geprüft.
+**Lokal protokolliert ist keine wirksame externe Freigabe und startet nie etwas.**
 
-Der Vorschaumodus baut keine Codex-/Desktop-/Providerverbindung auf. Quellen sind feste datensparsame
-Auszüge, keine vollständige aktuelle Projektinventur. „Stand prüfen“, Quellenabruf und Versand sind
-im Vorschaumodus gesperrt; lokale Notizen und Vormerken sind nutzbar. Es gibt keine automatische Veröffentlichung.
+## Erhaltener Nachtrag: Start und Tagesfilter
 
-`MANIFEST.json` beschreibt sämtliche Paketdateien und ihre SHA256-Prüfsummen.
-`docs/prototypes/firmenzentrale/evidence/source-manifest.json` bindet die Quellenauszüge
-an die gelesenen Quellstände. Das ZIP enthält eine Entwicklungskopie, keine notarisiert verteilte Mac-App.
+Dieser Nachtrag verändert die laufende Statusimportlieferung auf8897 nicht.
+Beim neuen Offline-Starter wird zuerst die Adresse exklusiv gebunden und der Datenbestand gesperrt.
+Bei belegter Adresse oder bereits laufendem Bestand wird kein Verzeichnis angelegt und keine bestehende
+Sperrdatei geleert. Die Adresse wird erst nach erfolgreicher Startprüfung ausgegeben.
+Es gibt keinen automatischen Prozessabbruch, Portwechsel oder Datenimport.
+
+Unter Heute bleiben „Jetzt testbar“ und „Hängt fest“ Filter auf dieselben Akten.
+Version, Ort, tatsächlicher Nachweis-/Quellenzeitpunkt und nächster Schritt stehen direkt in der Übersicht.
+„Sortieren nach“ bietet Dringlichkeit, neueste/älteste Nachweiszeit oder Titel. Testabläufe lassen sich
+in derselben Übersicht aufklappen. Ein aktueller bekannter Fehlschlag verhindert die positive
+Gesamteinordnung eines älteren Erfolgs; der alte Teilbeleg bleibt historisch sichtbar.
+Eine gemeldete Testseitenbereitstellung wird nur mit aktuellem Nachweis und Wiederholungsablauf
+als Testpfad eingeordnet, ohne daraus einen öffentlichen Stand oder eine Freigabe abzuleiten.
+
+Die Startgrenzen werden mit eigenen belegten Testports in wegwerfbaren fiktiven Paketen geprüft.
+Die bestehende Dateiauswahl-Bedienprobe bleibt unangetastet und weiterhin ohne bestätigten Abschluss.
+Keine echte App-, Datei- oder Bestandsmigration gehört zu diesem Nachtrag.
+
+## Aktuellen Stand bewusst einlesen
+
+Auf Heute „Aktuellen Stand aus Statusdatei übernehmen“ öffnen → eigene JSON-Datei auswählen →
+„Vorschau prüfen“ → Zuordnung/Quellenzeit/Umgebungen ansehen → Bestätigungshaken → „Vorschau übernehmen“.
+Für einen bestehenden Vorgang dort eine Vorlage mit seiner Kennung herunterladen und lokal pflegen.
+Derselbe sourceId/key landet später wieder in derselben Akte. Eigene Entscheidungen bleiben erhalten.
+
+Der genaue Vertrag steht in `docs/prototypes/firmenzentrale/STATUSDATEI.md`; vier ausdrücklich fiktive
+Verläufe liegen unter `docs/prototypes/firmenzentrale/examples/`. Zum Erproben zuerst01, dann02 wählen.
+03 erzeugt einen Widerspruch bei gleicher Quellenzeit,04 eine ältere Meldung. Keiner dieser Beispiele
+belegt einen echten Produkt-, Hosting- oder Livefortschritt. Aktuelle Quellstände stehen im Filter
+„Aktuell eingelesen“, alte Nachweise bleiben datiert und werden nicht durch frischen Import erneuert.
+
+**Prüfgrenze14.12.2026:** Die lokale API-Kette für Vorschau/Übernahme/Update/Widerspruch/Einordnung ist
+mit repräsentativen fiktiven Dateien geprüft. Die automatisierte normale Browser-Dateiauswahl blieb
+bei einer ausstehenden Bedienbestätigung ohne bestätigtes Ergebnis stehen und wurde nicht wiederholt.
+Deshalb ist der vollständige manuelle Dateiauswahl-zu-Übernahme-Ablauf noch von Martin zu bestätigen.
+Die Formularansicht öffnete sich; aus dieser Beobachtung wird keine vollständige Browserabnahme abgeleitet.
+Es gibt keinen automatischen Dateizugriff und keinen Ersatzweg, der die Dateiauswahl umgeht.
+
+## Benutzen
+
+- **Heute:** Alle vorhandenen Vorgänge oder einen der fünf Arbeitsfilter wählen.
+  „In Arbeit“ setzt eine datierte ausdrückliche lokale Meldung voraus. Fehlende aktuelle
+  Nachweise führen zu keinem erfundenen Abschluss oder laufenden Chatstatus.
+- **Eigenen Vorgang:** „+ Eigener Vorgang“ wählen. Titel, verantwortliches Team/Rolle,
+  Ziel, nächsten Schritt und eindeutige lokale Versionsbezeichnung eingeben.
+- **Pflegen:** Im Vorgang „Angaben und Entscheidung bearbeiten“ öffnen.
+  Bei einer getroffenen Entscheidung Antwort und Grund festhalten. Kosten werden separat im optionalen Kostenabschnitt gepflegt; historische Meldungen werden dort nur gelesen.
+- **Arbeit melden:** Arbeitsstand „In Arbeit“ und tatsächlich bearbeiteten Schritt eintragen.
+  Das ist eine Selbstauskunft im lokalen Vorgang, kein Beleg eines laufenden Fachchats.
+- **Tests aktualisieren:** „Lokalen Testnachweis hinzufügen“ öffnen. Getestete Version,
+  Testname, tatsächlichen Zeitpunkt, Ergebnis, Wiederholungsablauf und konkrete Prüfausgabe eintragen.
+  Nur selbst ausgeführte lokale Tests eintragen. Das Formular startet nichts.
+- **Lokaler Abschluss:** Ein erfolgreicher Test der aktuellen Version, ein prüfbares Ergebnis
+  und geklärte offene Entscheidungen/Rückfragen sind erforderlich. Keine Fach- oder Livefreigabe.
+- **Neue Version:** Versionsbezeichnung ändern und speichern. Der Vorgang wird wieder offen;
+  alte Ergebnisse bleiben historisch nachlesbar und zählen nicht für die neue Version.
+- **Regression:** Ein neuerer fehlgeschlagener Test derselben Version hebt den lokalen Abschluss auf.
+  Alle Tests bleiben mit Vorgangskennung, Version, Test-/Eintragszeit und SHA256 der Prüfausgabe erhalten.
+
+Die Testzeit entscheidet über die Reihenfolge; eine später eingetragene alte Prüfung überstimmt keinen
+neueren tatsächlichen Test. Nach14Tagen gelten Testnachweise als erneut zu prüfen. Filter sind
+Mehrfachzuordnungen, deshalb addieren sich ihre Zahlen nicht zwingend zur Gesamtzahl.
+
+## Kurzer eigener Abnahmelauf
+
+Nur fiktive Angaben nutzen. Einen Vorgang mit Version `fiktiv-v1` anlegen, „In Arbeit“ melden,
+eine Entscheidung mit Grund speichern und neu laden. Unter Heute über „In Arbeit gemeldet“
+denselben Vorgang öffnen. Einen lokalen Test dokumentieren, dann dessen Ergebnis und lokalen
+Abschluss speichern. Neu laden und unter „Zuletzt abgeschlossen“ denselben Verlauf öffnen.
+Version in `fiktiv-v2` ändern: Der alte Test bleibt sichtbar, qualifiziert die neue Version aber nicht.
+
+## Speichern und Aktualisieren
+
+Alle Vorgänge/Verläufe liegen in **diesem** entpackten Ordner unter `.preview/runtime/central.sqlite`.
+Neuladen und Neustart erhalten den Bestand. Die Browserfelder halten noch ungespeicherte Entwürfe
+in diesem Browser bereit; sie sind kein Ersatz für „speichern“.
+
+Vor einem Ordnerwechsel die Vorschau beenden und den gesamten eigenen Vorschauordner einschließlich
+`.preview` als private Sicherung kopieren. Für einen späteren Programmwechsel ausschließlich den
+**eigenen Vorschaubestand** bei gestopptem Dienst übernehmen und zuerst an einer Sicherung prüfen.
+Es gibt keinen automatischen Import, Zusammenführen oder Rückweg in die installierte Mac-App.
+Die gepflegten Testberichte benötigen keine Codeänderung und keinen neuen Paketbau.
+
+## Quellen und eindeutige Grenzen
+
+Sechs feste bereinigte Quellenauszüge zu Aufgabenlabor, Handschrift und Zentrale stehen
+unter „Fachlicher Quellenstand“. Alter, fehlende Nachweise und abgelaufene Kanäle bleiben sichtbar.
+Das ist kein aktueller vollständiger Überblick über alle Projektchats.
+
+Das ZIP enthält keine SQLite-Daten, privaten Chatverläufe, Konten, Tokens oder Schülerarbeiten.
+Nur fiktive Notizen verwenden. Die aktive Mac-App und ihr Originaldatenbestand werden weder
+geöffnet noch ersetzt. Offline-Vorschau erzwingt einen eigenen `.preview`-Speicher und sperrt8796.
+
+Kein Codex-/Desktop-/Provideranschluss, keine neuen Modelle, keine automatische Chatbearbeitung,
+kein externer Quellenabruf, keine Automatisierung, kein Deployment und keine Ausgaben.
+Bestehende Standard-Verbindungswege sind im Code erhalten, in der Vorschau aber gesperrt.
+Eine manuell eingetragene Prüfausgabe wird nicht unabhängig verifiziert; ihre SHA256 belegt
+nur den gespeicherten Text. Fach-/Integrations-/Nutzerabnahme und Livefreigabe bleiben gesondert.
+
+`MANIFEST.json` enthält die SHA256-Prüfsummen aller Paketdateien und den lokalen Codecommit.
+Das Paket ist eine lokale Browserentwicklungskopie, keine aktualisierte oder notarisiert verteilte Mac-App.

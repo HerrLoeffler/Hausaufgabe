@@ -2,15 +2,28 @@ import {domains} from './portfolio.mjs';
 import {statusName} from './runtime-view.mjs';
 import {taskView,scopedRequests,date,plainSummary,evidenceLinks} from './operations-model.mjs';
 import {el,add,link,button,field,details,textPair,act,chatLink} from './operations-ui.mjs';
+import {renderCosts} from './cost-view.mjs';
+import {renderImportedStatus} from './status-view.mjs';
 import {renderCaseReview} from './case-review.mjs';
+import {renderLocalCase,renderLocalHistory} from './day-view.mjs';
+import {dayBoard} from './day-model.mjs';
 import {renderEvidenceSources} from './evidence-view.mjs';
 export function renderWorkDetail(root,client,ops,id,life){
  const task=ops.items.find(x=>x.id===id);if(!task){add(root,el('h1','Auftrag nicht gefunden'),link('Alle Aufträge','#/arbeit/auftraege'));return;}
- const owner=ops.owners.find(x=>x.id===task.ownerId),v=taskView(task),d=domains.find(x=>x.id===task.domainId);
- add(root,link('Alle Aufträge','#/arbeit/auftraege','ops-text-link'),add(el('header',undefined,'ops-heading'),add(el('div'),link(d?.name||task.domainId,`#/arbeit/bereich/${task.domainId}`,'ops-domain-label'),el('h1',task.title),el('p',v.state,'ops-status')),chatLink(owner)));
- const facts=el('section',undefined,'ops-work-facts');add(facts,textPair('Zuständig',owner.title),textPair('Nächster Schritt',task.next),textPair('Noch offen',task.gap));root.append(facts);
+ const owner=ops.owners.find(x=>x.id===task.ownerId),v=taskView(task),d=domains.find(x=>x.id===task.domainId),local=task.localOnly?dayBoard([task],client.state.evidence).items[0]:null;
+ add(root,link('Alle Aufträge','#/arbeit/auftraege','ops-text-link'),add(el('header',undefined,'ops-heading'),add(el('div'),link(d?.name||task.domainId,`#/arbeit/bereich/${task.domainId}`,'ops-domain-label'),el('h1',task.title),el('p',task.localOnly?dayBoard([task],null).items[0].status:v.state,'ops-status')),task.localOnly?null:chatLink(owner)));
+ const facts=el('section',undefined,'ops-work-facts');add(facts,textPair('Zuständig',task.daily?.responsible||owner.title),textPair('Nächster Schritt',task.next),textPair('Noch offen',local?local.gap||'Kein konkreter Blocker erfasst.':task.gap));root.append(facts);
  const pinned=client.state?.evidence?.items?.find(x=>x.workKey===task.key);if(pinned)root.append(renderEvidenceSources(client.state.evidence,pinned));
+ renderImportedStatus(root,client,task);
+ renderCosts(root,client,task);
+ renderLocalCase(root,client,task);
  renderCaseReview(root,client,task);
+ if(task.localOnly){
+  root.append(textPair('Ziel und Umfang',task.scope));
+  const history=el('section');add(history,el('h2','Gemeinsamer Vorgangsverlauf'));root.append(history);
+  fetch('/api/work-items/'+encodeURIComponent(id),{signal:life.signal}).then(r=>{if(!r.ok)throw Error();return r.json();}).then(detail=>{if(!life.alive()||!history.isConnected)return;const timeline=el('ol',undefined,'ops-timeline');for(const event of detail.events||[])timeline.append(renderLocalHistory(event));history.append(timeline);}).catch(e=>{if(e.name!=='AbortError'&&history.isConnected)history.append(el('p','Verlauf konnte nicht geladen werden. Seite neu laden.','error'));});
+  return;
+ }
  let questionPanel=null;
  if(v.needsReview)root.append(el('p','Seit dem festgehaltenen Stand liegt eine neue Meldung vor. Nächsten Schritt und offene Punkte damit abgleichen.','ops-connection-note'));
  const stateLine=el('div',undefined,'ops-evidence-line');add(stateLine,el('span',task.acknowledgement?'Übernahme mit Meldung belegt':'Aufnahme noch nicht bestätigt'),el('span',v.activity),el('span',v.release));root.append(stateLine);
@@ -20,8 +33,8 @@ export function renderWorkDetail(root,client,ops,id,life){
  if(questionPanel)aside.append(questionPanel);add(aside,el('h2','Auftragsakte'),textPair('Beauftragt',task.source?.at||date(task.createdAt)),textPair('Ziel',task.acceptance||task.scope),textPair('Zuletzt festgehaltener Fortschritt',task.progressEvidence?.text?plainSummary(task.progressEvidence.text,260):'Noch kein Schritt ausdrücklich als Fortschritt bestätigt.'),el('p',task.lastProgressAt?date(task.lastProgressAt):'Neue Meldungen werden separat angezeigt.','ops-muted'));
  const next=field('Nächsten Schritt ändern','next',task.next),err=el('p',undefined,'error');next.input.dataset.keep='next-'+id;
  aside.append(details('Nächsten Schritt bearbeiten',next.label,button('Änderung speichern',()=>act(client,'/api/work-items/change',{id,revision:task.revision,next:next.input.value},err)),err));
- const changeOwner=ownerForm(client,ops,task);aside.append(details(task.assignmentReviewRequired?'Fachzuordnung bestätigen oder übergeben':'Zuständigkeit übergeben',changeOwner));add(body,conversation,aside);root.append(body);
- renderDispatch(conversation,client,ops,task,owner,v);
+ if(!task.localOnly){const changeOwner=ownerForm(client,ops,task);aside.append(details(task.assignmentReviewRequired?'Fachzuordnung bestätigen oder übergeben':'Zuständigkeit übergeben',changeOwner));}add(body,conversation,aside);root.append(body);
+ if(!task.localOnly)renderDispatch(conversation,client,ops,task,owner,v);else conversation.append(el('p','Eigener lokaler Vorgang. Es wird kein Fachchat verbunden.','ops-muted'));
  const analysis=el('section',undefined,'ops-area-analysis');root.append(analysis);renderAnalysis(analysis,client,{domainId:task.domainId,topicId:task.topicId,title:task.title,area:d?.area||'tech'},task.id);
  root.append(details('Verbrauch und Modellangaben',el('p','Der Verbrauch der Fachchats ist hier nicht als Abrechnung belegt. Zuordnen, Quellen lesen und Status berechnen lösen keinen neuen Modellauftrag aus. Analyseaufträge verwenden das im Auftrag angegebene Modell; tatsächliche Laufangaben bleiben beim jeweiligen Ergebnis. Es werden keine Token- oder Kosteneinsparungen geschätzt.','ops-muted')));
  const technical=el('div');if(task.progressEvidence)technical.append(details('Vollständiger bestätigter Fortschrittsbeleg',el('p',task.progressEvidence.text,'ops-chat-text')));if(task.scopeItems?.length){const list=el('ul');task.scopeItems.forEach(x=>list.append(el('li',x)));technical.append(el('h3','Weitere Themen im selben Auftrag – Reihenfolge prüfen'),list);}for(const h of task.handoffHistory||[])technical.append(add(el('article',undefined,'ops-pair'),el('h3',h.at),el('p',h.label),el('small',h.source,'ops-muted'),chatLink({conversationId:h.conversationId})));technical.append(textPair('Originaltask',task.externalTaskId||'Originaltask noch mit der Übergabe abgleichen.'),textPair('Arbeitsumfang',task.scope),textPair('Umgebung',task.environment||'Nicht ausgewählt'),textPair('Quelle',task.source?.label||'Zuordnung in der Zentrale'),textPair('Übermittlung',task.delivery));root.append(details('Quellen, Übergabe und Nachweise',technical));
@@ -45,7 +58,7 @@ export function renderWorkDetail(root,client,ops,id,life){
   if(messages.length>1)stream.append(older);
   stream.append(details('Herkunft und Abdeckung',el('p',detail.error||obs.coverage||'Noch keine Fachmeldung abrufbar.','ops-footnote'),el('p',obs.readAt?'Gelesen '+date(obs.readAt):'Noch nicht gelesen.','ops-muted')));
   const timeline=el('ol',undefined,'ops-timeline');const names={assigned:'Auftrag zugeordnet',assignment_changed:'Zuordnung oder nächster Schritt geändert',human_decision:'Antwort von Martin festgehalten',progress_confirmed:'Fortschritt mit Quelle bestätigt',dispatch_intent:'Übermittlung begonnen',dispatch_receipt:'Startbeleg erhalten',dispatch_uncertain:'Übermittlung nicht sicher bestätigt'};
-  for(const e of detail.events||[])timeline.append(el('li',date(e.at)+' · '+(names[e.kind]||e.kind)));aside.append(details('Zuordnung und Änderungen',timeline));
+  for(const e of detail.events||[])timeline.append(e.kind.startsWith('local_')?renderLocalHistory(e):el('li',date(e.at)+' · '+(names[e.kind]||e.kind)));const history=details('Gemeinsamer Vorgangsverlauf',timeline);history.open=Boolean(client.state?.preview?.enabled);aside.append(history);
  }).catch(e=>{if(e.name!=='AbortError'&&stream.isConnected)stream.append(el('p','Der Verlauf konnte nicht geladen werden. Den Fachchat direkt öffnen oder den Stand erneut prüfen.','error'));});
 }
 function renderDispatch(parent,client,ops,task,owner,v){

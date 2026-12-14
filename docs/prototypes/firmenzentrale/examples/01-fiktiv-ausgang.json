@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "demo-aktuell",
+  "sourceLabel": "Fiktiver Beispielverlauf",
+  "capturedAt": "2026-12-14T08:00:00Z",
+  "fictional": true,
+  "records": [
+    {
+      "key": "labor-demo",
+      "title": "Fiktiv · Statusimport Aufgabenlabor",
+      "responsible": "Fiktives Prüfteam",
+      "next": "Fiktiven Test auf der Beispiel-Testseite dokumentieren.",
+      "work": {
+        "state": "working",
+        "at": "2026-12-14T08:00:00Z",
+        "summary": "Erfundene Beispielarbeit: lokaler Prüfstand vorbereitet."
+      },
+      "environments": [
+        {
+          "kind": "local",
+          "target": "demo-mac",
+          "version": "demo-v1",
+          "observedAt": "2026-12-14T08:00:00Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T08:00:00Z",
+              "evidence": {
+                "reference": "FIKTIV-local_checked",
+                "summary": "Ausdrücklich erfundener Beispielnachweis; kein Produkt-/Hostingtest.",
+                "steps": "Nur den fiktiven lokalen Beispielverlauf wiederholen."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "test",
+          "target": "demo-testseite",
+          "version": "demo-v1",
+          "observedAt": "2026-12-14T08:00:00Z",
+          "stages": [
+            {
+              "stage": "test_deployed",
+              "status": "passed",
+              "at": "2026-12-14T08:00:00Z",
+              "evidence": {
+                "reference": "FIKTIV-test_deployed",
+                "summary": "Ausdrücklich erfundener Beispielnachweis; kein Produkt-/Hostingtest.",
+                "steps": "Nur den fiktiven lokalen Beispielverlauf wiederholen."
+              }
+            },
+            {
+              "stage": "test_tried",
+              "status": "unknown"
+            }
+          ]
+        },
+        {
+          "kind": "public",
+          "target": "demo-oeffentlich",
+          "version": "demo-v0",
+          "observedAt": "2026-12-14T08:00:00Z",
+          "stages": [
+            {
+              "stage": "public",
+              "status": "unknown"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
