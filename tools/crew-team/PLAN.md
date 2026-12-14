@@ -20,6 +20,16 @@ Ein einzelner Zahlenwert, eine kurze Rückfrage oder eine Formulierungskorrektur
 
 Bei Wilma bleibt der getrennte Zweitanbieter aus [#468](https://github.com/HerrLoeffler/Hausaufgabe/pull/468) erhalten. Der zweite Durchgang bekommt die erste Einschätzung nicht. Die Anwendung zeigt fehlende Belege, mögliche Notensprünge und Abweichungen ab einem Punkt gesondert an. Auch bei Einigkeit bleibt die Freigabe bei der Lehrkraft. Coco und die Firmenzentrale bekommen keine zusätzlichen Aufrufrechte. Die Zentrale kann für den Pilotversuch mit dem aggregierten Prüfbericht arbeiten. Eine eigenständige Analyse von Betriebsdaten wäre ein anderer Datenzweck.
 
+### Welche Anfragen im ersten Versuch zugelassen sind
+
+- **Oskar** darf zehn Entwürfe entwickeln oder einen Quellenauftrag untersuchen. Nachlernen, Schülerabgaben, Prüfung, Aufstieg und Freigabe bleiben getrennt. Es zählt nur die endgültige Antwort des Hauptagenten. Ob ein eingeladener Unteragent geantwortet hat, wird über seine eigene bestätigte Kennung geprüft.
+- **Remy** kann beim ersten Textblock mit 3 bis 20 Aufgaben ein Team nutzen. Dafür muss mindestens eine Bedingung erfüllt sein. Es gibt mehrere Lernziele, eine Variante oder den Schwierigkeitsgrad „anspruchsvoll“. Ein freigegebenes Rezept, ein passender Dreisatzweg, hochgeladenes Material oder Audio- und Bildanforderungen führen durch die bisherigen Abläufe.
+- **Emmi** kann bei einer kompletten Überarbeitung mit mindestens drei veränderbaren Aufgaben ohne fest eingebundene Bilder mehrere Sichtweisen einholen. Ein Beispiel ist „Passe alle Aufträge der Probe sprachlich an die 7. Klasse an und behalte Punkte und Lösungen bei.“ Die bisherige Kontrolle setzt gesperrte Aufgaben und Punkte durch.
+- **Wilma** priorisiert zuerst Aufgaben mit fehlenden Belegen, danach Unterschiede ab einem Punkt und anschließend kleinere Differenzen. Schon ein halber Punkt an der Notengrenze kann einen dringenden Hinweis auslösen. Die getrennte Zweitprüfung aus dem Pilot ist auf freigegebene fiktive getippte Texte begrenzt.
+- **Coco und Firmenzentrale** behalten ihren bisherigen Zugriff. Die Zentrale kann die zusammengefasste Auswertung erhalten. Die Einzelantworten bleiben bei der fachlichen Prüfung.
+
+Diese Auswahl steht für mögliche Einsätze. Die Funktion ist standardmäßig ausgeschaltet. Modell, Preis, exakter fiktiver Auftrag und Testkonto müssen vor einem echten Einsatz zusammenpassen. Die Schwellen sind Startwerte für den Versuch.
+
 ## 2. Oskar erforscht eine Methode
 
 Eine Idee beginnt mit einer Denkhandlung wie „eine Aussage durch einen Beleg stützen“. Der Erfinder schlägt eine neue Verbindung von Darstellungen, Eingaben und Handlung vor. Die Didaktik prüft, welche fachliche Leistung wirklich nötig ist. Der Transfer sucht andere Fächer und Grenzen der Methode. Die Schülerperspektive probiert Fehlwege. Die Prüfungsrolle sucht unbeabsichtigte Hilfen. Die Bewertungsrolle prüft Teilpunkte und gleichwertige Alternativen. Diese sechs Perspektiven werden in drei Arbeitsaufträge gebündelt. Die Ausführung weist aus, ob Mitarbeit tatsächlich beobachtet wurde.
@@ -31,7 +41,7 @@ Eine Idee beginnt mit einer Denkhandlung wie „eine Aussage durch einen Beleg s
 | Mathematik | Eine Werbeaussage anhand von zwei Prozentwerten prüfen | Ein farbiger Balken verrät den besseren Kauf ohne Bezug zur Menge |
 | NT | Messwerte zu einer Vermutung auswählen und die Grenze der Messung nennen | Das Eingabefeld akzeptiert ausschließlich den richtigen Messwert |
 
-Oskar erzeugt mehrere Vorschläge, die jede für sich geprüft werden. Der Erfolg einer Methode folgt aus unterschiedlichen, bestätigten Situationen. Ein Agentenurteil, mehrmaliges Öffnen und zehn Varianten derselben Idee erhöhen ihn nicht. Die vorhandene Oskar-Fassung verlangt je Baustein drei Situationen und mindestens zwei Denkaufträge, bei Methoden zusätzlich zwei Fächer. Das sind Pilotregeln. Neue Fassungen sammeln eigene Belege. Ein kritischer Befund kann die weitere Verwendung sperren. Freigabe und Rücknahme bleiben im bestehenden Fundus.
+Oskar erzeugt mehrere Vorschläge, die einzeln geprüft werden. Der Erfolg einer Methode folgt aus unterschiedlichen, bestätigten Situationen. Ein Agentenurteil, mehrmaliges Öffnen und zehn Varianten derselben Idee erhöhen ihn nicht. Die vorhandene Oskar-Fassung verlangt je Baustein drei Situationen und mindestens zwei Denkaufträge, bei Methoden zusätzlich zwei Fächer. Das sind Pilotregeln. Neue Fassungen sammeln eigene Belege. Ein kritischer Befund kann die weitere Verwendung sperren. Freigabe und Rücknahme bleiben im bestehenden Fundus.
 
 ## 3. Technische Umsetzung in überprüfbaren Schritten
 
@@ -49,10 +59,21 @@ Vier Aufträge pro Bereich aus Mathematik 7, Deutsch und GPG. Das Ausgangsmateri
 
 Für jede Arbeitsweise getrennt erfassen wir die Zahl vollständiger, fachlich akzeptierter und übertragbarer Methoden, Fehlversuche, unbekannte Ausgaben, Dauer, Nacharbeit und Kosten je akzeptiertem Ergebnis. Kosten der verworfenen Ergebnisse zählen mit. Es gibt keine Freigabe aufgrund eines Mehrheitsurteils. Zwölf Fälle sind eine erste Orientierung. Ein neuer verdeckter Satz und spätere Lehrerentscheidungen müssen das Ergebnis bestätigen. Bei gleichem Nutzen bleibt der bisherige einfachere Weg.
 
+### Auswertung und Entscheidung
+
+Im [Prüfbogen](review.cjs) beurteilt eine Lehrkraft jeden Entwurf, ohne die Zuordnung zu sehen. Für „Transfer“ muss sie erklären können, wie dieselbe Methode im neuen Fall funktionieren würde. Beispiel M2 vergleicht Anzahl und Anteil der Radfahrenden zweier Klassen. Beim Transfer geht es um die Wahlbeteiligung in unterschiedlich großen Stadtteilen. Lässt sich die Frage mit den Rohzahlen allein lösen, fehlt die beabsichtigte Leistung. Bei einem bloßen Wechsel der Eigennamen ist die Neuartigkeit zu verneinen.
+
+1. Zunächst getrennt ausweisen, wie viele von zwölf Aufträgen überhaupt einen Entwurf lieferten und wie oft mehrere Agenten nachweislich beteiligt waren.
+2. Aus den verdeckten Bewertungen fachlich akzeptierte Methoden und die Zahl der kritischen Fehler je Arbeitsweise ermitteln. Die Software erkennt gleichlautende Kombinationen aus Methode und Auftrag. Die inhaltliche Ähnlichkeit beurteilt die Lehrkraft.
+3. Alle bekannten Kosten einer Arbeitsweise durch die akzeptierten Ergebnisse teilen. Bei ungeklärtem Verbrauch oder keinem brauchbaren Entwurf bleibt die Kennzahl offen. Nacharbeit und Wartezeit getrennt vergleichen.
+4. Eine Methode erst in den bestehenden Stufen weiterverfolgen, wenn ihre eigenständige Leistung, faire Bewertung und der Transfer bestätigt sind. Nur bei belegtem Vorteil in einem zweiten Satz die nächste Rolle erproben. Bei Gleichstand den einfachen Ablauf beibehalten.
+
 ## 5. Auslieferung und Rückweg
 
 Die fachliche Grundlage ist [Oskars Workstream](https://github.com/HerrLoeffler/Hausaufgabe/blob/c7d5ba128fa139b560c4c6e9c0a1357342496792/workstreams/oskar-20261214.md). Codeziel ist eine Ergänzung zu #468. Der Dokumentationszweig baut auf #469 auf. Vor einer selektiven Bereitstellung die echten Staging-Revisionen von remyMehrfeld30Review, processAiTestJob und reviseWholeTest abgleichen. Nur neue oder geänderte Module in die jeweils zugehörige Quelle übernehmen. Wilmas eigener Pilot bleibt separat. Für abweichende Revisionen den Abgleich und die Tests wiederholen. Keine Veröffentlichung des privaten Quellenpakets.
 
 Für Staging nach Abnahme zuerst nur Oskar bei einem freigegebenen fiktiven Auftrag, anschließend jeweils einzeln Remy und Emmi. Dienstkonten, Datenzugriffe, bestehende Reserven, Rückweg und Kosten vor dem Start prüfen. Anschließend die tatsächlich aktive Revision, Aufrufzahl, Modellkennung, Ausgaben, Ergebnis und sichtbare Bedienung belegen. Bei Problemen neue Teamaufträge deaktivieren, laufende Vorgänge klären und gegebenenfalls die vorherigen Dienstrevisionen wiederherstellen. Keine Aufzeichnungen löschen oder Versuchszähler neu beginnen. Production braucht eine eigene Freigabe.
+
+[Betriebsanleitung mit Prüfbogen und Rückweg](OPERATIONS.md) · [Testprotokoll und Übergabe](HANDOFF.md)
 
 [OpenAI Responses Multi-Agent](https://developers.openai.com/api/docs/guides/responses-multi-agent) · [Modellinformationen zu GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) · [Preisgrundlage vor Versuch erneut prüfen](https://developers.openai.com/api/docs/pricing)

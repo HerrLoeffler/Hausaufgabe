@@ -88,3 +88,28 @@ test('all 24 controlled requests use the shared ledger once, carry comparable te
  rows[1].terms='1'.repeat(64);
  assert.throws(()=>blind(rows,key),/TERMS/);
 });
+test('offline reviewer sees only blinded material, makes explicit choices and can export all decisions',()=>{
+ const {JSDOM}=require('jsdom'),{reviewForm,scopes}=require('./review.cjs');
+ const rows=records();
+ rows[0].data.solution='Fünf </script><p id="external">eingefügt</p> Zeichen';
+ const page=reviewForm(rows,key);
+ assert.ok(!page.match(/gpt-6|actorHash|costMicros|delegated|<p id="external">|\/root\//));
+ const dom=new JSDOM(page,{runScripts:'dangerously'}),doc=dom.window.document;
+ assert.equal(doc.querySelectorAll('fieldset').length,24);
+ assert.equal(doc.getElementById('external'),null);
+ assert.ok(doc.body.textContent.includes(rows[0].data.solution));
+ assert.equal(doc.querySelector('form').checkValidity(),false);
+ for(const box of doc.querySelectorAll('fieldset')){
+   for(const e of box.querySelectorAll('select'))e.value=e.name==='critical'?'no':'yes';
+   box.querySelector('input').value='2.5';
+ }
+ assert.equal(doc.querySelector('form').checkValidity(),true);
+ doc.querySelector('button').click();
+ const parsed=JSON.parse(doc.querySelector('textarea').value);
+ const scores=report(rows,parsed,key);
+ assert.equal(scores.completedPairs,12);assert.equal(scores.team.minutes,30);
+ assert.equal(scores.release,false);
+ assert.equal(scopes().length,24);assert.equal(new Set(scopes().map(x=>x.scopeDigest)).size,24);
+ assert.ok(!JSON.stringify(scopes()).includes(cases[0].holdout));
+ dom.window.close();
+});
