@@ -200,3 +200,32 @@ test('visible criterion keeps first score and displays competing evidence only t
  assert.doesNotMatch(renderEssayCriteria({...item,confirmed:true,grading:{}},draft),/Zweitprüfung offen/);
  sql.close();
 });
+
+test('revocation beats replay, no unwanted template if reserve also blocked',async()=>{
+ const sql=database(),args=opts(sql.db);
+ const first=await workerHook(args,env);
+ assert.match(first.response.test.questions[0].text,/Kino/);
+ const second=await workerHook(args,{...env,GC_REMY_BLOCKED_RECIPES:'Anteil'});
+ assert.match(second.response.test.questions[0].text,/Büchern/);
+ const partial=await workerHook(args,{...env,GC_REMY_BLOCKED_RECIPES:'Anteil,Anteil-reserve'});
+ assert.equal(partial.response.test.questions.length,5);
+ assert.equal(partial.response.meta.pedagogicalPool.complete,false);
+ await assert.rejects(workerHook(args,{...env,GC_REMY_BLOCKED_RECIPES:'Typo'}),/Vorlagensperre/);
+ sql.close();
+});
+test('positive reserve feedback affects selection but never bypasses a block',async()=>{
+ const {makeDraft,version,recipes}=await import(rem+'/tools/assessment-pilot/pilot.mjs');
+ const cfg={teacher:uid,history:[{teacher:uid,draft:'x',version,recipe:'Anteil-reserve',verdict:'good'}],validate:validateTest,allowLocal:()=>true};
+ for(let seed=0;seed<64;seed++){
+  const result=await makeDraft({...cfg,seed});
+  assert.equal(result.slots[0].origin,'Reserve');
+  assert.equal((await makeDraft({...cfg,seed,blocked:['Anteil-reserve']})).slots[0].origin,'Fundus');
+  const reserve=await makeDraft({...cfg,seed,blocked:recipes});
+  assert.equal(reserve.complete,true);
+  for(const s of reserve.slots){
+   const [x,y]=s.q.text.match(/\d+/g).map(Number);
+   const answer=[x*y/100,x*100/y,y*100/x,x*(100-y)/100,x*(100+y)/100,x*(100+y)/100][s.i];
+   assert.equal(s.q.numericAnswer,answer);
+  }
+ }
+});
