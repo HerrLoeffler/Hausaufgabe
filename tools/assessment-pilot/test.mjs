@@ -47,13 +47,15 @@ test('no key in blind payload, no retry after failure',async()=>{
 test('confidence gate never grants use and excludes repeats, silence and conflicts',()=>{
   const recipe=recipes[0],rows=Array.from({length:299},(_,i)=>({version,recipe,source:'adjudicated-holdout',caseId:String(i),outcome:'pass'}));
   const result=r=>evidence(r,recipe);
-  assert.equal(result(rows.slice(1)).eligibleForReview,false);
+  assert.equal(result(rows.slice(1)).stretchTarget,false);
   assert.equal(result(rows).eligibleForReview,true);
+  assert.equal(result(rows.slice(0,28)).eligibleForReview,false);
+  assert.equal(result(rows.slice(0,29)).eligibleForReview,true);
   assert.equal(result(rows).runtimeAuthorized,false);
   assert.equal(result([...rows,...rows]).n,299);
   assert.equal(result(rows.map(r=>({...r,source:'used'}))).n,0);
   assert.ok(result([...rows,{...rows[0],outcome:'critical'}]).conflict);
-  assert.equal(evidence(rows,recipe,.025).eligibleForReview,false);
+  assert.equal(evidence(rows,recipe,.025).stretchTarget,false);
 });
 test('teacher data does not cross accounts',()=>{
   const recipe=recipes[0],row={teacher:'T',draft:'D',version,recipe,verdict:'good'};
