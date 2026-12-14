@@ -43,9 +43,17 @@ jobs:
         run: node --test tests/firmenzentrale/*.test.mjs
       - name: Test local broker without model calls or credentials
         run: python3 -m unittest discover -s tests/firmenzentrale -p 'test_*.py' -v
+      - name: Keep layout review images from the isolated fixture
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: desk-layout
+          path: ${{ runner.temp }}/desk-layout/*.png
+          retention-days: 2
+          if-no-files-found: ignore
 
   mac-shell:
-    runs-on: macos-14
+    runs-on: macos-26
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
