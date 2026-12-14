@@ -1,5 +1,7 @@
 # GradeCrew – gemeinsame To-do-Liste
 
+- [ ] GC-DESIGN-05 · Martin wählt gradecrew.de als gestalterische Grundlage für die öffentliche Homepage. Frühere Galerie bleibt Ideensammlung. Vorschlag für die nächste Runde: dunkelblauen Rahmen, Original-Crew links und interaktive Vorschau rechts erhalten. Lehreransicht derselben Aufgabe ergänzen. Konzept, branch_only, kein Deploy.
+
 - [ ] **GC-DESIGN-05 · [Homepage-Konzept](workstreams/gradecrewnew-homepage-konzept-20261214.md)** – Vorschlag 253017c3, branch_only. Öffentlichen Einstieg mit Beispielkorrektur und persönliche Übersicht getrennt prüfen. Noch keine Umsetzung oder Freigabe. Nächster Schritt wäre ein Klickentwurf mit Deutsch und Mathematik.
 
 - [ ] **GC-DESIGN-05 · [GradeCrew New](https://gradecrewnew.web.app/) als separate Testseite** – PR 473, a5128d5e, Version 79987fe7f762b4f6 mit 853 Pfaden. 19 lokale Szenarien, Kontofilter, sechs öffentliche Dateien und Browseransichten geprüft. Nächster Schritt ist der angemeldete Durchlauf mit Testklasse auf echten Geräten. Die Demo bleibt lokal, das Konto nutzt Staging. [Übergabe](workstreams/gradecrewnew-20261214.md).
