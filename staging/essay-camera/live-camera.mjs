@@ -87,7 +87,7 @@ function element(tag,text){
 }
 
 import {gray,quality} from './page-mosaic.mjs';
-import {borders,corners,createPage,paint,NX,NY,N} from './sheet-plane.mjs';
+import {borders,outline,createPage,paint,NX,NY,N} from './sheet-plane.mjs';
 
 function cacheDetails(source,im,cache,now){
   if(cache.length&&now-cache.at(-1).now<350)return;
@@ -123,15 +123,15 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     guide.append(map,hint);
     const top=element('div'),count=element('span'),note=element('small');
     dialog.setAttribute('aria-label','Aufsatz scannen');
-    dialog.style.cssText='width:min(97vw,620px);max-width:97vw;max-height:97dvh;box-sizing:border-box;padding:14px;border:0;border-radius:20px;background:#10273a;color:white;font:16px/1.35 system-ui;text-align:center;overflow:auto;color-scheme:dark';
+    dialog.style.cssText='width:min(100vw,760px);max-width:100vw;height:100dvh;max-height:100dvh;box-sizing:border-box;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));border:0;border-radius:0;background:#0b1724;color:white;font:16px/1.35 system-ui;text-align:center;overflow:auto;color-scheme:dark';
     top.style.cssText='display:flex;align-items:center;justify-content:space-between;font-size:19px';
     title.style.color='white';count.style.cssText='font-size:15px;color:#90f2ce;font-weight:650;font-variant-numeric:tabular-nums';
-    frame.style.cssText='position:relative;isolation:isolate;background:#061721;border-radius:12px;overflow:hidden;margin:10px 0';
+    frame.style.cssText='position:relative;isolation:isolate;background:#060d14;border-radius:12px;overflow:hidden;margin:9px 0';
     hint.style.cssText='font:bold 18px/1.3 system-ui;color:white;margin:10px 0;min-height:2.6em;min-width:0;max-height:none;white-space:normal;overflow:visible;overflow-wrap:anywhere;flex:1;display:block';
     hint.setAttribute('role','status');
     video.defaultMuted=video.muted=video.playsInline=video.autoplay=true;
     video.setAttribute('playsinline','');video.setAttribute('muted','');
-    const dimensions='width:100%;height:clamp(155px,calc(100dvh - 310px),56dvh);object-fit:contain;display:block;max-width:none';
+    const dimensions='width:100%;height:clamp(155px,calc(100dvh - 262px),74dvh);object-fit:contain;display:block;max-width:none';
     video.style.cssText=photo.style.cssText=dimensions;
     overlay.style.cssText=dimensions+';position:absolute;inset:0;pointer-events:none;z-index:4;opacity:1;visibility:visible;transform:translateZ(0)';
     overlay.setAttribute('aria-hidden','true');
@@ -139,7 +139,11 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     bar.setAttribute('aria-label','Scharf erfasste Bereiche');
     actions.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:8px';
     note.style.cssText='display:block;color:#ccdeea;font:14px/1.35 system-ui;margin-top:8px';
-    top.append(title,count);dialog.append(top,frame,bar,guide,actions,note);
+    const live=element('div');
+    live.style.cssText='font:600 12px/1.35 system-ui;color:#c5d5e5;margin:5px 0;font-variant-numeric:tabular-nums';
+    live.setAttribute('aria-live','off');
+    live.dataset.scanStats='';
+    top.append(title,count);dialog.append(top,frame,bar,live,guide,actions,note);
     const ctx=probe.getContext('2d',{willReadFrequently:true});
     let stream,timer,done=false,anchor,track,watch,serial=0,mosaic;
     function control(label,run,primary=false){
@@ -148,20 +152,22 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       btn.onclick=run;return btn;
     }
     const details=[];
-    let used=0;
+    let used=0,callback,examined=0,sourceWidth=0,sourceHeight=0;
     function dropDetails(){
       for(const v of details)v.shot.width=v.shot.height=0;
       details.length=0;
     }
     function clear(){
-      used=0;dropDetails();
+      used=0;examined=0;dropDetails();live.textContent='';
       mosaic?.release();mosaic=null;anchor=null;overlay.width=0;bar.value=0;count.textContent='';
     }
-    function stop(){
+    function stop(preserve=false){
       serial++;dropDetails();shot.width=0;clearTimeout(timer);clearTimeout(watch);
+      if(callback!=null)video.cancelVideoFrameCallback?.(callback);
+      callback=null;
       if(track)track.onended=null;
       stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;
-      mosaic?.release();mosaic=null;
+      mosaic?.release();if(!preserve)mosaic=null;
     }
     function finish(value,error){
       if(done)return;
@@ -188,23 +194,28 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       },'image/jpeg',.93);
     }
     function review(complete){
-      stop();count.textContent=used>1?used+' Bilder kombiniert':'Bild prüfen';map.hidden=true;bar.style.display='none';frame.replaceChildren(photo);frame.style.overflow='auto';
+      stop(true);count.textContent='Vorschau';
+      live.textContent=examined+' geprüft · '+mosaic.registered+' zugeordnet · '+used+' im Ergebnis';map.hidden=true;bar.style.display='none';frame.replaceChildren(photo);frame.style.overflow='auto';
       const duplicate=previous.some(s=>similar(s,anchor.signature));
       const zoom=control('Größer',()=>{
         const large=zoom.textContent==='Größer';
-        photo.style.width=large?'200%':'100%';photo.style.height=large?'auto':'clamp(155px,calc(100dvh - 310px),56dvh)';
+        photo.style.width=large?'200%':'100%';photo.style.height=large?'auto':'clamp(155px,calc(100dvh - 262px),74dvh)';
         zoom.textContent=large?'Kleiner':'Größer';
       });
-      frame.style.maxHeight='59dvh';
-      const redo=control('Noch mal',start);
+      frame.style.maxHeight='56dvh';
+      const redo=control('Noch mal',()=>start());
+      const resume=control('Weiter scannen',()=>start(true),!complete);
       const accept=()=>{
         hint.textContent=complete?'Ist alles drauf?':'Noch nicht alles ist scharf. Prüfe das Bild.';
         note.textContent=practice?'Nur auf diesem Gerät.':recognition?
           'Nur erfundene Texte. Beim Tippen auf „Speichern und lesen lassen“ geht diese Seite an die KI.':
           'Erst beim Speichern wird das Foto übertragen.';
         const text=practice?'In die Vorschau':recognition?'Speichern und lesen lassen':'Seite speichern';
-        actions.replaceChildren(control(text,()=>save(false),true));
+        actions.replaceChildren();
+        if(!complete)actions.append(resume);
+        actions.append(control(text,()=>save(false),complete));
         if(number<8&&!recognition)actions.append(control(practice?'Vorschau & nächste Seite':'Speichern & nächste Seite',()=>save(true)));
+        if(complete)actions.append(resume);
         actions.append(redo,zoom,exit);
       };
       if(duplicate){
@@ -212,8 +223,11 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         actions.replaceChildren(redo,control('Es ist eine andere Seite',accept),exit);
       }else accept();
     }
-    async function start(){
-      stop();clear();const token=serial;
+    async function start(resume=false){
+      stop(resume);
+      if(!resume)clear();
+      const token=serial;
+      frame.style.maxHeight='';overlay.width=0;
       map.hidden=true;bar.style.display='block';photo.style.cssText=dimensions;frame.style.overflow='hidden';
       frame.replaceChildren(video,overlay);actions.replaceChildren(exit);
       hint.textContent='Die Kamera startet …';
@@ -226,32 +240,52 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         stream=media;track=media.getVideoTracks()[0];track.onended=fail;
         video.srcObject=media;await video.play();
         if(token!==serial)return;
-        let last=-1,started=0,lastPaint=0,sourceWidth=0,sourceHeight=0;
-        let pause=null,complete=false;
+        let last=-1,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0;
+        const restart=control('Neu starten',()=>start());
+        let canFinish=false;
 
-        const finishScan=control('Fertig',()=>review(true),true);
-        function tick(){
+        const finishScan=control('Fertig',()=>review(mosaic.count===N));
+        finishScan.style.background='#65ecd0';
+        // At most one outstanding callback. A watchdog falls back to the
+        // media clock if a browser stops delivering video-frame callbacks.
+        function schedule(){
+          if(token!==serial)return;
+          if(typeof video.requestVideoFrameCallback==='function'){
+            callback=video.requestVideoFrameCallback((_,metadata)=>{
+              if(token!==serial)return;
+              callback=null;clearTimeout(timer);tick(metadata.mediaTime);
+            });
+            timer=setTimeout(()=>{
+              if(token!==serial)return;
+              video.cancelVideoFrameCallback?.(callback);callback=null;tick();
+            },350);
+          }else timer=setTimeout(tick,35);
+        }
+        function tick(stamp=video.currentTime){
           if(token!==serial)return;
           try{
             const w=video.videoWidth,h=video.videoHeight;
-            if(w&&h&&video.readyState>=2&&video.currentTime!==last){
-              last=video.currentTime;clearTimeout(watch);watch=setTimeout(fail,8000);
+            if(w&&h&&video.readyState>=2&&stamp!==last){
+              last=stamp;clearTimeout(watch);watch=setTimeout(fail,8000);
               const scale=512/Math.max(w,h),now=performance.now();
               const width=Math.round(w*scale),height=Math.round(h*scale);
-              if(sourceWidth!==w||sourceHeight!==h){
-                sourceWidth=w;sourceHeight=h;
-                clear();pause=null;complete=false;map.hidden=true;
+              if(!overlay.width||sourceWidth!==w||sourceHeight!==h){
+                if(!resume||sourceWidth!==w||sourceHeight!==h)clear();
+                resume=false;canFinish=false;
+                sourceWidth=w;sourceHeight=h;map.hidden=!mosaic;
                 probe.width=overlay.width=width;probe.height=overlay.height=height;
                 const f=Math.min(1,2200/Math.max(w,h));
                 shot.width=Math.round(w*f);shot.height=Math.round(h*f);
-                actions.replaceChildren(exit);
+                actions.replaceChildren(...(mosaic?[restart,exit]:[exit]));
               }
               // Sample once. A live video behind a delayed transparent mask
               // would slide out of register even with a perfect homography.
               source.drawImage(video,0,0,shot.width,shot.height);
               ctx.drawImage(shot,0,0,width,height);
               const pixels=ctx.getImageData(0,0,width,height),im=gray(pixels);
+              examined++;
               const edges=borders(im);
+              let pose;
               let text='Zeig alle vier Ecken des Blatts.';
               if(!anchor&&!edges.H){
                 cacheDetails(shot,im,details,now);
@@ -268,11 +302,15 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                     if(u>=0&&u<12&&v>=0&&v<16)anchor.signature[u+12*v]+=Math.max(0,155-im.values[y*width+x]);
                   }
                 }
-                started=now;mosaic=createPage(photo,im,edges.H);
-                actions.replaceChildren(control('Neu starten',start),exit);
+                mosaic=createPage(photo,im,edges.H);
+                actions.replaceChildren(restart,exit);
               }
               if(anchor){
-                const H=mosaic.merge(im,edges,shot);
+                // Keep following the sheet between full-resolution fusions.
+                const trackingOnly=mosaic.frames>=2&&now-lastSample<135;
+                const H=mosaic.merge(im,edges,shot,false,trackingOnly);
+                pose=H;
+                if(H&&!trackingOnly)lastSample=now;
                 if(H&&details.length&&mosaic.frames>=2){
                   const saved=details.shift();
                   mosaic.merge(saved.im,borders(saved.im),saved.shot,true);
@@ -283,38 +321,35 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 tiny.putImageData(mini,0,0);map.hidden=false;
                 bar.value=mosaic.count;
                 count.textContent=Math.floor(100*mosaic.count/N)+' % gescannt';
-                if(mosaic.count===N&&!complete&&!details.length&&mosaic.frames>=3){
-                  complete=true;
-                  actions.replaceChildren(finishScan,exit);
+                if(!canFinish&&mosaic.frames>=3&&mosaic.count>0&&!details.length){
+                  canFinish=true;actions.replaceChildren(finishScan,restart,exit);
                 }
                 if(!H){
-                  pause=null;
-                  text='Geh langsam zurück zum ganzen Blatt.';
-                  note.textContent='Die grünen Stellen bleiben gespeichert.';
-                }else if(complete){
-                  const p=corners(H);
-                  if(!edges.H)pause=null;
-                  else if(!pause||p.some(([x,y],i)=>Math.hypot(x-pause.p[i][0],y-pause.p[i][1])>4))
-                    pause={p,since:now};
-                  text=edges.H?'Alles grün! Halte kurz still.':'Alles grün! Tippe auf „Fertig“.';
-                  note.textContent='Ich suche weiter nach schärferen Bildern.';
-                  if(pause&&now-pause.since>=2750){review(true);return;}
+                  misses++;
+                  text=misses<5?'Halte kurz still. Ich suche die Stelle.':'Geh langsam etwas zurück.';
+                  note.textContent='Blatt gesucht · Dein Scan bleibt erhalten.';
                 }else{
-                  text=mosaic.frames<=2?'Blatt gefunden. Kurz stillhalten.':
+                  misses=0;
+                  text=mosaic.count===N?'Alles grün. Tippe auf „Fertig“.':
+                    mosaic.frames<=2?'Blatt gefunden. Kurz stillhalten.':
                     mosaic.count?'Zeig die Stelle '+direction(mosaic.mask)+' näher.':'Halte ruhig. Achte auf gutes Licht.';
-                  note.textContent='Grün ist erfasst. Zeig mir die gelben Stellen.';
+                  note.textContent=mosaic.count===N?'Ich scanne weiter, bis du fertig bist.':'Orange fehlt noch. Grün ist gespeichert.';
                 }
-                if(!complete&&mosaic.frames>1&&now-started>6500&&actions.childElementCount===2)
-                  actions.prepend(control('Bild prüfen',()=>review(false)));
               }
-              shown.putImageData(pixels,0,0);lastPaint=now;
+              shown.putImageData(pixels,0,0);
+              outline(shown,pose||edges.H,!!pose&&mosaic.count===N);
+              lastPaint=now;
+              if(now-lastStats>=220){
+                live.textContent='LIVE · '+examined+' geprüft · '+(mosaic?.registered||0)+' zugeordnet · '+(mosaic?.improvements||0)+' verbessert';
+                lastStats=now;
+              }
               if(hint.textContent!==text)hint.textContent=text;
             }
             if(lastPaint&&performance.now()-lastPaint>650){
               shown.clearRect(0,0,overlay.width,overlay.height);
-              lastPaint=0;pause=null;
+              lastPaint=0;live.textContent='Warte auf Kamerabild …';
             }
-            timer=setTimeout(tick,35);
+            schedule();
           }catch{fail();}
         }
         tick();
