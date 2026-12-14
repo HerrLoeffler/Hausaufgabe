@@ -7,3 +7,5 @@
 Nächster Schritt ist der lokale Test des Rollenvertrags vor dem Transport. Keine externe Modellanfrage, kein Budget angelegt. Änderungen an Staging sind dem bisherigen Betreiber vorbehalten.
 
 Rollenvertrag und Transport. RED wegen fehlendem Modul, anschließend 4/4 mit node --test tools/crew-team/roles.test.cjs. Geprüft sind die Entscheidung, der HTTP-Beta-Parameter im Clientaufruf und die Beschränkung auf eine finale Hauptantwort. Kein echtes Modell. Als Nächstes folgt die signierte und budgetierte Ausführung.
+
+Transport mit bestehender signierter Routingprüfung und dem gemeinsamen Reservierungsspeicher. RED bei fehlendem runtime.cjs. Ein lokaler TCP-Listener war hier gesperrt (EPERM), daher nutzt der echte installierte SDK-Client einen eingesetzten lokalen Fetch-Empfänger. 12/12 einschließlich Zeitlimit, Doppellieferung, Providerkosten, veränderter Eingabe und Abrechnungsfehler. Keine echte API. Nächster Schritt ist der Abgleich der laufenden Oskar-Fassung und die Anbindung der Dienstkopien.
