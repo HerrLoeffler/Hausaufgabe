@@ -32,3 +32,12 @@ Der Fachchat prüfte die unveränderte HTML-Ausgabe von 13a058c8 in der Dateivor
 * Eine Kopie im Editor von 13 auf 14 Würfel und von 2 cm auf 3 cm Kantenlänge geändert. Bewertung und letzter Filmschritt ergaben 378 cm³. Der Film zeigte die zusätzliche vierte Schicht. Testeingabe und Kopie zurückgenommen, sechs Beispielaufgaben mit 15 Punkten erhalten.
 
 Stand weiterhin branch_only. Für die nächste Abnahme die Drehung per Finger, Zahleneingabe und Filmsteuerung auf einem echten iPad und einem schmalen Smartphone prüfen. Fachliche Abnahme und eine getrennte Schülerlaufzeit bleiben offen.
+
+### Kreativauftrag im vorhandenen Aufgabenlabor · 14.12.2026
+
+GC-EXTENDED-QUESTION-TYPES-01. Privater branch_only-Stand d24108f7dcae45be32d51582ee6b851e033826c4 auf feature/modellstudio-admin-20261214. Baut auf der lokalen 3D-Fassung und der bestehenden Laborübergabe auf. Diese Dokumentation enthält keine Produktdateien.
+
+* Lernziel als Testauftrag und optional eine zu überarbeitende Fassung. Manueller Start einer begrenzten Folge von Entwurf und unabhängiger Lösung zweier Schülerproben. Maximal drei Entwürfe. Der geöffnete Client stößt Folgeschritte erst nach bestätigtem Stand an. Kein Hintergrundlauf. Strukturelle Erfahrungen, Testurteil und Methodensignale für den nächsten Auftrag.
+* Fünf neue Umgebungen. Teilchen, Hebel, Messdaten und Rechenketten mit je 100 parametrisierten Fällen. Karten mit 24 Anordnungen. Lehrkraft kann Bausteine ändern oder die Aufgabe in den Modellstudio-Editor übernehmen. Kandidatenauswahl ist keine schulische Freigabe.
+* 24 lokale Tests einschließlich 3D. Modell, Netz und Datenbank simuliert. Abweichende Prüflösung verhindert Auswahl, Kritik geht in nächste Runde, Schülerprojektion ohne Schlüssel, erneutes Laden im Studioformat. Keine Aussage über erreichte didaktische Güte oder reale Modellverfügbarkeit.
+* Ein Übermittlungsversuch an den zuständigen Betreiber scheiterte technisch, Empfang ungeklärt. Vor Wiederholung Eingang und aktive Vorgänge abgleichen. Private Übergabe unter artifacts/modellstudio-admin-20261214/OPERATOR.md. Bisher kein Anbieteraufruf oder Deployment für diesen Kandidaten. Bestehende Kontingente und Versuche unverändert lassen. Vor Staging unabhängig prüfen, danach reale synthetische Serie erst auf manuellen Start. Geräteprüfung, eigenständige Fachabnahme und produktive Schülerlaufzeit offen.

@@ -70,3 +70,7 @@ Die freigegebene Startseite ist als öffentliches, lokal bewertetes Showcase auf
 [Lokale Prüffassung 2.1](../../workstreams/modellstudio-20261214.md) · GC-EXTENDED-QUESTION-TYPES-01. VIS08 und VIS12 sind Anknüpfungspunkte für Raster und Stapelhöhen. Räumliche Verdeckung braucht eine eigene Ansicht. Der Bauplan liefert Körper, Größen und erklärende Ansichten. Eine unabhängige Zählung der Nachbarflächen prüft den Rechenweg. Grundfläche auf der Platte und gemeinsame Kontaktflächen bei Anstrichaufgaben ausnehmen. Zahlen und Einheiten getrennt prüfen. Drehung, Kamerawahl und Bediengeschwindigkeit geben keine Punkte.
 
 Bei Aufgaben zum Zählen und Berechnen helfen Stapelhöhen in Worten als Alternative zur Grafik. Bei einer Prüfung ausschließlich zur räumlichen Vorstellung kann diese Hilfe das geprüfte Merkmal verändern. Hier erst nach der Prüfung im Lehrkraftlabor die Schichten oder Flächen einzeln zeigen. Keine freigegebene Schülerlaufzeit und kein Lernwirksamkeitsnachweis.
+
+### Kreativauftrag · Entwurfsregeln aus dem lokalen Vergleich vom 14.12.2026
+
+Lernziel, Schüleransicht und Lösung getrennt halten. Für die Zweitprüfung nur die Aufgabe zeigen und eine eigene Antwort einfordern. Bei einer Abweichung die Ursache prüfen, bevor eine Fassung aufsteigt. Verschiedene Anordnungen desselben Materials einzeln als Bedienfälle ausweisen. Reine Umbenennungen belegen keinen Lerngewinn. Jede Änderung im Modellstudio-Editor muss die Bewertung und die öffentliche Darstellung erneut durchlaufen. Stand branch_only, Gegenproben mit simulierten Modellantworten.
