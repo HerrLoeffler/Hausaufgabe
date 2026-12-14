@@ -1,0 +1,205 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
+const {webcrypto}=require('node:crypto'),{JSDOM}=require('jsdom');
+const {build}=require('./workspace-build.cjs');
+const {WORKSPACE_HTML,CREW,SERVICE,RELEASE}=process.env;
+const integration=WORKSPACE_HTML && CREW && SERVICE && RELEASE ? test : test.skip;
+const source=fs.readFileSync(path.join(__dirname,'workspace.mjs'),'utf8');
+test('Workspace has no page navigation, credential setup or example substitution',()=>{
+  assert.doesNotMatch(source,/initializeApp|apiKey|location\.assign|\.examples\(|innerHTML|\.html['"]/);
+  assert.match(source,/getFunctions\(app,'europe-west1'\),'remyMehrfeld30Review'/);
+});
+function temp(t){
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'oskar-admin-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  return dir;
+}
+async function fixture(t,opts={}) {
+  const root=temp(t);
+  const plan=build(process.env,root+'/app');
+  const receipt=JSON.parse(fs.readFileSync(process.env.RECEIPT||process.env.STAGE+'/receipt/after.json'));
+  assert.equal(plan.unchanged,Object.keys(receipt.files).length-2);
+  assert.equal(plan.base,receipt.name);
+  assert.deepEqual(Object.keys(plan.changes),['/lab-entry.mjs','/remy-labor/pilot.mjs']);
+  const moduleSource=fs.readFileSync(root+'/app/hosting/lab-entry.mjs','utf8');
+  const top=SERVICE+'/tools/',lib=top+'remy-mehrfeld30/training/';
+  const {binding,handle}=require(lib+'studio-service.cjs');
+  const {stage,build:request}=require(top+'crew-team/roles.cjs');
+  const {digest}=require(SERVICE+'/ai-gateway/lib/routing-policy.js');
+  const {actor,database,policyFor}=require(CREW+'/test-support.cjs');
+  const {answer}=require(CREW+'/fixtures.cjs');
+  const G=require(lib+'studio-core.cjs'),{research}=require(lib+'research.cjs'),{empty}=require(lib+'evidence.cjs');
+  assert.equal(plan.binding,binding);
+  const mem=G.memory.defaults();
+  const expected=()=>request({project:stage,role:'oskar',op:'generateTen'},
+    research(G,mem,empty(),{action:'trainingStudio',op:'generateTen',rev:0,brief:'',confirm:true}));
+  const spec=expected();
+  assert.equal(spec.scope,plan.scope);
+  mem.sources=[{name:'WWC Algebra',scope:'Algebra',added:[],methods:['Zuordnen'],state:'current'}];
+  assert.notEqual(expected().scope,plan.scope,'refresh would invalidate the first approved request');
+  const policy=policyFor(spec);
+  fs.writeFileSync(root+'/public.pem',policy.publicKey.export({format:'pem',type:'spki'}));
+  fs.writeFileSync(root+'/contract.json',JSON.stringify(policy.envelope));
+  const env={GCLOUD_PROJECT:stage,GC_CREW_TEAM:'synthetic-only',GC_CREW_ACTOR_HASH:digest(actor),GC_CREW_ROLES:'oskar',
+    GC_ROUTING_PUBLIC_KEY_FILE:root+'/public.pem',GC_CREW_POLICY_FILE:root+'/contract.json'};
+  const old={...process.env};Object.assign(process.env,env);
+  t.after(()=>{for(const k of Object.keys(env)) {if(old[k]===undefined)delete process.env[k];else process.env[k]=old[k];}});
+  const {db,rows,operations}=database(),c='taskLearningAdminLimits/'+actor+'/studio/allowance';
+  rows.set('users/'+actor,{status:'active',role:'admin'});
+  rows.set(c,{owner:actor,purpose:'studio-manual-v1',state:'active',limit:500000,spent:0,reserved:0,starts:0,
+    maxStarts:1,until:new Date(Date.now()+300000).toISOString(),binding,...opts.cap});
+  const calls=[],sent=[],imports=[],messages=[];
+  const teamClient={responses:{create:async(body,config)=>{
+    sent.push({body,config,reserved:rows.get(c).reserved});
+    if(opts.timeout) throw Error('unconfirmed');
+    const data={ideas:G.discovery.examples().plans.map(({note,...idea})=>idea),neu:'Tonspuren auf einer Zeitleiste anordnen.'};
+    if(opts.invalid) data.ideas=[];
+    if(opts.partial) data.ideas[1]=null;
+    const out=answer(true,data,plan.model);
+    if(opts.withoutId) delete out.id;
+    return out;
+  }}};
+  const page=new JSDOM(fs.readFileSync(WORKSPACE_HTML),{url:opts.site || 'https://'+stage+'.web.app/workspace.html'});
+  const w=page.window,doc=w.document,el=id=>doc.getElementById(id);
+  Object.defineProperty(w.crypto,'subtle',{value:webcrypto.subtle});
+  w.HTMLDialogElement.prototype.showModal=function(){this.open=true;};
+  let connected;
+  w.MessageChannel=class{
+    constructor(){this.port1=connected={postMessage:m=>messages.push(m),close(){this.closed=true;}};this.port2={};}
+  };
+  const app={options:{projectId:opts.project||stage}},auth={currentUser:{uid:actor}};
+  const sdk={
+    getApp:()=>app,getAuth:a=>{assert.equal(a,app);return auth;},
+    getFunctions:(a,region)=>{assert.equal(a,app);assert.equal(region,'europe-west1');return a;},
+    httpsCallable:(a,name,{timeout})=>async msg=>{
+      assert.equal(a,app);assert.equal(name,'remyMehrfeld30Review');assert.equal(timeout,85000);
+      assert.equal(msg.action,'trainingStudio');
+      calls.push(msg);
+      const data=await handle({db,uid:actor,data:msg,teamClient,transport:()=>{throw Error('wrong route');}});
+      if (msg.op==='access' && opts.override) Object.assign(data,opts.override);
+      if (msg.op==='generateTen' && opts.drop) throw Error('reply lost');
+      return {data};
+    }
+  };
+  // Replace only module resolution. Exercise the emitted entry, callable name, SDK wiring and service unchanged.
+  const install=Function('sdkImport',moduleSource.replace('export function installLabEntry','function installLabEntry')
+    .replaceAll("import('https://www.gstatic.com/","sdkImport('https://www.gstatic.com/")+'\nreturn installLabEntry;')
+    (async url=>{imports.push(url);return sdk;});
+  let scope={uid:actor,epoch:1};
+  const args={document:doc,host:el('newQuizBtn').parentElement,getScope:()=>scope,canLeave:async()=>true,navigate:()=>{throw Error('unexpected navigation');}};
+  let entry=install(args);
+  t.after(()=>{entry.destroy();w.close();});
+  const rootEl=()=>el('oskarWorkspace');
+  const find=name=>Array.from(rootEl()?.querySelectorAll('button')||[]).find(b=>b.textContent===name);
+  const wait=async()=>{
+    for(let i=0;i<200;i++){
+      await new Promise(resolve=>setTimeout(resolve,2));
+      if(rootEl()?.getAttribute('aria-busy')==='false') return;
+    }
+    assert.fail('inactive workspace '+rootEl()?.textContent?.slice(0,100));
+  };
+  const show=()=>{el('adminTopBtn').classList.remove('hidden');el('adminView').classList.remove('hidden');};
+  assert.equal(rootEl(),null);
+  assert.equal(calls.length,0);
+  show();
+  if (opts.site) await new Promise(r=>setTimeout(r,5)); else await wait();
+  const start=()=>find('10 Ideen mit KI erstellen');
+  return {rootEl,start,el,w,find,calls,sent,imports,spec,messages,port:()=>connected,plan,operations,wait,rows,c,doc,
+    switch:()=>{scope=null;auth.currentUser=null;entry.refresh();},
+    reload:async()=>{entry.destroy();entry=install(args);await wait();}};
+}
+integration('Existing administration → callable → one authorized SDK request → real discovery validation → saved variants',async t=>{
+  const x=await fixture(t);
+  assert.deepEqual(x.calls.map(d=>d.op),['access','state']);
+  assert.equal(x.sent.length,0);
+  assert.ok(x.start(),x.rootEl().textContent);
+  const button=x.start();
+  button.click();button.click();await x.wait();
+  assert.deepEqual(x.calls.map(d=>d.op),['access','state','access','state','generateTen']);
+  assert.equal(x.sent.length,1);
+  assert.equal(x.sent[0].config.maxRetries,0);
+  assert.deepEqual(x.sent[0].body,x.spec.body);
+  assert.ok(x.sent[0].reserved>0);
+  assert.equal(x.rows.get(x.c).reserved,0);
+  assert.equal(x.operations().length,1);
+  assert.match(x.rootEl().textContent,/10 von 10 KI-Ideen/);
+  assert.ok(x.rootEl().textContent.includes(x.plan.model));
+  assert.doesNotMatch(x.rootEl().textContent,/resp_test/);
+  assert.equal(x.start(),undefined);
+  assert.equal(x.rootEl().querySelectorAll('select').length,10);
+  const reason=x.rootEl().querySelector('select');
+  reason.selectedIndex=1;reason.dispatchEvent(new x.w.Event('change'));await x.wait();
+  assert.match(x.rootEl().textContent,/zurückgestellt/);
+  x.find('20 Varianten').click();await x.wait();
+  await x.reload();
+  assert.match(x.rootEl().textContent,/· 20 Varianten/);
+  assert.equal(x.sent.length,1);
+  assert.equal(x.start(),undefined);
+  assert.equal(x.el('adminPanelOverview').firstElementChild,x.rootEl());
+  assert.equal(x.doc.querySelectorAll('[data-lab-entry]').length,1);
+  assert.ok(x.imports.every(u=>/^https:\/\/www\.gstatic\.com\/firebasejs\/12\.4\.0\/firebase-(app|auth|functions)\.js$/.test(u)));
+});
+integration('Account change removes the panel, including the open editor and its message port',async t=>{
+  const x=await fixture(t);
+  x.start().click();await x.wait();
+  x.find('Im Kreativlabor weiterarbeiten').click();await x.wait();
+  const frame=x.doc.querySelector('dialog[open] iframe');
+  assert.ok(frame);
+  assert.match(frame.srcdoc,/studio-connect-v1/);
+  assert.doesNotMatch(frame.getAttribute('sandbox'),/allow-same-origin/);
+  if(!x.port()) frame.onload();
+  const port=x.port();
+  const msg={ticket:'one',msg:{op:'state',action:'other'}};
+  await port.onmessage({data:msg});
+  assert.equal(x.messages.length,1);
+  await port.onmessage({data:{ticket:'two',msg:{op:'open'}}});
+  assert.equal(x.messages.length,1);
+  x.switch();
+  assert.equal(x.rootEl(),null);
+  assert.equal(x.doc.querySelector('dialog[open] iframe'),null);
+  assert.equal(port.closed,true);
+  await port.onmessage({data:msg});
+  assert.equal(x.messages.length,1);
+});
+integration('Lost reply after successful commit recovers read-only across reload',async t=>{
+  const x=await fixture(t,{drop:true});
+  x.start().click();await x.wait();
+  assert.match(x.rootEl().textContent,/Keine bestätigte Rückmeldung/);
+  await x.reload();
+  assert.match(x.rootEl().textContent,/10 von 10 KI-Ideen/);
+  assert.equal(x.sent.length,1);
+  assert.equal(x.start(),undefined);
+});
+integration('Unknown provider outcome survives reload with reservation and no repeat',async t=>{
+  const x=await fixture(t,{timeout:true});
+  x.start().click();await x.wait();await x.reload();
+  assert.match(x.rootEl().textContent,/Abrechnung ungeklärt/);
+  assert.ok(x.rows.get(x.c).reserved>0);
+  assert.equal(x.sent.length,1);
+  assert.equal(x.start(),undefined);
+});
+integration('Rejected output and absent provider identification are never presented as confirmed ideas',async t=>{
+  for (const options of [{invalid:true},{withoutId:true}]) {
+    const x=await fixture(t,options);
+    x.start().click();await x.wait();
+    assert.doesNotMatch(x.rootEl().textContent,/KI-Ideen sind spielbar/);
+    assert.equal(x.start(),undefined);
+    assert.equal(x.sent.length,1);
+  }
+});
+integration('Production, wrong project, wrong version, reviewer, reservation, exhausted limit and stale tab cannot start',async t=>{
+  for (const opt of [{site:'https://gradecrew.de/workspace.html'},{project:'other'},{override:{role:'tester'}},
+      {override:{binding:'old'}},{cap:{reserved:1}},{cap:{starts:1}}]){
+    const x=await fixture(t,opt);
+    assert.ok(!x.start());
+    assert.equal(x.sent.length,0);
+    if(opt.site || opt.project)assert.equal(x.calls.length,0);
+  }
+  const x=await fixture(t);
+  x.rows.get(x.c).starts=1;
+  x.start().click();await x.wait();
+  assert.ok(!x.start());
+  assert.equal(x.sent.length,0);
+});

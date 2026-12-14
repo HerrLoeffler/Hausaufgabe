@@ -9,8 +9,8 @@ function replace(text,old,value){
   assert.equal(text.split(old).length,2,'Unexpected source for '+old);
   return text.replace(old,()=>value);
 }
-function build({STAGE,APP,BEFORE,WORKSPACE_HTML,RELEASE},out){
-  const receipt=JSON.parse(read(STAGE+'/receipt/after.json'));
+function build({STAGE,APP,BEFORE,WORKSPACE_HTML,RELEASE,RECEIPT},out){
+  const receipt=JSON.parse(read(RECEIPT || STAGE+'/receipt/after.json'));
   const manifest=read(RELEASE+'/manifest.json'), m=JSON.parse(manifest);
   const versions={
     c5ee999d8701a0b8d1c6fcbf792dcedd4e7ae0b54ef8793a17f0c2944515c8c3:'gpt-6.3-astra',
@@ -26,11 +26,21 @@ function build({STAGE,APP,BEFORE,WORKSPACE_HTML,RELEASE},out){
   assert.equal(m.hostingPath,'/remy-labor/pilot.mjs');
   for(const [name,service] of Object.entries(m.services))
     assert.equal(hash(read(RELEASE+'/'+name+'.private.zip')),service.archive);
-  assert.equal(receipt.name,'projects/'+m.project+'/sites/'+m.project+'/versions/16349aed25088f30');
-  assert.equal(Object.keys(receipt.files).length,857);
+  const base='projects/'+m.project+'/sites/'+m.project+'/versions/';
+  assert.ok(receipt.name.startsWith(base) && /^[a-f0-9]{16}$/.test(receipt.name.slice(base.length)));
+  // A concurrent hosting-only release is safe if all four touched/dependent assets are still identical.
+  const baseline=JSON.parse(read(STAGE+'/receipt/after.json'));
+  assert.equal(baseline.name,base+'16349aed25088f30');
+  assert.equal(Object.keys(baseline.files).length,857);
+  assert.equal(baseline.files['/lab-entry.mjs'],'4d6a8b6a50b72ca0dcd5ed300179964f99e771d9c552bacf0f0ca1240c811672');
+  assert.equal(baseline.files['/workspace.html'],'bd2a9bf949ba1a75ca1e4eb0ffa3d5cb200f76e4c01b9dd9bd3f859086d03dac');
+  assert.equal(baseline.files['/app.js'],'753f9c5fe5e78502fa3674b8d5c4b5721082e66595d1600a82bd02568a3167f4');
+  assert.ok(Object.keys(baseline.files).every(k=>Object.hasOwn(receipt.files,k)),'A previous asset is missing');
+
   const check=(name,file)=>{
     const bytes=read(file);
-    assert.equal(hosted(bytes),receipt.files[name],name);
+    assert.equal(hosted(bytes),baseline.files[name],name);
+    assert.equal(baseline.files[name],receipt.files[name],name);
     return bytes;
   };
   const entry=check('/lab-entry.mjs',APP+'/lab-entry.mjs').toString();
