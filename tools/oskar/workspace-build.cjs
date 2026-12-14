@@ -1,0 +1,68 @@
+'use strict';
+// Select only two assets from an observed site. Does not publish or edit a service archive.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {gzipSync}=require('node:zlib'),{createHash}=require('node:crypto');
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const hosted=b=>hash(gzipSync(b,{level:9}));
+const read=fs.readFileSync;
+function replace(text,old,value){
+  assert.equal(text.split(old).length,2,'Unexpected source for '+old);
+  return text.replace(old,()=>value);
+}
+function build({STAGE,APP,BEFORE,WORKSPACE_HTML,RELEASE},out){
+  const receipt=JSON.parse(read(STAGE+'/receipt/after.json'));
+  const manifest=read(RELEASE+'/manifest.json'), m=JSON.parse(manifest);
+  const versions={
+    c5ee999d8701a0b8d1c6fcbf792dcedd4e7ae0b54ef8793a17f0c2944515c8c3:'gpt-6.3-astra',
+    '79635c160af86d80e7a77ca0a70d92c9e34637b0f660ba45cd214bc600533187':'gpt-6.2-sol'
+  };
+  assert.ok(Object.hasOwn(versions,hash(manifest)),'Reconcile the service pair first');
+  assert.equal(versions[hash(manifest)],m.trial.model);
+  assert.equal(m.project,'gradecrew-staging-2026');
+  assert.equal(m.request,'OSKAR-0b9f576c');
+  assert.equal(m.region,'europe-west1');
+  assert.equal(m.budgetChange,0);
+  assert.equal(m.execute,false);
+  assert.equal(m.hostingPath,'/remy-labor/pilot.mjs');
+  for(const [name,service] of Object.entries(m.services))
+    assert.equal(hash(read(RELEASE+'/'+name+'.private.zip')),service.archive);
+  assert.equal(receipt.name,'projects/'+m.project+'/sites/'+m.project+'/versions/16349aed25088f30');
+  assert.equal(Object.keys(receipt.files).length,857);
+  const check=(name,file)=>{
+    const bytes=read(file);
+    assert.equal(hosted(bytes),receipt.files[name],name);
+    return bytes;
+  };
+  const entry=check('/lab-entry.mjs',APP+'/lab-entry.mjs').toString();
+  const app=check('/app.js',STAGE+'/candidate/app.js').toString();
+  const workspace=check('/workspace.html',WORKSPACE_HTML).toString();
+  assert.ok(app.includes("import {installLabEntry} from './lab-entry.mjs'") && app.includes('labEntry=installLabEntry('));
+  for (const id of ['adminPanelOverview','adminTopBtn','adminView','refreshAdminBtn']) assert.ok(workspace.includes('id="'+id+'"'));
+  assert.equal(hash(check(m.hostingPath,BEFORE)),m.hostingBefore);
+  let source=read(path.join(__dirname,'workspace.mjs'),'utf8');
+  source=replace(source,'__OSKAR_BINDING__',m.binding);
+  source=replace(source,'__OSKAR_SCOPE__',m.trial.scope);
+  const joined=replace(entry,"button.addEventListener('click',open);refresh();return{element:button,refresh,destroy(){dead=true;",
+    "button.addEventListener('click',open);const oskar=installOskar({document,getScope});refresh();return{element:button,refresh(){refresh();oskar.refresh()},destroy(){oskar.destroy();dead=true;")+'\n'+source;
+  const pilot=read(RELEASE+'/hosting'+m.hostingPath);
+  assert.equal(hash(pilot),m.hostingAfter);
+  const files={'/lab-entry.mjs':Buffer.from(joined),[m.hostingPath]:pilot};
+  const changes={};
+  for(const [name,buf] of Object.entries(files)){
+    changes[name]={before:receipt.files[name],after:hosted(buf),raw:hash(buf)};
+    assert.notEqual(changes[name].after,changes[name].before);
+  }
+  const plan={task:'GC-EXTENDED-QUESTION-TYPES-01',request:m.request,execute:false,budgetChange:0,
+    base:receipt.name,unchanged:Object.keys(receipt.files).length-2,serviceManifest:hash(manifest),
+    binding:m.binding,scope:m.trial.scope,model:m.trial.model,changes};
+  fs.mkdirSync(out,{mode:0o700});
+  for (const [name,buf] of Object.entries(files)){
+    const file=out+'/hosting'+name;
+    fs.mkdirSync(path.dirname(file),{recursive:true});
+    fs.writeFileSync(file,buf,{flag:'wx'});
+  }
+  fs.writeFileSync(out+'/workspace-release.json',JSON.stringify(plan,null,2)+'\n',{flag:'wx'});
+  return plan;
+}
+module.exports={build};
+if(require.main===module) console.log(JSON.stringify(build(process.env,process.argv[2])));
