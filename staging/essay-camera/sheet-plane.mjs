@@ -1,0 +1,393 @@
+// The same normalized flat sheet drives rectification, sampling and display.
+// Coordinates are on [0,1]². All image coordinates refer to the current
+// downsampled camera frame, never to the CSS rectangle of a video element.
+import {gray,landmarks,match,soften,recover,quality,align} from './page-mosaic.mjs';
+
+export const NX=105,NY=149,N=NX*NY;
+const unit=[[0,0],[1,0],[1,1],[0,1]];
+const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+export function point(H,x,y){
+  const w=x*H[6]+y*H[7]+H[8];
+  return [(H[0]*x+H[1]*y+H[2])/w,(H[3]*x+H[4]*y+H[5])/w];
+}
+export function inverse([a,b,c,d,e,f,g,h,i]){
+  const adj=[e*i-f*h,c*h-b*i,b*f-c*e,f*g-d*i,a*i-c*g,c*d-a*f,d*h-e*g,b*g-a*h,a*e-b*d];
+  const det=a*adj[0]+b*adj[3]+c*adj[6];
+  if(Math.abs(det)>1e-10)return adj.map(v=>v/det);
+}
+function mul(A,B){
+  const R=[];
+  for(let i=0;i<9;i+=3)for(let j=0;j<3;j++)
+    R.push(A[i]*B[j]+A[i+1]*B[j+3]+A[i+2]*B[j+6]);
+  return R;
+}
+export function corners(H){return unit.map(([x,y])=>point(H,x,y));}
+// Eight degrees of freedom. Least squares in normalized coordinates avoids
+// ill-conditioning when a zoomed corner is far from the frame centre.
+export function solve(pairs){
+  const r=Array.from({length:8},()=>new Float64Array(9));
+  for(const [x,y,U,V] of pairs){
+    const u=U/512,v=V/512;
+    for(const a of [[x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v]])
+      for(let j=0;j<8;j++)if(a[j])for(let k=0;k<9;k++)r[j][k]+=a[j]*a[k];
+  }
+  for(let j=0;j<8;j++){
+    let p=j;
+    for(let i=j+1;i<8;i++)if(Math.abs(r[i][j])>Math.abs(r[p][j]))p=i;
+    [r[j],r[p]]=[r[p],r[j]];
+    const d=r[j][j];if(Math.abs(d)<1e-10)return;
+    for(let k=j;k<=8;k++)r[j][k]/=d;
+    for(let i=0;i<8;i++)if(i!==j){
+      const f=r[i][j];for(let k=j;k<=8;k++)r[i][k]-=f*r[j][k];
+    }
+  }
+  return [...r.map((v,i)=>v[8]*(i<6?512:1)),1];
+}
+// Fit a boundary from many independent rays. Reject short marks inside the
+// sheet, shadows across its middle and page edges cropped out of view.
+function line(hits,size){
+  if(hits.length<10)return;
+  let best=[],span=0;
+  const step=Math.max(1,Math.floor(hits.length/12));
+  for(let i=0;i<hits.length;i+=step)for(let j=i+step;j<hits.length;j+=step){
+    const [x,y]=hits[i],[u,v]=hits[j],a=(v-y)/(u-x),b=y-a*x;
+    if(Math.abs(a)>.62)continue;
+    const c=hits.filter(([x,y])=>Math.abs(a*x+b-y)<2.7);
+    if(c.length>best.length)best=c;
+  }
+  if(best.length<10||best.length<hits.length*.5)return;
+  span=best.at(-1)[0]-best[0][0];if(span<size*.24)return;
+  let x=0,y=0,xx=0,xy=0;
+  for(const [u,v] of best){x+=u;y+=v;xx+=u*u;xy+=u*v;}
+  const a=(xy-x*y/best.length)/(xx-x*x/best.length);
+  return [a,(y-a*x)/best.length];
+}
+const cross=(x,y)=>{
+  if(!x||!y)return;
+  const u=(x[1]+x[0]*y[1])/(1-x[0]*y[0]);
+  return [u,y[0]*u+y[1]];
+};
+export function borders(im){
+  const {width:w,height:h,values:s}=im;
+  const level=[];
+  for(let i=0;i<s.length;i+=83)level.push(s[i]);
+  level.sort((a,b)=>a-b);
+  const light=level[Math.floor(level.length*.77)];
+  if(light<115)return {lines:[],quad:[]};
+  const cut=clamp(light*.66,80,173);
+  const lines=[];
+  for(let side=0;side<4;side++){
+    const along=side%2===0,dim=along?h:w,len=along?w:h;
+    const rev=side===1||side===2,hits=[];
+    for(let q=1;q<len-1;q+=3){
+      const k=along?q:q*w,inc=along?w:1;
+      const at=d=>s[k+inc*(rev?dim-1-d:d)];
+      if(at(0)>cut||at(1)>cut||at(2)>cut||at(3)>cut||at(4)>cut||at(5)>cut)continue;
+      for(let d=1;d<dim*.7;d++){
+        if(at(d)<cut||at(d+1)<cut||at(d+2)<cut)continue;
+        if(at(d+2)-at(Math.max(0,d-3))>28)
+          hits.push([q,rev?dim-d-.5:d-.5]);
+        break;
+      }
+    }
+    lines.push(line(hits,len));
+  }
+  const [t,r,b,l]=lines;
+  const quad=[cross(l,t),cross(r,t),cross(r,b),cross(l,b)];
+  const result={lines,quad,cut};
+  if(!quad.every(p=>p&&p[0]>=.2&&p[1]>=.2&&p[0]<w-.2&&p[1]<h-.2))return result;
+  const lengths=quad.map((p,i)=>dist(p,quad[(i+1)%4]));
+  const ratio=(lengths[0]+lengths[2])/(lengths[1]+lengths[3]);
+  if(ratio<.46||ratio>.99||Math.min(...lengths)<Math.min(w,h)*.32||
+     lengths.some((v,i)=>v/lengths[(i+2)%4]>1.65))return result;
+  const H=solve(unit.map((u,i)=>[...u,...quad[i]]));
+  if(!H||!isSane(H))return result;
+  let ink=0;
+  for(let y=.04;y<.97;y+=.009)for(let x=.04;x<.97;x+=.011){
+    const [u,v]=point(H,x,y),k=Math.round(v)*w+Math.round(u);
+    if(s[k]+23<Math.max(s[k-2],s[k+2],s[k-w*2],s[k+w*2]))ink++;
+  }
+  if(ink>=10)result.H=H;
+  return result;
+}
+function isSane(H){
+  if(!H||!H.every(Number.isFinite)||H[8]<=0)return false;
+  const p=corners(H);
+  return unit.every(([x,y],i)=>{
+    const a=p[i],b=p[(i+1)%4],c=p[(i+2)%4];
+    return (H[6]*x+H[7]*y+H[8])/H[8]>.52&&dist(a,b)<1900&&
+      (b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])>4500;
+  });
+}
+function localAffine(H,x,y){
+  const [u,v]=point(H,x,y),[r,s]=point(H,x+1,y),[t,w]=point(H,x,y+1);
+  return [r-u,s-v,t-u,w-v,u-(r-u)*x-(t-u)*y,v-(s-v)*x-(w-v)*y];
+}
+function edgeError(H,edges,w,h){
+  const err=[];
+  for(let side=0;side<4;side++){
+    const l=edges.lines[side];if(!l)continue;
+    for(let i=1;i<=8;i++){
+      const p=unit[side],q=unit[(side+1)%4],a=i/9;
+      const [x,y]=point(H,p[0]*(1-a)+q[0]*a,p[1]*(1-a)+q[1]*a);
+      if(x<0||x>w||y<0||y>h)continue;
+      err.push(Math.abs(side%2?x-l[0]*y-l[1]:y-l[0]*x-l[1]));
+    }
+  }
+  return err.length?Math.max(...err):0;
+}
+
+// Compare stroke locations independently of the boundary detector. Repeated
+// page outlines cannot establish that the camera is still on the same sheet.
+function stroke(im,u,v){
+  const w=im.width,k=Math.round(u)+w*Math.round(v),s=im.values;
+  return Math.max(0,Math.max(s[k-3],s[k+3],s[k-3*w],s[k+3*w])-s[k]-8);
+}
+function patterns(im,H){
+  const pts=[];
+  for(let y=.027;y<.98;y+=.006)for(let x=.027;x<.98;x+=.009){
+    const [u,v]=point(H,x,y);
+    pts.push([x,y,stroke(im,u,v)]);
+  }
+  return pts;
+}
+function similarity(pts,im,H){
+  let aa=0,bb=0,ab=0,n=0;
+  for(const [x,y,a] of pts){
+    const [u,v]=point(H,x,y);
+    if(u<5||v<5||u>=im.width-5||v>=im.height-5)continue;
+    const b=stroke(im,u,v);
+    if(a>10&&b>10)n++;
+    aa+=a*a;bb+=b*b;ab+=a*b;
+  }
+  return n>=18?ab/Math.sqrt(aa*bb):0;
+}
+function consensus(rows,known){
+  if(rows.length<7)return;
+  let best=[],seed=31;
+  const choose=()=>rows[(seed=seed*16807%2147483647)%rows.length];
+  const error=(H,[x,y,u,v])=>dist(point(H,x,y),[u,v]);
+  for(let t=0;t<80;t++){
+    const some=known.slice();
+    while(some.length<4)some.push(choose());
+    const H=solve(some);
+    if(!isSane(H))continue;
+    const fit=rows.filter(p=>error(H,p)<1.9);
+    if(fit.length>best.length)best=fit;
+    if(best.length>.9*rows.length)break;
+  }
+  if(best.length<Math.max(7,rows.length*.48))return;
+  for(const i of [0,1]){
+    const a=best.map(p=>p[i]);
+    if(Math.max(...a)-Math.min(...a)<.14)return;
+  }
+  const H=solve([...best,...known,...known]);
+  if(isSane(H)&&known.every(p=>error(H,p)<2))return H;
+}
+export function tracker(ref,H0){
+  const orig=soften(ref),inv=inverse(H0),quad=corners(H0);
+  const x=quad.map(p=>p[0]),y=quad.map(p=>p[1]);
+  const box=[Math.floor(Math.min(...x)),Math.floor(Math.min(...y)),Math.ceil(Math.max(...x)),Math.ceil(Math.max(...y))];
+  const pts=patterns(orig,H0);
+  const features=landmarks(orig,box,13,18).map(p=>({...p,uv:point(inv,p.x,p.y)}))
+    .filter(p=>p.uv.every(a=>a>.045&&a<.955));
+  let last=H0,lost=0;
+  return (im,edges,archived=false)=>{
+    if(im.width!==orig.width||im.height!==orig.height)return;
+    const frame=soften(im);
+    const valid=H=>isSane(H)&&edgeError(H,edges,im.width,im.height)<3&&similarity(pts,frame,H)>.70;
+    const keep=H=>{if(!archived){last=H;lost=0;}return H;};
+    if(edges.H)return valid(edges.H)?keep(edges.H):undefined;
+    const known=[];
+    edges.quad.forEach((p,i)=>{
+      if(p&&p[0]>=0&&p[1]>=0&&p[0]<im.width&&p[1]<im.height)known.push([...unit[i],...p]);
+    });
+    function fit(prediction){
+      const warp=mul(prediction,inv),rows=[];
+      for(const p of features){
+        const [u,v]=point(warp,p.x,p.y);
+        if(u<0||v<0||u>=im.width||v>=im.height)continue;
+        const q=match(frame,localAffine(warp,p.x,p.y),p);
+        if(q)rows.push([...p.uv,q.u,q.v]);
+      }
+      const H=consensus(rows,known);
+      if(valid(H))return H;
+    }
+    const next=fit(last);
+    if(next)return keep(next);
+    if(!archived&&lost++%4!==0)return;
+    // A visible corner pins translation and both edge directions. Search
+    // distance, then refine with matched ink rather than guessing a zoom.
+    if(known.length){
+      const [x,y,u,v]=known[0],a=edges.lines[y?2:0][0],b=edges.lines[x?1:3][0];
+      const w=dist(quad[0],quad[1]),h=dist(quad[0],quad[3]);
+      const subset=pts.filter((_,i)=>i%5===0);
+      let best=0,pred;
+      for(let z=.85;z<=3;z+=.025){
+        const W=z*w/Math.hypot(1,a),D=z*h/Math.hypot(1,b);
+        const H=[W,b*D,u-W*x-b*D*y,a*W,D,v-a*W*x-D*y,0,0,1];
+        const s=similarity(subset,frame,H);
+        if(s>best){best=s;pred=H;}
+      }
+      if(pred){
+        const H=fit(pred);
+        if(H)return keep(H);
+      }
+    }
+    for(const [a,b,c,d,e,f] of recover(orig,frame,box)){
+      const H=fit(mul([a,c,e,b,d,f,0,0,1],H0));
+      if(H)return keep(H);
+    }
+  };
+}
+
+// Inverse mapping avoids holes. Keep the uncoloured source and presentation
+// buffers separate. No previously composited output is ever re-sampled.
+const pitch=12,W=NX*pitch,D=NY*pitch;
+function warp(src,im,H,out){
+  const w=src.width,h=src.height,s=src.data,rx=w/im.width,ry=h/im.height;
+  const a=H[0]/W,b=H[3]/W,c=H[6]/W;
+  const dest=out.data;
+  for(let y=0,k=0;y<D;y++){
+    const t=(y+.5)/D;
+    let u=H[1]*t+H[2]+a*.5,v=H[4]*t+H[5]+b*.5,z=H[7]*t+H[8]+c*.5;
+    for(let x=0;x<W;x++,k+=4,u+=a,v+=b,z+=c){
+      const X=(u/z+.5)*rx-.5,Y=(v/z+.5)*ry-.5;
+      if(X<0||Y<0||X>=w-1||Y>=h-1){dest[k+3]=0;continue;}
+      const i=X|0,j=Y|0,du=X-i,dv=Y-j,p=(i+j*w)*4,q=p+w*4;
+      for(let m=0;m<3;m++)dest[k+m]=
+        ((1-du)*s[p+m]+du*s[p+4+m])*(1-dv)+((1-du)*s[q+m]+du*s[q+4+m])*dv;
+      dest[k+3]=255;
+    }
+  }
+}
+function patch(i){
+  const x=clamp((i%NX-1)*pitch,4,W-3*pitch-4);
+  const y=clamp((Math.floor(i/NX)-1)*pitch,4,D-3*pitch-4);
+  return [x,y,3*pitch,3*pitch];
+}
+function visible(data,x,y,w,h){
+  const k=(x+y*W)*4+3,m=k+(h-1)*W*4;
+  return data[k]&&data[k+(w-1)*4]&&data[m]&&data[m+(w-1)*4];
+}
+export function createPage(photo,ref,H0){
+  const locate=tracker(ref,H0);
+  photo.width=W;photo.height=D;
+  const ctx=photo.getContext('2d'),out=ctx.createImageData(W,D),raw=ctx.createImageData(W,D);
+  const dst=new Uint32Array(out.data.buffer),src=new Uint32Array(raw.data.buffer);
+  const best=new Float32Array(N),owner=new Uint32Array(N),mask=new Uint8Array(N);
+  const first=new Array(N),confirmed=new Uint8Array(N);
+  let frames=0,base,count=0;
+  function merge(im,edges,shot,archived=false){
+    const H=frames?locate(im,edges,archived):H0;
+    if(!H)return;
+    const g=shot.getContext('2d',{willReadFrequently:true});
+    warp(g.getImageData(0,0,shot.width,shot.height),im,H,raw);
+    const current=gray(raw);
+    frames++;
+    if(!base){base=current;dst.set(src);owner.fill(1);}
+    const decisions=[],offsets=new Map(),windows=new Map();
+    // A uniformly white sheet can hit the sensor ceiling across the entire
+    // image. Distinguish that case from a local reflection on darker paper.
+    let white=0,samples=0;
+    for(let i=0;i<current.values.length;i+=257)if(raw.data[4*i+3]){
+      samples++;if(current.values[i]>=253)white++;
+    }
+    const whitePaper=white>samples*.53;
+    let sharp=0;
+    for(let i=0;i<N;i++){
+      const x=i%NX*pitch,y=Math.floor(i/NX)*pitch,r=patch(i);
+      if(!visible(raw.data,x,y,pitch,pitch)||!visible(raw.data,...r))continue;
+      let q=quality(current,r);
+      // A tiny window sometimes captures just the tail of a single stroke.
+      // Widen the measurement around that same location before judging it.
+      if(!q.flat&&q.features<20){
+        const big=[clamp(Math.floor(x/36)*36-24,4,W-88),clamp(Math.floor(y/36)*36-24,4,D-88),84,84];
+        if(visible(raw.data,...big)){
+          const key=big[1]*W+big[0];
+          if(!windows.has(key))windows.set(key,quality(current,big));
+          const wide=windows.get(key);
+          if(wide.features>=20&&(!q.focused||wide.focused)){
+            q={...q,focused:wide.focused,detail:wide.detail};
+          }
+        }
+      }
+      if(frames===1)first[i]=q;
+      if(q.light<119||(!whitePaper&&(q.glare||q.clipped>.9)))continue;
+      if(frames>1)confirmed[i]=1;
+      if(q.focused)sharp++;
+      const flat=q.flat&&first[i]&&(first[i].flat||(!first[i].focused&&Math.abs(q.light-first[i].light)<7))&&(q.light>=first[i].light-42);
+      if(!flat&&!q.focused)continue;
+      if(!flat&&first[i]?.focused&&first[i]?.features>25&&q.features<first[i].features*.12)continue;
+      const score=flat ? .05 : q.detail;
+      if(best[i]&&score<best[i]+.024){
+        // Fuse two comparable exposures of clean paper. Never average text.
+        if(frames===2&&flat&&Math.abs(q.light-first[i].light)<10){
+          for(let j=0,k=x+y*W;j<pitch;j++,k+=W)
+            for(let l=k;l<k+pitch;l++)dst[l]=(src[l]&dst[l])+(((src[l]^dst[l])&0xfefefefe)>>>1);
+          owner[i]=frames;
+        }
+        continue;
+      }
+      let dx=0,dy=0;
+      if(frames>1&&!flat){
+        const left=clamp(Math.floor(x/72)*72-10,0,W-92),top=clamp(Math.floor(y/72)*72-10,0,D-92);
+        const k=left+top*W;
+        if(!offsets.has(k))offsets.set(k,align(base,current,[left,top,92,92]));
+        const shift=offsets.get(k);
+        if(shift)[dx,dy]=shift;
+        else if(first[i]?.features>10){
+          // Strong dispersion can erase the fine edges of an otherwise
+          // recognisable line. Confirm the local line at a coarser scale.
+          let delta=0,ink=0;
+          for(let j=r[1]+3;j<r[1]+33;j+=3)for(let l=r[0]+3;l<r[0]+33;l+=3){
+            const k=l+j*W;
+            if(Math.min(base.values[k],current.values[k])<190){ink++;delta+=Math.abs(base.values[k]-current.values[k]);}
+          }
+          if(ink&&delta/ink>85&&Math.abs(q.light-first[i].light)>12)continue;
+        }
+      }
+      if(x+dx<0||y+dy<0||x+dx+pitch>W||y+dy+pitch>D||!visible(raw.data,x+dx,y+dy,pitch,pitch))continue;
+      decisions.push([i,x+y*W,dx+dy*W,score]);
+    }
+    if(sharp<4)return H;
+    for(const [i,start,shift,score] of decisions){
+      best[i]=score;
+      if(frames===1)continue;
+      owner[i]=frames;
+      for(let j=0,k=start;j<pitch;j++,k+=W)
+        for(let l=k;l<k+pitch;l++)dst[l]=src[l+shift];
+    }
+    // A second registered exposure validates the sheet before any green.
+    if(frames>1)for(let i=0;i<N;i++)if(!mask[i]&&confirmed[i]&&best[i]){mask[i]=1;count++;}
+    return H;
+  }
+  return {merge,mask,owner,get frames(){return frames;},get count(){return count;},
+    get sources(){return new Set(owner).size;},release(){ctx.putImageData(out,0,0);}};
+}
+
+// Both views read the exact same cells after all updates for this frame.
+// No pose means no camera tint, even if an earlier frame was complete.
+export function paint(pixels,map,mask,H,edges){
+  const {width:w,height:h,data}=pixels,m=map.data;
+  const inv=H&&inverse(H);
+  for(let i=0;i<N;i++){
+    const p=i*4;
+    m[p]=mask[i]?36:255;m[p+1]=mask[i]?225:194;m[p+2]=mask[i]?141:55;m[p+3]=255;
+  }
+  if(!inv)return;
+  const [a,b,c,d,e,f,g,j,k]=inv;
+  const [t,r,B,l]=edges.lines;
+  for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){
+    const den=g*x+j*y+k,u=(a*x+b*y+c)/den,v=(d*x+e*y+f)/den;
+    if(!(u>.004&&v>.003&&u<.996&&v<.997))continue;
+    if((t&&y<t[0]*x+t[1]+1)||(B&&y>B[0]*x+B[1]-1)||
+       (l&&x<l[0]*y+l[1]+1)||(r&&x>r[0]*y+r[1]-1))continue;
+    if(!mask[(u*NX|0)+(v*NY|0)*NX]){
+      data[i]=data[i]*.76+60;data[i+1]=data[i+1]*.76+44;data[i+2]*=.76;
+      continue;
+    }
+    data[i]*=.54;data[i+1]=data[i+1]*.54+111;data[i+2]=data[i+2]*.54+55;
+  }
+}
