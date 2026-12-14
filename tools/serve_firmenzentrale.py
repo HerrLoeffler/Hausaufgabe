@@ -4,6 +4,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import argparse, fcntl, json, secrets
 from central_runtime.service import Service
+from central_runtime.desk import change as desk_change
 from central_runtime.local_cases import LocalCases
 from central_runtime.status_import import StatusImport
 from central_runtime.cost_accounts import CostAccounts
@@ -51,8 +52,10 @@ class Handler(SimpleHTTPRequestHandler):
    if self.headers.get_content_type()!='application/json':raise ValueError('JSON erwartet')
    data=json.loads(self.rfile.read(size));path=urlsplit(self.path).path;service=self.server.service
    if not isinstance(data,dict):raise ValueError('Objekt erwartet')
-   if getattr(self.server,'offline_preview',False) and path not in ['/api/intake','/api/work-items/review','/api/work-items/change','/api/work-items/decision','/api/local-cases','/api/local-cases/update','/api/local-cases/test','/api/status-import/preview','/api/status-import/apply','/api/status-import/resolve','/api/cost-accounts']:
+   if getattr(self.server,'offline_preview',False) and path not in ['/api/desk','/api/desk/new','/api/intake','/api/work-items/review','/api/work-items/change','/api/work-items/decision','/api/local-cases','/api/local-cases/update','/api/local-cases/test','/api/status-import/preview','/api/status-import/apply','/api/status-import/resolve','/api/cost-accounts']:
     return self.json({'error':'Isolierte Vorschau: nur lokale Notizen und Vormerken. Kein Chat-/Providerstart oder Quellenabruf.'},409)
+   if path=='/api/desk':return self.json(desk_change(service.operations,data))
+   if path=='/api/desk/new':return self.json(LocalCases(service.operations).create(data),201)
    if path=='/api/cost-accounts':
     if not getattr(self.server,'offline_preview',False):return self.json({'error':'Kostenvermerke nur in der getrennten Offline-Vorschau.'},409)
     return self.json(CostAccounts(service.operations).save(data))

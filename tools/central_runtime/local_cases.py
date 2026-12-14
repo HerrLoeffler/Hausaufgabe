@@ -44,7 +44,11 @@ class LocalCases:
             raise ValueError('Vorgangskennung fehlt.')
         values = {k: text(payload, k, limit=160 if k in ['title', 'responsible', 'version'] else 4000)
                   for k in ['title', 'responsible', 'version', 'scope', 'next']}
-        fingerprint = digest(values)
+        from .desk import checklist
+        domain=payload.get('domainId','central')
+        if domain not in self.ops.domains:raise ValueError('Unbekannter Bereich.')
+        steps=checklist(payload.get('steps',[]))
+        fingerprint = digest([values,domain,steps] if steps or domain!='central' else values)
         with self.ops.lock, self.ops.store.lock, self.ops.store.db:
             row = self.ops.store.db.execute('SELECT value FROM work_items WHERE id=?', (ident,)).fetchone()
             if row:
@@ -54,7 +58,7 @@ class LocalCases:
                 return value
             stamp = self.ops.clock()
             value = dict(id=ident, key=ident, externalTaskId=None, title=values['title'], scope=values['scope'],
-                         next=values['next'], domainId='central', topicId='local', priority=9, revision=1,
+                         next=values['next'], domainId=domain, desk={'steps':steps}, topicId='local', priority=9, revision=1,
                          ownerId='local-preview', ownerConversationId=None, localOnly=True, delivery='local',
                          environment='local', gap='', createdAt=stamp, updatedAt=stamp,
                          source={'kind': 'local_entry', 'at': stamp, 'label': 'Eigener lokaler Vorgang'},

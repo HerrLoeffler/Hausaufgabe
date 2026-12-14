@@ -13,14 +13,15 @@ class Operations:
   if start:threading.Thread(target=self.loop,daemon=True).start()
  def seed(self):
   with self.lock,self.store.lock,self.store.db:
-   for item in self.catalog['items']:
+   additions=self.root/'docs/prototypes/firmenzentrale/desk-cases.json'
+   for item in self.catalog['items']+(json.loads(additions.read_text()) if additions.exists() else []):
     ident=str(uuid.uuid5(uuid.NAMESPACE_URL,'gradecrew-work:'+item['key']))
     existing=self.store.db.execute('SELECT value FROM work_items WHERE id=?',(ident,)).fetchone()
     if existing:
      old=json.loads(existing[0])
      if item.get('handoffHistory') and 'handoffHistory' not in old:self.save(dict(old,handoffHistory=item['handoffHistory']),'source_history_added',{'source':item['source']})
      continue
-    value=dict(item,id=ident,revision=1,delivery='assigned',createdAt=now(),updatedAt=now(),ownerConversationId=self.owners[item['ownerId']]['conversationId'])
+    value=dict(item,id=ident,revision=1,delivery='local' if item.get('localOnly') else 'assigned',createdAt=now(),updatedAt=now(),ownerConversationId=self.owners[item['ownerId']]['conversationId'])
     self.store.db.execute('INSERT INTO work_items VALUES(?,?)',(ident,encode(value)));self.store._event('work/'+ident,'assigned',{'ownerId':item['ownerId'],'source':item['source']})
  def items(self):
   with self.store.lock:return sorted([json.loads(v[0]) for v in self.store.db.execute('SELECT value FROM work_items')],key=lambda v:(v['priority'],v['createdAt']))
