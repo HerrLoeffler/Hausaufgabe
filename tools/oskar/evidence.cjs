@@ -25,6 +25,7 @@ function all(l){
  const groups=new Map();
  for(const row of l.rows)for(const [type,name,title] of tags(row)){
   const id=key(type,name),version=l.versions[id]||{v:1,after:0};
+  if(row.only&&row.only!==id)continue;
   if(!groups.has(id))groups.set(id,{key:id,type,name,title,version:version.v,items:[]});
   if(row.seq>version.after)groups.get(id).items.push(row);
  }
@@ -81,7 +82,7 @@ function decide(l,d){
 function trialOf(state){
  const records=Object.values(state.pupil?.records||{});
  // The assigned tester has to actually try every field, including the other lenses.
- return records.some(r=>r.submitted.length>=3&&new Set(r.submitted.filter(x=>x.filled.every(Boolean)&&!x.issue).map(x=>state.discovery.batch[r.submitted.indexOf(x)].plan.lens)).size===3)
+ return records.some(r=>r.submitted.length>=3&&r.submitted[0].filled.every(Boolean)&&new Set(r.submitted.flatMap((x,i)=>x.filled.every(Boolean)&&!x.issue?[state.discovery.batch[i].plan.lens]:[])).size===3)
 }
 function observe(G,l,state,d,at){
  const deck=state.discovery;
@@ -91,7 +92,7 @@ function observe(G,l,state,d,at){
  const report=!skip&&deck.report||null,t=!skip&&G.pupilSummary(state);
  const previous=l.rows.find(r=>r.id===deck.id);
  const row={id:skip?d.requestId:deck.id,at,kind:p.kind,label:G.creative.kinds[p.kind][0],field:G.discovery.fields[p.kind],title:p.title,
-  tools:distinct(G.creative.sample(p,13).student.steps.map(s=>s.type)),view:p.view,steps:p.steps,lens:p.lens||'Direkt',
+  tools:distinct(G.creative.sample(p,skip?13:deck.batch[0].i).student.steps.map(s=>s.type)),view:p.view,steps:p.steps,lens:p.lens||'Direkt',
   n:skip?0:deck.batch.length,tactic:report?.tactic||null,blind:Boolean(report?.ok&&report.receipt?.requestHash&&report.matches.every(Boolean)),
   trial:!skip&&trialOf(state),teacher:!skip&&!!previous?.teacher,
   lesson:report?.ok?{use:report.use,limit:report.limit,transfer:report.transfer}:null};

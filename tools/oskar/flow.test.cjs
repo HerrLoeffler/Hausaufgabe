@@ -73,6 +73,10 @@ test('Echte Servicewege mit Testtransport · Spielprobe → getrenntes Konto →
  assert.equal(await Remy.load(db,'t',input,'alt'),null);
  process.env.GCLOUD_PROJECT='other';assert.equal(await Remy.load(db,'a',input,binding),null);
  process.env.GCLOUD_PROJECT='gradecrew-staging-2026';
+ const response={questions:[{type:'text',text:'Finde zwei Belege.'}],oskarPosition:1};
+ Remy.capture(match,response);
+ assert(!('oskarPosition' in response));
+ assert.deepEqual(Remy.receipt(match,[{type:'text',text:'Ganz andere Frage'}]).positions,[]);
  for(let i=0;i<2;i++)await Remy.record(db,match,'new-job',[{type:'text',text:'Finde zwei Belege.'}]);
  const usage=(await invoke('state')).oskar.usage;
  assert.equal(usage.count,1);assert.deepEqual(usage.positions,[1]);
@@ -136,4 +140,49 @@ test('Nachtlauf: keine Übernahme des manuellen Budgets, unklarer Beleg bleibt g
  assert.equal(await Night.tick(a),'held');
  assert.equal(await Night.tick(a),'idle');assert(state().pending);
  assert(read(cap).reserved>0);assert.equal(read(cap).starts,1);assert.equal(read(limits).spent,0);
+});
+test('Montierter Worker · Auswahl bis zur konkreten strukturierten Provideranfrage und Rückfluss der persönlichen Lehrerentscheidung',async()=>{
+ process.env.GCLOUD_PROJECT='gradecrew-staging-2026';
+ const f=fixture(),{db,invoke,add}=f,doc=await prepare(f);
+ const card=doc.oskar.cards.find(c=>c.type==='Methode');
+ const source=require('node:fs').readFileSync(root+'/overlay/worker/index.js','utf8');
+ const fn=source.slice(source.indexOf('async function generateTestForUser('),source.indexOf('exports.generateTest = onCall('));
+ const empty=()=>'',stop=Error('Provider boundary reached'),sent=[],captures=[];
+ const ctx={require:require('node:module').createRequire(root+'/overlay/worker/index.js'),console:{info(){},warn(){}},randomUUID,
+   getFirestore:()=>db,cleanInput:x=>x,freeDreisatzRequested:()=>false,sanitizeMaterials:()=>[],consumeQuota:async()=>{},
+   preparePedagogicalPool:()=>({}),loadQualityMemory:async()=>({}),learningPrompt:empty,teacherQualityGuide:empty,
+   recipePlan:{prepare:()=>({profiles:[],slots:[]}),planPrompt:empty},teachingIntent:{assertRecipeCompatible:()=>false},
+   testUserPrompt:q=>q.topic,buildSystemPrompt:empty,variantPrompt:empty,deleteUploadedMaterials:async()=>{},
+   ...require(root+'/original/lib/schemas.js'),reportAiError:e=>e,
+   generateTestInBatches:async(...a)=>{
+    const generated=await require(root+'/original/lib/test-batches.js').generateTestInBatches(...a);
+    captures.push(generated.data);throw stop
+   },
+   structuredResponse:async req=>{
+    sent.push(req);
+    return {data:{questions:[{type:'text',text:'Finde zwei Belege.'}],...(req.schema.properties.oskarPosition?{oskarPosition:1}:{})},usage:{input_tokens:123}}
+   }
+ };
+ const gen=require('node:vm').runInNewContext(fn+'\ngenerateTestForUser',ctx);
+ const creation=async()=>{
+  const extra={};
+  await assert.rejects(()=>gen('a',{...input,count:1,points:3},undefined,'',extra),e=>e===stop);
+  return extra.selected
+ };
+ assert(!await creation());assert(!sent[0].schema.properties.oskarPosition);
+ await invoke('release',{key:card.key,confirm:true});
+ const sel=await creation();
+ assert(sent[1].schema.required.includes('oskarPosition'));assert(!captures[1].oskarPosition);
+ assert.match(sent[1].userPrompt,/Belege abgleichen/);
+ assert.equal(sel.match.pos,1);
+ await Remy.record(db,sel,'fictional',captures[1].questions,'a','ARTIFICIAL');
+ const memory={learning:{sources:[{id:'one',scope:'personal'}]}};
+ const vote={category:'ai_question',userId:'a',testCode:'ARTIFICIAL',questionId:'q001'};
+ add('feedback/one',{...vote,verdict:'good'});
+ assert(await Remy.load(db,'a',input,binding,memory));
+ assert.equal((await invoke('state')).oskar.usage.good,1);
+ add('feedback/one',{...vote,verdict:'bad'});
+ assert(!await Remy.load(db,'a',input,binding,memory));assert(!await creation());
+ assert.equal((await invoke('state')).oskar.usage.bad,1);
+ assert(!sent[2].userPrompt.includes('Belege abgleichen'))
 });

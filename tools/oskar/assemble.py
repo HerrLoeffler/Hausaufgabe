@@ -106,20 +106,33 @@ with zipfile.ZipFile(W) as z:
  beforeIndex=H(index.read_bytes())
 edit(index,'onProgress = async () => {}, freeDescription) {','onProgress = async () => {}, freeDescription, oskarContext) {')
 edit(index,'    const planGuide = recipePlan.planPrompt(plan);',"""    const planGuide = recipePlan.planPrompt(plan);
-    const oskar = oskarContext && !materials.length && !input.freeDreisatzRelation && !plan.slots.some(s=>s.recipeId)
-      ? await require('./lib/oskar/remy.cjs').load(getFirestore(),uid,input,'"""+binding+"""') : null;
+    const oskar = oskarContext && !materials.length && !input.freeDreisatzRelation && (!plan.slots.length||plan.slots.slice(0,10).some(s=>!s.recipeId))
+      ? await require('./lib/oskar/remy.cjs').load(getFirestore(),uid,input,'"""+binding+"""', memory) : null;
     if(oskar) {
       oskarContext.selected=oskar;
       await onProgress('feedback',12,'Methode aus dem Kreativlabor: '+oskar.name);
     }""")
 edit(index,'${priorContext}${poolGuide}${originalGenerationContext}',"${priorContext}${poolGuide}${originalGenerationContext}${batch.batchOffset===0&&oskar?oskar.guide:''}")
+edit(index,'      return structuredResponse({ schema: testSchemaForRequest({ count: batch.count,',"""      const trace=batch.batchOffset===0&&oskar;
+      const tracing=require('./lib/oskar/remy.cjs');
+      const outputSchema=testSchemaForRequest({ count: batch.count,""")
+edit(index,'allowAudio: batch.audioMode !== "none" }),','''allowAudio: batch.audioMode !== "none" });
+      const generated=await structuredResponse({schema:trace?tracing.traceSchema(outputSchema,batch.count):outputSchema,''')
+edit(index,'    }, {concurrency:plan.profiles.length',"""      if(trace)tracing.capture(oskar,generated.data);
+      return generated;
+    }, {concurrency:plan.profiles.length""")
 edit(index,'    const response = await generateTestForUser(uid, { ...job.input,',"""    const oskarContext=job.generationMode==='generated'&&!job.sourceQuizId?{}:null;
     const response = await generateTestForUser(uid, { ...job.input,""")
 edit(index,'}, progress, profile?.settings?.defaultDescription);','}, progress, profile?.settings?.defaultDescription,oskarContext);')
-edit(index,'    console.info("KI-Hintergrundauftrag fertig:"',"""    if(oskarContext?.selected)await require('./lib/oskar/remy.cjs').record(db,oskarContext.selected,jobId,questions);
-    console.info("KI-Hintergrundauftrag fertig:""")
+edit(index,'    console.info("KI-Hintergrundauftrag fertig:"',"""    if(oskarContext?.selected)await require('./lib/oskar/remy.cjs').record(db,oskarContext.selected,jobId,questions,uid,quiz.code);
+    console.info("KI-Hintergrundauftrag fertig:" """ .rstrip())
 manifest={**pristine,'studio':SOURCE,'binding':binding,'workerCandidate':H(W.read_bytes()),'workerIndexBefore':beforeIndex,'changed':{str(f.relative_to(overlay)):H(f.read_bytes()) for f in sorted(overlay.rglob('*')) if f.is_file()}}
 assert len(manifest['changed'])==13
+for f in overlay.rglob('*'):
+ if f.suffix in ['.js','.mjs','.cjs']: run('node','--check',str(f))
+with zipfile.ZipFile(W) as z:
+ for name in ['lib/test-batches.js','lib/schemas.js','lib/constants.js']:
+  save(B/'original'/name,z.read(name))
 save(OUT/'manifest.json',json.dumps(manifest,indent=2)+'\n')
 save(OUT/'Oskar.html',(B/'studio.html').read_bytes())
 print(binding)

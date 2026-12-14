@@ -48,7 +48,8 @@ function oskarBoard(main){
  if(cloud)add(api,'p','',cap.starts+' Starts · '+(cap.spent/1e6).toFixed(6)+' USD Verbrauch · '+(cap.reserved/1e6).toFixed(6)+' USD reserviert · '+(data.notes||[]).length+' Hinweise im Verlauf');
  const deck=data.discovery;
  add(api,'p','',deck?.receipt?'Letzte Auswahl · '+deck.plans.length+' von 10 KI-Entwürfen spielbar':'Beispiele · keine KI-Erstellung für diese Auswahl');
- add(api,'p','',o?.usage?'Remy hat '+o.usage.count+' Entwürfe mit Methodenhinweisen erstellt. Zuletzt „'+o.usage.name+'“ · '+shortDate(o.usage.at)+'. '+(o.usage.positions.length?'Mögliche Treffer bei Aufgabe '+o.usage.positions.join(', ')+'. Fachliche Prüfung offen.':'Keine eindeutige Umsetzung erkannt.'):'Noch kein belegter Abruf durch Remy.');
+ add(api,'p','',o?.usage?'Remy hat '+o.usage.count+' Entwürfe mit Methodenhinweisen erstellt. Zuletzt „'+o.usage.name+'“ · '+shortDate(o.usage.at)+'. '+(o.usage.positions.length?'Von Remy ausgewiesen und im Entwurf erhalten · Aufgabe '+o.usage.positions.join(', ')+'. Fachliche Prüfung offen.':'Keine eindeutige Umsetzung erkannt.'):'Noch kein belegter Abruf durch Remy.');
+ if(o?.usage)add(api,'p','',o.usage.good+' positive und '+o.usage.bad+' negative Rückmeldungen zu kürzlich zugeordneten Aufgaben.');
  const labNote=box(board,'osk-research');
  add(labNote,'h2','','Oskars Forschungsfrage');
  const recent=o?.recent.find(x=>x.reason);
