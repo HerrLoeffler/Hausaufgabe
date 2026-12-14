@@ -36,13 +36,13 @@ function fixture(){
 }
 const critique=d=>({answers:D.blind(d).map(t=>t.key),scores:[4,5,4,5],veto:false,tactic:'Belege abgleichen',use:'Vergleiche Aussagen mit unabhängigen Belegen.',limit:'Keine bloße Erinnerung abfragen.',transfer:'Aussagen aus verschiedenen Quellen überprüfen.',revision:'Die zweite Aussage präzisieren.'});
 const input={allowedTypes:['single','text'],subject:'Deutsch',grade:'7. Klasse',topic:'Widersprüche in Zeitungsberichten',learningGoals:['Belege auswählen']};
-async function prepare(f){
+async function prepare(f,indices=[0,5,4],assess=critique){
  const {invoke}=f;
  let state=await invoke('generateTen',{brief:'',confirm:true},'a',()=>({ideas:D.examples().plans.map(({note,...p})=>p),neu:'Tonspuren auf einer Zeitleiste anordnen.'}));
- for(const index of [0,5,4]){
+ for(const index of indices){
   state=await invoke('tryIdeas',{id:state.discovery.id,index,count:10});
   const d=state.discovery;
-  state=await invoke('learnTen',{id:d.id,confirm:true},'a',()=>critique(d));
+  state=await invoke('learnTen',{id:d.id,confirm:true},'a',()=>assess(d));
   await assert.rejects(()=>invoke('confirmFit',{id:d.id,confirm:true}));
   for(let i=0;i<5;i++){
    const t=await invoke('state',{},'t');assert(!t.oskar&&!t.patterns&&!t.discovery);
@@ -232,4 +232,121 @@ test('Adminoberfläche öffnet den Fundus und übergibt eine geprüfte Methode m
  await press('‹ Entdecken');
  const pupil=await admin('t');assert(pupil.d.querySelector('.pp-sheet'));assert(!pupil.d.querySelector('.osk-bar'));
  assert.deepEqual(errors,[])
+});
+test('Neue Prozentprobe · vom getrennten Testkonto bis zur speicherbaren, geprüften Aufgabe, danach Entzug',async()=>{
+ process.env.GCLOUD_PROJECT='gradecrew-staging-2026';
+ const f=fixture(),{db,invoke}=f,requests=[],charges=[];
+ const state=await prepare(f,[1,9,0],d=>({...critique(d),tactic:'Fehler aufspüren',
+  use:'Fehler in der Bezugsgröße finden und korrigieren.',limit:'Keine bloße Wissensabfrage.',transfer:'Einen vorgeschlagenen Lösungsweg verbessern.'}));
+ const card=state.oskar.cards.find(c=>c.type==='Methode');
+ assert(card.ready&&!card.live);
+ const req={key:card.key,confirm:true};
+ const file=root+'/overlay/worker/index.js',src=require('node:fs').readFileSync(file,'utf8');
+ const lib=name=>require(root+'/original/lib/'+name);
+ const workerRequire=require('node:module').createRequire(file);
+ const take=(a,b)=>{const i=src.indexOf(a),j=src.indexOf(b,i);assert(i>=0&&j>i);return src.slice(i,j)};
+ const source=[take('function cleanSourceTest(','async function loadQualityMemory('),
+  take('async function reviewDraft(','exports.getAiStatus ='),
+  take('async function generateTestForUser(','exports.generateTest = onCall('),'generateTestForUser'].join('\n');
+ const q={subject:'Mathematik',grade:'7',topic:'Prozentrechnung mit Rabatt',count:6,points:20,allowedTypes:['visual','text','single'],imageMode:'none',audioMode:'none'};
+ const draft=()=>{
+  const text=(text,points)=>({type:'text',text,manualReview:true,acceptedAnswers:[],points});
+  return {title:'Preise im Fahrradgeschäft',subject:q.subject,grade:q.grade,description:'Begründe deine Antworten.',questions:[
+   {type:'visual',text:'Ein Helm kostet 80 €. Berechne die Höhe des Rabatts von 25 % in Euro.',points:3,
+    visualTask:JSON.stringify({schemaVersion:'dreisatz-draft-v1',problem:'percent_value',params:{base:80,percent:25},labels:['Prozent (%)','Betrag (€)'],helpLevel:'independent'})},
+   text('Ein Kind rechnet für 20 % Rabatt auf 75 € mit 75 € − 20 € = 55 €. Erkläre den Fehler und korrigiere die Rechnung.',3.5),
+   text('Laden A verlangt 120 € und gibt 15 % Rabatt. In Laden B kostet das gleiche Rad 105 €. Wo zahlst du weniger? Begründe.',3.5),
+   {type:'single',text:'Welche Rechnung liefert den neuen Preis nach einer Erhöhung um 8 %?',points:3,options:[{text:'Preis mal 1,08',correct:true},{text:'Preis mal 0,08',correct:false},{text:'Preis mal 0,92',correct:false}]},
+   text('Nach 10 % Rabatt kostet die Luftpumpe 27 €. Ermittle den ursprünglichen Preis und zeige deinen Weg.',3.5),
+   text('Eine Tasche wird erst um 20 % teurer und dann um 20 % billiger. Kostet sie wieder gleich viel? Zeige es an einem Beispiel.',3.5)
+  ].map(item=>({...item,mediaIntent:{kind:'none'},audioIntent:{kind:'none'}}))}
+ };
+ const service={responses:{create:async request=>{
+  const format=request.text.format,body=request.input[1].content[0].text;requests.push({name:format.name,body});
+  let result;
+  if(format.name==='testify_test_v2'){
+   result=draft(); if(format.schema.properties.oskarPosition)result.oskarPosition=2;
+  }else if(format.name==='testify_quality_review_v3')result={issues:[]};
+  else if(format.name==='testify_recipe_blind_solution_v1'){
+   const [probe]=JSON.parse(body);
+   assert.equal(probe.index,0); assert(!('solution' in probe.task));
+   // Worked out separately: 100 % = 80 €, 1 % = 0.80 €, 25 % = 20 €.
+   result={answers:[{index:0,solvable:true,detail:'',answerJson:JSON.stringify({r3c3:'1',r5c4:'20',r2c2:'÷100',r2c6:'÷100',r4c2:'×25',r4c6:'×25'})}]}
+  }else throw Error('Unerwartete Reparatur '+format.name+' '+body.slice(-480));
+  return {id:'resp_synthetic_'+requests.length,model:'fixture',usage:{input_tokens:300,output_tokens:280,total_tokens:580},status:'completed',output_text:JSON.stringify(result)}
+ }}};
+ const ctx={require:n=>n.startsWith('./lib/oskar/')?workerRequire(n):lib(n.slice(6)),
+  ...lib('constants'),...lib('prompts'),...lib('quality'),...lib('test-variant'),...lib('schemas'),...lib('test-batches'),
+  ...lib('structured-response'),...lib('repair-test'),...lib('validation'),...lib('materials'),...lib('feedback-learning'),
+  recipePlan:lib('recipe-plan'),recipeQuality:lib('recipe-quality'),teachingIntent:lib('teaching-intent'),
+  getOpenAI:()=>service,getFirestore:()=>db,randomUUID,freeDreisatzRequested:lib('free-dreisatz-candidate.cjs').requested,
+  HttpsError:require('firebase-functions/v2/https').HttpsError,console:{info(){},warn(){}},
+  preparePedagogicalPool:()=>({meta:{}}),loadQualityMemory:async()=>({negativeQuestions:[],stats:{},recipeEvidence:{}}),
+  deleteUploadedMaterials:async()=>{},consumeQuota:async()=>{},recordUsage:async(_uid,_kind,_usage,meta)=>charges.push(meta),reportAiError:e=>e};
+ const run=require('node:vm').runInNewContext(source,ctx);
+ const create=async()=>{
+  const details={},response=await run('a',q,undefined,'',details);
+  const qs=response.test.questions;
+  assert.equal(qs.length,6);assert.equal(qs.reduce((sum,x)=>sum+x.points,0),20);
+  assert.equal(qs.filter(x=>x.type==='visual').length,1);assert.equal(response.meta.qualityReviewPasses,1);
+  assert(!JSON.stringify(qs).includes('oskarPosition'));
+  const stored=await Promise.all(qs.map((x,i)=>lib('ai-job').storedAiQuestion(x,i,{model:'fixture',promptVersion:'fixture'})));
+  return {stored,sel:details.selected}
+ };
+ assert.equal((await create()).sel,undefined);
+ await invoke('release',req);
+ const {stored,sel}=await create();
+ assert.match(sel.reason,/Prozent/);assert.equal(sel.provider.model,'fixture');
+ assert.deepEqual(Remy.receipt(sel,stored).positions,[2]);
+ await Remy.record(db,sel,'fictional-percent',stored,'a','FICTIONAL');
+ const usage=(await invoke('state')).oskar.usage;
+ assert.equal(usage.retained,1);assert.equal(usage.withReceipt,1);
+ await invoke('withdraw',req);
+ assert.equal((await create()).sel,undefined);
+ const generated=requests.filter(r=>r.name==='testify_test_v2');
+ assert.deepEqual(generated.map(r=>r.body.includes('Fehler aufspüren')),[false,true,false]);
+ assert.equal(requests.filter(r=>r.name==='testify_recipe_blind_solution_v1').length,3);
+ assert.equal(charges.length,3);assert(charges.every(c=>!c.failed&&!c.qualityWarnings.length));
+});
+test('Manuelle Gegenproben sind unveröffentlichte Fälle jenseits der 10/20 sichtbaren Varianten, auch beim elften Modell',()=>{
+ const plans=[...D.examples().plans,{...C.seed('data'),lens:'Gegenprobe'}];
+ for(const p of plans)for(const n of [10,20]){
+  const d={id:'synthetic',selected:0,plans:[p],...D.batch(p,n)};
+  const seen=new Set(d.batch.map(b=>JSON.stringify(C.sample(b.plan,b.i).student)));
+  const checks=D.blind(d);
+  assert.equal(checks.length,2);
+  assert.notDeepEqual(checks[0].key,checks[1].key);
+  assert(checks.every(c=>!seen.has(JSON.stringify(c.student))),p.kind+' '+n);
+  assert.deepEqual(D.blind(structuredClone(d)),checks)
+ }
+});
+test('Zwei getrennt erprobte Denkhandlungen erhalten zusammen einen eigenen Nachweis',async()=>{
+ process.env.GCLOUD_PROJECT='gradecrew-staging-2026';
+ const f=fixture(),{db,invoke,calls}=f;
+ const a=await prepare(f,[0,5,4],d=>({...critique(d),followUp:'Fehler aufspüren'}));
+ const method=a.oskar.cards.find(c=>c.type==='Methode');
+ assert.equal(method.name,'Belege abgleichen → Fehler aufspüren');
+ assert(method.ready&&!method.live);
+ const req=calls[1];
+ assert(req.text.format.schema.required.includes('followUp'));
+ assert(!req.input[1].content.includes('"urteil"'));
+ await invoke('release',{key:method.key,confirm:true});
+ const sel=await Remy.load(db,'a',input,binding);
+ assert.match(sel.guide,/Denkfehler/);
+ const first={type:'text',text:'Finde zwei Belege für diese Aussage.'};
+ const pair={type:'text',text:'Wähle die passende Quelle aus und korrigiere den Fehler in der Behauptung.'};
+ for(const [q,expected] of [[first,[]],[pair,[1]]]){
+  Remy.capture(sel,{oskarPosition:1,questions:[q]});
+  assert.deepEqual(Remy.receipt(sel,[q]).positions,expected)
+ }
+});
+test('Laborbeleg trennt verarbeitete Antworten, Fehlversuche und die Kennung vom Anbieter',async()=>{
+ const {invoke,db,read}=fixture();
+ const transport=async request=>({id:'resp_privateExample',service_tier:'default',model:request.model,status:'completed',output_text:'{}',usage:{input_tokens:1000,output_tokens:8}});
+ const result=await handle({db,uid:'a',data:{action:'trainingStudio',op:'generateTen',rev:0,brief:'',requestId:randomUUID(),confirm:true},transport});
+ assert.equal(result.state.oskar.last.status,'rejected');
+ assert.equal(result.state.oskar.last.receipt.responseHash.length,64);
+ assert(!JSON.stringify(result.state).includes('resp_privateExample'));
+ assert.equal((await invoke('state')).oskar.activity.rejected,1);
+ assert.equal(read(limits).starts,1);assert.equal(read(limits).reserved,0);
 });

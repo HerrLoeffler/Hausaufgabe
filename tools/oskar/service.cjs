@@ -18,7 +18,7 @@ async function open({tx,db,base,binding,owner,G,state,admin,at}){
  function enrich(view){
   if(admin&&view.state){
    view.state.oskar={...O.summary(ledger,state,usage?.binding===binding?usage.report:null),
-    night:N.summary(night),plan:R.plan(G,state,ledger),studies:ledger.studies||[],last:ledger.last||null}
+    activity:ledger.activity||null,night:N.summary(night),plan:R.plan(G,state,ledger),studies:ledger.studies||[],last:ledger.last||null}
   }
   return view
  }
@@ -63,9 +63,12 @@ async function open({tx,db,base,binding,owner,G,state,admin,at}){
   }
  }
  function finish(d,status,receipt){
+  const activity=ledger.activity||={done:0,rejected:0,identified:0};
+  activity[status==='done'?'done':'rejected']++;
+  if(receipt?.responseHash)activity.identified++;
   ledger.last={op:d.op,status,receipt,at};
   save()
  }
  return {enrich,local,after,before,accept,finish,lookup:{serial:ledger.serial,rows:ledger.rows.slice(-6).map(r=>({issue:r.issue||'',kind:r.kind})),studies:[]}}
 }
-module.exports={open,manual};
+module.exports={open,manual,responseHash:O.responseHash};

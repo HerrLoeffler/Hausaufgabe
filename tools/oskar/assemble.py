@@ -69,6 +69,20 @@ edit(A/'mount.js',"frame.title='GradeCrew Modellatelier'","frame.title=view.role
 edit(A/'mount.js','height:40px','height:44px')
 edit(A/'mount.js','100% - 40px','100% - 44px')
 edit(A/'mount.js',"location.hash==='#kreativ'","['#kreativ','#oskar'].includes(location.hash)",2)
+# Draw unseen cases before reservation and grade exactly the same cases after the reply.
+edit(A/'discovery.js',"""function blind(d){
+ return [d.batch[0],d.batch.at(-1)].map(({plan,i})=>C.sample(plan,i))
+}""",(P/'holdout.js').read_text())
+edit(A/'discovery.js','tactic:choice(tactics),use:str',"tactic:choice(tactics),followUp:choice(['Keine',...tactics]),use:str")
+edit(A/'discovery.js','Leite eine allgemeine Methode aus dem Lehrerurteil und den Testbefunden ab.',"Leite die Methode nur aus den sichtbaren Anforderungen und Befunden ab. followUp ist Keine, außer eine zweite, andere Denkhandlung folgt nachweisbar auf die erste. Begründe den Übergang in use und prüfe genau diese Folge in transfer.")
+edit(A/'discovery.js',' const lesson={structure:ruleKey(p),kind:p.kind,tactic:x.tactic,',""" const second=x.followUp??'Keine';
+ check(second==='Keine'||tactics.includes(second)&&second!==x.tactic,'Unbekannte oder doppelte Denkhandlung.');
+ const tactic=second==='Keine'?x.tactic:x.tactic+' → '+second;
+ const lesson={structure:ruleKey(p),kind:p.kind,tactic,""")
+edit(A/'discovery.js',"remember(db,p,ok,ok?x.tactic:", "remember(db,p,ok,ok?tactic:")
+edit(A/'discovery-ui.js','Emmi löst zwei Stichproben unabhängig','Emmi löst zwei neue Fälle außerhalb der Serie')
+edit(A/'discovery-ui.js','Eine zweite KI löst zwei Fälle ohne Lösungsschlüssel.', 'Emmi erhält zwei neue Fälle ohne Lösungsschlüssel.')
+edit(svc,'cost,requestHash:ev.requestHash};',"""cost,requestHash:ev.requestHash,responseHash:Oskar.responseHash(response)};""")
 edit(A/'discovery.js',"G.discovery={fit","G.discovery={retire,fit")
 edit(A/'discovery-ui.js',"const stamp=d.origin==='Remy'?", "const stamp=d.origin==='Nacht'?'Oskar · Morgenauswahl':d.origin==='Remy'?")
 edit(A/'discovery.js',"const votes=['Zu einfach','Zu ähnlich','Unklar','Fachfehler']","const votes=['Zu einfach','Zu ähnlich','Unklar','Fachfehler','Lösung sichtbar','Bedienung']")

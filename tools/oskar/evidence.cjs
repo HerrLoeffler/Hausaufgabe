@@ -2,6 +2,7 @@
 // A series is one observation. Never award success per question, per click or per correct answer.
 const {createHash}=require('node:crypto');
 const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
+const responseHash=v=>v?.status==='completed'&&typeof v.id==='string'&&/^resp_[A-Za-z0-9._:-]{3,170}$/.test(v.id)?hash(v.id):null;
 const lenses=['Direkt','Fehlersuche','Gegenprobe'];
 const tools={choice:'Auswahl',number:'Zahlenfeld',signed:'Zahlenfeld mit Vorzeichen',order:'Reihenfolge',particle:'Teilchenbild',molecule:'Teilchenzahl',lever:'Hebelposition',text:'Textfeld'};
 const schema='oskar.1';
@@ -120,4 +121,4 @@ function summary(l,state,usage){
  return {cards:all(l),total:l.rows.length,current:current?{blind:current.blind,trial:current.trial,teacher:current.teacher,issue:current.issue||'',keys:tags(current).map(([t,n])=>key(t,n))}:null,
  usage:usage||null,recent:l.rows.slice(-6).reverse().map(r=>({title:r.title,field:r.field,mode:r.lens,reason:r.issue||'',ok:!!good(r)}))}
 }
-module.exports={hash,lenses,schema,empty,goal,situation,all,write,decide,observe,summary};
+module.exports={responseHash,hash,lenses,schema,empty,goal,situation,all,write,decide,observe,summary};

@@ -149,7 +149,7 @@ async function tick({db,owner,binding,G,runner,parse,refresh,secret,now=new Date
     tx.update(event,{status:'uncertain'});return 'held'
    }
    const cost=runner.usageCost(req.model,u);
-   receipt={model:m,input:u.input_tokens,output:u.output_tokens,cost,requestHash:ev.request};
+   receipt={model:m,input:u.input_tokens,output:u.output_tokens,cost,requestHash:ev.request,responseHash:O.responseHash(answer)};
    n.spent+=cost;tx.update(cap,{spent:c.spent+cost,reserved:0});
   }
   if(!user||current?.active!==true){n.stop='Pausiert';status='stopped'}
