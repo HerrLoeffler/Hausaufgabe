@@ -171,7 +171,7 @@ export function quality(im,rect){
   const glare=clipped>n*.35&&clipped<n*.99&&light<248;
   const score=flat?0:strong/features;
   const focused=!flat&&score>=.37&&soft<features*.45&&peak>19&&contrast/features>20;
-  return {flat,light,focused,shaded,glare,score,features};
+  return {flat,light,focused,shaded,glare,score,features,clipped:clipped/n};
 }
 
 
@@ -255,6 +255,9 @@ export function collect(photo,video,refFrame,box){
       const inset=Math.ceil(scale*1.5);
       return quality(current,[x+inset,y+inset,w-2*inset,h-2*inset]);
     });
+    const exposed=measures.filter(Boolean).map(q=>q.clipped).sort((a,b)=>a-b);
+    const typical=exposed[Math.floor(exposed.length/2)]??0;
+    for(const q of measures)if(q&&q.clipped>typical+.32)q.glare=true;
     if(first)initial=measures;
     const hasFocus=measures.some(q=>q?.focused&&!q.shaded&&!q.glare);
     const allClear=hasFocus&&measures.every(q=>q&&!q.shaded&&!q.glare&&(q.focused||q.flat))&&
@@ -280,13 +283,13 @@ export function collect(photo,video,refFrame,box){
     });
     frames++;
     const pending=good.map((done,i)=>done?-1:i).filter(i=>i>=0);
-    const next=pending.find(i=>measures[i])??pending[0];
+    const next=pending.find(i=>measures[i]?.shaded||measures[i]?.glare)??pending.find(i=>measures[i])??pending[0];
     const q=measures[next];
     const where=['oben','in der Mitte','unten'][Math.floor(next/8)];
     const side=next%cols<2?'links':'rechts';
     const hint=!pending.length?'Alles grün. Geschafft!':!q?'Geh etwas zurück. Zeig das ganze Blatt.':
         q.shaded?'Mach Licht. Nimm die Hand vom Blatt.':q.glare?'Kippe das Gerät ein wenig. Es spiegelt.':
-        frames<4||q.focused?'Halt kurz still.':'Zeig mir '+where+' '+side+' etwas näher.';
+        frames<4||q.focused&&observations[next]<3?'Halt kurz still.':'Zeig mir '+where+' '+side+' etwas näher.';
     return {good,m,hint,next,complete:!pending.length};
   }
   return {update,release(){stage.width=stage.height=0;ref=null;}};
