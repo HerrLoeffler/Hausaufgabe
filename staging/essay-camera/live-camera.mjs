@@ -86,101 +86,25 @@ function element(tag,text){
   return node;
 }
 
-import {collect,gray,region,total,cols,rows,project,quality} from './page-mosaic.mjs';
-// Full sheet overview stays visible while a close-up runs off the video edge.
-// The light rectangle shows the approximate camera footprint on the page.
-function drawMap(canvas,im,box,state){
-  const ctx=canvas.getContext('2d'),[l,t,r,b]=box;
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  for(let i=0;i<total;i++){
-    const x=i%cols*24+2,y=Math.floor(i/cols)*24+2;
-    ctx.fillStyle=state.good[i]?'#34d399':state.next===i?'#ffd451':'#526679';
-    ctx.fillRect(x,y,20,20);
-    if(state.good[i]){
-      ctx.strokeStyle='#073e33';ctx.lineWidth=3;ctx.beginPath();
-      ctx.moveTo(x+4,y+10);ctx.lineTo(x+8,y+14);ctx.lineTo(x+16,y+5);ctx.stroke();
-    }
-  }
-  if(!state.m)return;
-  const [a,b1,c,d,e,f]=state.m,det=a*d-c*b1;
-  ctx.beginPath();
-  for(const [x,y] of [[0,0],[im.width,0],[im.width,im.height],[0,im.height]]){
-    const u=((x-e)*d-(y-f)*c)/det,v=((y-f)*a-(x-e)*b1)/det;
-    ctx.lineTo((u-l)/(r-l)*canvas.width,(v-t)/(b-t)*canvas.height);
-  }
-  ctx.closePath();ctx.strokeStyle='#10273a';ctx.lineWidth=7;ctx.stroke();
-  ctx.strokeStyle='white';ctx.lineWidth=4;ctx.stroke();
-}
-function drawOverlay(canvas,im,box,state,highlight){
-  const ctx=canvas.getContext('2d');
-  if(canvas.width!==im.width*2||canvas.height!==im.height*2){
-    canvas.width=im.width*2;canvas.height=im.height*2;
-  }
-  ctx.setTransform(2,0,0,2,0,0);
-  ctx.clearRect(0,0,im.width,im.height);
-  if(!state?.m)return;
-  ctx.save();ctx.transform(...state.m);
-  const [l,t,r,b]=box;
-  ctx.lineWidth=1.8/state.m[0];
-  ctx.strokeStyle='#f8fcff';ctx.strokeRect(l,t,r-l,b-t);
-  for(let i=0;i<total;i++){
-    const [x,y,w,h]=region(box,i);
-    if(state.good[i]){
-      ctx.fillStyle=highlight[i]?'rgba(75,255,158,.65)':'rgba(0,202,91,.37)';ctx.fillRect(x,y,w,h);
-      ctx.strokeStyle='rgba(7,128,78,.4)';ctx.lineWidth=.6;ctx.strokeRect(x,y,w,h);
-      const u=x+w/2,v=y+h/2;
-      ctx.fillStyle='#007449';ctx.beginPath();ctx.arc(u,v,6.6,0,Math.PI*2);ctx.fill();
-      ctx.strokeStyle='#fff';ctx.lineWidth=1.6;ctx.lineCap='round';
-      ctx.beginPath();ctx.moveTo(u-3,v);ctx.lineTo(u-1,v+2);ctx.lineTo(u+3,v-2.5);ctx.stroke();
-    }else if(state.next===i){
-      ctx.fillStyle='rgba(255,185,26,.17)';ctx.fillRect(x,y,w,h);
-      ctx.strokeStyle='#703f04';ctx.lineWidth=4/state.m[0];ctx.strokeRect(x+2,y+2,w-4,h-4);
-      ctx.strokeStyle='#ffd451';ctx.lineWidth=2/state.m[0];ctx.strokeRect(x+2,y+2,w-4,h-4);
-    }
-  }
-  ctx.restore();
-}
-// A full-page border is not required for capture. Keep sharp views locally
-// until an overview can place them. An unplaced view can never complete a page.
-function cacheDetails(video,im,canvas,cache,now){
-  const w=video.videoWidth,h=video.videoHeight;
-  const factor=Math.min(1,1536/Math.max(w,h));
+import {gray,quality} from './page-mosaic.mjs';
+import {borders,corners,createPage,paint,NX,NY,N} from './sheet-plane.mjs';
+
+function cacheDetails(source,im,cache,now){
+  if(cache.length&&now-cache.at(-1).now<350)return;
+  const q=quality(im,[4,4,im.width-8,im.height-8]);
+  if(q.features<45||q.axes<8)return;
   const shot=element('canvas');
-  shot.width=Math.round(w*factor);shot.height=Math.round(h*factor);
-  const g=shot.getContext('2d',{willReadFrequently:true});
-  g.drawImage(video,0,0,shot.width,shot.height);
-  const raw=gray(g.getImageData(0,0,shot.width,shot.height));
-  const nx=6,ny=8,dx=shot.width/nx,dy=shot.height/ny;
-  const regions=[];
-  for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){
-    const q=quality(raw,[x*dx+2,y*dy+2,dx-4,dy-4]);
-    if(q.focused&&!q.shaded&&!q.glare&&q.features>=14&&q.axes>=6&&q.light>142){
-      regions.push([x,y]);
-    }
-  }
-  if(canvas.width!==im.width*2||canvas.height!==im.height*2){
-    canvas.width=im.width*2;canvas.height=im.height*2;
-  }
-  const ctx=canvas.getContext('2d');
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  if(!regions.length){shot.width=shot.height=0;return false;}
-  // Keep the first view and a rolling set of distinct details, bounded
-  // independently of the duration of a scan.
-  const view={im,shot,now};
-  if(cache.length>1&&now-cache.at(-1).now<540){
-    const old=cache.pop();old.shot.width=old.shot.height=0;
-    view.now=old.now;
-  }
-  if(cache.length>=4){const old=cache.splice(1,1)[0];old.shot.width=old.shot.height=0;}
-  cache.push(view);
-  const cw=canvas.width/nx,ch=canvas.height/ny;
-  for(const [x,y] of regions){
-    ctx.fillStyle='rgba(0,213,94,.39)';ctx.fillRect(x*cw+1,y*ch+1,cw-2,ch-2);
-    ctx.strokeStyle='#006843';ctx.lineWidth=3;
-    ctx.beginPath();ctx.moveTo(x*cw+8,y*ch+15);ctx.lineTo(x*cw+14,y*ch+21);ctx.lineTo(x*cw+26,y*ch+8);ctx.stroke();
-  }
-  return true;
+  shot.width=source.width;shot.height=source.height;
+  shot.getContext('2d',{willReadFrequently:true}).drawImage(source,0,0);
+  if(cache.length>=3)cache.splice(1,1)[0].shot.width=0;
+  cache.push({shot,im,now});
+}
+
+function direction(mask){
+  const areas=Array(9).fill(0);
+  for(let i=0;i<N;i++)if(!mask[i])areas[Math.floor(i/(NX*NY/3))*3+Math.floor(i%NX*3/NX)]++;
+  const i=areas.indexOf(Math.max(...areas));
+  return ['oben links','oben','oben rechts','links','in der Mitte','rechts','unten links','unten','unten rechts'][i];
 }
 
 export function scanPage({number,previous=[],signal,practice=false,recognition=false}){
@@ -190,8 +114,11 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       bar=element('progress'),actions=element('div'),frame=element('div'),overlay=element('canvas');
     const guide=element('div'),map=element('canvas');
     guide.style.cssText='display:flex;align-items:center;gap:12px;min-height:70px';
-    map.width=cols*24;map.height=rows*24;
-    map.style.cssText='flex:none;width:44px;height:66px;background:#10273a;border-radius:4px';
+    map.width=NX;map.height=NY;
+    const tiny=map.getContext('2d'),mini=tiny.createImageData(NX,NY);
+    const shot=element('canvas'),source=shot.getContext('2d',{willReadFrequently:true});
+    const shown=overlay.getContext('2d');
+    map.style.cssText='flex:none;width:50px;height:71px;background:#10273a;border-radius:4px';
     map.setAttribute('aria-hidden','true');map.hidden=true;
     guide.append(map,hint);
     const top=element('div'),count=element('span'),note=element('small');
@@ -208,7 +135,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     video.style.cssText=photo.style.cssText=dimensions;
     overlay.style.cssText=dimensions+';position:absolute;inset:0;pointer-events:none;z-index:4;opacity:1;visibility:visible;transform:translateZ(0)';
     overlay.setAttribute('aria-hidden','true');
-    bar.max=total;bar.value=0;bar.style.cssText='width:100%;height:9px;display:block;accent-color:#58e6b1';
+    bar.max=N;bar.value=0;bar.style.cssText='width:100%;height:9px;display:block;accent-color:#58e6b1';
     bar.setAttribute('aria-label','Scharf erfasste Bereiche');
     actions.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:8px';
     note.style.cssText='display:block;color:#ccdeea;font:14px/1.35 system-ui;margin-top:8px';
@@ -231,7 +158,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       mosaic?.release();mosaic=null;anchor=null;overlay.width=0;bar.value=0;count.textContent='';
     }
     function stop(){
-      serial++;dropDetails();clearTimeout(timer);clearTimeout(watch);
+      serial++;dropDetails();shot.width=0;clearTimeout(timer);clearTimeout(watch);
       if(track)track.onended=null;
       stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;
       mosaic?.release();mosaic=null;
@@ -290,7 +217,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       map.hidden=true;bar.style.display='block';photo.style.cssText=dimensions;frame.style.overflow='hidden';
       frame.replaceChildren(video,overlay);actions.replaceChildren(exit);
       hint.textContent='Die Kamera startet …';
-      note.textContent='Fahre langsam über die Schrift. Grün ist erfasst.';
+      note.textContent='Zeig zuerst das ganze Blatt auf einem dunklen Tisch.';
       const fail=()=>finish(null,'Kamera nicht verfügbar. Bitte nutze „Seite fotografieren“ oder wähle ein Bild.');
       try{
         watch=setTimeout(fail,15000);
@@ -299,9 +226,9 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         stream=media;track=media.getVideoTracks()[0];track.onended=fail;
         video.srcObject=media;await video.play();
         if(token!==serial)return;
-        let last=-1,started=0,misses=0,sourceWidth=0,sourceHeight=0;
+        let last=-1,started=0,lastPaint=0,sourceWidth=0,sourceHeight=0;
         let pause=null,complete=false;
-        const flashes=Array(total).fill(0);
+
         const finishScan=control('Fertig',()=>review(true),true);
         function tick(){
           if(token!==serial)return;
@@ -313,82 +240,81 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               const width=Math.round(w*scale),height=Math.round(h*scale);
               if(sourceWidth!==w||sourceHeight!==h){
                 sourceWidth=w;sourceHeight=h;
-                clear();pause=null;complete=false;map.hidden=true;flashes.fill(0);probe.width=width;probe.height=height;actions.replaceChildren(exit);
+                clear();pause=null;complete=false;map.hidden=true;
+                probe.width=overlay.width=width;probe.height=overlay.height=height;
+                const f=Math.min(1,2200/Math.max(w,h));
+                shot.width=Math.round(w*f);shot.height=Math.round(h*f);
+                actions.replaceChildren(exit);
               }
-              ctx.drawImage(video,0,0,width,height);
+              // Sample once. A live video behind a delayed transparent mask
+              // would slide out of register even with a perfect homography.
+              source.drawImage(video,0,0,shot.width,shot.height);
+              ctx.drawImage(shot,0,0,width,height);
               const pixels=ctx.getImageData(0,0,width,height),im=gray(pixels);
-              let result=inspect(pixels);
-              let text=result.hint||'Halt kurz still.';
-              if(!anchor&&!result.box){
-                const found=cacheDetails(video,im,overlay,details,now);
-                count.textContent=details.length?'Ausschnitt erfasst':'';
-                if(found){
-                  text='Geh langsam zurück, bis das Blatt ins Bild passt.';
-                  note.textContent='Grün ist vorgemerkt. Ich suche die Stelle auf dem Blatt.';
-                }else if(details.length){
-                  text='Zeig mir noch das ganze Blatt.';
-                }
+              const edges=borders(im);
+              let text='Zeig alle vier Ecken des Blatts.';
+              if(!anchor&&!edges.H){
+                cacheDetails(shot,im,details,now);
+                count.textContent='Blatt gesucht';
+                note.textContent='Lege das Blatt flach auf einen dunklen Tisch.';
               }
-              if(!anchor&&result.box){
-                anchor=result;started=now;misses=0;
-                mosaic=collect(photo,video,im,anchor.box,{continuous:true});
+              if(!anchor&&edges.H){
+                anchor=inspect(pixels);
+                if(!anchor.signature){
+                  anchor.signature=Array(192).fill(0);
+                  const [l,t]=edges.quad[0],[r,b]=edges.quad[2];
+                  for(let y=0;y<height;y++)for(let x=0;x<width;x++){
+                    const u=Math.floor((x-l)*12/(r-l)),v=Math.floor((y-t)*16/(b-t));
+                    if(u>=0&&u<12&&v>=0&&v<16)anchor.signature[u+12*v]+=Math.max(0,155-im.values[y*width+x]);
+                  }
+                }
+                started=now;mosaic=createPage(photo,im,edges.H);
                 actions.replaceChildren(control('Neu starten',start),exit);
               }
               if(anchor){
-                const state=mosaic.update(im,result.box);
-                // Place one cached near view at a time. Never use a saved
-                // camera pose for the current overlay.
-                if(details.length&&state.frames>=2){
+                const H=mosaic.merge(im,edges,shot);
+                if(H&&details.length&&mosaic.frames>=2){
                   const saved=details.shift();
-                  const placed=mosaic.update(saved.im,null,saved.shot);
-                  if(placed)for(const i of placed.improved)flashes[i]=now+550;
-                  saved.shot.width=saved.shot.height=0;
+                  mosaic.merge(saved.im,borders(saved.im),saved.shot,true);
+                  saved.shot.width=0;
                 }
-                used=mosaic.evidence().sources;
-                for(const i of state.improved||[])flashes[i]=now+470;
-                text=state.hint;
-                drawOverlay(overlay,im,anchor.box,state,flashes.map(t=>t>now));
-                drawMap(map,im,anchor.box,state);map.hidden=false;
-                bar.value=state.good.filter(Boolean).length;
-                count.textContent=bar.value+' von '+total+' erfasst';
-                if(state.complete&&!complete&&!details.length&&used>=2){
+                used=mosaic.sources;
+                paint(pixels,mini,mosaic.mask,H,edges);
+                tiny.putImageData(mini,0,0);map.hidden=false;
+                bar.value=mosaic.count;
+                count.textContent=Math.floor(100*mosaic.count/N)+' % gescannt';
+                if(mosaic.count===N&&!complete&&!details.length&&mosaic.frames>=3){
                   complete=true;
                   actions.replaceChildren(finishScan,exit);
                 }
-                if(complete){
-                  // Auto-finish only on a stable overview. A slow sweep must
-                  // stay live, even when the last visible tile turns green.
-                  const [l,t,r,b]=anchor.box;
-                  const corners=state.m&&[[l,t],[r,t],[l,b],[r,b]].map(([x,y])=>project(state.m,x,y));
-                  const full=state.resting&&result.box&&corners&&
-                    corners.every(([u,v])=>u>0&&v>0&&u<width&&v<height);
-                  // Measure against the beginning of the pause too, so very
-                  // slow cumulative movement cannot end a pass prematurely.
-                  if(!full)pause=null;
-                  else if(!pause||state.improved?.length||corners.some(([u,v],i)=>
-                    Math.hypot(u-pause.corners[i][0],v-pause.corners[i][1])>5)){
-                    pause={since:now,corners};
-                  }
-                  text=full?'Alles grün! Halte kurz still.':'Alles grün! Zeig das ganze Blatt oder tippe auf „Fertig“.';
+                if(!H){
+                  pause=null;
+                  text='Geh langsam zurück zum ganzen Blatt.';
+                  note.textContent='Die grünen Stellen bleiben gespeichert.';
+                }else if(complete){
+                  const p=corners(H);
+                  if(!edges.H)pause=null;
+                  else if(!pause||p.some(([x,y],i)=>Math.hypot(x-pause.p[i][0],y-pause.p[i][1])>4))
+                    pause={p,since:now};
+                  text=edges.H?'Alles grün! Halte kurz still.':'Alles grün! Tippe auf „Fertig“.';
                   note.textContent='Ich suche weiter nach schärferen Bildern.';
-                  if(full&&!details.length&&now-pause.since>=2750){review(true);return;}
+                  if(pause&&now-pause.since>=2750){review(true);return;}
                 }else{
-                  note.textContent='Grün ist erfasst. Zeig das gelbe Feld näher.';
-                  if(!state.m&&cacheDetails(video,im,overlay,details,now)){
-                    text='Geh langsam zurück zum ganzen Blatt.';
-                    note.textContent='Ich merke mir die grünen Stellen und suche sie auf dem Blatt.';
-                  }
-                  if(state.frames===1)text='Blatt gefunden. Kurz stillhalten.';
-                  if(state.frames===2&&bar.value===total)text='Ich prüfe die Schärfe.';
-                  misses=state.m?0:misses+1;
-                  if(misses>=7)text='Zeig wieder alle vier Ecken. Neues Blatt? Tippe auf „Neu starten“.';
+                  text=mosaic.frames<=2?'Blatt gefunden. Kurz stillhalten.':
+                    mosaic.count?'Zeig die Stelle '+direction(mosaic.mask)+' näher.':'Halte ruhig. Achte auf gutes Licht.';
+                  note.textContent='Grün ist erfasst. Zeig mir die gelben Stellen.';
                 }
-                if(!complete&&used>1&&now-started>6500&&actions.childElementCount===2)
+                if(!complete&&mosaic.frames>1&&now-started>6500&&actions.childElementCount===2)
                   actions.prepend(control('Bild prüfen',()=>review(false)));
               }
+              shown.putImageData(pixels,0,0);lastPaint=now;
               if(hint.textContent!==text)hint.textContent=text;
             }
-            timer=setTimeout(tick,140);
+            if(lastPaint&&performance.now()-lastPaint>650){
+              shown.clearRect(0,0,overlay.width,overlay.height);
+              lastPaint=0;pause=null;
+            }
+            timer=setTimeout(tick,35);
           }catch{fail();}
         }
         tick();
