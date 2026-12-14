@@ -122,3 +122,17 @@ test('changing pages after all cells went green retains the best page',()=>{
  for(let i=0;i<3;i++)assert.equal(next(shot({other:true})).m,undefined);
  assert.ok(out.toBuffer('image/png').equals(before));
 });
+test('a zoomed moving pass upgrades green regions on both ends of a sheet',()=>{
+ const {first,next}=start(softPage(1.45));
+ assert.ok(first.complete);
+ const upgraded=new Set();
+ function advance(frame){
+   const state=next(frame);
+   assert.ok(state.m,'lost page during a gradual sweep');
+   for(const i of state.improved||[])upgraded.add(i);
+   assert.equal(state.good.filter(Boolean).length,24);
+ }
+ for(let i=1;i<=12;i++)advance(shot({zoom:1+i*.03,ty:i*16}));
+ for(let i=8;i>=-10;i--)advance(shot({zoom:1.36,ty:i*24}));
+ assert.ok([...upgraded].some(i=>i<4)&&[...upgraded].some(i=>i>=20),JSON.stringify([...upgraded]));
+});
