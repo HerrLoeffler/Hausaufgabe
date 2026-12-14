@@ -6348,6 +6348,23 @@
       "user_test": "pending",
       "production": false,
       "rules_deployed": false
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/workspace.html?test=5E32JEXG",
+      "verified_commit": "2470a31740dd2068b46e60b7bae618ece4215df9",
+      "operator_commit": "8db4b0064bb1f626f33eb7611af2daf49310b789",
+      "version": "0d604cc733a49f91",
+      "release": "1797266648711000",
+      "previous_version": "53b66029d0ac8050",
+      "verified_files": 820,
+      "unchanged_files": 818,
+      "device_test": "not_performed",
+      "evidence": "staging/essay-camera/HANDOFF.md · public asset hashes and Chrome student entry verified. No new OCR requests."
     }
   ],
   "blockers": [
