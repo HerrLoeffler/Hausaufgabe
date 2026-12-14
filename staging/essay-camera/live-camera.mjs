@@ -30,15 +30,16 @@ export function inspect({data,width:w,height:h}) {
   if(pw<w*.31||ph<h*.53)return {hint:'Geh näher an das Blatt.'};
   if(pw/ph<.59||pw/ph>.84)return {hint:'Leg ein einzelnes Blatt hochkant hin.'};
   const box=[l,t,r,b],pad=Math.ceil(pw*.055);
-  if(l<pad||w-r<=pad||t<pad||h-b<=pad)return {hint:'Lass rund um das Blatt Platz.'};
+  if(Math.min(l,t,w-1-r,h-1-b)<3)return {hint:'Zeig auch den Rand.'};
   // Require continuous paper at the corners, table outside, and contrast across every edge.
   for(let side=0;side<4;side++){
     let misses=0;
     for(let j=0;j<=32;j++){
       const f=.055+j*.89/32;
       const at=d=>gray[Math.round(side<2?t+ph*f:side===2?t+d:b-d)*w+Math.round(side>=2?l+pw*f:side===0?l+d:r-d)];
+      const outside=-Math.min(pad,[t,w-1-r,h-1-b,l][side]);
       const inside=Math.max(at(pad),at(pad-3),at(pad+3));
-      if(inside<threshold||at(-pad)>threshold||inside-at(-pad)<26){
+      if(inside<threshold||at(outside)>threshold||inside-at(outside)<26){
         if(j===0||j===32||++misses>2)return {hint:'Halte das Gerät gerade. Lass die Ecken frei.'};
       }
     }
@@ -55,10 +56,10 @@ export function inspect({data,width:w,height:h}) {
     const a=Math.abs(4*v-gray[i-1]-gray[i+1]-gray[i-w]-gray[i+w]);
     if(a>14){edges++;energy+=a*a;}
   }
-  if(shadow>pw*ph*.16)return {hint:'Nimm die Hand weg und vermeide Schatten.'};
+  if(shadow>pw*ph*.36)return {hint:'Nimm die Hand weg und vermeide Schatten.'};
   if(ink<pw*ph*.001||edges<35)return {hint:'Ich sehe kaum Schrift. Prüfe Licht und Abstand.'};
   const score=Math.sqrt(energy/edges);
-  if(score<34)return {hint:'Halte still, bis die Schrift scharf ist.'};
+  if(score<16)return {hint:'Halt kurz still.'};
   return {box,score,signature};
 }
 
