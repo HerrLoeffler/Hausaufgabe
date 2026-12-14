@@ -37,7 +37,8 @@ async function inspectOskar({db,uid,labDir,env=process.env}){
      !row.overReservation?'already_recorded':'reconcile');
    }
    if(v.state.pending||v.allowance.reserved)return report('reconcile');
-   if(v.state.rev!==0||v.state.oskar?.last)return report('review_history');
+   if(v.state.rev!==0||v.state.oskar?.last||v.state.discovery||v.state.lastRead||v.state.sources?.length||
+      v.allowance.starts||v.allowance.spent)return report('review_history');
    const b=v.allowance;
    if(!b.enabled)return report('lab_configuration');
    let plan;

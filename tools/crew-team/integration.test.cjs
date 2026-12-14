@@ -270,6 +270,7 @@ releaseTest('read-only operator check reuses the active budget and distinguishes
   return x.db.runTransaction(tx=>fn({get:tx.get}));
  }};
  const check=()=>inspectOskar({db,uid:actor,labDir});
+ x.rows.set(x.c,{...x.account,spent:0,starts:0});
  const before=structuredClone(x.rows);
  assert.deepEqual(await check(),{result:'checks_passed',reservedByCheck:0,run:false});
  assert.deepEqual(x.rows,before);
@@ -289,8 +290,9 @@ releaseTest('operator check separates technical setup, spent allowance, period l
  const check=async patch=>(await inspectOskar({db,uid:actor,labDir,...patch})).result;
  assert.equal(await check({db:{}}),'wrong_project');
  assert.equal(await check({env:{GCLOUD_PROJECT:stage}}),'configuration');
+ x.rows.set(x.c,{...x.account,spent:0,starts:0});
  assert.equal(await check(),'period_limit');
- x.rows.set(x.c,{...x.account,spent:310000});
+ x.rows.set(x.c,{...x.account,limit:310000,spent:0,starts:0});
  assert.equal(await check(),'lab_limit');
  x.rows.set(x.c,{...x.account,reserved:100});
  assert.equal(await check(),'reconcile');
@@ -309,4 +311,58 @@ integration('switching Oskar to Astra cannot give the signed Sol trial a second 
  await assert.rejects(x.run(),/OPERATION_ID_CONFLICT/);
  assert.deepEqual(x.rows,before);
  assert.deepEqual(x.starts(),{calls:0,other:0});
+});
+const workspaceTest=process.env.CREW_WORKSPACE&&process.env.CREW_RELEASE_LAB&&root?test:test.skip;
+workspaceTest('linked GradeCrew administration uses the assembled service, a single synthetic call and the verified receipt',async t=>{
+ const {JSDOM}=require('jsdom'),{webcrypto,createHash}=require('node:crypto');
+ const {inspectOskar}=require('./inspect-oskar.cjs');
+ const {handle,binding}=require(labDir+'/tools/remy-mehrfeld30/training/studio-service.cjs');
+ const G=require(labDir+'/tools/remy-mehrfeld30/training/studio-core.cjs');
+ const folder=process.env.CREW_WORKSPACE;
+ const manifest=JSON.parse(fs.readFileSync(folder+'/workspace-release.json','utf8'));
+ const source=fs.readFileSync(folder+'/hosting/lab-entry.mjs','utf8');
+ assert.equal(createHash('sha256').update(source).digest('hex'),manifest.changes['/lab-entry.mjs'].raw);
+ assert.equal(manifest.binding,binding);assert.equal(manifest.model,'gpt-6.3-astra');
+ const x=oskarBudget(t);
+ const db={...x.db,projectId:stage};
+ assert.equal(manifest.scope,x.spec.scope);
+ const inspect=async()=>(await inspectOskar({db,uid:actor,labDir})).result;
+ assert.equal(await inspect(),'review_history');
+ x.rows.set(x.c,{...x.account,starts:0,spent:0,maxStarts:1});
+ assert.equal(await inspect(),'checks_passed');
+ const {window:w}=new JSDOM('<button id="adminTopBtn"></button><div id="adminView"><div id="adminPanelOverview"></div></div><div id="host"></div>',
+   {url:'https://gradecrew-staging-2026.web.app/workspace.html'});
+ const d=w.document;Object.defineProperty(w,'crypto',{value:webcrypto});
+ const requests=[],calls=[];
+ const teamClient={responses:{create:async(body,opts)=>{
+  calls.push(body);assert.deepEqual(body,x.spec.body);assert.equal(opts.maxRetries,0);
+  return answer(true,{ideas:G.discovery.examples().plans.map(({note,...p})=>p),neu:'Tonspuren auf einer Zeitleiste anordnen.'});
+ }}};
+ const connect=async uid=>async msg=>{
+  requests.push(msg.op);
+  return handle({db,uid,data:{...msg,action:'trainingStudio'},teamClient,transport:()=>{throw Error('wrong path')}});
+ };
+ // Replace only the Firebase transport in a private module copy. No external imports.
+ const local=source.replace(/async function oskarConnect\(uid\) \{[\s\S]*?\n\}/,'const oskarConnect=connect;');
+ assert.doesNotMatch(local,/import\(/);
+ const install=new Function('connect',local.replace('export function installLabEntry','function installLabEntry')+'\nreturn installLabEntry;')(connect);
+ const ui=install({document:d,host:d.getElementById('host'),getScope:()=>({uid:actor,epoch:1}),canLeave:()=>true,navigate(){}});
+ t.after(()=>{ui.destroy();w.close()});
+ const el=()=>d.querySelector('#oskarWorkspace');
+ const find=name=>[...el().querySelectorAll('button')].find(b=>b.textContent===name);
+ const idle=async()=>{for(let i=0;i<100&&el()?.getAttribute('aria-busy')==='true';i++)await new Promise(r=>setTimeout(r,5))};
+ await idle();assert.deepEqual(requests,['access','state']);assert.equal(calls.length,0);
+ const start=find('10 Ideen mit KI erstellen');assert.ok(start,el().textContent);
+ start.click();start.click();await idle();
+ assert.equal(calls.length,1,el().textContent);
+ assert.equal(requests.filter(op=>op==='generateTen').length,1);
+ assert.equal(x.operations().length,1);
+ assert.match(el().textContent,/10 von 10/);
+ assert.match(el().textContent,/gpt-6\.3-astra/);
+ assert.match(el().textContent,/Oskar mit zusätzlichem KI-Agenten/);
+ assert.ok(el().textContent.includes(manifest.scope.slice(0,12)));
+ assert.equal(find('10 Ideen mit KI erstellen'),undefined);
+ find('Stand prüfen').click();await idle();
+ assert.equal(calls.length,1);assert.equal(await inspect(),'already_recorded');
+ assert.doesNotMatch(el().textContent,/resp_test|interne Prüfung/);
 });
