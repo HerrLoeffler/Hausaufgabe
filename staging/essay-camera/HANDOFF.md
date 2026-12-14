@@ -146,3 +146,11 @@ Manueller Abschluss, Wiederaufnahme aus der Vorschau, gemessene Bildzähler, Liv
 
 ## GC-PEDAGOGY-KB-01 · Hosting-Abgleich
 Kandidat d9365eb3 mit CI 49410546711/49410546670. Vorbereitungsprüfung stoppte vor dem Klonen wegen parallel erstellter Version 382a1bb002237539. Kein Kamera-Release auf dieser alten Basis. Neue bestätigte Grundlage 382a1bb002237539, Release 1797287928201000. Deren Labor-Dateien unverändert erhalten. Ausschließlich Basispin und Übergabe aktualisiert, unveränderte zwei geprüfte Kameramodule. Kein Modellaufruf.
+
+## GC-PEDAGOGY-KB-01 · Dauerscan auf Staging veröffentlicht
+14.12.2026 · PR470 Commit 09f7b8f1c702da37eba4be6ea0eb857097665c91, CI 49410947313 und 49410946953 erfolgreich. Hosting gradecrew-staging-2026 Version b7c87155a49f2cec, Release 1797288035186000. Vorher 382a1bb002237539, Release 1797287928201000. Konfiguration und 858 der 860 Dateien erhalten, einschließlich der parallel gelieferten Labormodule. Vollständige Karte efa6bc5f1bc1c3bca0b634c106add22226b0be3b416ef32e24d0cc23c9703edf und beide öffentlichen Hashes bestätigt.
+- /scan/essay-camera.mjs db22742b2c92553feb23f7eca6041fc7131f5f0387c4f923887f5decabed2dc7
+- /scan/sheet-plane.mjs 0885c8916d3545bec19d4955dbf68cb2cbedf3651f8b15dfa9a403186192db3d
+
+Lokale Zielkarte artifacts/staging-parity-20261209/lab-operation-20261214/camera-b7c87155a49f2cec/hosting. Cloud Shell .gc-mosaic-09f7b8f1c7. Bei Rücknahme nach erneuter Prüfung der aktuellen Version nur die beiden Module aus 382a1bb002237539 wiederherstellen. Kein Eingriff in Production, Rollen, KI, Versuche oder Budgets.
+Gerätetest offen. In PYACYUHX nach Neuladen außerhalb einer Aufnahme ein flach liegendes erfundenes Blatt im Hochformat auf dunkler Fläche zeigen. Auf LIVE-Zähler und orange Kontur achten, langsam näher herangehen, bei 100 Prozent weiter beobachten und erst per Fertig zur Vorschau wechseln. Weiter scannen mit gleichem Bildformat muss Fortschritt behalten. Bei Zuordnungsverlust keine Freigabe fremder Bildteile, Bildverfolgung bleibt aktiv. Kein fortlaufendes externes OCR. Abgleich der 27 Seiten sowie getrennte Wilma-Abnahme nach Abgabe weiterhin offen.
