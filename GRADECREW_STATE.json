@@ -1983,6 +1983,20 @@
   },
   "workstreams": [
     {
+      "id": "school-privacy-20261214",
+      "handoff": "workstreams/privacy-controls-integration-20261010.md",
+      "task_id": "GC-LAUNCH-CONTROLS-01-PRIVACY",
+      "branch": "feat/gc-school-privacy-20261214",
+      "stage": "branch_only",
+      "pull_request": 471,
+      "observed_head": "7d1b3131382f604ce7c17110e8eceaa06a76b54e",
+      "ci": "not_observed_for_code_sha",
+      "verification_scope": "local Node 24, 538 Functions and 103 assessment tests; separate manual-only scan overlay tested on two private source sets",
+      "staging": "not_deployed_this_candidate",
+      "user_test": "not_performed",
+      "next_action": "Inventory pre-existing test records and recipients with responsible school. No processing of real pupil work until clarified."
+    },
+    {
       "id": "launch-controls-20261010",
       "task_id": "GC-LAUNCH-CONTROLS-01",
       "branch": "docs/gc-launch-controls-integration-20261010",
