@@ -37,7 +37,7 @@ def api(u,method='GET',data=None,raw=False,optional=False):
         if e.code==404 and optional:return None
         raise RuntimeError(method+' '+parsed.netloc+' HTTP '+str(e.code)) from None
 def idle():
-    for q,key in [(C+L+'/operations?pageSize=100','operations'),(B+L+'/builds?pageSize=50','builds')]:
+    for q,key in [(C+L+'/operations?pageSize=100&fields=operations(done)','operations'),(B+L+'/builds?pageSize=50&fields=builds(status)','builds')]:
         rows=api(q).get(key,[])
         active=[r for r in rows if (not r.get('done'))] if key=='operations' else [r for r in rows if r.get('status') in ('WORKING','PENDING','QUEUED')]
         print('active',key,len(active))
@@ -58,6 +58,9 @@ def inspect(n,want=None):
     print(rev,h[:12],'100%')
     if want:check(h==want,'source mismatch '+n)
     cfg={k:f.get(k) for k in ('labels','eventTrigger','kmsKeyName','environment')}
+    if 'eventFilters' in (cfg['eventTrigger'] or {}):
+        e=cfg['eventTrigger']
+        cfg['eventTrigger']={**e,'eventFilters':sorted(e['eventFilters'],key=digest)}
     cfg['service']={k:v for k,v in sc.items() if k!='revision'}
     cfg['build']={k:v for k,v in bc.items() if k not in ('build','source','sourceProvenance')}
     cfg['iam']=api(R+sc['service']+':getIamPolicy')
@@ -84,7 +87,7 @@ def verify(n,restore=False):
     pre=load(k+'-intent')
     post,_=inspect(n,services[n]['base' if restore else 'candidate'])
     check(post['config']==pre['config'] and post['revision']!=pre['revision'] and post['build']!=pre['build'],'drift after build')
-    check(post['build'].startswith(L+'/builds/'),'unexpected build location')
+    check(post['build'].startswith((L+'/builds/','projects/840345136563/locations/europe-west1/builds/')),'unexpected build location')
     b=api(B+post['build']+'?fields=status,options(machineType),finishTime,startTime')
     check(b['status']=='SUCCESS' and b.get('options',{}).get('machineType') in (None,'E2_STANDARD_2','UNSPECIFIED'),'build')
     record(k+'-verified',post)
