@@ -37,7 +37,7 @@ def request(path,method='GET',data=None,query=None):
     except urllib.error.HTTPError as e:raise RuntimeError(method+' HTTP '+str(e.code)) from None
 def current(v,r):
     a=request(channel)['release']
-    check(qualified(a['version']['name'])==v and a['name']==r,'live release changed')
+    if qualified(a['version']['name'])!=v or a['name']!=r:raise RuntimeError('live changed: '+qualified(a['version']['name'])+' '+a['name'])
 def inventory(v,status):
     info=request(qualified(v))
     check(info['status']==status and qualified(info['name'])==v,'unexpected version state')
@@ -51,6 +51,11 @@ def inventory(v,status):
         if not d.get('nextPageToken'):return files
         q['pageToken']=d['nextPageToken']
     raise RuntimeError('excessive file pages')
+# Verified non-live preview channel releases on 14 Dec, immutable and disjoint.
+reviewed_previews={
+ ('34fabf8027e61fd2','2026-12-14T16:39:39.534306Z'),
+ ('571350bffde41983','2026-12-14T16:36:12.349016Z')
+}
 def guard(extra=None):
     current(base,release)
     q={'pageSize':100,'fields':'versions(name,status,createTime),nextPageToken'}
@@ -61,6 +66,8 @@ def guard(extra=None):
             v=qualified(row['name'])
             seen|=v==base
             if row['status']=='CREATED' or row['createTime']>'2026-12-14T15:43:55.104Z':
+                if row['status']=='FINALIZED' and (v.split('/')[-1],row['createTime']) in reviewed_previews:continue
+                print('version audit',v.split('/')[-1],row['status'],row['createTime'])
                 check(v==extra or (row['status']=='CREATED' and (v.split('/')[-1],row['createTime']) in
                     [('2174ec7a772de81b','2026-12-09T08:30:50.536953Z'),('a0bba909b6612d8d','2026-12-09T01:16:42.270942Z')]),'concurrent or unreviewed deployment')
         if not d.get('nextPageToken'):break
