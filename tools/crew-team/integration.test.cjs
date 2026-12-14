@@ -19,13 +19,14 @@ function enable(t,spec,edit){
  const old={...process.env};Object.assign(process.env,env);
  t.after(()=>{for(const key of Object.keys(env)){if(old[key]===undefined)delete process.env[key];else process.env[key]=old[key]}});
 }
-let dest;
+let dest,labDir;
 if(root){
  dest=fs.mkdtempSync(path.join(root,'integration-'))+'/build';
  assemble(process.env.CREW_LAB||root+'/lab3',process.env.CREW_WORKER||root+'/worker3',dest);
+ labDir=process.env.CREW_RELEASE_LAB||dest+'/oskar';
 }
 integration('Oskar uses manual studio admission, no blind judge reuse, stores one charged batch for the owner',async t=>{
- const lib=dest+'/oskar/tools/remy-mehrfeld30/training/';
+ const lib=labDir+'/tools/remy-mehrfeld30/training/';
  const {binding,handle}=require(lib+'studio-service.cjs');
  const G=require(lib+'studio-core.cjs'),{research}=require(lib+'research.cjs'),{empty}=require(lib+'evidence.cjs');
  const {db,rows,operations}=database(),c='taskLearningAdminLimits/'+actor+'/studio/allowance';
@@ -142,7 +143,7 @@ integration('Emmi keeps locked originals and source points after receiving a com
  assert.equal(app.operations().length,1);
 });
 function oskarBudget(t,edit){
- const lib=dest+'/oskar/tools/remy-mehrfeld30/training/';
+ const lib=labDir+'/tools/remy-mehrfeld30/training/';
  const {binding,handle}=require(lib+'studio-service.cjs');
  const G=require(lib+'studio-core.cjs'),{research}=require(lib+'research.cjs'),{empty}=require(lib+'evidence.cjs');
  const {db,rows,operations}=database(),c='taskLearningAdminLimits/'+actor+'/studio/allowance';
@@ -201,7 +202,7 @@ integration('the signed Oskar operation cannot be reissued after switching the U
  for(const [k,v] of Object.entries(params))clean.rows.set(k,v);
  for(const [k,v] of x.rows)if(k.startsWith('aiRouting/'))clean.rows.set(k,v);
  // A second clean lab view with the exact same, already settled central operation.
- const handle=require(dest+'/oskar/tools/remy-mehrfeld30/training/studio-service.cjs').handle;
+ const handle=require(labDir+'/tools/remy-mehrfeld30/training/studio-service.cjs').handle;
  const data={action:'trainingStudio',op:'generateTen',rev:0,brief:'',requestId:randomUUID(),confirm:true};
  await assert.rejects(handle({db:clean.db,uid:actor,data,teamClient:{}}),/ALREADY_CLAIMED/);
  assert.deepEqual(clean.rows.get(x.c),x.account);

@@ -84,9 +84,12 @@ function assemble(lab,worker,out){
   const old=require(path.join(lab,service)).binding;
   const before=read(path.join(worker,'index.js'));
   const normalized=replace(before,old,'OSKAR_BINDING');
-  if(current)check(old==='b137495612de894fa1fb69bf558a0e2f90b5c038f4be8ca560f2ea6cc0e2726d','Oskar version');
-  check(sha(normalized)===(current?'24e7b8f8fa0e34e4b83e0c1042c0543a2aaedb248732b9df6ae9f1a802b41d23':
-    'b0efd261c4729c9588d93d930666012c169673968ccc4c0a669bda24eacb6cbf'),'Remy handler');
+  const known=new Map([
+    ['b137495612de894fa1fb69bf558a0e2f90b5c038f4be8ca560f2ea6cc0e2726d','24e7b8f8fa0e34e4b83e0c1042c0543a2aaedb248732b9df6ae9f1a802b41d23'],
+    ['0e633d603693a870d502d70ca9cac0bf21e1e43a184fd15de5d7eea74f87c3d7','d4223b1db39a99e425614d17bc64eb88d5aa32c8d696b194ccffa1fdb9151383']
+  ]);
+  if(current)check(known.has(old),'Oskar version');
+  check(sha(normalized)===(current?known.get(old):'b0efd261c4729c9588d93d930666012c169673968ccc4c0a669bda24eacb6cbf'),'Remy handler');
   const manifest={project:'gradecrew-staging-2026',priorBinding:old,changed:{},before:{[service]:sha(src),'main.js':sha(main),'index.js':sha(before)}};
   fs.mkdirSync(out,{mode:0o700});
   function put(dir,name,body){
@@ -104,6 +107,17 @@ function assemble(lab,worker,out){
       check(!fs.existsSync(path.join(out,dir,f)),'preexisting file '+f);
       put(dir,f,fs.readFileSync(path.join(root,f)));
     }
+  }
+  if(current){
+    const html=path.join(path.dirname(service),'studio.html');
+    put('oskar',html,replace(read(path.join(lab,html)),"add(api,'p','',message);",`add(api,'p','',message);
+ if(v?.team?.mode==='team'){
+  const count=v.team.finished;
+  const note=v.team.delegated&&Number.isInteger(count)&&count>0?
+   'Oskars Team · '+count+(count===1?' bestätigte Teilantwort':' bestätigte Teilantworten'):
+   'Keine bestätigte Teilantwort. Der Entwurf zählt nicht als Teamleistung.';
+  add(api,'p','',note);
+ }`));
   }
   put('oskar',service,changeLab(src));
   manifest.binding=require(path.join(out,'oskar',service)).binding;
