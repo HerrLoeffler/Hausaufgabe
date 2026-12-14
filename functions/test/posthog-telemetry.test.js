@@ -12,6 +12,7 @@ const {
 } = require("../lib/posthog-telemetry");
 
 const stagingEnv = Object.freeze({
+  GRADECREW_DATA_MODE: "synthetic-lab",
   GCLOUD_PROJECT: "gradecrew-staging-2026",
   POSTHOG_PROJECT_TOKEN: "unit-test-project-token"
 });

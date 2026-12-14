@@ -1,4 +1,5 @@
 "use strict";
+const { syntheticLab } = require("./school-privacy");
 
 const crypto = require("node:crypto");
 const { HttpsError } = require("firebase-functions/v2/https");
@@ -77,6 +78,7 @@ async function consumeMetricQuota(uid, nowDate) {
 }
 
 async function writeCrewMetric(uid, raw = {}, options = {}) {
+  if (!syntheticLab()) return { recorded: false };
   const clean = cleanMetric(raw, { server: options.server === true });
   const db = getFirestore();
   const nowDate = new Date();

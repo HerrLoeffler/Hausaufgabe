@@ -15,7 +15,7 @@ function startFixture(previous = null) {
   const jobs = [], enqueued = [], loaded = [];
   const sourceRef = { get: async () => ({ exists: true, data: () => ({ ownerId: "teacher" }) }) };
   const db = { doc: () => sourceRef, collection: () => ({ doc: id => ({ id, get: async () => ({ data: () => previous || {} }) }) }) };
-  const context = vm.createContext({ ...require("../lib/creation-contract"), ...require("../lib/constants"), ...variants, HttpsError, createHash,
+  const context = vm.createContext({requireLab:()=>{},  ...require("../lib/creation-contract"), ...require("../lib/constants"), ...variants, HttpsError, createHash,
     getFirestore: () => db, randomUUID: () => "generated-request", Timestamp: { now: () => ({}) }, aiJobLock: () => ({}),
     sanitizeMaterials: () => [], requireAccountWrite: async () => {},
     loadVariantInput: async (_db, uid, id) => { loaded.push([uid, id]); return blueprint(); },
@@ -53,7 +53,7 @@ test("variant requests require an exact source and stable client ID before any p
 });
 
 const worker = source.slice(source.indexOf("exports.processAiTestJob ="), source.indexOf("\n// A killed worker"));
-async function workerFixture({ failImage = false, heldSource = false } = {}) {
+async function workerFixture({ failImage = false, heldSource = false, lab = true } = {}) {
   const old = { id: "q1", position: 1, type: "single", text: "Wie viel sind 10 Prozent von 100?", points: 2, options: [{ text: "10", correct: true }, { text: "20", correct: false }], imageDataUrl: "old-image", imageScene: "Ten apples", audioDataUrl: "old-audio", audioPresentation: "listening-only", audioAnswerMode: "audio-only" };
   const original = { title: "Mathe", subject: "Mathematik", grade: "7", ownerId: "teacher", published: true, rightsHold: heldSource, solutionAudioReleased: true };
   const input = variants.buildVariantInput(original, [old], new Map([["q1", { script: "Old heard question", solutionAudioDataUrl: "old-solution" }]]));
@@ -63,7 +63,7 @@ async function workerFixture({ failImage = false, heldSource = false } = {}) {
   const jobRef = { id: "0000000000", update: async update => { current = { ...current, ...update }; } };
   const quizRef = { update: async update => { quizUpdates.push(update); }, collection: name => ({ doc: id => ({ create: async value => { questions.set(id, value); }, set: async value => { privateAudio.set(id, value); } }) }) };
   const db = { collection: name => ({ doc: () => name === "aiJobs" ? jobRef : { get: async () => ({ exists: true, data: () => original }) } }), runTransaction: async callback => callback({ get: async () => ({ exists: true, data: () => current }), update: (_ref, update) => { current = { ...current, ...update }; } }) };
-  const context = vm.createContext({ ...require("../lib/constants"), ...variants, ...require("../lib/ai-job"), ...require("../lib/solution-audio"), ...require("../lib/audio-answers"), HttpsError, require: name => require(name.startsWith("./lib/") ? `../${name.slice(2)}` : name),
+  const context = vm.createContext({syntheticLab:()=>lab, SCHOOL_MESSAGE:require("../lib/school-privacy").SCHOOL_MESSAGE, ...require("../lib/constants"), ...variants, ...require("../lib/ai-job"), ...require("../lib/solution-audio"), ...require("../lib/audio-answers"), HttpsError, require: name => require(name.startsWith("./lib/") ? `../${name.slice(2)}` : name),
     exports: {}, OPENAI_API_KEY: "mock-secret-reference", onTaskDispatched: (_options, fn) => fn, getFirestore: () => db, Timestamp: { now: () => ({ synthetic: true }) },
     requireAiUser: async () => ({ profile: {} }),
     generateTestForUser: async () => ({ test: { title: "Neue Variante", questions: [generated] }, meta: {commonRules:{version:'common-quality-v1',generationId:'synthetic-rule-use'},commonRulesUsageStored:true} }),
@@ -104,4 +104,13 @@ test("a rights hold applied after enqueue prevents generation and private draft 
   const f = await workerFixture({ heldSource: true });
   assert.equal(f.current.status, "failed"); assert.equal(f.current.errorCode, "permission-denied");
   assert.equal(f.quizBases.length, 0); assert.equal(f.questions.size, 0); assert.deepEqual(f.calls, ["released"]);
+});
+
+test("school stops previously queued work without creating any drafts or copying input into diagnostics", async () => {
+  const f = await workerFixture({lab:false});
+  assert.equal(f.current.status, "failed");
+  assert.match(f.current.progressMessage, /Schulmodus/);
+  assert.equal(f.current.errorDetails, undefined);
+  assert.equal(f.quizBases.length,0);
+  assert.deepEqual(f.calls, ["released"]);
 });

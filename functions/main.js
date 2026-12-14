@@ -1,4 +1,5 @@
 "use strict";
+const { requireLab } = require("./lib/school-privacy");
 
 // Wrapper entrypoint: keep every existing Firebase export from index.js intact and
 // add focused assistant endpoints without modifying the large, proven generation module.
@@ -163,6 +164,7 @@ const syncQuestionAudioDrafts = onCall(telemetryOpts, async request => {
 });
 
 const generateQuestionSolutionAudio = onCall(assistantOpts, async request => {
+  requireLab();
   const quizId = cleanAudioQuizId(request.data?.quizId);
   const questionId = String(request.data?.questionId || "").trim();
   if (!/^[A-Z0-9_-]{2,80}$/i.test(questionId)) throw new HttpsError("invalid-argument", "Ungültige Aufgaben-ID.");
@@ -253,6 +255,7 @@ const cocoSupport = onCall({region:REGION,secrets:[OPENAI_API_KEY],timeoutSecond
   const db=getFirestore(); const ref=db.collection("cocoMemory").doc(uid);
   const data=request.data||{}; const op=data.operation||"read";
   if(data.accountId!==uid)throw new HttpsError("permission-denied","Das Konto wurde gewechselt.");
+  if (["remember", "preferences", "index_images"].includes(op)) requireLab();
   if(["read","clear","preferences","remember"].includes(op)) {
     try{return await memoryOperation(db,ref,data,()=>FieldValue.serverTimestamp(),tx=>requireAccountWrite(tx,db,uid));}
     catch(error){if(error.code==="memory-reset")throw new HttpsError("failed-precondition","Die Erinnerungen wurden zurückgesetzt. Öffne Erinnerungen neu oder lade die Seite neu.");throw new HttpsError("invalid-argument",op==="remember"?"Gespräch konnte nicht gespeichert werden.":"Cocos Gedächtnis ist gerade nicht erreichbar.");}
@@ -295,6 +298,7 @@ const cocoSupport = onCall({region:REGION,secrets:[OPENAI_API_KEY],timeoutSecond
 });
 
 const crewAssistant = onCall(assistantOpts, async request => {
+  requireLab();
   const { uid } = await requireAiUser(request);
   if(request.data?.accountId!==undefined&&request.data.accountId!==uid)throw new HttpsError("permission-denied","Das Konto wurde gewechselt.");
   let clean;
@@ -380,6 +384,7 @@ const crewAssistant = onCall(assistantOpts, async request => {
 });
 
 const reviseWholeTest = onCall({ ...assistantOpts, timeoutSeconds: 300, memory: "1GiB" }, async request => {
+  requireLab();
   const { uid } = await requireAiUser(request);
   let clean;
   try {

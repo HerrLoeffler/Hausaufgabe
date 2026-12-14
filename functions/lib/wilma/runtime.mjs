@@ -11,7 +11,7 @@ import {createDecisionService,decisionState} from './decision.mjs';
 import {reviewDetails,safeReviewDetails,safeRequestId} from './failure.mjs';
 const fail=(status,message,details)=>{throw new ReviewError(status,message,details);};
 const digest=value=>createHash('sha256').update(value).digest('hex');
-export function createTeacherWilmaRuntime({projectId,db,requireTeacher,requireAccountWrite,consumeQuota,provider,resultStore,now=Date.now,aiRequestCap=7,monthlyBudget=false,model=MODEL}) {
+export function createTeacherWilmaRuntime({projectId,schoolMode=true,db,requireTeacher,requireAccountWrite,consumeQuota,provider,resultStore,now=Date.now,aiRequestCap=7,monthlyBudget=false,model=MODEL}) {
  if(!['gradecrew-staging-2026','hausaufgabe-staging'].includes(projectId))throw Error('Wilma: Projekt nicht zugelassen.');
  const live=projectId==='hausaufgabe-staging',limitMicros=live?LIVE_MONTHLY_MICROS:20000000;
  if(!Number.isInteger(aiRequestCap)||aiRequestCap<1||aiRequestCap>100)throw Error('Wilma: Ungültiges Pilotbudget.');
@@ -20,6 +20,9 @@ export function createTeacherWilmaRuntime({projectId,db,requireTeacher,requireAc
   const data=request.data;
   if(!data||!['review','decision','learn','context'].includes(data.action)||Buffer.byteLength(JSON.stringify(data))>2500000)fail(400,'Ungültige Bewertungsanfrage.');
   if(data.retry!==undefined&&(data.action!=='review'||data.retry!==true||data.allowPaid===false||!Number.isSafeInteger(data.expectedFailureAt)||data.expectedFailureAt<=0))fail(400,'Ungültige Bewertungsanfrage.');
+  // The client must never turn review, retries or training back on.
+  if(schoolMode && data.action==='review')fail(409,'Im Schulmodus ist die KI-Vorkorrektur deaktiviert. Bitte selbst bewerten.');
+  if(schoolMode && data.action==='learn')return {learned:0};
   const privateDoc=(section,id)=>db.doc(`users/${uid}/aiRuntime/${section}/operations/${id}`);
   const checkedProfile=async tx=>{await requireAccountWrite(tx,db,uid);const snap=await tx.get(db.doc('users/'+uid));return snap.exists?snap.data():null;};
   const validSourceId=value=>typeof value==='string'&&/^[A-Za-z0-9_-]{1,100}$/.test(value)&&!['__proto__','constructor','prototype'].includes(value);
@@ -71,7 +74,7 @@ export function createTeacherWilmaRuntime({projectId,db,requireTeacher,requireAc
     getSubmission:async(quiz,sid)=>{const snap=await tx.get(db.doc(`quizzes/${quiz}/submissions/${sid}`));return snap.exists?snap.data():null;},
     getQuestions:async(quiz,sid)=>{const read=async path=>{const snap=await tx.get(db.doc(path));return snap.exists?snap.data():null;};const sub=await read(`quizzes/${quiz}/submissions/${sid}`);return questionsFor(quiz,sid,sub,read,async()=>{const snap=await tx.get(db.collection(`quizzes/${quiz}/questions`));return snap.docs.map(doc=>({id:doc.id,...doc.data()}));});},
     getOperation:async id=>{const snap=await tx.get(privateDoc('wilma-decisions',id));return snap.exists?snap.data():null;},
-    ...(monthlyBudget?{prepareFundus:async evidence=>{const ref=privateDoc('wilma-fundus',evidence.key);const old=(await tx.get(ref)).data();tx.set(ref,mergeEvidence(evidence,old));}}:{}),
+    ...(monthlyBudget&&!schoolMode?{prepareFundus:async evidence=>{const ref=privateDoc('wilma-fundus',evidence.key);const old=(await tx.get(ref)).data();tx.set(ref,mergeEvidence(evidence,old));}}:{}),
     writeSubmission:(quiz,sid,patch)=>tx.update(db.doc(`quizzes/${quiz}/submissions/${sid}`),patch),
     createOperation:(id,operation)=>tx.create(privateDoc('wilma-decisions',id),operation)
    }))});
