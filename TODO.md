@@ -702,6 +702,8 @@ Domainabhängigkeitgradecrew.de: keineNativeURLumstellungausunverifiziertemKaufh
 
 ## GC-EXTENDED-QUESTION-TYPES-01 — gemeinsamer Aufgabenfundus, 22.10.2026
 
+14.12.2026 · [Würfelbau im Modellstudio 2.1](workstreams/modellstudio-20261214.md) · GC-EXTENDED-QUESTION-TYPES-01, privat 13a058c8, branch_only. Drei Vorlagen mit 108 Varianten und Erklärfilm aus dem jeweiligen Bauplan. Lokale Funktionsprüfung bestanden. Ausstehend ist die Sicht- und Bedienprüfung auf realen Geräten.
+
 14.12.2026 · [Modellstudio mit manuell angestoßener KI-Weiterentwicklung](workstreams/modellstudio-20261214.md) lokal geprüft, branch_only. Sichtung auf Geräten und fachliche Abnahme offen.
 
 | Task | Auftrag | Gesicherter Umfang / Grenze | Nächster Schritt |

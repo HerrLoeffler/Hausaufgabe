@@ -64,3 +64,9 @@ Die freigegebene Startseite ist als öffentliches, lokal bewertetes Showcase auf
 ## Modellstudio · 14.12.2026
 
 [Lokaler Versuch](../../workstreams/modellstudio-20261214.md) zu VIS03/06/08/10/12/13 und EXP03/04. Bei Messaufgaben muss die gesuchte Last außerhalb des bedienbaren Bereichs liegen, wenn Übertragung geprüft wird. Leere oder unangetastete Hebelmodelle explizit mitprüfen. Bei Anteilsflächen jede gleich große Auswahl zulassen. In der Lehrkraftvorschau erprobt, ohne Freigabe für echte Leistungsnachweise.
+
+## Würfelbauten im Modellstudio · 14.12.2026
+
+[Lokale Prüffassung 2.1](../../workstreams/modellstudio-20261214.md) · GC-EXTENDED-QUESTION-TYPES-01. VIS08 und VIS12 sind Anknüpfungspunkte für Raster und Stapelhöhen. Räumliche Verdeckung braucht eine eigene Ansicht. Der Bauplan liefert Körper, Größen und erklärende Ansichten. Eine unabhängige Zählung der Nachbarflächen prüft den Rechenweg. Grundfläche auf der Platte und gemeinsame Kontaktflächen bei Anstrichaufgaben ausnehmen. Zahlen und Einheiten getrennt prüfen. Drehung, Kamerawahl und Bediengeschwindigkeit geben keine Punkte.
+
+Bei Aufgaben zum Zählen und Berechnen helfen Stapelhöhen in Worten als Alternative zur Grafik. Bei einer Prüfung ausschließlich zur räumlichen Vorstellung kann diese Hilfe das geprüfte Merkmal verändern. Hier erst nach der Prüfung im Lehrkraftlabor die Schichten oder Flächen einzeln zeigen. Keine freigegebene Schülerlaufzeit und kein Lernwirksamkeitsnachweis.
