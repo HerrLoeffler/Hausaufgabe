@@ -52,7 +52,7 @@ edit(svc,"if(discovery)req=D.ask(state,d);","if(discovery){try{req=journal.befor
 edit(svc,"  const row=M.entry(state,","  journal.after(d);\n  const row=M.entry(state,")
 edit(svc,"  let status='done'", """  const journal=await Oskar.open({tx,db,base:ref.path,binding,owner,G:GC,state,admin:validAdmin,at:now()});
   let status='done'""")
-edit(svc,'if(discovery)D.accept(state,d,parseStructuredResponse(response),receipt);','if(discovery)journal.accept(d,parseStructuredResponse(response),receipt);')
+edit(svc,'if(discovery)D.accept(state,d,parseStructuredResponse(response),receipt);','if(discovery)journal.accept(d,parseStructuredResponse(response),receipt,req);')
 edit(svc,"  delete state.pending;", "  if(discovery)journal.finish(d,status,receipt);\n  delete state.pending;")
 edit(svc,"return validAdmin?view(state,'admin',c,owner,uid)","return validAdmin?journal.enrich(view(state,'admin',c,owner,uid))")
 edit(svc,"record:JSON.stringify(discovery?state.discovery", "record:JSON.stringify(d.op==='investigate'?journal.enrich({state:{}}).state.oskar.studies[0]||null:discovery?state.discovery")
@@ -147,7 +147,7 @@ edit(index,'    }, {concurrency:plan.profiles.length',"""      if(trace)tracing.
 edit(index,'    const response = await generateTestForUser(uid, { ...job.input,',"""    const oskarContext=job.generationMode==='generated'&&!job.sourceQuizId?{}:null;
     const response = await generateTestForUser(uid, { ...job.input,""")
 edit(index,'}, progress, profile?.settings?.defaultDescription);','}, progress, profile?.settings?.defaultDescription,oskarContext);')
-edit(index,'    console.info("KI-Hintergrundauftrag fertig:"',"""    if(oskarContext?.selected)await require('./lib/oskar/remy.cjs').record(db,oskarContext.selected,jobId,questions,uid,quiz.code,readyPatch.qualityIssues);
+edit(index,'    console.info("KI-Hintergrundauftrag fertig:"',"""    if(oskarContext?.selected||oskarContext?.probe)await require('./lib/oskar/remy.cjs').record(db,oskarContext.selected,jobId,questions,uid,quiz.code,readyPatch.qualityIssues,oskarContext.probe);
     console.info("KI-Hintergrundauftrag fertig:" """ .rstrip())
 manifest={**pristine,'studio':SOURCE,'binding':binding,'workerCandidate':H(W.read_bytes()),'workerIndexBefore':beforeIndex,'changed':{str(f.relative_to(overlay)):H(f.read_bytes()) for f in sorted(overlay.rglob('*')) if f.is_file()}}
 assert len(manifest['changed'])==16

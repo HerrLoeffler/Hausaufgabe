@@ -351,3 +351,46 @@ test('Laborbeleg trennt verarbeitete Antworten, Fehlversuche und die Kennung vom
  assert.equal((await invoke('state')).oskar.activity.rejected,1);
  assert.equal(read(limits).starts,1);assert.equal(read(limits).reserved,0);
 });
+test('Doppelter Plan → Forschungsfrage → zwei Fächer → neuer Auftrag mit nachvollziehbarer Herkunft',async()=>{
+ process.env.GCLOUD_PROJECT='gradecrew-staging-2026';
+ const f=fixture(),{db,invoke,read,add,calls}=f,O=require('./evidence.cjs');
+ add(base+'/oskar/progress',{binding,ownerId:'a',body:JSON.stringify(O.empty())});
+ const q={subject:'Mathematik',grade:'7',topic:'Prozentrechnung',count:6,points:20,allowedTypes:['visual','text','single'],imageMode:'none',audioMode:'none'};
+ const recipe=require(root+'/original/lib/recipe-plan');
+ const ctx={plan:recipe.prepare(q)};
+ assert.equal(await Remy.load(db,'a',q,binding,{},ctx),null);
+ assert(ctx.probe);
+ const draft=require('./example.cjs')().questions;
+ draft[0].authoringRecipe={id:'dreisatz-direct'};
+ for(let i=0;i<2;i++)await Remy.record(db,null,'example-job',draft,'a','PRIVATE',[],ctx.probe);
+ const before=await invoke('state');
+ const focus=before.oskar.plan.beobachtung;
+ assert.deepEqual(focus,{serial:1,name:'Dreisatz',total:6,planned:6,detected:1});
+ assert(!read(base+'/oskar/progress').body.includes('Fahrrad'));
+ assert.equal(read(base+'/oskar/usage'),undefined);assert.equal(calls.length,0);
+ const pupil=await invoke('state',{},'t');assert(!pupil.oskar);
+ await invoke('refresh');
+ const study=await invoke('investigate',{confirm:true},'a',()=>({
+  tool:{first:{kind:'mix',lens:'Fehlersuche'},second:{kind:'witness',lens:'Gegenprobe'},mode:'Vorhersage festhalten'},
+  source:'WWC Algebra',hypothesis:'Eine falsche Wahl des Bezugswertes begründen lassen.',counter:'Der Rechenweg lässt sich erraten.',cause:'Der Plan wiederholte dieselbe Tabelle.',experiment:'Eine falsche Schlussfolgerung im Bericht verbessern.'}));
+ const body=JSON.parse(calls[0].input[1].content);
+ assert.deepEqual(body.beobachtung,focus);
+ assert(!JSON.stringify(body).includes('Fahrrad'));assert(!JSON.stringify(body).includes('PRIVATE'));
+ assert.deepEqual(study.oskar.studies[0].observation,focus);
+ const proof=study.oskar.studies[0].receipt.requestHash;
+ assert.equal(study.oskar.plan.beobachtung,null);
+ const prepared=await prepare(f,[1,9,0],d=>({...critique(d),tactic:'Fehler aufspüren',use:'Fehler im Rechenweg erkennen und korrigieren.'}));
+ assert.match(calls[1].input[1].content,/Bezugswertes/);
+ const card=prepared.oskar.cards.find(c=>c.type==='Methode');
+ await invoke('release',{key:card.key,confirm:true});
+ const second={...q,topic:'Prozentrechnung mit Rabatt'};
+ const next={plan:recipe.prepare(second)};
+ const selected=await Remy.load(db,'a',second,binding,{},next);
+ assert.equal(selected.studyHash,proof);
+ assert(!selected.guide.includes(proof));
+ Remy.capture(selected,{oskarPosition:2,questions:draft});
+ await Remy.record(db,selected,'new-example-job',draft,'a','PRIVATE2',[],next.probe);
+ const after=await invoke('state');assert.equal(after.oskar.usage.studyHash,proof);
+ assert.deepEqual(after.oskar.usage.positions,[2]);
+ assert.equal(after.oskar.plan.beobachtung,null,'Derselbe korrigierte Plan allein soll die Forschung nicht erneut auslösen.');
+});

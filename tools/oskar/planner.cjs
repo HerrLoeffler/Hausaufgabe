@@ -61,11 +61,16 @@ function choose(approved,input){
   if(!explicit&&score<0.44&&!general)continue;
   if(![use,limit,transfer].every(x=>typeof x==='string'&&x.length<=175&&!/[\r\n<>{}@]|https?:/i.test(x)))continue;
   const reason=explicit?'Denkhandlung im Auftrag erkannt':score>=0.44?'Lernziel und geprüfter Einsatz stimmen sprachlich überein':'Offene Prozentprobe mit unterschiedlichen Denkwegen';
-  options.push({score:score+(explicit?2:0),key:c.key,version:c.version,name:c.name,use,limit,transfer,idea:rules.map(r=>r[1]).join(" "),
+  options.push({score:score+(explicit?2:0),key:c.key,version:c.version,name:c.name,use,limit,transfer,studyHash:lessons[0].studyHash||null,idea:rules.map(r=>r[1]).join(" "),
    reason:reason+' · erprobt in '+[...new Set(relevant.map(r=>r.field))].join(', ')})
  }
  return options.sort((a,b)=>b.score-a.score||a.key.localeCompare(b.key))[0]||null
 }
-return {choose,intent,similarity,openSlots,types};
+function context(input,expanded){
+ const {eligible,goal}=intent(input);
+ if(!eligible||input.count<3||/übungsreihe|gleichartig|gleiches (muster|format)|wiederhol|trainier|festig|dreis[aä]tz/iu.test(goal))return null;
+ return {planned:expanded?input.count:0,excluded:Object.keys(tactics).filter(a=>tactics[a][0].test(goal))}
+}
+return {choose,intent,similarity,openSlots,types,context};
 }
 module.exports=oskarPlanner;

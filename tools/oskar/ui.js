@@ -59,6 +59,8 @@ function oskarBoard(main){
   const states={changed:'Die markierte Aufgabe wurde überarbeitet.',unmarked:'Keine passende Aufgabe markiert.',no_signal:'Die verlangte Denkhandlung war im Text nicht erkennbar.',review:'Die Fachprüfung hat einen Einwand.'};
   add(trace,'strong','',u.positions.length?'Aufgabe '+u.positions[0]+' enthält die erwarteten Merkmale.':states[u.status]||'Kein zuordenbarer Einsatz.');
   add(trace,'p','',u.reason||'Kein Auswahlgrund hinterlegt.');
+  const study=u.studyHash&&o.studies?.find(s=>s.receipt?.requestHash===u.studyHash);
+  if(study)add(trace,'p','','Forschungsfrage der Prüfserie · '+study.hypothesis+' ('+study.source+')');
   add(trace,'p','',u.count+' Hinweise · '+(u.retained||0)+' passende Textmerkmale · '+(u.withReceipt||0)+' davon mit Antwortkennung');
   if(u.provider)add(trace,'p','',u.provider.model+' · '+shortDate(u.at)+' · '+u.provider.input+' Eingabe- und '+u.provider.output+' Ausgabetokens im Erstellungsblock · '+u.provider.responseHash.slice(0,12));
   else add(trace,'p','','Kein Anbieternachweis für diesen Entwurf.');
@@ -67,7 +69,12 @@ function oskarBoard(main){
  const labNote=box(board,'osk-research');
  add(labNote,'h2','','Oskars Forschungsfrage');
  const recent=o?.recent.find(x=>x.reason);
- add(labNote,'p','',recent?'Was hat bei „'+recent.title+'“ zu „'+recent.reason+'“ geführt?':'Welche Denkwege fehlen noch?');
+ const focus=o?.plan?.beobachtung;
+ const explainFocus=f=>f.name+' · '+(f.planned?f.planned+' von '+f.total+' Plätzen im ursprünglichen Plan. ':'')+f.detected+' von '+f.total+' Aufgaben im fertigen Entwurf mit passenden Merkmalen.';
+ if(focus){
+  add(labNote,'strong','',explainFocus(focus));
+  add(labNote,'p','','Welcher andere Denkweg prüft dasselbe Lernziel? Die Häufung ist ein Prüfhinweis. Sie sagt allein nichts über die Qualität.');
+ }else add(labNote,'p','',recent?'Was hat bei „'+recent.title+'“ zu „'+recent.reason+'“ geführt?':'Welche Denkwege fehlen noch?');
  const row=box(labNote,'gc-row');
  const explore=action(row,'Ursache erforschen',async()=>{
   if(!confirm('Quellensignale abgleichen und eine Hypothese mit einem KI-Aufruf prüfen lassen?'))return;
@@ -78,6 +85,7 @@ function oskarBoard(main){
  btn(row,'Quellen ansehen',()=>oskarNav('Quellen'),'gc-link');
  for(const [i,s] of (o?.studies||[]).entries()){
   const b=details(labNote,s.hypothesis);if(!i)b.open=true;
+  if(s.observation)add(b,'p','','Auslöser · '+explainFocus(s.observation));
   for(const [k,v] of [['Vermutete Ursache',s.cause],['Gegenprobe',s.counter],['Nächster Versuch',s.experiment],['Anregung',s.signal]]){add(b,'strong','',k);add(b,'p','',v)}
   add(b,'p','',s.scope+' · '+s.limit);
   if(s.prototype)oskarPrototype(b,s.prototype);

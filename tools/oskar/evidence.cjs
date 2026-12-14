@@ -78,7 +78,7 @@ function decide(l,d){
   const unique=new Map();
   for(const r of l.rows)if(r.tactic===c.name&&good(r)&&r.lesson&&r.seq>(l.versions[c.key]?.after||0)){
    const {kind,field,lens,lesson}=r;
-   unique.set(kind+'/'+lens,{kind,field,lens,lesson})
+   unique.set(kind+'/'+lens,{kind,field,lens,lesson,studyHash:r.studyHash||null})
   }
   const examples=[...unique.values()];
   l.grants[c.key]={version:c.version,lesson:c.lesson,fields:c.fields,modes:c.modes,examples,proof:hash([c.key,c.version,c.lesson,c.examples,examples])};
@@ -101,6 +101,7 @@ function observe(G,l,state,d,at){
  const previous=l.rows.find(r=>r.id===deck.id);
  const row={id:skip?d.requestId:deck.id,at,kind:p.kind,label:G.creative.kinds[p.kind][0],field:G.discovery.fields[p.kind],title:p.title,
   tools:distinct(G.creative.sample(p,skip?13:deck.batch[0].i).student.steps.map(s=>s.type)),view:p.view,steps:p.steps,lens:p.lens||'Direkt',
+  studyHash:l.researchDeck?.id===deck.id?l.researchDeck.studyHash:null,
   n:skip?0:deck.batch.length,tactic:report?.tactic||null,blind:Boolean(report?.ok&&report.receipt?.requestHash&&report.matches.every(Boolean)),
   trial:!skip&&trialOf(state),teacher:!skip&&!!previous?.teacher,
   lesson:report?.ok?{use:report.use,limit:report.limit,transfer:report.transfer}:null};

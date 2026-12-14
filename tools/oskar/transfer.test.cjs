@@ -120,3 +120,12 @@ test('Unvollständige Modellantworten gehen ohne Oskar-Beleg an Remys Validierun
  R.capture(sel,{oskarPosition:1,questions:[q]});
  assert.deepEqual(R.receipt(sel,[q]).positions,[]);
 });
+test('Gleiche Denkhandlung auch fachübergreifend erkennbar. Format allein bleibt ohne Befund.',()=>{
+ const qs=Array.from({length:6},(_,i)=>({type:'text',text:'Finde den Beleg für die Aussage '+i+' im Bericht.'}));
+ const probe={planned:0,excluded:[]};
+ assert.deepEqual(R.repetition(qs,probe),{name:'Belege abgleichen',total:6,planned:0,detected:6});
+ assert.equal(R.repetition(qs,{...probe,excluded:['Belege abgleichen']}),null);
+ assert.equal(R.repetition(qs.map(x=>({...x,text:'Nur eine Geschichte.'})),probe),null);
+ assert.equal(R.repetition(qs.slice(0,2),probe),null);
+ assert.equal(R.repetition([...qs.slice(0,3),{},{},{}],probe),null)
+});

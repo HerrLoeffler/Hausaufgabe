@@ -9,6 +9,7 @@ const queries=[
  ['student usability interactive assessment accessibility','Bedienbarkeit interaktiver Aufgaben']
 ];
 function topic(l){
+ if(l.repeat==='Dreisatz')return 4;
  const r=l.rows.filter(r=>r.issue).at(-1);
  if(r&&/Bedienung|Unklar/.test(r.issue))return 5;
  if(r&&/witness|fair/.test(r.kind))return 2;

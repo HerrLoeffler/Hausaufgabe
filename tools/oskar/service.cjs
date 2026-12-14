@@ -47,6 +47,8 @@ async function open({tx,db,base,binding,owner,G,state,admin,at}){
  }
  function after(d){
   if(tracks.includes(d.op)){
+   // tryIdeas rotates the series id but keeps its parent deck and research request.
+   if(d.op==='tryIdeas'&&ledger.researchDeck&&ledger.researchDeck.id===d.id)ledger.researchDeck.id=state.discovery.id;
    O.observe(G,ledger,state,d,at);
    save()
   }
@@ -55,10 +57,15 @@ async function open({tx,db,base,binding,owner,G,state,admin,at}){
   if(Buffer.byteLength(JSON.stringify(ledger))>810000)throw Error('Zuerst Belege archivieren.');
   return R.research(G,state,ledger,d)
  }
- function accept(d,x,receipt){
-  if(d.op==='investigate')R.study(G,state,ledger,x,receipt,at);
+ function accept(d,x,receipt,req){
+  if(d.op==='investigate')R.study(G,state,ledger,x,receipt,at,JSON.parse(req.input[1].content).beobachtung||null);
   else{
    G.discovery.accept(state,d,d.op==='generateTen'?R.novel(G,state,ledger,x,d):x,receipt);
+   if(d.op==='generateTen'){
+    const study=ledger.studies?.[0],args=JSON.parse(req.input[1].content);
+    ledger.researchDeck=study?.receipt?.requestHash&&args.forschung?.hypothese===study.hypothesis
+     ?{id:state.discovery.id,studyHash:study.receipt.requestHash}:null
+   }
    if(d.op==='learnTen')O.observe(G,ledger,state,d,at)
   }
  }
@@ -69,6 +76,6 @@ async function open({tx,db,base,binding,owner,G,state,admin,at}){
   ledger.last={op:d.op,status,receipt,at};
   save()
  }
- return {enrich,local,after,before,accept,finish,lookup:{serial:ledger.serial,rows:ledger.rows.slice(-6).map(r=>({issue:r.issue||'',kind:r.kind})),studies:[]}}
+ return {enrich,local,after,before,accept,finish,lookup:{repeat:R.pending(ledger)?.name||null,serial:ledger.serial,rows:ledger.rows.slice(-6).map(r=>({issue:r.issue||'',kind:r.kind})),studies:[]}}
 }
 module.exports={open,manual,responseHash:O.responseHash};
