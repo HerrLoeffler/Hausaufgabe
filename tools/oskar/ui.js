@@ -25,10 +25,28 @@ function oskarConfirm(side,d){
  }else if(!v.trial)add(box1,'p','','Noch offen: Im Testzugang je einen vollständigen Fall pro Denkauftrag abgeben.');
  else action(box1,'Fachlich passend',()=>send('confirmFit',{id:d.id,confirm:true}),true);
 }
+function oskarUpdate(o){
+ const last=(o.recent||[]).slice(0,6),issue=last.find(x=>x.reason);
+ const live=(o.cards||[]).filter(x=>x.live&&!x.failed);
+ const next=issue?'Prüfe „'+issue.title+'“ mit einer neuen Variante auf „'+issue.reason+'“.':o.plan?.prüfen||o.plan?.route||'Eine erste Variante erproben.';
+ return ['Labor-Update · letzte '+last.length+' Prüfreihen',
+  ...last.map(x=>(x.reason?'Überarbeiten':x.ok?'Bestanden':'Offen')+' · '+x.title+(x.reason?' · '+x.reason:'')),
+  'Für Remy freigegeben · '+(live.map(x=>x.title).join(', ')||'Noch nichts'),
+  'Nächste Gegenprobe · '+next].join('\n')
+}
 function oskarBoard(main){
  const o=data.oskar,cards=o?.cards||[],board=box(main,'ds osk-board');
  const line=box(board,'gc-row gc-between');
  btn(line,'‹ Entdecken',()=>oskarNav('Entdecken'),'gc-link');
+ if(o){
+  const report=box(board,'osk-line');
+  add(report,'h2','','Was hat Oskar gelernt?');
+  const field=add(report,'textarea','', '');
+  field.readOnly=true;field.rows=6;field.style.width='100%';
+  field.setAttribute('aria-label','Labor-Update');
+  field.value=oskarUpdate(o);
+  btn(report,'Labor-Update markieren',()=>{field.focus();field.select()},'gc-choice')
+ }
  const numbers=box(board,'osk-numbers');
  for(const [name,value] of [['Prüfreihen',o?.total],['Bereit',cards.filter(c=>c.ready&&!c.live).length],['Für Remy',cards.filter(c=>c.live).length],['Zu prüfen',cards.filter(c=>c.failed).length]]){
   const n=box(numbers);add(n,'strong','',o?String(value):'–');add(n,'span','',name)
