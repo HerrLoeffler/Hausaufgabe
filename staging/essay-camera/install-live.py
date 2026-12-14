@@ -1,4 +1,4 @@
-"""Build the three-path Staging delta. Preserve unrelated teacher, PDF, and upload flows."""
+"""Build the four-path Staging delta. Preserve unrelated teacher, PDF, and upload flows."""
 from pathlib import Path
 import sys,hashlib
 source,out=map(Path,sys.argv[1:3])
@@ -73,7 +73,7 @@ swap('  return dispose;',"""  if(!teacher&&!paperTransfer&&host.classList.contai
   }
   return dispose;""")
 out.mkdir(parents=True,exist_ok=True)
-for path,data in [('scan-ui.mjs',ui),('page-mosaic.mjs',Path('page-mosaic.mjs').read_text()),('essay-camera.mjs',Path('live-camera.mjs').read_text())]:
+for path,data in [('scan-ui.mjs',ui),('sheet-plane.mjs',Path('sheet-plane.mjs').read_text()),('page-mosaic.mjs',Path('page-mosaic.mjs').read_text()),('essay-camera.mjs',Path('live-camera.mjs').read_text())]:
     (out/path).write_text(data)
     print(path,hashlib.sha256(data.encode()).hexdigest())
 
