@@ -24,6 +24,8 @@ function changeLab(s){
  edit('let req=null,amount=0;', 'let req=null,amount=0,teamPlan=null;');
  edit('    amount=reservationCost(req);',`    if(discovery)teamPlan=crew.labPlan(d.op,uid,req);
     amount=teamPlan?teamPlan.amount:reservationCost(req);`);
+ edit('    tx.update(cap,{reserved:amount,starts:c.starts+1});',`    if(teamPlan)await crew.admitLab(teamPlan,db,tx);
+    tx.update(cap,{reserved:amount,starts:c.starts+1});`);
  edit('instructions:JSON.stringify(req.input),requestHash:hash(JSON.stringify(req))',
     "instructions:teamPlan?'':JSON.stringify(req.input),requestHash:teamPlan?teamPlan.spec.scope:hash(JSON.stringify(req))");
  edit('return {req,ref,history','return {teamPlan,req,ref,history');

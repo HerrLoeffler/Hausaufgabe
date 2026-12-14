@@ -47,16 +47,38 @@ function costOf(spec,route,r){
       (u.input_tokens_details?.cache_write_tokens??0)!==0)return null;
   return priceUsage('openai',u,route.price);
 }
+function reservation({spec,operationId,profile,policy,amount},now){
+  return {operationId,fingerprint:spec.scope,policyId:policy.id,profileId:profile.id,
+    bucket:'evaluation',currency:policy.currency,amount,calls:1,budget:policy.budgets.evaluation,now};
+}
+function deadline({profile,route,policy},now){
+  return Math.min(now+profile.deadlineMs,route.expiresAt,route.price.expiresAt,policy.expiresAt);
+}
+// Firestore may run the callback more than once. Only the successful callback's return
+// value reaches perform(). No provider calls, even on a conflict, before the commit.
+const admitted=new WeakMap();
+async function admitLab(plan,db,tx){
+  if(!issued.has(plan)||plan.spec.role!=='oskar'||plan.spec.mode!=='team'||(db.projectId&&db.projectId!==stage))fail('CREW_UNQUALIFIED');
+  const started=Date.now(),until=deadline(plan,started);
+  if(until-started<100)fail('CREW_EXPIRED');
+  // Use the existing store and transaction, so neither limit can be consumed on its own.
+  const joint=createRoutingStore({collection:name=>db.collection(name),runTransaction:work=>work(tx)});
+  await joint.reserve(reservation(plan,started));
+  admitted.set(plan,{db,started,until});
+}
 async function perform(plan,{client,store,signal,db,onSettled}){
   if(!issued.has(plan))fail('CREW_UNQUALIFIED');
-  const {spec,operationId,profile,route,policy,amount}=plan;
+  const hold=admitted.get(plan);
+  if(hold&&(hold.db!==db||store))fail('CREW_UNQUALIFIED');
+  if(hold){admitted.delete(plan);issued.delete(plan)}
+  const {spec,operationId,profile,route,amount}=plan;
   const ledger=store||createRoutingStore(db);
-  const started=Date.now();
-  const expires=Math.min(route.expiresAt,route.price.expiresAt,policy.expiresAt);
-  const time=Math.min(profile.deadlineMs,expires-started);
-  if(time<100||signal?.aborted)fail('CREW_EXPIRED');
-  await ledger.reserve({operationId,fingerprint:spec.scope,policyId:policy.id,profileId:profile.id,
-    bucket:'evaluation',currency:policy.currency,amount,calls:1,budget:policy.budgets.evaluation,now:started});
+  const started=hold?.started??Date.now();
+  const time=(hold?.until??deadline(plan,started))-started;
+  if(!hold){
+    if(time<100||signal?.aborted)fail('CREW_EXPIRED');
+    await ledger.reserve(reservation(plan,started));
+  }
   const receipt={job:profile.job,scopeDigest:spec.scope,model:route.model,priceId:route.price.id,
     actualMicros:null,outcome:'unresolved',durationMs:0,team:{mode:spec.mode,spawns:0,finished:0,delegated:false}};
   const controller=new AbortController();
@@ -94,4 +116,4 @@ async function run(params){
   const plan=approve(params);
   return plan?perform(plan,params):null;
 }
-module.exports={approve,configured,perform,run};
+module.exports={approve,configured,admitLab,perform,run};

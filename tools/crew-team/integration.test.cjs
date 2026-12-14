@@ -10,8 +10,8 @@ const {build,stage}=require('./roles.cjs');
 const {assemble}=require('./assemble.cjs');
 const root=process.env.TMP_CREW;
 const integration=root?test:test.skip;
-function enable(t,spec){
- const p=fs.mkdtempSync(path.join(root,'trust-')),auth=policyFor(spec);
+function enable(t,spec,edit){
+ const p=fs.mkdtempSync(path.join(root,'trust-')),auth=policyFor(spec,edit);
  fs.writeFileSync(p+'/public.pem',auth.publicKey.export({format:'pem',type:'spki'}));
  fs.writeFileSync(p+'/contract.json',JSON.stringify(auth.envelope));
  const env={GCLOUD_PROJECT:stage,GC_CREW_TEAM:'synthetic-only',GC_CREW_ACTOR_HASH:digest(actor),GC_CREW_ROLES:'oskar,remy,emmi',
@@ -47,6 +47,11 @@ integration('Oskar uses manual studio admission, no blind judge reuse, stores on
  const a=await invoke(data);
  assert.equal(a.state?.discovery?.plans.length,10,JSON.stringify(a.error));
  assert.equal(a.state.oskar.last.receipt.team.delegated,true);
+ if('responseHash' in a.state.oskar.last.receipt){
+  assert.match(a.state.oskar.last.receipt.responseHash,/^[a-f0-9]{64}$/);
+  assert.equal(a.state.oskar.activity.identified,1);
+ }
+ assert.equal(JSON.stringify(a).includes('resp_test'),false);
  await invoke(data);assert.equal(calls,1);
  assert.equal(rows.get(c).starts,1);assert.equal(rows.get(c).spent,3600);assert.equal(rows.get(c).reserved,0);
  assert.equal(operations().length,1);
@@ -135,4 +140,84 @@ integration('Emmi keeps locked originals and source points after receiving a com
  assert.equal(team.test.questions.reduce((n,q)=>n+q.points,0),4);
  assert.equal(team.meta.model,'gpt-6.2-sol');
  assert.equal(app.operations().length,1);
+});
+function oskarBudget(t,edit){
+ const lib=dest+'/oskar/tools/remy-mehrfeld30/training/';
+ const {binding,handle}=require(lib+'studio-service.cjs');
+ const G=require(lib+'studio-core.cjs'),{research}=require(lib+'research.cjs'),{empty}=require(lib+'evidence.cjs');
+ const {db,rows,operations}=database(),c='taskLearningAdminLimits/'+actor+'/studio/allowance';
+ const account={owner:actor,purpose:'studio-manual-v1',state:'active',limit:500000,spent:7900,reserved:0,starts:2,maxStarts:3,until:new Date(Date.now()+300000).toISOString(),binding};
+ const data={action:'trainingStudio',op:'generateTen',rev:0,brief:'',requestId:randomUUID(),confirm:true};
+ rows.set('users/'+actor,{status:'active',role:'admin'});rows.set(c,structuredClone(account));
+ const req=research(G,G.memory.defaults(),empty(),data);
+ const spec=build({role:'oskar',op:data.op,project:stage},req);
+ enable(t,spec,edit);
+ let calls=0,other=0;
+ const client={responses:{create:async()=>{calls++;return answer(true,{ideas:G.discovery.examples().plans.map(({note,...p})=>p),neu:'Tonspuren auf einer Zeitleiste anordnen.'})}}};
+ const run=(patch={},api=client)=>handle({db,uid:actor,data:{...data,...patch},teamClient:api,transport:()=>{other++;throw Error('wrong path')}});
+ const starts=()=>({calls,other});
+ return {rows,operations,c,run,starts,account,db,spec};
+}
+integration('Oskar uses no local attempt when shared daily or monthly budget refuses',async t=>{
+ for(const field of ['dailyMicros','monthlyMicros','dailyCalls']){
+  const x=oskarBudget(t,(p,a)=>a.budgets.evaluation[field]=0);
+  await assert.rejects(x.run(),/BUDGET_EXHAUSTED/);
+  assert.deepEqual(x.rows.get(x.c),x.account);
+  assert.equal(x.operations().length,0);
+  assert.equal(x.rows.size,2);
+  assert.deepEqual(x.starts(),{calls:0,other:0});
+ }
+});
+integration('a changed Oskar brief cannot silently switch the approved team run to paid legacy',async t=>{
+ const x=oskarBudget(t);
+ await assert.rejects(x.run({brief:'Anderes Thema als im bestätigten synthetischen Test.'}),/CREW_SCOPE/);
+ assert.equal(x.rows.size,2);
+ assert.deepEqual(x.rows.get(x.c),x.account);
+ assert.deepEqual(x.starts(),{calls:0,other:0});
+});
+integration('repeated delivery, operator retry and rejected prechecks never open a second Oskar charge',async t=>{
+ const x=oskarBudget(t);
+ x.rows.set(x.c,{...x.account,reserved:1});
+ await assert.rejects(x.run());
+ assert.equal(x.operations().length,0);
+ x.rows.set(x.c,structuredClone(x.account));
+ const [first,again]=await Promise.all([x.run(),x.run()]);
+ assert.ok(first&&again);
+ assert.deepEqual(x.starts(),{calls:1,other:0});
+ assert.equal(x.operations().length,1);
+ const op=x.operations()[0];
+ assert.equal(x.rows.get(x.c).spent,7900+op.actualMicros);
+ assert.equal(x.rows.get(x.c).starts,3);
+ assert.equal(x.rows.get(op.dailyPath).heldMicros,op.actualMicros);
+ assert.equal(x.rows.get(op.monthlyPath).heldMicros,op.actualMicros);
+ assert.equal(x.rows.get(op.dailyPath).calls,1);
+ assert.equal(op.state,'settled');
+ assert.equal(x.rows.get(x.c).reserved,0);
+});
+integration('the signed Oskar operation cannot be reissued after switching the UI request id',async t=>{
+ const x=oskarBudget(t),params=Object.fromEntries(x.rows);
+ await x.run();
+ const clean=database();
+ for(const [k,v] of Object.entries(params))clean.rows.set(k,v);
+ for(const [k,v] of x.rows)if(k.startsWith('aiRouting/'))clean.rows.set(k,v);
+ // A second clean lab view with the exact same, already settled central operation.
+ const handle=require(dest+'/oskar/tools/remy-mehrfeld30/training/studio-service.cjs').handle;
+ const data={action:'trainingStudio',op:'generateTen',rev:0,brief:'',requestId:randomUUID(),confirm:true};
+ await assert.rejects(handle({db:clean.db,uid:actor,data,teamClient:{}}),/ALREADY_CLAIMED/);
+ assert.deepEqual(clean.rows.get(x.c),x.account);
+ assert.equal(clean.operations().length,1);
+ assert.equal([...clean.rows.keys()].some(k=>k.includes('/studio/board')),false);
+});
+integration('unconfirmed provider cost still locks the original claim with no retries',async t=>{
+ const x=oskarBudget(t);
+ let attempts=0;
+ const result=await x.run({},{responses:{create:async()=>{attempts++;throw Error('ambiguous')}}});
+ assert.match(result.error,/unklar/);await x.run();
+ assert.equal(attempts,1);
+ assert.equal(x.rows.get(x.c).reserved,300000);
+ assert.equal(x.operations().length,1);
+ assert.equal(x.operations()[0].costKnown,false);
+ assert.equal(x.rows.get(x.c).starts,3);
+ assert.equal(x.rows.get(x.c).spent,7900);
+ assert.deepEqual(x.starts(),{calls:0,other:0});
 });
