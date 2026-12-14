@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {borders,corners,solve,point,inverse,paint,NX,NY,N,tracker} from './sheet-plane.mjs';
-import {gray} from './page-mosaic.mjs';
+import {gray,quality} from './page-mosaic.mjs';
 import {createCanvas} from '@napi-rs/canvas';
 
 const width=384,height=512;
@@ -94,4 +94,83 @@ test('real lower left coverage changes only from a successfully located brighter
   assert.equal(m.mask[i],1);assert.ok(m.count>prev);
   assert.equal(m.owner[i],3);
   assert.equal(m.owner[0],2);
+});
+
+// Unique synthetic words, grey shadow and fine print. No user images.
+function passage(){
+  const sheet=createCanvas(1256,1776),g=sheet.getContext('2d');
+  g.fillStyle='#efe8d9';g.fillRect(0,0,sheet.width,sheet.height);
+  const words='Eine kleine Wolke schwamm durch den Garten und schaute staunend auf die bunten Farben der Welt unter ihr'.split(' ');
+  let seed=139;
+  const choose=()=>words[(seed=seed*16807%2147483647)%words.length];
+  g.fillStyle='#2d302f';
+  for(let i=0;i<34;i++){
+    if(i===4||i===14||i===22)continue;
+    g.font=i%7?'26px Arial':'bold 30px Arial';
+    g.fillText(Array.from({length:i%7?9:4},choose).join(' '),73,145+43*i);
+  }
+  return sheet;
+}
+const master=passage();
+function view(z=1,tx=0,ty=0,angle=0,blur=false,shade=false){
+  const shot=createCanvas(1536,2048),g=shot.getContext('2d');
+  g.fillStyle='#30373b';g.fillRect(0,0,1536,2048);
+  g.save();g.translate(768+tx,1024+ty);g.rotate(angle);g.scale(z,z);g.translate(-628,-888);
+  const m=g.getTransform();
+  if(blur)g.filter='blur(3px)';
+  g.drawImage(master,0,0);
+  g.restore();
+  if(shade){
+    const c=g.createLinearGradient(0,0,1200,1800);
+    c.addColorStop(.4,'rgba(24,22,18,.28)');c.addColorStop(.53,'rgba(24,22,18,.04)');
+    g.fillStyle=c;g.fillRect(0,0,1536,2048);
+  }
+  const p=createCanvas(width,height).getContext('2d');
+  p.drawImage(shot,0,0,width,height);
+  const im=gray(p.getImageData(0,0,width,height));
+  return {im,e:borders(im),shot,expected:(x,y)=>[(m.a*x*1256+m.c*y*1776+m.e)/4-.5,(m.b*x*1256+m.d*y*1776+m.f)/4-.5]};
+}
+function checkPosition(H,v,label){
+  assert.ok(H,'no registered sheet '+label);
+  let worst=0,n=0;
+  for(let y=.04;y<1;y+=.06)for(let x=.05;x<1;x+=.07){
+    const [u,w]=v.expected(x,y);
+    if(u<10||w<10||u>374||w>502)continue;
+    const [a,b]=point(H,x,y);
+    worst=Math.max(worst,Math.hypot(u-a,w-b));n++;
+  }
+  assert.ok(n>12&&worst<4,label+' error '+worst);
+}
+test('recover a tilted close-up without any visible corner after a tracking gap',()=>{
+  const base=view(1,0,0,-.021,true,true),locate=tracker(base.im,base.e.H);
+  for(const z of [1.73,2.12]){
+    const v=view(z,128,-275,.04,false,true);
+    assert.ok(!v.e.quad.some(Boolean));
+    checkPosition(locate(v.im,v.e),v,'zoom '+z);
+  }
+});
+test('keep the physical page aligned through continuous zoom and pan',()=>{
+  const base=view(1,0,0,0,false,true),locate=tracker(base.im,base.e.H);
+  let failures=[];
+  for(let i=1;i<=29;i++){
+    const v=view(1+Math.min(i,20)*.048,i*7,-i*14,i*.002,false,i%2===0);
+    const H=locate(v.im,v.e);
+    if(H)checkPosition(H,v,'moving frame '+i);else failures.push(i);
+  }
+  assert.deepEqual(failures,[]);
+});
+test('late sharp exposure replaces blurred text and stays sharp during another bad pass',()=>{
+  const base=view(1,0,0,0,true,true),photo=createCanvas(1,1);
+  const m=createPage(photo,base.im,base.e.H);
+  for(let i=0;i<5;i++)m.merge(base.im,base.e,base.shot);
+  const count=m.count;
+  const close=view(1.86,90,-130,.052,false,true);
+  checkPosition(m.merge(close.im,close.e,close.shot),close,'late');
+  assert.ok(m.count>count);
+  assert.ok(m.owner.filter(i=>i===6).length>300);
+  m.merge(base.im,base.e,base.shot);
+  m.release();
+  const g=photo.getContext('2d');
+  const q=quality(gray(g.getImageData(350,760,485,300)),[0,0,485,300]);
+  assert.ok(q.focused,'missing text '+q.detail);
 });
