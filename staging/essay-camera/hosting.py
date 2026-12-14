@@ -3,11 +3,10 @@ import base64,gzip,hashlib,json,pathlib,re,subprocess,sys,time,urllib.request,ur
 project='gradecrew-staging-2026'
 site='projects/'+project+'/sites/'+project
 channel=site+'/channels/live'
-base=site+'/versions/53b66029d0ac8050'
-release=channel+'/releases/1797266559544000'
+base=site+'/versions/da8235d1109ae73f'
+release=channel+'/releases/1797267655146000'
 api='https://firebasehosting.googleapis.com/v1beta1/'
-pinned={'/scan/scan-ui.mjs':'9c0e08170543b434b471a800b4a5e8b1667bf11033cab1d4ba66fe87771a1e33',
-        '/scan/essay-camera.mjs':'d3e693dfa9c686c8ead928cc7e65003ae924699eb31b6849d9cd05077fc892c8'}
+pinned={'/secure-student.js': '5c20df97a426ec9de09fdaac78cd8e4b151354f2106164a86b0e2ff335809e08', '/wilma/secure-student.js': '39dec1f04a1e8ca60b5e0aac2ef7f549c5a4511ba2f5ad2cb0f416c6af6f18a9', '/scan/essay-camera.mjs': '296c3dbe6230bb821e11b5a00f4cae1e710017bdf86717a6f60f98792435c573', '/scan/phone-entry.mjs': 'e88bb7eacb944ab1d7a626959282aeb5a631a3be1a947f5ebda9dd55ef25c7f2'}
 payload={} # packed by build script
 sha=lambda b:hashlib.sha256(b).hexdigest()
 digest=lambda x:sha(json.dumps(x,sort_keys=True,separators=(',',':')).encode())
@@ -65,7 +64,7 @@ def guard(extra=None):
         for row in d['versions']:
             v=qualified(row['name'])
             seen|=v==base
-            if row['status']=='CREATED' or row['createTime']>'2026-12-14T16:42:39.544Z':
+            if row['status']=='CREATED' or row['createTime']>'2026-12-14T17:00:55.146Z':
                 if row['status']=='FINALIZED' and (v.split('/')[-1],row['createTime']) in reviewed_previews:continue
                 print('version audit',v.split('/')[-1],row['status'],row['createTime'])
                 check(v==extra or (row['status']=='CREATED' and (v.split('/')[-1],row['createTime']) in
@@ -85,20 +84,20 @@ def run(mode):
     global token
     files={k:base64.b64decode(v,validate=True) for k,v in payload.items()}
     check({k:sha(gzip.decompress(b)) for k,b in files.items()}==pinned,'wrong build')
-    if mode=='offline':print('Two pinned modules verified');return
+    if mode=='offline':print('Four pinned files verified');return
     check(mode in ['check','prepare','release','verify'],'invalid mode')
     token=subprocess.check_output(['gcloud','auth','print-access-token'],text=True).strip()
-    folder=pathlib.Path.home()/'.gc-essay-2470a317'
+    folder=pathlib.Path.home()/'.gc-iphone-61a6'
     def record(name,value):
         with (folder/name).open('x') as out:json.dump(value,out)
     old=inventory(base,'FINALIZED')
-    check(len(old)==819 and digest(old)=='b35050a71b74feb6122eb225bacccf9be86b273daf5d274440ffaba00bcea9ba','base mismatch')
+    check(len(old)==832 and digest(old)=='80be6733285e114d0e8ff48962c91e9908263916012a82dfe5657fac49de0f90','base mismatch')
     target={**old,**{k:sha(b) for k,b in files.items()}}
-    check(len(target)==820 and sum(old.get(k)!=v for k,v in target.items())==2,'unexpected diff')
+    check(len(target)==833 and sum(old.get(k)!=v for k,v in target.items())==4,'unexpected diff')
     if mode in ['check','prepare']:
         guard()
-        public('/scan/scan-ui.mjs','0f71fea4b8e76f8dab36027ccb03a28cb97be53cd664deee837cec0780bb0e56')
-        print('Staging confirmed',base,819,'paths, configuration and source verified')
+        for path,h in {'/secure-student.js': '18cf9d2210559b3701337cf75005c2ab4a68d1205c25860cfce7015a4cdaada9', '/wilma/secure-student.js': '4513d9c0d00fde3693dbecb19bf63a6c6594b14c6f5a490d19e19c094c9286ed', '/scan/essay-camera.mjs': 'd3e693dfa9c686c8ead928cc7e65003ae924699eb31b6849d9cd05077fc892c8', '/scan/scan-ui.mjs': '9c0e08170543b434b471a800b4a5e8b1667bf11033cab1d4ba66fe87771a1e33'}.items():public(path,h)
+        print('Staging confirmed',base,832,'paths, configuration and source verified')
         if mode=='check':return
         folder.mkdir(mode=0o700)
         record('intent',{'project':project,'base':base,'release':release,'target':digest(target)})
@@ -126,11 +125,11 @@ def run(mode):
         request(v,'PATCH',{'status':'FINALIZED'},{'updateMask':'status'})
         check(inventory(v,'FINALIZED')==target,'final diff mismatch')
         guard(v);record('release-intent',v)
-        r=request(channel+'/releases','POST',{'message':'Essay live camera 2470a31740dd · two files'},{'versionName':v})
+        r=request(channel+'/releases','POST',{'message':'iPhone scan 61a6e88b · four files'},{'versionName':v})
         check(qualified(r['version']['name'])==v and r['name'].startswith(channel+'/releases/'),'release mismatch')
         record('released',r['name']);print('Released:',r['name'],v)
     r=json.loads((folder/'released').read_text())
     current(v,r);check(inventory(v,'FINALIZED')==target,'published files differ')
     for k,h in pinned.items():public(k,h)
-    current(v,r);print('Verified',r,v,'820 files, 818 preserved, both public hashes match')
+    current(v,r);print('Verified',r,v,'833 files, 829 preserved, four public hashes match')
 if __name__=='__main__':run(sys.argv[1] if len(sys.argv)>1 else 'check')
