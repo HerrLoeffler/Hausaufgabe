@@ -781,6 +781,14 @@
       "integrationTarget": "feature/gradecrew-app-integration",
       "state": "active",
       "handoff": "workstreams/auth-brand-alignment-20261026.md"
+    },
+    {
+      "id": "dashboard-design-exploration-20261209",
+      "title": "GC-DESIGN-05 · eingeloggter Hauptbildschirm: Quellen und20 Entwürfe",
+      "primaryBranch": "design/dashboard-exploration-20261209",
+      "integrationTarget": "main",
+      "state": "active",
+      "handoff": "workstreams/dashboard-exploration-20261209.md"
     }
   ]
 }
