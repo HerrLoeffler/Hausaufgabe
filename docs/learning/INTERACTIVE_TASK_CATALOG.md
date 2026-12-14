@@ -74,3 +74,7 @@ Bei Aufgaben zum Zählen und Berechnen helfen Stapelhöhen in Worten als Alterna
 ### Kreativauftrag · Entwurfsregeln aus dem lokalen Vergleich vom 14.12.2026
 
 Lernziel, Schüleransicht und Lösung getrennt halten. Für die Zweitprüfung nur die Aufgabe zeigen und eine eigene Antwort einfordern. Bei einer Abweichung die Ursache prüfen, bevor eine Fassung aufsteigt. Verschiedene Anordnungen desselben Materials einzeln als Bedienfälle ausweisen. Reine Umbenennungen belegen keinen Lerngewinn. Jede Änderung im Modellstudio-Editor muss die Bewertung und die öffentliche Darstellung erneut durchlaufen. Stand branch_only, Gegenproben mit simulierten Modellantworten.
+
+### Geometrie · Umbau und Transfer
+
+Bei einem zusätzlichen Würfel auf einem vorhandenen Stapel ersetzt die neue Oberseite eine bisher offene Fläche. Seitliche Kontakte verändern die Bilanz. Lernende können eine Behauptung anhand eines Gegenbeispiels prüfen und anschließend einen Ort mit minimalem oder maximalem Anstrich suchen. Alle gleichwertigen Orte anerkennen. Plan, Standort und Maße separat prüfen. Die beste bisherige Fassung behalten, wenn ein neuer Vorschlag nur Zahlen oder Titel verändert. Lokaler Versuch im Kreativauftrag, keine Freigabe.

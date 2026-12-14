@@ -702,6 +702,8 @@ Domainabhängigkeitgradecrew.de: keineNativeURLumstellungausunverifiziertemKaufh
 
 ## GC-EXTENDED-QUESTION-TYPES-01 — gemeinsamer Aufgabenfundus, 22.10.2026
 
+14.12.2026 · Würfelbau im Kreativauftrag, branch_only. Vor dem Verbindungsabbruch Teilcommit b816a73 und danach 28 lokale Tests am Arbeitsstand. Letzter Schreibversuch unbestätigt. Zuerst privaten Arbeitsbaum und Zugriff wieder prüfen, UI und Modellvergleich erneut verifizieren, Änderungen sichern, dann genau einen passenden Kandidaten mit dem bisherigen Betreiber koordinieren. Kein neuer Deploybeleg.
+
 14.12.2026 · Kreativauftrag im vorhandenen Aufgabenlabor, privater Kandidat d24108f, branch_only. Rollen, Editorübernahme, Vorschau und Rückfluss lokal geprüft. Unabhängige Prüfung und Empfang durch Betreiber, Staging, echte synthetische Modellserie und Geräteprüfung offen. Übergabe in workstreams/modellstudio-20261214.md.
 
 14.12.2026 · [Würfelbau im Modellstudio 2.1](workstreams/modellstudio-20261214.md) · GC-EXTENDED-QUESTION-TYPES-01, privat 13a058c8, branch_only. Drei Vorlagen mit 108 Varianten und Erklärfilm aus dem jeweiligen Bauplan. Lokale Funktionsprüfung und Bedienlauf in Chrome bei drei Breiten bestanden. Touchprüfung auf iPad und Smartphone sowie fachliche Abnahme offen.
