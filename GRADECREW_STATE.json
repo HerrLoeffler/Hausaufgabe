@@ -1983,6 +1983,28 @@
   },
   "workstreams": [
     {
+      "id": "gradecrewnew-20261214",
+      "task_id": "GC-DESIGN-05",
+      "branch": "design/gradecrewnew-20261214",
+      "observed_head": "a5128d5ebcabe57a8875c7150a05a94d67329433",
+      "stage": "branch_only",
+      "pull_request": 473,
+      "handoff": "workstreams/gradecrewnew-20261214.md",
+      "observed_at": "2026-12-14T18:48:18.112Z",
+      "scope": "Separate Testwebsite mit lokaler Demo und Staging-Zugang. Kein Bestandteil des Release Train.",
+      "isolated_preview": {
+        "project": "gradecrew-staging-2026",
+        "site": "gradecrewnew",
+        "source_version": "5b58d3998a9038f4",
+        "version": "79987fe7f762b4f6",
+        "release": "1797273959852000",
+        "verified_https_paths": 6,
+        "files": 853,
+        "preserved": 847
+      },
+      "next_action": "Anmeldung, synthetische Abgabe, Korrektur und Rückgabe auf Testkonto und physischen Geräten prüfen. Demo und Konto bleiben getrennt."
+    },
+    {
       "id": "launch-controls-20261010",
       "task_id": "GC-LAUNCH-CONTROLS-01",
       "branch": "docs/gc-launch-controls-integration-20261010",
