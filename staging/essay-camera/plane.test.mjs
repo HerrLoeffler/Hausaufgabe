@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {borders,corners,solve,point,inverse,paint,NX,NY,N,tracker} from './sheet-plane.mjs';
+import {borders,corners,solve,point,inverse,paint,outline,NX,NY,N,tracker} from './sheet-plane.mjs';
 import {gray,quality} from './page-mosaic.mjs';
 import {createCanvas} from '@napi-rs/canvas';
 
@@ -173,4 +173,34 @@ test('late sharp exposure replaces blurred text and stays sharp during another b
   const g=photo.getContext('2d');
   const q=quality(gray(g.getImageData(350,760,485,300)),[0,0,485,300]);
   assert.ok(q.focused,'missing text '+q.detail);
+});
+
+test('actual orange contour follows all four inclined edges even with floor under desk',()=>{
+  const q=[[70,62],[353,69],[353,450],[18,424]];
+  const im=fake(q);
+  im.values.fill(186,478*width);
+  const e=borders(im);
+  assert.ok(e.H);
+  const ctx=createCanvas(width,height).getContext('2d');
+  outline(ctx,e.H);
+  const pixels=ctx.getImageData(0,0,width,height).data;
+  for(let i=0;i<4;i++){
+    const [x,y]=q[i],[u,v]=q[(i+1)%4];
+    for(let j=1;j<10;j++){
+      const n=4*(Math.round(x+(u-x)*j/10)+width*Math.round(y+(v-y)*j/10));
+      assert.ok(pixels[n]>230&&pixels[n+1]>100&&pixels[n+1]<170&&pixels[n+3]>100);
+    }
+  }
+  assert.equal(pixels[(100*width+5)*4+3],0);
+  assert.equal(pixels[(250*width+200)*4+3],0);
+});
+test('a later, closer sighting improves already green lettering without control input',()=>{
+  const v=exposure(),m=createPage(createCanvas(1,1),v[0],v[1].H);
+  for(let i=0;i<4;i++)m.merge(...v);
+  assert.equal(m.count,N);
+  const before=m.improvements,near=exposure(1.55,-119,-980);
+  assert.ok(m.merge(...near));
+  assert.ok(m.improvements>before);
+  assert.ok(m.owner.filter(a=>a===5).length>20);
+  assert.equal(m.count,N);
 });
