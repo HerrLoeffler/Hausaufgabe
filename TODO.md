@@ -1,6 +1,6 @@
 # GradeCrew – gemeinsame To-do-Liste
 
-- [ ] **GC-PEDAGOGY-KB-01 · Aufsatz mit Kamera und Wilma**. Staging 47b3cc660952462b behebt fehlende Videoquelle, echte iPhone-Abnahme offen. Neuer Entwurf mit 19 Kriterien und 27 Punkten geprüft. Gesamtkette lokal mit simulierten KI-Antworten getestet. Gemeinsame Staging-Basis, Technikbudget, Aktivierung und echter Endtest stehen aus. [Übergabe](staging/essay-camera/HANDOFF.md).
+- [ ] **GC-PEDAGOGY-KB-01 · Aufsatz mit Kamera und Wilma**. Staging a5264d3d4bf19ac2, 24 Scanbereiche, grüner Fortschritt und KI-Start nach Bildbestätigung. 56 lokale Tests bestanden. Fiktive Druckschrift 180/180 Zeichen, Änderung mit 181 Zeichen erneut bestätigt. Offen sind echte Geräte, Handschriftenvergleich und Wilma nach Lehrkraftanmeldung und Abgabe (19 Kriterien, 27 Punkte). [Übergabe](staging/essay-camera/HANDOFF.md).
 
 - [x] **GC-PEDAGOGY-KB-01 · Automatische Wilma-Vorschläge Live und angenommen:** Quelle694/Hosting69a993a0, beide Origins215/215 Hashes,213 Dateien/Config und Tutorial ec7 erhalten; exakte CI40959952965 grün. Martin bestätigt Vorschläge ohne KI-Start; C1/2 per KI und D2/2 ohne API sind bestätigt gespeichert. Nur A/C haben Providerbelege: insgesamt2, konservativ2178MikroEUR, Reserve0. Neue Freitexte bleiben lehrerpflichtig. Weiterführende Qualitätstests und physische Geräteabnahme sind separat offen. [Beleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md).
 
