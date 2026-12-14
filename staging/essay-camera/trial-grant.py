@@ -34,7 +34,7 @@ private='_wilmaPilotPrivate/'
 grant=private+'essay-trial-'+Q
 known=get(grant)
 print('published',quiz.get('published'),'start',quiz.get('startMode'),'policy',ok,'grant',known.get('enabled'))
-print('rubric',rubric[:12],len(c),'criteria',q['points'],'points',q['scanMode'],'hash',h[:12])
+print('rubric',rubric[:12],len(c),'criteria',q['points'],'points',q['scanMode'],'hash',h)
 for prefix in ['scan-test-','essay-review-']:
     d=get(private+prefix+Q)
     print(prefix,d.get('started',0),'ceiling',d.get('maxMicros',0))
@@ -55,3 +55,53 @@ if mode=='enable':
     op.record('grant-verified',{'hash':h,'expiresAt':expiry})
     print('verified',h[:12],expiry)
 
+# Atomic operator path for the one known synthetic staging draft. No user login or credentials are provisioned.
+if mode=='publish-fixture':
+    check(not known and not policy and not quiz.get('published') and not quiz.get('ended'),'existing publication')
+    check(quiz.get('startMode')=='student' and quiz.get('solutionReleaseMode')=='exam_after_end' and quiz.get('totalPoints')==27 and not quiz.get('timeLimitMinutes'),'settings')
+    check(h.startswith('aa6eaec7f791') and h==sys.argv[3],'unreviewed source')
+    check(all(op.have(n+'-verified') for n in op.services),'service check')
+    op.validate()
+    now=int(time.time()*1000)
+    expiry=1797893999000
+    check(now<expiry,'expired')
+    db=base[:-1]
+    trans=api(db+':beginTransaction','POST',{'options':{'readWrite':{}}})['transaction']
+    import urllib.parse
+    arg='?transaction='+urllib.parse.quote(trans,safe='')
+    def read(path):return api(base+path+arg,optional=True)
+    metadata=read(root)
+    check(fields(metadata)==quiz and read(root+'/questions/'+qid)==doc,'draft changed')
+    uid=quiz['ownerId']
+    owner=fields(read('users/'+uid))
+    check(owner.get('role') in ('admin','teacher') and owner.get('status','active')=='active' and not read('accountDeletions/'+uid),'owner not active')
+    for prefix in ['scan-test-','essay-review-']:check(not read(private+prefix+Q),'previous trial')
+    for sub in ['submissions','attempts','questions']:
+        docs=api(base+root+'/'+sub+arg+'&pageSize=2')
+        check(not docs.get('nextPageToken') and docs.get('documents',[])==([doc] if sub=='questions' else []),'nonempty or changed draft')
+    def typed(v):
+        if v is None:return {'nullValue':None}
+        if isinstance(v,bool):return {'booleanValue':v}
+        if isinstance(v,int):return {'integerValue':str(v)}
+        if isinstance(v,str):return {'stringValue':v}
+        if isinstance(v,list):return {'arrayValue':{'values':[typed(i) for i in v]}}
+        return {'mapValue':{'fields':{k:typed(w) for k,w in v.items()}}}
+    def write(path,data,stamps=(),update=False):
+        result={'update':{'name':db.split('/v1/')[1]+'/'+path,'fields':typed(data)['mapValue']['fields']},
+          'currentDocument':{'updateTime':metadata['updateTime']} if update else {'exists':False}}
+        if stamps:result['updateTransforms']=[{'fieldPath':key,'setToServerValue':'REQUEST_TIME'} for key in stamps]
+        if update:result['updateMask']={'fieldPaths':list(data)}
+        return result
+    access={'ownerId':uid,'quizId':Q,'questionId':qid,'sourceHash':h,'enabled':True,'syntheticOnly':True,'expiresAt':expiry}
+    binding={'version':1,'quizId':Q,'ownerId':uid,'enabled':True,'revision':1,'bindings':[{'questionId':qid,'sourceHash':h}]}
+    patch={'published':True,'ended':False,'sessionState':'open','sessionRunId':None,'sessionStartedAt':None}
+    writes=[write(grant,access),write('scanPolicies/'+Q,binding,['updatedAt']),write(root,patch,['updatedAt','publishedAt'],True)]
+    op.record('fixture-intent',{'hash':h,'expiresAt':expiry})
+    receipt=api(db+':commit','POST',{'transaction':trans,'writes':writes})
+    check(len(receipt['writeResults'])==3,'transaction receipt')
+    result=get(root)
+    check(get(grant)==access and all(result.get(k)==v for k,v in patch.items()) and result.get('publishedAt'),'publication')
+    actual=get('scanPolicies/'+Q)
+    check(all(actual[k]==v for k,v in binding.items()) and get(root+'/questions/'+qid)==fields(doc),'binding')
+    op.record('fixture-verified',{'hash':h,'time':receipt['commitTime']})
+    print('published fixture',receipt['commitTime'],h[:12])
