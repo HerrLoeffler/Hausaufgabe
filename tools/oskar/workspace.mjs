@@ -38,6 +38,10 @@ function oskarBlock({state:s,allowance:a}) {
     return 'Es gibt bereits einen Laborstand. Der erste KI-Auftrag wird nicht wiederholt.';
   if (a?.enabled !== true || a.starts !== 0 || a.reserved !== 0 || a.spent !== 0 || !(a.maxStarts > 0))
     return 'Für dieses Konto ist kein erster KI-Start freigegeben.';
+  if (a.oskarRoute==='limit') return 'Das verfügbare KI-Budget reicht für diese Runde nicht aus.';
+  if (a.oskarRoute==='recorded') return 'Es gibt bereits einen KI-Auftrag. Bitte den bisherigen Stand prüfen.';
+  if (a.oskarRoute==='version') return 'Der gespeicherte Laborstand gehört zu einer anderen Version.';
+  if (a.oskarRoute!=='ready') return 'GPT-6.3 Astra ist für diesen Auftrag noch nicht eingerichtet. Es wurde keine Anfrage gestartet.';
   return '';
 }
 
@@ -170,10 +174,10 @@ function installOskar({document:doc,getScope}) {
         (last?.op!=='generateTen' || (last.status==='done' && last.receipt?.responseHash===d.receipt.responseHash));
       status.textContent=locked || last?.status==='rejected' ? blocked : deck
         ? d.plans.length+' von 10 KI-Ideen sind spielbar. '+(s.oskar.approved?.length||0)+' Methoden für Remy freigegeben.'
-        : blocked || 'Ein KI-Aufruf für zehn Ideen aus verschiedenen Fächern. Oskar verwendet dafür erfundene Aufgaben.';
+        : blocked || 'GPT-6.3 Astra ist eingerichtet. Ein KI-Aufruf für zehn Ideen aus verschiedenen Fächern. Oskar verwendet dafür erfundene Aufgaben.';
       if (!blocked) {
         if (win.localStorage.getItem(lock)) status.textContent='Erster Versuch vorgemerkt. Die Antwort ist noch ungeklärt. Kein neuer Start.';
-        else button(body,'10 Ideen mit KI erstellen',()=>write(data,'generateTen',{brief:'',confirm:true}),true);
+        else button(body,'10 Ideen mit KI erstellen',()=>write(data,'generateTen',{brief:'',confirm:true,oskarScope}),true);
       }
       const r=last?.receipt || (deck && d.receipt);
       if (r) {

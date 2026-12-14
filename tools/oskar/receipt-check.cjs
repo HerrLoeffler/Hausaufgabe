@@ -4,7 +4,8 @@
 const {createHash}=require('node:crypto');
 const path=require('node:path');
 const project='gradecrew-staging-2026';
-const expectedBinding='c1239df1f6810e28c4fa3554f08fc8410557256ec5b8244c13ca656713bbc6e8';
+const knownBindings=['c1239df1f6810e28c4fa3554f08fc8410557256ec5b8244c13ca656713bbc6e8',
+  'e55d2a3b87e8cf13725715039588abb4c9a97f6591c5ed24df0ede0b14edce40'];
 const expectedScope='b482fe90fe1345328d0c77c984cb5d9710e6a250d316cc1d3d67b7f4dd73f35a';
 const sha=s=>createHash('sha256').update(s).digest('hex');
 const absent=status=>({status,matched:false});
@@ -30,7 +31,7 @@ async function generationEvent(read,base,state,deck) {
   }
   return null;
 }
-async function checkReceipt({db,uid,labDir,providerId}) {
+async function checkReceipt({db,uid,labDir,providerId,releaseBinding}) {
   if (db?.projectId!==project || typeof uid!=='string' || !/^[a-zA-Z0-9_-]{1,128}$/.test(uid)) return absent('wrong_context');
   try {
     const tools=path.resolve(labDir,'tools'),lab=tools+'/remy-mehrfeld30/training/';
@@ -41,7 +42,7 @@ async function checkReceipt({db,uid,labDir,providerId}) {
     const op='generateTen';
     const req=research(G,G.memory.defaults(),empty(),{action:'trainingStudio',op,brief:'',rev:0,confirm:true});
     const spec=build({project,role:'oskar',op},req);
-    if(binding!==expectedBinding || spec.scope!==expectedScope) return absent('wrong_version');
+    if(!knownBindings.includes(binding) || (releaseBinding && releaseBinding!==binding) || spec.scope!==expectedScope) return absent('wrong_version');
     return await db.runTransaction(async tx=>{
       const read=async p=>(await tx.get(db.doc(p))).data();
       const base='taskLearningAdminCycles/'+uid+'/studio/board';

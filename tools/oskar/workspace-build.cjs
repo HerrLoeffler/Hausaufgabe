@@ -49,9 +49,7 @@ function build({STAGE,APP,BEFORE,WORKSPACE_HTML,RELEASE,RECEIPT},out){
   assert.ok(app.includes("import {installLabEntry} from './lab-entry.mjs'") && app.includes('labEntry=installLabEntry('));
   for (const id of ['adminPanelOverview','adminTopBtn','adminView','refreshAdminBtn']) assert.ok(workspace.includes('id="'+id+'"'));
   assert.equal(hash(check(m.hostingPath,BEFORE)),m.hostingBefore);
-  const source=workspaceSource(m.binding,m.trial.scope);
-  const joined=replace(entry,"button.addEventListener('click',open);refresh();return{element:button,refresh,destroy(){dead=true;",
-    "button.addEventListener('click',open);const oskar=installOskar({document,getScope});refresh();return{element:button,refresh(){refresh();oskar.refresh()},destroy(){oskar.destroy();dead=true;")+'\n'+source;
+  const joined=joinEntry(entry,m.binding,m.trial.scope);
   const pilot=read(RELEASE+'/hosting'+m.hostingPath);
   assert.equal(hash(pilot),m.hostingAfter);
   const files={'/lab-entry.mjs':Buffer.from(joined),[m.hostingPath]:pilot};
@@ -88,7 +86,7 @@ function attachToStaging(output,files) {
   for(const id of ['adminPanelOverview','adminTopBtn','adminView','studentView','refreshAdminBtn'])
     assert.ok(html.includes('id="'+id+'"'),'Reconcile admin panel: '+id);
   assert.doesNotMatch(app,/installLabEntry|oskar-admin\.mjs|installOskar/, 'Reconcile existing lab entry first');
-  const binding='c1239df1f6810e28c4fa3554f08fc8410557256ec5b8244c13ca656713bbc6e8';
+  const binding='e55d2a3b87e8cf13725715039588abb4c9a97f6591c5ed24df0ede0b14edce40';
   const scope='b482fe90fe1345328d0c77c984cb5d9710e6a250d316cc1d3d67b7f4dd73f35a';
   const moduleSource=workspaceSource(binding,scope)+'\nexport {installOskar};\n';
   const anchor='  $("adminTopBtn")?.classList.toggle("hidden", !loggedIn || !isAdmin());';
@@ -99,5 +97,10 @@ function attachToStaging(output,files) {
   fs.writeFileSync(appFile,result);
   files.push('oskar-admin.mjs');
 }
-module.exports={build,attachToStaging};
+function joinEntry(entry,binding,scope) {
+  const source=workspaceSource(binding,scope);
+  return replace(entry,"button.addEventListener('click',open);refresh();return{element:button,refresh,destroy(){dead=true;",
+    "button.addEventListener('click',open);const oskar=installOskar({document,getScope});refresh();return{element:button,refresh(){refresh();oskar.refresh()},destroy(){oskar.destroy();dead=true;")+'\n'+source;
+}
+module.exports={build,attachToStaging,joinEntry};
 if(require.main===module) console.log(JSON.stringify(build(process.env,process.argv[2])));

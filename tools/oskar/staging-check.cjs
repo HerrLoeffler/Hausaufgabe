@@ -16,8 +16,10 @@ const knownBefore={
   '/remy-labor/pilot.mjs':'ac0795b46058ce5403d5faa4a5c89a3a675888fed4a4598edf3269a72da3b7cd'
 };
 const services=['remyMehrfeld30Review','processAiTestJob'];
+const assetHash=(plan,name)=>plan.changes[name].raw;
 async function hosting(plan) {
-  const expectedFiles={...assets,'/app.js':plan.appSha256 || assets['/app.js']};
+  const expectedFiles={...assets,'/app.js':plan.appSha256 || assets['/app.js'],
+    '/lab-entry.mjs':assetHash(plan,'/lab-entry.mjs')};
   return Object.fromEntries(await Promise.all(Object.entries(expectedFiles).map(async ([name,expected])=>{
     try {
       const r=await fetch('https://'+project+'.web.app'+name,{method:'GET',cache:'no-store',
@@ -32,6 +34,7 @@ function auditBundle(dir){
   const read=name=>fs.readFileSync(path.join(dir,name));
   const file=read('composition.json');
   const verifiedPlans=[
+    '9f57a6735ec6325cba734e0aff14ff828959fad0d0e673bb6e86ad1dab089a71',
     'aa9722a2fef1b4019938a057300ec5d03ead2914fcb12e41a0d1d511a6d5a330',
     '0dba9fb8975c72d76aee40d558c1c6866370c8c5ed88820aefcf833a6f4eb5f5'
   ];
@@ -39,7 +42,7 @@ function auditBundle(dir){
   const plan=JSON.parse(file);
   if(plan.request!==request||plan.execute!==false||plan.budgetChange!==0) throw Error('request');
   for(const name of services) if(hash(read(name+'.private.zip'))!==plan.services[name].archive) throw Error('service');
-  for(const name of Object.keys(knownBefore)) if(hash(read('hosting'+name))!==assets[name]) throw Error('entry');
+  for(const name of Object.keys(knownBefore)) if(hash(read('hosting'+name))!==assetHash(plan,name)) throw Error('entry');
   return plan;
 }
 function serviceStatus(r,name,plan){
@@ -59,7 +62,7 @@ async function reconcile({dir,revisions={},account}){
   const result={request,execute:false,modelCalls:0};
   let plan;
   try { plan=auditBundle(dir); } catch {return {...result,status:'package_mismatch'};}
-  result.receipt=account?await checkReceipt(account):{status:'not_checked',matched:false};
+  result.receipt=account?await checkReceipt({...account,releaseBinding:plan.binding}):{status:'not_checked',matched:false};
   result.assets=await hosting(plan);
   result.services=Object.fromEntries(services.map(name=>[name,serviceStatus(revisions[name],name,plan)]));
   const ready=group=>Object.values(group).every(value=>value==='match');

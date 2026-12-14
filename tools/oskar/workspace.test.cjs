@@ -3,9 +3,9 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {webcrypto}=require('node:crypto'),{JSDOM}=require('jsdom');
-const {build}=require('./workspace-build.cjs');
+const {joinEntry}=require('./workspace-build.cjs');
 const {WORKSPACE_HTML,CREW,SERVICE,RELEASE}=process.env;
-const integration=WORKSPACE_HTML && CREW && SERVICE && RELEASE ? test : test.skip;
+const integration=WORKSPACE_HTML && CREW && SERVICE && RELEASE && process.env.COMPOSITION ? test : test.skip;
 const source=fs.readFileSync(path.join(__dirname,'workspace.mjs'),'utf8');
 test('Workspace has no page navigation, credential setup or example substitution',()=>{
   assert.doesNotMatch(source,/initializeApp|apiKey|location\.assign|\.examples\(|innerHTML|\.html['"]/);
@@ -18,12 +18,14 @@ function temp(t){
 }
 async function fixture(t,opts={}) {
   const root=temp(t);
-  const plan=build(process.env,root+'/app');
-  const receipt=JSON.parse(fs.readFileSync(process.env.RECEIPT||process.env.STAGE+'/receipt/after.json'));
+  const dir=process.env.COMPOSITION;
+  const plan=require('./staging-check.cjs').auditBundle(dir);
+  const receipt=JSON.parse(fs.readFileSync(process.env.CURRENT+'/hosting/after.json'));
   assert.equal(plan.unchanged,Object.keys(receipt.files).length-2);
   assert.equal(plan.base,receipt.name);
   assert.deepEqual(Object.keys(plan.changes),['/lab-entry.mjs','/remy-labor/pilot.mjs']);
-  const moduleSource=fs.readFileSync(root+'/app/hosting/lab-entry.mjs','utf8');
+  const moduleSource=fs.readFileSync(dir+'/hosting/lab-entry.mjs','utf8');
+  assert.equal(moduleSource,joinEntry(fs.readFileSync(process.env.APP+'/lab-entry.mjs','utf8'),plan.binding,plan.scope));
   const top=SERVICE+'/tools/',lib=top+'remy-mehrfeld30/training/';
   const {binding,handle}=require(lib+'studio-service.cjs');
   const {stage,build:request}=require(top+'crew-team/roles.cjs');
@@ -44,7 +46,7 @@ async function fixture(t,opts={}) {
   fs.writeFileSync(root+'/contract.json',JSON.stringify(policy.envelope));
   const env={GCLOUD_PROJECT:stage,GC_CREW_TEAM:'synthetic-only',GC_CREW_ACTOR_HASH:digest(actor),GC_CREW_ROLES:'oskar',
     GC_ROUTING_PUBLIC_KEY_FILE:root+'/public.pem',GC_CREW_POLICY_FILE:root+'/contract.json'};
-  const old={...process.env};Object.assign(process.env,env);
+  const old={...process.env};Object.assign(process.env,env,opts.env||{});
   t.after(()=>{for(const k of Object.keys(env)) {if(old[k]===undefined)delete process.env[k];else process.env[k]=old[k];}});
   const {db,rows,operations}=database(),c='taskLearningAdminLimits/'+actor+'/studio/allowance';
   rows.set('users/'+actor,{status:'active',role:'admin'});
@@ -61,7 +63,8 @@ async function fixture(t,opts={}) {
     if(opts.withoutId) delete out.id;
     return out;
   }}};
-  let invoke=msg=>handle({db,uid:actor,data:msg,teamClient,transport:()=>{throw Error('wrong route');}});
+  const fallback=[];
+  let invoke=msg=>handle({db,uid:actor,data:msg,teamClient,transport:()=>{fallback.push(true);throw Error('wrong route');}});
   const wire=[];
   if(opts.sdk) {
     // Execute the actual Firebase onCall handler and the original OpenAI client.
@@ -135,7 +138,7 @@ async function fixture(t,opts={}) {
   show();
   if (opts.site) await new Promise(r=>setTimeout(r,5)); else await wait();
   const start=()=>find('10 Ideen mit KI erstellen');
-  return {rootEl,start,el,w,find,calls,sent,imports,spec,messages,wire,db,actor,port:()=>connected,plan,operations,wait,rows,c,doc,
+  return {rootEl,start,el,w,find,calls,sent,imports,spec,messages,wire,db,actor,invoke,fallback,port:()=>connected,plan,operations,wait,rows,c,doc,
     switch:()=>{scope=null;auth.currentUser=null;entry.refresh();},
     reload:async()=>{entry.destroy();entry=install(args);await wait();}};
 }
@@ -380,4 +383,47 @@ acceptance('One read-only reconciliation ties hosting and the two service archiv
   assert.deepEqual(x.rows,saved);
   assert.equal((await reconcile({dir:temp(t),revisions,account})).status,'package_mismatch');
   assert.equal(queries.length,plan.appSha256?20:16);
+});
+integration('An inactive, mismatched or invalid Astra route cannot use the older paid provider',async t=>{
+  for (const env of [{GC_CREW_TEAM:''},{GC_CREW_ACTOR_HASH:'someone-else'},{GC_CREW_ROLES:'remy'},{GC_CREW_POLICY_FILE:'/missing-policy'}]){
+    const x=await fixture(t,{env});
+    assert.equal(x.start(),undefined);
+    assert.match(x.rootEl().textContent,/Astra ist für diesen Auftrag noch nicht eingerichtet/);
+    const before=structuredClone(x.rows);
+    await assert.rejects(x.invoke({action:'trainingStudio',op:'generateTen',rev:0,confirm:true,brief:'',requestId:x.w.crypto.randomUUID()}));
+    assert.deepEqual(x.rows,before);
+    assert.equal(x.sent.length+x.fallback.length,0);
+  }
+});
+integration('A revoked route between the status read and the actual start is checked a second time on the server',async t=>{
+  const x=await fixture(t);
+  assert.ok(x.start());
+  assert.equal(x.operations().length,0);
+  const before=structuredClone(x.rows);
+  const req={action:'trainingStudio',op:'generateTen',rev:0,confirm:true,brief:'',requestId:x.w.crypto.randomUUID(),oskarScope:x.spec.scope};
+  await assert.rejects(x.invoke({...req,oskarScope:'0'.repeat(64)}));
+  process.env.GC_CREW_TEAM='';
+  await assert.rejects(x.invoke(req));
+  x.start().click();await x.wait();
+  assert.equal(x.start(),undefined);
+  assert.match(x.rootEl().textContent,/noch nicht eingerichtet/);
+  assert.equal(x.sent.length+x.fallback.length,0);
+  assert.deepEqual(x.rows,before);
+});
+integration('Private preflight uses the delivered server check, reads only and detects the prior attempt',async t=>{
+  const x=await fixture(t);
+  const {inspectFirst}=require('./inspect.cjs');
+  const db={projectId:'gradecrew-staging-2026',doc:x.db.doc,collection:x.db.collection,
+    runTransaction:(work,options)=>{
+      assert.equal(options?.readOnly,true);
+      return x.db.runTransaction(tx=>work({get:tx.get}));
+    }};
+  const check=()=>inspectFirst({dir:process.env.COMPOSITION,uid:x.actor,labDir:SERVICE,db});
+  const snapshot=structuredClone(x.rows);
+  assert.deepEqual(await check(),{result:'checks_passed',modelCalls:0,reservedByCheck:0,run:false});
+  assert.deepEqual(x.rows,snapshot);
+  assert.equal(x.sent.length,0);
+  x.start().click();await x.wait();
+  assert.equal((await check()).result,'review_history');
+  assert.equal(x.sent.length,1);
 });
