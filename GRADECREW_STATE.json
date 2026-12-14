@@ -6382,6 +6382,22 @@
       "unchanged_files": 829,
       "device_test": "not_performed",
       "evidence": "staging/essay-camera/HANDOFF.md · Four public assets checked. Chrome 402x874 student flows verified. Practice is local only. No OCR requests."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/workspace.html?test=2E5GZ6V3",
+      "verified_commit": "0728890096cf9b69614f55a49b37abea4c7fef24",
+      "version": "47b3cc660952462b",
+      "release": "1797268775981000",
+      "previous_version": "3ac02b44dd5264a0",
+      "verified_files": 834,
+      "unchanged_files": 823,
+      "device_test": "failed_before_fix_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · public video binding verified 4b69c515. Only camera deployed. Generated stream passed in Chromium. Separate OCR and review overlay 17c859ec branch_only."
     }
   ],
   "blockers": [
