@@ -143,3 +143,6 @@ Manueller Abschluss, Wiederaufnahme aus der Vorschau, gemessene Bildzähler, Liv
 
 ## GC-PEDAGOGY-KB-01 · Kandidat für manuell gesteuerten Dauerscan
 79 lokale Prüfungen erfolgreich (64+10+5), darunter orange Kontur an 36 Punkten des geneigten Blatts, späteres Schärfe-Upgrade bereits grüner Schrift, automatische Neusuche bei nicht bestätigter erster Aufnahme und manuelles Fortsetzen. Synthetische Bildfolge im lokalen Test 0, 81 und 97 Prozent. Zähler beziehen sich auf geprüfte Kamerabilder, registrierte Kamerabilder und neu eingefügte oder verbesserte Details aus Aufnahmen. Maßstabsabgleich, projektives Modell und Qualitätsmessung laufen auf dem Gerät. Keine laufenden OCR-Anfragen. Staging-Ziel ist ein Zwei-Dateien-Update auf Basis dea73b6f21e7c9ae. Testfall und Einwilligung bleiben erhalten. Geräteabnahme ausdrücklich offen.
+
+## GC-PEDAGOGY-KB-01 · Hosting-Abgleich
+Kandidat d9365eb3 mit CI 49410546711/49410546670. Vorbereitungsprüfung stoppte vor dem Klonen wegen parallel erstellter Version 382a1bb002237539. Kein Kamera-Release auf dieser alten Basis. Neue bestätigte Grundlage 382a1bb002237539, Release 1797287928201000. Deren Labor-Dateien unverändert erhalten. Ausschließlich Basispin und Übergabe aktualisiert, unveränderte zwei geprüfte Kameramodule. Kein Modellaufruf.
