@@ -69,15 +69,22 @@ function changeMain(s){
    .replace('        model: TEXT_MODEL,\n        revisionVersion:', '        model: editedModel,\n        revisionVersion:');
 }
 function assemble(lab,worker,out){
-  [lab,worker,out]=[lab,worker,out].map(x=>path.resolve(x));
+  // A copied directory symlink must never redirect output writes back to the input.
+  [lab,worker]=[lab,worker].map(x=>fs.realpathSync(x));
+  out=path.resolve(out);
+  out=path.join(fs.realpathSync(path.dirname(out)),path.basename(out));
   check(!fs.existsSync(out)&&![lab,worker].some(r=>out===r||out.startsWith(r+path.sep)),'fresh output directory');
   const src=read(path.join(lab,service)),main=read(path.join(worker,'main.js'));
-  check(['7b70950c256adb6b32d7cc7eade8da671f466c71b278d0b176b99ff2f8394748','3e3d838e3dc47294bb9bcf9e23add730ffbbd7055fec144c2010483c75902446'].includes(sha(src)),'Oskar handler');
+  // Keep the original test fixtures isolated from the updated Oskar service/worker pair.
+  const current=sha(src)==='c1beca146b1a25561aed6fd5cdb886341de756a6d04504229ba83d50b71128ef';
+  check(current||['7b70950c256adb6b32d7cc7eade8da671f466c71b278d0b176b99ff2f8394748','3e3d838e3dc47294bb9bcf9e23add730ffbbd7055fec144c2010483c75902446'].includes(sha(src)),'Oskar handler');
   check(sha(main)==='f38a6667a35a3926454d6a0eb8e082edf1d4aa75e1aa2b37aab32e7f33bea023','Emmi entry');
   const old=require(path.join(lab,service)).binding;
   const before=read(path.join(worker,'index.js'));
   const normalized=replace(before,old,'OSKAR_BINDING');
-  check(sha(normalized)==='b0efd261c4729c9588d93d930666012c169673968ccc4c0a669bda24eacb6cbf','Remy handler');
+  if(current)check(old==='b137495612de894fa1fb69bf558a0e2f90b5c038f4be8ca560f2ea6cc0e2726d','Oskar version');
+  check(sha(normalized)===(current?'24e7b8f8fa0e34e4b83e0c1042c0543a2aaedb248732b9df6ae9f1a802b41d23':
+    'b0efd261c4729c9588d93d930666012c169673968ccc4c0a669bda24eacb6cbf'),'Remy handler');
   const manifest={project:'gradecrew-staging-2026',priorBinding:old,changed:{},before:{[service]:sha(src),'main.js':sha(main),'index.js':sha(before)}};
   fs.mkdirSync(out,{mode:0o700});
   function put(dir,name,body){
@@ -86,7 +93,11 @@ function assemble(lab,worker,out){
     fs.writeFileSync(target,body);manifest.changed[dir+'/'+name]=sha(body);
   }
   for(const [dir,from,files] of [['oskar',lab,common],['remy',worker,[...common,...pool]]]){
-    fs.cpSync(from,path.join(out,dir),{recursive:true,filter:f=>!path.relative(from,f).split(path.sep).some(p=>p.startsWith('.')||p==='node_modules')});
+    fs.cpSync(from,path.join(out,dir),{recursive:true,filter:f=>{
+      if(path.relative(from,f).split(path.sep).some(p=>p.startsWith('.')||p==='node_modules'))return false;
+      check(!fs.lstatSync(f).isSymbolicLink(),'source link');
+      return true;
+    }});
     for(const f of files){
       check(!fs.existsSync(path.join(out,dir,f)),'preexisting file '+f);
       put(dir,f,fs.readFileSync(path.join(root,f)));
