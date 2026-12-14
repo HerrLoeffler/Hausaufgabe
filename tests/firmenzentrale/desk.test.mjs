@@ -76,3 +76,28 @@ test('Wilma has two recorded steps and is blocked on the cause until confirmed',
  assert.equal(wilma.blocked,true);assert.equal(wilma.doneSteps,2);
  assert.match(wilma.steps[wilma.t.desk.sourceBlocker.step].label,/Fehlerursache/);
 });
+import {assignments,brief,stageBrief} from '../../docs/prototypes/firmenzentrale/desk-model.mjs';
+test('coordinator and underlying jobs count once and link to their reply channel',()=>{
+ const list=assignments({intake:{items:[{state:'waiting_user',routerRequestId:'router',workerRequestId:'work',text:'not a title',question:{text:'private'}},{state:'answered'}]},
+  requests:[{id:'router',status:'completed'},{id:'work',status:'waiting_user'},{id:'other',status:'running',title:'Eigenständig'}]});
+ assert.equal(list.length,2);
+ assert.equal(list[0].needs,true);
+ assert.equal(list[0].route,'#/arbeit/tagesliste');assert.equal(list[1].route,'#/eingang');
+ assert.doesNotMatch(JSON.stringify(list),/private|not a title/);
+});
+test('a brief includes actionable pending work, without private history or a dispatch',()=>{
+ const r=overview(state,now).rows.find(r=>r.t.key==='wilma-results');
+ const text=brief({...r,t:{...r.t,desk:{...r.t.desk,history:[{action:'note',message:'nicht exportieren'}]}}});
+ assert.match(text,/Fehlerursache/);assert.match(text,/pull\/462/);assert.match(text,/ohne neuen KI-Aufruf/);
+ assert.doesNotMatch(text,/nicht exportieren|9 Texte zurückgelesen/);
+ const store=memory(),task={id:'ab',delivery:'assigned'};
+ const name='gradecrew-work-fields-v1';
+ store.setItem(name,JSON.stringify({other:'Unverändert'}));
+ for(const blocked of [{localOnly:true},{assignmentReviewRequired:true},{delivery:'sent'},{delivery:'unknown'},{delivery:'prepared'}]){
+  assert.throws(()=>stageBrief(store,text,{...task,...blocked},false));
+ }
+ assert.throws(()=>stageBrief(store,text,task,true));
+ stageBrief(store,text,task,false);
+ assert.throws(()=>stageBrief(store,'zweiter',task,false));
+ assert.deepEqual(JSON.parse(store.getItem(name)),{other:'Unverändert','owner-message-ab':text});
+});

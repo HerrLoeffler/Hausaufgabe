@@ -6,6 +6,10 @@ Die Übersicht öffnet die aktuell dokumentierten Vorhaben. Über „Prüfen“ 
 
 Diese Mac-Vorschau speichert Änderungen ausschließlich in ihrem eigenen Ordner. „Aktualisieren“ liest den eigenen Bestand. Sie öffnet keine externen Verbindungen. In der separaten HTML-Fassung kann man unter „Datenquellen“ öffentliche GitHub-Meldungen abgleichen und eine private Sicherung exportieren. Die Arbeitsstände der Datei und der Mac-Vorschau werden getrennt geführt.
 
+## Arbeitsauftrag aus einem Vorhaben
+
+„Auftrag vorbereiten“ stellt Ziel, Zuständigkeit, nächsten Schritt und offene Punkte als editierbaren Text zusammen. Kopieren und Download sind lokal. Private Verlaufsnotizen werden ausgelassen. Bei einem freigegebenen, zugeordneten Vorgang in der verbundenen Fassung kann man den Text als Entwurf in die zugehörige Akte übernehmen. Lokale Vorgänge bleiben getrennt. Ein vorhandener Entwurf bleibt erhalten. Der Versand erfordert eine eigene Aktion. Laufende Aufträge und Rückfragen führen zurück zum ursprünglichen Antwortkanal.
+
 ## Bisherige Funktionen
 
 ### Gemeinsame Tagesübersicht

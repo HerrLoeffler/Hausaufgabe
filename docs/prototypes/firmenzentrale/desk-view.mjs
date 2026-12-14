@@ -1,4 +1,4 @@
-import {overview,stages,areaNames,stamp,report,dayKey} from './desk-model.mjs';
+import {overview,stages,areaNames,stamp,report,dayKey,brief,stageBrief,canStageBrief} from './desk-model.mjs';
 import {amountText} from './cost-model.mjs';
 
 const paths={
@@ -83,13 +83,16 @@ function eventText(e){
  const action={answer:'Entscheidung',question:'Rückfrage',raise:'Als kritisch gemeldet',resolve:'Meldung geklärt',seen:'Gesehen',plan:'Plan geändert',add:'Schritt ergänzt',step:e.done?'Schritt erledigt':'Schritt geöffnet',note:'Notiz',created:'Angelegt'};
  return [action[e.action],e.message||e.label||e.next,e.reason].filter(Boolean).join(' · ');
 }
+function workRows(rows){
+ return rows.map(t=>`<a class="gc-job" href="${t.route}"><div><strong>${esc(t.title)}</strong><small>${stamp(t.at,true)}</small></div>${tag(t.needs?'hold':'blue',t.status)}${ico('right',15)}</a>`).join('');
+}
 function home(b,portable){
  const attention=b.signals,focus=b.rows.filter(r=>!attention.some(s=>s.row===r)&&!r.finishedPlan&&!r.done);
  const left=focus.filter(r=>r.alert||r.working||r.overdue||r.steps.length||r.ready);
  const items=[...new Set([...left,...focus])].slice(0,5);
- const g=b.groups.filter(g=>g.failed),open=b.issues.length;
+ const g=b.groups.filter(g=>g.failed),waiting=b.requests.filter(t=>t.needs),open=b.issues.length+waiting.length;
  return `${attention.slice(0,2).map(signal).join('')}${attention.length>2?go('ops','Alle '+attention.length+' Meldungen ansehen'):''}
- ${b.requests.length&&!portable?`<a class="gc-runtime" href="#/eingang">${ico('bell')} ${b.requests.length} laufende oder zu klärende Aufträge im Eingang ${ico('right')}</a>`:''}
+ ${b.requests.length&&!portable?`<section class="gc-panel gc-jobs">${header('Aktuelle Aufträge',go('ops','Alle '+b.requests.length))}${workRows(b.requests.slice(0,2))}</section>`:''}
  <div class="gc-cols"><div class="gc-stack"><section class="gc-panel">
  ${header('Vorhaben im Fokus',go('projects','Alle '+b.rows.length))}
  <div class="gc-list">${items.map(i=>row(i)).join('')||empty('Kein offenes Vorhaben in diesem Bestand.')}</div>
@@ -97,7 +100,7 @@ function home(b,portable){
  <section class="gc-panel">${header('Stand der Veröffentlichungen',go('release','Register'))}
  <div class="gc-pad"><small>${b.feed.streams.length} Einträge im Projektregister vom ${stamp(b.feed.registerDate)}</small>${stageSummary(b.feed)}</div></section>
  </div><aside class="gc-stack"><section class="gc-panel">
- ${header('Bei dir',go('needs',open+' offen'))}${b.issues.slice(0,2).map(question).join('')||empty('Keine Entscheidung oder überfällige Aufgabe im erfassten Stand.')}
+ ${header('Bei dir',go('needs',open+' offen'))}${waiting.length?go('needs',waiting.length+' Aufträge prüfen'):''}${b.issues.slice(0,2).map(question).join('')||(!waiting.length?empty('Keine Entscheidung oder überfällige Aufgabe im erfassten Stand.'):'')}
  </section><section class="gc-panel">${header('Betrieb',go('ops','Details'))}
  <div class="gc-meter">${[['ops','run','Aktive Prüfläufe',b.active.length],['ops','warn','Fehlgeschlagene Prüfungen',g.length],['changes','git','Offene Änderungen',b.feed.prs.length+(b.feed.limited?'+':'')]].map(([url,k,t,v])=>`<a href="#/heute/${url}">${ico(k)}<span>${t}</span><b>${v}</b>${ico('right',14)}</a>`).join('')}</div>
  <div class="gc-guide">${ico('clock',15)} GitHub-Auszug vom ${stamp(b.feed.runTime||b.feed.seenAt,true)}</div></section></aside>
@@ -114,15 +117,15 @@ function pages(page,sub,b,client){
   const filters=[['all','Alle Vorhaben'],['working','In Arbeit'],['blocked','Blockiert'],['ready','Testbar'],['overdue','Überfällig'],['done','Lokal geprüft'],['finishedPlan','Plan erledigt'],['stale','Stand prüfen'],...Object.entries(areaNames)];
   const chosen=filters.some(([v])=>v===sub)?sub:'all';
   return search('Titel, Team oder nächster Schritt',filter(filters,chosen))+panel(rows.filter(r=>chosen==='all'||r.domain===chosen||r[chosen]).map(r=>row(r,true)).join('')||empty('Keine passenden Vorhaben.'))+
-   (client.portable?'':'<a class="gc-go" href="#/arbeit/tagesliste">Testabläufe, Sortierung und Statusimport öffnen</a>');
+   (client.portable?'':!client.state.preview?.enabled?'<a class="gc-go" href="#/arbeit/auftraege">Auftragsakten öffnen</a>':'<a class="gc-go" href="#/arbeit/tagesliste">Testabläufe, Sortierung und Statusimport öffnen</a>');
  }
- if(page==='needs')return issues.map(r=>panel(question(r))).join('')||empty('Keine offenen Rückfragen oder überfälligen Aufgaben.');
+ if(page==='needs')return (b.requests.some(r=>r.needs)?group('Aufträge zur Klärung',workRows(b.requests.filter(r=>r.needs))):'')+issues.map(r=>panel(question(r))).join('')||empty('Keine offenen Rückfragen oder überfälligen Aufgaben.');
  if(page==='areas')return `<div class="gc-areas">${Object.entries(areaNames).map(([k,name])=>{
    const list=rows.filter(r=>r.domain===k);
    return panel(header(name,ico(areaIcon[k],20))+`<div class="gc-pad">${list.length?`<a href="#/heute/projects/${k}">${list.length} Vorhaben ${ico('right',14)}</a><p>${esc(list[0].next)}</p>`:`<p>Kein Vorhaben erfasst.</p>`}
    ${btn('create','Vorhaben anlegen','plus','text',k)}${client.portable?'':`<a class="gc-go" href="#/arbeit/bereich/${k}">Bereichsakte</a>`}</div>`);
   }).join('')}</div>`;
- if(page==='ops')return signals.map(signal).join('')+group('Prüfläufe',`<p class="gc-pad">Letzter Lauf je Ablauf und Zweig aus ${feed.runs.length} Meldungen vom ${stamp(feed.runTime||feed.seenAt,true)}. Hier siehst du technische Prüfungen. Die Erreichbarkeit von gradecrew.de wird hier nicht überwacht.</p>`+runs(groups))+
+ if(page==='ops')return signals.map(signal).join('')+(b.requests.length?group('Aktuelle Aufträge',workRows(b.requests)):'')+group('Prüfläufe',`<p class="gc-pad">Letzter Lauf je Ablauf und Zweig aus ${feed.runs.length} Meldungen vom ${stamp(feed.runTime||feed.seenAt,true)}. Hier siehst du technische Prüfungen. Die Erreichbarkeit von gradecrew.de wird hier nicht überwacht.</p>`+runs(groups))+
   (client.portable?'':'<a class="gc-go" href="#/arbeit/releases">Hosting und technische Nachweise öffnen</a>');
  if(page==='release'){
   return panel(`<div class="gc-pad"><small>Projektregister vom ${stamp(feed.registerDate)} · ${feed.streams.length} Einträge</small>${stageSummary(feed)}${external('blob/'+feed.sha+'/GRADECREW_STATE.json','Originalregister')}</div>`)+
@@ -153,7 +156,7 @@ function detail(r,b,client){
  <p>${esc(r.t.scope)}</p>
  ${alerts.map(s=>`<div class="gc-note ${s.level}"><strong>${esc(s.kind)}</strong><p>${esc(s.text)}</p>${s.g?external('actions/runs/'+s.g.id,'Prüflauf ansehen'):''} ${s.seen?tag('muted','Gesehen'):btn('seen','Gesehen','check','text',s.key)} ${s.key.startsWith('manual:')?btn('resolve','Klärung dokumentieren'):''}</div>`).join('')}
  ${r.question?`<section class="gc-note ask"><small>Rückfrage vom ${stamp(r.question.at)}</small><h3>${esc(r.question.text)}</h3><p>${esc(r.question.why)}</p>${btn('answer','Antwort festhalten','ask','primary')}</section>`:''}
- <div class="gc-next"><small>Als Nächstes</small><h3>${esc(r.next)}</h3><p>${esc(r.owner)}${r.due?' · bis '+stamp(r.due):''}</p>${btn('plan','Plan bearbeiten','pen','text')}</div>
+ <div class="gc-next"><small>Als Nächstes</small><h3>${esc(r.next)}</h3><p>${esc(r.owner)}${r.due?' · bis '+stamp(r.due):''}</p><div class="gc-line gc-wrap">${btn('plan','Plan bearbeiten','pen','text')}${btn('brief','Auftrag vorbereiten','file','text')}</div></div>
  ${r.gap?`<p class="gc-context">${esc(r.gap)}</p>`:''}
  <div class="gc-line spread"><h3>Arbeitsschritte</h3>${r.steps.length?progress(r):''}</div>
  ${r.steps.map((s,i)=>`<button type="button" class="gc-step" data-act="step" data-id="${i}" ${s.source==='project'?'disabled':''}><span class="gc-box ${s.done?'on':''}">${s.done?ico('check',15):''}</span><span>${esc(s.label)}${s.reason?`<small>${esc(s.reason)}</small>`:''}</span><small>${s.source==='project'?'Quelle':s.done?'Lokal':'Offen'}</small></button>`).join('')}
@@ -187,14 +190,14 @@ export function mountDesk(parent,client,brand,section='',sub=''){
  const notify=t=>{q('.gc-toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>q('.gc-toast').textContent='',4200);};
  const draw=(state,err)=>{
   if(!state?.operations){body.textContent=err||'Projektstand wird geladen …';return;}
-  const token=JSON.stringify([state.operations.items.map(i=>[i.id,i.revision,i.assessment?.state,i.observation?.lastMessage?.id]),state.requests?.map(r=>[r.id,r.status]),state.sources?.sources?.github?.lastSuccess,state.sources?.sources?.github?.error,state.publicFeed?.seenAt,state.connected,state.evidence?.capturedAt,err,client.auto,client.busy,dayKey()]);
+  const token=JSON.stringify([state.operations.items.map(i=>[i.id,i.revision,i.assessment?.state,i.observation?.lastMessage?.id]),state.requests?.map(r=>[r.id,r.status,r.updatedAt]),state.intake?.items?.map(r=>[r.id,r.state,r.updatedAt]),state.sources?.sources?.github?.lastSuccess,state.sources?.sources?.github?.error,state.publicFeed?.seenAt,state.connected,state.evidence?.capturedAt,err,client.auto,client.busy,dayKey()]);
   if(signature===token)return;signature=token;b=overview(state);
   const title=labels[page],bad=b.signals.filter(s=>!s.seen).length;
   document.title=(b.signals.some(s=>!s.seen&&s.level==='critical')?'Eingriff nötig · ':bad?'('+bad+') ':'')+title+' · GradeCrew';
   const nav=(key,k,count=0)=>`<a href="#/heute/${key}" ${key===page?'aria-current="page"':''}>${ico(k)}${labels[key]}${count?`<b>${count}</b>`:''}</a>`;
-  const more=client.portable?'':`<div class="gc-navset"><small>Arbeitsplatz</small><a href="#/eingang">${ico('ask')}Eingang</a><a href="#/arbeit/chats">${ico('team')}Fachchats</a><a href="#/arbeit/tagesliste">${ico('list')}Tests & Import</a><a href="#/arbeit/landkarte">${ico('grid')}Firmennetz</a><a href="#/wissen">${ico('book')}Wissen</a></div>`;
+  const more=client.portable?'':`<div class="gc-navset"><small>Arbeitsplatz</small>${!state.preview?.enabled?`<a href="#/arbeit/tagesliste">${ico('plus')}An die Zentrale</a>`:''}<a href="#/eingang">${ico('ask')}Eingang</a><a href="#/arbeit/chats">${ico('team')}Fachchats</a>${state.preview?.enabled?`<a href="#/arbeit/tagesliste">${ico('list')}Tests & Import</a>`:`<a href="#/arbeit/auftraege">${ico('list')}Auftragsakten</a>`}<a href="#/arbeit/landkarte">${ico('grid')}Firmennetz</a><a href="#/wissen">${ico('book')}Wissen</a></div>`;
   q('.gc-nav').innerHTML=`<a class="gc-brand" href="#/heute"><img src="${esc(brand)}" alt=""><span>GradeCrew<small>Firmenzentrale</small></span></a>
-  <div class="gc-navset">${nav('overview','home')}${nav('needs','ask',b.issues.length)}${nav('projects','list')}${nav('areas','grid')}</div>
+  <div class="gc-navset">${nav('overview','home')}${nav('needs','ask',b.issues.length+b.requests.filter(r=>r.needs).length)}${nav('projects','list')}${nav('areas','grid')}</div>
   <div class="gc-navset"><small>Kontrolle</small>${nav('ops','run',bad)}${nav('release','cloud')}${nav('changes','git')}${nav('cost','cost')}${nav('journal','clock')}</div>${more}
   <div class="gc-navset gc-bottom">${nav('sources','sync')}<div class="gc-user"><b>ML</b><span>Martin<small>Geschäftsführung</small></span></div></div>`;
   q('.gc-top').innerHTML=`<button class="gc-mobile gc-btn" data-act="menu" aria-label="Menü" aria-controls="gc-nav">${ico('menu')}</button>
@@ -259,6 +262,27 @@ export function mountDesk(parent,client,brand,section='',sub=''){
   if(a==='cancel'){if(current)openItem(current.id);else modal.close();return;}
   if(a==='search'){search();return;}
   if(a==='detail'){openItem(id);return;}
+  if(a==='brief'&&current){
+   show('Auftrag vorbereiten',`<p>Text prüfen und bei Bedarf anpassen. Es wurde nichts versendet.</p>
+    <label class="gc-field">Arbeitsauftrag<textarea id="gc-brief" rows="14" maxlength="12000">${esc(brief(current))}</textarea></label>
+    <div class="gc-submit">${btn('copy-brief','Kopieren','file','primary')}${btn('download-brief','Herunterladen','download')}
+    ${canStageBrief(current.t,client.portable||client.state.preview?.enabled)?btn('stage-brief','Entwurf in Akte öffnen','arrow'):''}${btn('cancel','Zurück')}</div>
+    <small role="status" id="gc-copy-state"></small>`);return;
+  }
+  if(['copy-brief','stage-brief','download-brief'].includes(a)){
+   const box=q('#gc-brief');if(!box)return;
+   if(a==='download-brief'){download('GradeCrew-Auftrag-'+dayKey()+'.txt',box.value);return;}
+   if(a==='copy-brief'){
+    try{await navigator.clipboard.writeText(box.value);q('#gc-copy-state').textContent='Kopiert.';}
+    catch{box.select();q('#gc-copy-state').textContent='Markierten Text mit ⌘ C oder Strg C kopieren.';}return;
+   }
+   if(!client.portable&&!client.state.preview?.enabled)try{
+    const task=client.state.operations.items.find(t=>t.id===current.id);
+    if(!task||task.revision!==current.t.revision)throw Error('Vorgang wurde geändert. Bitte neu öffnen.');
+    stageBrief(window.localStorage,box.value,task,client.state.preview?.enabled);location.hash='/arbeit/auftrag/'+encodeURIComponent(task.id);
+   }catch(x){q('.gc-error').textContent=x.message;}
+   return;
+  }
   if(a==='report'){
    current=null;show('Lagebericht',`<p>Aus dem aktuell angezeigten Stand erstellt. Private Notizen vor der Weitergabe prüfen.</p>${btn('download','Bericht herunterladen','download','primary')}<pre>${esc(report(b))}</pre>`);return;
   }

@@ -46,6 +46,40 @@ export function indicator(row){
  if(row.stale)return ['muted','Stand prüfen'];
  return ['blue','Nächster Schritt'];
 }
+// The inbox and the coordinator can both refer to the same worker request.
+// Keep one management row, with the original reply channel and no message body.
+export function assignments(state){
+ const intake=state.intake?.items||[],owned=new Set(intake.flatMap(x=>[x.routerRequestId,x.workerRequestId,x.questionRequestId]).filter(Boolean));
+ const names={queued:'Angenommen',saved:'Vorgemerkt',waiting_connection:'Verbindung fehlt',waiting_coordinator:'Wartet auf Zentrale',starting:'Startet',routing:'In Zuordnung',sending:'In Übergabe',running:'In Arbeit',waiting_user:'Antwort nötig',unknown:'Abgleich nötig',needs_attention:'Klärung nötig',failed:'Fehlgeschlagen',interrupted:'Unterbrochen'};
+ const mapped=(t,via)=>{const status=via?t.state:t.status;
+  return {state:status,status:names[status],needs:['waiting_user','unknown','needs_attention','failed','interrupted'].includes(status),
+   title:short(t.title||(via?'Anliegen an die Zentrale':'Auftrag'),110),at:t.updatedAt||t.createdAt,route:via?'#/arbeit/tagesliste':'#/eingang'};
+ };
+ return [...intake.map(x=>mapped(x,true)),...(state.requests||[]).filter(t=>!owned.has(t.id)).map(x=>mapped(x,false))]
+  .filter(x=>Object.hasOwn(names,x.state)).sort((a,b)=>Number(b.needs)-Number(a.needs)||Date.parse(b.at)-Date.parse(a.at));
+}
+export function brief(r){
+ const source=r.t.source||{},url='https://github.com/HerrLoeffler/Hausaufgabe/';
+ const actions=r.steps.filter(s=>!s.done).map(s=>'– '+s.label);
+ return [r.title+(r.t.externalTaskId?' · '+r.t.externalTaskId:''),r.owner+(r.due?' · bis '+stamp(r.due):''),'',
+  'Ziel',r.t.scope,'','Nächster Schritt',r.next,
+  ...(actions.length?['','Offene Schritte',...actions]:[]),
+  ...(r.question?['','Offene Frage',r.question.text]:[]),
+  ...(r.blocked&&r.gap?['','Zuletzt erfasste Hürde',r.gap]:[]),
+  '','Grundlage vom '+stamp(r.at),...(source.pr?[url+'pull/'+Number(source.pr)]:source.run?[url+'actions/runs/'+Number(source.run)]:[]),
+  'Bitte den aktuellen Stand und die bestehende Übergabe prüfen. Ergebnis, Beleg und nächsten Schritt zurückmelden. Keine Wiederholung von kostenpflichtigen Anfragen und keine Freigabe für Produktion.'].join('\n');
+}
+export function canStageBrief(task,preview){
+ return !!task?.id&&!task.localOnly&&!task.assignmentReviewRequired&&!preview&&['assigned','settled'].includes(task.delivery);
+}
+export function stageBrief(storage,message,task,preview){
+ if(!canStageBrief(task,preview))throw Error('Diese Akte ist nicht für eine Übergabe freigegeben.');
+ const k='gradecrew-work-fields-v1',field='owner-message-'+task.id;
+ const previous=JSON.parse(storage.getItem(k)||'{}');
+ if(!previous||typeof previous!=='object'||Array.isArray(previous)||(Object.hasOwn(previous,field)&&previous[field]!==''))throw Error('Bitte zuerst den vorhandenen Entwurf in der Akte prüfen.');
+ if(!message.trim()||message.length>12000)throw Error('Bitte 1 bis 12.000 Zeichen verwenden.');
+ storage.setItem(k,JSON.stringify({...previous,[field]:message}));
+}
 export function overview(state,now=Date.now()){
  const feed=projectSource(state),groups=workflowGroups(feed.runs||[]),today=dayKey(now);
  const cases=dayBoard(state.operations?.items||[],state.evidence,now).items;
@@ -92,7 +126,7 @@ export function overview(state,now=Date.now()){
  for(const r of rows)r.status=indicator(r);
  const score=r=>r.alert?0:r.overdue?1:r.question&&!r.stale?2:r.working?3:r.steps.length&&!r.finishedPlan?4:r.ready?5:r.blocked?6:r.done||r.finishedPlan?9:8;
  rows.sort((a,b)=>score(a)-score(b)||a.t.priority-b.t.priority||Date.parse(b.updated)-Date.parse(a.updated));
- return {rows,issues,signals,feed,groups,active:groups.filter(g=>g.active),costs:rows.flatMap(row=>row.costs.map(c=>({...c,row}))),requests:(state.requests||[]).filter(r=>['waiting_user','unknown','running','starting','queued'].includes(r.status))};
+ return {rows,issues,signals,feed,groups,active:groups.filter(g=>g.active),costs:rows.flatMap(row=>row.costs.map(c=>({...c,row}))),requests:assignments(state)};
 }
 export function report(board,now=Date.now()){
  const {signals,rows,issues,feed,groups}=board;
