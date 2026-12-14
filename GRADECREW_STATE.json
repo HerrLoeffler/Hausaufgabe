@@ -6365,6 +6365,23 @@
       "unchanged_files": 818,
       "device_test": "not_performed",
       "evidence": "staging/essay-camera/HANDOFF.md · public asset hashes and Chrome student entry verified. No new OCR requests."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/workspace.html?test=2E5GZ6V3",
+      "verified_commit": "61a6e88b097397b54296cac496b7cfb6fe990aaa",
+      "operator_commit": "8e4d77e98b4f43372cd7803cd222e50735ccaedc",
+      "version": "3ac02b44dd5264a0",
+      "release": "1797268083674000",
+      "previous_version": "da8235d1109ae73f",
+      "verified_files": 833,
+      "unchanged_files": 829,
+      "device_test": "not_performed",
+      "evidence": "staging/essay-camera/HANDOFF.md · Four public assets checked. Chrome 402x874 student flows verified. Practice is local only. No OCR requests."
     }
   ],
   "blockers": [
