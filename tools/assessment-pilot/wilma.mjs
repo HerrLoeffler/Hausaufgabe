@@ -30,6 +30,19 @@ function explicitCheck(c,text){
  const n=(text.match(/\p{L}+(?:[-’']\p{L}+)*/gu)||[]).length;
  return {words:n,required:Number(m[1]),met:n>=Number(m[1])};
 }
+// Priorities are presentation advice only. Do not reorder the stored rubric or alter points.
+export function triage(items,thresholdChange){
+ const ids=key=>items.filter(r=>r.attention===key).map(r=>r.id);
+ const missing=ids('open'),large=ids('priority'),small=ids('different');
+ const count=large.length+small.length;
+ const notes=[
+   thresholdChange?'Notengrenze prüfen':'',
+   missing.length?missing.length+(missing.length===1?' Belegprüfung offen':' Belegprüfungen offen'):'',
+   count?count+(count===1?' Abweichung':' Abweichungen'):''
+ ].filter(Boolean);
+ return {order:[...missing,...large,...small],urgent:!!(missing.length||large.length||thresholdChange),
+   label:notes.join(' · ')||'Beide Einschätzungen stimmen überein'};
+}
 function compare(ctx,first,second){
  const items=ctx.rubric.criteria.map((c,i)=>{
    const a=first.criteria[i],b=second?.criteria[i],local=explicitCheck(c,ctx.text);
@@ -42,7 +55,8 @@ function compare(ctx,first,second){
  });
  const grade=n=>n==null?null:ctx.rubric.gradeThresholds?.findIndex(t=>100*n/ctx.maximum>=t)??null;
  const x=grade(first.totalPoints),y=grade(second?.totalPoints);
- return {...open,state:second?'compared':'manual',thresholdChange:x!=null&&y!=null&&x!==y,items};
+ const thresholdChange=x!=null&&y!=null&&x>=0&&y>=0&&x!==y;
+ return {...open,state:second?'compared':'manual',thresholdChange,items,reviewQueue:triage(items,thresholdChange)};
 }
 export async function reviewTwice({project,uid,store,contract,ctx,first,question,firstProvider,read,deadline=8000}){
  if(project!==stage||!ctx||!first||!ctx.text?.trim())return open;
@@ -74,8 +88,7 @@ export async function attach({receipt,contexts,assignment,contract,uid,project,s
    if(!ctx||!a.essayAssessment){answers.push(a);continue}
    let second=open;
    try{second=await reviewTwice({project,uid,store,contract,ctx,question:assignment,first:a.essayAssessment,read,firstProvider})}catch{}
-   const count=second.items.filter(x=>['priority','different'].includes(x.attention)).length;
-   const label=second.state==='manual'?'Zweitprüfung offen':count?count+' Abweichung(en)':'Zweitprüfung vorhanden';
+   const label=second.state==='manual'?'Zweitprüfung offen':second.reviewQueue.label;
    answers.push({...a,status:a.status==='ungradable'?a.status:'uncertain',secondReview:second,
      reason:(label+' · Lehrkraft entscheidet. '+a.reason).slice(0,180)});
  }
