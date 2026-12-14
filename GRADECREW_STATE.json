@@ -2264,6 +2264,16 @@
     },
     {
       "id": "ai-orchestration-v1",
+      "assessment_pilot_20261214": {
+        "task_id": "GC-AI-ROUTING-02",
+        "branch": "feature/gc-ai-routing-02-fundus-20261214",
+        "observed_head": "fd2cf8959b3bd4fdd62eb18cf3d23f1491d17ba0",
+        "pull_request": 468,
+        "stage": "branch_only",
+        "integration_target": "integration/ai-gateway-staging",
+        "handoff": "workstreams/ai-routing-pruefungen-20261214.md",
+        "evidence": "28/28 pilot, 66/66 selected Remy, 24/26 selected Wilma as baseline. Local DB and transport doubles. No release or quality qualification."
+      },
       "task_ids": [
         "GC-AI-ROUTING-02",
         "GC-AI-OBS-02"
