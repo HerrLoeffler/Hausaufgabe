@@ -73,7 +73,14 @@ function decide(l,d){
  const c=all(l).find(c=>c.key===d.key);
  if(!c||d.confirm!==true)throw Error('Bitte die aktuelle Fassung prüfen.');
  if(d.op==='release'&&c.type==='Methode'&&c.ready&&!c.live&&c.lesson){
-  l.grants[c.key]={version:c.version,lesson:c.lesson,fields:c.fields,modes:c.modes,proof:hash([c.key,c.version,c.lesson,c.examples])};
+  // Freeze one confirmed example per kind and lens. New evidence cannot change an active grant.
+  const unique=new Map();
+  for(const r of l.rows)if(r.tactic===c.name&&good(r)&&r.lesson&&r.seq>(l.versions[c.key]?.after||0)){
+   const {kind,field,lens,lesson}=r;
+   unique.set(kind+'/'+lens,{kind,field,lens,lesson})
+  }
+  const examples=[...unique.values()];
+  l.grants[c.key]={version:c.version,lesson:c.lesson,fields:c.fields,modes:c.modes,examples,proof:hash([c.key,c.version,c.lesson,c.examples,examples])};
  }else if(d.op==='withdraw'&&c.live)delete l.grants[c.key];
  else if(d.op==='revise'&&c.failed){
   l.versions[c.key]={v:c.version+1,after:l.serial};delete l.grants[c.key]

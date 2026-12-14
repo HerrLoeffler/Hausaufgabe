@@ -179,7 +179,7 @@ test('Montierter Worker · Auswahl bis zur konkreten strukturierten Provideranfr
  assert.equal(sel.match.pos,1);
  await Remy.record(db,sel,'fictional',captures[1].questions,'a','ARTIFICIAL');
  const memory={learning:{sources:[{id:'one',scope:'personal'}]}};
- const vote={category:'ai_question',userId:'a',testCode:'ARTIFICIAL',questionId:'q001'};
+ const vote={questionSnapshot:captures[1].questions[0],category:'ai_question',userId:'a',testCode:'ARTIFICIAL',questionId:'q001'};
  add('feedback/one',{...vote,verdict:'good'});
  assert(await Remy.load(db,'a',input,binding,memory));
  assert.equal((await invoke('state')).oskar.usage.good,1);
