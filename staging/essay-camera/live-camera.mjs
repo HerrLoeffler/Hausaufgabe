@@ -202,7 +202,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         photo.style.width=large?'200%':'100%';photo.style.height=large?'auto':'clamp(155px,calc(100dvh - 262px),74dvh)';
         zoom.textContent=large?'Kleiner':'Größer';
       });
-      frame.style.maxHeight='56dvh';
+      frame.style.maxHeight='54dvh';
       const redo=control('Noch mal',()=>start());
       const resume=control('Weiter scannen',()=>start(true),!complete);
       const accept=()=>{
@@ -291,6 +291,12 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 cacheDetails(shot,im,details,now);
                 count.textContent='Blatt gesucht';
                 note.textContent='Lege das Blatt flach auf einen dunklen Tisch.';
+              }
+              // Autofocus can start on a completely blurred overview.
+              // Only replace an unconfirmed reference. Keep every accepted
+              // region until the student explicitly starts a different scan.
+              if(anchor&&edges.H&&!mosaic.count&&misses>=3){
+                anchor=null;mosaic=null;misses=0;lastSample=-Infinity;
               }
               if(!anchor&&edges.H){
                 anchor=inspect(pixels);
