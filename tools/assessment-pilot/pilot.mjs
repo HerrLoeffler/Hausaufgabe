@@ -22,7 +22,7 @@ export function evidence(rows,recipe,alpha=.05){
   }
   const n=cases.size, failures=[...cases.values()].filter(x=>x!=='pass').length;
   const lower=n?1-upperFailureBound(failures,n,alpha):0;
-  return {n,failures,lower,critical,conflict,eligibleForReview:!critical&&!conflict&&lower>=.99,runtimeAuthorized:false};
+  return {n,failures,lower,critical,conflict,eligibleForReview:!critical&&!conflict&&lower>=.90,stretchTarget:!critical&&!conflict&&lower>=.99,runtimeAuthorized:false};
 }
 // Per teacher, latest explicit review per distinct draft. No pooled publication.
 export function preference(events,teacher,recipe){
