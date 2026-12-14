@@ -21,11 +21,12 @@ function setup(mode){
  globalThis.FileReader=class{async readAsDataURL(f){this.result='data:image/jpeg;base64,'+Buffer.from(await f.arrayBuffer()).toString('base64');this.onload()}};
  win.HTMLDialogElement.prototype.showModal=function(){this.open=true};
  Object.defineProperties(win.HTMLVideoElement.prototype,{videoWidth:{get:()=>1536},videoHeight:{get:()=>2048},readyState:{get:()=>4},currentTime:{get:()=>performance.now()/1000}});
- let stream,stops=0,opens=0;
- if(mode==='vfc'){
+ let stream,stops=0,opens=0,frameReady=mode!=='vfc-first-frame';
+ if(['vfc','vfc-stale','vfc-first-frame'].includes(mode)){
    let n=0;
    win.HTMLVideoElement.prototype.requestVideoFrameCallback=fn=>setTimeout(()=>{
-     fn(performance.now(),{mediaTime:++n/24});
+     frameReady=true;
+     fn(performance.now(),mode==='vfc-stale'?{mediaTime:0,presentedFrames:++n}:{mediaTime:++n/24,presentedFrames:n});
    },40);
    win.HTMLVideoElement.prototype.cancelVideoFrameCallback=id=>clearTimeout(id);
  }
@@ -63,7 +64,10 @@ function setup(mode){
  }
  win.HTMLCanvasElement.prototype.getContext=function(){
    return new Proxy({},{
-      get:(_,key)=>(...args)=>{const a=bitmap(this).getContext('2d');if(key==='drawImage')args[0]=bitmap(args[0]);return a[key](...args)},
+      get:(_,key)=>(...args)=>{const a=bitmap(this).getContext('2d');if(key==='drawImage'){
+        if(args[0] instanceof win.HTMLVideoElement&&!frameReady)throw new win.DOMException('No composited frame','InvalidStateError');
+        args[0]=bitmap(args[0]);
+      }return a[key](...args)},
       set:(_,key,v)=>{bitmap(this).getContext('2d')[key]=v;return true}
    });
  };
@@ -212,6 +216,28 @@ test('frame callbacks stay live beyond 100%, permit preview/resume and end only 
   assert.equal(document.querySelector('progress').value,15645);
   await f.click('Abbrechen');await f.ready();
   assert.equal(f.stops(),2);assert.deepEqual(f.calls,['list']);
+});
+test('Safari duplicate mediaTime still processes newly presented video frames',async t=>{
+  const f=setup('vfc-stale');t.after(f.close);
+  const measured=()=>Number(document.querySelector('[data-scan-stats]')?.textContent.match(/(\d+) geprüft/)?.[1]||0);
+  await f.click('Aufsatz live scannen');
+  await wait(()=>measured()>0);
+  const early=measured();
+  await new Promise(resolve=>setTimeout(resolve,650));
+  assert.ok(measured()>early+2,'Safari presented new frames but duplicate mediaTime froze analysis');
+  assert.equal(f.stops(),0);
+  assert.ok(document.querySelector('dialog'));
+  await f.click('Abbrechen');await f.ready();
+});
+test('Safari waits for the first composited video frame before drawing',async t=>{
+  const f=setup('vfc-first-frame');t.after(f.close);
+  const measured=()=>Number(document.querySelector('[data-scan-stats]')?.textContent.match(/(\d+) geprüft/)?.[1]||0);
+  await f.click('Aufsatz live scannen');
+  await wait(()=>measured()>0);
+  assert.equal(document.querySelector('[data-scan-stats]').dataset.scanError,undefined);
+  assert.equal(f.stops(),0);
+  assert.ok(document.querySelector('dialog'));
+  await f.click('Abbrechen');await f.ready();
 });
 test('late strokes improve incomplete preview after resume without losing the first half',async t=>{
   const f=setup('split');t.after(f.close);
