@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
-import {watchTrial,isTrialCode} from './trial-wilma.mjs';
+import {watchTrial,isTrialCode,allowScan} from './trial-wilma.mjs';
 const {JSDOM}=createRequire(import.meta.url)(process.env.JSDOM_PATH||'jsdom');
 const dom=new JSDOM('<body></body>');
 globalThis.document=dom.window.document;
@@ -39,4 +39,16 @@ test('trial-specific Wilma spend guard, using compiled transaction fragment',asy
  await assert.rejects(request(150000,'other'));
  await request(200000);await assert.rejects(request(400001));await request(190000);await assert.rejects(request(10000));
  assert.deepEqual(docs.get('_wilmaPilotPrivate/essay-review-'+code),{started:2,maxMicros:390000});
+});
+for(const variant of ['ok','changed','logged-out','already-enabled','wrong rubric'])test('saved draft '+variant,async()=>{
+  let authorized=true;
+  const calls=[],question={id:'q',type:'text',answerFormat:'essay',scanMode:'extend',points:27,essayRubric:{criteria:Array(variant==='wrong rubric'?18:19)}};
+  const go=()=>allowScan({sourceHash:async()=>'a'.repeat(64),current:()=>authorized,question,call:async data=>{
+    calls.push(data);
+    if(variant==='logged-out')authorized=false;
+    return {version:1,questionId:'q',revision:2,sourceHash:(variant==='changed'?'b':'a').repeat(64),enabled:data.enabled||variant==='already-enabled'};
+  }});
+  if(['ok','already-enabled'].includes(variant))await go();else await assert.rejects(go());
+  assert.equal(calls.length,variant==='ok'?2:variant==='wrong rubric'?0:1);
+  if(calls.length===2)assert.deepEqual(calls[1],{action:'configure',confirm:true,enabled:true,expectedSourceHash:'a'.repeat(64)});
 });
