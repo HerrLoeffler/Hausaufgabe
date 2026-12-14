@@ -43,6 +43,36 @@ ui=swap(ui,'    render();\n  }, (err) => console.warn("Live-Abgaben:", err)));',
     render(confirmed);
   }, (err) => console.warn("Live-Abgaben:", err)));""")
 ui=swap(ui,'state.publishUnsubs.push(onSnapshot(collection(db, "quizzes", code, "submissions"), (snap) => {','state.publishUnsubs.push(onSnapshot(collection(db, "quizzes", code, "submissions"), {includeMetadataChanges:true}, (snap) => {')
+ui=swap(ui,'  container.append(field);\n}\n\nfunction renderAnswerEditor',"""  container.append(field);
+  const code=state.currentQuiz?.id,uid=state.user?.uid,epoch=authStateGeneration;
+  if(!guestTourRepo&&code&&uid&&location.hostname==='gradecrew-staging-2026.web.app'&&q.scanMode==='extend'){
+    void import('./trial-wilma.mjs').then(async ({isTrialCode,allowScan})=>{
+      if(!await isTrialCode(code,'PIN')||!field.isConnected)return;
+      const button=doc.createElement('button'),status=doc.createElement('p');
+      status.setAttribute('role','status');
+      button.type='button';button.className='button secondary';
+      button.textContent='Gespeicherte Aufgabe für Schüler-Scans freigeben';
+      status.textContent='Nur für erfundene Testtexte ohne persönliche Daten. Die KI startet erst nach Zustimmung pro Seite.';
+      button.onclick=async()=>{
+        button.disabled=true;
+        const rev=draftRevision;
+        const current=()=>epoch===authStateGeneration&&state.user?.uid===uid&&state.currentQuiz?.ownerId===uid&&
+          state.currentQuiz?.id===code&&!state.currentQuiz.published&&state.questions.length===1&&
+          !state.isDirty&&rev===draftRevision&&button.isConnected;
+        try{
+          const {scanSourceHash}=await import('../scan/scan-source-identity.mjs');
+          await allowScan({current,sourceHash:scanSourceHash,question:{...sanitizeQuestionForSave(q),id:q.id},
+            call:async payload=>(await httpsCallable(getFunctions(app,'europe-west1'),'scanEvidenceAction')(
+              {...payload,quizId:code,questionId:q.id})).data});
+          status.textContent='Scannen ist für die gespeicherte Aufgabe freigegeben.';
+        }catch{status.textContent='Freigabe unklar. Prüfe die gespeicherte Fassung und lade sie neu.';button.disabled=false;}
+      };
+      field.after(button,status);
+    }).catch(()=>{});
+  }
+}
+
+function renderAnswerEditor""".replace('PIN',pin))
 runtime=swap(runtime,'     const previous=job.exists?job.data():null;',"""
      if(projectId==='gradecrew-staging-2026'&&createHash('sha256').update(data.quizId).digest('hex')==='PIN'){
        const scope=db.doc('_wilmaPilotPrivate/essay-trial-'+data.quizId),grant=(await tx.get(scope)).data();
