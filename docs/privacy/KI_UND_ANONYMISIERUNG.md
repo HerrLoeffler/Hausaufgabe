@@ -69,6 +69,27 @@ Die Fristen sind Vorschläge zur Prüfung. Sie sind keine zugesagten Löschfrist
 
 **Abnahmefragen für eine spätere Umsetzung.** Bleibt der Schreibfehler erhalten? Zählt eine später geänderte Bewertung nur einmal? Kann der externe Dienst den Auftrag mit einem früheren Kind verknüpfen? Lässt sich aus zwei Statistikansichten die Einzelentscheidung ableiten? Was geschieht bei Dienstwechsel oder ausstehender Löschung? Diese Fragen mit fiktiven Datensätzen getrennt prüfen.
 
+## 6 · Aufwand und Reihenfolge für eine Pilotschule
+
+Arbeitsannahmen für einen ersten Betrieb in Bayern. Geplant sind dieselbe Produktversion für mehrere Schulen und je Schule ein eigener Satz an Freigaben, Empfängern und Fristen. Die Aufwandsspannen dienen der Planung. Es liegt kein Angebot vor.
+
+| Reihenfolge | Aufwand im Team | Externe Rechtsprüfung | Ergebnis für die Entscheidung |
+|---|---:|---:|---|
+| 1 · Firebase und KI | 24–40 h | 2–4 h | Für die beiden fiktiven Fälle aus Abschnitt 5 je Dienst den realen Empfänger, die Einstellungen, Regionen, Vertragsbedingungen, Löschwege und Kosten pro Vorgang dokumentieren. Gesonderte Liste bestehender Testbestände mit Entscheidung zu Rückgabe, Sicherung oder Löschung. |
+| 2 · Schulfreigabe und AVV | 12–20 h | 3–6 h | Versioniertes Grundpaket mit vertraglichen Anlagen, Maßnahmen, Dienstleisterliste, Hinweisen für Familien und Änderungsverlauf. Im Schulanhang Verantwortliche, zugelassene Funktionen, Fristen, Ansprechpartner und Entscheidung dokumentieren. |
+| 3 · DSFA und KI-Verordnung | 16–24 h | 3–6 h | Vorbefüllte Risikobeurteilung mit Prüfbelegen und offenen schulischen Entscheidungen. Für Wilma Zweck und tatsächlichen Einfluss auf Punkte und Noten gesondert beurteilen. |
+| 4 · Löschautomatik | 40–68 h | in 1–3 | Vorschau, überprüfbarer Export, Ausnahmen, automatischer Löschlauf, Fehlermeldungen, Wiederholung, Abschlusskontrolle und Wiederherstellungstest. |
+| Querschnitt · Lernfundus und Statistik | 36–60 h | in 1–3 | Ableitung und Prüfung allgemeiner Bewertungsmuster sowie anonymer Zähler. Einzeldaten, Rohtexte und Verknüpfungen bleiben aus dem gemeinsamen Bestand heraus. |
+| Gesamt | 128–212 h | 8–16 h | Zusätzlich 8–16 Stunden unabhängige technische Prüfung einplanen. |
+
+**Erste Entscheidung.** Anhand der Datenwege und konkreten Vertragsunterlagen zunächst drei bis fünf der kalkulierten Rechtsstunden für Rollen, Zulässigkeit der Ableitung anonymer Muster, Übermittlungen und Wilmas Einordnung einsetzen. Größere Migrationen, ein etwaiges vollständiges Konformitätsverfahren nach der KI-Verordnung und die Arbeitszeit der Schule sind gesondert zu kalkulieren.
+
+**Firebase gezielt beurteilen.** Bei einer Schule mit reiner EU-Vorgabe zuerst den Anmeldeweg beurteilen. Falls nötig eine zulässige alternative Anmeldung samt Prüfung aller nachfolgenden Identitätsdienste kalkulieren. Vor einem Wechsel der Datenbank den Grund je Dienst belegen. [Firestore-TTL](https://firebase.google.com/docs/firestore/ttl) entfernt keine Unterkollektionen. Dateien, Unterkollektionen, Protokolle und Sicherungen haben eigene Löschwege. Eine fiktive Arbeit mit abgelaufener Frist muss verschwinden, eine gesperrte erhalten bleiben. Nach einer Rücksicherung dieselben Bedingungen erneut prüfen.
+
+**Kosten und Qualität.** Mit derselben Serie erfundener Arbeiten Zeitbedarf und abgerechneten Verbrauch je Modell, OCR-Seiten, Wiederholungen, Speicher, Serveraufrufe und Betreuung getrennt erfassen. Bei 0, 20 und 100 Prozent Zweitprüfung den zusätzlichen Aufwand mit vermiedenen Fehlbewertungen vergleichen. Aufsätze und kurze Rechenaufgaben getrennt auswerten. Kosten pro Schule und pro Abgabe neben den gemeinsamen Betriebskosten ausweisen. Keine Produktentscheidung allein aus Listenpreisen ableiten.
+
+Weitere Prüfhilfen sind die [bayerischen DSFA-Unterlagen](https://www.datenschutz-bayern.de/nav/1801.html), die [Vertragsklauseln für die Auftragsverarbeitung](https://eur-lex.europa.eu/eli/dec_impl/2021/915/oj/deu) und die [KI-Verordnung, Art. 6 und Anhang III Nr. 3](https://eur-lex.europa.eu/eli/reg/2024/1689/oj/deu).
+
 ## Quellen und Grenzen
 
 - [DSGVO, insbesondere Erwägungsgrund 26 und Art. 5, 6, 25, 28, 35–36, 44 ff.](https://eur-lex.europa.eu/eli/reg/2016/679/oj/deu) und [Europäischer Datenschutzausschuss zur Anonymisierung](https://www.edpb.europa.eu/topics/ai-and-technology/anonymisation-pseudonymisation_en).
