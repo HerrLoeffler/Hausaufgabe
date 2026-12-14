@@ -27,5 +27,9 @@ const $=sel=>w.document.querySelector(sel),all=sel=>[...w.document.querySelector
  await go('tests');await go('library');await go('template:'+k);await click('#create button');await prefix('preview');let n=state().tests[0].q.length;for(let i=0;i<n;i++){await go('goto:'+i);exists('#answer');assert.ok($('#answer').childElementCount>0)}
  await click('.brand');log.push('Vorlage '+k)}
  await go('tests');await prefix('more');await prefix('star');assert.ok($('.fav'));log.push('Favorit');
+ await go('home');assert.ok($('.sign').href.includes('lang=de'));assert.ok($('.studententry').href.includes('lang=de'));log.push('Deutsch beim Erstaufruf');
+ await click('.monitor button');await prefix('preview');type('[name=response]','47');await go('goto:4');await go('handin');await go('submitPreview');await go('stop');await go('endnow');
+ const run=state().tests.find(t=>t.code==='GC7A24');
+ assert.equal(run.docs.length,17);assert.deepEqual(run.docs.map(d=>d.num),Array.from({length:17},(_,i)=>i+1));assert.equal(run.docs[16].answers[0],'47');log.push('16 Beispiele und eigene Abgabe ohne doppelte Nummer');
  assert.deepEqual(faults,[]);console.log('PASS',log.length,log.join(', '));w.close()
 })().catch(err=>{console.error(err.message.slice(0,250),w.location.hash,log);w.close();process.exitCode=1})

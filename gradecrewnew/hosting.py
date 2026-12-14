@@ -1,5 +1,5 @@
 """GC-DESIGN-05. Transfer a reviewed static snapshot into the dedicated test site only."""
-import gzip, hashlib, json, pathlib, re, sys, time, urllib.parse
+import gzip, hashlib, json, re, sys, time, urllib.parse
 from pathlib import Path
 
 PROJECT = 'gradecrew-staging-2026'
@@ -7,7 +7,7 @@ ROOT = 'projects/' + PROJECT + '/sites/'
 SRC, DST = ROOT + PROJECT, ROOT + 'gradecrewnew'
 BASE = SRC + '/versions/5b58d3998a9038f4'
 API = 'https://firebasehosting.googleapis.com/v1beta1/'
-FILES = {'/index.html','/workspace.html','/new/account.css','/new/account.js','/new/schule.webp'}
+FILES = {'/index.html','/workspace.html','/secure-student.html','/new/account.css','/new/account.js','/new/schule.webp'}
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 def digest(value):
@@ -101,7 +101,7 @@ def run(mode):
     old=inventory(BASE,'FINALIZED')
     check(len(old)==850 and digest(old)=='cb7b3093d9dd96e71a198312207a28459488d2fc71eaeb2a182a632ddaa38398','source changed')
     target={**old,**delta}
-    check(len(target)==853 and sum(old.get(k)!=v for k,v in target.items())==5,'unexpected diff')
+    check(len(target)==853 and sum(old.get(k)!=v for k,v in target.items())==6,'unexpected diff')
     print('850 source files verified, target',digest(target),flush=True)
     if mode in ['check','prepare']:
         guard(m['prev'])
@@ -145,6 +145,6 @@ def run(mode):
         print('Released',r['name'],v,flush=True)
     check(current()==v.split('/')[-1] and inventory(v,'FINALIZED')==target,'published inventory differs')
     public(m['hashes'])
-    print('Verified',v,'853 files, 848 preserved, only gradecrewnew published')
+    print('Verified',v,'853 files, 847 preserved, only gradecrewnew published')
 if __name__=='__main__':
     run(sys.argv[1] if len(sys.argv)>1 else 'check')

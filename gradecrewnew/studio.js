@@ -1,6 +1,14 @@
 (()=>{
 'use strict';
 if(hosted&&['test','template','firstGuide','preview','intent','mode','oobCode','apiKey','continueUrl'].some(k=>new URLSearchParams(location.search).has(k))){const u=new URL(location.href);u.pathname='/workspace.html';location.replace(u.href);return}
+// Start the German demonstration in German and respect any earlier language selection.
+function entry(path){
+ const u=new URL(path,originNew);
+ let preferred='';
+ try{preferred=localStorage.getItem('gradecrew.uiLocale')||''}catch{}
+ if(!preferred)u.searchParams.set('lang','de');
+ return u.href
+}
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], shell=$('#shell'), dialog=$('#modal');
 const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
 const ic=(k,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[k]||''}</svg>`;
@@ -44,7 +52,7 @@ function navigation(){
  let active=({edit:'tests',results:'review',live:'home',room:'classes',library:'tests'})[view]||view;
  const n=[['home','Übersicht','LayoutDashboard'],['tests','Meine Tests','Files'],['classes','Klassen','UsersRound'],['review','Korrekturen','ClipboardCheck']];
  const pending=db.tests.filter(t=>t.stage==='review').reduce((s,t)=>s+left(t),0);
- return `<header><div class="wrap bar">${logo()}<nav aria-label="Hauptmenü">${n.map(([a,t,i])=>btn(a,`<span>${t}</span>`+(a==='review'&&pending?`<b class="count">${pending}</b>`:''),i,'navitem',a===active?'aria-current="page"':'')).join('')}</nav><div class="tools">${icon('search','Search','Suchen (⌘ K)')}<a class="sign" href="${originNew}/workspace.html?intent=login">Anmelden</a><i class="divider"></i><button type="button" data-go="profile" class="profile" aria-label="Demoprofil und Testumgebung"><span class="avatar">${hosted?'AM':'ML'}</span><span class="who">Demo</span>${ic('ChevronDown',16)}</button></div></div></header>`
+ return `<header><div class="wrap bar">${logo()}<nav aria-label="Hauptmenü">${n.map(([a,t,i])=>btn(a,`<span>${t}</span>`+(a==='review'&&pending?`<b class="count">${pending}</b>`:''),i,'navitem',a===active?'aria-current="page"':'')).join('')}</nav><div class="tools">${icon('search','Search','Suchen (⌘ K)')}<a class="sign" href="${esc(entry('/workspace.html?intent=login'))}">Anmelden</a><i class="divider"></i><button type="button" data-go="profile" class="profile" aria-label="Demoprofil und Testumgebung"><span class="avatar">${hosted?'AM':'ML'}</span><span class="who">Demo</span>${ic('ChevronDown',16)}</button></div></div></header>`
 }
 function footer(){return `<footer class="wrap"><span>${ic('Laptop',16)} ${offline?'Nur in diesem Tab':'Lokale Demo'} · Beispieldaten</span><div>${hosted?'<a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a>':''}${btn('access','GradeCrew öffnen','ExternalLink','textlink')}${btn('help','Hilfe','CircleHelp','textlink')}</div></footer>`}
 function render(top=true){
@@ -60,6 +68,8 @@ function render(top=true){
  const page={home:home,tests:testsPage,classes:classesPage,room:roomPage,review:()=>id&&t?correction(t):reviewList(),edit:()=>editor(t),preview:()=>preview(t),live:()=>live(t),results:()=>results(t),library:templatesPage,access:accessPage}[view];
  document.body.className='page-'+view;const exam=view==='preview';
  shell.innerHTML=`${exam?'':navigation()}<main tabindex="-1" id="content" class="wrap">${page()}</main>${exam?'':footer()}`;
+ const activeQuestion=$('.edit .sidebtn[aria-current]');
+ if(activeQuestion){const list=activeQuestion.parentElement;if(list.scrollWidth>list.clientWidth)list.scrollLeft=activeQuestion.offsetLeft-(list.clientWidth-activeQuestion.offsetWidth)/2;if(list.scrollHeight>list.clientHeight)list.scrollTop=activeQuestion.offsetTop-(list.clientHeight-activeQuestion.offsetHeight)/2}
  document.title=($('#content h1')?.textContent||'Übersicht')+' · GradeCrew';
  updateClock();if(top){if(loaded)$('#content').focus({preventScroll:true});window.scrollTo(0,0)}loaded=true;
 }
@@ -68,13 +78,13 @@ function home(){
  const recent=sorted().filter(t=>t.stage!=='archive'&&t!==live&&t!==todo).slice(0,4);
  return `<section class="hero"><div><div class="date">${ic('CalendarDays',17)}${prettyDate(new Date(),{weekday:'long',year:'numeric'})}</div>
  <h1>Hallo, ${esc(db.display)}!<svg class="rays" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M7 15l4-11M17 21l13-10M21 31l12-1"/></svg></h1>
- <div class="actions">${btn('new','Neuer Test','Plus','btn primary')}${btn('scan','Arbeit scannen','ScanLine','btn white')}</div></div><a class="studententry" href="${originNew}/secure-student.html">${ic('GraduationCap',19)} Zum Test</a></section>
+ <div class="actions">${btn('new','Neuer Test','Plus','btn primary')}${btn('scan','Arbeit scannen','ScanLine','btn white')}</div></div><a class="studententry" href="${esc(entry('/secure-student.html'))}">${ic('GraduationCap',19)} Zum Test</a></section>
  ${live||todo?`<section class="focus"><div class="heading focustitle"><h2>Heute im Blick</h2>${btn('profile','Demo · Beispieldaten','Info','textlink demo')}</div><div class="pair">${live?focusCard(live,true):''}${todo?focusCard(todo,false):''}</div></section>`:''}
  <section><div class="heading"><h2>Zuletzt bearbeitet</h2>${btn('tests','Alle Tests '+ic('ChevronRight',16),'','textlink')}</div><div class="panel rows">${rows(recent)}</div></section>`
 }
 function focusCard(t,running){
  const n=running?t.received:done(t),max=running?t.size:t.docs.length;
- return `<article class="focuscard ${running?'monitor':'grading'}"><div class="rowline">${tag(running?'live':'review',running?'Live':'Korrektur')}${running?`<span class="clock">${ic('Clock',17)}<strong data-timer="${t.id}">${timeText(remain(t))}</strong> ${t.pause!=null?'Pause':'übrig'}</span>`:`<span class="openleft">${left(t)} offen</span>`}</div>
+ return `<article class="focuscard ${running?'monitor':'grading'}"><div class="rowline">${tag(running?'live':'review',running?'Live':'Korrektur')}${running?`<span class="clock">${ic('Clock',17)}<strong data-timer="${t.id}">${timeText(remain(t))}</strong><span data-time-label>${t.pause!=null?'Pause':'übrig'}</span></span>`:`<span class="openleft">${left(t)} offen</span>`}</div>
  <h3>${esc(t.title)}</h3><div class="muted">${label(t)}</div>
  <div class="rowline bottom"><div class="progress"><div><strong>${n}</strong> von ${max} ${running?'abgegeben':'korrigiert'}</div><div class="meter" role="progressbar" aria-label="${running?'Abgegeben':'Korrigiert'}" aria-valuenow="${n}" aria-valuemax="${max}"><i style="width:${100*n/Math.max(1,max)}%"></i></div></div>
  ${btn('open:'+t.id,running?'Live-Ansicht':'Weiter korrigieren',running?'Radio':'PenLine','btn compact')}</div></article>`
@@ -87,7 +97,7 @@ const newBtn=()=>btn('new','Neuer Test','Plus','btn primary');
 function testsPage(){
  const counts=filterTests(query,status,room);
  return `${head('Meine Tests','',btn('library','Vorlagen','LibraryBig')+newBtn())}
- <section class="panel"><div class="filterrow"><label class="search">${ic('Search')}<input id="find" placeholder="Tests durchsuchen" type="search" aria-label="Tests durchsuchen" value="${esc(query)}"></label>${sel('room',[['','Alle Klassen'],...rooms()],room,'id="room"')}${sel('status',[['all','Alle Status'],['star','Favoriten'],...Object.entries(steps)],status,'id="status"')}</div>
+ <section class="panel"><div class="filterrow"><label class="search">${ic('Search')}<input id="find" placeholder="Tests durchsuchen" type="search" aria-label="Tests durchsuchen" value="${esc(query)}"></label>${sel('room',[['','Alle Klassen'],...rooms()],room,'id="room" aria-label="Nach Klasse filtern"')}${sel('status',[['all','Alle Tests'],['star','Favoriten'],...Object.entries(steps).map(([v,s])=>[v,({draft:'Entwürfe',archive:'Archiv'})[v]||s])],status,'id="status" aria-label="Nach Status filtern"')}</div>
  <div class="tabs">${[['all','Alle'],['draft','Entwürfe'],['ready','Bereit'],['live','Live'],['review','Korrektur'],['done','Beendet'],['star','Favoriten'],['archive','Archiv']].map(([k,v])=>btn('filter:'+k,v,'','tab',`aria-pressed="${status===k}"`)).join('')}</div>
  <div class="rows" id="tests">${rows(counts)}</div></section>`
 }
@@ -103,11 +113,11 @@ function reviewList(){
  return head('Korrekturen',waiting.reduce((n,t)=>n+left(t),0)+' offene Arbeiten',btn('scan','Arbeit scannen','ScanLine','btn primary'))+(waiting.length?`<div class="pair">${waiting.map(t=>focusCard(t,false)).join('')}</div>`:`<div class="empty panel">${face('wilma',84)}<h3>Alles korrigiert</h3></div>`)+`<section><h2>Ergebnisse</h2><div class="panel rows">${finished.length?rows(finished):'<div class="empty">Hier erscheinen abgeschlossene Korrekturen.</div>'}</div></section>`
 }
 function templatesPage(){
- return head('Vorlagen','Wähle einen Ausgangspunkt für deinen Test.',newBtn(),['tests','Meine Tests'])+`<div class="tiles">${themes.map(([k,title,subject])=>`<button class="panel tile" data-go="template:${k}">${mark({subject})}<strong>${title}</strong><small>${subject} · ${templates()[k].length} Aufgaben · ${total({q:templates()[k]})} Punkte</small><span class="textlink">${ic('Copy',18)} Als Entwurf verwenden</span></button>`).join('')}</div>`
+ return head('Vorlagen','Wähle einen Ausgangspunkt für deinen Test.',newBtn(),['tests','Meine Tests'])+`<div class="tiles">${themes.map(([k,title,subject])=>`<button class="panel tile" data-go="template:${k}">${mark({subject})}<strong>${title}</strong><small>${subject} · ${templates()[k].length} ${templates()[k].length===1?'Aufgabe':'Aufgaben'} · ${total({q:templates()[k]})} Punkte</small><span class="textlink">${ic('Copy',18)} Als Entwurf verwenden</span></button>`).join('')}</div>`
 }
 function accessPage(){
  return head('GradeCrew öffnen','Die Beispieldaten bleiben auf diesem Gerät. Externe Bereiche öffnen sich in einem eigenen Tab.','',['home','Übersicht'])+
- `<div class="pair"><section class="panel pad"><h2>Testumgebung</h2>${link(originNew+'/workspace.html?intent=login','Lehrkraft anmelden','KeyRound','Deine Tests, Klassen und Live-Ansicht')}${link(originNew+'/secure-student.html','Mit Testcode teilnehmen','GraduationCap')}${link(originNew+'/workspace.html?intent=register','Testkonto erstellen','UserRoundPlus')}${link(Stage+'/homepage/','Interaktive Aufgaben ansehen','MousePointerClick')}</section>
+ `<div class="pair"><section class="panel pad"><h2>Testumgebung</h2>${link(entry('/workspace.html?intent=login'),'Lehrkraft anmelden','KeyRound','Deine Tests, Klassen und Live-Ansicht')}${link(entry('/secure-student.html'),'Mit Testcode teilnehmen','GraduationCap')}${link(entry('/workspace.html?intent=register'),'Testkonto erstellen','UserRoundPlus')}${link(Stage+'/homepage/','Interaktive Aufgaben ansehen','MousePointerClick')}</section>
  <section class="panel pad"><h2>Werkzeuge auf Staging</h2>${link(Stage+'/workspace.html','Staging öffnen','Laptop','Klassen, Live-Ansicht und Digitalisierung')}${link(Stage+'/wilma/workspace.html?scanPilot=1','Wilma & Handschrift','ScanLine','Aufsätze und Korrekturlabor')}${link(Stage+'/remy-labor/','Remy-Labor','Sparkles','Aufgabenentwicklung')}${link(Stage+'/lerngehirn/','Lerngehirn','Lightbulb')}${link(Stage+'/support.html','Hilfe & Kontakt','CircleHelp')}</section></div>
  <section class="panel pad"><h2>Schulversion</h2>${hint('Hier verlässt du die Demo. Änderungen unter gradecrew.de wirken sich auf echte Daten aus.')}${link(school+'/','GradeCrew.de','School','Öffentliche Startseite')}</section>`
 }
@@ -128,7 +138,7 @@ function editor(t){
  const optLabel=({multi:'Antwortmöglichkeiten',single:'Antwortmöglichkeiten',drop:'Antwortmöglichkeiten',match:'Paare als Begriff | Auswahl',mark:'Text zum Markieren',order:'Gemischte Elemente',groups:'Begriffe zum Sortieren',images:'Bildfolge als Symbole',gap:'Text mit ___ für jede Lücke'})[format];
  return `<div class="rowline editorbar">${btn('tests','Meine Tests','ChevronLeft','back')}<small id="saveState">${offline?'Nur in diesem Tab':'Lokal gespeichert'}</small></div>
  ${head(t.title||'Ohne Titel',meta(t)+' · '+money(total(t))+' Punkte',icon('meta','Settings','Testdetails')+icon('print:'+id,'Printer','Drucken')+btn('preview:'+id,'Vorschau','Eye')+btn('ready','Bereitstellen','Check','btn primary'))}
- <div class="split edit"><aside class="panel pad"><h2>Aufgaben</h2><div class="sidelist">${t.q.map((a,i)=>btn('pick:'+i,`<b>${i+1}</b><span>${kind[a.type]}</span><small>${money(a.pts)} P.</small>`,'','sidebtn',i===qno?'aria-current="true"':'')).join('')}</div>${btn('addq','Aufgabe','Plus','btn tint block')}</aside>
+ <div class="split edit"><aside class="panel pad"><h2>Aufgaben</h2><div class="sidelist">${t.q.map((a,i)=>btn('pick:'+i,`<b>${i+1}</b><span>${kind[a.type]}</span><small>${money(a.pts)} P.</small>`,'','sidebtn',`aria-label="Aufgabe ${i+1}, ${kind[a.type]}, ${money(a.pts)} P." ${i===qno?'aria-current="true"':''}`)).join('')}</div>${btn('addq','<span>Aufgabe</span>','Plus','btn tint block','aria-label="Aufgabe hinzufügen"')}</aside>
  <article class="panel pad stack"><div class="rowline"><h2>Aufgabe ${qno+1}</h2><div class="actions">${icon('up','ArrowUp','Nach oben')}${icon('down','ArrowDown','Nach unten')}${icon('dupq','Copy','Aufgabe duplizieren')}${t.q.length>1?icon('delq','Trash2','Aufgabe entfernen'):''}</div></div>
  <div class="formrow"><label>Aufgabenformat${sel('type',Object.entries(kind),format,'id="format"')}</label>
  <label>Punkte<input name="pts" id="pts" type="number" min=".5" step=".5" max="100" required value="${x.pts}"></label></div>
@@ -182,7 +192,7 @@ function live(t){
  <div><small>Abgegeben</small><div class="bignum">${n} / ${t.size}</div><div class="meter"><i style="width:${100*n/t.size}%"></i></div></div><div>${btn('preview:'+t.id,'Als Schüler testen','GraduationCap','btn primary')}${hint('Abgabe in der lokalen Demo')}</div></div>
  <section><div class="heading"><h2>Klasse ${esc(group(t).name)}</h2>${btn('access','Echte Live-Ansicht','ExternalLink','textlink')}</div><div class="roster">${Array.from({length:t.size},(_,i)=>`<div class="person panel">${ic(i<n?'CircleCheck':i<t.started?'PenLine':'Clock')}<strong>Person ${i+1}</strong><small>${i<n?'Abgegeben':i<t.started?'In Arbeit':'Wartet'}</small></div>`).join('')}</div></section>`
 }
-function updateClock(){for(let el of $$('[data-timer]')){const t=byId(el.dataset.timer);if(!t)continue;el.textContent=t.pause!=null?timeText(t.pause):remain(t)?timeText(remain(t)):'Zeit abgelaufen'}}
+function updateClock(){for(let el of $$('[data-timer]')){const t=byId(el.dataset.timer);if(!t)continue;const label=el.parentElement.querySelector('[data-time-label]');const value=remain(t);if(label)label.hidden=value===0;el.textContent=value?timeText(value):'Zeit abgelaufen'}}
 function correction(t){
  let d=t.docs[docno];if(!d)return results(t);
  return `${head(t.title,`${label(t)} · ${done(t)} von ${t.docs.length} korrigiert`,btn('resultsview','Stand ansehen','ChartColumnIncreasing'),['review','Korrekturen'])}
@@ -222,13 +232,15 @@ function runTest(t){
 }
 function endTest(t){
  if(t.stage!=='live')return;
- while(t.docs.length<t.received)t.docs.push({id:uid(),num:t.docs.length+1,answers:['72',Array.from({length:35},(_,i)=>i),'60 €',t.docs.length%2?'Der Preis ist gleich, weil beide Änderungen 20 % betragen.':'Aus 100 € werden 120 €. Davon ziehe ich 24 € ab. Das Ergebnis ist 96 €.','48'],scores:[],note:'',reviewed:false});
+ // Only the seeded live test has simulated submissions. Keep every manually submitted number.
+ if(t.code==='GC7A24')for(let num=1;num<=Math.min(16,t.received);num++)if(!t.docs.some(d=>d.num===num))t.docs.push({id:uid(),num,answers:['72',Array.from({length:35},(_,i)=>i),'60 €',num%2?'Der Preis ist gleich, weil beide Änderungen 20 % betragen.':'Aus 100 € werden 120 €. Davon ziehe ich 24 € ab. Das Ergebnis ist 96 €.','48'],scores:[],note:'',reviewed:false});
+ t.docs.sort((a,b)=>a.num-b.num);
  t.stage=t.docs.length?'review':'done';stamp(t);storeDb('Testlauf beendet');route(dest(t),t.id)
 }
 function showSummary(t){
  const values=answers(t),open=t.q.filter(x=>!answered(x,values[x.id])).length;
  if(t.stage==='live'&&(t.pause!=null||remain(t)===0))return modal('Abgabe pausiert',`<p>Setze den Testlauf fort oder verlängere die Zeit. Deine Eingaben bleiben hier gespeichert.</p><div class="end">${btn('open:'+id,'Zur Live-Ansicht','','btn primary')}</div>`);
- ask('Vorschau abgeben?',`${open?`${open} von ${t.q.length} Aufgaben sind noch offen.`:'Du hast alle Aufgaben bearbeitet.'} ${t.stage==='live'?'Die Abgabe zählt im lokalen Testlauf.':'Du erhältst eine eigene Übungskopie zur Korrektur. Das Original bleibt erhalten.'} Es wird nichts an die Schule gesendet.`,'submitPreview','Jetzt abgeben')
+ ask('Vorschau abgeben?',`${open?`${open===1?(t.q.length===1?'Die Aufgabe ist noch offen.':`Eine von ${t.q.length} Aufgaben ist noch offen.`):`${open} von ${t.q.length} Aufgaben sind noch offen.`}`:'Du hast alle Aufgaben bearbeitet.'} ${t.stage==='live'?'Die Abgabe zählt im lokalen Testlauf.':'Du erhältst eine eigene Übungskopie zur Korrektur. Das Original bleibt erhalten.'} Es wird nichts an die Schule gesendet.`,'submitPreview','Jetzt abgeben')
 }
 function submitPreview(t){
  if(!db.previews[t.id])return;
