@@ -23,4 +23,12 @@ GC-EXTENDED-QUESTION-TYPES-01. Fachchat Modellstudio 3D, Chat-Link unbekannt. Na
 * Aktueller main 4e09043c, Statuslauf 49306028392 / 151710595731. #296 +19/−0 im alten Visual-Zweig, Remy-Rezepte +0/−3. #468, #470 und #473 separat. Keine gemeinsame App-, Staging- oder Builddatei bearbeitet. Keine bekannten offenen externen Aufträge dieses Teilumfangs. Keine CI-/Deploy-Aussage für die Privatfassung. Lehrkraftdatei enthält Lösungen.
 * Eigener Teilumfang SEC14/15 und PRIV12/13/15/19, nur lokal durch Fachchat mit den obigen technischen Proben geprüft. Unabhängige Freigabe offen. SEC17 für eine spätere Schülerintegration offen. Keine unveränderte Weitergabe an Klassen. Staging, Functions, Rules, Production und automatische Aufgabenauswahl unverändert.
 
-Nächste Aktion ist ein Sicht- und Bedienlauf der lokalen Lehrkraftausgabe auf schmalem Handy, Tablet und Desktop mit Drehung, geänderten Stapeln und Filmsteuerung.
+### Bedienprüfung der gespeicherten Ausgabe · 14.12.2026, 19:05 UTC
+
+Der Fachchat prüfte die unveränderte HTML-Ausgabe von 13a058c8 in der Dateivorschau mit Chrome. Die Prüfung bezieht sich auf die lokale Lehrkraftversion 2.1.
+
+* Bei 1388, 768 und 376 CSS-Pixeln Breite passte der Inhalt in die innere Ansicht. In der schmalen Simulation war die äußere Vorschau teilweise beschnitten. Zusätzlich die Handy- und Tabletansicht des Editors geprüft. Keine vollständige Sichtprüfung auf einem Mobilgerät.
+* Drehen, Zählen, Schichten trennen und einzelne Filmschritte geprüft. Bei fehlendem Volumen blieb der Rechenweg verborgen. Eine geänderte Antwort nahm Ergebnis und Lösung zurück. Die volle und die halbe Punktzahl stimmten. Die Anstrichaufgabe ergab 32 freie Flächen und 128 cm².
+* Eine Kopie im Editor von 13 auf 14 Würfel und von 2 cm auf 3 cm Kantenlänge geändert. Bewertung und letzter Filmschritt ergaben 378 cm³. Der Film zeigte die zusätzliche vierte Schicht. Testeingabe und Kopie zurückgenommen, sechs Beispielaufgaben mit 15 Punkten erhalten.
+
+Stand weiterhin branch_only. Für die nächste Abnahme die Drehung per Finger, Zahleneingabe und Filmsteuerung auf einem echten iPad und einem schmalen Smartphone prüfen. Fachliche Abnahme und eine getrennte Schülerlaufzeit bleiben offen.

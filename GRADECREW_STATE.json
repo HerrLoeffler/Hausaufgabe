@@ -4392,7 +4392,7 @@
     },
     {
       "id": "extended-question-types-01",
-      "local_model_studio_3d": {"stage": "branch_only", "branch": "feature/modellstudio-3d-20261214", "private_commit": "13a058c8d1ce94ff5e4018bd2fc53e0ad0b6615a", "handoff": "workstreams/modellstudio-20261214.md", "scope": "Local teacher studio 2.1, 108 additional cube tasks. No school runtime or deployment.", "next": "Review on desktop, small phone and tablet"},
+      "local_model_studio_3d": {"stage": "branch_only", "branch": "feature/modellstudio-3d-20261214", "private_commit": "13a058c8d1ce94ff5e4018bd2fc53e0ad0b6615a", "handoff": "workstreams/modellstudio-20261214.md", "scope": "Local teacher studio 2.1, 108 additional cube tasks. No school runtime or deployment.", "browser_check": "Saved teacher HTML checked in Chrome at inner widths of 376, 768 and 1388 CSS pixels. See handoff for preview limits.", "next": "Physical iPad and phone touch checks, then teacher review"},
       "local_model_studio": {"stage": "branch_only", "branch": "feature/modellstudio-20261214", "private_commit": "3c974583f92c858113391f4c2904d9ee46ebf908", "handoff": "workstreams/modellstudio-20261214.md", "next": "Visual, audio, touch and teacher review"},
       "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
       "stage": "staging_deployed",
