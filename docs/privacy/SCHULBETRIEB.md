@@ -1,5 +1,7 @@
 # GradeCrew im Schulbetrieb · Entscheidungsblatt Bayern
 
+> **Überholter Entwurf vom 14.12.2026.** Die nachfolgende manuelle Variante und die darin enthaltenen Ausschlüsse entsprechen nicht der Produktentscheidung. Nicht ausrollen oder als Schulunterlage verwenden. Maßgeblich für die weitere Planung ist [Externe KI, anonymer Lernfundus und anonyme Statistik](KI_UND_ANONYMISIERUNG.md).
+
 **14. Dezember 2026 · Für echte Schülerarbeiten ist die Freigabe offen.** Die technische Erprobung ist mit erfundenen Testdaten möglich. Die Änderungen sind Entwürfe. Der veröffentlichte Dienst, seine Verträge und die bisher gespeicherten Daten bleiben unverändert.
 
 [Arbeitsunterlagen für Schule und Betrieb](SCHULUNTERLAGEN.md) · [Functions-Entwurf #471](https://github.com/HerrLoeffler/Hausaufgabe/pull/471) · [Übergabe](../../workstreams/privacy-controls-integration-20261010.md) · [Vorprüfung #366](https://github.com/HerrLoeffler/Hausaufgabe/pull/366)

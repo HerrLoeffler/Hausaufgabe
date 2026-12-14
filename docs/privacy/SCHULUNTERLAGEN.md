@@ -1,5 +1,7 @@
 # Arbeitsunterlagen für eine Schule in Bayern
 
+> **Überholter Entwurf vom 14.12.2026.** Die nachfolgende manuelle Variante und die darin enthaltenen Ausschlüsse entsprechen nicht der Produktentscheidung. Nicht ausrollen oder als Schulunterlage verwenden. Maßgeblich für die weitere Planung ist [Externe KI, anonymer Lernfundus und anonyme Statistik](KI_UND_ANONYMISIERUNG.md).
+
 Entwurf vom 14.12.2026 für manuell korrigierte GradeCrew-Leistungsnachweise. Schulentscheidung, Verträge und Wirksamkeitskontrollen stehen aus. Nur intern ausfüllen. Keine unterschriebenen Verträge, Kontaktdaten oder Schülerangaben in dieses Repository übertragen. [Datenwege, Stand und amtliche Quellen](SCHULBETRIEB.md).
 
 ## 1 · Verzeichnis der Verarbeitungstätigkeiten
