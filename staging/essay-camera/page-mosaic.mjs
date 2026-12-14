@@ -281,7 +281,7 @@ function align(ref,next,[x,y,w,h]){
     const loss=2*err/points.length+.25*(u*u+v*v);
     if(loss<min){min=loss;dx=u;dy=v;}
   }
-  if(min>45||Math.abs(dx)===4||Math.abs(dy)===4)return;
+  if(min>56||Math.abs(dx)===4||Math.abs(dy)===4)return;
   // Do not admit a different word or an occlusion merely because the ruling matches.
   // Compare local ink distribution at the same scale even for a blurred anchor.
   let aa=0,bb=0,ab=0,sa=0,sb=0,n=0;
@@ -295,7 +295,7 @@ function align(ref,next,[x,y,w,h]){
     aa+=u*u;bb+=v*v;ab+=u*v;sa+=u;sb+=v;n++;
   }
   const normalized=(ab-sa*sb/n)/Math.sqrt((aa-sa*sa/n)*(bb-sb*sb/n));
-  if(!(normalized>.81))return;
+  if(!(normalized>(min>45?.90:.81)))return;
   return [dx,dy];
 }
 function sameStrokes(ref,other,[x,y,w,h],[dx,dy]){
