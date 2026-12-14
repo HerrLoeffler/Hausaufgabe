@@ -170,3 +170,14 @@ test('tight portrait with tilted edges and a diagonal shadow can enter the scann
  const result=inspect(g.getImageData(0,0,384,512));
  assert.ok(result.box,result.hint);
 });
+test('a short last page can still be aligned on consecutive overview frames',()=>{
+  const c=createCanvas(W,H),g=c.getContext('2d');
+  g.fillStyle='#25262a';g.fillRect(0,0,W,H);g.fillStyle='#eee';g.fillRect(120,116,1290,1840);
+  g.fillStyle='#203058';g.font='46px Arial';g.fillText('Und so ging alles gut aus.',255,305);
+  const small=createCanvas(384,512).getContext('2d');small.drawImage(c,0,0,384,512);
+  const pix=small.getImageData(0,0,384,512);
+  const frame={c,im:gray(pix),result:inspect(pix)};
+  assert.ok(frame.result.box,frame.result.hint);
+  const {next}=live(frame);next(frame);
+  assert.equal(next(frame).complete,true);
+});
