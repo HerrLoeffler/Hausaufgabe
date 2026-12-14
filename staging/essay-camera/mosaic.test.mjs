@@ -86,3 +86,39 @@ test('a bright reflection blocks the affected area instead of declaring the page
  const {first}=start(frame);
  assert.equal(first.complete,false);assert.match(first.hint,/spiegelt/);
 });
+function softPage(radius){
+ const frame=shot(),ctx=frame.c.getContext('2d');
+ ctx.filter='blur('+radius+'px)';ctx.drawImage(source,0,0);
+ const prev=createCanvas(384,512).getContext('2d');
+ prev.imageSmoothingQuality='high';prev.drawImage(frame.c,0,0,384,512);
+ const pix=prev.getImageData(0,0,384,512);
+ return {c:frame.c,im:gray(pix),result:inspect(pix)};
+}
+test('a green region upgrades while its neighbours are blurry, a later softer full sheet never degrades it',()=>{
+ const {first,next,out}=start(softPage(1.45));
+ assert.ok(first.complete);
+ const crop=()=>out.getContext('2d').getImageData(110,110,400,310);
+ const initial=quality(gray(crop()),[0,0,400,310]);
+ const lower=out.getContext('2d').getImageData(100,1110,400,310).data;
+ next(top);const got=next(top);
+ assert.ok(got.improved?.length>0);
+ assert.ok(quality(gray(crop()),[0,0,400,310]).score>initial.score+.1);
+ assert.deepEqual(out.getContext('2d').getImageData(100,1110,400,310).data,lower);
+ const best=crop().data;
+ for(const f of [softPage(1.6),bottom,softPage(1.6)])next(f);
+ assert.deepEqual(crop().data,best);
+});
+test('a continuous slow sweep fills the missing half before the camera stops',()=>{
+ const {first,next}=start(top);assert.ok(!first.complete);
+ let state;
+ for(let i=1;i<=5;i++){
+   state=next(shot({ty:-i*24,blur:'top'}));
+   assert.ok(state.m);assert.equal(state.resting,false);
+ }
+ assert.equal(state.complete,true);
+});
+test('changing pages after all cells went green retains the best page',()=>{
+ const {next,out}=start(base),before=out.toBuffer('image/png');
+ for(let i=0;i<3;i++)assert.equal(next(shot({other:true})).m,undefined);
+ assert.ok(out.toBuffer('image/png').equals(before));
+});
