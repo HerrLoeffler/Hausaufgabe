@@ -1,5 +1,7 @@
 # GradeCrew aus Sicht einer Lehrkraft
 
+- GC-DESIGN-05 · Martin wählt gradecrew.de als gestalterische Grundlage für die öffentliche Homepage. Frühere Galerie bleibt Ideensammlung. Vorschlag für die nächste Runde: dunkelblauen Rahmen, Original-Crew links und interaktive Vorschau rechts erhalten. Lehreransicht derselben Aufgabe ergänzen. Konzept, branch_only, kein Deploy.
+
 GC-DESIGN-05 · Konzeptvorschlag vom 14.12.2026 · branch_only · [bestehende Übergabe](gradecrewnew-20261214.md)
 
 ## Eine Probe, drei Perspektiven
