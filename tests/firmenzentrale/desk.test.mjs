@@ -53,3 +53,26 @@ test('failed sync retains last snapshot and never sends notes or credentials',as
  assert.ok(client.error);assert.equal(client.state.publicFeed.prs[0][0],17);
  assert.ok(calls.every(({url,params})=>url.startsWith('https://api.github.com/repos/HerrLoeffler/Hausaufgabe/')&&params.credentials==='omit'&&!params.body));
 });
+test('read all PR pages, keep one copy across changing sort order, reject broken continuations',async()=>{
+ const rows=Array.from({length:127},(_,i)=>({number:i+1,title:'Titel '+i,updated_at:'2026-12-11'}));
+ const get=async path=>path.startsWith('actions')?{workflow_runs:[]}:path.endsWith('page=1')?rows.slice(0,100):rows.slice(99);
+ const data=await readPublic(get,now);
+ assert.equal(data.prs.length,127);assert.equal(data.limited,false);
+ await assert.rejects(readPublic(async path=>path.endsWith('page=2')?{}:get(path),now));
+});
+test('same-time alerts stay separate, acknowledgement does not suppress a new incident',()=>{
+ const incident={at:'2026-12-14T03:00:00Z',message:'A'};
+ const rows=cases.slice(1,3).map(t=>({...t,desk:{...t.desk,incident}}));
+ const make=()=>overview({operations:{items:rows},publicFeed:{runs:[]}},now);
+ const b=make();assert.equal(b.signals.length,2);
+ assert.notEqual(b.signals[0].key,b.signals[1].key);
+ const s=b.signals[0];s.row.t.desk.history=[{action:'seen',key:s.key},{action:'seen',key:'other'}];
+ assert.equal(make().signals.filter(s=>s.seen).length,1);
+ s.row.t.desk.incident={...incident,at:'2026-12-14T04:30:00Z'};
+ assert.equal(make().signals.filter(s=>s.seen).length,0);
+});
+test('Wilma has two recorded steps and is blocked on the cause until confirmed',()=>{
+ const wilma=overview(state,now).rows.find(r=>r.t.key==='wilma-results');
+ assert.equal(wilma.blocked,true);assert.equal(wilma.doneSteps,2);
+ assert.match(wilma.steps[wilma.t.desk.sourceBlocker.step].label,/Fehlerursache/);
+});

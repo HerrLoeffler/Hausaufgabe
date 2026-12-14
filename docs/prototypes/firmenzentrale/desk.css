@@ -199,4 +199,5 @@ body.show-desk{margin:0;background:#f5f7fb}
 }
 @media(max-width:370px){.gc-top .gc-bell{display:none}.gc-title .gc-btn svg{display:none}.gc-desk .gc-body h1{font-size:22px}.gc-desk .gc-body{padding-inline:10px}.gc-title p{max-width:165px}.gc-top .gc-line{gap:0}}
 @media(prefers-reduced-motion:reduce){.gc-desk *{transition:none!important}}
-
+.gc-alert.seen{border-color:var(--line);background:#fff}
+.gc-hold{color:var(--gold);font-weight:620}

@@ -76,4 +76,3 @@ def change(ops, data):
             raise ValueError('Unbekannte Aktion.')
         desk['history']=(desk.get('history',[])+[record])[-40:]
         return ops.save(item,'desk_'+action,record)
-

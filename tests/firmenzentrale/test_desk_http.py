@@ -4,6 +4,9 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
 import serve_firmenzentrale as srv
+from build_firmenzentrale_file import build as build_portable
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from functools import partial
 
 
 @unittest.skipUnless(os.getenv('GITHUB_ACTIONS')=='true' and sys.platform=='linux','isolated Linux CI only')
@@ -93,3 +96,35 @@ class DesktopContract(unittest.TestCase):
    self.assertFalse(service.store.list());self.assertIsNone(service.rpc)
    print('DESK saved and reloaded local response, created two-step plan; no provider',flush=True)
 
+
+   # Exercise the actual exported page and its restrictive inline hashes on a
+   # different loopback origin. The temporary server holds only this test file.
+   public=root/'page';public.mkdir()
+   build_portable(public/'index.html')
+   website=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(public)))
+   self.addCleanup(website.server_close)
+   threading.Thread(target=website.serve_forever,daemon=True).start()
+   self.addCleanup(website.shutdown)
+   call(prefix+'/url',{'url':'http://127.0.0.1:'+str(website.server_port)+'/'})
+   wait(ready)
+   check_layout('export')
+   self.assertEqual(js('return document.querySelectorAll(".gc-q").length'),2)
+   self.assertEqual(js('return getComputedStyle(document.querySelector(".gc-desk")).display'),'grid')
+   click('.gc-alert [data-act="seen"]')
+   wait(lambda:js('return !document.querySelector(".gc-alert [data-act=seen]")'))
+   click('.gc-cols .gc-row')
+   click('dialog [data-act="raise"]')
+   js("document.querySelector('dialog [name=message]').value='Nur Browser-Test';document.querySelector('dialog form').requestSubmit()")
+   wait(lambda:js('return !!document.querySelector(".gc-alert.critical")'))
+   call(prefix+'/refresh',{})
+   wait(ready)
+   self.assertIn('Nur Browser-Test',js('return document.querySelector(".gc-alert.critical").textContent'))
+   self.assertIn('Gesehen',js('return document.querySelector(".gc-alert.hold").textContent'))
+   click('.gc-alert.critical [data-act="detail"]')
+   click('dialog [data-act="resolve"]')
+   js("document.querySelector('dialog [name=message]').value='Geklärt';document.querySelector('dialog form').requestSubmit()")
+   wait(lambda:js('return !document.querySelector(".gc-alert.critical")'))
+   click('dialog [data-act="close"]')
+   click('[data-act="report"]')
+   self.assertIn('GradeCrew',js('return document.querySelector(".gc-dialog pre").textContent'))
+   print('DESK export: styles, incident, reload, acknowledgement, resolution and report passed',flush=True)

@@ -49,19 +49,19 @@ function progress(r){
 }
 function row(r,full=false){
  return `<button type="button" class="gc-row ${full?'gc-full':''}" data-act="detail" data-id="${esc(r.id)}">
- ${mark(r)}<span class="gc-main"><strong>${esc(r.title)}</strong><small>${esc(r.next)}</small></span>
+ ${mark(r)}<span class="gc-main"><strong>${esc(r.title)}</strong><small>${r.blocked&&r.steps.length?'<b class="gc-hold">Blockiert · </b>':''}${esc(r.next)}</small></span>
  ${full?`<span class="gc-meta">${esc(r.owner)}<small>${r.due?'Bis '+stamp(r.due):'Stand '+stamp(r.at)}</small></span>`:''}
  ${full&&r.steps.length?tag(...r.status):full?'<span></span>':''}${progress(r)}${ico('right',16)}</button>`;
 }
 function signal(s){
  const seen=s.seen?'Gesehen':'',g=s.g;
- return `<article class="gc-alert ${s.level}"><div class="gc-alert-symbol">${ico('warn',22)}</div>
+ return `<article class="gc-alert ${s.level}${s.seen?' seen':''}" ${s.level==='critical'&&!s.seen?'role="alert"':''}><div class="gc-alert-symbol">${ico('warn',22)}</div>
  <div><div class="gc-line">${tag(s.level,s.kind)}<small>${esc([g?.count>1?g.count+' Fehlversuche':'',stamp(s.at,true),seen].filter(Boolean).join(' · '))}</small></div>
  <h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></div><div class="gc-actions">${s.row?btn('detail','Prüfen','', 'dark',s.row.id):external('actions/runs/'+g.id,'Prüflauf')}${s.row&&!s.seen?btn('seen','Gesehen','check','text',s.key):''}</div></article>`;
 }
 function header(title,link=''){return `<header class="gc-head"><h2>${esc(title)}</h2>${link}</header>`;}
 function question(r){
- return `<button class="gc-q" data-act="detail" data-id="${esc(r.id)}"><span class="gc-line"><span>${esc(areaNames[r.domain])}</span>${tag(r.overdue?'critical':'muted',r.overdue?'Überfällig':stamp(r.question?.at||r.at))}</span>
+ return `<button class="gc-q" data-act="detail" data-id="${esc(r.id)}"><span class="gc-line"><span>${esc(areaNames[r.domain])}</span>${tag(r.overdue?'critical':'muted',r.overdue?'Überfällig':(r.questionStale?'Stand prüfen · ':'')+stamp(r.question?.at||r.at))}</span>
  <strong>${esc(r.question?.text||r.next)}</strong><span class="gc-go">${r.question?'Antwort festhalten':'Vorgang prüfen'} ${ico('arrow',15)}</span></button>`;
 }
 function stageSummary(feed){
@@ -122,20 +122,20 @@ function pages(page,sub,b,client){
    return panel(header(name,ico(areaIcon[k],20))+`<div class="gc-pad">${list.length?`<a href="#/heute/projects/${k}">${list.length} Vorhaben ${ico('right',14)}</a><p>${esc(list[0].next)}</p>`:`<p>Kein Vorhaben erfasst.</p>`}
    ${btn('create','Vorhaben anlegen','plus','text',k)}${client.portable?'':`<a class="gc-go" href="#/arbeit/bereich/${k}">Bereichsakte</a>`}</div>`);
   }).join('')}</div>`;
- if(page==='ops')return signals.map(signal).join('')+group('Prüfläufe',`<p class="gc-pad">Letzter Lauf je Ablauf und Zweig aus ${feed.runs.length} Meldungen vom ${stamp(feed.runTime||feed.seenAt,true)}. Hier siehst du technische Prüfungen. Die Erreichbarkeit von gradecrew.de wird separat erfasst.</p>`+runs(groups))+
+ if(page==='ops')return signals.map(signal).join('')+group('Prüfläufe',`<p class="gc-pad">Letzter Lauf je Ablauf und Zweig aus ${feed.runs.length} Meldungen vom ${stamp(feed.runTime||feed.seenAt,true)}. Hier siehst du technische Prüfungen. Die Erreichbarkeit von gradecrew.de wird hier nicht überwacht.</p>`+runs(groups))+
   (client.portable?'':'<a class="gc-go" href="#/arbeit/releases">Hosting und technische Nachweise öffnen</a>');
  if(page==='release'){
   return panel(`<div class="gc-pad"><small>Projektregister vom ${stamp(feed.registerDate)} · ${feed.streams.length} Einträge</small>${stageSummary(feed)}${external('blob/'+feed.sha+'/GRADECREW_STATE.json','Originalregister')}</div>`)+
   search('Thema oder Zuständigkeit',filter([['all','Alle Stufen'],...Object.entries(stages)],sub||'all'))+
   panel(feed.streams.filter(s=>!sub||sub==='all'||sub===s[2]).map(([id,title,stage,owner,next])=>`<details class="gc-fold"><summary><strong>${esc(title||id)}</strong>${tag(stage==='production'?'good':'blue',stages[stage]||'Offen')}</summary><p>${esc(owner||'Zuordnung offen')}</p><p>${esc(next||'Nächsten Schritt im Register prüfen.')}</p><small>${esc(id)}</small></details>`).join('')||empty('Keine Einträge in dieser Stufe.'));
  }
- if(page==='changes')return `<p>${feed.limited?'Bis zu 100 zuletzt aktualisierte offene Änderungen':'Offene Änderungen im erfassten Auszug'} vom ${stamp(feed.seenAt,true)}. Ein Entwurf ist noch keine Freigabe.</p>`+search('Änderung oder Nummer finden')+
+ if(page==='changes')return `<p>${feed.limited?'Begrenzter Auszug der zuletzt aktualisierten Änderungen':'Offene Änderungen im erfassten Auszug'} vom ${stamp(feed.seenAt,true)}. Ein Entwurf ist noch keine Freigabe.</p>`+search('Änderung oder Nummer finden')+
   panel(feed.prs.map(([id,title,at,draft])=>`<div class="gc-run">${ico('git')}<div><strong>${esc(title)}</strong><small>${stamp(at,true)}</small></div>${tag(draft?'muted':'blue',draft?'Entwurf':'Offen')}${external('pull/'+Number(id),'#'+Number(id))}</div>`).join('')||empty('Keine offenen Änderungen erfasst.'));
  if(page==='cost')return group('Kostenrahmen je Vorhaben',b.costs.map(({row,entry,stateLabel,providerLabel,incurredMinor,afterReservationMinor,currency})=>`<button class="gc-event" data-act="detail" data-id="${esc(row.id)}"><span>${esc(providerLabel)}</span><strong>${esc(row.title)}</strong><span>${esc(stateLabel)}<small>Belegt ${esc(amountText(incurredMinor,currency))} · Rest ${esc(amountText(afterReservationMinor,currency))}</small></span>${ico('right')}</button>`).join('')||empty('Für diese Vorhaben sind keine aktuellen Belege erfasst. Unbekannte Beträge bleiben offen.'))+
  group('Interner Verbrauch',`<div class="gc-pad"><strong>Wilma · 0,071595 €</strong><p>Vier abgerechnete Anfragen aus dem Staging-Protokoll vom 09.12.2026. Der Betrag ist eine interne Berechnung. Es liegt hier keine Anbieterrechnung vor.</p>${external('pull/462','Herkunft prüfen')}</div>`)+`<p>${client.portable?'Die Datei enthält keine privaten Kostenakten. Die Pflege ist in der lokalen Mac-Vorschau pro Vorgang möglich.':'Die lokale Kostenakte trennt Belege und Reservierungen. Sie löst keine Zahlung aus.'}</p>`;
  if(page==='journal')return group('Deine letzten Änderungen',timeline(b));
  if(page==='sources')return group('Projektquellen',`<div class="gc-pad"><h3>GitHub</h3><p>Änderungen und Prüfläufe vom ${stamp(feed.seenAt,true)}. Die letzten ${feed.runs.length} Prüfläufe werden nach Ablauf und Zweig gruppiert.</p>
- ${client.portable?`<p>Beim Abgleich liest die Datei öffentliche GitHub-Daten von HerrLoeffler/Hausaufgabe. Es werden keine Arbeitsnotizen übertragen. Mit der Automatik prüft die geöffnete Ansicht alle fünf Minuten. Bei Ausfall bleibt der letzte Stand sichtbar.</p><div class="gc-line">${btn('sync','Jetzt abgleichen','sync','primary')}${btn('auto',client.auto?'Automatik ausschalten':'Automatik einschalten','clock')}</div>`:`<a href="#/verbindungen" class="gc-go">Verbindungen und Quellen öffnen</a>`}
+ ${client.portable?`<p>Beim Abgleich liest die Datei öffentliche GitHub-Daten von HerrLoeffler/Hausaufgabe. Es werden keine Arbeitsnotizen übertragen. Mit der Automatik prüft die sichtbare Ansicht alle fünf Minuten bis zum Schließen oder Neuladen. Bei Ausfall bleibt der letzte Stand sichtbar.</p><div class="gc-line">${btn('sync','Jetzt abgleichen','sync','primary')}${btn('auto',client.auto?'Automatik ausschalten':'Automatik einschalten','clock')}</div>`:`<a href="#/verbindungen" class="gc-go">Verbindungen und Quellen öffnen</a>`}
  <h3>Fachstand</h3><p>Das Projektregister vom ${stamp(feed.registerDate)} und die datierten Vorgänge sind eigene Quellen. Eine grüne technische Prüfung ändert beides nicht.</p>${external('blob/'+feed.sha+'/GRADECREW_STATE.json','Register')}<h3>Speicher</h3>
  <p>${client.portable?'Deine Änderungen bleiben in diesem Browserprofil unter dem aktuellen Dateipfad. Vor dem Verschieben oder Löschen von Browserdaten den Stand sichern. Die Mac-App und diese Datei gleichen private Einträge nicht automatisch ab.':'Diese Ansicht nutzt den lokalen Vorgangsspeicher der Zentrale.'} Keine Passwörter oder Schülerdaten eintragen.</p>
  ${client.portable?btn('backup','Sicherung herunterladen','download')+btn('restore','Sicherung einlesen','file'):''}</div>`);
@@ -187,10 +187,10 @@ export function mountDesk(parent,client,brand,section='',sub=''){
  const notify=t=>{q('.gc-toast').textContent=t;clearTimeout(timer);timer=setTimeout(()=>q('.gc-toast').textContent='',4200);};
  const draw=(state,err)=>{
   if(!state?.operations){body.textContent=err||'Projektstand wird geladen …';return;}
-  const token=JSON.stringify([state.operations.items.map(i=>[i.id,i.revision,i.assessment?.state,i.observation?.lastMessage?.id]),state.requests?.map(r=>[r.id,r.status]),state.sources?.sources?.github?.lastSuccess,state.sources?.sources?.github?.error,state.publicFeed?.seenAt,state.connected,state.evidence?.capturedAt,err,client.auto,dayKey()]);
+  const token=JSON.stringify([state.operations.items.map(i=>[i.id,i.revision,i.assessment?.state,i.observation?.lastMessage?.id]),state.requests?.map(r=>[r.id,r.status]),state.sources?.sources?.github?.lastSuccess,state.sources?.sources?.github?.error,state.publicFeed?.seenAt,state.connected,state.evidence?.capturedAt,err,client.auto,client.busy,dayKey()]);
   if(signature===token)return;signature=token;b=overview(state);
   const title=labels[page],bad=b.signals.filter(s=>!s.seen).length;
-  document.title=(bad?'('+bad+') ':'')+title+' · GradeCrew';
+  document.title=(b.signals.some(s=>!s.seen&&s.level==='critical')?'Eingriff nötig · ':bad?'('+bad+') ':'')+title+' · GradeCrew';
   const nav=(key,k,count=0)=>`<a href="#/heute/${key}" ${key===page?'aria-current="page"':''}>${ico(k)}${labels[key]}${count?`<b>${count}</b>`:''}</a>`;
   const more=client.portable?'':`<div class="gc-navset"><small>Arbeitsplatz</small><a href="#/eingang">${ico('ask')}Eingang</a><a href="#/arbeit/chats">${ico('team')}Fachchats</a><a href="#/arbeit/tagesliste">${ico('list')}Tests & Import</a><a href="#/arbeit/landkarte">${ico('grid')}Firmennetz</a><a href="#/wissen">${ico('book')}Wissen</a></div>`;
   q('.gc-nav').innerHTML=`<a class="gc-brand" href="#/heute"><img src="${esc(brand)}" alt=""><span>GradeCrew<small>Firmenzentrale</small></span></a>
@@ -204,9 +204,9 @@ export function mountDesk(parent,client,brand,section='',sub=''){
    ${btn('create','Neues Vorhaben','plus','primary')}</div>`;
   const prev=q('#gc-filter')?.value;
   const mode=client.portable?client.auto?'GitHub alle 5 Min.':'Lokale Datei':state.preview?.enabled?'Lokale Vorschau':state.connected?'Desktop verbunden':'Desktop getrennt';
-  body.innerHTML=`<div class="gc-title"><div><h1>${esc(title)}</h1><p>${esc(mode)} · GitHub-Stand ${stamp(b.feed.seenAt,true)}</p></div>${btn('report','Lagebericht','file')}</div>
+  body.innerHTML=`<div class="gc-title"><div><h1>${esc(title)}</h1><p>${esc(mode)} · GitHub-Stand ${stamp(b.feed.seenAt,true)}${Date.now()-Date.parse(b.feed.seenAt)>86400000?' · Stand prüfen':''}</p></div>${btn('report','Lagebericht','file')}</div>
    ${err||b.feed.issue?`<div role="alert" class="gc-note hold">${esc(err||'GitHub-Abgleich fehlgeschlagen. Letzter bekannter Stand wird angezeigt.')}</div>`:''}
-   ${page!=='overview'&&page!=='ops'&&bad?`<a class="gc-runtime" href="#/heute/ops">${ico('warn')} ${bad} neue Betriebsmeldung(en) ansehen ${ico('right')}</a>`:''}
+   ${page!=='overview'&&page!=='ops'&&bad?`<a class="gc-runtime" href="#/heute/ops">${ico('warn')} ${bad} ${bad===1?'neue Meldung':'neue Meldungen'} ansehen ${ico('right')}</a>`:''}
    ${pages(page,sub,b,client)}
    <footer>${go('sources','Quellen & Speicher','info')}<span>${state.preview?.enabled||client.portable?'Lokal gespeichert · kein Chatversand':'Freigaben erfolgen getrennt'}</span></footer>`;
   if(q('#gc-filter')&&prev){q('#gc-filter').value=prev;filterList(prev);}
@@ -302,4 +302,3 @@ export function mountDesk(parent,client,brand,section='',sub=''){
  };
  return ()=>{clearTimeout(timer);document.removeEventListener('keydown',keyDown,true);off();root.remove();};
 }
-

@@ -139,7 +139,11 @@
           "source": "",
           "at": null
         }
-      ]
+      ],
+      "sourceBlocker": {
+        "step": 2,
+        "reason": "Vier Ergebnisse abgewiesen"
+      }
     }
   },
   {

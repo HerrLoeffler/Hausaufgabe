@@ -2,7 +2,7 @@
 
 Die Übersicht öffnet die aktuell dokumentierten Vorhaben. Über „Prüfen“ siehst du die Meldung. „Gesehen“ quittiert nur den erfassten Vorfall. Neue Fehler bleiben sichtbar. „Plan bearbeiten“ hält Zuständigkeit, Termin, Priorität und nächsten Schritt fest. Der Balken zählt Planschritte. Eine Freigabe erfordert einen eigenen Nachweis.
 
-„Tagesliste“ unter Arbeit führt zu den bisherigen Testabläufen und dem Statusimport. „Vollständige Akte öffnen“ führt zum bisherigen Vorgang mit Detailverlauf, Kosten und Tests. „Lagebericht“ erstellt lokal einen datierten Bericht. Der Versand bleibt dir überlassen.
+„Tests & Import“ unter Arbeitsplatz führt zu den bisherigen Testabläufen und dem Statusimport. „Vollständige Akte öffnen“ führt zum bisherigen Vorgang mit Detailverlauf, Kosten und Tests. „Lagebericht“ erstellt lokal einen datierten Bericht. Der Versand bleibt dir überlassen.
 
 Diese Mac-Vorschau speichert Änderungen ausschließlich in ihrem eigenen Ordner. „Aktualisieren“ liest den eigenen Bestand. Sie öffnet keine externen Verbindungen. In der separaten HTML-Fassung kann man unter „Datenquellen“ öffentliche GitHub-Meldungen abgleichen und eine private Sicherung exportieren. Die Arbeitsstände der Datei und der Mac-Vorschau werden getrennt geführt.
 
@@ -60,7 +60,7 @@ Bei belegter Adresse oder bereits laufendem Bestand wird kein Verzeichnis angele
 Sperrdatei geleert. Die Adresse wird erst nach erfolgreicher Startprüfung ausgegeben.
 Es gibt keinen automatischen Prozessabbruch, Portwechsel oder Datenimport.
 
-Unter Heute bleiben „Jetzt testbar“ und „Hängt fest“ Filter auf dieselben Akten.
+Unter „Tests & Import“ bleiben „Jetzt testbar“ und „Hängt fest“ Filter auf dieselben Akten.
 Version, Ort, tatsächlicher Nachweis-/Quellenzeitpunkt und nächster Schritt stehen direkt in der Übersicht.
 „Sortieren nach“ bietet Dringlichkeit, neueste/älteste Nachweiszeit oder Titel. Testabläufe lassen sich
 in derselben Übersicht aufklappen. Ein aktueller bekannter Fehlschlag verhindert die positive
@@ -74,7 +74,7 @@ Keine echte App-, Datei- oder Bestandsmigration gehört zu diesem Nachtrag.
 
 ## Aktuellen Stand bewusst einlesen
 
-Auf Heute „Aktuellen Stand aus Statusdatei übernehmen“ öffnen → eigene JSON-Datei auswählen →
+Unter „Tests & Import“ „Aktuellen Stand aus Statusdatei übernehmen“ öffnen → eigene JSON-Datei auswählen →
 „Vorschau prüfen“ → Zuordnung/Quellenzeit/Umgebungen ansehen → Bestätigungshaken → „Vorschau übernehmen“.
 Für einen bestehenden Vorgang dort eine Vorlage mit seiner Kennung herunterladen und lokal pflegen.
 Derselbe sourceId/key landet später wieder in derselben Akte. Eigene Entscheidungen bleiben erhalten.
@@ -94,7 +94,7 @@ Es gibt keinen automatischen Dateizugriff und keinen Ersatzweg, der die Dateiaus
 
 ## Benutzen
 
-- **Heute:** Alle vorhandenen Vorgänge oder einen der fünf Arbeitsfilter wählen.
+- **Tests & Import** Alle vorhandenen Vorgänge oder einen der fünf Arbeitsfilter wählen.
   „In Arbeit“ setzt eine datierte ausdrückliche lokale Meldung voraus. Fehlende aktuelle
   Nachweise führen zu keinem erfundenen Abschluss oder laufenden Chatstatus.
 - **Eigenen Vorgang:** „+ Eigener Vorgang“ wählen. Titel, verantwortliches Team/Rolle,
@@ -120,7 +120,7 @@ Mehrfachzuordnungen, deshalb addieren sich ihre Zahlen nicht zwingend zur Gesamt
 ## Kurzer eigener Abnahmelauf
 
 Nur fiktive Angaben nutzen. Einen Vorgang mit Version `fiktiv-v1` anlegen, „In Arbeit“ melden,
-eine Entscheidung mit Grund speichern und neu laden. Unter Heute über „In Arbeit gemeldet“
+eine Entscheidung mit Grund speichern und neu laden. Unter „Tests & Import“ über „In Arbeit gemeldet“
 denselben Vorgang öffnen. Einen lokalen Test dokumentieren, dann dessen Ergebnis und lokalen
 Abschluss speichern. Neu laden und unter „Zuletzt abgeschlossen“ denselben Verlauf öffnen.
 Version in `fiktiv-v2` ändern: Der alte Test bleibt sichtbar, qualifiziert die neue Version aber nicht.

@@ -8,6 +8,8 @@ on:
       - 'tools/serve_firmenzentrale.py'
       - 'tools/central_desktop.py'
       - 'tools/build_firmenzentrale_mac.py'
+      - 'tools/build_firmenzentrale_file.py'
+      - 'tools/package_firmenzentrale_preview.py'
       - 'tools/macos/**'
       - '.github/workflows/firmenzentrale-ui.yml'
   workflow_dispatch:

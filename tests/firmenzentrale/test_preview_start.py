@@ -11,7 +11,10 @@ class PreviewStartTests(unittest.TestCase):
   cls.proofs=[];cls.tmp=tempfile.TemporaryDirectory();cls.package=pathlib.Path(cls.tmp.name)/'FiktiveStartprobe';build(ROOT,cls.package)
  @classmethod
  def tearDownClass(cls):
-  pathlib.Path('/private/tmp/gc-start-nachtrag-ports.json').write_text(json.dumps(cls.proofs,indent=2)+'\n');cls.tmp.cleanup()
+  try:
+   with tempfile.NamedTemporaryFile(mode='w',prefix='gc-start-nachtrag-ports-',suffix='.json',dir=cls.tmp.name) as proof:
+    proof.write(json.dumps(cls.proofs,indent=2)+'\n')
+  finally:cls.tmp.cleanup()
  def run_cli(self,port,data):
   return subprocess.run([sys.executable,str(self.package/'tools/serve_firmenzentrale.py'),'--offline-preview','--port',str(port),'--data-dir',str(data)],capture_output=True,text=True,timeout=8)
  def test_busy_address_leaves_absent_data_directory_absent(self):

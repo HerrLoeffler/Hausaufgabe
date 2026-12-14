@@ -27,7 +27,7 @@ export function localChange(items,path,p,now=new Date().toISOString()){
   insist(Number.isInteger(p.priority)&&p.priority>0&&p.priority<=99&&(!p.due||/^\d{4}-\d\d-\d\d$/.test(p.due)));
   d.responsible=e.responsible=text(p.responsible,160);d.due=e.due=p.due;t.priority=e.priority=p.priority;t.next=e.next=text(p.next);break;
  case 'step':{
-  const s=d.steps?.[p.index];insist(s&&s.source!=='project'&&typeof p.done==='boolean'&&p.done!==s.done);
+  insist(Number.isInteger(p.index));const s=d.steps?.[p.index];insist(s&&s.source!=='project'&&typeof p.done==='boolean'&&p.done!==s.done);
   Object.assign(s,{reason:text(p.reason,800),done:p.done,source:'local',at:now});Object.assign(e,s);break;
  }
  case 'add':{
@@ -38,7 +38,7 @@ export function localChange(items,path,p,now=new Date().toISOString()){
  case 'question':
   insist(t.review?.question?.state!=='open');(t.review??={}).question={text:e.message=text(p.message),state:'open',at:now};break;
  case 'answer':{
-  const q=p.source==='review'?t.review?.question:t.decision;insist(q?.state==='open');
+  insist(['review','catalog'].includes(p.source));const q=p.source==='review'?t.review?.question:t.decision;insist(q?.state==='open');
   e.message=text(p.message);e.reason=text(p.reason,800);e.question=q.text||q.question;
   Object.assign(q,{state:'answered',answer:e.message,reason:e.reason,answeredAt:now});break;
  }
@@ -89,7 +89,7 @@ export function portableClient(seed,storage,fetcher){
    save({format:key,rev:doc.rev+1,log:[...doc.log,{path,p,at}]},copy);return saved;
   },
   async sync(){
-   if(client.busy)return;client.busy=true;
+   if(client.busy)return;client.busy=true;client.refresh();
    const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),16000);
    try{
     cached=await readPublic(async path=>{
@@ -124,4 +124,3 @@ export function startFile(seed,brand){
  document.addEventListener('visibilitychange',()=>{if(client.auto&&!document.hidden&&Date.now()-Date.parse(client.state.publicFeed.seenAt)>300000)client.sync();});
  render();
 }
-

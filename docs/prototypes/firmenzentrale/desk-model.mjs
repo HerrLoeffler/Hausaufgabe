@@ -55,13 +55,13 @@ export function overview(state,now=Date.now()){
   const at=i.evidenceAt||t.source?.at||i.at, stale=!Number.isFinite(Date.parse(at))||now-Date.parse(at)>14*86400000;
   const question=openQuestion(t),costs=costOverview(t).current,over=costs.find(c=>['overrun','reservation_overrun'].includes(c.state));
   const signals=[];
-  if(d.incident)signals.push({key:'manual:'+Date.parse(d.incident.at),title:t.title,text:d.incident.message,at:d.incident.at,level:'critical',kind:'Manuell gemeldet'});
+  if(d.incident)signals.push({key:'manual:'+Date.parse(d.incident.at)+':'+t.id,title:t.title,text:d.incident.message,at:d.incident.at,level:'critical',kind:'Manuell gemeldet'});
   if(!i.importStatus.fictional&&i.importStatus.failure?.kind==='public'&&!i.importStatus.caution){
-   const f=i.importStatus.failure;signals.push({key:'public:'+Date.parse(f.at),title:t.title,text:'Fehlgeschlagene Prüfung bei '+f.target+' für '+f.version+'.',at:f.at,level:'critical',kind:'Öffentliche Version'});
+   const f=i.importStatus.failure;signals.push({key:'public:'+Date.parse(f.at)+':'+t.id,title:t.title,text:'Fehlgeschlagene Prüfung bei '+f.target+' für '+f.version+'.',at:f.at,level:'critical',kind:'Öffentliche Version'});
   }
-  if(over)signals.push({key:'cost:'+Date.parse(over.entry.updatedAt||t.updatedAt),title:t.title,text:over.providerLabel+' · '+over.stateLabel,at:over.entry.asOf,level:'critical',kind:'Kostenrahmen'});
+  if(over)signals.push({key:'cost:'+Date.parse(over.entry.updatedAt||t.updatedAt)+':'+t.id,title:t.title,text:over.providerLabel+' · '+over.stateLabel,at:over.entry.asOf,level:'critical',kind:'Kostenrahmen'});
   const paused=t.review?.state==='paused';
-  const blocked=Boolean(i.failure||i.importStatus.blocked||t.daily?.state==='blocked'||t.assessment?.state==='blocked'||t.delivery==='unknown'||(!stale&&t.assignmentReviewRequired&&i.pinned?.hasBlocker));
+  const blocked=Boolean((d.sourceBlocker&&!d.steps?.[d.sourceBlocker.step]?.done)||i.failure||i.importStatus.blocked||t.daily?.state==='blocked'||t.assessment?.state==='blocked'||t.delivery==='unknown'||(!stale&&t.assignmentReviewRequired&&i.pinned?.hasBlocker));
   const finishedPlan=steps.length>0&&steps.length===doneSteps;
   const row={...i,t,domain:t.domainId,owner,at,stale,question,signals,steps,doneSteps,finishedPlan,costs,paused,blocked,
    title:t.title,ready:!blocked&&!paused&&i.testable,alert:signals.length>0,overdue:!!(d.due&&d.due<today&&!finishedPlan&&!i.done),
@@ -69,6 +69,9 @@ export function overview(state,now=Date.now()){
    updated:d.history?.at(-1)?.at||t.daily?.updatedAt||t.review?.question?.at||at};
   return row;
  });
+ for(const r of rows){
+  r.questionStale=!!r.question&&now-Date.parse(r.question.at||r.at)>14*86400000;
+ }
  const gate=rows.find(r=>r.t.key==='homepage-gate');
  const signals=rows.flatMap(row=>row.signals.map(s=>({...s,row})));
  for(const g of groups.filter(g=>g.failed&&(g.branch==='main'||/production|live.deploy/i.test(g.title)))){
@@ -77,11 +80,15 @@ export function overview(state,now=Date.now()){
   if(!special&&!critical)continue;
   const text=g.id===49238196880?'Die Prüfung von Modell und Preis ist abgelaufen. Vor dem nächsten Anlauf muss das Release-Team die Angaben bestätigen.':'Der letzte erfasste Lauf ist fehlgeschlagen. Ursache und betroffene Umgebung im Protokoll prüfen.';
   signals.push({kind:critical?'Veröffentlichung prüfen':'Freigabe blockiert',title:special?'Startseite wartet auf Freigabe':g.title,text,level:critical?'critical':'hold',key:'run:'+g.id,row:special?gate:null,g,at:g.at});
-  if(special&&gate)gate.blocked=true;
+  if(special&&gate){gate.blocked=true;gate.ready=false;}
  }
- for(const s of signals)s.seen=s.row?.t.desk?.seen===s.key;
+ for(const s of signals){
+  const desk=s.row?.t.desk;
+  s.seen=desk?.seen===s.key||!!desk?.history?.some(e=>e.action==='seen'&&e.key===s.key);
+ }
  signals.sort((a,b)=>Number(b.level==='critical')-Number(a.level==='critical')||Number(a.seen)-Number(b.seen)||Date.parse(b.at)-Date.parse(a.at));
- const issues=rows.filter(r=>r.question||r.decision||r.overdue);
+ const issues=rows.filter(r=>r.question||r.decision||r.overdue).sort((a,b)=>
+  Number(b.overdue)-Number(a.overdue)||Date.parse(b.question?.at||b.updated)-Date.parse(a.question?.at||a.updated));
  for(const r of rows)r.status=indicator(r);
  const score=r=>r.alert?0:r.overdue?1:r.question&&!r.stale?2:r.working?3:r.steps.length&&!r.finishedPlan?4:r.ready?5:r.blocked?6:r.done||r.finishedPlan?9:8;
  rows.sort((a,b)=>score(a)-score(b)||a.t.priority-b.t.priority||Date.parse(b.updated)-Date.parse(a.updated));
@@ -100,10 +107,20 @@ export function report(board,now=Date.now()){
 
 // Public, fixed endpoints. No private work item, user input, cookie or token leaves the client.
 export async function readPublic(get,now=Date.now()){
- const [pulls,actions]=await Promise.all([get('pulls?state=open&sort=updated&direction=desc&per_page=100&page=1'),get('actions/runs?per_page=50')]);
+ const page=n=>get('pulls?state=open&sort=updated&direction=desc&per_page=100&page='+n);
+ const [pulls,actions]=await Promise.all([page(1),get('actions/runs?per_page=50')]);
  if(!Array.isArray(pulls)||!Array.isArray(actions?.workflow_runs))throw Error('Quelle unvollständig');
- const prs=pulls.map(p=>[p.number,short(p.title),p.updated_at,!!p.draft]);
+ const records=new Map();
+ let batch=pulls,limited=false;
+ for(let n=1;n<=6;n++){
+  if(n>1)batch=await page(n);
+  if(!Array.isArray(batch))throw Error('Änderungsliste unvollständig');
+  for(const p of batch)if(!records.has(p.number))records.set(p.number,[p.number,short(p.title),p.updated_at,!!p.draft]);
+  limited=batch.length===100;
+  if(!limited)break;
+ }
+ const prs=[...records.values()];
  const runs=actions.workflow_runs.map(r=>[r.id,short(r.name),short(r.head_branch),short(r.conclusion||r.status),r.updated_at,short(r.path),short(r.head_sha)]);
  if(prs.some(p=>!Number.isSafeInteger(p[0])||!p[1]||!Number.isFinite(Date.parse(p[2])))||runs.some(r=>!Number.isSafeInteger(r[0])||!r[1]||!Number.isFinite(Date.parse(r[4]))))throw Error('Unvollständige GitHub-Daten');
- return {prs,runs,seenAt:new Date(now).toISOString(),limited:prs.length===100};
+ return {prs,runs,seenAt:new Date(now).toISOString(),limited};
 }
