@@ -1,0 +1,20 @@
+.osk-bar,.osk-board{max-width:100%;overflow-wrap:anywhere}
+.osk-bar{display:flex;align-items:center;gap:14px;padding:12px 18px;background:#edf7f4;color:#163d3c;border-radius:16px}
+.osk-mascot{font-size:38px;line-height:1.2}.osk-line{flex:1;min-width:0}.osk-bar small,.osk-item small,.osk-item strong{display:block}
+.osk-off{display:block;color:#805017;margin:8px 0}.osk-confirm{border-left:3px solid #087162;padding:6px 12px}
+.osk-board{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:10px auto 28px;max-width:1030px}
+.osk-numbers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:22px;background:#142b45;color:white;border-radius:16px}
+.osk-numbers strong{display:block;font-size:28px}.osk-numbers span{font-size:14px;color:#e5f4fa}
+.osk-board .osk-filter{width:auto;max-width:100%}.osk-research{background:#edf7f4;padding:20px;border-radius:16px}.osk-list{display:grid;gap:10px}
+.osk-row{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;cursor:pointer;min-height:64px;padding:16px}
+.osk-item{background:#fff;border:1px solid #d5e0e6;border-radius:14px}.osk-proof{display:grid;gap:6px;font-size:14px}
+.osk-proof progress{width:100%;accent-color:#147367}.osk-badge{justify-self:end;font-weight:650;border-radius:9px;padding:7px 10px;background:#edf1f8;font-size:14px}
+.osk-badge:after{content:" ＋"}.osk-item[open] .osk-badge:after{content:" −"}.osk-fail{background:#fff0d9;color:#843c12}.osk-ok{background:#daf6e8;color:#17583b}
+.osk-more{border-top:1px solid #e6ecf2;padding:16px}.osk-board p{margin:6px 0 12px}
+#lab button,#lab select,#lab summary,#lab .ds input{min-height:44px}
+#lab :focus-visible{outline:3px solid #17807e;outline-offset:3px}
+#lab .gc-body{min-width:0}
+@media(max-width:680px){
+.osk-bar{flex-wrap:wrap;padding:12px}.osk-bar .gc-row{width:100%}.osk-numbers{grid-template-columns:1fr 1fr}.osk-row{grid-template-columns:1fr;gap:7px}.osk-badge{justify-self:start}
+#lab .gc-body{padding:10px}#lab .ds-intro,#lab .ds-paper,#lab .ds-side{padding:12px}
+}
