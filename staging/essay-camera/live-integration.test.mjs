@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
+import {gray,quality} from './build-green/scan/page-mosaic.mjs';
 import {mountScan} from './build-green/scan/scan-ui.mjs';
 const require=createRequire(import.meta.url);
 const {JSDOM}=require(process.env.JSDOM_PATH||'jsdom');
@@ -34,6 +35,17 @@ function setup(mode){
  master.getContext('2d').drawImage(sheet,0,0);
  const move=y=>{ctx.fillStyle='#324656';ctx.fillRect(0,0,1536,2048);ctx.drawImage(master,0,y);};
  const backing=new WeakMap();
+ function expose(blur='',zoom=1,tx=0,ty=0){
+   ctx.save();ctx.translate(768+tx,1024+ty);ctx.scale(zoom,zoom);ctx.translate(-768,-1024);
+   ctx.drawImage(master,0,0);
+   if(blur){
+     ctx.beginPath();ctx.rect(196,blur==='top'?193:1016,1144,815);
+     ctx.clip();ctx.filter='blur(5px)';ctx.drawImage(master,0,0);
+   }
+   ctx.restore();
+ }
+ if(mode==='close')expose('',1.55,32,-368);
+ if(mode==='split')expose('bottom');
  function bitmap(node){
    if(node instanceof win.HTMLVideoElement)return sheet;
    let c=backing.get(node);
@@ -80,7 +92,7 @@ function setup(mode){
  const click=async t=>{await wait(()=>btn(t)&&!btn(t).disabled);btn(t).click()};
  const ready=()=>wait(()=>!host.querySelector('[aria-busy]'));
  const dispose=mountScan(host,{call,answer});
- return {move,host,answer,click,btn,ready,dispose,calls,state,img:()=>img,stops:()=>stops,opens:()=>opens,close:()=>{dispose();win.close();}};
+ return {move,expose,bitmap,host,answer,click,btn,ready,dispose,calls,state,img:()=>img,stops:()=>stops,opens:()=>opens,close:()=>{dispose();win.close();}};
 }
 for(const mode of ['pilot','delayed','cancel','deny','manual','wrong','error']){
  test('live student '+mode,async t=>{
@@ -92,7 +104,7 @@ for(const mode of ['pilot','delayed','cancel','deny','manual','wrong','error']){
   if(mode==='deny'){await ready();assert.ok(host.textContent.includes('Seite fotografieren'));assert.equal(document.querySelector('dialog'),null);return;}
   if(mode==='cancel'){await click('Abbrechen');await ready();assert.equal(f.stops(),1);assert.deepEqual(calls,['list']);return;}
   await wait(()=>btn('Noch mal'));assert.equal(f.stops(),1);
-  assert.equal(document.querySelector('dialog span').textContent,'24 von 24 erfasst');
+  assert.match(document.querySelector('dialog span').textContent,/24 von 24 erfasst|[2-9] Bilder kombiniert/);
   assert.deepEqual(calls,['list']);
   await click(mode==='manual'?'Seite speichern':'Speichern und lesen lassen');await ready();
   if(['wrong','manual'].includes(mode)){assert.ok(!calls.includes('recognize'));return;}
@@ -129,3 +141,43 @@ test('page map stays visible during a long sweep after full green, finish only o
  await f.click('Abbrechen');await f.ready();
  assert.deepEqual(f.calls,['list']);
 });
+for(const mode of ['split','close']){
+ test('green ink is on the live page and the final JPEG retains complementary strokes: '+mode,async t=>{
+  const f=setup(mode);t.after(f.close);
+  await f.click('Aufsatz live scannen');
+  const label=()=>document.querySelector('dialog span')?.textContent||'';
+  await wait(()=>mode==='close'?label()==='Ausschnitt erfasst':/^[1-9]\d? von 24/.test(label()));
+  const overlay=document.querySelector('dialog video + canvas');
+  assert.ok(overlay&&overlay.style.position==='absolute'&&overlay.style.zIndex==='4');
+  const b=f.bitmap(overlay),ctx=b.getContext('2d');
+  const pixels=ctx.getImageData(0,0,b.width,b.height).data;
+  let green=0,lower=0;
+  for(let i=0;i<pixels.length;i+=4){
+    if(pixels[i+1]>pixels[i]+60&&pixels[i+3]>35){
+      green++;if(i>pixels.length*.6)lower++;
+    }
+  }
+  assert.ok(green>40000,'green missing on actual camera overlay');
+  if(mode==='split')assert.ok(lower<green*.18,'blur painted green');
+  assert.equal(f.stops(),0);assert.deepEqual(f.calls,['list']);
+  if(mode==='split')f.expose('top');
+  else{
+    // Pan left as well: the first close-up could only see the centre.
+    f.expose('',1.55,310,-368);
+    await new Promise(resolve=>setTimeout(resolve,480));
+    f.expose('bottom');
+  }
+  await f.click('Fertig');
+  await wait(()=>f.btn('Speichern und lesen lassen'));
+  assert.match(label(),/Bilder kombiniert/);
+  assert.deepEqual(f.calls,['list']);
+  await f.click('Speichern und lesen lassen');await f.ready();
+  const jpeg=await loadImage(f.img()),c=createCanvas(jpeg.width,jpeg.height),g=c.getContext('2d');
+  g.drawImage(jpeg,0,0);
+  for(const y of [180,1220]){
+    const p=g.getImageData(370,y,375,290);
+    assert.ok(quality(gray(p),[0,0,375,290]).focused,'JPEG missing strokes at '+y);
+    for(let i=0;i<p.data.length;i+=40)assert.ok(p.data[i+1]<p.data[i]+60,'green leaked into JPEG');
+  }
+ });
+}
