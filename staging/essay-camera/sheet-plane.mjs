@@ -83,12 +83,15 @@ export function borders(im){
     for(let q=1;q<len-1;q+=3){
       const k=along?q:q*w,inc=along?w:1;
       const at=d=>s[k+inc*(rev?dim-1-d:d)];
-      if(at(0)>cut||at(1)>cut||at(2)>cut||at(3)>cut||at(4)>cut||at(5)>cut)continue;
-      for(let d=1;d<dim*.7;d++){
-        if(at(d)<cut||at(d+1)<cut||at(d+2)<cut)continue;
-        if(at(d+2)-at(Math.max(0,d-3))>28)
-          hits.push([q,rev?dim-d-.5:d-.5]);
-        break;
+      // A light floor or sleeve may be visible outside the dark desk.
+      // Require a genuine gap before accepting a new paper boundary.
+      let dark=0;
+      for(let d=0;d<dim*.7;d++){
+        if(at(d)<cut){dark++;continue;}
+        if(dark>=(dark===d?6:Math.max(14,dim*.038))&&at(d+1)>=cut&&at(d+2)>=cut&&at(d+2)-at(d-3)>28){
+          hits.push([q,rev?dim-d-.5:d-.5]);break;
+        }
+        dark=0;
       }
     }
     lines.push(line(hits,len));
@@ -185,6 +188,93 @@ function consensus(rows,known){
   const H=solve([...best,...known,...known]);
   if(isSane(H)&&known.every(p=>error(H,p)<2))return H;
 }
+// Look for distinctive groups of strokes at several viewing distances. The
+// search works even if no corners remain and the last pose is far away.
+// Descriptors are normalized locally to tolerate a moving shadow.
+function landmarksAtScale(im,z,inv){
+  const w=Math.floor(im.width/z),h=Math.floor(im.height/z);
+  const a=new Float32Array(w*h),b=new Float32Array(w*h);
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const u=Math.round(x*z),v=Math.round(y*z),k=v*im.width+u;
+    a[y*w+x]=im.values[k];
+  }
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+    const k=x+y*w;
+    b[k]=(a[k]*4+2*(a[k-1]+a[k+1]+a[k-w]+a[k+w])+a[k-w-1]+a[k-w+1]+a[k+w-1]+a[k+w+1])/16;
+  }
+  const descriptors=[];
+  for(let y=15;y<h-15;y+=14)for(let x=15;x<w-15;x+=14){
+    let u,v,peak=7;
+    for(let j=y;j<y+14&&j<h-15;j++)for(let i=x;i<x+14&&i<w-15;i++){
+      const k=j*w+i;
+      const response=(b[k-4]+b[k+4]+b[k-w*4]+b[k+w*4])*.25-b[k];
+      if(response>peak){peak=response;u=i;v=j;}
+    }
+    if(!u)continue;
+    if(inv&&point(inv,u,v).some(d=>d<.04||d>.96))continue;
+    const desc=new Float32Array(81);
+    let sum=0,sq=0,k=0;
+    for(let j=v-12;j<=v+12;j+=3)for(let i=u-12;i<=u+12;i+=3){
+      const d=b[j*w+i];
+      desc[k++]=d;sum+=d;sq+=d*d;
+    }
+    const norm=Math.sqrt(Math.max(1,sq-sum*sum/81));
+    if(norm<27)continue;
+    for(let i=0;i<81;i++)desc[i]=(desc[i]-sum/81)/norm;
+    descriptors.push({x:u*z,y:v*z,desc,peak});
+  }
+  return descriptors.sort((a,b)=>b.peak-a.peak).slice(0,inv?320:130);
+}
+function locateAnywhere(bank,frame){
+  const guesses=[];
+  for(const z of [1.01,1.18,1.36,1.56,1.79,2.06,2.37,2.73,3.14]){
+    const votes=[];
+    for(const q of landmarksAtScale(frame,z)){
+      let score=.59,hit;
+      for(const p of bank){
+        let s=0;
+        for(let i=0;i<81;i++)s+=q.desc[i]*p.desc[i];
+        if(s>score){score=s;hit=p;}
+      }
+      if(hit)votes.push({x:hit.x,y:hit.y,u:q.x,v:q.y,score});
+    }
+    votes.sort((a,b)=>b.score-a.score);
+    let best=0,m;
+    for(let i=0;i<Math.min(32,votes.length);i++)for(let j=i+1;j<votes.length;j++){
+      const p=votes[i],q=votes[j],x=q.x-p.x,y=q.y-p.y,u=q.u-p.u,v=q.v-p.v;
+      const r=x*x+y*y;
+      if(r<1200)continue;
+      const a=(x*u+y*v)/r,b=(x*v-y*u)/r;
+      if(a<.80*z||a>1.18*z||Math.abs(b)>.38*z)continue;
+      const tx=p.u-a*p.x+b*p.y,ty=p.v-b*p.x-a*p.y;
+      let support=0;
+      for(const t of votes){
+        const dx=a*t.x-b*t.y+tx-t.u,dy=b*t.x+a*t.y+ty-t.v;
+        if(dx*dx+dy*dy<32*z*z)support+=t.score;
+      }
+      if(support>best){best=support;m=[a,-b,tx,b,a,ty,0,0,1];}
+    }
+    if(best>3)guesses.push({best,m});
+  }
+  return guesses.sort((a,b)=>b.best-a.best).slice(0,3);
+}
+
+// Repeating ruled lines can register one line too high or low. Compare
+// predicted paper and desk on a sparse grid even when no line was fitted.
+function agreesWithPaper(frame,H,cut){
+  const inv=inverse(H);if(!inv)return false;
+  let paper=0,outside=0,wrong=0,dark=0,rim=0;
+  for(let y=5;y<frame.height;y+=9)for(let x=5;x<frame.width;x+=9){
+    const [u,v]=point(inv,x,y),level=frame.values[x+y*frame.width];
+    const d=Math.min(u,v,1-u,1-v);
+    if(d<-.018){
+      outside++;if(level>cut+15)wrong++;
+    }else if(d>.018){
+      paper++;if(level<Math.min(96,cut-18)){dark++;if(x<12||y<12||x>frame.width-12||y>frame.height-12)rim++;}
+    }
+  }
+  return rim<26&&paper>90&&wrong<Math.max(14,outside*.28)&&dark<.14*paper;
+}
 export function tracker(ref,H0){
   const orig=soften(ref),inv=inverse(H0),quad=corners(H0);
   const x=quad.map(p=>p[0]),y=quad.map(p=>p[1]);
@@ -192,11 +282,13 @@ export function tracker(ref,H0){
   const pts=patterns(orig,H0);
   const features=landmarks(orig,box,13,18).map(p=>({...p,uv:point(inv,p.x,p.y)}))
     .filter(p=>p.uv.every(a=>a>.045&&a<.955));
+  const bank=landmarksAtScale(orig,1,inv);
   let last=H0,lost=0;
   return (im,edges,archived=false)=>{
     if(im.width!==orig.width||im.height!==orig.height)return;
     const frame=soften(im);
-    const valid=H=>isSane(H)&&edgeError(H,edges,im.width,im.height)<3&&similarity(pts,frame,H)>.70;
+    const valid=H=>isSane(H)&&edgeError(H,edges,im.width,im.height)<3&&similarity(pts,frame,H)>.70&&
+      (edges.H||agreesWithPaper(frame,H,edges.cut??135));
     const keep=H=>{if(!archived){last=H;lost=0;}return H;};
     if(edges.H)return valid(edges.H)?keep(edges.H):undefined;
     const known=[];
@@ -234,6 +326,10 @@ export function tracker(ref,H0){
         const H=fit(pred);
         if(H)return keep(H);
       }
+    }
+    for(const {m} of locateAnywhere(bank,frame)){
+      const H=fit(mul(m,H0));
+      if(H)return keep(H);
     }
     for(const [a,b,c,d,e,f] of recover(orig,frame,box)){
       const H=fit(mul([a,c,e,b,d,f,0,0,1],H0));
@@ -278,15 +374,20 @@ export function createPage(photo,ref,H0){
   const dst=new Uint32Array(out.data.buffer),src=new Uint32Array(raw.data.buffer);
   const best=new Float32Array(N),owner=new Uint32Array(N),mask=new Uint8Array(N);
   const first=new Array(N),confirmed=new Uint8Array(N);
-  let frames=0,base,count=0;
-  function merge(im,edges,shot,archived=false){
+  let frames=0,base,count=0,improvements=0;
+  let measured=0,registered=0;
+  function merge(im,edges,shot,archived=false,trackOnly=false){
     const H=frames?locate(im,edges,archived):H0;
+    if(!archived)measured++;
     if(!H)return;
+    if(!archived)registered++;
+    if(trackOnly)return H;
     const g=shot.getContext('2d',{willReadFrequently:true});
     warp(g.getImageData(0,0,shot.width,shot.height),im,H,raw);
     const current=gray(raw);
     frames++;
     if(!base){base=current;dst.set(src);owner.fill(1);}
+    let upgraded=false;
     const decisions=[],offsets=new Map(),windows=new Map();
     // A uniformly white sheet can hit the sensor ceiling across the entire
     // image. Distinguish that case from a local reflection on darker paper.
@@ -353,17 +454,20 @@ export function createPage(photo,ref,H0){
     }
     if(sharp<4)return H;
     for(const [i,start,shift,score] of decisions){
+      if(frames>1&&score>.05&&(!best[i]||score>best[i]+.024))upgraded=true;
       best[i]=score;
       if(frames===1)continue;
       owner[i]=frames;
       for(let j=0,k=start;j<pitch;j++,k+=W)
         for(let l=k;l<k+pitch;l++)dst[l]=src[l+shift];
     }
+    if(upgraded)improvements++;
     // A second registered exposure validates the sheet before any green.
     if(frames>1)for(let i=0;i<N;i++)if(!mask[i]&&confirmed[i]&&best[i]){mask[i]=1;count++;}
     return H;
   }
-  return {merge,mask,owner,get frames(){return frames;},get count(){return count;},
+  return {merge,mask,owner,get measured(){return measured;},get registered(){return registered;},
+    get improvements(){return improvements;},get frames(){return frames;},get count(){return count;},
     get sources(){return new Set(owner).size;},release(){ctx.putImageData(out,0,0);}};
 }
 
@@ -374,7 +478,7 @@ export function paint(pixels,map,mask,H,edges){
   const inv=H&&inverse(H);
   for(let i=0;i<N;i++){
     const p=i*4;
-    m[p]=mask[i]?36:255;m[p+1]=mask[i]?225:194;m[p+2]=mask[i]?141:55;m[p+3]=255;
+    m[p]=mask[i]?36:255;m[p+1]=mask[i]?225:145;m[p+2]=mask[i]?141:30;m[p+3]=255;
   }
   if(!inv)return;
   const [a,b,c,d,e,f,g,j,k]=inv;
@@ -385,9 +489,22 @@ export function paint(pixels,map,mask,H,edges){
     if((t&&y<t[0]*x+t[1]+1)||(B&&y>B[0]*x+B[1]-1)||
        (l&&x<l[0]*y+l[1]+1)||(r&&x>r[0]*y+r[1]-1))continue;
     if(!mask[(u*NX|0)+(v*NY|0)*NX]){
-      data[i]=data[i]*.76+60;data[i+1]=data[i+1]*.76+44;data[i+2]*=.76;
+      data[i]=data[i]*.62+97;data[i+1]=data[i+1]*.62+50;data[i+2]*=.62;
       continue;
     }
     data[i]*=.54;data[i+1]=data[i+1]*.54+111;data[i+2]=data[i+2]*.54+55;
   }
+}
+
+// Stroke only the four projected sheet edges. Let the canvas clip off-screen
+// segments so a close-up never produces a fake frame around the viewport.
+export function outline(ctx,H,complete=false){
+  if(!H)return;
+  const quad=corners(H);
+  ctx.save();
+  ctx.strokeStyle=complete?'#00ce79':'#ff8300';
+  ctx.lineWidth=3.4;ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(...quad[0]);
+  for(let i=1;i<4;i++)ctx.lineTo(...quad[i]);
+  ctx.closePath();ctx.stroke();ctx.restore();
 }
