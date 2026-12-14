@@ -29,4 +29,31 @@
  const observer=new MutationObserver(sync);
  for(const el of [...counters,document.getElementById('quizList')])if(el)observer.observe(el,{childList:true,characterData:true,subtree:el.id!=='quizList'});
  host.prepend(panel);sync();
+ const key='gc.new.remy.v1';
+ let data;
+ try{data=JSON.parse(sessionStorage.getItem(key))}catch{return}
+ if(!data||!Number.isFinite(data.expires)||data.expires<=Date.now()||!['topic','subject','grade','notes'].every(k=>typeof data[k]==='string')||data.notes.length>6000||!data.notes.trim()||!Number.isInteger(data.count)||data.count<1||data.count>100||!Number.isFinite(data.points)||data.points<=0)return;
+ const note=document.createElement('section');note.id='gcRemyBrief';
+ note.innerHTML='<div><strong></strong><p>Auftrag aus der Demo · Keine KI gestartet</p></div><button type="button">In Remy prüfen</button><button type="button">Verwerfen</button>';
+ note.querySelector('strong').textContent=data.topic+' · '+data.subject;
+ const [apply,discard]=note.querySelectorAll('button');
+ const clear=()=>{try{sessionStorage.removeItem(key)}catch{}note.remove();data=null};
+ const get=id=>document.getElementById(id);
+ discard.onclick=clear;host.prepend(note);
+ document.addEventListener('gradecrew:signed-out',()=>{if(!host.classList.contains('hidden'))clear()});
+ setTimeout(clear,Math.min(900000,data.expires-Date.now()));
+ apply.onclick=()=>{
+  if(!data||Date.now()>=data.expires)return clear();
+  if(host.classList.contains('hidden')||host.closest('[inert]'))return;
+  const fields={aiTopic:'topic',aiSubject:'subject',aiGrade:'grade',aiCount:'count',aiPoints:'points',aiCustomNotes:'notes'};
+  if(!Object.keys(fields).every(id=>get(id))||!get('newQuizBtn')||!get('createAiBtn'))return;
+  get('newQuizBtn').click();
+  if(!get('createView')||get('createView').classList.contains('hidden'))return;
+  get('createAiBtn').click();
+  if(!get('aiView')||get('aiView').classList.contains('hidden'))return;
+  for(const [id,k] of Object.entries(fields)){
+   const field=get(id);field.value=String(data[k]);field.dispatchEvent(new Event('input',{bubbles:true}));field.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  clear();get('aiTopic').focus();
+ };
 })();

@@ -220,6 +220,7 @@ function openMore(t){
  btn('preview:'+t.id,'Schülervorschau','Eye','linkrow')+
  btn('clone:'+t.id,'Als neuen Test verwenden','CopyPlus','linkrow')+
  btn('star:'+t.id,t.star?'Aus Favoriten entfernen':'Als Favorit markieren','Star','linkrow')+
+ (hosted?btn('brief:'+t.id,'Mit Remy weiterarbeiten','Sparkles','linkrow'):'')+
  btn('print:'+t.id,'Drucken / PDF','Printer','linkrow')+
  (t.docs.length?btn('export:'+t.id,'Ergebnisse als CSV','FileDown','linkrow'):'')+
  (t.stage!=='live'?btn('archive:'+t.id,a?'Wiederherstellen':'Archivieren',a?'ArchiveRestore':'Archive','linkrow'):''))
@@ -325,6 +326,24 @@ function print(t){
  window.print()
 }
 window.addEventListener('afterprint',()=>$('#paper').innerHTML='');
+function remyBrief(t){
+ const grade=(group(t)?.name||'').match(/(?:^|\D)(1[0-3]|[1-9])(?=\D|$)/)?.[1]||'';
+ const notes=t.q.map((x,i)=>[String(i+1)+'. '+kind[x.type]+' ('+money(x.pts)+' P.)',x.text,x.material?'Begleittext: '+x.material:'',x.options].filter(Boolean).join('\n')).join('\n\n');
+ const brief={subject:t.subject,grade,topic:t.title,count:t.q.length,points:total(t),notes};
+ const fits=notes.length<=6000&&brief.count<=100;
+ modal('Mit Remy weiterarbeiten',face('remy',62)+'<strong>'+esc(t.title)+'</strong>'+hint('Aus deinem Entwurf wird ein Auftrag für das Testkonto. Prüfe ihn vor der Übernahme. Antworten, Namen aus der Klassenliste, Fotos und Bewertungen bleiben hier.')+
+ '<label>Aufgaben und Begleittexte<textarea id="briefNotes" rows="6" maxlength="6000"></textarea></label><small id="briefCount"></small>'+
+ hint('Bitte entferne persönliche Angaben. Erst wenn du später in Remy „Test erstellen“ wählst, startet die kostenpflichtige KI. Das Ergebnis kann vom Entwurf abweichen.')+
+ btn('takebrief:'+t.id,'Zum Testkonto','ArrowRight','btn primary block',fits?'':'disabled')+'<p class="formerror" role="alert"></p>');
+ const area=$('#briefNotes'),button=dialog.querySelector('[data-go^="takebrief:"]');
+ area.value=notes;
+ const check=()=>{const n=area.value.length;button.disabled=!area.value.trim()||n>6000||brief.count>100;$('#briefCount').textContent=brief.count>100?'Höchstens 100 Aufgaben möglich.':n+' / 6.000 Zeichen'+(n>6000?' · Bitte kürzen':'')};
+ area.oninput=check;check();button.onclick=event=>{
+  event.stopPropagation();check();if(button.disabled)return;
+  try{sessionStorage.setItem('gc.new.remy.v1',JSON.stringify({...brief,notes:area.value,expires:Date.now()+900000}));location.assign(entry('/workspace.html?intent=login'))}
+  catch{dialog.querySelector('.formerror').textContent='Übergabe nicht möglich. Kopiere den Text und öffne Remy über dein Testkonto.'}
+ };
+}
 function act(code,el,e){
  let [a,b]=code.split(':'),t=byId(id),z=byId(b),x=t?.q[qno],i=Number(b);
  switch(a){
@@ -338,6 +357,7 @@ function act(code,el,e){
  case 'wilma':return modal('Wilma',hint('Öffne das Korrekturlabor mit deinem Staging-Konto. Die Übungsarbeit wird nicht übertragen.')+link(Stage+'/wilma/workspace.html?scanPilot=1','Korrekturlabor öffnen','ExternalLink'));
  case 'scan':return scan();
  case 'removephoto':files.splice(i,1);return scans();
+ case 'brief':if(hosted&&z)return remyBrief(z);return;
  case 'more':return openMore(z);
  case 'open':close();return route(dest(z),z.id);
  case 'filter':case 'archives':case 'resetfilters':status=a==='filter'?b:a==='archives'?'archive':'all';if(a==='archives')room=b;if(a==='resetfilters')room='';query='';if(view!=='tests')return route('tests');render(false);return;
@@ -364,7 +384,7 @@ function act(code,el,e){
  case 'delgo':if(t.q.length>1)t.q.splice(qno,1);stamp(t);t.stage='draft';storeDb();close();return route('edit',id,String(Math.min(t.q.length-1,qno)));
  case 'pick':return route('edit',id,b);
  case 'assist':return modal('Entwurf prüfen',face('emmi',75)+hint('Lokale Prüfung von Pflichtfeldern, Aufgaben und Punkten. Für eine inhaltliche KI-Prüfung verwendest du den Staging-Editor.')+`<strong>${valid(t)?'Alle Pflichtfelder ausgefüllt.':'Noch unvollständig. Prüfe leere Texte, Bilder und Optionen.'}</strong>`+hint(meta(t)+' · '+money(total(t))+' Punkte')+link(Stage+'/workspace.html?intent=login','Emmi auf Staging öffnen','ExternalLink'));
- case 'ready':if(!valid(t))return modal('Test noch unvollständig',hint('Prüfe Aufgabenstellungen, Bilder und Punkte. Auswahlen brauchen mindestens zwei verschiedene Einträge, Lücken den Platzhalter ___ und Paare ein |.'));t.stage='ready';stamp(t);storeDb();return modal('Test ist bereit',hint('In der Demo kannst du einen lokalen Testlauf starten oder den Entwurf für später behalten. Der Test wird nicht veröffentlicht.')+btn('run:'+id,'Testlauf starten','Play','btn primary block')+btn('tests','Zur Testliste','Files','linkrow'));
+ case 'ready':if(!valid(t))return modal('Test noch unvollständig',hint('Prüfe Aufgabenstellungen, Bilder und Punkte. Auswahlen brauchen mindestens zwei verschiedene Einträge, Lücken den Platzhalter ___ und Paare ein |.'));t.stage='ready';stamp(t);storeDb();return modal('Test ist bereit',hint('In der Demo kannst du einen lokalen Testlauf starten oder den Entwurf für später behalten. Der Test wird nicht veröffentlicht.')+btn('run:'+id,'Testlauf starten','Play','btn primary block')+(hosted?btn('brief:'+id,'Mit Remy weiterarbeiten','Sparkles','linkrow'):'')+btn('tests','Zur Testliste','Files','linkrow'));
  case 'run':close();return runTest(z);
  case 'pause':if(t.pause==null)t.pause=remain(t);else{t.end=Date.now()+t.pause*1000;t.pause=null}storeDb(t.pause==null?'Uhr läuft':'Uhr pausiert');return render(false);
  case 'extend':if(t.pause!=null)t.pause+=300;else t.end=Math.max(Date.now(),t.end)+300000;storeDb('Um 5 Minuten verlängert');return render(false);
