@@ -29,11 +29,11 @@ function solve({i,text}){
   const [a,b]=text.match(/\d+/g).map(Number);
   return Math.round([a*b/100,a*100/b,b*100/a,a*(100-b)/100,a*(100+b)/100,a*(100+b)/100][i]*100)/100;
 }
-export async function simulate(mode,seed,validate){
+export async function simulate(mode,seed,validate,history=[]){
   if(!Object.hasOwn(modes,mode))throw Error('unknown mode');
   const available=mode==='offline'?[]:mode==='reroute'?['anthropic','gemini']:['openai','anthropic','gemini'];
   const policy=fixture();
-  const config={seed,validate,policy,available,
+  const config={seed,validate,policy,available,teacher:'demo',history,
     allowLocal:r=>mode==='local'||recipes.indexOf(r)<3,
     blocked:mode==='blocked'?[recipes[3]]:mode==='missing'?[recipes[3],recipes[3]+'-reserve']:[],timeout:mode==='timeout'?15:1000,
     respond:async({role,payload,signal})=>{
