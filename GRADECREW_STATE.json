@@ -6428,8 +6428,24 @@
       "previous_version": "bdd76419576adc3b",
       "verified_files": 858,
       "unchanged_files": 856,
-      "device_test": "physical_ios_pending",
+      "device_test": "iphone_failed_no_green_overlay",
       "evidence": "staging/essay-camera/HANDOFF.md · Continuous focus comparison and overview. Two public SHA-256 confirmed. 61 local tests including 31 simulated camera poses. No new OCR or submission."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX",
+      "verified_commit": "628ccf7e3f92a365e3a1de0dbf9026314c308238",
+      "version": "1490b9c9f3a8ff81",
+      "release": "1797285599335000",
+      "previous_version": "c3ded0deb9bb010f",
+      "verified_files": 858,
+      "unchanged_files": 856,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Close-up first, confirmed multi-frame and JPEG pixel tests. Both HTTP hashes verified. 67 local cases. No new OCR or submission."
     }
   ],
   "blockers": [
