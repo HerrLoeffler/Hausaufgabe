@@ -28,3 +28,5 @@ Auf b8235746 aufbauende zweite Fassung. Beobachtungen aus dem ersten Release umg
 
 ## Kurzfortsetzung am 14.12.2026
 GC-DESIGN-05, PR473, Ausgangspunkt 1e08650f. Übergabe eines Demo-Auftrags an die vorhandene Remy-Maske. Manuell bestätigen, 15 Minuten im aktuellen Tab, keine automatische Generierung. Eingeschlossen sind Fach, Jahrgang, Titel, Anzahl, Punkte und bearbeitbarer Text. Keine Übernahme von Abgaben, Fotos oder Korrekturen. Echte Anmeldung und Generierung weiter offen. Vorherigen Release 79987fe7f762b4f6 vor Änderung prüfen. Keine Arbeit an der kanonischen Seite.
+
+Release 1797276640772000 auf gradecrewnew.web.app bestätigt. Version 77ee4bcee9c82138, Quelle 0e9217b7455af01c67ad94d61cd539cdc84fb771, sechs HTTPS-Hashes und 853 Pfade bestätigt. Chrome mit „Wortarten bestimmen“ bis zum Login geprüft. 19 lokale Szenarien, Kontofilter und Remy-Formular mit simulierter Navigation einschließlich Verwerfen, Ablauf und ohne Generierung bestanden. Test per node gradecrewnew/remy-smoke.cjs ORIGINAL_WORKSPACE DEMO_HTML. Als Nächstes Übernahme nach echtem Login testen. Keine Generierung gestartet.
