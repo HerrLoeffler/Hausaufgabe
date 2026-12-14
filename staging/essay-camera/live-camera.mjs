@@ -85,8 +85,32 @@ function element(tag,text){
   return node;
 }
 
-import {collect,gray,region,total} from './page-mosaic.mjs';
-function drawOverlay(canvas,im,box,state){
+import {collect,gray,region,total,cols,rows,project} from './page-mosaic.mjs';
+// Full sheet overview stays visible while a close-up runs off the video edge.
+// The light rectangle shows the approximate camera footprint on the page.
+function drawMap(canvas,im,box,state){
+  const ctx=canvas.getContext('2d'),[l,t,r,b]=box;
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<total;i++){
+    const x=i%cols*24+2,y=Math.floor(i/cols)*24+2;
+    ctx.fillStyle=state.good[i]?'#34d399':state.next===i?'#ffd451':'#526679';
+    ctx.fillRect(x,y,20,20);
+    if(state.good[i]){
+      ctx.strokeStyle='#073e33';ctx.lineWidth=3;ctx.beginPath();
+      ctx.moveTo(x+4,y+10);ctx.lineTo(x+8,y+14);ctx.lineTo(x+16,y+5);ctx.stroke();
+    }
+  }
+  if(!state.m)return;
+  const [a,b1,c,d,e,f]=state.m,det=a*d-c*b1;
+  ctx.beginPath();
+  for(const [x,y] of [[0,0],[im.width,0],[im.width,im.height],[0,im.height]]){
+    const u=((x-e)*d-(y-f)*c)/det,v=((y-f)*a-(x-e)*b1)/det;
+    ctx.lineTo((u-l)/(r-l)*canvas.width,(v-t)/(b-t)*canvas.height);
+  }
+  ctx.closePath();ctx.strokeStyle='#10273a';ctx.lineWidth=7;ctx.stroke();
+  ctx.strokeStyle='white';ctx.lineWidth=4;ctx.stroke();
+}
+function drawOverlay(canvas,im,box,state,highlight){
   const ctx=canvas.getContext('2d');
   if(canvas.width!==im.width*2||canvas.height!==im.height*2){
     canvas.width=im.width*2;canvas.height=im.height*2;
@@ -101,7 +125,7 @@ function drawOverlay(canvas,im,box,state){
   for(let i=0;i<total;i++){
     const [x,y,w,h]=region(box,i);
     if(state.good[i]){
-      ctx.fillStyle='rgba(0,194,103,.24)';ctx.fillRect(x,y,w,h);
+      ctx.fillStyle=highlight[i]?'rgba(75,255,158,.54)':'rgba(0,194,103,.21)';ctx.fillRect(x,y,w,h);
       ctx.strokeStyle='rgba(7,128,78,.4)';ctx.lineWidth=.6;ctx.strokeRect(x,y,w,h);
       const u=x+w/2,v=y+h/2;
       ctx.fillStyle='#007449';ctx.beginPath();ctx.arc(u,v,6.6,0,Math.PI*2);ctx.fill();
@@ -120,13 +144,19 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     const dialog=element('dialog'),title=element('strong','Seite '+number),
       hint=element('p'),video=element('video'),photo=element('canvas'),probe=element('canvas'),
       bar=element('progress'),actions=element('div'),frame=element('div'),overlay=element('canvas');
+    const guide=element('div'),map=element('canvas');
+    guide.style.cssText='display:flex;align-items:center;gap:12px;min-height:70px';
+    map.width=cols*24;map.height=rows*24;
+    map.style.cssText='flex:none;width:44px;height:66px;background:#10273a;border-radius:4px';
+    map.setAttribute('aria-hidden','true');map.hidden=true;
+    guide.append(map,hint);
     const top=element('div'),count=element('span'),note=element('small');
     dialog.setAttribute('aria-label','Aufsatz scannen');
     dialog.style.cssText='width:min(97vw,620px);max-width:97vw;max-height:97dvh;box-sizing:border-box;padding:14px;border:0;border-radius:20px;background:#10273a;color:white;font:16px/1.35 system-ui;text-align:center;overflow:auto;color-scheme:dark';
     top.style.cssText='display:flex;align-items:center;justify-content:space-between;font-size:19px';
     title.style.color='white';count.style.cssText='font-size:15px;color:#90f2ce;font-weight:650;font-variant-numeric:tabular-nums';
     frame.style.cssText='position:relative;background:#061721;border-radius:12px;overflow:hidden;margin:10px 0';
-    hint.style.cssText='font:bold 18px/1.3 system-ui;color:white;margin:10px 0;min-height:2.6em;display:grid;place-items:center';
+    hint.style.cssText='font:bold 18px/1.3 system-ui;color:white;margin:10px 0;min-height:2.6em;flex:1;display:grid;place-items:center';
     hint.setAttribute('role','status');
     video.defaultMuted=video.muted=video.playsInline=video.autoplay=true;
     video.setAttribute('playsinline','');video.setAttribute('muted','');
@@ -138,7 +168,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     bar.setAttribute('aria-label','Scharf erfasste Bereiche');
     actions.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:8px';
     note.style.cssText='display:block;color:#ccdeea;font:14px/1.35 system-ui;margin-top:8px';
-    top.append(title,count);dialog.append(top,frame,bar,hint,actions,note);
+    top.append(title,count);dialog.append(top,frame,bar,guide,actions,note);
     const ctx=probe.getContext('2d',{willReadFrequently:true});
     let stream,timer,done=false,anchor,track,watch,serial=0,mosaic;
     function control(label,run,primary=false){
@@ -180,7 +210,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       },'image/jpeg',.93);
     }
     function review(complete){
-      stop();bar.style.display='none';frame.replaceChildren(photo);frame.style.overflow='auto';
+      stop();map.hidden=true;bar.style.display='none';frame.replaceChildren(photo);frame.style.overflow='auto';
       const duplicate=previous.some(s=>similar(s,anchor.signature));
       const zoom=control('Größer',()=>{
         const large=zoom.textContent==='Größer';
@@ -206,10 +236,10 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     }
     async function start(){
       stop();clear();const token=serial,hold=stability();
-      bar.style.display='block';photo.style.cssText=dimensions;frame.style.overflow='hidden';
+      map.hidden=true;bar.style.display='block';photo.style.cssText=dimensions;frame.style.overflow='hidden';
       frame.replaceChildren(video,overlay);actions.replaceChildren(exit);
       hint.textContent='Die Kamera startet …';
-      note.textContent='Grün mit Haken ist fertig. Zeig das gelbe Feld näher.';
+      note.textContent='Zeig erst alle vier Ecken. Dann folge dem gelben Feld.';
       const fail=()=>finish(null,'Kamera nicht verfügbar. Bitte nutze „Seite fotografieren“ oder wähle ein Bild.');
       try{
         watch=setTimeout(fail,15000);
@@ -219,6 +249,9 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         video.srcObject=media;await video.play();
         if(token!==serial)return;
         let last=-1,started=0,misses=0,sourceWidth=0,sourceHeight=0;
+        let pause=null,complete=false;
+        const flashes=Array(total).fill(0);
+        const finishScan=control('Fertig',()=>review(true),true);
         function tick(){
           if(token!==serial)return;
           try{
@@ -229,7 +262,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               const width=Math.round(w*scale),height=Math.round(h*scale);
               if(sourceWidth!==w||sourceHeight!==h){
                 sourceWidth=w;sourceHeight=h;
-                clear();hold({},now);probe.width=width;probe.height=height;actions.replaceChildren(exit);
+                clear();pause=null;complete=false;map.hidden=true;flashes.fill(0);hold({},now);probe.width=width;probe.height=height;actions.replaceChildren(exit);
               }
               ctx.drawImage(video,0,0,width,height);
               const pixels=ctx.getImageData(0,0,width,height),im=gray(pixels);
@@ -243,17 +276,39 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               }
               if(anchor){
                 const state=mosaic.update(im,result.box);
-                text=state.hint;drawOverlay(overlay,im,anchor.box,state);
+                for(const i of state.improved||[])flashes[i]=now+470;
+                text=state.hint;
+                drawOverlay(overlay,im,anchor.box,state,flashes.map(t=>t>now));
+                drawMap(map,im,anchor.box,state);map.hidden=false;
                 bar.value=state.good.filter(Boolean).length;
                 count.textContent=bar.value+' von '+total+' erfasst';
-                if(state.complete){
-                  hint.textContent=text;actions.replaceChildren(exit);
-                  timer=setTimeout(()=>{if(token===serial)review(true);},460);
-                  return;
+                if(state.complete&&!complete){
+                  complete=true;
+                  actions.replaceChildren(finishScan,exit);
                 }
-                misses=state.m?0:misses+1;
-                if(misses>=7)text='Anderes Blatt? Tippe auf „Neu starten“. Sonst zeig alle Ecken.';
-                if(now-started>6500&&actions.childElementCount===2)
+                if(complete){
+                  // Auto-finish only on a stable overview. A slow sweep must
+                  // stay live, even when the last visible tile turns green.
+                  const [l,t,r,b]=anchor.box;
+                  const corners=state.m&&[[l,t],[r,t],[l,b],[r,b]].map(([x,y])=>project(state.m,x,y));
+                  const full=state.resting&&result.box&&corners&&
+                    corners.every(([u,v])=>u>0&&v>0&&u<width&&v<height);
+                  // Measure against the beginning of the pause too, so very
+                  // slow cumulative movement cannot end a pass prematurely.
+                  if(!full)pause=null;
+                  else if(!pause||state.improved?.length||corners.some(([u,v],i)=>
+                    Math.hypot(u-pause.corners[i][0],v-pause.corners[i][1])>5)){
+                    pause={since:now,corners};
+                  }
+                  text=full?'Alles grün! Halte kurz still.':'Alles grün! Zeig das ganze Blatt oder tippe auf „Fertig“.';
+                  note.textContent='Ich suche weiter nach schärferen Bildern.';
+                  if(full&&now-pause.since>=2100){review(true);return;}
+                }else{
+                  note.textContent='Grün ist erfasst. Zeig das gelbe Feld näher.';
+                  misses=state.m?0:misses+1;
+                  if(misses>=7)text='Zeig wieder alle vier Ecken. Neues Blatt? Tippe auf „Neu starten“.';
+                }
+                if(!complete&&now-started>6500&&actions.childElementCount===2)
                   actions.prepend(control('Bild prüfen',()=>review(false)));
               }
               if(hint.textContent!==text)hint.textContent=text;
