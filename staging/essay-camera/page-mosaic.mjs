@@ -13,10 +13,10 @@ function sample(image,x,y){
   const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,k=i+j*image.width,a=image.values;
   return (a[k]*(1-u)+a[k+1]*u)*(1-v)+(a[k+image.width]*(1-u)+a[k+image.width+1]*u)*v;
 }
-function landmarks(im,[l,t,r,b]){
+export function landmarks(im,[l,t,r,b],nx=8,ny=11){
   const list=[];
-  for(let iy=0;iy<11;iy++)for(let ix=0;ix<8;ix++){
-    const x=Math.round(l+(r-l)*(ix+.5)/8),y=Math.round(t+(b-t)*(iy+.5)/11);
+  for(let iy=0;iy<ny;iy++)for(let ix=0;ix<nx;ix++){
+    const x=Math.round(l+(r-l)*(ix+.5)/nx),y=Math.round(t+(b-t)*(iy+.5)/ny);
     if(x<11||y<11||x+11>=im.width||y+11>=im.height)continue;
     let sum=0,p=[];
     for(let j=-10;j<=10;j+=2)for(let i=-10;i<=10;i+=2){
@@ -31,7 +31,7 @@ function landmarks(im,[l,t,r,b]){
 }
 // Normalized cross-correlation tolerates exposure changes. Compare each new
 // frame to the anchor, never chain it to a potentially drifting previous image.
-function match(im,m,point){
+export function match(im,m,point){
   const [u,v]=project(m,point.x,point.y),offsets=[];
   const stride=im.width,limit=Math.ceil(11*Math.max(Math.abs(m[0])+Math.abs(m[2]),Math.abs(m[1])+Math.abs(m[3])))+1;
   for(let j=-10;j<=10;j+=2)for(let i=-10;i<=10;i+=2)
@@ -104,7 +104,7 @@ function estimate(matches,box){
   m=fit(chosen);
   if(m)return {m,chosen};
 }
-function soften(im){
+export function soften(im){
   const {width:w,values:src}=im,values=src.slice();
   for(let i=w+1;i<src.length-w-1;i++)
     values[i]=(4*src[i]+2*(src[i+1]+src[i-1]+src[i+w]+src[i-w])+src[i-w-1]+src[i-w+1]+src[i+w-1]+src[i+w+1])>>4;
@@ -113,7 +113,7 @@ function soften(im){
 // Re-acquire after the user starts close or moves faster than the local tracker.
 // Search coarse scales with a sparse contrast template, then use the normal
 // landmark consensus, stroke and local alignment checks before accepting pixels.
-function recover(reference,frame,[l,t,r,b]){
+export function recover(reference,frame,[l,t,r,b]){
   const {width:w,height:h}=frame;
   const samples=[];
   for(let y=22;y<h-16;y+=Math.floor(h/22))for(let x=19;x<w-16;x+=Math.floor(w/18)){
@@ -282,7 +282,7 @@ export function quality(im,rect){
 
 // Sub-pixel tracking errors are magnified in the full-size image. Only copy a
 // tile if its strokes line up locally; use the reference for unconfirmed areas.
-function align(ref,next,[x,y,w,h]){
+export function align(ref,next,[x,y,w,h]){
   const stride=ref.width,points=[],a=ref.values,b=next.values;
   for(let j=y+5;j<y+h-5;j+=3)for(let i=x+5;i<x+w-5;i+=3){
     const k=j*stride+i;
