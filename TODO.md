@@ -962,3 +962,7 @@ Production: f048ed1a, Hosting-only. Logo, Headline und Original-Crew bleiben bei
 ### GC-DESIGN-05 · Rückmeldung zur Reduktion
 - [x] Nutzerfeedback gesichert: erste20Entwürfe noch zu unübersichtlich, keine Freigabe. Inhalt von Start/Klassen, adaptive Navigation sowie vorbereitete/durchgeführte/abgeschlossene/archivierte Tests präzisiert; nur Vorschlag, siehe [Studie](docs/research/dashboard-design-20261209.md).
 - [ ] Nächster Schritt ersetzt frühere01+14-Empfehlung: einen reduzierten Entwurf mit3Hauptzielen Start/Tests/Klassen, klarer Trennung von Testmaterial und Durchführung sowie archivübergreifender Suche ausarbeiten. Lernendenzugriff innerhalb der Klasse.5Kernaufgaben inkl. altem Test prüfen. Keine automatische Archivierung/Löschung oder Ergebnisfreigabe beschlossen. Kein Produktcode oder Deploy.
+
+### GC-DESIGN-05 · Sieben UX-Bilder · 14.12.2026
+- [x] [Analyse und Abgleich](docs/research/dashboard-design-20261209.md) auf PR467 gesichert. 102 bewertbare Positionen inklusive Wiederholungen und eine Werbezeile. Priorität haben verlässliche Abgabe, Wiederaufnahme der Korrektur, Touch-Bedienung sowie eine reduzierte Navigation. Nur Designempfehlungen, keine Implementierungs- oder Anbieterentscheidung.
+- [ ] Bestehender nächster Schritt bleibt ein reduzierter Referenzentwurf in drei Breiten mit fünf Kernaufgaben. [Übergabe](workstreams/dashboard-exploration-20261209.md).
