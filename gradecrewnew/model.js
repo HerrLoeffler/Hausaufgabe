@@ -1,4 +1,6 @@
 'use strict';
+const hosted=['gradecrewnew.web.app','gradecrewnew.firebaseapp.com'].includes(location.hostname);
+const originNew=hosted?location.origin:'https://gradecrewnew.web.app';
 const Stage = 'https://gradecrew-staging-2026.web.app';
 const school = 'https://gradecrew.de';
 const kind = {number:'Zahl',single:'Einfachauswahl',multi:'Mehrfachauswahl',text:'Freitext',bool:'Richtig oder falsch',grid:'Prozentraster',order:'Reihenfolge',mark:'Wörter markieren',plot:'Koordinatensystem',drop:'Auswahlliste',gap:'Lückentext',match:'Zuordnen',groups:'Gruppieren',hotspot:'Bildbereich',images:'Bilder ordnen',scan:'Handschrift'};
@@ -40,7 +42,7 @@ function seed(){
  Object.assign(tests[1],{size:24,received:24,rubric:true,docs:Array.from({length:24},(_,i)=>({id:uid(),num:i+1,scores:i<18?[[3+(i%3),2+(i%2),1+i%3]]:[],answers:[stories[i%6]],reviewed:i<18,note:''}))});
  Object.assign(tests[4],{size:22,received:22,docs:Array.from({length:22},(_,i)=>({id:uid(),num:i+1,scores:[[i%2?3:2],[1+i%4]],answers:[['Lissabon','Wien','Athen'],'In vielen Ländern kann man mit dem Euro bezahlen. Menschen können in anderen EU-Staaten arbeiten.'],reviewed:true,note:''}))});
  tests[6].was='ready';
- return {classes,tests,previews:{},display:'Martin',rev:1};
+ return {classes,tests,previews:{},display:hosted?'Alex':'Martin',rev:1};
 }
 const key='gc.new.local.v1';
 let offline=false;

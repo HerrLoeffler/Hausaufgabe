@@ -1,0 +1,14 @@
+const fs=require('node:fs'),path=require('node:path');
+process.chdir(__dirname);
+const read=f=>fs.readFileSync(f,'utf8');
+const img=f=>'data:image/'+(f.endsWith('.svg')?'svg+xml':'webp')+';base64,'+fs.readFileSync('assets/'+f).toString('base64');
+const out=process.argv[2];if(!out)throw Error('Zielpfad angeben');
+let html=read('index.html').replace(/<link rel="stylesheet" href="([^"]+)">/g,(_,name)=>'<style>'+read(name)+'</style>').replace(/<script src="([^"]+)"><\/script>/g,(_,name)=>'<script>'+read(name).replaceAll('</script>','<\\/script>')+'</script>');
+const brand=JSON.parse(read('assets/brand.json'));
+html=html.split('assets/'+brand.icon).join(img(brand.icon)).split('assets/schule.webp').join(img('schule.webp'));
+const crew=Object.fromEntries(['coco','remy','emmi','wilma'].map(n=>[n,img(n+'.webp')]));
+html=html.replace('const face=',()=>`const crew=${JSON.stringify(crew)};\nconst face=`).replace('assets/${n}.webp','${crew[n]}');
+html=html.replace('</body>',`<!-- Icons by Lucide and Feather contributors\n${read('assets/Lucide-LICENSE.txt').replaceAll('--','–')}--></body>`);
+if(/(?:src|href)="assets|url\("assets/.test(html))throw Error('Offene Ressource');
+fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,html);
+console.log('GradeCrew New',Buffer.byteLength(html));
