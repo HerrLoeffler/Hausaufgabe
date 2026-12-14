@@ -62,8 +62,8 @@ function changeWorker(s,binding){
 function changeMain(s){
  const pos=s.indexOf('const reviseWholeTest = onCall');
  check(pos>0,'Emmi');const rest=s.slice(pos);
- const next=replace(rest,'    const { data, usage } = await requestStructured(',`    const crew=require('./tools/crew-team/adapters.cjs');
-    const runDraft=crew.draft({uid,ctx:crew.emmi(clean),getClient:getOpenAI,getDb:getFirestore},requestStructured);
+ const next=replace(rest,'    const { data, usage } = await requestStructured(',`    const crew=typeof process!=='undefined'&&process.env.GC_CREW_TEAM==='synthetic-only'?require('./tools/crew-team/adapters.cjs'):null;
+    const runDraft=crew?crew.draft({uid,ctx:crew.emmi(clean),getClient:getOpenAI,getDb:getFirestore},requestStructured):requestStructured;
     const { data, usage, model:editedModel=TEXT_MODEL } = await runDraft(`);
  return s.slice(0,pos)+next.replace('      model: TEXT_MODEL\n    });','      model: editedModel\n    });')
    .replace('        model: TEXT_MODEL,\n        revisionVersion:', '        model: editedModel,\n        revisionVersion:');
@@ -72,7 +72,7 @@ function assemble(lab,worker,out){
   [lab,worker,out]=[lab,worker,out].map(x=>path.resolve(x));
   check(!fs.existsSync(out)&&![lab,worker].some(r=>out===r||out.startsWith(r+path.sep)),'fresh output directory');
   const src=read(path.join(lab,service)),main=read(path.join(worker,'main.js'));
-  check(sha(src)==='7b70950c256adb6b32d7cc7eade8da671f466c71b278d0b176b99ff2f8394748','Oskar handler');
+  check(['7b70950c256adb6b32d7cc7eade8da671f466c71b278d0b176b99ff2f8394748','3e3d838e3dc47294bb9bcf9e23add730ffbbd7055fec144c2010483c75902446'].includes(sha(src)),'Oskar handler');
   check(sha(main)==='f38a6667a35a3926454d6a0eb8e082edf1d4aa75e1aa2b37aab32e7f33bea023','Emmi entry');
   const old=require(path.join(lab,service)).binding;
   const before=read(path.join(worker,'index.js'));

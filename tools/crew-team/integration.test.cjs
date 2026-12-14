@@ -22,7 +22,7 @@ function enable(t,spec){
 let dest;
 if(root){
  dest=fs.mkdtempSync(path.join(root,'integration-'))+'/build';
- assemble(root+'/lab2',root+'/worker2',dest);
+ assemble(process.env.CREW_LAB||root+'/lab3',process.env.CREW_WORKER||root+'/worker3',dest);
 }
 integration('Oskar uses manual studio admission, no blind judge reuse, stores one charged batch for the owner',async t=>{
  const lib=dest+'/oskar/tools/remy-mehrfeld30/training/';
