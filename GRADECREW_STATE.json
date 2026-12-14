@@ -2267,15 +2267,17 @@
       "crew_team_pilot_20261214": {
         "task_id": "GC-AI-ROUTING-02",
         "branch": "feature/gc-ai-routing-02-crew-team-20261214",
-        "observed_head": "e582e3522ca8af7775ae7ed5b8da0785c1f8827c",
+        "observed_head": "8398bf20df5844d7d5973b839d7fbf5e86e36b56",
         "pull_request": 475,
         "base_pull_request": 468,
         "stage": "branch_only",
         "integration_target": "integration/ai-gateway-staging",
         "handoff": "workstreams/ai-routing-pruefungen-20261214.md",
         "runtime_routing": "disabled by default, individually approved synthetic cases only",
-        "evidence": "Local 29/29 crew, 27/27 Oskar, 28/28 pilot, 91/91 worker, 24/26 Wilma as baseline. 24 simulated requests. No provider, deployment, device test or quality claim.",
-        "next_action": "Compare the active services and Oskar binding with the existing staging operator."
+        "operator_request": "OSKAR-0b9f576c",
+        "new_budget_requested": false,
+        "evidence": "485/485 local checks. Admin entry from #474 and Oskar Astra candidate aa9722a2 preserve existing worker criteria (00016-tiz) and 856 hosting paths. Synthetic provider. No pilot release or provider receipt. Prior Wilma deviations remain separate.",
+        "next_action": "Existing staging operator to reconcile the single order, charges and actual versions before any execution. Use the existing combined EUR 3 ceiling. No duplicate request."
       },
       "assessment_pilot_20261214": {
         "task_id": "GC-AI-ROUTING-02",

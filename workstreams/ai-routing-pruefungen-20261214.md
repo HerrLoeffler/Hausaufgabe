@@ -69,3 +69,29 @@ GC-AI-ROUTING-02 mit GC-EXTENDED-QUESTION-TYPES-01 und GC-PEDAGOGY-KB-01. Fachch
 - Verifiziertes PR-Ziel fd2cf895. Keine gemeldeten CI-Läufe oder Statusprüfungen für den neuen Commit, kein Merge, keine eigene Staging- oder Production-Aktion. Lokale Bindung 8b723cb9 → 488acc0a. Ein Versionswechsel für bestehende Fälle ist zu prüfen. Staging hier per DNS nicht erreichbar. Betreiberchat konnte nicht ausgelesen werden. Neue interne Übergabe und bezahlter Erstversuch offen. Keine ausstehenden bezahlten Aufträge oder ungesicherten Codeänderungen aus diesem Fachchat.
 
 **Nächster Schritt** ist der Abgleich der drei aktiven Dienstquellen und der passenden Oskar-Bindung mit dem bisherigen Betreiber, vor einem freigegebenen fiktiven Oskar-Auftrag.
+
+## 14.12.2026 · Oskar mit Astra in der Administration
+
+**GC-AI-ROUTING-02** mit GC-EXTENDED-QUESTION-TYPES-01. [#475](https://github.com/HerrLoeffler/Hausaufgabe/pull/475) bei [8398bf20](https://github.com/HerrLoeffler/Hausaufgabe/commit/8398bf20df5844d7d5973b839d7fbf5e86e36b56), gegen #468 fd2cf895. [#474](https://github.com/HerrLoeffler/Hausaufgabe/pull/474) bei d7cfe268 ergänzt den bestehenden Einstieg. Stand branch_only. Kein gemeldeter Workflow für diesen Commit. Kein Merge oder Production-Auftrag. Die ältere Anleitung zur Einzelmontage ist für die Auslieferung überholt.
+
+### Vereinbarter Kostenrahmen
+
+Martins Vorgabe ist die Nutzung des hinterlegten Budgets ohne erneute Rückfrage innerhalb des freigegebenen Zwecks und Betrags. Vor technischen Starts die tatsächliche Abrechnung, offene Reservierungen und die Vorgangskennung abgleichen. Ein neuer Chat, eine neue PR, ein Wechsel von Sol zu Astra oder eine fehlende technische Aktivierung lösen keine neue Ausgabenfreigabe aus. Den bestehenden Betreiber ein fehlendes technisches Merkmal klären lassen. Nur eine tatsächliche Erweiterung des genehmigten Rahmens wäre neu zu entscheiden.
+
+- Maßgeblich ist [OSKAR-0b9f576c](https://github.com/HerrLoeffler/Hausaufgabe/blob/ee98a9db440666a7dfe67b92ceda7fad160083bb/tools/oskar/OPERATOR.md). Bis zu 3 EUR zusätzlich insgesamt für diesen einmaligen Staging-Vorgang einschließlich Rückweg und eines Tests mit erfundenen Daten. Kein zweiter Ansatz in #475, keine Erneuerung einer abgeschlossenen Vergleichsserie, keine Umwidmung von Wilmas Monatsbudget.
+- Gemeinsame Reservierung im Labor und Tages- und Monatsabgleich in einer Transaktion. Diese Zähler niemals addieren. Die frühere Sol-Kennung bleibt für die Einmaligkeit maßgeblich. Eine veränderte Anfrage fällt für das aktivierte Oskar-Testkonto vor der Reservierung aus. Unbekannte Beträge offen halten und nicht automatisch erneut senden.
+- Noch kein Nachweis des Eingangs beim alleinigen Betreiber. Wiederholte Leseversuche zur Auftragszuordnung über die App scheiterten mit -32000. Kein erneuter Versand. Keine zusätzlichen Claims, externen KI-Tests oder Kosten aus dieser Fortsetzung. Die geschlossene frühere Laborprüfung und leere oberste Sammlungen belegen keine verfügbare Freigabe am konkreten Unterpfad.
+
+### Prüfstand und nächste Ausführung
+
+| Abschnitt | Nachweis |
+| --- | --- |
+| Anwendung | Bestehende Administration lädt Oskars Kreativlabor über lab-entry.mjs. Beim Öffnen nur Lesevorgänge. Doppelklick, Neuladen und Modellwechsel erzeugen keinen zweiten kostenpflichtigen Versuch im Test. |
+| Team | GPT-6.3 Astra für Oskar mit drei Perspektiven, Auswertung der bestätigten Teilantworten im Fundus. Kein Nachtstart. Remy erhält passende, bestätigte Methoden. Remy- und Emmi-Teamwege bleiben aus dem Paket. Wilma behält ihren unabhängigen Zweitweg. |
+| Aktive Grundlagen | Hosting bdd76419576adc3b mit 858 Dateien, 856 davon in der Montage unverändert. Labor 00029-leg. Der getrennte Deploymentbeleg zum Kriterienimport bestätigt 00016-tiz mit f70881e4 am 14.12. um 22:33:26 MEZ. Das ist kein Oskar-Deployment. |
+| Paket | Das Zwischenarchiv für 00015-wuh darf die neuere Kriterienreparatur nicht ersetzen. Maßgeblich ist die selektive Zusammensetzung aa9722a2 in artifacts/crew-team-20261214/criteria-bdd76419. Labor 5bcf4154, Worker c94472fc. Bindung c1239df1. Keine private Cloudquelle im Repository. |
+| Tests | 39 Team einschließlich bestehender Adminansicht, 4 Montage, 29 Oskar, 53 Studio und 360 Worker. 485/485 grün, echte Module mit simulierter Datenbank und API. Vergleichsfassung 360/360 separat. Keine neue Gesamtprüfung von GradeCrew. Die zwei bekannten Wilma-Abweichungen bleiben getrennt. |
+
+[Umsetzungsplan](https://github.com/HerrLoeffler/Hausaufgabe/blob/8398bf20df5844d7d5973b839d7fbf5e86e36b56/tools/crew-team/PLAN.md) · [Betriebsanleitung](https://github.com/HerrLoeffler/Hausaufgabe/blob/8398bf20df5844d7d5973b839d7fbf5e86e36b56/tools/crew-team/OPERATIONS.md) · [Versuchsgeschichte](https://github.com/HerrLoeffler/Hausaufgabe/blob/8398bf20df5844d7d5973b839d7fbf5e86e36b56/tools/crew-team/HANDOFF.md)
+
+Nächster Schritt im bestehenden Betreiberkanal ist der Abgleich der einen Vorgangskennung, des aktuellen Versionspaars und der signierten Testkonfiguration mit inspectOskar. Anschließend ausschließlich bei bestätigter Nichtausführung und ausreichendem vorhandenem Rest den einen fiktiven Versuch übernehmen. Für einen belegten Erfolg aktive Revisionen, sichtbares Ergebnis im Adminbereich, echte Teilantworten und eine passende Abrechnung nachweisen.
