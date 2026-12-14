@@ -47,7 +47,7 @@ function costOf(spec,route,r){
       (u.input_tokens_details?.cache_write_tokens??0)!==0)return null;
   return priceUsage('openai',u,route.price);
 }
-async function perform(plan,{client,store,signal,db}){
+async function perform(plan,{client,store,signal,db,onSettled}){
   if(!issued.has(plan))fail('CREW_UNQUALIFIED');
   const {spec,operationId,profile,route,policy,amount}=plan;
   const ledger=store||createRoutingStore(db);
@@ -71,11 +71,11 @@ async function perform(plan,{client,store,signal,db}){
     receipt.actualMicros=used;
     if(id(r?.id))receipt.responseId=r.id;
     if(used===null||used>amount||r.usage.output_tokens>spec.body.max_output_tokens)fail('CREW_COST');
+    const {input_tokens,output_tokens,total_tokens}=r.usage;
+    receipt.tokens={input_tokens,output_tokens,total_tokens};
     const {data,...observed}=decode(spec,r);
     receipt.team={...observed,mode:spec.mode};
     receipt.outcome='received';
-    const {input_tokens,output_tokens,total_tokens}=r.usage;
-    receipt.tokens={input_tokens,output_tokens,total_tokens};
     clean={data,team:receipt.team,model:route.model,costMicros:used,id:receipt.responseId||'',
       usage:{...receipt.tokens,providerRequests:[{responseId:receipt.responseId||'',model:route.model,phase:spec.profileId,durationMs:Date.now()-started}]}};
   }catch(e){
@@ -86,6 +86,7 @@ async function perform(plan,{client,store,signal,db}){
     receipt.durationMs=Date.now()-started;
     try{await ledger.settle(operationId,receipt)}catch{fail('CREW_ACCOUNTING')}
   }
+  onSettled?.(receipt);
   if(error)fail(error);
   return clean;
 }
