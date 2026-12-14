@@ -32,12 +32,12 @@ B=A/'build'
 pristine=json.loads((R/'artifacts/kreativlabor-entdecken-20261214/manifest.json').read_text())
 assert json.loads((B/'manifest.json').read_text())==pristine
 svc=A/'studio-service.cjs'
-support=['evidence.cjs','research.cjs','service.cjs']
+support=['evidence.cjs','research.cjs','service.cjs','night.cjs']
 edit(svc,"const now=","const Oskar=require('./service.cjs');\nconst now=")
 edit(svc,"['./studio-core.cjs'",str(['./'+s for s in support])[:-1]+",'./studio-core.cjs'")
 edit(svc,"const discovery=['generateTen','learnTen']","const discovery=['generateTen','learnTen','investigate']")
 for f in (svc,A/'mount.js'):
- edit(f,"'generateTen','learnTen','pupilSave'","'confirmFit','release','revise','withdraw','investigate','generateTen','learnTen','pupilSave'")
+ edit(f,"'generateTen','learnTen','pupilSave'","'morning','confirmFit','release','revise','withdraw','investigate','generateTen','learnTen','pupilSave'")
 edit(svc,"  if(d.op==='state')","  const journal=await Oskar.open({tx,db,base,binding,owner,G:GC,state,admin,at:now()});\n  if(d.op==='state')")
 edit(svc,'data:view(state,role,c,owner,uid)','data:journal.enrich(view(state,role,c,owner,uid))',3)
 edit(svc,"  if(discovery||d.op==='remy'", """  if(Oskar.manual.includes(d.op)){
@@ -65,6 +65,8 @@ edit(A/'mount.js',"frame.title='GradeCrew Modellatelier'","frame.title=view.role
 edit(A/'mount.js','height:40px','height:44px')
 edit(A/'mount.js','100% - 40px','100% - 44px')
 edit(A/'mount.js',"location.hash==='#kreativ'","['#kreativ','#oskar'].includes(location.hash)",2)
+edit(A/'discovery.js',"G.discovery={fit","G.discovery={retire,fit")
+edit(A/'discovery-ui.js',"const stamp=d.origin==='Remy'?", "const stamp=d.origin==='Nacht'?'Oskar · Morgenauswahl':d.origin==='Remy'?")
 edit(A/'discovery.js',"const votes=['Zu einfach','Zu ähnlich','Unklar','Fachfehler']","const votes=['Zu einfach','Zu ähnlich','Unklar','Fachfehler','Lösung sichtbar','Bedienung']")
 edit(A/'discovery.js',"db.sources.flatMap(x=>x.","db.sources.filter(s=>s.state==='current').flatMap(x=>x.",3)
 edit(A/'discovery.js',"check(m.brief?.trim()||unique", "check(unique(plans.map(p=>p.lens)).length>=2,'Zu ähnliche Denkaufträge.');\n  check(m.brief?.trim()||unique")
@@ -81,10 +83,14 @@ edit(A/'panel.js'," if(admin()&&mode==='Entdecken')"," if(admin()&&mode==='Fundu
 edit(A/'panel.js',"if(op==='generateTen'&&", "if(op==='investigate'&&data.oskar?.last?.status!=='done')throw Error('Keine gültige Hypothese. Versuch abgerechnet.');\n  if(op==='generateTen'&&")
 edit(A/'panel.js',"statusLine=op==='refresh'?", "statusLine=({release:'Freigabe für passende Remy-Entwürfe gespeichert.',withdraw:'Die Methode ist zurückgezogen.',revise:'Neue Fassung. Frühere Belege bleiben archiviert.',confirmFit:'Einsatz bestätigt. Oskar hat die Stufen aktualisiert.',investigate:'Neue Hypothese gespeichert.'})[op]||(op==='refresh'?")
 edit(A/'panel.js',"Export ist bereit.':'';","Export ist bereit.':'');")
+edit(A/'panel.js'," if(admin()&&mode==='Fundus')"," if(admin()&&mode==='Morgenauswahl')return oskarMorning(main);\n if(admin()&&mode==='Fundus')")
 edit(A/'panel.js',"// Nested", (P/'ui.js').read_text()+'\n// Nested')
 save(A/'discovery.css',(A/'discovery.css').read_text()+'\n'+(P/'ui.css').read_text())
 run(sys.executable,'assemble.py')
 overlay=B/'overlay'
+for folder in [overlay/'service',B/'test-source']:
+ server=folder/'tools/remy-mehrfeld30/server.cjs'
+ save(server,server.read_text()+'\n'+(P/'scheduler.cjs').read_text())
 for name in support:
  for root in [overlay/'service',B/'test-source']:
   save(root/'tools/remy-mehrfeld30/training'/name,(P/name).read_bytes())
@@ -113,7 +119,7 @@ edit(index,'}, progress, profile?.settings?.defaultDescription);','}, progress, 
 edit(index,'    console.info("KI-Hintergrundauftrag fertig:"',"""    if(oskarContext?.selected)await require('./lib/oskar/remy.cjs').record(db,oskarContext.selected,jobId,questions);
     console.info("KI-Hintergrundauftrag fertig:""")
 manifest={**pristine,'studio':SOURCE,'binding':binding,'workerCandidate':H(W.read_bytes()),'workerIndexBefore':beforeIndex,'changed':{str(f.relative_to(overlay)):H(f.read_bytes()) for f in sorted(overlay.rglob('*')) if f.is_file()}}
-assert len(manifest['changed'])==12
+assert len(manifest['changed'])==13
 save(OUT/'manifest.json',json.dumps(manifest,indent=2)+'\n')
 save(OUT/'Oskar.html',(B/'studio.html').read_bytes())
 print(binding)

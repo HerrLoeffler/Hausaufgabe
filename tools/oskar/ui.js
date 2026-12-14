@@ -11,7 +11,7 @@ function oskarBar(host,active,d){
  add(text,'small','',o?'Nächster Schwerpunkt · '+o.plan.route:cloud?'Stand wird geladen':'Vorschau mit zehn spielbaren Beispielen');
  const buttons=box(bar,'gc-row');
  btn(buttons,'Mein Fundus',()=>{oskarFilter='Alle';oskarNav('Fundus')},'gc-choice');
- if(o?.night?.top?.length)btn(buttons,'Morgenauswahl',()=>oskarNav('Morgenauswahl'),'gc-main');
+ if(o?.night)btn(buttons,'Morgenauswahl',()=>oskarNav('Morgenauswahl'),'gc-main');
  if(!cloud||!cap.enabled||data.pending?.uncertain)add(host,'small','osk-off','KI nicht verfügbar · '+(!cloud?'Lokale Ansicht':data.pending?.uncertain?'Abrechnung unklar. Kein Neustart.':'Kein aktives Kontingent'));
 }
 function oskarConfirm(side,d){
@@ -44,6 +44,7 @@ function oskarBoard(main){
   const v=o.last.receipt;
   add(api,'p','',v.model+' · '+v.input+' Eingabe- und '+v.output+' Ausgabetokens · '+(v.cost/1e6).toFixed(6)+' USD errechnet · '+(o.last.status==='done'?'verarbeitet':'verworfen'))
  }
+ add(api,'p','',o?.night?'Nachtlauf · '+o.night.phase:'Nachtlauf nicht aktiviert.');
  if(cloud)add(api,'p','',cap.starts+' Starts · '+(cap.spent/1e6).toFixed(6)+' USD Verbrauch · '+(cap.reserved/1e6).toFixed(6)+' USD reserviert · '+(data.notes||[]).length+' Hinweise im Verlauf');
  const deck=data.discovery;
  add(api,'p','',deck?.receipt?'Letzte Auswahl · '+deck.plans.length+' von 10 KI-Entwürfen spielbar':'Beispiele · keine KI-Erstellung für diese Auswahl');
@@ -95,4 +96,34 @@ function oskarBoard(main){
   else if(c.ready)add(body,'p','','Für die technische Integration vorgemerkt. Kein automatischer Einbau in Prüfungen.');
   if(c.failed)act('Neue Fassung prüfen','revise','Mit der korrigierten Fassung bei null beginnen? Frühere Belege bleiben archiviert.');
  }
+}
+function oskarMorning(main){
+ const n=data.oskar?.night;
+ const board=box(main,'ds osk-board');
+ btn(board,'‹ Entdecken',()=>oskarNav('Entdecken'),'gc-link');
+ if(!n)return add(board,'p','','Kein Nachtlauf hinterlegt.');
+ add(board,'h2','','Morgenauswahl · '+n.day);
+ add(board,'p','',n.phase+' · '+n.total+' Entwürfe · '+n.valid+' eigenständige Ideen · '+n.tried+' Serien · '+n.review+' Gegenprüfungen · '+n.starts+' KI-Starts · '+(n.spent/1e6).toFixed(6)+' USD errechnet');
+ if(n.study){add(board,'strong','',n.study.hypothesis);add(board,'p','',n.study.counter+' · '+n.study.source)}
+ for(const [index,item] of n.top.entries()){
+  const b=box(board,'gc-card'),p=item.p;
+  add(b,'small','gc-kicker',GC.discovery.fields[p.kind]+' · '+p.lens);
+  add(b,'h2','',p.title);add(b,'p','',p.scene);add(b,'strong','',item.report.tactic);add(b,'p','',item.report.use+' '+item.report.limit);
+  const t=details(b,'Als Schüler ausprobieren');
+  GC.creative.render(box(t,'cx-student'),GC.creative.sample(p,13).student,[]);
+  if(item.decision){add(b,'p','',({try:'Zur Erprobung übernommen',reject:'Zurückgestellt',develop:'Zur Weiterentwicklung übernommen'})[item.decision]);continue}
+  const actions=box(b,'gc-row');
+  for(const [vote,label] of [['try','Erproben'],['develop','Weiterentwickeln'],['reject','Verwerfen']]){
+   action(actions,label,async()=>{
+    if(vote!=='reject'&&data.discovery?.batch?.length&&!confirm('Bisherige Serie abschließen?'))return;
+    await send('morning',{day:n.day,index,vote});
+    if(!unclear&&vote!=='reject'){
+     if(vote==='develop')return GC.creative.openPlan(p,p.reason,item.report.revision);
+     oskarNav('Entdecken')
+    }
+   },vote==='try')
+  }
+ }
+ if(!n.top.length)add(board,'p','','Noch keine unabhängig geprüften Vorschläge.');
+ if(n.notes.length){const ideas=details(board,'Ideen für neue Werkzeuge');for(const note of n.notes)add(ideas,'p','',note)}
 }

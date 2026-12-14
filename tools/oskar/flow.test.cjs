@@ -1,0 +1,139 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {randomUUID}=require('node:crypto');
+const root=path.join(process.env.ROOT,'artifacts/oskar-20261214/atlas/studio/admin/build');
+const {handle,binding}=require(root+'/test-source/tools/remy-mehrfeld30/training/studio-service.cjs');
+const G=require(root+'/studio-core.cjs');
+const D=G.discovery,C=G.creative;
+const Remy=require(root+'/overlay/worker/lib/oskar/remy.cjs');
+const base='taskLearningAdminCycles/a/studio/board',limits='taskLearningAdminLimits/a/studio/allowance';
+const stamp=()=>new Date(Date.now()+3600000).toISOString();
+function fixture(){
+ const m=new Map(),add=(k,v)=>m.set(k,structuredClone(v)),read=k=>structuredClone(m.get(k));
+ const db={doc:path=>({path}),runTransaction:async fn=>{
+  const writes=[];
+  const tx={get:async r=>{assert.equal(writes.length,0);return {exists:m.has(r.path),data:()=>read(r.path)}},
+  set:(r,v)=>writes.push(()=>add(r.path,v)),update:(r,v)=>writes.push(()=>add(r.path,{...read(r.path),...v})),create:(r,v)=>{assert(!m.has(r.path));writes.push(()=>add(r.path,v))}};
+  const out=await fn(tx);writes.forEach(f=>f());return out
+ }};
+ add('users/a',{status:'active',role:'admin'});
+ add('users/t',{status:'active',role:'teacher'});
+ add(limits,{owner:'a',purpose:'studio-manual-v1',state:'active',limit:300000,starts:0,spent:0,reserved:0,maxStarts:10,until:stamp(),binding});
+ add('taskLearningAdminLimits/t/studio/reviewer',{purpose:'studio-review-v1',owner:'a',active:true,until:stamp(),binding,uid:'t'});
+ const calls=[];
+ async function invoke(op,fields={},uid='a',mock=()=>{throw Error('Unerwarteter KI-Aufruf')}){
+  const rev=read(base)?.revision||0;
+  const result=await handle({db,uid,data:{action:'trainingStudio',op,requestId:randomUUID(),rev,...fields},
+   get:async()=>new Response('intentionally choose from alternative algebraic strategies',{headers:{'content-type':'text/html'}}),
+   transport:async r=>{
+    calls.push(r);return {service_tier:'default',model:r.model,status:'completed',output_text:JSON.stringify(mock(r)),usage:{input_tokens:1873,output_tokens:234}}
+   }});
+  assert(!result.error,result.error);return result.state
+ }
+ return {db,invoke,calls,add,read}
+}
+const critique=d=>({answers:D.blind(d).map(t=>t.key),scores:[4,5,4,5],veto:false,tactic:'Belege abgleichen',use:'Vergleiche Aussagen mit unabhängigen Belegen.',limit:'Keine bloße Erinnerung abfragen.',transfer:'Aussagen aus verschiedenen Quellen überprüfen.',revision:'Die zweite Aussage präzisieren.'});
+const input={allowedTypes:['single','text'],subject:'Deutsch',grade:'7. Klasse',topic:'Widersprüche in Zeitungsberichten',learningGoals:['Belege auswählen']};
+async function prepare(f){
+ const {invoke}=f;
+ let state=await invoke('generateTen',{brief:'',confirm:true},'a',()=>({ideas:D.examples().plans.map(({note,...p})=>p),neu:'Tonspuren auf einer Zeitleiste anordnen.'}));
+ for(const index of [0,5,4]){
+  state=await invoke('tryIdeas',{id:state.discovery.id,index,count:10});
+  const d=state.discovery;
+  state=await invoke('learnTen',{id:d.id,confirm:true},'a',()=>critique(d));
+  await assert.rejects(()=>invoke('confirmFit',{id:d.id,confirm:true}));
+  for(let i=0;i<5;i++){
+   const t=await invoke('state',{},'t');assert(!t.oskar&&!t.patterns&&!t.discovery);
+   const p=t.pupil,b=d.batch[i];
+   await invoke('pupilSubmit',{token:p.token,number:p.number,answers:C.sample(b.plan,b.i).key.map(String),issue:''},'t');
+   if((await invoke('state')).oskar.current.trial)break
+  }
+  state=await invoke('confirmFit',{id:d.id,confirm:true});
+ }
+ return state
+}
+test('Echte Servicewege mit Testtransport · Spielprobe → getrenntes Konto → Freigabe → neuer Remy-Auftrag → Widerruf',async()=>{
+ process.env.GCLOUD_PROJECT='gradecrew-staging-2026';
+ const f=fixture(),{invoke,db,read,add}=f;
+ const a=await prepare(f),card=a.oskar.cards.find(c=>c.type==='Methode');
+ assert.equal(card.passed,3);assert(card.ready);assert(!card.live);
+ const req={key:card.key,confirm:true};
+ await assert.rejects(()=>invoke('release',req,'t'));
+ assert.equal(await Remy.load(db,'a',input,binding),null);
+ await invoke('release',req);
+ const match=await Remy.load(db,'a',input,binding);
+ assert.match(match.guide,/Belege abgleichen/);
+ assert(!/Testzugang|taskLearning|uid|answers/.test(match.guide));
+ for(const extra of [{allowedTypes:['number']},{subject:'Biologie'},{grade:'3'},{materialMode:'only'},{generationMode:'variant'},{topic:'Adjektive',learningGoals:[]},{notes:'Keine Belege!'}])assert.equal(await Remy.load(db,'a',{...input,...extra},binding),null);
+ assert.equal(await Remy.load(db,'t',input,binding),null);
+ add('taskLearningAdminLimits/t/studio/author',{purpose:'oskar-author-v1',active:true,binding,uid:'t',owner:'a',until:stamp()});
+ assert.equal((await Remy.load(db,'t',input,binding)).key,card.key);
+ assert.equal(await Remy.load(db,'t',input,'alt'),null);
+ process.env.GCLOUD_PROJECT='other';assert.equal(await Remy.load(db,'a',input,binding),null);
+ process.env.GCLOUD_PROJECT='gradecrew-staging-2026';
+ for(let i=0;i<2;i++)await Remy.record(db,match,'new-job',[{type:'text',text:'Finde zwei Belege.'}]);
+ const usage=(await invoke('state')).oskar.usage;
+ assert.equal(usage.count,1);assert.deepEqual(usage.positions,[1]);
+ const p=(await invoke('state',{},'t')).pupil;
+ await invoke('pupilSubmit',{token:p.token,number:p.number,incomplete:true,answers:p.answers,issue:'Bedienung'},'t');
+ assert.equal(await Remy.load(db,'a',input,binding),null);
+ assert.equal(read(limits).starts,4);assert.equal(read(limits).reserved,0);
+ assert.equal((await invoke('state')).oskar.cards.find(c=>c.key===card.key).level,'Überarbeiten');
+});
+test('Quelle → überprüfbare Hypothese → neuartiger nächster Auftrag, keine Rohtexte',async()=>{
+ const {invoke,calls}=fixture();
+ await assert.rejects(()=>invoke('investigate',{confirm:true}));
+ assert.equal(calls.length,0);
+ await invoke('refresh');
+ const x=await invoke('investigate',{confirm:true},'a',()=>({source:'WWC Algebra',hypothesis:'Mit zwei Wegen wird die Wahl beobachtbar.',counter:'Der erste Weg ist immer richtig.',cause:'Eine Wahlmöglichkeit fehlt.',experiment:'Gegenprobe mit zwei verschiedenen Wegen.'}));
+ assert(x.oskar.studies[0].url.startsWith('https://ies.ed.gov'));
+ await invoke('generateTen',{brief:'',confirm:true},'a',()=>({ideas:D.examples().plans.map(({note,...p})=>p),neu:'Tonspuren auf einer Zeitleiste anordnen.'}));
+ assert.match(calls[1].input[1].content,/Mit zwei Wegen/);
+ assert(!calls[1].input[1].content.includes('https:'));
+});
+const Night=require('./night.cjs');
+function nightFixture(){
+ const f=fixture(),{db,read,add}=f;
+ const cap='taskLearningAdminLimits/a/studio/night',ref=base+'/oskar/night';
+ const state=()=>JSON.parse(read(ref)?.body||'{}');
+ const a={db,binding,G,project:'gradecrew-staging-2026',owner:'a',now:new Date(),parse:JSON.parse,
+  refresh:async()=>[{name:'WWC Algebra',url:'https://ies.ed.gov/ncee/wwc/practiceguide/20',checked:stamp(),state:'current',methods:['Algebra']}],
+  runner:{...require(root+'/test-source/tools/remy-mehrfeld30/training/runner.cjs'),sendReserved:async req=>{
+    const n=state();
+    let x={source:'WWC Algebra',hypothesis:'Mit zwei Wegen wird die Wahl beobachtbar.',counter:'Der erste Weg ist immer richtig.',cause:'Eine Wahlmöglichkeit fehlt.',experiment:'Gegenprobe mit zwei verschiedenen Wegen.'};
+    if(n.phase===2)x={ideas:D.examples().plans.map(({note,...p})=>({...p,lens:D.stages[n.round%3]})),neu:'Tonspuren auf einer Zeitleiste anordnen.'};
+    if(n.phase===3)x=critique(Night.blind(G,n.tests[n.review]));
+    return {service_tier:'default',model:req.model,status:'completed',output_text:JSON.stringify(x),usage:{input_tokens:1873,output_tokens:234}}
+  }}};
+ a.parse=ans=>JSON.parse(ans.output_text);
+ const permit=()=>add(cap,{owner:'a',purpose:'oskar-night-v1',active:true,limit:2000000,starts:0,spent:0,reserved:0,maxStarts:40,until:stamp(),binding});
+ return {...f,a,state,cap,permit}
+}
+test('Nachtlauf: 100 geliefert, 70 Dubletten, 20 Serien mit zehn Varianten, fünf verschiedene Vorschläge, keine Freigabe',async()=>{
+ const {a,state,invoke,read,cap,permit}=nightFixture();
+ assert.equal(await Night.tick(a),'idle');permit();
+ for(let i=0;i<32;i++)assert.equal(await Night.tick(a),'done','Schritt '+i);
+ const n=state();
+ assert.equal(n.received,100);assert.equal(n.ideas.length,30);assert.equal(n.tests.length,20);
+ assert(n.tests.every(row=>row.n===10&&row.report.ok));
+ assert.equal(n.review,20);assert.equal(n.top.length,5);assert.equal(new Set(n.top.map(r=>r.p.kind)).size,5);
+ assert.equal(read(cap).starts,31);assert.equal(read(cap).reserved,0);
+ assert.equal(await Night.tick(a),'idle');
+ const dash=await invoke('state');assert.equal(dash.oskar.cards.length,0);assert(dash.oskar.night.study);
+ assert(!(await invoke('state',{},'t')).oskar);
+ const next=await invoke('morning',{day:n.day,index:0,vote:'try'});
+ assert.equal(next.discovery.plans[0].title,n.top[0].p.title);
+ await assert.rejects(()=>invoke('morning',{day:n.day,index:0,vote:'try'}));
+ await invoke('morning',{day:n.day,index:1,vote:'reject'});
+ assert((await invoke('state')).oskar.recent.some(r=>r.reason==='Zurückgestellt'))
+});
+test('Nachtlauf: keine Übernahme des manuellen Budgets, unklarer Beleg bleibt gesperrt',async()=>{
+ const {a,state,read,cap,permit}=nightFixture();permit();
+ assert.equal(await Night.tick({...a,project:'not-stage'}),'off');
+ await Night.tick(a);a.runner.sendReserved=async()=>{throw Error('offline')};
+ assert.equal(await Night.tick(a),'held');
+ assert.equal(await Night.tick(a),'idle');assert(state().pending);
+ assert(read(cap).reserved>0);assert.equal(read(cap).starts,1);assert.equal(read(limits).spent,0);
+});
