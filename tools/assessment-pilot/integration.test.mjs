@@ -25,7 +25,7 @@ function database(path=':memory:'){
  sql.exec('CREATE TABLE IF NOT EXISTS docs (id TEXT PRIMARY KEY, body TEXT)');
  const get=k=>JSON.parse(sql.prepare('SELECT body FROM docs WHERE id=?').get(k)?.body||'null');
  const set=(k,v)=>sql.prepare('INSERT OR REPLACE INTO docs VALUES (?,?)').run(k,JSON.stringify(v));
- const doc=k=>({path:k,collection:n=>({doc:d=>doc(k+'/'+n+'/'+d)}),get:async()=>({exists:get(k)!=null,data:()=>get(k)})});
+ const doc=k=>({path:k,create:async v=>{assert.equal(get(k),null);set(k,v)},update:async v=>set(k,{...get(k),...v}),collection:n=>({doc:d=>doc(k+'/'+n+'/'+d)}),get:async()=>({exists:get(k)!=null,data:()=>get(k)})});
  const tx={get:ref=>ref.get(),create:(ref,v)=>{assert.equal(get(ref.path),null);set(ref.path,v)},update:(ref,v)=>set(ref.path,{...get(ref.path),...v}),set:(ref,v)=>set(ref.path,v)};
  let chain=Promise.resolve();
  const db={doc,runTransaction:fn=>{
@@ -228,4 +228,34 @@ test('positive reserve feedback affects selection but never bypasses a block',as
    assert.equal(s.q.numericAnswer,answer);
   }
  }
+});
+
+test('actual queued Remy handler creates six editable questions once with no model or media call',async()=>{
+ const fs=require('node:fs'),source=fs.readFileSync(rem+'/index.js','utf8');
+ const start=source.indexOf('exports.processAiTestJob = onTaskDispatched(');
+ const end=source.indexOf('// A killed worker',start);
+ assert.ok(end>start&&start>0);
+ const file=rem+'/isolated-job-test.cjs';
+ const handler=source.slice(start,end);
+ fs.writeFileSync(file,"module.exports = deps=>{ const {"+[
+  'onTaskDispatched','OPENAI_API_KEY','REGION','getFirestore','Timestamp','requireAiUser','billingRuntime','releaseAiJob',
+  'validateTest','consumeQuota','createAiQuiz','generateTestForUser','process','DigitizationError'
+ ].join(',')+"}=deps;const {quizForGeneratedTest,storedAiQuestion,imageCount,audioCount}=require('./lib/ai-job');const {answerAudioIndexes}=require('./lib/audio-answers');const {planSolutionAudioIndexes}=require('./lib/solution-audio');const exports={};"+handler+";return exports.processAiTestJob;}");
+ const sql=database(),id='SyntheticJob001';
+ const prev=process.env;process.env={...env};
+ try{
+   sql.set('aiJobs/'+id,{...job,status:'queued'});let quota=0,external=0,quizzes=0;
+   const run=require(file)({process:{env},DigitizationError:Error,onTaskDispatched:(config,fn)=>fn,
+    getFirestore:()=>sql.db,Timestamp:{now:()=>1},requireAiUser:async()=>({profile:{}}),
+    billingRuntime:{enabledFor:async()=>false,reserveGeneration:async()=>false,releaseGeneration:async()=>{}},
+    releaseAiJob:async()=>{},validateTest,consumeQuota:async()=>{quota++},
+    createAiQuiz:async(db,uid,id,q)=>{quizzes++;sql.set('quizzes/DEMO',{...q,ownerId:uid});return {code:'DEMO',ref:db.doc('quizzes/DEMO')}},
+    generateTestForUser:async()=>{external++;throw Error('Unexpected API')}});
+   await run({data:{jobId:id}});await run({data:{jobId:id}});
+   assert.equal(sql.get('aiJobs/'+id).status,'ready');
+   const quiz=sql.get('quizzes/DEMO');
+   assert.equal(quiz.totalPoints,15);assert.equal(quiz.questionCount,6);assert.equal(quiz.published,false);
+   for(let i=1;i<=6;i++)assert.equal(sql.get('quizzes/DEMO/questions/q00'+i).type,'number');
+   assert.deepEqual([quota,external,quizzes],[1,0,1]);
+ }finally{process.env=prev;sql.close();fs.rmSync(file,{force:true})}
 });
