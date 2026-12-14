@@ -15,13 +15,16 @@ for(const mode of Object.keys(modes))test(mode+' / 64 Varianten'+(validator?' ·
   for(let n=0;n<64;n++){
     const r=await simulate(mode,n,validate);
     assert.equal(r.publish,false);
-    assert.equal(r.complete,mode!=='blocked',JSON.stringify(r.issues));
-    assert.equal(r.trace.length,['local','offline'].includes(mode)?0:2);
+    assert.equal(r.complete,mode!=='missing',JSON.stringify(r.issues));
+    assert.equal(r.trace.length,['local','offline'].includes(mode)?0:mode==='budget'?1:2);
+    if(mode==='budget')assert.equal(r.reservations,0);
+    if(mode==='normal')assert.equal(r.receipts.length,2);
     const flagged=r.slots.filter(s=>s.review).map(s=>s.i);
-    assert.deepEqual(flagged,({offline:[3,4,5],timeout:[3,4,5],partial:[4],conflict:[3],blocked:[3]})[mode]||[]);
+    assert.deepEqual(flagged,({budget:[3,4,5],offline:[3,4,5],timeout:[3,4,5],partial:[4],conflict:[3],blocked:[3],missing:[3]})[mode]||[]);
     if(mode==='reroute')assert.deepEqual(r.trace.map(t=>t.model),['claude-fable-5-2','gemini-3.8-flash']);
     if(mode==='conflict')assert.deepEqual(r.slots[3].q,question(3,n));
-    if(mode==='blocked')assert.equal(r.slots[3].q,null);
+    if(mode==='missing')assert.equal(r.slots[3].q,null);
+    if(mode==='blocked')assert.equal(r.slots[3].origin,'Reserve');
   }
 });
 test('unsigned, unknown and expired routes unavailable',()=>{
