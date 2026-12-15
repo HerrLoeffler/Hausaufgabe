@@ -96,3 +96,24 @@ test('2.45x upper-left view actually replaces the tiny top line in the scan',t=>
   assert.ok(after>200,'registered but not improved');
   assert.ok(Math.min(...next)>=initial.at(-1));
 });
+
+test('a false edge at the viewport rim cannot pin an off-screen corner',t=>{
+  const ref=render({x:34,y:32});
+  const locate=tracker(ref.im,ref.edges.H);
+  let worst=0;
+  for(const y of [-2,3])for(const x of [12,13,11,14,10,12]){
+    const opts={z:1.55,x,y};
+    const near=render(opts),other=render({...opts,other:true});
+    // A row of ink at the lower image rim can appear to be a paper
+    // boundary. The physical bottom of the sheet is well below the crop.
+    const edge={lines:[y>0?[0,y-.5]:undefined,undefined,[0,508],[0,x-.5]],
+      quad:[y>0?[x-.5,y-.5]:undefined,undefined,undefined,[x-.5,508]],cut:near.edges.cut};
+    const H=locate(near.im,edge);
+    assert.ok(H,'rejected close-up at x='+x);
+    worst=Math.max(worst,maxError(near,H));
+    assert.equal(locate(other.im,edge),undefined,'unrelated lettering after a match');
+    assert.equal(tracker(ref.im,ref.edges.H)(other.im,edge),undefined,'unrelated lettering after a jump');
+  }
+  assert.ok(worst<4,'projected error '+worst);
+  t.diagnostic('12 rim crops, maximum error '+worst.toFixed(2)+' px at 384 × 512');
+});

@@ -218,3 +218,35 @@ for(const dot of [false,true])test('a passing fold crossing a tile boundary, sep
   if(dot)assert.ok(min<190,'a covered pencil dot was erased');
   else assert.ok(min>222,'fold still in saved image');
 });
+
+// A turned-up strip casts a low-contrast wedge that ends at the paper
+// boundary. At the same spot a pencil word must never be treated as shade.
+function footer(dx,depth,pencil=0){
+  const [,,photo]=shot(dx,0,0,{sparse:true});
+  const g=photo.getContext('2d');
+  g.save();g.resetTransform();g.translate(136+dx,128);
+  g.filter='blur(3px)';g.fillStyle='#acb1bc';
+  g.beginPath();g.moveTo(143,H);g.lineTo(186,H-depth);g.lineTo(267,H);g.fill();
+  if(pencil){
+    g.fillStyle='#555';g.font='17px Arial';
+    g.filter='blur('+pencil+'px)';g.fillText('Oma',210,H-30);
+  }
+  g.restore();
+  const probe=createCanvas(384,512).getContext('2d');
+  probe.drawImage(photo,0,0,384,512);
+  const im=gray(probe.getImageData(0,0,384,512)),ed=borders(im);
+  assert.ok(ed.H);
+  return [im,ed,photo];
+}
+for(const depth of [17,24,38])for(const ink of [0,1.8])test('bottom edge shadow '+depth+' px, pencil blur '+ink,t=>{
+  const first=footer(0,depth,ink),page=createPage(createCanvas(1,1),first[0],first[1].H);
+  const history=[];
+  for(const exposure of [first,footer(4,depth,ink),footer(-4,depth,ink),footer(8,depth,ink)]){
+    assert.ok(page.merge(...exposure));
+    history.push(page.progress);
+  }
+  t.diagnostic(JSON.stringify({history,target:page.target,reason:page.targetReason}));
+  assert.ok(history[1]<N);
+  if(ink)assert.ok(page.pendingText>0&&history.every(v=>v<N));
+  else assert.ok(page.complete,'a featureless shadow requested focus forever');
+});

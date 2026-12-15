@@ -59,3 +59,44 @@ for(const axis of [[0,1788],[1260,0],[1260,1788]])test('opposing warm and cool g
   t.diagnostic(JSON.stringify({sources:page.sources,casts,marks,draws,rules}));
   assert.ok(Math.max(...casts)-Math.min(...casts)<10);
 });
+
+// Two previously shadowed, diagonally adjacent patches can deadlock
+// when each mistakes the other's provisional brightness for writing.
+function shadowPass(dx,dim,z=1){
+  const shot=createCanvas(1536,2048),g=shot.getContext('2d');
+  g.fillStyle='#35312c';g.fillRect(0,0,1536,2048);
+  g.translate(768+dx,1024+Math.floor(dx*.35));
+  g.rotate(-.025+.0006*dx+(z-1)*.019);g.transform(z,.002,-.016*z,z,0,0);
+  const t=(z-1)/.56;
+  g.translate(-1260*(.5-.438*t),-1788*(.5+.205*t));
+  const paper=g.createLinearGradient(0,1788,1260,596);
+  paper.addColorStop(0,'#c7b08c');paper.addColorStop(.38,'#e1ccac');paper.addColorStop(1,'#eee0c7');
+  g.fillStyle=paper;g.fillRect(0,0,1260,1788);
+  g.fillStyle='#262524';g.font='23px Arial';
+  for(let i=0;i<14;i++)g.fillText('Die Pflanzen im Beet sind noch klein. '+i,95,142+i*70);
+  const shadow=g.createRadialGradient(40+4*dx,1530,180,95+3*dx,1390,655);
+  shadow.addColorStop(0,'rgba(40,34,32,'+(dim ? .47 : .18)+')');shadow.addColorStop(1,'rgba(40,34,32,0)');
+  g.fillStyle=shadow;g.fillRect(0,0,1260,1788);
+  const p=createCanvas(384,512).getContext('2d');
+  p.drawImage(shot,0,0,384,512);
+  const im=gray(p.getImageData(0,0,384,512));
+  return [im,borders(im),shot];
+}
+
+test('lifting a shadow unlocks the last paper joins during a close pass',async ()=>{
+  const first=shadowPass(0,true);
+  const photo=createCanvas(1,1),page=createPage(photo,first[0],first[1].H);
+  for(const sample of [first,shadowPass(4,true),shadowPass(-4,true)])assert.ok(page.merge(...sample));
+  assert.ok(page.progress>0&&!page.complete);
+  assert.ok(page.merge(...shadowPass(0,false,1.32)));
+  assert.ok(!page.complete);
+  assert.ok(page.merge(...shadowPass(4,false,1.32)));
+  assert.ok(page.complete);
+  for(const shift of [-4,2])assert.ok(page.merge(...shadowPass(shift,false)));
+  assert.ok(page.complete);
+  page.release();
+  const g=photo.getContext('2d');
+  g.drawImage(await loadImage(photo.toBuffer('image/jpeg',96)),0,0);
+  const paper=gray(g.getImageData(154,1570,52,52)).values;
+  assert.ok(Math.max(...paper)-Math.min(...paper)<12);
+});

@@ -8,7 +8,7 @@ function exposure(blur=0,z=1,shift=0,x=494,size=17,text='blüht',color='#242424'
  const shot=createCanvas(1536,2048),g=shot.getContext('2d');
  g.fillStyle='#35312c';g.fillRect(0,0,1536,2048);
  const {angle=0,white=242,face='Arial'}=options;
- if(angle){g.translate(766+shift,1022);g.rotate(angle);g.scale(z,z);g.translate(-630,-894);}
+ if(angle||options.subpixel){g.translate(766+shift,1022);g.rotate(angle);g.scale(z,z);g.translate(-630,-894);}
  else{g.translate(Math.round(766-z*630)+shift,Math.round(1022-z*894));g.scale(z,z);}
  g.fillStyle='rgb('+[white,white,white]+')';g.fillRect(0,0,W,H);
  g.fillStyle='#242424';g.font='bold 34px Arial';g.fillText('Ein Spaziergang im Garten',92,140);
@@ -18,11 +18,15 @@ function exposure(blur=0,z=1,shift=0,x=494,size=17,text='blüht',color='#242424'
  'Die Vögel zwitschern und die Bienen summen. Alles ist so schön bunt.',
  'Als es langsam dunkel wird, gehe ich über den Hof zu meiner Mutter.'];
  g.font='24px '+face;
- for(let i=0;i<19;i++){if(i===6)continue;g.fillText(lines[(i*3+Math.floor(i/5))%5],88+(i*61)%107,250+i*70);}
+ for(let i=0;i<19;i++){if(i===(options.line??6))continue;g.fillText(lines[(i*3+Math.floor(i/5))%5],88+(i*61)%107,250+i*70);}
  g.font='20px Arial';g.fillText('Die Wiese vor dem Haus',x-242,y);g.fillText('im Frühling und im Sommer.',x+(options.gap||96),y);
  g.font=size+'px '+face;g.fillStyle=color;
  if(blur)g.filter='blur('+blur+'px)';
  g.fillText(text,x,y);
+ if(z>1&&options.gapInWord){
+   g.fillStyle='rgb('+[white,white,white]+')';
+   g.fillRect(x+11,y-size,8,size+6);
+ }
  const probe=createCanvas(384,512).getContext('2d');
  probe.drawImage(shot,0,0,384,512);
  const im=gray(probe.getImageData(0,0,384,512));
@@ -94,4 +98,22 @@ test('a failed output check cannot serve as the first sharp observation',async()
   const r=await evaluate(1.55,679,15,'Tiere','#202020',669,1,
     {face:'Times New Roman',angle:-.027,white:226,gap:132});
   assert.ok(!r.checks[2][1]&&!r.checks[3][1]&&r.checks[4][1],JSON.stringify(r.checks));
+});
+
+for(const [x,y,size,face,white,line,color] of [
+  [362,596,13,'Arial',242,5,'#202020'],[487,673,20,'Times New Roman',209,6,'#383838']
+])test('one close view across a cut needs matching evidence on both sides '+size,async t=>{
+  const r=await evaluate(1.4,x,size,'Mond',color,y,1.45,{face,white,line,gap:132,subpixel:true});
+  t.diagnostic(JSON.stringify(r));
+  assert.ok(r.checks.every(c=>c[4]),'the page was tracked in all frames');
+  assert.ok(r.checks.slice(0,4).every(c=>!c[1]),'blur or a single close view confirmed the word');
+  assert.ok(r.checks[4][1]&&r.close.lost+r.close.spurious<.16*r.close.ink&&
+    r.close.lost+r.close.spurious<r.three.lost/2,'a single half remained blurred');
+});
+
+test('two matching close shots with a missing letter cannot confirm the word',async()=>{
+  const r=await evaluate(1.4,362,13,'Mond','#202020',596,1.45,
+    {face:'Arial',white:242,line:5,gap:132,subpixel:true,gapInWord:true});
+  assert.ok(r.checks.every(c=>c[4]&&!c[1]),JSON.stringify(r.checks));
+  assert.deepEqual(r.close,r.three,'a bad close shot overwrote the missing word');
 });
