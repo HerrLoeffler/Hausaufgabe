@@ -1518,7 +1518,7 @@ function localStreaks(a,rgba){
           }
           if(hits>=3)rows++;
         }
-        if(rows>=7&&peak<.54*(white-low)&&dot>.815*den&&reverse<.08*energy2){
+        if(rows>=7&&peak<.47*(white-low)&&dot>.815*den&&reverse<.08*energy2){
           shortRun=shortLast===col-1&&shortAxis===along?shortRun+1:1;
           shortLast=col;shortAxis=along;
           if(shortRun>=3&&visible(rgba,col*16-4,j*12-4,40,32))spots.push([col*16+16,j*12+12]);
