@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test');
-const {adapt}=require('./compose.cjs');
+const {adapt,verifyLearning}=require('./compose.cjs');
 const input=`export function installLabEntry({document,getScope}){
  const key=scope=>scope;
  async function open(){const actor=key(getScope());navigate('/remy-labor/');}
@@ -29,6 +29,17 @@ test('Reject incompatible targets, old rounds and repeated application',()=>{
  for(const bad of [input.replace('gradecrew-staging-2026','other'),input.replace('roundMorning','stale'),input.replace('roundVote','none'),
      input.replace("navigate('/remy-labor/');",'go();'),input.replace('const oskarScope','const test'),input+input,adapt(input)]){
    let failed=false;try{adapt(bad)}catch{failed=true}
+   check(failed);
+ }
+});
+test('Reject stale learning schema or missing transfer proof before any file is written',()=>{
+ const raw={},expected=name=>name.padEnd(64,'0');
+ const key=name=>'tools/remy-mehrfeld30/training/'+name;
+ for(const n of ['learning.cjs','transfer.cjs','scorecard.cjs'])raw[key(n)]=expected(n);
+ const meta={changes:{remyMehrfeld30Review:{raw}}};
+ verifyLearning(meta,expected);
+ for(const bad of [{...raw,[key('learning.cjs')]:'1'.repeat(64)},{...raw,[key('transfer.cjs')]:undefined}]){
+   let failed=false;try{verifyLearning({changes:{remyMehrfeld30Review:{raw:bad}}},expected)}catch{failed=true}
    check(failed);
  }
 });

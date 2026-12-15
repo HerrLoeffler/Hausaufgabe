@@ -8,7 +8,18 @@
           (day&&value.round?.day!==day))throw Error('version');
       return value;
     }
-    async function request(msg,selectionIndex=-1){
+    function voteConfirmed(msg,lab,previous){
+      if(!lab||msg.revision===lab.revision||!previous.length)return false;
+      return previous.every(({id,index,version})=>{
+        const updated=lab.cards.find(c=>c.id===id);
+        if(msg.vote==='revise')return (updated||lab.cards[index])?.version===version+1;
+        if(!updated)return false;
+        if(msg.vote==='release')return updated.vote==='accept'&&updated.live===true;
+        if(msg.vote==='withdraw')return updated.vote==='accept'&&updated.live===false;
+        return updated.vote===msg.vote;
+      });
+    }
+    async function request(msg,previous=[]){
       if(busy||!valid()||dialog)return;
       setBusy(true);
       const paid=msg.op==='roundStart';
@@ -27,7 +38,8 @@
         }
         if(!valid())return;
         setBusy(false);
-        render(data,stale,{...msg,selectionIndex});
+        const unconfirmed=msg.op==='roundVote'&&!voteConfirmed(msg,data.round?.lab,previous);
+        render(data,stale,{...msg,selectionIndex:previous[0]?.index,unconfirmed});
       }catch(e){failure(e,paid)}
       finally{if(valid())setBusy(false)}
     }
@@ -52,7 +64,7 @@
       body.replaceChildren();
       const r=data.round, ready=r?.status==='done'&&r.lab;
       const notice={accept:'Im Fundus gespeichert.',reject:'Verworfen.',revise:'Neue Fassung geprüft.',release:'Für Remy freigegeben.',withdraw:'Freigabe zurückgezogen.'};
-      status.textContent=stale?'Der Stand hat sich geändert. Kein weiterer Start.':data.busy?
+      status.textContent=msg.unconfirmed?'Entscheidung noch nicht bestätigt. Bitte „Stand prüfen“ wählen.':stale?'Der Stand hat sich geändert. Kein weiterer Start.':data.busy?
         'Eine KI-Runde läuft. „Stand prüfen“ lädt den aktuellen Stand.':msg.op==='roundVote'?notice[msg.vote]:
         !r?'Noch keine eigene Runde. Öffne das Studio oder lass Oskar zehn Ideen entwickeln.':
         ({running:'Diese Runde läuft noch.',unknown:'Keine Antwort gesichert. Dieser Auftrag wird nicht erneut versendet.',
@@ -86,7 +98,7 @@
       const actions=r?oxGroup(body,'row'):nav;
       button(actions,'Studio ohne KI öffnen',openStudio,!r&&!data.morning);
       button(actions,'Prüfläufe und Archiv',openArchive);
-      if(!data.busy&&r?.status!=='running')button(actions,'Neue KI-Runde · 0,60 USD reserviert',()=>{
+      if(!data.busy&&!msg.unconfirmed&&r?.status!=='running')button(actions,'Neue KI-Runde · 0,60 USD reserviert',()=>{
         if(busy||!valid()||dialog)return;
         if(!win.confirm('Zehn neue Ideen kostenpflichtig mit KI entwickeln? 0,60 USD werden reserviert. Der tatsächliche Preis kann abweichen. Frühere Runden bleiben erhalten.'))return;
         request({op:'roundStart',requestId:win.crypto.randomUUID(),version:data.version,confirm:true,oskarScope});
@@ -102,10 +114,12 @@
       const menu=oxGroup(body,'choice');
       add(menu,'strong',shortlist.length?(shortlist.length===1?'Ein Vorschlag':shortlist.length+' Vorschläge')+' von Oskar':'Keine offenen Vorschläge','ox-heading');
       const vote=(idea,value,confirm)=>{
-        if(!valid()||busy||dialog||confirm&&!win.confirm(confirm))return;
-        request({op:'roundVote',roundId:r.id,revision:lab.revision,idea,vote:value,...(r.day?{day:r.day}:{})},cards.findIndex(c=>c.id===idea));
+        if(!valid()||busy||dialog||msg.unconfirmed||confirm&&!win.confirm(confirm))return;
+        const affected=idea==='top'?recommended:[byId.get(idea)];
+        const previous=affected.map(c=>({id:c.id,version:c.version,index:cards.indexOf(c)}));
+        request({op:'roundVote',roundId:r.id,revision:lab.revision,idea,vote:value,...(r.day?{day:r.day}:{})},previous);
       };
-      if(recommended.length>1)button(menu,'Alle '+recommended.length+' Empfehlungen übernehmen',()=>vote('top','accept',
+      if(recommended.length>1&&!msg.unconfirmed)button(menu,'Alle '+recommended.length+' Empfehlungen übernehmen',()=>vote('top','accept',
         recommended.length+' Empfehlungen im Fundus speichern? Eine Freigabe für Remy erfolgt separat.'));
       const layout=oxGroup(body,'layout');
       const list=oxGroup(layout,'list'), article=add(layout,'article','','ox-idea');
@@ -153,7 +167,7 @@
       }
       function voteAction(host,card,v,label,question,main=false){
         const b=button(host,label,()=>vote(card.id,v,question),main);
-        b.dataset.vote=v;return b;
+        b.dataset.vote=v;if(msg.unconfirmed)b.disabled=true;return b;
       }
       function link(parent,c){
         const b=button(parent,'',()=>choose(c));

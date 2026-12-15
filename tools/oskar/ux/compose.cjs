@@ -32,10 +32,18 @@ function adapt(entry,assets=read){
   }
   return result;
 }
+function verifyLearning(meta,digest=name=>sha(fs.readFileSync(path.join(__dirname,'../learning',name)))){
+  const changes=meta.changes?.remyMehrfeld30Review?.raw;
+  for(const name of ['learning.cjs','scorecard.cjs','transfer.cjs']){
+    const observed=changes?.['tools/remy-mehrfeld30/training/'+name];
+    ensure(typeof observed==='string'&&observed.length===64&&observed===digest(name),'Lernmodul abweichend: '+name);
+  }
+}
 function build(learning,root,inventory,dest){
   const get=(base,n)=>fs.readFileSync(path.join(base,n));
   const meta=JSON.parse(get(learning,'MANIFEST.json'));
   ensure(meta.project==='gradecrew-staging-2026'&&meta.request==='OSKAR-0b9f576c'&&meta.scheduled===false,'Falsches Ziel oder geplanter Betrieb');
+  verifyLearning(meta);
   const raw=get(learning,'lab-entry.mjs');
   ensure(sha(raw)===meta.changes.hosting.after&&raw.includes(meta.binding),'Nicht zugeordnete Webfassung');
   for(const service of ['remyMehrfeld30Review','processAiTestJob']){
@@ -69,7 +77,7 @@ function build(learning,root,inventory,dest){
   fs.writeFileSync(path.join(dest,'UX.json'),JSON.stringify(receipt,null,2)+'\n',{flag:'wx'});
   return receipt;
 }
-module.exports={adapt,build};
+module.exports={adapt,build,verifyLearning};
 if(require.main===module){
   ensure(process.argv.length===6,'node compose.cjs LEARNING_CANDIDATE STAGING_ROOT HOSTING_INVENTORY NEW_DIRECTORY');
   console.log(build(...process.argv.slice(2)));

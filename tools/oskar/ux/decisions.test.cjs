@@ -47,7 +47,11 @@ test('Recovery first, never initiate a paid retry in a check',async()=>{
 });
 test('No approvals implied by an empty shortlist; release and withdrawal accessible',async()=>{
  const d=state([card('A',{vote:'accept',canRelease:true}),card('B',{vote:'accept',live:true,tactic:'Erklären'}),card('C',{verdict:'blocked'})],[]);
- const x=mount(d,d);x.api.render(d);ok(x.body.textContent.includes('Keine offenen Vorschläge'));
+ const released=state([card('A',{vote:'accept',live:true}),card('B',{vote:'accept',live:true,tactic:'Erklären'})],[]);
+ released.round.lab.revision=9;
+ const back=state([card('A',{vote:'accept',live:false}),card('B',{vote:'accept',live:true,tactic:'Erklären'})],[]);
+ back.round.lab.revision=10;
+ const x=mount(released,back);x.api.render(d);ok(x.body.textContent.includes('Keine offenen Vorschläge'));
  ok(!x.find(/^Übernehmen$/));
  for(const [vote,label] of [['release',/Für Remy freigeben/],['withdraw',/Zurückziehen/]]){
   for(let n=x.find(label);n;n=n.parent)ok(n.tag!=='details');
@@ -56,7 +60,7 @@ test('No approvals implied by an empty shortlist; release and withdrawal accessi
 });
 test('Choice is version bound; focus moves to the next open idea',async()=>{
  const after=state([card('A',{vote:'accept'}),card('B')],['B']);
- const x=mount(after);x.api.render(state());await x.click(/^Übernehmen$/);
+ after.round.lab.revision=9;const x=mount(after);x.api.render(state());await x.click(/^Übernehmen$/);
  equal(x.sent,[{op:'roundVote',roundId:'r',revision:8,idea:'A',vote:'accept'}]);
  equal(x.doc.activeElement.textContent,'Aufgabe B');
  await x.click(/Aufgabe A/);equal(x.doc.activeElement.textContent,'Aufgabe A');ok(!x.find(/Aus Fundus entfernen|Verwerfen/));
@@ -93,10 +97,21 @@ test('Status and history reads never start automatic checks or generation',async
 });
 test('Review follows revised position even when the new card has a fresh id',async()=>{
  const revised=state([card('new',{version:2,source:'Überarbeitung'}),card('B')],['B','new']);
- const x=mount(revised);x.api.render(state());await x.click(/Weiterentwickeln/);
+ revised.round.lab.revision=9;const x=mount(revised);x.api.render(state());await x.click(/Weiterentwickeln/);
  equal(x.doc.activeElement.textContent,'Aufgabe new');equal(x.sent[0].vote,'revise');
 });
 test('Previously rejected or blocked proposals never expose a release control',()=>{
  const d=state([card('A',{vote:'accept',verdict:'review',canRelease:true})],[]);
  const x=mount();x.api.render(d);ok(!x.find(/Für Remy freigeben/));
+});
+test('An unchanged response cannot be shown as an approved decision',async()=>{
+ const x=mount(state());x.api.render(state());await x.click(/^Übernehmen$/);
+ ok(x.status.textContent.includes('nicht bestätigt'));ok(x.find(/^Übernehmen$/).disabled);
+ ok(!x.find(/Neue KI-Runde/));await x.click(/^Übernehmen$/);equal(x.sent.length,1);
+});
+test('An unrelated revision does not prove a successful Remy release',async()=>{
+ const d=state([card('A',{vote:'accept',canRelease:true})],[]);
+ const unrelated=state([card('A',{vote:'accept',canRelease:true})],[]);unrelated.round.lab.revision=12;
+ const x=mount(unrelated);x.api.render(d);await x.click(/Für Remy freigeben/);
+ ok(x.status.textContent.includes('nicht bestätigt'));ok(x.find(/Für Remy freigeben/).disabled);
 });
