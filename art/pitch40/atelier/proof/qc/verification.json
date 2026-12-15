@@ -1,0 +1,117 @@
+{
+  "files": [
+    {
+      "name": "GradeCrew-Schulgarten-4K.mp4",
+      "bytes": 97851150,
+      "sha256": "35a758873a9bceaf050a2f8ada8dbdee6d0039a0a7acf931ef41be9c456a311f",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "fps": 30,
+      "duration_s": 40.0,
+      "frames": 1200,
+      "format": "H.264 High 4:2:0 BT.709",
+      "audio": "AAC stereo 48 kHz",
+      "h264_sha256": "4cf2b52e59007bc3454312ab7cc9900b21db867dd426cb27c0bb572d5b0f45bc",
+      "faststart": true,
+      "samples_per_channel": 1920000,
+      "padding_samples": 0,
+      "sample_peak_dbfs": -2.26,
+      "rms_dbfs": -18.2,
+      "worst_frame_mean_luma_error": 0.676
+    },
+    {
+      "name": "Web.mp4",
+      "bytes": 19989840,
+      "sha256": "3a73adc2a2d9a6c91246df7ee4d014e1d611b4304e75adbefb032e25bd026fa3",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": 40.0,
+      "frames": 1200,
+      "format": "H.264 High 4:2:0 BT.709",
+      "audio": "AAC stereo 48 kHz",
+      "h264_sha256": "fc445cdbfbc2bbeee959da00626b71e10430795324cea261fb0df65df81a033d",
+      "faststart": true,
+      "samples_per_channel": 1920000,
+      "padding_samples": 0,
+      "sample_peak_dbfs": -2.33,
+      "rms_dbfs": -18.22,
+      "worst_frame_mean_luma_error": 0.994
+    }
+  ],
+  "sources": {
+    "mix": "3c29b39e14c4f9987ab6e513acef6f726fef86f432dfd72684b84eeee215c744",
+    "frames": "2525f48337341bed233f91c4df539f4a74e177f928d3275b10c817a833a43e7c"
+  },
+  "stills": [
+    {
+      "scene": 1,
+      "label": "Coco",
+      "frame": 28
+    },
+    {
+      "scene": 2,
+      "label": "Crew",
+      "frame": 106
+    },
+    {
+      "scene": 3,
+      "label": "Coco und Remy",
+      "frame": 152
+    },
+    {
+      "scene": 4,
+      "label": "Remy",
+      "frame": 282
+    },
+    {
+      "scene": 5,
+      "label": "Remy und Emmi",
+      "frame": 329
+    },
+    {
+      "scene": 6,
+      "label": "Emmi",
+      "frame": 452
+    },
+    {
+      "scene": 7,
+      "label": "Schülersicht",
+      "frame": 503
+    },
+    {
+      "scene": 8,
+      "label": "Wortarten",
+      "frame": 662
+    },
+    {
+      "scene": 9,
+      "label": "Pflanzplan",
+      "frame": 797
+    },
+    {
+      "scene": 10,
+      "label": "Wasserbedarf",
+      "frame": 885
+    },
+    {
+      "scene": 11,
+      "label": "Abgabe",
+      "frame": 933
+    },
+    {
+      "scene": 12,
+      "label": "Wilma",
+      "frame": 1064
+    },
+    {
+      "scene": 13,
+      "label": "GradeCrew",
+      "frame": 1160
+    }
+  ]
+}

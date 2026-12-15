@@ -99,13 +99,13 @@ def build(project):
     captions=subtitles(project/'voices'/'dialog.srt')
     if not captions: raise ValueError('voices/dialog.srt fehlt.')
     page=(HERE/'template.html').read_text(encoding='utf-8')
-    for label,filename in (('TASKS','tasks.html'),('STYLE','studio.css'),('LOGIC','player.js'),('GARDEN','garden.js')):
+    for label,filename in (('TASKS','tasks.html'),('STYLE','studio.css'),('LOGIC','player.js'),('GARDEN','garden.js'),('TOUR','tour.js')):
         page=page.replace('__'+label+'__',(HERE/filename).read_text(encoding='utf-8'))
     data=inspect(film)
     with film.open('rb') as src:
         digest=hashlib.file_digest(src,'sha256').hexdigest()
     data.update(BRAND_DATA=uri(LOGO.read_bytes(),'image/png'),CUT_ID=digest[:12],
-                WILMA_DATA=uri((LOGO.parent/'check-wilma.png').read_bytes(),'image/png'),
+                WILMA_DATA=uri((PROJECT/'graphics'/'eule.png').read_bytes(),'image/png'),
                 CAPTIONS=json.dumps(captions,ensure_ascii=False).replace('<','\\u003c'),
                 STARTS=json.dumps(STARTS))
     for k,v in data.items():

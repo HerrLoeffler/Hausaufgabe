@@ -300,3 +300,8 @@ dialog textarea{margin-bottom:14px}
  .taskFooter{justify-content:center}.invite h2{font-size:24px}.invite .flight{width:48px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.guide{margin:14px 0 16px}.guide p{margin:7px 3px 0;line-height:1.42}
+#guided{background:var(--honey);color:#183d32;border-radius:12px;padding:10px 14px}
+#guided:hover{background:#ffda79}#guided[aria-pressed=true]{background:#e2eee8}
+button:disabled{cursor:default}

@@ -169,6 +169,7 @@ function markNotes(f){
  for(const row of by('items').children)row.classList.toggle('current',Number(row.dataset.at)===f)
 }
 function tick(){
+ if(!video.paused)guidedFrame(here());
  if(loop!==-1&&!video.paused&&video.currentTime*fps>=cuts[loop+1]-.02)video.currentTime=cuts[loop]/fps;
  const f=here(),s=scene(f),display=video.currentTime>=40?total:f;
  if(active!==s){active=s;cueTask(s);

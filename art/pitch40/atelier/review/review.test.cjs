@@ -168,3 +168,35 @@ function runGarden({d,w,get,media,poke,$,shot}){
  const rec=[['6 x 4 = 24',1],['Es fehlen vier Liter.',1],['Man braucht vierundzwanzig Liter.',1],['20 < 24',1],['4 Liter fehlen.',1],['20 Liter reichen',0],['6 × 4 = 20',0],['Sieben.',0],['24 - 20 = 4',1],['',0],['vier Liter zu wenig',1],['Es fehlen noch 4L.',1],['Noch 4 Beete.',0],['6 mal 4 ist 24',1],['Wir brauchen 24 Bienen.',0],['Wir brauchen 24L.',1]];
  for(const [text,score] of rec){assert.equal(w.assess(text).point,score,'Reason '+text);pass++}
 }
+
+// Audience presentation. Run through all four real pauses using the same displayed media clock.
+function tourChecks(){
+ const {w,d,get,poke,shot}=start();
+ const media=get('film');
+ const hit=(id,j)=>get(id).children[j].click(), cell=xy=>d.querySelector('.cell[data-position="'+xy+'"]').click();
+ const at=t=>{media.currentTime=t;media.dispatchEvent(new w.Event('timeupdate'))};
+ const step=(f,id)=>{
+  assert.equal(media.paused,false);
+  at((f-1)/30);
+  assert.equal(media.paused,false);assert.equal(get('exercise').open,false);
+  at((f+.005)/30);
+  assert.ok(media.paused&&get('exercise').open);assert.equal(get(id).hidden,false)
+ };
+ get('guided').click();assert.ok(get('full').disabled);
+ step(527,'words');hit('paints',0);hit('sentence',3);hit('sentence',5);hit('paints',1);hit('sentence',1);hit('sentence',6);
+ get('nextTask').click();step(695,'plants');
+ hit('seeds',0);cell('2|3');hit('seeds',1);cell('5|1');
+ get('nextTask').click();step(816,'water');hit('choice',1);poke('reason','Es fehlen vier Liter.');
+ get('nextTask').click();assert.equal(get('submitPage').hidden,false);get('submitWork').click();
+ assert.ok(!get('exercise').open&&!media.paused);
+ step(958,'assessment');assert.match(get('auto').textContent,/6 von 6/);
+ get('approve').click();assert.equal(get('finish').hidden,false);get('resume').click();
+ assert.equal(media.paused,false);assert.equal(get('guided').getAttribute('aria-pressed'),'false');
+ assert.ok(!get('full').disabled);assert.equal(shot(),null);
+ get('guided').click();step(527,'words');get('leave').click();assert.ok(!get('exercise').open);
+ assert.equal(get('guided').getAttribute('aria-pressed'),'false');
+ get('play').click();at(695/30);assert.ok(!media.paused&&!get('exercise').open);
+ w.close();console.log('PASS guided film, 4 automatic pauses, personal grading, continuation, stop and privacy')
+}
+tourChecks();
+

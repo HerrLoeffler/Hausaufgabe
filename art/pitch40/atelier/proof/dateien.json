@@ -1,0 +1,27 @@
+[
+  {
+    "file": "GradeCrew-Figurenatelier.html",
+    "bytes": 12298808,
+    "sha256": "dad0230999dbab005fcd762e5036d5c6e0c13b7f2f25d966d505d3e741fd40b4"
+  },
+  {
+    "file": "GradeCrew-Mitmachstudio.html",
+    "bytes": 28114556,
+    "sha256": "2725c5bf6a2a0b333de22937ea068095bdfdc6864a290bc85db153f7661c4d3e"
+  },
+  {
+    "file": "GradeCrew-Regie-Schulgarten.pdf",
+    "bytes": 8800539,
+    "sha256": "f9400991d51c225ae0f0050bd894982b0ca94f73af38a3993a714a4426b977ce"
+  },
+  {
+    "file": "GradeCrew-Schulgarten-4K.blend",
+    "bytes": 52356740,
+    "sha256": "6de2b03dc22574e15a676f8d6116106d685ca32752496b83e093b94de2ed2b19"
+  },
+  {
+    "file": "GradeCrew-Schulgarten-4K.mp4",
+    "bytes": 97851150,
+    "sha256": "35a758873a9bceaf050a2f8ada8dbdee6d0039a0a7acf931ef41be9c456a311f"
+  }
+]

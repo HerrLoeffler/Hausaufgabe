@@ -181,13 +181,13 @@ function assess(text){
  if(missing||required)return {point:1,text:(missing?'Die fehlenden 4 Liter':'Der Bedarf von 24 Litern')+' wurde'+(missing?'n':'')+' erkannt. Bitte den Zusammenhang prüfen.'};
  return {point:0,text:w?'Kein sicherer Treffer für die Begründung. Bitte selbst prüfen.':'Die Begründung fehlt.'}
 }
-function submitAnswers(){
+function submitAnswers(defer=false){
  if(judged)return;
  const reason=assess(work.text);
  const marks=work.words.reduce((sum,c,i)=>sum+(c===0?0:c===keyWords[i] ? .5 : -.5),0);
  const points=work.plants.reduce((sum,p,i)=>sum+Number(p===keyPlants[i]),0);
  judged=[Math.max(marks,0),points,(decision()==='Nein'?1:0)+reason.point];teacher=[...judged];
- grading();summary()
+ if(defer!==true)grading();summary()
 }
 by('submitWork').onclick=submitAnswers;
 function grading(){

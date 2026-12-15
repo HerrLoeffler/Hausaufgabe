@@ -125,6 +125,7 @@ function test(software){
    $('seek').oninput();tick(.12);A.ok(Math.abs(get().effective.talk-peak)<.01);
    if(op=== $('line').options[0])photos(actor,6);
    $('share').click();let snapshot=$('code').value;A.ok(JSON.parse(snapshot).talk>.25);
+   if(process.env.POSE_VERGLEICH&&software&&op===$('line').options[0])fs.writeFileSync(path.join(__dirname,'..','proof','schnitt-'+actor+'.json'),snapshot);
    $('code').value='invalid JSON';$('apply').click();A.ok($('notice').textContent);
    $('code').value=snapshot;$('apply').click();tick();
    A.ok(!$('poses').open);A.equal(get().actor,actor);A.ok(Math.abs(get().effective.talk-peak)<.01);

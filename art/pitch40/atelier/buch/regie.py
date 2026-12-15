@@ -234,7 +234,7 @@ def start(page,title,section='',dark=False):
     if 5<=page<=17:
         if page>5:txt(734,674,'Zurück',11,'D',fg);go(page-1,723,654,62,33)
         if page<17:txt(810,674,'Weiter',11,'D',fg);go(page+1,797,654,62,33)
-    txt(1008,675,f'{page:02d}   /   25',12,'D',fg,'r')
+    txt(1008,675,f'{page:02d}   /   26',12,'D',fg,'r')
 def done():c.showPage()
 def head(t,s):
     txt(52,117,t,37,'B',INK,limit=937)
@@ -335,10 +335,10 @@ for i,shot in enumerate(shots):
     go(i+5,50,y-19,634,29)
 box(721,174,287,446,FOREST,14)
 tag(745,207,'Zum Nachschlagen',GOLD)
-for j,(page,t) in enumerate([(3,'Raum und Licht'),(4,'Die vier Figuren'),(18,'Stimmen und Kiefer'),(19,'Musik und Geräusche'),(20,'Die drei Aufgaben'),(21,'Sekunden 00 bis 19'),(22,'Sekunden 20 bis 39'),(23,'Kamera und Schlitten'),(24,'Gelenke und Aussprache'),(25,'Vorführung und Notizen')]):
-    y=239+j*30
+for j,(page,t) in enumerate([(3,'Raum und Licht'),(4,'Die vier Figuren'),(18,'Stimmen und Kiefer'),(19,'Musik und Geräusche'),(20,'Die drei Aufgaben'),(21,'Sekunden 00 bis 19'),(22,'Sekunden 20 bis 39'),(23,'Kamera und Schlitten'),(24,'Gelenke und Aussprache'),(25,'Vorführung und Notizen'),(26,'Film und Posen steuern')]):
+    y=235+j*27
     txt(745,y,t,14,'D',WHITE);txt(983,y,f'{page:02d}',13,'D',SAGE,'r')
-    go(page,738,y-20,252,31);rule(745,y+12,983,y+12,'#477669',.6)
+    go(page,738,y-17,252,27);rule(745,y+9,983,y+12,'#477669',.6)
 para(745,543,'B steht für die Bildnummer. Der Ton kann den Bildwechsel etwas vorwegnehmen.',237,13.2,18,'M',SAGE)
 txt(745,604,'Bild 1 beginnt bei 00,00 s.',12,'D',GOLD)
 done()
@@ -658,6 +658,33 @@ rule(532,473,981,473,'#CFBE90')
 tag(532,503,'Beispiel für Bild 0667',RUST,sz=9)
 para(532,532,'„Bitte die vier markierten Wörter vor dem Seitenwechsel etwas länger stehen lassen. Vom hinteren Platz aus konnte ich das zweite Adjektiv noch nicht lesen.“',412,15,20,'I',INK,4)
 txt(52,587,'Zurück ins Regiebuch',15,'D',GOLD);go(2,50,562,195,34)
+txt(782,674,'Film und Posen steuern',11,'D',GOLD,'r');go(26,604,654,187,33)
+done()
+
+start(26,'Film und Posen steuern','Werkzeuge')
+head('Aus Zuschauen wird Mitmachen','Die MP4 ist der 40-Sekunden-Film für die Folie. Die beiden HTML-Dateien öffnen sich separat im Browser.')
+box(52,179,463,387,MINT,17)
+box(534,179,474,387,VAN,17)
+tag(76,213,'Mitmachstudio',SEA,sz=11)
+tag(558,213,'Figurenatelier',RUST,sz=11)
+txt(76,250,'Das Publikum übernimmt',23,'B',INK)
+txt(558,250,'Eine Geste inszenieren',23,'B',INK)
+for xx,colour,notes in [(76,SEA,[
+'„Mitmachfilm starten“ spielt die Einführung. Beim ersten Halt eine Farbe wählen und die passenden Wörter antippen. Dann „Im Film weiter“ wählen.',
+'Als Nächstes A und B auf den Plan setzen. Im dritten Halt über die 20 Liter entscheiden, die Begründung eintragen und abgeben.',
+'Beim vierten Halt Wilmas Vorschlag in halben Punkten anpassen und bestätigen. Der Film erzählt danach wieder die Beispielgeschichte.']),
+ (558,RUST,[
+'Eine Figur wählen und die Ansicht mit „Drehen“ ausrichten. Einen Satz abspielen und mit „Moment als Pose übernehmen“ anhalten.',
+'Unter „Gelenke“ den Flügel bewegen. Für eine einzelne Feder „Einzelteile“ wählen. Eine Änderung gelingt leichter in der Seitenansicht.',
+'„Pose teilen“ und „JSON sichern“ wählen. Für die nächste Schnittfassung die Datei mit dem gewünschten Filmbild in den Chat geben.'])]:
+    for j,item in enumerate(notes):
+        yy=294+j*87
+        dot(xx+10,yy-5,10,colour);txt(xx+10,yy-1.6,str(j+1),10,'B',WHITE,'c')
+        para(xx+33,yy,item,368,14.4,19,'M',INK,4)
+box(52,581,956,48,FOREST,12)
+txt(72,610,'Tipp für die Folien',14,'D',GOLD)
+txt(230,610,'„PNG · 4K“ exportiert die gewählte Figur mit transparentem Hintergrund. Die Filmdatei bleibt unverändert.',13.2,'M',WHITE,limit=754)
+txt(838,674,'Notizen',11,'D',SEA,'r');go(25,774,654,78,33)
 done()
 
 c.save()
@@ -666,13 +693,13 @@ assert pdf.startswith(b'%PDF') and len(pdf)>100000
 if '--check' in sys.argv:
     import pypdfium2 as pdfium
     doc=pdfium.PdfDocument(pdf)
-    assert len(doc)==25
+    assert len(doc)==26
     for page in doc:
         assert 'GradeCrew' in page.get_textpage().get_text_range()
         assert page.render(scale=.25).width==265
     doc.close()
-    print('25 Seiten in PDFium geöffnet und gerendert.')
+    print('26 Seiten in PDFium geöffnet und gerendert.')
 tmp=HERE/'.GradeCrew-Regie.tmp' 
 tmp.write_bytes(pdf);os.replace(tmp,DEST)
 nframes=sum(1 for n,_ in beats if final_image(n))
-print(f'{DEST.name}   /   25 Seiten   /   {actual} von 13 Szenen mit Filmbild   /   {nframes} von 40 Sekundenbildern   /   {len(pdf)} Bytes')
+print(f'{DEST.name}   /   26 Seiten   /   {actual} von 13 Szenen mit Filmbild   /   {nframes} von 40 Sekundenbildern   /   {len(pdf)} Bytes')

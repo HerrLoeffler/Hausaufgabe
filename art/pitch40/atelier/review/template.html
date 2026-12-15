@@ -72,6 +72,7 @@
 <div class="invite"><div><p class="kicker">Dein Lerncheck</p><h2>Jetzt bist du dran.</h2></div>
 <svg class="flight" viewBox="0 0 98 68" aria-hidden="true"><path d="M1 43Q38 72 42 39T24 27Q17 46 62 32" stroke="#95866c" stroke-dasharray="3 5" stroke-width="1.5"/><use href="#bee" x="48" y="2" width="52" height="42"/></svg></div>
 <p class="intro" id="invitation">Wähle eine Szene zum Ausprobieren oder löse alle drei Aufgaben am Stück.</p>
+<div class="guide"><button id="guided" class="wide" aria-pressed="false" aria-describedby="tourInfo">Mitmachfilm starten</button><p class="hint" id="tourInfo"></p></div>
 <div id="links"></div>
 <button class="strong wide" id="begin">Alle drei Aufgaben starten</button>
 <p class="hint" id="privacy">Deine Antworten bleiben auf diesem Gerät und werden beim Schließen verworfen.</p>
@@ -116,6 +117,7 @@ __TASKS__
 <script id="review">
 __LOGIC__
 __GARDEN__
+__TOUR__
 tick();refresh();
 </script>
 <script type="application/octet-stream" id="source">__VIDEO_DATA__</script>

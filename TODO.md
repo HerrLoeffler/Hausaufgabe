@@ -1,6 +1,6 @@
 # GradeCrew – gemeinsame To-do-Liste
 
-- [ ] **GC-DESIGN-05 · Schulgartenfilm** 40 s mit Gelenkmodellen, Originalstimmen und interaktiven Aufgaben. [Übergabe](workstreams/gc-design-05-pitch30-studio.md).
+- [x] **GC-DESIGN-05 · Schulgartenfilm** 40 s in 4K, Stimmen, Gelenkmodelle, interaktiver Film, Figurenatelier und Regie exportiert. Branch_only. Echte Browser- und persönliche Sichtung offen. [Übergabe](workstreams/gc-design-05-pitch30-studio.md).
 - [x] **GC-DESIGN-05 · Figurenstaffel** 40 s in 4K mit vier iPad-Übergaben, 20 Seiten Regie, Blender und Regiepult. Spielprobe ohne Sprachaufnahme. Rundummodelle und persönliche Sichtung offen. [Übergabe](workstreams/gc-design-05-pitch30-studio.md).
 - [x] **GC-DESIGN-05 · Pitchdeck mit Anmeldung** 30 s, 4K, drei Crew-Stimmen, Blender-Szene und Studio mit lokaler Vorschau für Zoom, Titel und Tempo. Stufe branch_only. Persönliche Sichtung offen. [Übergabe](workstreams/gc-design-05-pitch30-studio.md).
 - [x] **GC-DESIGN-05 · Pitchstudio** Schnitt 03.2, 30 Sekunden, zwei geprüfte UHD-MP4, Blender-Szene und Kommentarstudio, branch_only. [Übergabe](workstreams/gc-design-05-pitch30-studio.md).
