@@ -21,7 +21,7 @@ const story=[
   'Hinter der Tür wartete eine Überraschung auf mich.'
 ];
 
-function frame(zoom,paper,soft=false){
+function frame(zoom,paper,soft=0){
   const shot=createCanvas(1536,2048),g=shot.getContext('2d');
   g.fillStyle='#36322e';
   g.fillRect(0,0,shot.width,shot.height);
@@ -31,7 +31,7 @@ function frame(zoom,paper,soft=false){
   g.fillRect(0,0,W,H);
   g.fillStyle='#212121';
   g.font='16px Arial';
-  if(soft)g.filter='blur(2px)';
+  if(soft)g.filter='blur('+soft+'px)';
   fine.forEach((s,i)=>g.fillText(s,78,112+i*26));
   g.filter='none';
   g.font='bold 34px Arial';
@@ -67,8 +67,8 @@ function damage(actual,truth){
   });
 }
 
-test('moving closer recovers the small upper-left lines in the final JPEG',async t=>{
-  const base=frame(1,212,true),photo=createCanvas(1,1);
+for(const blur of [2,4])test('recover fine print in JPEG after '+blur+' px of initial blur',async t=>{
+  const base=frame(1,212,blur),photo=createCanvas(1,1);
   const ref=frame(1,242)[2].getContext('2d').getImageData(136,128,W,H);
   const page=createPage(photo,base[0],base[1].H);
   const result=async()=>{
