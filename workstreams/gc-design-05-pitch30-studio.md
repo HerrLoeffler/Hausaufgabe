@@ -33,3 +33,22 @@ Zwei Durchläufe mit 32 und 29 Kontrollbildern in der geöffneten Blender-App, z
 Quellstand 389fb32b. Blender 5.2.2 LTS, Workbench, Renderstart 1797347284.279577. Vollständige Folge GC-0001 bis GC-1200, kein erneuter Absturz. Beide UHD-Fassungen und HD-Vorschauen vollständig dekodiert. Genau 40,000 s, 30 fps, 1.920.000 Samples je Kanal, lückenlose Zeitstempel, identische H.264-Nutzdaten in beiden UHD-Dateien. Die zwei Tonfassungen haben nach dem AAC-Export Spitzenwerte von −2,49 und −2,33 dBFS. Mix abgehört. Sichtkontrolle der Abläufe und Übergänge. Gepackte Projektkopie erneut in Blender geladen, 380 Objekte, 48 Texturen, Stereoton und 12 Marker. 6 Kontrollbilder erneut berechnet und gegen die UHD-Quelle verglichen. Aktive V2-Szene auf der Aufgabengalerie bei Bild 391 in Kameraansicht.
 
 Unter Gradecrew in der Bibliothek liegen die vier geprüften Lieferdateien. Namen und SHA256 in art/pitch40/proof/manifest.json. GradeCrew-Pitch-40s-4K.mp4 enthält deutsche Stimmen, GradeCrew-Pitch-Musik-40s-4K.mp4 nur Musik und Geräusche. GradeCrew-Pitch-V2.blend enthält die editierbare Szene. GradeCrew-Studio-V2.html enthält die byteidentische HD-Vorschau, zwölf geprüfte Kapitelbilder, drei Untertitel und lokale Notizen. Der Browser erlaubt keinen visuellen Aufruf lokaler Dateien in der Automatisierung. 106 DOM-Prüfungen mit simulierter Wiedergabe am fertigen Studio und 24 berechnete Breiten bestanden. Notizen per „Für ChatGPT kopieren“ und Einfügen im Chat übergeben. Keine automatische Übertragung. Die Comicpersonen sind auf räumlichen Tafeln illustriert. Keine Lippenanimation. Demo-Daten, keine echte Prüfung, kein Gerätezertifikat. Originalschnitt d81a3756471d unverändert. Keine Änderung an der Anwendung, kein Deploy, keine Änderung am Budget. Stufe branch_only. Nächster Schritt ist Martins eigene Sichtung von 7e3d54e652c1.
+
+## 15.12.2026 · Konzeptgespräch nach Sichtung von 7e3d54e652c1
+
+GC-DESIGN-05, Pitch-Fachchat, Chat-Link unbekannt. Eigener Branch design/gc-pitch30-studio-20261215, Medien und Quellstand a1b84083 unverändert. Der Auftrag ist ausschließlich Ideensammlung. Noch keine Auswahl oder Umsetzung. Schulklingel, Comic-Lehrer, aktuelle Musik, Anmeldeablauf und Rabattaufgabe mit unpassendem Rechenweg entfallen im gewünschten nächsten Entwurf. Beibehalten werden Aufgabenvielfalt, Tiefe, gezielte Kamerafahrten und professionelle Ausrichtung. Farbwahl für Verben und Adjektive, zwei unterschiedlich gefärbte Koordinatenpunkte, Emmis sichtbare Verbesserung, flüssige Interaktion der Originalfiguren. Coco als mögliche durchgehende Moderatorin mit Übergaben. Die Besetzung ihrer Stimme ist offen.
+
+Zehn unbeschlossene Richtungen für das Gespräch
+1. Coco moderiert eine Staffel mit einer weitergereichten Aufgabenkarte.
+2. Zwei Farben führen von Wortarten zu Koordinaten.
+3. Das Publikum löst die erste Aufgabe mit.
+4. Eine ungeschnitten wirkende Kamerafahrt durch die Arbeitsplätze der Crew.
+5. Die Lehrkraft und die Schüleransicht gleichzeitig zeigen.
+6. Mit Wilmas Begründung anfangen und den Weg zurückverfolgen.
+7. Emmi im Mittelpunkt eines Vorher-nachher-Vergleichs.
+8. Eine von realen Bediengeräuschen getragene Produktchoreografie ohne Musik.
+9. Ein gemeinsames Thema für drei Fächer am Beispiel Schulhof.
+10. Wechselspiel zwischen dem Vortragenden und Coco auf der Leinwand.
+
+Vorschlag für eine Kombination aus 1 und 2, kein Beschluss. Ohne Musik beginnen, Cocos Stimme neu besetzen oder erst ohne Dialog konzipieren. Das Antippen einer Farbe, Markieren und Einrasten von Punkten geben den Rhythmus. Wilma kann anhand einer kurzen Antwort mit zwei benannten Kriterien einen begründeten Teilpunkt vorschlagen. Steuerung, Aufgaben und Bewertung vor jeder späteren Darstellung mit dem Produkt abgleichen. Keine Aussage über Live-Verfügbarkeit.
+Nachweis nur Planung. Hauptstand 4e09043c, Development Status 49557082435 erfolgreich, kein passender offener Pitch-PR. Stand branch_only. Keine Änderung an Film, Code, Studio, CI, Deployments, Budget oder Production. Nächster Schritt ist Martins Auswahl der dramaturgischen Richtung im Gespräch.
