@@ -49,7 +49,7 @@ function setup(waitForFirstFrame=false){
     };
     contexts.set(this,context);return context;
   };
-  return {dom,stops:()=>stops};
+  return {dom,track,stops:()=>stops};
 }
 
 for(const waitForFirstFrame of [false,true])test(
@@ -66,3 +66,45 @@ for(const waitForFirstFrame of [false,true])test(
     env.dom.window.close();
   }
 );
+
+for(const mode of ['continuous','blocked','automatic'])test('camera focus: '+mode,async t=>{
+  const {dom,track}=setup(),abort=new AbortController();
+  t.after(()=>{abort.abort();dom.window.close();});
+  let applied=0,focus='manual';
+  if(mode!=='automatic'){
+    track.getCapabilities=()=>({focusMode:['manual','continuous']});
+    track.getSettings=()=>({focusMode:focus});
+    track.applyConstraints=async c=>{
+      applied++;
+      if(mode==='blocked')throw Error('device busy');
+      focus=c.advanced[0].focusMode;
+    };
+  }
+  const result=scanPage({number:1,signal:abort.signal,practice:true});
+  await wait(()=>/\d+ geprüft/.test(document.body.textContent));
+  assert.equal(applied,mode==='automatic'?0:1);
+  if(mode==='continuous')assert.equal(focus,'continuous');
+  assert.ok(document.querySelector('dialog'));
+  abort.abort();assert.equal(await result,null);
+});
+
+test('a changing image restarts stalled callbacks with a frozen clock, a still does not count again', async t=>{
+  const {dom}=setup(),abort=new AbortController(),win=dom.window;
+  t.after(()=>{abort.abort();win.close();});
+  win.HTMLVideoElement.prototype.requestVideoFrameCallback=()=>1234;
+  const original=win.HTMLCanvasElement.prototype.getContext;
+  let level=30;
+  win.HTMLCanvasElement.prototype.getContext=function(){
+    const ctx=original.call(this);
+    ctx.getImageData=(_x,_y,width,height)=>({width,height,data:new Uint8ClampedArray(width*height*4).fill(level)});
+    return ctx;
+  };
+  const result=scanPage({number:1,signal:abort.signal,practice:true});
+  const n=()=>Number(document.querySelector('[data-scan-stats]')?.textContent.match(/(\d+) geprüft/)?.[1]||0);
+  await wait(()=>n()===1);
+  await new Promise(resolve=>setTimeout(resolve,560));
+  assert.ok(n()<=1);
+  level=130;
+  await wait(()=>n()>=2);
+  abort.abort();assert.equal(await result,null);
+});
