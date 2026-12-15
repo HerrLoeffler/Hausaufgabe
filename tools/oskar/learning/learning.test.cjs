@@ -83,3 +83,29 @@ test('Nach dem Sammelentscheid kommt kein zweiter Stapel. Eine neue Runde behäl
  assert.ok(day.top.every(id=>L.signature(day.cards.find(c=>c.id===id).plan)!==m.rows[0].signature));
  const fresh=L.start(G,[plan],m,'b');assert.equal(fresh.top.length,1)
 });
+
+test('Synthetische Lastprobe über fünf Fächer mit Sammelentscheid und ohne automatische Freigabe',()=>{
+ const G=fixture(),m=L.blank('b'),a=assert;
+ const parts={data:['gesamt','differenz'],lever:['platz','moment'],atoms:['bauen','rest'],system:['eins','zwei'],rhythm:['kanon','ruecklauf']};
+ const plans=Array.from({length:10},(_,i)=>{const kind=Object.keys(parts)[i%5];return {...plan,values:['Start','A','B','Stück'],title:'Beispiel '+i,kind,steps:parts[kind],view:'Beispiel '+i,level:i%2+1}});
+ G.discovery.fields={data:'GPG',lever:'Physik',atoms:'Chemie',rhythm:'Musik',system:'Biologie'};
+ const orig=G.creative.sample;
+ G.creative.seed=k=>plans.find(p=>p.kind===k);
+ G.creative.sample=(p,i)=>{
+ if(p.kind==='data')return orig(p,i);
+ const k=i+4,pattern=Array.from({length:8},(_,j)=>Number(j===i%8));
+ const [facts,key]=({
+  lever:[{left:k,l:2,right:2},[k,k*2]],
+  atoms:[{a:2,b:1,x:k*2,y:k+1},[k,1]],
+  system:[{inputs:[{v:k},{name:'A',v:3},{name:'B',v:8}],operations:['Summe','Summe']},[k+3,k+11]],
+  rhythm:[{pattern,shift:2},[(i+2)%8+1,8-i%8]]
+ })[p.kind];
+ return {student:{kind:p.kind,lens:p.lens,title:p.title,scene:p.scene+' Beispiel '+i,facts,steps:p.steps.map(label=>({label,type:p.kind==='rhythm'?'choice':'number'}))},key:key.map(String)}
+ };
+ G.discovery.blind=d=>[G.creative.sample(d.plans[0],76),G.creative.sample({...d.plans[0],lens:"Fehlersuche"},91)];
+ const lab=L.start(G,plans,m,'case-001'),v=L.view(lab,m);
+ const top=v.top.map(id=>v.cards.find(c=>c.id===id));a.ok(Buffer.byteLength(JSON.stringify(lab))<820000);
+ a.equal(v.explored,100);a.equal(v.count,20);a.equal(v.variants,400);a.equal(v.blind,40);a.equal(new Set(top.map(c=>c.field)).size,5);
+ L.decide(G,lab,m,{idea:'top',vote:'accept',revision:v.revision});
+ a.equal(m.rows.length,5);a.equal(Object.keys(m.grants).length,0);a.equal(L.view(lab,m).top.length,0);
+});

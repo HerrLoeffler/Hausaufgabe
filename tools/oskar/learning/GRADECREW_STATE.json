@@ -14,7 +14,7 @@
     "scheduled": false,
     "new_model_requests": 0,
     "tests": {
-      "synthetic_js": 34,
+      "synthetic_js": 35,
       "private_package": "pending",
       "browser": "pending",
       "live": "pending"
