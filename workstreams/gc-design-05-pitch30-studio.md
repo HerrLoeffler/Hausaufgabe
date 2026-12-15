@@ -87,3 +87,6 @@ Martins Auftrag nach Sichtung der Bewegungsprobe. Die runden 3D-Nachbauten weich
 
 ### 18:07 MEZ · 03.2 · Originalton und Vorlagen
 Fünf kurze deutsche Sätze aus den lokalen Stimmen. Beide neuen Mischungen umfassen je 1.440.000 Samples pro Kanal bei 48 kHz. Regie, Karten, UI, Schatten und Tiefenprofil der vier Originalfiguren sowie Encoding und Studio sind vorbereitet. Die reduzierte Probe für den Encoder und die Studio-Vorprüfung sind erfolgreich. Filmprüfung folgt separat. Keine API-Kosten, keine Änderung an der App. Die laufende Blender-Sitzung antwortet.
+
+### 18:12 MEZ · Schnitt 03.2 · Dreh
+Blender-Vorschau A, zusätzliche Grenzbilder M und überarbeitete Vorschau B komplett. Einstiegslogo kollidierte im ersten Bild mit der Ebene, der erste Bogen beim Übergang war weiß und die ersten Karten hatten Überschneidungen. Kamera und Rotation korrigiert, Deckblatt mit Signet, fünf Originalaufgaben aus der Erstellen-Taste, Remy mit mehr Abstand. Gesonderte 3D-Marker in Orange und Rot. Erneute Sichtprüfung inkl. beider Farbklassen, Koordinaten und Schlussgruppe. 29+36+32 Vorschaubilder. Film und Verpackungsprüfung angefordert. Nur lokale Blender-Ressourcen.
