@@ -157,7 +157,7 @@ for f in range(1,481):
     y=-12.3+3*t if t<16 else 35.7+3.6*(1-math.exp(-(t-16)/1.2))
     cam.location=(.39*sin(.81*t),y,2.65+.097*cos(1.38*t))
     cam.rotation_euler=Vector((-.038*sin(.81*t),1,.135+.02*cos(1.34*t))).to_track_quat('-Z','Y').to_euler()
-    plane.location=(1.23*sin(1.41*t+.45),y+5.65+.32*cos(.71*t),2.47+.235*sin(2.42*t))
+    plane.location=(1.23*sin(1.41*t+.45),y+5.65+.32*cos(.71*t),2.62+.235*sin(2.42*t))
     plane.rotation_euler=(.11*cos(2.42*t),.33*sin(1.41*t+.45),-.38*cos(1.41*t+.45))
     for ob in (cam,plane):
         for key in ('location','rotation_euler'): ob.keyframe_insert(data_path=key,frame=f)
