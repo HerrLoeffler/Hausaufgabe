@@ -16,7 +16,7 @@ const lines=[
 ];
 // The first two small lines can disappear into a soft background while
 // the larger heading and part of the body remain perfectly sharp.
-function shot(shift,blur,last,{allSoft=false,shadow=false,pencil=false}={}){
+function shot(shift,blur,last,{allSoft=false,shadow=false,pencil=false,small=0}={}){
   const photo=createCanvas(1536,2048),g=photo.getContext('2d');
   g.fillStyle='#322e24';g.fillRect(0,0,1536,2048);
   g.translate(136+shift,128);
@@ -26,8 +26,14 @@ function shot(shift,blur,last,{allSoft=false,shadow=false,pencil=false}={}){
   const write=(text,x,y,soft)=>{
     g.filter=soft?'blur('+soft+'px)':'none';g.fillText(text,x,y);
   };
-  g.font='16px Arial';
-  write('Der Weg',70,122,blur);
+  if(small){
+    g.fillText('MAUS',17,122);
+    g.font='16px Arial';
+    write('Tag',122,122,small.blur);
+  }else{
+    g.font='16px Arial';
+    write('Der Weg',70,122,blur);
+  }
   write('Die Maus',76,208,blur);
   g.font='27px Arial';
   lines.forEach((s,i)=>write(s,104+i*29,394+i*111,(allSoft||i%3)?Math.min(blur,4):0));
@@ -103,6 +109,22 @@ test('a later pass repairs small letters while another part of the sheet remains
   assert.ok(after.slice(0,3).every(v=>v<.10),'repeated clear views failed to repair the saved JPEG');
   assert.equal(finish.at(-1),N,'every area has now been seen sharply');
   assert.ok(final.every(v=>v<.10),'focus moving elsewhere must preserve the recovered letters');
+});
+
+test('a bold sharp title cannot hide a soft short word in the same patch',async t=>{
+  const view=(x,blur)=>shot(x,0,0,{small:{blur}});
+  const ref=view(0,0),photo=createCanvas(1,1);
+  const truth=gray(ref[2].getContext('2d').getImageData(136,128,W,H)).values;
+  const start=view(0,2),page=createPage(photo,start[0],start[1].H);
+  const error=async()=>damage(await result(page,photo),truth,122,122,42);
+  for(const x of [0,4,8])assert.ok(page.merge(...view(x,2)));
+  const before=await error(),coverage=page.progress;
+  for(const x of [0,-4,4])assert.ok(page.merge(...view(x,0)));
+  const after=await error();
+  t.diagnostic(JSON.stringify({before,coverage,after,final:page.progress}));
+  assert.ok(before>.5&&coverage<N,'sharp title hid the soft word');
+  assert.equal(page.progress,N);
+  assert.ok(after<.10,'word not restored in the JPEG');
 });
 
 test('more blurry exposures cannot finish the sheet',()=>{
