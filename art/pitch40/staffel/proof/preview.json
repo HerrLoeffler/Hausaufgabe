@@ -1,0 +1,50 @@
+{
+  "H0144": {
+    "mean": 1.944,
+    "fraction_over_30": 0.0096
+  },
+  "H0190": {
+    "mean": 1.25,
+    "fraction_over_30": 0.0044
+  },
+  "H0338": {
+    "mean": 1.537,
+    "fraction_over_30": 0.0066
+  },
+  "H0511": {
+    "mean": 1.362,
+    "fraction_over_30": 0.0066
+  },
+  "H0533": {
+    "mean": 1.593,
+    "fraction_over_30": 0.0086
+  },
+  "H0555": {
+    "mean": 1.555,
+    "fraction_over_30": 0.0082
+  },
+  "H0916": {
+    "mean": 1.158,
+    "fraction_over_30": 0.0041
+  },
+  "H0937": {
+    "mean": 1.182,
+    "fraction_over_30": 0.0047
+  },
+  "H0949": {
+    "mean": 1.183,
+    "fraction_over_30": 0.0044
+  },
+  "H0960": {
+    "mean": 1.107,
+    "fraction_over_30": 0.0042
+  },
+  "H1170": {
+    "mean": 1.578,
+    "fraction_over_30": 0.0062
+  },
+  "H1200": {
+    "mean": 1.494,
+    "fraction_over_30": 0.0054
+  }
+}

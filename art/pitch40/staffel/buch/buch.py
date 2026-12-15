@@ -198,7 +198,7 @@ def small_panel(i,x,y,w):
   L(x+176,y+36,x+176,y+136,mute);L(x+176,y+136,x+276,y+136,mute)
   for j,(v,cl,dy,dx) in enumerate([('A (2|4)',blue,4,2),('B (5|1)','#A34B0C',1,5)]):
    t(x+40,y+98+24*j,v,16,'B',cl);dot(x+176+dx*20,y+136-dy*20,6,cl)
-refs=[145,297,339,488,690,821,1045,1182]
+refs=[149,291,441,534,690,821,1045,1182]
 preview='--preview' in sys.argv
 if preview:refs=[154,291,441,535,698,819,1045,1170]
 allrefs=[145,189,297,339,488,534,690,821,898,939,1095,1182]
@@ -225,7 +225,7 @@ for j,n in enumerate(cast):
  x=[169,440,708,944][j];actor(n,x,625,[239,230,252,254][j]);t(x,670,n.title(),20,'B',WH,.5);t(x,693,roles[j],15.5,'A',slate,.5)
 L(49,726,1070,726,'#37557A');mono(49,759,'40 SEKUNDEN    /    1.200 BILDER',mint,13);mono(1071,759,'4K UHD    /    30 fps',sky,13,1);go('toc',0,0,W,H)
 new('Inhalt','toc','LESEWEG','Ein Test, vier Übergaben','Kapitel anklicken')
-paragraph(45,155,1000,212,'Coco stellt das Team vor. Remy entwirft den Test, Emmi macht aus einer Division eine Aufgabe fürs Klassenfest. Die Klasse löst sie. Wilma schlägt Punkte vor. Wer unterrichtet, entscheidet.',20)
+paragraph(45,155,1000,212,'Coco stellt das Team vor. Remy entwirft den Test, Emmi macht aus einer Division eine Aufgabe fürs Klassenfest. Die Klasse beantwortet sie. Wilma schlägt Punkte vor. Wer unterrichtet, entscheidet.',20)
 contents=[('dialog','03','Sprechprobe','Acht kurze Einsätze und eine lange Spielpause'),('bewertung','04','Die Aufgabe','Warum sieben Tische nur einen Punkt bringen'),('griff','05','Doppelgriff','Viermal 45 Bilder für ein glaubwürdiges Gewicht'),('kurven','06','Griffwechsel','Kontaktpunkte, Druck und Gegenbewegung'),('sec0','07–14','Sekundenregie','Für jede Sekunde eine Spiel- und Kameraanweisung'),('coco','15–18','Die vier Figuren','Mimik, Gelenke und Requisiten für das 360°-Modell'),('studio','19','Bühne und Ton','Bodenkontakt, Licht, Lesbarkeit und Mischung'),('qa','20','Abnahme','Prüfungen vor dem nächsten Dreh')]
 for j,(key,page,title,desc) in enumerate(contents):
  y=230+48*j;L(45,y,1075,y);mono(45,y+30,page,blue,14);t(157,y+31,title,18,'B');t(446,y+31,desc,17,'A',mute);t(1066,y+30,'›',19,'B',blue,1);go(key,44,y+2,1031,46)
@@ -264,7 +264,7 @@ if '--frames' in sys.argv or preview:
  for j,fram in enumerate([188,338,535,938] if preview else [189,339,534,939]):
   x=45+j*261;c.drawImage(str(plate(fram)),x,H-468-246*9/16,246,246*9/16);mono(x,629,'BILD %04d'%fram,mute,11.5)
  t(45,672,'Erst stützen, dann loslassen.',20,'B')
- paragraph(45,701,1027,730,'Die linke Hand stützt das iPad seitlich auf halber Höhe. Beim Doppelgriff gibt das Handgelenk leicht nach. Erst wenn die Hand rechts das Gewicht übernommen hat, lösen sich die Finger links von der Rückseite.',16.5)
+ paragraph(45,701,1027,730,'Die linke Hand stützt das iPad seitlich im unteren Drittel. Beim Doppelgriff gibt das Handgelenk leicht nach. Erst wenn die Hand rechts das Gewicht übernommen hat, lösen sich die Finger links von der Rückseite.',16.5)
 else:
  for j,(title,desc) in enumerate([('Anbieten','Die linke Hand hält den seitlichen Rahmen. Die rechte kommt mit offenem Griff ins Bild.'),('Teilen','Beide Seiten tragen. Der Rahmen sinkt ein wenig, die Handballen geben nach.'),('Übernehmen','Rechts trägt allein. Links löst sich der Griff zuerst am Glas, dann unter dem Rand.')]):
   x=45+j*354;R(x,468,321,121,bg,9);app(x+86,483,150,90)

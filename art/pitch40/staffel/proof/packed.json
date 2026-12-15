@@ -1,0 +1,30 @@
+{
+  "scene": "GradeCrew \u2022 Ein iPad f\u00fcr die Crew \u2022 04.008",
+  "objects": 692,
+  "images": 71,
+  "unpacked": 0,
+  "sound": 7680044,
+  "fps": 30,
+  "range": [
+    1,
+    1200
+  ],
+  "size": [
+    3840,
+    2160
+  ],
+  "timecodes": [
+    1,
+    166,
+    211,
+    316,
+    361,
+    511,
+    556,
+    721,
+    841,
+    916,
+    961,
+    1126
+  ]
+}

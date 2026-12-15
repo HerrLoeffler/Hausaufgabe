@@ -1,0 +1,18 @@
+{
+  "GradeCrew-Regiepult-40s.html": {
+    "bytes": 22317722,
+    "sha256": "b827e9f1e36e2290737de0f13eea4f8f37823952a9ad53b6bff5af363c06d9c4"
+  },
+  "GradeCrew-Spielprobe-40s.mp4": {
+    "bytes": 90404024,
+    "sha256": "9d04a2ea72474de0754e1729689cca57166cecd46050b5478a1ef8fc8e9ef59b"
+  },
+  "GradeCrew-Regiebuch-40s.pdf": {
+    "bytes": 31289142,
+    "sha256": "aaeb1693489f78066de74902965aab723b4031cb8cbf713062bb86e12b8d1b2b"
+  },
+  "GradeCrew-Spielprobe-40s.blend": {
+    "bytes": 80405486,
+    "sha256": "1bc5f6f5145ce64fd1ff50e82ed85fa423281575ec7ceb02272f7fed5f68ee4b"
+  }
+}

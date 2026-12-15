@@ -510,7 +510,7 @@ function tick(){
  const b=sceneButtons[s],strip=b.parentElement;if(strip.scrollWidth>strip.clientWidth){const box=b.getBoundingClientRect(),outer=strip.getBoundingClientRect();if(box.left<outer.left||box.right>outer.right)strip.scrollLeft+=box.left-outer.left-(outer.width-box.width)/2}}
  if(exchanges.includes(s)){
  const d=f-cuts[s];
- const phase=d<18?'Anreichen':d<29?'Doppelgriff':'Übernahme';
+ const phase=d<17?'Anreichen':d<30?'Doppelgriff':'Übernahme';
  by('frameTitle').textContent=names[s]+' · '+phase;
 }
  by('time').textContent=clock(display);by('seek').value=f+1;by('seek').setAttribute('aria-valuetext',names[s]+' · Bild '+(f+1)+' · '+clock(f));

@@ -1,0 +1,112 @@
+{
+  "files": [
+    {
+      "name": "GradeCrew-Spielprobe-40s.mp4",
+      "bytes": 90404024,
+      "sha256": "9d04a2ea72474de0754e1729689cca57166cecd46050b5478a1ef8fc8e9ef59b",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "fps": 30,
+      "duration_s": 40.0,
+      "frames": 1200,
+      "format": "H.264 High 4:2:0 BT.709",
+      "audio": "AAC stereo 48 kHz",
+      "h264_sha256": "756ecf0af24b6bb4729469e5d56feb38e4a5c6f4f5f65f4a84456e7791352a41",
+      "faststart": true,
+      "samples_per_channel": 1920000,
+      "padding_samples": 0,
+      "sample_peak_dbfs": -3.0,
+      "rms_dbfs": -21.13,
+      "worst_frame_mean_luma_error": 0.55
+    },
+    {
+      "name": "Web.mp4",
+      "bytes": 16046095,
+      "sha256": "5f81a652076f3b59029d286a7d0421712c5454a39b75eeae83bbcbd792507a86",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": 40.0,
+      "frames": 1200,
+      "format": "H.264 High 4:2:0 BT.709",
+      "audio": "AAC stereo 48 kHz",
+      "h264_sha256": "a846bcbab708b14733d7b0980c8060c7c1fcc42c36450307c48cab65043acb15",
+      "faststart": true,
+      "samples_per_channel": 1920000,
+      "padding_samples": 0,
+      "sample_peak_dbfs": -2.94,
+      "rms_dbfs": -21.14,
+      "worst_frame_mean_luma_error": 0.79
+    }
+  ],
+  "sources": {
+    "mix": "7175e00c3226e464a29d0abb82f6d8466d8f731e9639b978e96451127abf2b0e",
+    "frames": "6617bfdf7d54fa043287efd239da4d8890fe10f7ee06000665d95dd45d065f3b"
+  },
+  "stills": [
+    {
+      "scene": 1,
+      "label": "Crew",
+      "frame": 145
+    },
+    {
+      "scene": 2,
+      "label": "Coco → Remy",
+      "frame": 189
+    },
+    {
+      "scene": 3,
+      "label": "Remy",
+      "frame": 297
+    },
+    {
+      "scene": 4,
+      "label": "Remy → Emmi",
+      "frame": 339
+    },
+    {
+      "scene": 5,
+      "label": "Emmi",
+      "frame": 488
+    },
+    {
+      "scene": 6,
+      "label": "Emmi → Klasse",
+      "frame": 534
+    },
+    {
+      "scene": 7,
+      "label": "Wortarten",
+      "frame": 690
+    },
+    {
+      "scene": 8,
+      "label": "Koordinaten",
+      "frame": 821
+    },
+    {
+      "scene": 9,
+      "label": "Freitext",
+      "frame": 898
+    },
+    {
+      "scene": 10,
+      "label": "Klasse → Wilma",
+      "frame": 939
+    },
+    {
+      "scene": 11,
+      "label": "Wilma",
+      "frame": 1095
+    },
+    {
+      "scene": 12,
+      "label": "GradeCrew",
+      "frame": 1182
+    }
+  ]
+}

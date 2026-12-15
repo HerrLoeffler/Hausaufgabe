@@ -59,6 +59,12 @@ function start(data){
   assert.equal(media.playbackRate,.5);
   assert.equal(+get('frameNo').value,starts[index]);
   assert.match(get('frameTitle').textContent,/Anreichen/);
+  for (let j=0;j<45;j++){
+    media.currentTime=(starts[index]-1+j)/30;media.dispatchEvent(new w.Event('timeupdate'));
+    assert.equal(+get('frameNo').value,starts[index]+j);
+    assert.ok(get('frameTitle').textContent.endsWith(j<17?'Anreichen':j<30?'Doppelgriff':'Übernahme'));
+    pass+=2;
+  }
   media.currentTime=(starts[index]+21)/30;media.dispatchEvent(new w.Event('timeupdate'));assert.match(get('frameTitle').textContent,/Doppelgriff/);
   media.currentTime=(starts[index]+39)/30;media.dispatchEvent(new w.Event('timeupdate'));assert.match(get('frameTitle').textContent,/Übernahme/);
   media.currentTime=(starts[index+1]-1)/30;media.dispatchEvent(new w.Event('timeupdate'));
