@@ -19,3 +19,27 @@ Der Aufruf im dritten Schritt startet den Renderlauf asynchron. Bis zum Ende des
 ## Bei Unterbrechung
 
 Zuerst in Blender und im Bildordner nachsehen, ob der Lauf weiterarbeitet. Im Fehlerfall `issue.txt`, `light-issue.txt` oder `film-issue.txt` prüfen. Bei einem abgebrochenen Renderlauf die bereits erzeugte Szene `GradeCrew-Reise.blend` in Blender öffnen, **GC Glasshouse** auswählen, den Ausgabepfad prüfen und mit deaktiviertem Überschreiben die Animation weiter rendern. Unvollständige JPEGs vor dem Fortsetzen separat sichern und aus dem Ausgabeordner nehmen. Die Aufbau- und Animationsskripte jeweils nur einmal in einer frischen Szene ausführen. Ein zweiter Aufruf verändert Geometrie oder Schlüsselbilder erneut.
+
+## Aus den Bildern eine MP4 mit Musik erstellen
+
+Voraussetzungen sind macOS mit Apple Clang, Python 3, PyAV für H.264 und AAC sowie NumPy. Die verwendete Umgebung enthielt PyAV 16.1.0 und NumPy 2.5.4. Das übergeordnete Verzeichnis mit `audio/` und `docs/` gehört zum Projekt. Die folgenden Schritte starten im Ordner `art/gc-palace-4k/blender/` nach Abschluss der 480 Bilddateien. Einen frischen Ausgabeordner verwenden und bereits produzierte Dateien getrennt aufbewahren. Der Audiomischer verlangt einen freien Zieldateinamen.
+
+```sh
+python3 ../audio/score.py
+bash export.sh
+```
+
+`export.sh` verwendet standardmäßig `python3`. Bei Bedarf den Interpreter über die Umgebungsvariable `PYTHON` auswählen. Der Ablauf besteht aus drei Schritten.
+
+1. `grade.cpp` wird als dynamische Bibliothek kompiliert. `finish.py` dekodiert die JPEGs in voller Auflösung und berechnet warme Lichter und eine leichte Abdunklung der Ränder. `film-silent.mp4` wird mit 24 Bildern pro Sekunde und H.264 geschrieben.
+2. `../audio/mux.py` ergänzt das Originalstück „Glass & Ink“ als AAC-Stereospur mit 48 kHz. Es vergleicht die komprimierten Videopakete vor und nach der Zusammenführung.
+3. `../docs/verify.py` dekodiert die fertige `GradeCrew-Reise-4K.mp4` vollständig und prüft die Zeitstempel aller 480 Bilder, die Auflösung und beide Spuren auf exakt 20 Sekunden. Die Prüfsumme bezieht sich auf den konkreten Export. Andere Softwareversionen können bei gleichem Inhalt andere Dateien erzeugen.
+
+## Optionale Prüfung der Metal-Verfügbarkeit im Terminal
+
+```sh
+clang -fobjc-arc -framework Metal -framework CoreGraphics -framework Foundation -framework AppKit metalcheck.m -o metalcheck-gui
+./metalcheck-gui
+```
+
+Der kleine Test ermittelt die Metal-Geräte des aufrufenden Prozesses. Beim dokumentierten Export sah dieser Test kein Gerät. Blender im geöffneten App-Fenster meldete über `gpu.platform` gleichzeitig Metal. Der Test ist für die Produktion des Films optional.
