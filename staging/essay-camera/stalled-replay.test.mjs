@@ -180,10 +180,14 @@ test('a late faint word on an initially covered white region needs confirmation'
   for(const x of [4,8,-4,-8])assert.ok(page.merge(...shot(x,0,0,{pencil:true})));
   t.diagnostic(JSON.stringify({progress:page.progress,reason:page.targetReason,pending:page.pendingText}));
   assert.ok(page.target&&page.pendingText>0);
+  assert.equal(page.complete,false);
+  assert.ok(page.mask.includes(0),'pending word should be orange');
   for(const x of [4,8,-4,-8])assert.ok(page.merge(...shot(x,0,0,{pencil:'sharp'})));
   const pixels=await result(page,photo);
   let min=255;
   for(let y=1360;y<1398;y++)for(let x=1105;x<1220;x++)min=Math.min(min,pixels[x+y*W]);
   t.diagnostic(JSON.stringify({progress:page.progress,reason:page.targetReason,pending:page.pendingText,min}));
   assert.ok(page.progress===N&&page.pendingText===0&&min<180);
+  assert.equal(page.complete,true);
+  assert.ok(page.mask.every(Boolean));
 });

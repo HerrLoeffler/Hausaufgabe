@@ -87,7 +87,7 @@ function element(tag,text){
 }
 
 import {gray,quality} from './page-mosaic.mjs';
-import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261215-5';
+import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261215-6';
 
 function cacheDetails(source,im,cache,now){
   if(cache.length&&now-cache.at(-1).now<160)return;
@@ -140,7 +140,7 @@ function showTarget(ctx,H,target,w,h){
   ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.restore();
 }
 export function guideScan(mosaic,H,w,h,fast){
-  if(mosaic.progress===N)return 'Alles grün. Tippe auf „Fertig“.';
+  if(mosaic.complete)return 'Alles grün. Tippe auf „Fertig“.';
   if(fast)return 'Halt kurz still. Ich warte auf ein scharfes Bild.';
   const target=mosaic.progress&&mosaic.target;
   if(target){
@@ -156,6 +156,8 @@ export function guideScan(mosaic,H,w,h,fast){
     case 'light':return 'Such einen Platz ohne Schatten und Glanz.';
     case 'focus':return target?(mosaic.targetDensity<1.12?
       'Geh langsam näher an den Kreis.':'Halt die Kamera ruhig und gerade.'):'Halte kurz still.';
+    case 'seam':return 'Geh etwas zurück. Zeig auch die Schrift neben dem Kreis.';
+    case 'overview':return 'Zeig das ganze Blatt und halte still.';
     case 'paper':return 'Bleib kurz so. Ich prüfe den Rand.';
     case 'context':return 'Zeig den Kreis und ein paar Wörter.';
     case 'align':return target?'Halte den Kreis und etwas Schrift im Bild.':'Zeig das ganze Blatt.';
@@ -197,7 +199,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     overlay.style.cssText=layer+';z-index:4;opacity:1;visibility:visible';
     overlay.setAttribute('aria-hidden','true');
     bar.max=N;bar.value=0;bar.style.cssText='width:100%;height:9px;display:block;accent-color:#58e6b1';
-    bar.setAttribute('aria-label','Scharf erfasste Bereiche');
+    bar.setAttribute('aria-label','Gespeicherte Fläche');
     actions.style.cssText='display:flex;flex-wrap:wrap;justify-content:center;gap:8px';
     note.style.cssText='display:block;color:#ccdeea;font:14px/1.35 system-ui;margin-top:8px';
     const live=element('div');
@@ -206,7 +208,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     live.dataset.scanStats='';
     const info=element('details'),resolution=element('div');
     info.style.cssText='font:13px system-ui;color:#b9cfdf;margin:10px auto 0';
-    info.append(element('summary','Kamera-Info · Scan 5'),live,resolution);
+    info.append(element('summary','Kamera-Info · Scan 6'),live,resolution);
     top.append(title,count);dialog.append(top,frame,bar,guide,actions,note,info);
     const ctx=probe.getContext('2d',{willReadFrequently:true});
     let stream,timer,done=false,anchor,track,watch,serial=0,mosaic;
@@ -288,7 +290,8 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         };
         if(complete)return offerSave();
         const missing=mosaic.pendingText>0;
-        hint.textContent=missing&&mosaic.targetReason==='focus'?'Ein Teil der Schrift ist noch unscharf.':'Es fehlt noch ein Stück.';
+        hint.textContent=mosaic.targetReason==='seam'?'Die Schrift passt hier noch nicht zusammen.':
+          missing&&mosaic.targetReason==='focus'?'Ein Teil der Schrift ist noch unscharf.':'Es fehlt noch ein Stück.';
         note.textContent=mosaic.target?'Zeig mir '+place(mosaic.target)+' mit etwas Schrift.':'Halte die Kamera kurz still.';
         actions.replaceChildren(resume);
         // Keep a partial preview local. Do not offer the first few
@@ -337,7 +340,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         const restart=control('Neu starten',()=>start());
         let canFinish=false;
 
-        const finishScan=control('Ansehen',()=>review(mosaic.progress===N));
+        const finishScan=control('Ansehen',()=>review(mosaic.complete));
         // At most one callback generation may advance the pipeline. Safari
         // may repeat mediaTime for a live MediaStream, while presentedFrames
         // continues to identify genuinely new camera frames.
@@ -465,9 +468,13 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 tiny.putImageData(mini,0,0);map.hidden=!mosaic.progress;
                 bar.value=mosaic.progress;
                 const percent=Math.floor(100*mosaic.progress/N);
-                count.textContent=H?(mosaic.progress?(percent||'< 1')+' % gescannt':'Blatt gefunden'):'Blatt gesucht';
-                if(mosaic.progress===N&&finishScan.textContent!=='Fertig'){
-                  finishScan.textContent='Fertig';finishScan.style.background='#65ecd0';
+                count.textContent=H?(mosaic.progress===N&&!mosaic.complete?'Schrift prüfen':
+                  mosaic.progress?(percent||'< 1')+' % gescannt':'Blatt gefunden'):'Blatt gesucht';
+                const button=mosaic.complete?'Fertig':'Ansehen';
+                if(finishScan.textContent!==button){
+                  finishScan.textContent=button;
+                  finishScan.style.background=mosaic.complete?'#65ecd0':'#eef5fc';
+                  hintAt=0;
                 }
                 if(!canFinish&&mosaic.frames>=3&&mosaic.progress>0&&!details.length){
                   canFinish=true;actions.replaceChildren(finishScan,restart,exit);
@@ -481,13 +488,13 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                   misses=0;
                   text=guideScan(mosaic,H,width,height,fast);
                   note.textContent=changesAt&&now-changesAt<900?changed:
-                    mosaic.progress===N?'Ich scanne weiter, bis du fertig bist.':
+                    mosaic.complete?'Ich scanne weiter, bis du fertig bist.':
                     mosaic.progress?'Ich prüfe auch die Stellen neben dem Kreis.':'Ich prüfe die Schrift.';
                 }
               }
               if(pose){
                 shown.putImageData(pixels,0,0);
-                outline(shown,pose,mosaic.progress===N);
+                outline(shown,pose,mosaic.complete);
                 if(mosaic.progress&&mosaic.target&&!fast)showTarget(shown,pose,mosaic.target,width,height);
                 shot.style.visibility='visible';
               }else{
@@ -508,7 +515,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 live.textContent='LIVE · '+examined+' geprüft · '+(mosaic?.registered||0)+' zugeordnet · '+(mosaic?.improvements||0)+' verbessert';
                 lastStats=now;
               }
-              if(hint.textContent!==text&&(!hintAt||now-hintAt>570||(pose&&mosaic?.progress===N))){
+              if(hint.textContent!==text&&(!hintAt||now-hintAt>570||(pose&&mosaic?.complete))){
                 hint.textContent=text;hintAt=now;
               }
             }

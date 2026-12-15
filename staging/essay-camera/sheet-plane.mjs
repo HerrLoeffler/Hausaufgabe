@@ -745,7 +745,7 @@ function matchSoftPrint(a,b,{x,y,w,h}){
 // same frame. Keep the two signed gradient components: a horizontal rule
 // constrains height but must not force a sideways jump in the word.
 function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy){
-  const seams=[];
+  const seams=[],edges=[];
   function side(start,along,inside,len){
     const pts=[];
     let energy=0,edge=0;
@@ -761,6 +761,27 @@ function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy){
         energy+=e;pts.push(k,u,v);
       }
     }
+    // Check the actual cut separately from its surroundings. A single
+    // misplaced downstroke can hide in an otherwise excellent long edge.
+    // Compare both views at the same paper coordinate, allowing one
+    // pixel along the cut for sampling. Estimate background locally in
+    // each exposure so a shadow does not look like a black pen stroke.
+    edges.push(offset=>{
+      for(let i=1;i<len-1;i++){
+        const k=start+i*along;
+        if(k%W<12||k%W>=W-12||k<12*W||k>=(D-12)*W)continue;
+        if(!confirmed[Math.floor(k/W/pitch)*NX+Math.floor(k%W/pitch)])continue;
+        const q=k+offset;
+        if(!alpha[4*q+3])return false;
+        if(a[k]>199&&b[q]>199)continue;
+        const paperA=Math.max(a[k-4*along],a[k+4*along],a[k-4*inside],a[k]);
+        const paperB=Math.max(b[q-4*along],b[q+4*along],b[q-4*inside],b[q]);
+        const inkA=paperA-a[k],inkB=paperB-b[q];
+        if(inkA>68&&paperB-Math.min(b[q-along],b[q],b[q+along])<inkA*.30||
+           inkB>68&&paperA-Math.min(a[k-along],a[k],a[k+along])<inkB*.30)return false;
+      }
+      return true;
+    });
     if(edge<2400||pts.length<15)return;
     const similarity=(u,v)=>{
       let cross=0,power=0;
@@ -780,7 +801,8 @@ function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy){
   if(x+w<W)side(y*W+x+w,W,-1,h);
   if(y)side((y-1)*W+x,1,W,w);
   if(y+h<D)side((y+h)*W+x,1,-W,w);
-  if(!seams.length)return [dx,dy];
+  const intact=(u,v)=>edges.every(check=>check(u+W*v));
+  if(!seams.length)return intact(dx,dy)?[dx,dy]:null;
   // All crossing sides must agree. Leave the old pixels intact on a
   // conflict and request a new view rather than averaging pen strokes.
   function score(u,v){
@@ -793,12 +815,12 @@ function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy){
     return .5*(low+sum/seams.length)-.001*((u-dx)**2+(v-dy)**2);
   }
   let best=score(dx,dy),shift=best>=0?[dx,dy]:null;
-  if(best>.95)return shift;
+  if(best>.95)return intact(dx,dy)?shift:null;
   for(let v=-9;v<=9;v++)for(let u=-9;u<=9;u++){
     const q=score(u,v);
     if(q>best){best=q;shift=[u,v];}
   }
-  return shift;
+  return shift&&intact(...shift)?shift:null;
 }
 
 // A plain strip of a ruled sheet can be high contrast and still have
@@ -897,8 +919,8 @@ export function createPage(photo,ref,H0){
   let previous,repairs=0,sequence=0;
   function chooseTarget(){
     const rank=b=>(b.seen?4:0)+(b.ink?1:0)+(b.strong?1:0);
-    if(target?.done)target=null;
-    for(const b of blocks)if(!b.done&&(!target||rank(b)>rank(target)))target=b;
+    if(target?.done&&!target.late)target=null;
+    for(const b of blocks)if((!b.done||b.late)&&(!target||rank(b)>rank(target)))target=b;
   }
   function interrupt(){
     previous=null;
@@ -988,9 +1010,19 @@ export function createPage(photo,ref,H0){
       // Preserve the evidence that a sharply focused stroke existed.
       // One passing crease or unregistered frame cannot erase the page.
       if(evidence){
+        // Keep a veto after a two-axis stroke, even if a later view loses contrast.
+        if(q.axes>=q.features*.08||q.focused)b.shaped=true;
         if(!b.ink&&!b.done){b.run=0;b.earlyRun=0;b.ink=true;}
         if(!fail){sharp++;if(!archived)b.strong=true;}
       }
+      // The previous green paper stays in storage. Two registered sightings
+      // of the same low-contrast word suspend completion until it is clear.
+      if(emerging&&!archived&&previous&&fail==='focus'&&
+          q.features>=26&&q.axes>=Math.max(7,q.features*.08)){
+        if(b.softSeq===sequence&&strokeOffset(previous.values,current.values,b,.82))b.late=true;
+        b.softSeq=sequence+1;
+      }
+      if(b.late&&!ink){if(!archived)b.issue=fail||'align';continue;}
       if(fail){
         if(!b.done)problems[fail]++;
         if(!archived)b.issue=fail;
@@ -1028,6 +1060,10 @@ export function createPage(photo,ref,H0){
     };
     if(first)copy({x:0,y:0,w:W,h:D},0,0);
     const promote=whole&&blocks.every(b=>b.done||b[run]>0);
+    // Do not lock in a disconnected island of writing beyond a rejected
+    // join. It could pin the other side to a different displacement and
+    // make a subsequent good image impossible to insert.
+    const conflicts=[];
     for(const {b,ink,score,detail,recheck,emerging} of candidates){
       const {x,y,w,h}=b;
       const repeat=ink&&!archived&&previous&&b.lastSharp===sequence;
@@ -1040,7 +1076,13 @@ export function createPage(photo,ref,H0){
         // No contrast means no independent focus estimate. Three clean
         // views with sharp text nearby can disprove a transient dark edge.
         const nearby=candidates.some(c=>c.ink&&Math.abs(c.b.x-x)<W*.31&&Math.abs(c.b.y-y)<D*.24);
-        if(!nearby){b.blank=0;b.issue='context';continue;}
+        // A sparse page may have no writing anywhere near a margin.
+        // Require a sharp full view and at most one-axis evidence in the past.
+        const margin=(x===0||x+w===W||y===0||y+h===D);
+        const full=margin&&!b.shaped&&edges.H&&sharp>=3&&candidates.length===blocks.length;
+        if(b.shaped||(!nearby&&!full)){
+          b.blank=0;b.issue=b.shaped?'align':margin?'overview':'context';continue;
+        }
         b.blank=(b.blank||0)+1;
         if(b.blank<3){b.issue='paper';continue;}
         b[run]=1;
@@ -1080,8 +1122,11 @@ export function createPage(photo,ref,H0){
       // Only consecutive qualifying observations permit a new green region.
       if(!b.done&&++b[run]<2){problems.steady++;continue;}
       if(!whole&&!first){
-        const joined=joinOffset(composite,current.values,raw.data,mask,b,dx,dy);
+        const blocked=ink&&conflicts.some(c=>
+          c.y===y&&c.x+c.w===x||c.y+c.h===y&&x<c.x+c.w&&c.x<x+w);
+        const joined=!blocked&&joinOffset(composite,current.values,raw.data,mask,b,dx,dy);
         if(!joined){
+          if(!b.done&&ink)conflicts.push(b);
           if(!b.done)problems.seam++;
           if(!archived)b.issue='seam';
           continue;
@@ -1094,7 +1139,7 @@ export function createPage(photo,ref,H0){
         }
       }
       if(!archived&&b.done&&ink&&(emerging||detail>b.detail+.014))repairs++;
-      b.done=true;b.ink=ink;b.best=score;b.detail=detail;
+      b.done=true;b.late=false;b.ink=ink;b.best=score;b.detail=detail;
       if(!first){copy(b,dx,dy);if(ink)upgraded=true;}
     }
     if(promote&&upgraded){
@@ -1105,9 +1150,10 @@ export function createPage(photo,ref,H0){
     count=0;
     let writing=0,saved=0;
     for(const b of blocks){
+      if(b.late)writing++;
       if(b.ink){writing++;if(b.done)saved++;}
       for(let j=b.y/pitch;j<(b.y+b.h)/pitch;j++)
-        mask.fill(+b.done,j*NX+b.x/pitch,j*NX+(b.x+b.w)/pitch);
+        mask.fill(+(b.done&&!b.late),j*NX+b.x/pitch,j*NX+(b.x+b.w)/pitch);
       if(b.done)count+=b.w*b.h/(pitch*pitch);
     }
     // Show exact area of the same accepted regions as the overlay.
@@ -1125,6 +1171,7 @@ export function createPage(photo,ref,H0){
   }
   return {merge,mask,owner,get measured(){return measured;},get registered(){return registered;},
     get improvements(){return improvements;},get frames(){return frames;},get count(){return count;},
+    get complete(){return progress===N&&!pendingText;},
     get progress(){return progress;},get reason(){return reason;},
     get targetReason(){return target?.issue||reason;},get targetDensity(){return target?.density;},
     get repairs(){return repairs;},

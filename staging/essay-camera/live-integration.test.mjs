@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {gray,quality} from './build-green/scan/page-mosaic.mjs';
 import {mountScan} from './build-green/scan/scan-ui.mjs';
-import {guideScan} from './build-green/scan/essay-camera.mjs?v=20261215-5';
+import {guideScan} from './build-green/scan/essay-camera.mjs?v=20261215-6';
 
 test('a cropped sheet does not trigger contradictory distance advice at 99%',()=>{
  const m={progress:15540,target:[.93,.77],reason:'focus',targetReason:'paper'};
@@ -14,6 +14,10 @@ test('a cropped sheet does not trigger contradictory distance advice at 99%',()=
  assert.match(guide(),/ruhig/);
  m.targetDensity=.91;
  assert.match(guide(),/näher/);
+ m.targetReason='seam';assert.match(guide(),/Schrift neben dem Kreis/);
+ m.targetReason='overview';assert.match(guide(),/ganze Blatt/);
+ m.progress=15645;m.complete=false;m.pendingText=1;m.targetReason='focus';
+ assert.doesNotMatch(guide(),/Fertig/);
  m.targetReason='light';
  assert.match(guide(),/Glanz/);
  m.target=[.1,.1];assert.match(guide(),/oben links/);
@@ -270,7 +274,7 @@ test('late strokes improve incomplete preview after resume without losing the fi
   await f.click('Ich kann alles lesen');
   assert.ok(f.btn('Speichern und lesen lassen'));
   assert.deepEqual(f.calls,['list']);
-  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 5'));
+  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 6'));
   assert.ok(f.btn('Weiter scannen'));
   const count=document.querySelector('progress').value;
   assert.ok(count>0&&count<15645);
