@@ -1,0 +1,102 @@
+{
+  "files": [
+    {
+      "name": "GradeCrew-Pitch-40s-4K.mp4",
+      "bytes": 84714620,
+      "sha256": "121e2ed0af9301b1a366a2512e5eb05006105d744332c9dd9f4aec386e957ef6",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "fps": 30,
+      "duration_s": 40.0,
+      "frames": 1200,
+      "format": "H.264 High 4:2:0 BT.709",
+      "audio": "AAC stereo 48 kHz",
+      "samples_per_channel": 1920000,
+      "padding_samples": 0,
+      "sample_peak_dbfs": -2.33,
+      "rms_dbfs": -16.85
+    },
+    {
+      "name": "GradeCrew-Web.mp4",
+      "bytes": 19727433,
+      "sha256": "567f295a751d2803b52494530678fffb1a4ee6c9abdc162161418c2085f81abd",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": 40.0,
+      "frames": 1200,
+      "format": "H.264 High 4:2:0 BT.709",
+      "audio": "AAC stereo 48 kHz",
+      "samples_per_channel": 1920000,
+      "padding_samples": 0,
+      "sample_peak_dbfs": -3.08,
+      "rms_dbfs": -16.92
+    }
+  ],
+  "stills": [
+    {
+      "scene": 1,
+      "label": "Schulglocke",
+      "frame": 61
+    },
+    {
+      "scene": 2,
+      "label": "Anmeldung",
+      "frame": 148
+    },
+    {
+      "scene": 3,
+      "label": "Remy",
+      "frame": 270
+    },
+    {
+      "scene": 4,
+      "label": "Aufgaben",
+      "frame": 346
+    },
+    {
+      "scene": 5,
+      "label": "Emmi",
+      "frame": 531
+    },
+    {
+      "scene": 6,
+      "label": "Klassenraum",
+      "frame": 609
+    },
+    {
+      "scene": 7,
+      "label": "Secure",
+      "frame": 661
+    },
+    {
+      "scene": 8,
+      "label": "Verben",
+      "frame": 768
+    },
+    {
+      "scene": 9,
+      "label": "Koordinaten",
+      "frame": 856
+    },
+    {
+      "scene": 10,
+      "label": "Rabatt",
+      "frame": 936
+    },
+    {
+      "scene": 11,
+      "label": "Wilma",
+      "frame": 1069
+    },
+    {
+      "scene": 12,
+      "label": "GradeCrew",
+      "frame": 1173
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "scene": "GradeCrew \u2022 Lerncheck V2.002",
+  "items": 380,
+  "textures": 48,
+  "missing": [],
+  "audio_bytes": 7680044,
+  "fps": 30,
+  "first": 1,
+  "last": 1200,
+  "timeline_markers": [
+    "Comic",
+    "Anmeldung",
+    "Remy",
+    "Aufgaben",
+    "Emmi",
+    "Klassenzimmer",
+    "Secure",
+    "Verben",
+    "Koordinaten",
+    "Rabatt",
+    "Wilma",
+    "GradeCrew"
+  ]
+}

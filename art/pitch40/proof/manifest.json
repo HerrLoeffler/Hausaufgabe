@@ -1,0 +1,40 @@
+{
+  "sourceCut": "d81a3756471d",
+  "cut": "7e3d54e652c1",
+  "packed_images_MAE_8bit": {
+    "1069": 1.587,
+    "1169": 1.315,
+    "346": 1.503,
+    "55": 3.678,
+    "749": 1.47,
+    "855": 1.525
+  },
+  "hdMatchesHtml": true,
+  "files": [
+    {
+      "name": "GradeCrew-Studio-V2.html",
+      "size": 29870750,
+      "sha256": "7cf96af8e0069125931dbac826db2473391b08c4fce34d2f12c609b4d26ef89c"
+    },
+    {
+      "name": "GradeCrew-Pitch-V2.blend",
+      "size": 24008634,
+      "sha256": "72deedee0fd6aa73b3d1151be1e77ab3959cc5d51c5bd9a5988f2307e596ceb4"
+    },
+    {
+      "name": "GradeCrew-Web.mp4",
+      "size": 19721235,
+      "sha256": "7e3d54e652c1c4b0f03104af6e0009f9f6a127c6bafccbfc07be352c3d3570c5"
+    },
+    {
+      "name": "GradeCrew-Pitch-40s-4K.mp4",
+      "size": 84709962,
+      "sha256": "b1e863bb03607dd3f80ed1057d249e77b6ce215a4124909885958b889ccac034"
+    },
+    {
+      "name": "GradeCrew-Pitch-Musik-40s-4K.mp4",
+      "size": 84714620,
+      "sha256": "121e2ed0af9301b1a366a2512e5eb05006105d744332c9dd9f4aec386e957ef6"
+    }
+  ]
+}
