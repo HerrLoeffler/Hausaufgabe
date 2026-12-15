@@ -665,13 +665,22 @@ export function createPage(photo,ref,H0){
   const ctx=photo.getContext('2d'),out=ctx.createImageData(W,D),raw=ctx.createImageData(W,D);
   const owner=new Uint32Array(N),mask=new Uint8Array(N);
   let frames=0,base,blocks,count=0,progress=0,improvements=0,reason='steady';
-  let measured=0,registered=0;
+  let measured=0,registered=0,target=null;
+  function chooseTarget(){
+    // Prioritise actual writing, then the remaining paper. Stay on
+    // the same area until the user has recorded it.
+    if(target&&!target.done&&target.ink)return;
+    target=blocks.find(b=>b.ink&&!b.done)||blocks.find(b=>!b.done);
+  }
   function merge(im,edges,shot,archived=false,trackOnly=false){
     const H=frames?locate(im,edges,archived):H0;
     if(!archived)measured++;
     const run=archived?'earlyRun':'run';
     if(!H){
-      if(blocks)for(const b of blocks)b[run]=0;
+      if(blocks)for(const b of blocks){
+        b[run]=0;
+        if(!archived)b.suspect=false;
+      }
       return;
     }
     if(!archived)registered++;
@@ -681,9 +690,10 @@ export function createPage(photo,ref,H0){
     const current=gray(raw);
     frames++;
     if(!base){base=current;blocks=regions(current);}
-    let white=0,samples=0;
+    let white=0,samples=0,warm=0;
     for(let i=0;i<current.values.length;i+=257)if(raw.data[4*i+3]){
       samples++;if(current.values[i]>=253)white++;
+      if(raw.data[i*4]-raw.data[i*4+2]>50)warm++;
     }
     const whitePaper=white>samples*.53,problems={covered:0,distance:0,light:0,focus:0,align:0,steady:0};
     const candidates=[];
@@ -696,7 +706,7 @@ export function createPage(photo,ref,H0){
       const density=sampling(H,shot.width/im.width,shot.height/im.height,b);
       const ink=!q.flat&&q.features>=12&&hasStroke(current.values,b.rect);
       let fail;
-      if(obstructed(raw.data,b.rect))fail='covered';
+      if(warm<samples*.35&&obstructed(raw.data,b.rect))fail='covered';
       else if(q.light<123||q.shaded||(!whitePaper&&(q.glare||q.clipped>.9)))fail='light';
       else if(density<.71)fail='distance';
       else if(ink&&(!q.focused||q.detail<.61||q.score<.70))fail='focus';
@@ -715,8 +725,11 @@ export function createPage(photo,ref,H0){
         if(!fail)sharp++;
       }
       if(fail){if(!b.done)problems[fail]++;b[run]=0;continue;}
-      const score=ink?q.detail+.09*Math.log2(density):.05;
-      candidates.push({b,ink,score});
+      // Score real detail after warping. A close shot may win even on
+      // already green text, but zoom alone may not rescue poor focus.
+      const score=ink?q.detail+.11*Math.log2(Math.min(2,density)):.05;
+      if(ink&&b.done&&q.detail<b.detail-.035)continue;
+      candidates.push({b,ink,score,detail:q.detail});
     }
     // A bad frame cannot confirm even blank regions merely by being bright.
     // Prefer a coherent full exposure when it improves the whole document.
@@ -732,14 +745,14 @@ export function createPage(photo,ref,H0){
     };
     if(frames===1)copy({x:0,y:0,w:W,h:D},0,0);
     const promote=whole&&blocks.every(b=>b.done||b[run]>0);
-    for(const {b,ink,score} of candidates){
+    for(const {b,ink,score,detail} of candidates){
       const {x,y,w,h}=b;
       if(!sharp){b[run]=0;continue;}
       if(whole&&!promote){
         if(!b.done){b[run]++;problems.steady++;}
         continue;
       }
-      if(!whole&&b.done&&score<b.best+.022)continue;
+      if(!whole&&b.done&&(score<b.best+.014||detail<b.detail-.02))continue;
       let dx=0,dy=0;
       if(!whole&&ink&&frames>1){
         const shift=strokeOffset(base.values,current.values,b);
@@ -751,7 +764,7 @@ export function createPage(photo,ref,H0){
       }
       // Only consecutive qualifying observations permit a new green region.
       if(!b.done&&++b[run]<2){problems.steady++;continue;}
-      b.done=true;b.best=score;
+      b.done=true;b.best=score;b.detail=detail;
       if(frames>1){copy(b,dx,dy);if(ink)upgraded=true;}
     }
     if(promote&&upgraded){
@@ -768,6 +781,8 @@ export function createPage(photo,ref,H0){
     }
     // Empty margins cannot hide unreadable lines in the progress bar.
     progress=writing?Math.min(count,Math.floor(N*saved/writing)):0;
+    chooseTarget();
+    if(!progress){mask.fill(0);count=0;}
     if(!archived){
       reason='ok';
       for(const k in problems)if(problems[k]>(problems[reason]||0))reason=k;
@@ -777,6 +792,7 @@ export function createPage(photo,ref,H0){
   return {merge,mask,owner,get measured(){return measured;},get registered(){return registered;},
     get improvements(){return improvements;},get frames(){return frames;},get count(){return count;},
     get progress(){return progress;},get reason(){return reason;},
+    get target(){return target&&[(target.x+target.w/2)/W,(target.y+target.h/2)/D];},
     get sources(){return new Set(owner).size;},release(){ctx.putImageData(out,0,0);}};
 }
 
@@ -789,11 +805,16 @@ export function paint(pixels,map,mask,H,edges,tintOnly=false){
     const p=i*4;
     m[p]=mask[i]?36:255;m[p+1]=mask[i]?225:145;m[p+2]=mask[i]?141:30;m[p+3]=255;
   }
-  if(tintOnly)data.fill(0);
-  if(!inv)return;
+  if(!inv){if(tintOnly)data.fill(0);return;}
+  let warm=0;
+  if(tintOnly)for(let i=0;i<data.length;i+=4*43)if(data[i]-data[i+2]>50)warm++;
   const [a,b,c,d,e,f,g,j,k]=inv;
   const [t,r,B,l]=edges.lines;
   for(let y=0,i=0;y<h;y++)for(let x=0;x<w;x++,i+=4){
+    if(tintOnly){
+      data[i+3]=0;
+      if(warm*43<w*h*.35&&data[i]-data[i+2]>50&&data[i]-data[i+1]>23)continue;
+    }
     const den=g*x+j*y+k,u=(a*x+b*y+c)/den,v=(d*x+e*y+f)/den;
     if(!(u>.004&&v>.003&&u<.996&&v<.997))continue;
     if((t&&y<t[0]*x+t[1]+1)||(B&&y>B[0]*x+B[1]-1)||
