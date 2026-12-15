@@ -67,6 +67,26 @@ for(const waitForFirstFrame of [false,true])test(
   }
 );
 
+for(const blocked of [true,false])test('copy without clipboard access offers a local selectable report '+blocked,async t=>{
+  const {dom,stops}=setup(),abort=new AbortController();
+  t.after(()=>{abort.abort();dom.window.close();});
+  if(blocked)Object.defineProperty(navigator,'clipboard',{value:{writeText:async()=>{throw Error('private-error');}}});
+  const result=scanPage({number:1,signal:abort.signal,practice:true});
+  await wait(()=>/LIVE/.test(document.body.textContent));
+  const info=document.querySelector('dialog details');
+  info.open=true;
+  const report=info.querySelector('textarea');
+  assert.ok(report.hidden);
+  info.querySelector('button').click();
+  await wait(()=>!report.hidden);
+  assert.ok(report.readOnly);
+  assert.match(report.value,/GradeCrew · Scan 8/);
+  assert.doesNotMatch(report.value,/private-error|https|gradecrew-staging/);
+  assert.equal(report.selectionEnd,report.value.length);
+  assert.equal(stops(),0);
+  abort.abort();assert.equal(await result,null);
+});
+
 for(const mode of ['continuous','blocked','automatic'])test('camera focus: '+mode,async t=>{
   const {dom,track}=setup(),abort=new AbortController();
   t.after(()=>{abort.abort();dom.window.close();});
