@@ -72,8 +72,10 @@ function check(G,p,seed,source,version=1,previous=[]){
   title:p.title,scene:p.scene,reason:p.reason||p.note||'',view:p.view||'',lens:p.lens||'Direkt',vote:null}
 }
 function rank(lab,m){
- const open=lab.cards.filter(c=>!c.vote&&eligible(c)&&last(m,c.plan)?.vote!=='reject');
- const number=c=>c.score.total+weight(m,c.plan);
+ const seen=new Set(m.rows.filter(r=>r.origin===lab.origin).map(r=>r.signature));
+ const open=lab.cards.filter(c=>!c.vote&&!seen.has(signature(c.plan))&&eligible(c)&&last(m,c.plan)?.vote!=='reject');
+ const number=c=>c.score.total+weight(m,c.plan)+(m.rows.some(r=>r.tactic===c.tactic&&r.vote==='accept'&&r.kind!==c.kind)&&
+    !m.rows.some(r=>r.tactic===c.tactic&&r.vote==='accept'&&r.kind===c.kind)?1:0);
  const list=open.sort((a,b)=>number(b)-number(a)||a.id.localeCompare(b.id));
  const picked=[];
  for(const test of [
@@ -96,6 +98,8 @@ function evidence(m,k){
  const after=m.revoked[k]?.after||0;
  const rows=m.rows.filter(r=>r.key===k&&r.seq>after&&r.vote==='accept'&&r.origin&&
    !m.rows.some(other=>other.seq>r.seq&&other.signature===r.signature&&other.vote==='reject'));
+ if(['origin','signature'].some(f=>distinct(rows.map(r=>r[f])).length<3)||
+    ['kind','field','lens'].some(f=>distinct(rows.map(r=>r[f])).length<2))return [];
  // Find a genuine independent triple even when many siblings share one origin.
  for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
   const a=rows[i],b=rows[j];if(a.origin===b.origin||a.signature===b.signature)continue;
@@ -108,8 +112,12 @@ function evidence(m,k){
  return []
 }
 const revision=(lab,m)=>id([lab.seed,lab.origin,lab.revision,m.revision]);
+function shortlist(lab,m){
+ const ids=new Set(lab.top);
+ return rank({...lab,cards:lab.cards.filter(c=>ids.has(c.id))},m)
+}
 function view(lab,m){
- const top=rank(lab,m),ready=new Map();
+ const top=shortlist(lab,m),ready=new Map();
  const cards=lab.cards.map(c=>{
   const {plan,previous,key,...row}=c;
   const rejected=last(m,plan)?.vote==='reject';
@@ -127,8 +135,9 @@ function view(lab,m){
 }
 function history(m){
  const n=vote=>m.rows.filter(r=>r.vote===vote).length;
- const recent=m.rows.slice(-4).reverse();
- return {accepted:n('accept'),refined:n('revise'),rejected:n('reject'),active:Object.keys(m.grants).length,
+ const recent=m.rows.slice(-4).reverse(),seen=distinct(m.rows.filter(r=>r.vote==='accept').map(r=>r.origin));
+ return {origins:seen.length,usage:{included:m.report?.retained||0,attempted:m.report?.count||0,positive:m.report?.good||0,negative:m.report?.bad||0},
+  accepted:n('accept'),refined:n('revise'),rejected:n('reject'),active:Object.keys(m.grants).length,
   next:recent[0]?.vote==='reject'?'Den verworfenen Aufbau meiden und eine andere Perspektive testen.':'Dasselbe Vorgehen in einem zweiten Fach und mit einem anderen Denkauftrag prüfen.',
   lessons:recent.map(r=>(r.vote==='reject'?'Meiden':r.vote==='revise'?'Überarbeiten':'Bestätigt')+' · '+r.field+' · '+r.lens+' · '+(r.lesson?.use||r.tactic))}
 }
@@ -138,7 +147,7 @@ function revoke(m,k,reason){
 }
 function decide(G,lab,m,d){
  if(d.revision!==revision(lab,m))throw Error('Der Stand hat sich geändert. Bitte neu laden.');
- const top=rank(lab,m),bulk=d.idea==='top';
+ const top=shortlist(lab,m),bulk=d.idea==='top';
  if(bulk&&d.vote!=='accept')throw Error('Nur geprüfte Vorschläge können zusammen bestätigt werden.');
  const cards=bulk?top.map(k=>lab.cards.find(c=>c.id===k)):[lab.cards.find(c=>c.id===d.idea)];
  if(!cards.length||!cards.every(Boolean))throw Error('Vorschlag nicht verfügbar.');
@@ -163,12 +172,12 @@ function decide(G,lab,m,d){
    const best=available.slice(0,8).map((q,i)=>check(G,q,[lab.seed,c.id,i],'Überarbeitung',c.version+1,prev))
     .sort((a,b)=>Number(eligible(b))-Number(eligible(a))||b.score.total-a.score.total||weight(m,b.plan)-weight(m,a.plan))[0];
    if(!best)throw Error('Keine weitere eigenständige Fassung möglich.');
-   lab.cards[lab.cards.indexOf(c)]=best
+   lab.cards[lab.cards.indexOf(c)]=best;lab.top=lab.top.map(k=>k===c.id?best.id:k)
   }else c.vote=d.vote;
   const lesson=c.transfer?{use:c.transfer.method,limit:c.transfer.limit,transfer:c.transfer.to}:null;
   m.rows.push({seq:++m.serial,id:c.id,signature:sig,key:k,vote:d.vote,origin:lab.origin,kind:c.kind,field:c.field,lens:c.lens,tactic:c.tactic,lesson});
   if(d.vote==='reject'&&g?.signatures.includes(sig))revoke(m,k,'Bestätigtes Muster verworfen')
  }
- m.rows=m.rows.slice(-360);m.revision++;lab.revision++;lab.top=rank(lab,m)
+ m.rows=m.rows.slice(-360);m.revision++;lab.revision++
 }
 module.exports={start,blank,eligible,view,history,decide,morning,signature,evidence,rank};

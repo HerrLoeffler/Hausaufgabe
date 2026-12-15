@@ -86,9 +86,9 @@ function service(src,original){
  const updated=rounds(original);
  src=once(src,original,updated);
  // Extend only the existing round dispatch, never the paid allow-list.
- const action=/(['"])roundState\1\s*,\s*(['"])roundStart\2\s*,\s*(['"])roundRecover\3/g;
+ const action=/(['"])(?:roundState|roundStart|roundRecover)\1\s*,\s*(['"])(?:roundState|roundStart|roundRecover)\2\s*,\s*(['"])(?:roundState|roundStart|roundRecover)\3/g;
  const found=src.match(action);
- if(!found?.length)throw Error('Admin-Router prüfen.');
+ if(!found?.length||!found.every(entry=>['roundState','roundStart','roundRecover'].every(key=>entry.includes(key))))throw Error('Admin-Router prüfen.');
  src=src.replace(action,m=>m+",'roundCheck','roundVote','roundMorning'");
  return once(src,"'./studio-core.cjs',","'./learning.cjs','./transfer.cjs','./scorecard.cjs','./nightly.cjs','./studio-core.cjs',")
 }

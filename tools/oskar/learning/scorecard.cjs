@@ -157,11 +157,21 @@ function forbidden(value,path=''){
  for(const[key,child]of Object.entries(value)){const next=path?path+'.'+key:key;if(/^(?:key|solution|answer|correct|score|points|private|lösung|richtig)$/i.test(key))out.push(next);out.push(...forbidden(child,next))}return out
 }
 function verify(G,task,plan){
- const r={solved:false,correct:false,empty:false,wrong:false,partial:false,alternative:true,alternatives:0,leaks:forbidden(task.student),error:'',answers:[]};
+ const r={probes:0,misgraded:0,solved:false,correct:false,empty:false,wrong:false,partial:false,alternative:true,alternatives:0,leaks:forbidden(task.student),error:'',answers:[]};
  try{
   const answers=solveStudent(task.student,plan),canonical=G.creative.grade(task,answers);r.solved=answers.length===task.student.steps.length;r.correct=r.solved&&canonical.points===canonical.max;
   r.empty=G.creative.grade(task,[]).points===0;r.wrong=G.creative.grade(task,answers.map(()=>'__kein_gueltiger_wert__')).points===0;
   r.partial=answers.length<2||G.creative.grade(task,answers.map((v,j)=>j===answers.length-1?'__falsch__':v)).points===canonical.max-1;
+  // Probe plausible near-misses separately from gibberish and empty answers.
+  task.student.steps.forEach((q,j)=>{
+   const right=String(answers[j]);
+   const options=Array.isArray(q.options)?q.options.filter(x=>typeof x==='string'&&x!==right):[];
+   const wrong=NUMERIC.has(q.type)&&Number.isFinite(Number(right))?String(Number(right)+1):
+    q.type==='choice'&&options.length?options[0]:null;
+   if(wrong===null)return;
+   const near=answers.slice();near[j]=wrong;r.probes++;
+   if(G.creative.grade(task,near).points!==canonical.max-1)r.misgraded++
+  });
   task.student.steps.forEach((q,j)=>{if(!['number','signed','molecule'].includes(q.type)||!Number.isInteger(Number(answers[j])))return;const alt=answers.slice();alt[j]=answers[j]+',0';r.alternatives++;if(G.creative.grade(task,alt).points!==canonical.max)r.alternative=false});r.answers=answers
  }catch(e){r.error=String(e?.message||e).slice(0,180)}return r
 }
@@ -193,6 +203,8 @@ function assess(G,p){
  const blindChecks=holdouts.map(t=>verify(G,t,p)),blind=blindChecks.filter(x=>x.solved&&x.correct).length;
  if(blind!==2)blocked.push('Nicht beide Gegenproben wurden schlüsselunabhängig und fachlich richtig gegengerechnet.');
  const all=[...checks,...blindChecks],allCorrect=all.length===rows.length+2&&all.every(x=>x.solved&&x.correct),grading=all.length>0&&all.every(x=>x.empty&&x.wrong&&x.partial&&x.alternative),leaks=uniq(all.flatMap(x=>x.leaks));
+ const probes=sum(all.map(x=>x.probes)),misgraded=sum(all.map(x=>x.misgraded));
+ if(misgraded)blocked.push('Eine fachlich falsche, aber plausible Eingabe erhält unpassende Punkte.');
  if(!allCorrect)blocked.push('Mindestens eine Referenzlösung weicht von der separaten fachlichen Zweitrechnung ab.');
  if(!grading)blocked.push('Leer-, Fehl-, Teil- oder Alternativantwort wird nicht durchgehend nachvollziehbar bewertet.');
  if(leaks.length)blocked.push('Private Lösungs- oder Bewertungsfelder sind sichtbar: '+leaks.slice(0,3).join(', ')+'.');
@@ -210,14 +222,16 @@ function assess(G,p){
  const bounded=sameLoad&&loads.length===20&&Math.min(...loads)>0&&words<=420&&samples.every(t=>t.student.steps.length<=6);
  const hints={witness:'Prüfe für jede Aussage, ob die Reihenfolge dazu passt.',mix:'Prüfe zuerst die gemeinsame Kostengrenze, dann die Gewichtung.',rhythm:'Nummeriere die Taktschläge und prüfe den Übergang zum ersten Schlag.',habitat:'Streiche pro Merkmal alle unpassenden Felder.',cipher:'Notiere nach jedem Befehl eine Zwischenfolge.',fair:'Vergleiche Gesamtsumme und kleinsten Einzelwert getrennt.',route:'Streiche die gesperrte Verbindung und addiere jede verbleibende Wegzeit.',atoms:'Zähle vollständige Gruppen und kontrolliere anschließend beide Restmengen.',lever:'Vergleiche links und rechts jeweils Kraft mal Abstand.',system:'Übertrage jedes Zwischenergebnis in den nächsten Schritt.',data:'Prüfe die Einheit und ordne jedem Wert zuerst seine Messstelle zu.'};
  const feedback=diagnostic&&grading&&hints[p.kind]?hints[p.kind]:'';
+ const clearLabels=clean&&rows.length===20&&samples.every(({student:t})=>new Set(t.steps.map(q=>q.label.trim())).size===t.steps.length&&t.steps.every(q=>q.label.length<=140&&q.label.includes('?')));
+ const fairDuration=bounded&&words<=200&&words<=Math.min(...loads)*1.5;
  const criteria=[
   criterion('Validität',inspection&&lenses.length===3?2:inspection?1:0,inspection&&lenses.length===3?'Plan regelkonform; dieselbe Denkhandlung wird in drei Perspektiven geprüft. Lehrerbestätigung bleibt offen.':'Automatischer Validitätsbeleg unvollständig.'),
   criterion('Kognitive Tiefe',p.steps.length>=2&&lenses.length===3?3:p.steps.length>=2?2:1,p.steps.length>=2&&lenses.length===3?'Mindestens zwei Denkhandlungen in drei Perspektiven.':'Denkhandlung noch zu schmal.'),
-  criterion('Verständlichkeit',clean?2:0,clean?'Alle 20 Fassungen haben Kontext, Auftrag und Eingabefelder; Zielgruppenverständnis ist offen.':'Ein sichtbarer Auftrag ist unvollständig.'),
-  criterion('Auswertbarkeit',allCorrect&&grading?3:allCorrect?1:0,allCorrect&&grading?'20 Serienfälle und zwei neue Gegenproben schlüsselunabhängig neu berechnet; richtig, leer, falsch, teilweise und numerische Alternativform geprüft.':'Zweitrechnung oder Bewertungsangriffe nicht vollständig grün.'),
-  criterion('Mogel- und Rateresistenz',!leaks.length&&grading?2:leaks.length?0:1,!leaks.length&&grading?'Keine privaten Schlüsselfelder; Fehl- und Leerantworten ohne Punkte. UI-Durchprobieren bleibt offen.':'Lösungsleck- oder Fehlversuchstest unvollständig.'),
+  criterion('Verständlichkeit',clearLabels?3:clean?2:0,clearLabels?'Alle Teilfragen sind kurz, als Frage formuliert und unterscheidbar.':clean?'Alle 20 Fassungen haben Kontext, Auftrag und Eingabefelder; Zielgruppenverständnis ist offen.':'Ein sichtbarer Auftrag ist unvollständig.'),
+  criterion('Auswertbarkeit',allCorrect&&grading?3:allCorrect?1:0,allCorrect&&grading?'20 Varianten und zwei neue Gegenproben separat berechnet. Leere, falsche und teilweise richtige Eingaben geprüft.':'Zweitrechnung oder Punkteprüfung unvollständig.'),
+  criterion('Schutz vor Erraten',!leaks.length&&grading&&!misgraded?(probes>=44?3:2):leaks.length||misgraded?0:1,probes>=44&&!misgraded&&!leaks.length&&grading?probes+' plausible Fehlantworten geprüft. Kein Punkt für den falschen Schritt. Bedienung am Gerät offen.':!leaks.length&&grading&&!misgraded?'Keine privaten Schlüsselfelder; Fehl- und Leerantworten ohne Punkte. UI-Durchprobieren bleibt offen.':'Lösungsleck- oder Fehlversuchstest unvollständig.'),
   criterion('Barrierearmut',named?2:1,named?'Alle Felder haben einen Textauftrag und einen Eingabetyp. Geräteprüfung offen.':'Textaufträge oder Eingabetypen unvollständig.'),
-  criterion('Zeitrealismus',bounded?2:1,bounded?'Gleiche Schrittzahl und höchstens '+words+' Wörter in den Aufträgen mit Auswahloptionen. Lesezeit im Unterricht offen.':'Umfang zu groß oder uneinheitlich.'),
+  criterion('Zeitrealismus',fairDuration?3:bounded?2:1,bounded?'Gleiche Schrittzahl und höchstens '+words+' Wörter in den Aufträgen mit Auswahloptionen. Lesezeit im Unterricht offen.':'Umfang zu groß oder uneinheitlich.'),
   criterion('Motivation und Kontext',context?2:0,context?'Titel, Szene und didaktischer Grund vorhanden; keine Wirkungsbehauptung.':'Kontext oder didaktischer Grund fehlt.'),
   criterion('Diagnosewert',diagnostic?3:lenses.includes('Fehlersuche')?2:0,diagnostic?'Fehlersuche und Gegenprobe fachlich gegengerechnet.':'Diagnoseperspektiven unvollständig.'),
   criterion('Feedbackqualität',feedback?2:1,feedback?'Hinweis nach Abgabe vorhanden. Die Wirkung bleibt offen.':'Fachlicher Hinweis oder Fehlerdiagnose fehlt.'),

@@ -99,6 +99,7 @@
       const copy=add(head,'div');copy.style.cssText='max-width:680px';
       add(copy,'small','Oskars Auswahl');
       add(copy,'h2',top.length?(top.length===1?'Eine Empfehlung':top.length+' Empfehlungen'):'Keine weiteren Empfehlungen');
+      if(!top.length&&cards.length&&cards.every(c=>c.verdict==='blocked'))add(copy,'p','Alle Vorschläge sind gesperrt. Unter „Weitere Ideen“ siehst du die Gründe und kannst einen Entwurf überarbeiten.');
       add(copy,'p',(lab.explored??cards.length)+' Entwürfe erkundet · '+lab.count+' Ideen geprüft · '+lab.variants+' Varianten insgesamt · '+lab.blind+' bestandene Gegenproben');
       if(recommendations.length>1)button(head,'Alle Empfehlungen in den Fundus übernehmen',()=>{
         if(win.confirm(recommendations.length+' Empfehlungen im Fundus bestätigen? Für Remy werden sie dadurch noch nicht freigegeben.'))
@@ -117,7 +118,7 @@
         add(rest,'summary','Weitere Ideen · '+more.length);
         for(const card of more){
           const row=add(rest,'div');row.style.cssText='padding:10px 0;border-top:1px solid #e5ebf1';
-          add(row,'strong',card.title);add(row,'p',card.why||card.reason);
+          add(row,'strong',card.title+' · '+card.lens);add(row,'p',card.vote==='accept'?'Im Fundus bestätigt':card.vote==='reject'?'Verworfen':card.why||card.reason);
           button(row,'Ansehen',()=>{shown.add(card.id);renderCard(list,data,r,card);row.remove()});
         }
       }
@@ -180,6 +181,11 @@
       const section=add(host,'section');section.style.cssText='margin-top:16px;padding:18px;border:1px solid #c9d7e3;border-radius:16px;background:#f7fafc';
       add(section,'h2','Labor-Gedächtnis');
       const stats=add(section,'p');stats.textContent=(memory.accepted??0)+' im Fundus übernommen · '+(memory.refined??0)+' weiterentwickelt · '+(memory.rejected??0)+' verworfen · davon '+(memory.active??0)+' getrennt für Remy freigegeben';
+      if(memory.usage){
+        const use=memory.usage;
+        add(section,'p',(memory.origins||0)+' unabhängige Ausgangsrunden mit Bestätigungen · '+use.included+' von '+use.attempted+' Remy-Entwürfen mit belegter Übernahme');
+        if(use.positive||use.negative)add(section,'small','Rückmeldungen zu übernommenen Aufgaben · '+use.positive+' positiv · '+use.negative+' negativ');
+      }
       if(memory.next){add(section,'strong','Nächster Versuch');add(section,'p',memory.next)}
       if(memory.lessons?.length){
         const lessons=add(section,'details');add(lessons,'summary','Was Oskar gelernt hat · '+memory.lessons.length);
