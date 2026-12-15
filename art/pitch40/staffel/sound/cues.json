@@ -1,0 +1,449 @@
+[
+  {
+    "seconds": 1.55,
+    "frame_1_based": 47,
+    "sample_0_based": 74400,
+    "material": "Lidschlag",
+    "action": "Coco zwinkert",
+    "pan": -0.4,
+    "source_peak_dB": -33.0
+  },
+  {
+    "seconds": 5.579,
+    "frame_1_based": 168,
+    "sample_0_based": 267792,
+    "material": "Armbewegung",
+    "action": "Coco → Remy",
+    "pan": [
+      -0.4,
+      0.36
+    ],
+    "source_peak_dB": -25.5
+  },
+  {
+    "seconds": 6.08,
+    "frame_1_based": 183,
+    "sample_0_based": 291840,
+    "material": "Greifen",
+    "action": "Coco → Remy",
+    "pan": 0.198,
+    "source_peak_dB": -15.5
+  },
+  {
+    "seconds": 6.45,
+    "frame_1_based": 194,
+    "sample_0_based": 309600,
+    "material": "Loslassen",
+    "action": "Coco → Remy",
+    "pan": -0.4,
+    "source_peak_dB": -23.0
+  },
+  {
+    "seconds": 6.653,
+    "frame_1_based": 200,
+    "sample_0_based": 319344,
+    "material": "Gewicht",
+    "action": "Coco → Remy",
+    "pan": 0.36,
+    "source_peak_dB": -21.0
+  },
+  {
+    "seconds": 7.245,
+    "frame_1_based": 218,
+    "sample_0_based": 347760,
+    "material": "Tasten",
+    "action": "Remy",
+    "pan": 0.19,
+    "source_peak_dB": -23.2
+  },
+  {
+    "seconds": 7.413,
+    "frame_1_based": 223,
+    "sample_0_based": 355824,
+    "material": "Tasten",
+    "action": "Remy",
+    "pan": 0.14,
+    "source_peak_dB": -21.8
+  },
+  {
+    "seconds": 8.35,
+    "frame_1_based": 251,
+    "sample_0_based": 400800,
+    "material": "Auslösen",
+    "action": "Erstellen",
+    "pan": 0.03,
+    "source_peak_dB": -15.4
+  },
+  {
+    "seconds": 8.58,
+    "frame_1_based": 258,
+    "sample_0_based": 411840,
+    "material": "Karte",
+    "action": "Karte 1",
+    "pan": -0.38,
+    "source_peak_dB": -22.1
+  },
+  {
+    "seconds": 8.769,
+    "frame_1_based": 264,
+    "sample_0_based": 420912,
+    "material": "Karte",
+    "action": "Karte 2",
+    "pan": -0.020000000000000018,
+    "source_peak_dB": -21.400000000000002
+  },
+  {
+    "seconds": 8.958,
+    "frame_1_based": 269,
+    "sample_0_based": 429984,
+    "material": "Karte",
+    "action": "Karte 3",
+    "pan": 0.33999999999999997,
+    "source_peak_dB": -20.700000000000003
+  },
+  {
+    "seconds": 10.579,
+    "frame_1_based": 318,
+    "sample_0_based": 507792,
+    "material": "Armbewegung",
+    "action": "Remy → Emmi",
+    "pan": [
+      -0.39,
+      0.4
+    ],
+    "source_peak_dB": -25.5
+  },
+  {
+    "seconds": 11.08,
+    "frame_1_based": 333,
+    "sample_0_based": 531840,
+    "material": "Greifen",
+    "action": "Remy → Emmi",
+    "pan": 0.22000000000000003,
+    "source_peak_dB": -15.5
+  },
+  {
+    "seconds": 11.45,
+    "frame_1_based": 344,
+    "sample_0_based": 549600,
+    "material": "Loslassen",
+    "action": "Remy → Emmi",
+    "pan": -0.39,
+    "source_peak_dB": -23.0
+  },
+  {
+    "seconds": 11.653,
+    "frame_1_based": 350,
+    "sample_0_based": 559344,
+    "material": "Gewicht",
+    "action": "Remy → Emmi",
+    "pan": 0.4,
+    "source_peak_dB": -21.0
+  },
+  {
+    "seconds": 13.15,
+    "frame_1_based": 395,
+    "sample_0_based": 631200,
+    "material": "Auslösen",
+    "action": "Überarbeiten",
+    "pan": 0.09,
+    "source_peak_dB": -16.0
+  },
+  {
+    "seconds": 13.37,
+    "frame_1_based": 402,
+    "sample_0_based": 641760,
+    "material": "Stift",
+    "action": "Aus der Rechnung wird eine Frage",
+    "pan": [
+      -0.31,
+      0.025
+    ],
+    "source_peak_dB": -21.2
+  },
+  {
+    "seconds": 16.65,
+    "frame_1_based": 500,
+    "sample_0_based": 799200,
+    "material": "Auslösen",
+    "action": "Speichern",
+    "pan": 0.16,
+    "source_peak_dB": -15.2
+  },
+  {
+    "seconds": 17.079,
+    "frame_1_based": 513,
+    "sample_0_based": 819792,
+    "material": "Armbewegung",
+    "action": "Emmi → Klasse",
+    "pan": [
+      -0.29,
+      0.04
+    ],
+    "source_peak_dB": -25.5
+  },
+  {
+    "seconds": 17.58,
+    "frame_1_based": 528,
+    "sample_0_based": 843840,
+    "material": "Greifen",
+    "action": "Emmi → Klasse",
+    "pan": 0.022000000000000002,
+    "source_peak_dB": -15.5
+  },
+  {
+    "seconds": 17.95,
+    "frame_1_based": 539,
+    "sample_0_based": 861600,
+    "material": "Loslassen",
+    "action": "Emmi → Klasse",
+    "pan": -0.29,
+    "source_peak_dB": -23.0
+  },
+  {
+    "seconds": 18.153,
+    "frame_1_based": 545,
+    "sample_0_based": 871344,
+    "material": "Gewicht",
+    "action": "Emmi → Klasse",
+    "pan": 0.04,
+    "source_peak_dB": -21.0
+  },
+  {
+    "seconds": 19.1,
+    "frame_1_based": 574,
+    "sample_0_based": 916800,
+    "material": "Glas",
+    "action": "Verben",
+    "pan": -0.17,
+    "source_peak_dB": -16.2
+  },
+  {
+    "seconds": 19.7,
+    "frame_1_based": 592,
+    "sample_0_based": 945600,
+    "material": "Glas",
+    "action": "springt",
+    "pan": 0.31,
+    "source_peak_dB": -17.0
+  },
+  {
+    "seconds": 20.3,
+    "frame_1_based": 610,
+    "sample_0_based": 974400,
+    "material": "Glas",
+    "action": "landet",
+    "pan": -0.17,
+    "source_peak_dB": -17.0
+  },
+  {
+    "seconds": 21.0,
+    "frame_1_based": 631,
+    "sample_0_based": 1008000,
+    "material": "Glas",
+    "action": "Adjektive",
+    "pan": 0.19,
+    "source_peak_dB": -16.2
+  },
+  {
+    "seconds": 21.6,
+    "frame_1_based": 649,
+    "sample_0_based": 1036800,
+    "material": "Glas",
+    "action": "flinke",
+    "pan": -0.19,
+    "source_peak_dB": -17.0
+  },
+  {
+    "seconds": 22.3,
+    "frame_1_based": 670,
+    "sample_0_based": 1070400,
+    "material": "Glas",
+    "action": "weichen",
+    "pan": 0.19,
+    "source_peak_dB": -17.0
+  },
+  {
+    "seconds": 23.6,
+    "frame_1_based": 709,
+    "sample_0_based": 1132800,
+    "material": "Glas",
+    "action": "Wortarten weiter",
+    "pan": 0.34,
+    "source_peak_dB": -16.8
+  },
+  {
+    "seconds": 23.69,
+    "frame_1_based": 711,
+    "sample_0_based": 1137120,
+    "material": "Blättern",
+    "action": "Wortarten",
+    "pan": [
+      0.27,
+      -0.28
+    ],
+    "source_peak_dB": -26.0
+  },
+  {
+    "seconds": 24.45,
+    "frame_1_based": 734,
+    "sample_0_based": 1173600,
+    "material": "Glas",
+    "action": "A wählen",
+    "pan": -0.29,
+    "source_peak_dB": -18.0
+  },
+  {
+    "seconds": 25.15,
+    "frame_1_based": 755,
+    "sample_0_based": 1207200,
+    "material": "Glas",
+    "action": "A setzen",
+    "pan": 0.12,
+    "source_peak_dB": -15.7
+  },
+  {
+    "seconds": 26.0,
+    "frame_1_based": 781,
+    "sample_0_based": 1248000,
+    "material": "Glas",
+    "action": "B wählen",
+    "pan": -0.29,
+    "source_peak_dB": -18.0
+  },
+  {
+    "seconds": 26.75,
+    "frame_1_based": 803,
+    "sample_0_based": 1284000,
+    "material": "Glas",
+    "action": "B setzen",
+    "pan": 0.39,
+    "source_peak_dB": -15.7
+  },
+  {
+    "seconds": 27.7,
+    "frame_1_based": 832,
+    "sample_0_based": 1329600,
+    "material": "Glas",
+    "action": "Koordinaten weiter",
+    "pan": 0.34,
+    "source_peak_dB": -16.8
+  },
+  {
+    "seconds": 27.79,
+    "frame_1_based": 834,
+    "sample_0_based": 1333920,
+    "material": "Blättern",
+    "action": "Koordinaten",
+    "pan": [
+      0.27,
+      -0.28
+    ],
+    "source_peak_dB": -26.0
+  },
+  {
+    "seconds": 28.35,
+    "frame_1_based": 851,
+    "sample_0_based": 1360800,
+    "material": "Schrift",
+    "action": "Sieben Tische.",
+    "pan": [
+      -0.15,
+      0.06
+    ],
+    "source_peak_dB": -22.0
+  },
+  {
+    "seconds": 30.15,
+    "frame_1_based": 905,
+    "sample_0_based": 1447200,
+    "material": "Auslösen",
+    "action": "Abgeben",
+    "pan": 0.33,
+    "source_peak_dB": -15.4
+  },
+  {
+    "seconds": 30.579,
+    "frame_1_based": 918,
+    "sample_0_based": 1467792,
+    "material": "Armbewegung",
+    "action": "Klasse → Wilma",
+    "pan": [
+      0.01,
+      0.32
+    ],
+    "source_peak_dB": -25.5
+  },
+  {
+    "seconds": 31.08,
+    "frame_1_based": 933,
+    "sample_0_based": 1491840,
+    "material": "Greifen",
+    "action": "Klasse → Wilma",
+    "pan": 0.17600000000000002,
+    "source_peak_dB": -15.5
+  },
+  {
+    "seconds": 31.45,
+    "frame_1_based": 944,
+    "sample_0_based": 1509600,
+    "material": "Loslassen",
+    "action": "Klasse → Wilma",
+    "pan": 0.01,
+    "source_peak_dB": -23.0
+  },
+  {
+    "seconds": 31.653,
+    "frame_1_based": 950,
+    "sample_0_based": 1519344,
+    "material": "Gewicht",
+    "action": "Klasse → Wilma",
+    "pan": 0.32,
+    "source_peak_dB": -21.0
+  },
+  {
+    "seconds": 33.1,
+    "frame_1_based": 994,
+    "sample_0_based": 1588800,
+    "material": "Stift",
+    "action": "Ergebnis",
+    "pan": [
+      -0.22,
+      0.010000000000000009
+    ],
+    "source_peak_dB": -19.8
+  },
+  {
+    "seconds": 34.2,
+    "frame_1_based": 1027,
+    "sample_0_based": 1641600,
+    "material": "Stift",
+    "action": "Begründung",
+    "pan": [
+      -0.18,
+      0.05000000000000002
+    ],
+    "source_peak_dB": -19.8
+  },
+  {
+    "seconds": 36.85,
+    "frame_1_based": 1106,
+    "sample_0_based": 1768800,
+    "material": "Auslösen",
+    "action": "Lehrkraft bestätigt",
+    "pan": 0.15,
+    "source_peak_dB": -14.6
+  },
+  {
+    "seconds": 37.211,
+    "frame_1_based": 1117,
+    "sample_0_based": 1786128,
+    "material": "Armbewegung",
+    "action": "Logo",
+    "pan": [
+      -0.24,
+      0.015
+    ],
+    "source_peak_dB": -26.2
+  }
+]

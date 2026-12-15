@@ -1,0 +1,31 @@
+{
+  "events": 46,
+  "sha256_music_source": "7ef7cac3aa6ba1a35f7a61d485a225598adf7999dac7aa20253c17bca3a4d316",
+  "wav": {
+    "samples_per_channel": 1920000,
+    "channels": 2,
+    "Hz": 48000,
+    "seconds": 40.0,
+    "lufs": -18.8,
+    "peak_dBTP": -2.99,
+    "correlation": 0.523,
+    "silence_last_30_frames": true
+  },
+  "aac_224_preview": {
+    "samples_per_channel": 1920000,
+    "channels": 2,
+    "Hz": 48000,
+    "seconds": 40.0,
+    "lufs": -18.8,
+    "peak_dBTP": -2.99,
+    "correlation": 0.524,
+    "silence_last_30_frames": true
+  },
+  "mono_lufs": -23.05,
+  "layers_lufs": {
+    "music": -18.93,
+    "foley": -30.29
+  },
+  "max_gain_reduction_dB": 2.87,
+  "sha256_mix": "7175e00c3226e464a29d0abb82f6d8466d8f731e9639b978e96451127abf2b0e"
+}
