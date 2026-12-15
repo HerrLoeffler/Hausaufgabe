@@ -15,6 +15,7 @@ test('a cropped sheet does not trigger contradictory distance advice at 99%',()=
  m.targetDensity=.91;
  assert.match(guide(),/näher/);
  m.targetReason='seam';assert.match(guide(),/Schrift neben dem Kreis/);
+ assert.match(guideScan(m,[310,0,36,0,451,29,0,0,1],384,512,false),/gerade/);
  m.targetReason='overview';assert.match(guide(),/ganze Blatt/);
  m.progress=15645;m.complete=false;m.pendingText=1;m.targetReason='focus';
  assert.doesNotMatch(guide(),/Fertig/);
@@ -342,6 +343,8 @@ for(const dropout of [false,true])test(dropout?
   if(!dropout){
     for(let ms=2000;ms<65000;ms+=500)step(ms);
     assert.equal(coverage(),initial,'elapsed time cannot certify a blurry region');
+    assert.match(document.querySelector('dialog small').textContent,/Ich prüfe weiter · [0-9]+ Bilder/);
+    assert.match(document.querySelector('[data-scan-stats]').textContent,/\d+ in voller Auflösung/);
     assert.equal(f.btn('Fertig'),undefined);
   }
   for(let i=0;i<12&&!f.btn('Fertig');i++){

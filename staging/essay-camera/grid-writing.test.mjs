@@ -120,3 +120,16 @@ for(const grid of [true,false]){
     assert.ok(losses.every(x=>x<.04),'pencil strokes lost in JPEG');
   });
 }
+
+test('a two-pixel contour error can be corrected by the writing',()=>{
+  const first=tilted(true),[im,edges,shot]=tilted(true);
+  const page=createPage(createCanvas(1,1),first[0],first[1].H);
+  assert.ok(page.merge(...first));
+  const H=edges.H.slice();
+  for(let j=0;j<3;j++)H[j]+=2*H[j+6];
+  const quad=edges.quad.map(([x,y])=>[x+2,y]);
+  const lines=edges.lines.map(([a,b],i)=>[a,b+(i%2?2:-2*a)]);
+  const corrected=page.merge(im,{...edges,H,quad,lines},shot,false,false,17000);
+  assert.ok(corrected);
+  assert.ok(Math.abs(corrected[2]-first[1].H[2])<.7);
+});

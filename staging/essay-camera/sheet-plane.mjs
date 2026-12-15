@@ -489,7 +489,11 @@ function referenceTracker(ref,H0){
     // At > 1.8× magnification a 3 px probe can fall entirely inside
     // a stroke. Retry at twice the radius only with stronger independent
     // letter agreement, both bounding sides, and the same paper checks.
-    const valid=H=>isSane(H)&&edgeError(H,edges,im.width,im.height)<3&&
+    // Reject a repeated grid at a *specific* pose. A noisy outer edge
+    // must not prevent a subsequent match to the actual lettering.
+    const distinct=H=>!edges.H||known.length!==4||anchors.length<50||letters.length<=5000||
+      lettering(anchors,frame,H)>=.5;
+    const valid=H=>isSane(H)&&edgeError(H,edges,im.width,im.height)<3&&distinct(H)&&
       (similarity(pts,frame,H)>.70&&lettering(letters,frame,H)>.38||
        known.length===1&&Math.abs(H[0])>1.8*H0[0]&&similarity(pts,frame,H,6)>.70&&lettering(letters,frame,H)>.5)&&
       (edges.H||agreesWithPaper(frame,H,edges.cut??135));
@@ -501,8 +505,6 @@ function referenceTracker(ref,H0){
     // Grid lines can dominate the ordinary similarity on a tilted sheet.
     // A second route is only available for all four measured corners and
     // requires independent, strong evidence from high-contrast lettering.
-    if(edges.H&&known.length===4&&anchors.length>=50&&letters.length>5000&&
-       lettering(anchors,frame,edges.H)<.5)return;
     if(edges.H&&valid(edges.H))return keep(edges.H);
     if(!archived&&edges.H&&known.length===4&&anchors.length>=50&&
        isSane(edges.H)&&edgeError(edges.H,edges,im.width,im.height)<3&&
@@ -532,7 +534,7 @@ function referenceTracker(ref,H0){
     if(edges.H){
       const refined=fit(edges.H);
       if(refined)return keep(refined);
-      if(allowRecovery&&!archived&&known.length===4&&isSane(edges.H)&&
+      if(allowRecovery&&!archived&&known.length===4&&isSane(edges.H)&&distinct(edges.H)&&
          edgeError(edges.H,edges,im.width,im.height)<3&&motionMatch(letters,frame,edges.H,H0)){
         locate.recovered=true;
         return keep(edges.H);
@@ -1057,13 +1059,21 @@ function retainedInk(saved,next,alpha,group){
     if(score>best){best=score;offset=d;}
   }
   for(const points of marks){
-    let matched=0;
+    const missing=[];
     for(const k of points){
       const p=k+offset;
-      if(Math.abs(p%W-k%W)>14||!alpha[4*p+3])continue;
-      if(Math.min(next[p],next[p+1],next[p-1],next[p-W],next[p+W])<=saved[k]+42)matched++;
+      if(Math.abs(p%W-k%W)>14||!alpha[4*p+3])return false;
+      if(Math.min(next[p],next[p+1],next[p-1],next[p-W],next[p+W])<=saved[k]+42)continue;
+      // A single missing character can be far below 1% of a paragraph.
+      // Compare clustered lost strokes locally as well as the overall rate.
+      let local=1;
+      for(let j=missing.length-1;j>=0;j--){
+        if(k-missing[j]>14*W+10)break;
+        if(Math.abs(k%W-missing[j]%W)<=10&&++local>=3)return false;
+      }
+      missing.push(k);
+      if(missing.length>points.length*.06)return false;
     }
-    if(matched<points.length*.94)return false;
   }
   return true;
 }
@@ -1079,7 +1089,6 @@ function repairGroup(seed,blocks,candidates,previous,current,rgba,mask,composite
   const region=new Set([seed]);
   for(const b of region){
     for(const n of blocks)if(!region.has(n)&&(n.ink||n.late)&&touches(b,n)){
-      if(region.size>=24)return;
       region.add(n);
     }
   }
@@ -1306,7 +1315,7 @@ export function createPage(photo,ref,H0){
       candidates.some(({b,score,ink})=>ink&&score>b.best+.022)&&progress<N&&
       // An otherwise sharp sheet can still hide a whole word. If the
       // latest exposure cannot account for existing writing, only try
-      // checked local joins, never replace the whole image wholesale.
+      // checked local joins.
       candidates.every(({b})=>!b.done||!b.ink||
         strokeOffset(composite,current.values,b,.78));
     let upgraded=false,write;

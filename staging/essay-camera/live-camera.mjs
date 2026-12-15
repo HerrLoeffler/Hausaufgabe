@@ -156,7 +156,13 @@ export function guideScan(mosaic,H,w,h,fast){
     case 'light':return 'Such einen Platz ohne Schatten und Glanz.';
     case 'focus':return target?(mosaic.targetDensity<1.12?
       'Geh langsam näher an den Kreis.':'Halt die Kamera ruhig und gerade.'):'Halte kurz still.';
-    case 'seam':return 'Geh etwas zurück. Zeig auch die Schrift neben dem Kreis.';
+    case 'seam':{
+      const full=[[0,0],[1,0],[1,1],[0,1]].every(p=>{
+        const [u,v]=point(H,...p);
+        return u>=0&&u<w&&v>=0&&v<h;
+      });
+      return full?'Halte das Blatt gerade im Bild.':'Zeig die Schrift neben dem Kreis.';
+    }
     case 'overview':return 'Zeig das ganze Blatt und halte still.';
     case 'paper':return 'Bleib kurz so. Ich prüfe den Rand.';
     case 'context':return 'Zeig den Kreis und ein paar Wörter.';
@@ -400,6 +406,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               const width=Math.round(w*scale),height=Math.round(h*scale);
               if(!overlay.width||sourceWidth!==w||sourceHeight!==h){
                 if(!resume||sourceWidth!==w||sourceHeight!==h)clear();
+                lastAdvance=now;nextSeries=0;followUps=0;lastSample=-Infinity;
                 resume=false;canFinish=false;
                 sourceWidth=w;sourceHeight=h;map.hidden=!mosaic;
                 probe.width=overlay.width=width;probe.height=overlay.height=height;
@@ -515,6 +522,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                   text=guideScan(mosaic,H,width,height,fast);
                   note.textContent=changesAt&&now-changesAt<900?changed:
                     mosaic.complete?'Ich scanne weiter, bis du fertig bist.':
+                    stalled&&mosaic.progress?'Ich prüfe weiter · '+mosaic.frames+' Bilder':
                     mosaic.progress?'Ich prüfe auch die Stellen neben dem Kreis.':'Ich prüfe die Schrift.';
                 }
               }
@@ -538,7 +546,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               analysisErrors=0;delete live.dataset.scanError;
               lastPaint=performance.now();
               if(now-lastStats>=220||live.textContent.startsWith('Warte')){
-                live.textContent='LIVE · '+examined+' geprüft · '+(mosaic?.registered||0)+' zugeordnet · '+(mosaic?.improvements||0)+' verbessert';
+                live.textContent='LIVE · '+examined+' geprüft · '+(mosaic?.registered||0)+' zugeordnet · '+(mosaic?.improvements||0)+' verbessert · '+(mosaic?.frames||0)+' in voller Auflösung';
                 lastStats=now;
               }
               if(hint.textContent!==text&&(!hintAt||now-hintAt>570||(pose&&mosaic?.complete))){

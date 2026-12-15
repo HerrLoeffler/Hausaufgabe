@@ -6,21 +6,21 @@ import assert from 'node:assert/strict';
 const W=1260,H=1788;
 // Printed four-line footer with a local warp below the main text.
 // The high-contrast block is a deterministic texture, not an actual code.
-function view(first,dx,dy=0,grid=true,cover=false,softHeading=!grid){
+function view(first,dx,dy=0,grid=true,cover=false,softHeading=!grid,long=false){
  const shot=createCanvas(1536,2048),g=shot.getContext('2d');
  g.fillStyle='#35312c';g.fillRect(0,0,1536,2048);g.translate(136,128);
  g.fillStyle='#eeeeee';g.fillRect(0,0,W,H);g.fillStyle='#222';
  g.font='bold 34px Arial';g.fillText('Der Herbstwind',156,170);
  g.font='26px Arial';
- for(let i=0;i<15;i++)g.fillText(i+1+'    Unsere Blätter rascheln laut und leise. Ein kleiner Vogel fliegt davon.',105,300+63*i);
+ for(let i=0;i<(long?10:15);i++)g.fillText(i+1+'    Unsere Blätter rascheln laut und leise. Ein kleiner Vogel fliegt davon.',105,300+63*i);
  const marks=createCanvas(W,H),q=marks.getContext('2d');
  q.fillStyle='#212121';q.font='18px Arial';
- for(let i=0;i<4;i++)q.fillText('Mein Klassenzimmer im Dezember. Die warme Sonne wärmt die Blumen im Topf.  Ende der Geschichte.',210+dx,1662+i*24+dy);
+ for(let i=0;i<(long?15:4);i++)q.fillText('Mein Klassenzimmer im Dezember. Die warme Sonne wärmt die Blumen im Topf.  Ende der Geschichte.',210+dx,(long?1395:1662)+i*24+dy);
  if(grid)for(let y=0;y<35;y++)for(let x=0;x<35;x++){
    if(((x*13+y*51+x*y+3*x*x+y*y*7)%29)<15)q.fillRect(903+x*6+dx,1288+y*6+dy,6,6);
  }
  g.save();g.filter='blur(3px)';g.drawImage(marks,0,0);g.restore();
- g.save();g.beginPath();if(first){g.rect(0,1600,624,H-1600);g.rect(850,1260,147,270);}
+ g.save();g.beginPath();if(first){g.rect(0,long?1300:1600,624,H);g.rect(850,1260,147,270);}
  else g.rect(0,1260,W,H-1260);g.clip();g.fillStyle='#eee';g.fillRect(0,1260,W,H-1260);g.drawImage(marks,0,0);g.restore();
  // A different area is now out of focus. Replacing the complete page
  // would destroy the top line, so the repair has to be regional.
@@ -30,7 +30,8 @@ function view(first,dx,dy=0,grid=true,cover=false,softHeading=!grid){
    g.fillText('Der Herbstwind',156,170);g.restore();
  }
  if(cover){
-   g.fillStyle='#eee';g.fillRect(214+dx,1642+dy,146,119);
+   g.fillStyle='#eee';if(cover==='letter')g.fillRect(240+dx,1642+dy,7,24);
+   else g.fillRect(214+dx,1642+dy,146,119);
  }
  const p=createCanvas(384,512).getContext('2d');p.drawImage(shot,0,0,384,512);
  const im=gray(p.getImageData(0,0,384,512)),ed=borders(im);
@@ -103,4 +104,31 @@ for(const softHeading of [true,false])test('a displaced footer keeps its first w
     min=Math.min(min,lost/ink);
   }
   assert.ok(min<.08,'the footer has a split, missing or blurry word: '+min);
+});
+
+test('a displaced paragraph can be rechecked even when it spans more than 24 patches',()=>{
+  const a=view(true,0,0,false,false,true,true),b=view(false,0,11,false,false,true,true);
+  const page=createPage(createCanvas(1,1),a[0],a[1].H);
+  for(let i=0;i<3;i++)assert.ok(page.merge(...a));
+  assert.ok(page.progress>0&&!page.complete);
+  for(let i=0;i<6;i++)assert.ok(page.merge(...b,false,false,30000+i*200));
+  assert.ok(page.complete);
+});
+
+for(const softHeading of [true,false])test('one occluded letter blocks replacement, soft heading '+softHeading,()=>{
+  const a=view(true,0,0,false),bad=view(false,0,11,false,'letter',softHeading);
+  const good=view(false,0,11,false,false,softHeading),photo=createCanvas(1,1);
+  const page=createPage(photo,a[0],a[1].H);
+  for(let i=0;i<3;i++)assert.ok(page.merge(...a));
+  const ink=()=>{
+    page.release();
+    // Allow translation but not erasure of the small printed letter.
+    return gray(photo.getContext('2d').getImageData(240,1644,7,32)).values.filter(x=>x<120).length;
+  };
+  assert.ok(ink()>20);
+  for(let i=0;i<5;i++)assert.ok(page.merge(...bad,false,false,9000+i*200));
+  assert.ok(ink()>20,'one letter was erased');
+  assert.ok(!page.complete);
+  for(let i=0;i<5;i++)assert.ok(page.merge(...good,false,false,45000+i*200));
+  assert.ok(page.complete&&ink()>20);
 });
