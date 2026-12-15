@@ -18,8 +18,8 @@ TEMPLATE_SHA = '7421d3e3d2eab133dfb80d43a296e81fb88e77b036c355304d25567b07ffbf5e
 MODULES = {'/scan/essay-camera.mjs': 'live-camera.mjs',
            '/scan/sheet-plane.mjs': 'sheet-plane.mjs'}
 OLD = {
-    '/scan/essay-camera.mjs': '84a3f3feab03be143bd7272047c369b341a27e507252c1012ac3bcd511bf2a8a',
-    '/scan/sheet-plane.mjs': '54e6a69ea62a1270e540034e4251b09b3a3455ef8baaffa1e488dc103854f5d6',
+    '/scan/essay-camera.mjs': '34d370bb750810831dac52faf56509c2e2438fd133a2a3231ed5e340ffcff827',
+    '/scan/sheet-plane.mjs': '64d8db1ae8d1641339d6e6208b6595042e1f406d43d61906d0ceed55b276d021',
 }
 
 
