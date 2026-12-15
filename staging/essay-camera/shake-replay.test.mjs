@@ -16,11 +16,11 @@ const lines=[
   'Ein Hase! Er hoppelte zum Tor. Die Spuren blieben im Schnee zurück.'
 ];
 
-function frame(dx,dy,shift,strip){
+function frame(dx,dy,shift,strip,paper='#ececec'){
   const shot=createCanvas(1536,2048),ctx=shot.getContext('2d');
   ctx.fillStyle='#30291a';ctx.fillRect(0,0,1536,2048);
   ctx.save();ctx.translate(136+shift,128);
-  ctx.fillStyle='#ececec';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#202025';ctx.font='16px Arial';
   fine.forEach((s,i)=>ctx.fillText(s,87,136+i*37));
   ctx.font='bold 34px Arial';ctx.fillText('Ein Wintermorgen',659,138);
@@ -190,7 +190,7 @@ test('short streaks next to sharp words need a fresh shot, even after 22 seconds
   const clear=frame(0,0,0);
   const truth=gray(clear[2].getContext('2d').getImageData(136,128,W,H)).values;
   const shots=[4,2,-2,0,3].map(sh=>frame(0,0,sh));
-  for(const [dx,dy] of [[7,7],[0,9],[9,0],[4,9],[4,4],[3,0]]){
+  for(const [dx,dy] of [[7,7],[0,9],[9,0],[4,9],[4,4],[3,0],[12,12],[5,1],[0,3]]){
     for(const width of [64,96,132,180,228]){
       const label=JSON.stringify({dx,dy,width});
       const bad=frame(dx,dy,0,[498,685,width,60]),photo=createCanvas(1,1);
@@ -209,5 +209,22 @@ test('short streaks next to sharp words need a fresh shot, even after 22 seconds
       assert.ok(first.body[2]<.05,label+' on first confirmation');
       assert.ok((await damage(page,photo,truth)).body[2]<.05,label+' on export');
     }
+  }
+});
+
+test('dark paper needs the same motion test before and after brightness correction',async()=>{
+  for(const [dx,dy] of [[5,1],[12,12],[0,9],[3,0]]){
+    const first=frame(dx,dy,0,[498,685,64,60],'#a0a0a0');
+    const photo=createCanvas(1,1),page=createPage(photo,first[0],first[1].H);
+    for(let i=0;i<3;i++){
+      page.merge(...first,false,false,200*i);
+      assert.equal(page.complete,false);
+    }
+    const sharp=frame(0,0,0);
+    page.merge(...sharp,false,false,62000);
+    page.merge(...frame(0,0,4),false,false,62500);
+    assert.ok(page.complete,JSON.stringify([dx,dy]));
+    const truth=gray(sharp[2].getContext('2d').getImageData(136,128,W,H)).values;
+    assert.ok((await damage(page,photo,truth)).body[2]<.05);
   }
 });

@@ -1121,6 +1121,32 @@ function retainedInk(saved,next,alpha,group){
   return true;
 }
 
+// A smear spreads ink over several pixels. An exact edge-to-edge
+// comparison against it would reject even the correct sharp replacement.
+// At the actual proposed join, check that every old stroke is still
+// supported and that small neighbourhoods have not lost their ink.
+function retainsBlurredInk(saved,next,alpha,b,dx,dy){
+  const shift=dy*W+dx;
+  let supported=0;
+  for(let y=b.y+3;y<b.y+b.h-3;y+=2)for(let x=b.x+3;x<b.x+b.w-3;x+=2){
+    const k=y*W+x,p=k+shift;
+    if(saved[k]>178)continue;
+    if(x+dx<4||x+dx>=W-4||y+dy<4||y+dy>=D-4||!alpha[4*p+3])return false;
+    let before=0,after=0,min=255;
+    for(let v=-3;v<=3;v++){
+      for(let u=-3;u<=3;u++){
+        const d=v*W+u;
+        before+=Math.max(0,200-saved[k+d]);
+        after+=Math.max(0,200-next[p+d]);
+        min=Math.min(min,next[p+d]);
+      }
+    }
+    if(min>saved[k]+42||before>300&&after<before*.28)return false;
+    supported++;
+  }
+  return supported>=8;
+}
+
 // Reopen the *cut*, not the saved work. A fold can move one whole line
 // relative to the rest of the sheet. Two independently confirmed sides
 // can then disagree forever at a fixed cut. Move the cut to the outer
@@ -1215,12 +1241,21 @@ function smeared(s,rgba){
 // across both axes and repeated gradients *along* the inferred motion.
 function localStreaks(a,rgba){
   const nx=Math.ceil(W/16),ny=Math.ceil(D/12),size=nx*ny;
+  // Measure gradients relative to the brightness of this exposure.
+  // Normalizing only at export can make a trail appear for the first
+  // time after the last block was accepted. Use a sparse white point.
+  const bins=new Uint32Array(256);
+  let samples=0;
+  for(let k=0;k<a.length;k+=251)if(rgba[4*k+3]){bins[a[k]]++;samples++;}
+  let white=255,skip=samples*.17;
+  while(white>150&&skip>bins[white])skip-=bins[white--];
+  const gain=white<220?242/white:1;
   const xx=new Float32Array(size),yy=new Float32Array(size),xy=new Float32Array(size);
   const count=new Uint8Array(size),high=new Uint8Array(size),strength=new Uint16Array(size);
   for(let y=10;y<D-10;y+=2){
     const row=Math.floor(y/12)*nx;
     for(let x=10,k=y*W+10;x<W-10;x+=2,k+=2){
-      const u=a[k+1]-a[k-1],v=a[k+W]-a[k-W],sq=u*u+v*v;
+      const u=(a[k+1]-a[k-1])*gain,v=(a[k+W]-a[k-W])*gain,sq=u*u+v*v;
       if(sq<256||!rgba[4*k+3])continue;
       const i=row+(x>>4);
       xx[i]+=u*u;yy[i]+=v*v;xy[i]+=2*u*v;
@@ -1236,13 +1271,18 @@ function localStreaks(a,rgba){
   for(let i=0;i<size;i++){scene+=count[i];sharp+=high[i];}
   const spots=[];
   for(let j=1;j<ny-2;j++){
-    let last=-2,px=0,py=0,chain=0;
+    let last=-2,px=0,py=0,chain=0,weak=-2,run=0;
     for(let col=1;col<nx-2;col++){
       const i=nx*j+col,n=total(count,i);
-      if(n<61||total(strength,i)>87*n||total(high,i)>.28*n)continue;
+      if(n<46||total(strength,i)>90*n||total(high,i)>.28*n)continue;
       const A=total(xx,i),B=total(yy,i),u=(A-B)/(A+B),v=total(xy,i)/(A+B);
       const power=u*u+v*v;
-      if(power<.33||power>.987)continue;
+      // A shallow diagonal can spread the edge energy across both
+      // axes. Require a dense loss of strong edges relative to crisp
+      // type on both sides before considering that weaker signal.
+      const mixed=power>=.12&&power<.33&&n>=66&&total(strength,i)<47*n&&
+        sharp>scene*.40&&total(high,i)<.035*n;
+      if((!mixed&&power<.33)||power>.987)continue;
       const x=col*16,y=j*12;
       if(!visible(rgba,x-4,y-4,40,32))continue;
       const angle=Math.atan2(v,u)/2;
@@ -1253,7 +1293,7 @@ function localStreaks(a,rgba){
         let hits=0;
         for(let l=0,k=(y+t)*W+x;l<32;l+=2,k+=2){
           const dx=a[k+1]-a[k-1],dy=a[k+W]-a[k-W],sq=dx*dx+dy*dy;
-          if(sq<256)continue;
+          if(sq*gain*gain<256)continue;
           hits++;cols|=1<<(l>>1);
           for(let d=-step;d<=step;d+=2*step){
             const p=k+d,g=a[p+1]-a[p-1],h=a[p+W]-a[p-W];
@@ -1262,10 +1302,10 @@ function localStreaks(a,rgba){
         }
         if(hits>=3)rows++;
       }
-      if(rows<7||cross<.62*energy)continue;
+      if(rows<7||cross<(mixed ? .55 : .62)*energy)continue;
       let span=0;
       while(cols){span++;cols&=cols-1;}
-      if(span<11)continue;
+      if(span<11||mixed&&(rows<8||span<13))continue;
       const avg=total(strength,i)/n;
       let nearby=0,resolved=0;
       for(let d=Math.max(0,col-9);d<=Math.min(nx-1,col+10);d++){
@@ -1273,12 +1313,29 @@ function localStreaks(a,rgba){
         const k=nx*j+d;
         nearby+=count[k]+count[k+nx];resolved+=high[k]+high[k+nx];
       }
-      const contrast=nearby>=125&&resolved>nearby*.35&&
+      // Even a few letters can leave a low-energy but very coherent
+      // trail. Demand stronger corroboration for sparse observations.
+      const supported=n>=61||avg<30&&rows>=9&&span>=12&&cross>.9*energy&&power>.55;
+      const contrast=supported&&nearby>=125&&resolved>nearby*(mixed ? .45 : .35)&&
         (avg<42||power>.78||sharp>scene*.40)&&total(high,i)*nearby<.56*resolved*n;
       const reliable=cross>.84*energy&&power>.44&&span>=12&&n>=70;
+      // In the middle of a whole smeared line, both neighbours can be
+      // smeared as well. Require three consecutive dense, soft windows
+      // with similar gradients and a clear loss relative to this page.
+      if(sharp>scene*.45&&n>=82&&avg<54&&total(high,i)<.055*n&&
+          rows>=8&&span>=14&&cross>.56*energy){
+        run=weak===col-1&&u*px+v*py>.14?run+1:1;
+        weak=col;
+      }
+      const band=weak===col&&run>=3;
+      if(!supported||mixed&&!contrast&&!band){px=u;py=v;continue;}
       chain=last===col-1&&u*px+v*py>.42?chain+1:1;
-      if(contrast||reliable&&(sharp>scene*.35&&chain>=2||
-          chain>=4&&n>=82&&span>=14&&(Math.abs(v)>.32&&avg<37||cross>.946*energy))){
+      // Short motion on a very crisp page may still have hard edges.
+      // Look for a chain of parallel, correlated transitions there.
+      const strip=sharp>scene*.42&&chain>=2&&n>=75&&span>=12&&
+        power>.38&&cross>.72*energy&&total(high,i)<.25*n;
+      if(contrast||band||strip||reliable&&(sharp>scene*.35&&chain>=2&&avg<56||
+          chain>=4&&n>=82&&span>=14&&(Math.abs(v)>.32&&avg<37||cross>.946*energy&&avg<54))){
         spots.push([x+16,y+12]);
       }
       last=col;px=u;py=v;
@@ -1434,7 +1491,7 @@ export function createPage(photo,ref,H0){
       // Score real detail after warping. A close shot may win even on
       // already green text, but zoom alone may not rescue poor focus.
       const score=ink?q.detail+.11*Math.log2(Math.min(2,density)):.05;
-      if(ink&&b.done&&b.ink&&q.detail<b.detail-.035)continue;
+      if(ink&&b.done&&b.ink&&!b.late&&q.detail<b.detail-.035)continue;
       const repeat=!!(ink&&!archived&&previous&&b.lastSharp===sequence);
       candidates.push({b,ink,score,detail:q.detail,recheck,emerging,repeat});
     }
@@ -1443,7 +1500,7 @@ export function createPage(photo,ref,H0){
     // White paper has no focus of its own. Only accept it when the
     // registered image shows sharp writing, never on a lone bright edge.
     const focusedPage=sharp>0&&sharp*3>=sharp+problems.focus;
-    const whole=candidates.length===blocks.length&&sharp>0&&
+    const whole=candidates.length===blocks.length&&sharp>0&&!blocks.some(b=>b.late)&&
       candidates.every(({b,score,detail,recheck,emerging})=>!recheck&&
         (!emerging||previous&&b.lastSharp===sequence)&&
         (!b.done||score>=b.best-.02&&detail>=b.detail-.02))&&
@@ -1499,7 +1556,16 @@ export function createPage(photo,ref,H0){
         if(!b.done){b[run]++;problems.steady++;}
         continue;
       }
-      if(!whole&&b.done&&(!ink||b.ink&&(score<b.best+.014||detail<b.detail-.02)))continue;
+      // A veto in the assembled page can concern ink previously rated
+      // green. Its old score cannot block repair forever. Require two
+      // matching fresh views, preserved ink and the normal join check.
+      const flagged=b.late&&b.ink;
+      if(flagged){
+        if(!repeat||!strokeOffset(previous.values,current.values,b,.82)){
+          if(!archived)b.issue=repeat?'align':'steady';
+          continue;
+        }
+      }else if(!whole&&b.done&&(!ink||b.ink&&(score<b.best+.014||detail<b.detail-.02)))continue;
       let dx=0,dy=0;
       if(!whole&&ink&&!first){
         let shift=strokeOffset(base.values,current.values,b);
@@ -1515,7 +1581,7 @@ export function createPage(photo,ref,H0){
           // a second independently registered view of this same location.
           // Compare fresh strokes, never add the inter-frame displacement
           // to the page pose. Never replace different confirmed writing.
-          const fresh=repeat&&(!b.done||emerging)&&
+          const fresh=repeat&&(!b.done||emerging||flagged)&&
             strokeOffset(previous.values,current.values,b,.82);
           if(!fresh){
             if(!archived)audit.rejectedJoin++;
@@ -1541,13 +1607,16 @@ export function createPage(photo,ref,H0){
           continue;
         }
         [dx,dy]=joined;
+        if(flagged&&!retainsBlurredInk(composite,current.values,raw.data,b,dx,dy)){
+          b.issue='align';audit.rejectedJoin++;continue;
+        }
         const left=Math.max(0,x+dx),top=Math.max(0,y+dy);
         if(!visible(raw.data,left,top,Math.min(W,x+w+dx)-left,Math.min(D,y+h+dy)-top)){
           if(!archived)b.issue='context';
           continue;
         }
       }
-      if(!archived&&b.done&&ink&&(emerging||detail>b.detail+.014))repairs++;
+      if(!archived&&b.done&&ink&&(flagged||emerging||detail>b.detail+.014))repairs++;
       b.done=true;b.late=false;b.ink=ink;b.best=score;b.detail=detail;
       if(!first){copy(b,dx,dy);if(ink)upgraded=true;}
     }
@@ -1573,7 +1642,8 @@ export function createPage(photo,ref,H0){
     // green appearance must not override a localized failure in storage.
     if((upgraded||progress<N)&&blocks.every(b=>b.done&&!b.late)){
       audit.outputChecks++;
-      for(const [u,v] of localStreaks(composite,out.data)){
+      const finalFocus=withoutRulings({values:composite,width:W,height:D},out.data);
+      for(const [u,v] of localStreaks(finalFocus.values,out.data)){
         const b=blocks.find(b=>u>=b.x&&u<b.x+b.w&&v>=b.y&&v<b.y+b.h);
         if(b&&b.ink){b.late=true;b.issue='focus';b.soft=[u/W,v/D];}
       }

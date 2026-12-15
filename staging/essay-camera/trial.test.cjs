@@ -40,7 +40,7 @@ function setup(){
   'firebase-admin/firestore':{getFirestore:()=>db,Timestamp:{now:()=>now}},'firebase-admin/storage':{getStorage:()=>({bucket:()=>bucket})},
   './lib/openai-client':{getOpenAI:()=>({withOptions:options=>{assert.equal(options.baseURL,'https://eu.api.openai.com/v1');return {responses:{create:api}}}})}};
  const loader=Module._load,entry=root+'/recognizeScanPage/scan-recognition.js';let handler;
- try{Module._load=function(k,...a){return mocks[k]??loader.call(this,k,...a)};delete require.cache[entry];handler=require(entry).recognizeScanPage}finally{Module._load=loader}
+ try{Module._load=function(k,...a){return mocks[k]??loader.call(this,k,...a)};delete require.cache[require.resolve(entry)];handler=require(entry).recognizeScanPage}finally{Module._load=loader}
  const key=sum(JSON.stringify([quizId,attemptId,questionId]));
  const trigger=(id,before,after)=>{let r=ref('scanEvidence/'+key+'/captures/'+id);return handler({data:{before:{data:()=>({state:before})},after:{ref:r,data:()=>({...map.get(r.path),state:after})}}})};
  return {map,grant,q,call,trigger,starts:()=>starts,bind:(answer,revision)=>bindConfirmedScans({db,tx,quizId,attemptId,gradingKey,answers:{q1:answer},expectedScanConfirmations:{q1:{version:1,sourceRevision:1,revision}},quiz,originalSnapshot,sessionRunId,fail:(code,m)=>{throw Error(code+': '+m)}})};
