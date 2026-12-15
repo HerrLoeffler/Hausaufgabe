@@ -16,7 +16,7 @@ const lines=[
 ];
 // The first two small lines can disappear into a soft background while
 // the larger heading and part of the body remain perfectly sharp.
-function shot(shift,blur,last,{allSoft=false,shadow=false,pencil=false,small=0}={}){
+function shot(shift,blur,last,{allSoft=false,shadow=false,pencil=false,sparse=false,small=0}={}){
   const photo=createCanvas(1536,2048),g=photo.getContext('2d');
   g.fillStyle='#322e24';g.fillRect(0,0,1536,2048);
   g.translate(136+shift,128);
@@ -37,17 +37,17 @@ function shot(shift,blur,last,{allSoft=false,shadow=false,pencil=false,small=0}=
   write('Die Maus',76,208,blur);
   g.font='27px Arial';
   lines.forEach((s,i)=>write(s,104+i*29,394+i*111,(allSoft||i%3)?Math.min(blur,4):0));
-  write('Ein Sprung!',914,1518,last);
+  write('Ein Sprung!',sparse?250:914,sparse?1200:1518,last);
   // A soft shadow across a fold on unmarked paper can look like faint ink.
   if(shadow){
     g.fillStyle='rgba(125,125,125,.32)';
     g.filter='blur(1.7px)';
-    g.fillRect(1120,1380,94,5);
+    g.fillRect(1120,sparse?1695:1380,94,5);
   }
   if(pencil){
     g.fillStyle='#777';
     g.font='20px Arial';
-    write('Wolken',1113,1387,2);
+    write('Wolken',1113,sparse?1702:1387,pencil==='sharp'?0:2);
   }
   const probe=createCanvas(384,512).getContext('2d');
   probe.drawImage(photo,0,0,384,512);
@@ -137,19 +137,19 @@ test('more blurry exposures cannot finish the sheet',()=>{
   }
 });
 
-for(const pencil of [false,true])test(pencil?
+for(const sparse of [false,true])for(const pencil of [false,true])test((sparse?'sparse footer ':'' )+(pencil?
   'repeated soft pencil writing must remain open':
-  'one passing shadow cannot pin the last target on blank paper',async t=>{
-  const first=shot(0,0,0,{shadow:true,pencil}),photo=createCanvas(1,1);
+  'one passing shadow cannot pin the last target on blank paper'),async t=>{
+  const first=shot(0,0,0,{shadow:true,pencil,sparse}),photo=createCanvas(1,1);
   const page=createPage(photo,first[0],first[1].H);
   assert.ok(page.merge(...first));
   const history=[4,8,-4,-8,4,0].map(x=>{
-    assert.ok(page.merge(...shot(x,0,0,{pencil})));
+    assert.ok(page.merge(...shot(x,0,0,{pencil,sparse})));
     return page.progress;
   });
   const image=await result(page,photo);
   let min=255;
-  for(let y=1360;y<1398;y++)for(let x=1105;x<1220;x++)min=Math.min(min,image[x+y*W]);
+  for(let y=sparse?1675:1360;y<(sparse?1713:1398);y++)for(let x=1105;x<1220;x++)min=Math.min(min,image[x+y*W]);
   t.diagnostic(JSON.stringify({history,target:page.target,min}));
   if(pencil){
     assert.ok(history.every(v=>v<N),'blurred writing counted as blank paper');
@@ -160,4 +160,30 @@ for(const pencil of [false,true])test(pencil?
     assert.equal(page.pendingText,0);
     assert.ok(min>225,'the shadow is still present in the JPEG');
   }
+});
+test('a later white occlusion may not erase low-contrast pencil strokes',async t=>{
+  const first=shot(0,0,0,{pencil:true}),photo=createCanvas(1,1);
+  const page=createPage(photo,first[0],first[1].H);
+  assert.ok(page.merge(...first));
+  for (const x of [4,8,-4,-8])assert.ok(page.merge(...shot(x,0,0)));
+  const pixels=await result(page,photo);
+  let min=255;
+  for(let y=1360;y<1398;y++)for(let x=1105;x<1220;x++)min=Math.min(min,pixels[x+y*W]);
+  t.diagnostic(JSON.stringify({progress:page.progress,reason:page.targetReason,min}));
+  assert.ok(page.progress<N&&page.pendingText>0&&min<210);
+});
+test('a late faint word on an initially covered white region needs confirmation', async t=>{
+  const first=shot(0,0,0),photo=createCanvas(1,1);
+  const page=createPage(photo,first[0],first[1].H);
+  for(const x of [0,4])assert.ok(page.merge(...shot(x,0,0)));
+  assert.equal(page.progress,N);
+  for(const x of [4,8,-4,-8])assert.ok(page.merge(...shot(x,0,0,{pencil:true})));
+  t.diagnostic(JSON.stringify({progress:page.progress,reason:page.targetReason,pending:page.pendingText}));
+  assert.ok(page.target&&page.pendingText>0);
+  for(const x of [4,8,-4,-8])assert.ok(page.merge(...shot(x,0,0,{pencil:'sharp'})));
+  const pixels=await result(page,photo);
+  let min=255;
+  for(let y=1360;y<1398;y++)for(let x=1105;x<1220;x++)min=Math.min(min,pixels[x+y*W]);
+  t.diagnostic(JSON.stringify({progress:page.progress,reason:page.targetReason,pending:page.pendingText,min}));
+  assert.ok(page.progress===N&&page.pendingText===0&&min<180);
 });
