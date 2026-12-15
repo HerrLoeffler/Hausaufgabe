@@ -133,6 +133,8 @@ def normal(v,faces):
 def render(n):
     m=WebModell(n)
     runpy.run_path(str(SRC / (n+'.py')))['build'](m)
+    if n=='emmi':runpy.run_path(str(SRC/'emmimund.py'))['add'](m)
+    if n=='remy':runpy.run_path(str(SRC/'remymund.py'))['add'](m)
     pos=[];normals=[];cols=[];fs=[];params=[];parts=[];nv=nf=0
     for name,parent,color,kind,v,f,b in m.parts:
         pos.append(v);normals.append(normal(v,f))
@@ -149,7 +151,7 @@ def render(n):
     I=np.vstack((F[:,[0,1,2]],F[:,[0,2,3]])).astype('<i4')
     print(n,nv,nf,len(parts),P.min(0),P.max(0),flush=True)
     hidden=np.zeros(len(P),bool)
-    for name,parent,a,b,*_ in parts:hidden[a:a+b]=parent.startswith(('Auge.','Blick.','Lid.'))
+    for name,parent,a,b,*_ in parts:hidden[a:a+b]=parent.startswith(('Auge.','Blick.','Lid.','Sprechmund','Zunge'))
     I=I[~hidden[I[:,0]]]
     data=struct.pack('ii',len(P),len(I))+P.astype('f').tobytes()+N.astype('f').tobytes()+I.tobytes()
     oc=np.frombuffer(subprocess.run([w/'layout'/'licht'],input=data,capture_output=True,check=True).stdout,'f').reshape(-1,3)

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GradeCrew · Im Schulgarten</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<header class="bar"><div class="top">
+<div class="brand"><img alt="" src="__BRAND_DATA__"><b>GradeCrew</b><span>Mitmachstudio</span></div>
+<div class="actions"><span id="saved">Lokal im Browser</span><button id="options" class="outline" aria-label="Notizen sichern oder laden" title="Notizen sichern oder laden" data-icon="folder"><span>Datei</span></button></div>
+</div></header>
+<main>
+<header class="mast">
+<div><p class="kicker">Klasse 5 &nbsp; / &nbsp; Deutsch &amp; Mathematik</p>
+<h1>Im Schulgarten</h1></div>
+<p id="versionMeta">Full HD · 40 s · 30 fps</p>
+</header>
+<div class="layout">
+<section class="cut" aria-label="Film und Szenen">
+<div class="viewer" id="viewer">
+<video id="film" title="Klicke ins Bild für eine punktgenaue Notiz." poster="__POSTER_DATA__" playsinline preload="auto" aria-label="40 Sekunden durch den Schulgarten. Klicke ins Bild für eine Markierung."></video>
+<button id="hero" aria-label="Film mit Ton abspielen" title="Film abspielen" data-icon="play"></button>
+<div id="captionText" hidden></div>
+<div id="pins"></div>
+<div id="zoomChip" hidden data-icon="zoom"><span></span></div>
+<div id="reader" hidden><p>Dieser Browser kann die Vorschau nicht abspielen. Wähle die 40-Sekunden-MP4 von GradeCrew aus.</p><button class="neutral" id="chooseFilm">Film auswählen</button></div>
+</div>
+<div class="scrub" id="scrub">
+<div class="track" id="track"></div><div id="marks"></div>
+<input type="range" min="1" max="1200" value="1" step="1" id="seek" aria-label="Position im Film">
+</div>
+<div class="controls">
+<div class="group">
+<button class="icon" id="play" data-icon="play" aria-label="Abspielen" title="Abspielen (Leertaste)"></button>
+<button class="icon step" id="back" data-icon="prev" aria-label="Ein Bild zurück" title="Ein Bild zurück (←)"></button>
+<button class="icon step" id="forward" data-icon="next" aria-label="Ein Bild vor" title="Ein Bild vor (→)"></button>
+<div class="time"><strong id="time">00:00,000</strong><span class="slash"> / </span><span class="end">00:40</span></div>
+</div>
+<div class="group">
+<button id="loop" aria-pressed="false" title="Aktuelle Szene wiederholen" aria-label="Aktuelle Szene wiederholen" data-icon="repeat"><span>Schleife</span></button>
+<select id="speed" title="Geschwindigkeit" aria-label="Geschwindigkeit"><option value=".5">0,5×</option><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select>
+<button class="icon" id="mute" aria-label="Stummschalten" title="Stummschalten" data-icon="sound"></button>
+<button class="icon" id="subtitle" data-icon="caption" aria-pressed="false" aria-label="Deutsche Untertitel" aria-keyshortcuts="U" title="Deutsche Untertitel (U)"></button>
+<button class="icon" id="magnify" aria-label="Zoom für diese Szene ausprobieren" title="Zoom für diese Szene ausprobieren" data-icon="zoom" aria-pressed="false"></button>
+<button class="icon" id="full" aria-label="Vollbild" title="Vollbild" data-icon="full"></button>
+</div>
+</div>
+<div id="preview" hidden>
+<label for="zoom" id="zoomName">Bild vergrößern</label>
+<input id="zoom" type="range" min="100" max="200" step="5" value="100"><output id="zoomLevel" for="zoom">100 %</output>
+<button id="resetZoom" class="textBtn">Zurücksetzen</button><button id="doneZoom" class="neutral">Fertig</button>
+<p class="hint">Klicke ins Bild, um den Fokus zu verschieben. Der Zoom gilt als Wunsch für diese Szene. Die MP4 bleibt unverändert.</p>
+</div>
+<div class="framebar">
+ <span><span id="sceneIndex"></span><span id="frameTitle"></span></span><button id="now" class="strong" hidden>Selbst lösen</button>
+ <div id="frameCount">
+  <button class="icon" id="mobileBack" data-icon="prev" aria-label="Ein Bild zurück"></button>
+  <label for="frameNo">Bild</label><input id="frameNo" type="number" inputmode="numeric" min="1" max="1200" value="1" aria-label="Bildnummer von 1 bis 1200"><span>/ 1200</span>
+  <button class="icon" id="mobileNext" data-icon="next" aria-label="Ein Bild vor"></button>
+ </div>
+</div>
+
+<nav id="scenes" class="scenes" aria-label="Szenen"></nav>
+</section>
+<aside class="rail" aria-label="Aufgaben oder Notizen">
+<div class="tabs"><button id="tryMode" aria-pressed="true" aria-controls="live">Mitmachen</button><button id="noteMode" aria-pressed="false" aria-controls="notes">Notizen <span id="badge"></span></button></div>
+<section id="live">
+<div class="invite"><div><p class="kicker">Dein Lerncheck</p><h2>Jetzt bist du dran.</h2></div>
+<svg class="flight" viewBox="0 0 98 68" aria-hidden="true"><path d="M1 43Q38 72 42 39T24 27Q17 46 62 32" stroke="#95866c" stroke-dasharray="3 5" stroke-width="1.5"/><use href="#bee" x="48" y="2" width="52" height="42"/></svg></div>
+<p class="intro" id="invitation">Wähle eine Szene zum Ausprobieren oder löse alle drei Aufgaben am Stück.</p>
+<div id="links"></div>
+<button class="strong wide" id="begin">Alle drei Aufgaben starten</button>
+<p class="hint" id="privacy">Deine Antworten bleiben auf diesem Gerät und werden beim Schließen verworfen.</p>
+</section>
+<section id="notes" hidden><section class="compose">
+<div class="row"><h2 id="editing">Änderung</h2><span class="when" data-icon="time"><span id="when">00:00,000</span></span></div>
+<p class="hint" id="draftHint">Per Klick ins Bild pausieren und eine Stelle markieren. Für eine allgemeine Notiz direkt schreiben.</p>
+<textarea id="comment" rows="3" maxlength="1600" placeholder="Was soll hier anders werden?" aria-label="Änderung beschreiben" aria-describedby="draftHint"></textarea>
+<div class="row submit">
+<div class="draftTools"><button id="unpin" class="textBtn" hidden>Ohne Punkt</button><button id="cancel" class="textBtn" hidden>Abbrechen</button></div>
+<button id="add" class="strong" disabled data-icon="plus" title="Mit ⌘ oder Strg und Enter speichern"><span>Notiz sichern</span></button>
+</div>
+</section>
+<section class="notesBox">
+<div class="boxTitle"><h3>Deine Notizen <span id="count">0</span></h3><button class="textBtn" id="jump" hidden data-icon="time">Zur Stelle</button></div>
+<div id="empty" class="hint" data-icon="note"><p>Hier erscheinen deine Wünsche in der Reihenfolge des Films.</p></div>
+<ul id="items" hidden></ul>
+</section>
+<div class="bottom">
+<button class="strong" id="copy" disabled data-icon="copy">Für ChatGPT kopieren</button>
+<p class="hint" id="help">Die Notizen bleiben hier. Füge den kopierten Text in den Chat ein.</p>
+</div>
+
+</section></aside>
+</div></main>
+__TASKS__
+<dialog id="archive" aria-labelledby="archiveHeading">
+<div class="row"><h2 id="archiveHeading">Notizen verwalten</h2><button class="icon" data-close data-icon="x" aria-label="Schließen"></button></div>
+<p id="location">Die Notizen bleiben in diesem Browser. Für ein anderes Gerät kannst du eine Kopie mit Vorschau und Notizen speichern.</p>
+<div class="actions">
+<button id="shareDocument" class="strong" data-icon="down">Film und Notizen als HTML sichern</button>
+<button id="downloadText" class="neutral" data-icon="note">Wünsche als Text für ChatGPT sichern</button>
+<button id="download" class="neutral" data-icon="down">Notizen als JSON sichern</button><button id="restore" class="outline" data-icon="folder">Notizen aus JSON ergänzen</button><div class="divider"></div><button id="replaceFilm" class="outline" data-icon="play">4K-Original öffnen</button></div>
+<p class="hint">Die HTML-Kopie enthält die Full-HD-Vorschau und deine Notizen. Die Antworten der Mitmachrunde bleiben privat und werden nicht gespeichert.</p>
+</dialog>
+<dialog id="manual" aria-labelledby="copyHeading"><div class="row"><h2 id="copyHeading">Text für ChatGPT</h2><button class="icon" data-close data-icon="x" aria-label="Schließen"></button></div><p>Markiere und kopiere den Text. Füge ihn danach im Chat zum Pitchfilm ein.</p><textarea id="handoff" rows="8" readonly aria-label="Änderungsliste"></textarea><div class="actions"><button class="neutral" id="selectAll">Alles markieren</button><button class="strong" data-close>Fertig</button></div></dialog>
+<input type="file" id="import" accept=".json,application/json" hidden><input type="file" id="media" accept=".mp4,video/mp4,video/quicktime" hidden>
+<div id="toast" role="status" hidden></div>
+<script id="transcript" type="application/json">__CAPTIONS__</script>
+<script id="snapshot" type="application/json">{}</script>
+
+<script id="review">
+__LOGIC__
+__GARDEN__
+tick();refresh();
+</script>
+<script type="application/octet-stream" id="source">__VIDEO_DATA__</script>
+<script id="boot">
+(()=>{
+ const src=by('source'),s=src.textContent.trim(),idx=s.indexOf(',')+1;
+ try{
+ if(!idx)throw Error();const parts=[];
+ for(let i=idx;i<s.length;i+=65536){const part=atob(s.slice(i,i+65536)),b=new Uint8Array(part.length);for(let j=0;j<b.length;j++)b[j]=part.charCodeAt(j);parts.push(b)}
+ tempUrl=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));video.src=tempUrl
+ }catch{by('reader').hidden=false}
+})();
+</script>
+</body>
+</html>

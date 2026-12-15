@@ -52,13 +52,18 @@ def blink(r,f,side='LR',wink=False):
   d=3 if wink else 1
   for dt,a,b in [(-4,1,.00001),(-2,.7,.00001),(-1,.27,.12),(0,.008,1),(d,.008,1),(d+1,.22,.21),(d+2,.63,.0001),(d+4,1,.00001)]:
    k(eye,f+dt,size=(1,1,a));k(lid,f+dt,size=(b,b,b))
+import runpy
+remy_mund=runpy.run_path(str(root/'src'/'remymund.py'))['animate']
+emmi_mund=runpy.run_path(str(root/'src'/'emmimund.py'))['animate']
 def speak(n):
  jaw=models[n]['Kiefer'];scale={'coco':15.5,'remy':5.4,'emmi':8.9,'wilma':24.0}[n]
  arr=voice[n]
  org=jaw.location.copy()
  for f,v in enumerate(arr):
   if v>0 or f==0 or f==1199 or arr[f-1]>0 or arr[f+1]>0:
-   k(jaw,f+1,org+Vector((0,-.004*v,-.014*v)),(scale*v,0,0))
+   if n=='remy':remy_mund(models[n],k,f+1,v)
+   elif n=='emmi':emmi_mund(models[n],k,f+1,v)
+   else:k(jaw,f+1,org+Vector((0,-.004*v,-.014*v)),(scale*v,0,0))
 for nm in models:speak(nm)
 def gaze(rig,events):
  for side,sign in [('L',-1),('R',1)]:

@@ -35,7 +35,7 @@ def pointer(p,x,y,f,h=1.):
 def press(p,x,y,ww,hh,txt,txt2,at,start=1,stop=1200,mouse=True):
  a=group(txt,window(p,'Aktion',start,stop),(x,y,.04))
  rad=.122
- panel(a,None,ww,hh,rad,(0,-.026,0),'#142C8D','Tastenkante')
+ panel(a,None,ww,hh,rad,(0,-.026,0),'#174e43','Tastenkante')
  panel(window(a,txt,1,at if txt2 else 1200),txt+'.png',ww,hh,rad,(0,0,.011))
  if txt2:panel(window(a,txt2,at+1,1200),txt2+'.png',ww,hh,rad,(0,0,.012))
  for off,dz,q in [(-14,.03,1),(-5,.045,1.034),(0,.03,.952),(4,.041,1.018),(9,.03,1)]:k(a,at+off,(x,y,dz),size=q)

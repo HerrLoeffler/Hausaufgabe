@@ -138,3 +138,7 @@ Der eigenständige Durchlauf zur Prozentrechnung ist als Ergänzung zur Fassung 
 ### 16.12.2026 · Werkstatt 05, Figuren und Ton
 - 04 H bleibt erhalten. Erster Sichttest mit stehendem Coco und gefiederten Flügeln im laufenden Blender. Neu aufgebautes Ensemble aus einzeln beweglichen Teilen, UV-Licht ist gebacken. Weiter mit Bühnenbild, Spiel und Aufgaben.
 - 9 Ausschnitte der vier vorhandenen GradeCrew-Stimmen, schnittbezogene Pegelkurven, neue Musik und Geräusche. Mischung C, 40 s bei 48 kHz, −15,78 LUFS. Keine neuen Sprachdienste. Quelldateien ohne Binärmedien, keine Veröffentlichung oder Änderung an der App.
+
+### 16.12.2026 · Werkstatt 05, erste Kameraproben
+- TB und TC im laufenden Blender geprüft. Emmis Pfoten folgen jetzt dem Tisch, alle vier Tiere haben eigene Sprechbewegungen und Augenlider. Geometrisch gerundete Mundinnenräume für Remy und Emmi ergänzt. Titel- und Rollenplatten im Bildbereich. 05 bleibt vom alten Projekt getrennt.
+- Schulgarten, Wortmarkierung, Plan, Beete und ausgefüllte Bewertung entstehen als eigene Filmansichten. Mitmachstudio mit lokalen Aufgaben und Notizen am Zeitcode mit Testbildern geprüft. Weiter mit den Reaktionen des iPads, Übergaben und vollständigem Kontrolllauf.
