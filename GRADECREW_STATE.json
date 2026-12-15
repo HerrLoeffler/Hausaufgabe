@@ -6478,6 +6478,38 @@
       "unchanged_files": 858,
       "device_test": "physical_ios_retest_pending",
       "evidence": "staging/essay-camera/HANDOFF.md · Continuous tracking, manual finish and resume, reacquisition and projected outline. 79 local cases. Both HTTP hashes verified. No new OCR or submission."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX",
+      "verified_commit": "ee410af3e5c9e5a9b7cbf7557f5b51cd3fe9859b",
+      "version": "9011a81943b78d81",
+      "release": "1797290027305000",
+      "previous_version": "6aa2301591daa504",
+      "verified_files": 860,
+      "unchanged_files": 859,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Safari camera startup repair."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX",
+      "verified_commit": "12121389fc03b4a442d9b6cc834ae6b140ef06ea",
+      "version": "4c11f026e9e701d6",
+      "release": "1797331131200000",
+      "previous_version": "a36a117061aa735f",
+      "verified_files": 860,
+      "unchanged_files": 858,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Native preview, focus, camera fallback, paper contour. 81 local tests. Both HTTP hashes verified. No new OCR or submission."
     }
   ],
   "blockers": [
