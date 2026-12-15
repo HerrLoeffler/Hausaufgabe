@@ -622,6 +622,42 @@ function strokeOffset(a,b,{x,y,w,h}){
   if(Math.abs(dx)<6&&Math.abs(dy)<6)return [dx,dy];
 }
 
+// Fine print can be a grey line on the first overview. Directly matching
+// that to sharp letters fails even on an exactly tracked sheet. Match a
+// low-pass copy at the same scale, then take pixels from the sharp original.
+// Never use this fallback on blank paper or a previously sharp region.
+function matchSoftPrint(a,b,{x,y,w,h}){
+  const n=w+1,rows=h+1,ii=new Uint32Array(n*rows);
+  for(let j=0;j<h;j++){
+    let sum=0;
+    for(let i=0;i<w;i++){
+      sum+=b[(j+y)*W+x+i];
+      ii[(j+1)*n+i+1]=ii[j*n+i+1]+sum;
+    }
+  }
+  const pos=[],values=[];
+  let sum=0,power=0;
+  for(let j=11;j<h-10;j+=3)for(let i=11;i<w-10;i+=3){
+    const k=(y+j)*W+x+i;
+    if(Math.abs(a[k-5]-a[k+5])+Math.abs(a[k-5*W]-a[k+5*W])<12)continue;
+    pos.push((j-5)*n+i-5);values.push(a[k]);sum+=a[k];power+=a[k]*a[k];
+  }
+  const size=pos.length,variance=power-sum*sum/size;
+  if(size<15||variance<40*size)return;
+  let peak=.76,best;
+  for(let v=-5;v<=5;v++)for(let u=-5;u<=5;u++){
+    let s=0,p=0,c=0;
+    for(let i=0;i<size;i++){
+      const k=pos[i]+v*n+u;
+      const val=ii[k]+ii[k+11*n+11]-ii[k+11*n]-ii[k+11];
+      s+=val;p+=val*val;c+=val*values[i];
+    }
+    const match=(c-sum*s/size)/Math.sqrt(variance*(p-s*s/size))-.001*(u*u+v*v);
+    if(match>peak){peak=match;best=[u,v];}
+  }
+  if(best&&Math.max(Math.abs(best[0]),Math.abs(best[1]))<5)return best;
+}
+
 // Local sampling rate in real camera pixels per output pixel. Account
 // for perspective and foreshortening, not the size of the enlarged JPEG.
 function sampling(H,rx,ry,{x,y,w,h}){
@@ -665,14 +701,14 @@ export function createPage(photo,ref,H0){
   const ctx=photo.getContext('2d'),out=ctx.createImageData(W,D),raw=ctx.createImageData(W,D);
   const owner=new Uint32Array(N),mask=new Uint8Array(N);
   let frames=0,base,blocks,count=0,progress=0,improvements=0,reason='steady';
-  let measured=0,registered=0,target=null;
+  let measured=0,registered=0,target=null,prior,moving=false;
   function chooseTarget(){
     // Prioritise actual writing, then the remaining paper. Stay on
     // the same area until the user has recorded it.
     if(target&&!target.done&&target.ink)return;
     target=blocks.find(b=>b.ink&&!b.done)||blocks.find(b=>!b.done);
   }
-  function merge(im,edges,shot,archived=false,trackOnly=false){
+  function merge(im,edges,shot,archived=false,trackOnly=false,now){
     const H=frames?locate(im,edges,archived):H0;
     if(!archived)measured++;
     const run=archived?'earlyRun':'run';
@@ -683,7 +719,25 @@ export function createPage(photo,ref,H0){
       }
       return;
     }
-    if(!archived)registered++;
+    if(!archived){
+      registered++;moving=false;
+      // Use the movement of inner page points, not far-off, extrapolated
+      // corners. This is a conservative veto for a whip pan, not a way
+      // to infer exposure time from the application's refresh rate.
+      if(Number.isFinite(now)){
+        const dt=now-prior?.now;
+        if(dt>0&&dt<350){
+          const drift=[[.25,.25],[.75,.25],[.25,.75],[.75,.75]].map(
+            ([u,v])=>dist(point(H,u,v),point(prior.H,u,v)));
+          moving=drift.sort((a,b)=>a-b)[1]>.58*Math.max(20,dt);
+        }
+        prior={H,now};
+      }
+      if(moving){
+        for(const b of blocks||[]){b.run=0;b.suspect=false;}
+        return H;
+      }
+    }
     if(trackOnly)return H;
     const g=shot.getContext('2d',{willReadFrequently:true});
     warp(g.getImageData(0,0,shot.width,shot.height),im,H,raw);
@@ -736,7 +790,7 @@ export function createPage(photo,ref,H0){
     const whole=candidates.length===blocks.length&&sharp>0&&
       candidates.every(({b,score})=>!b.done||score>=b.best-.035)&&
       candidates.some(({b,score,ink})=>ink&&score>b.best+.022);
-    let upgraded=false,write;
+    let upgraded=false,write,stored;
     const copy=(b,dx,dy)=>{
       write??=illumination(current,raw.data);
       for(let j=b.y;j<b.y+b.h;j++)write(b.x,b.w,j,out.data,raw.data,dx+dy*W);
@@ -755,7 +809,14 @@ export function createPage(photo,ref,H0){
       if(!whole&&b.done&&(score<b.best+.014||detail<b.detail-.02))continue;
       let dx=0,dy=0;
       if(!whole&&ink&&frames>1){
-        const shift=strokeOffset(base.values,current.values,b);
+        let shift=strokeOffset(base.values,current.values,b);
+        if(!shift&&b.done){
+          // The first exposure can remain blurry long after a better
+          // patch was saved. Match that patch in fixed page coordinates.
+          stored??=gray(out);
+          shift=strokeOffset(stored.values,current.values,b);
+        }
+        if(!shift&&!b.done)shift=matchSoftPrint(base.values,current.values,b);
         if(shift)[dx,dy]=shift;
         else{if(!b.done)problems.align++;b[run]=0;continue;}
         if(x+dx<0||x+w+dx>W)dx=0;
@@ -793,6 +854,7 @@ export function createPage(photo,ref,H0){
     get improvements(){return improvements;},get frames(){return frames;},get count(){return count;},
     get progress(){return progress;},get reason(){return reason;},
     get target(){return target&&[(target.x+target.w/2)/W,(target.y+target.h/2)/D];},
+    get moving(){return moving;},
     get sources(){return new Set(owner).size;},release(){ctx.putImageData(out,0,0);}};
 }
 
