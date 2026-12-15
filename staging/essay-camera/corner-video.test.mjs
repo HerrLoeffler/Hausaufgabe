@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createCanvas} from '@napi-rs/canvas';
-import {borders,point,tracker} from './sheet-plane.mjs';
+import {borders,point,tracker,createPage,N} from './sheet-plane.mjs';
 import {gray,soften} from './page-mosaic.mjs';
 
 // Invented sparse text with a shared heading and very little desk visible.
@@ -33,7 +33,7 @@ function render({z=1,x=36,y=28,angle=0,other=false,blur=0}={}){
   p.drawImage(g.canvas,0,0,width,height);
   let im=gray(p.getImageData(0,0,width,height));
   while(blur-->0)im=soften(im);
-  return {im,edges:borders(im),H};
+  return {im,edges:borders(im),H,shot:g.canvas};
 }
 function maxError(v,H){
   let worst=0;
@@ -64,4 +64,35 @@ test('keep a sparse page after a direct jump toward either left corner',t=>{
     assert.equal(tracker(ref.im,ref.edges.H)(other.im,other.edges),undefined,label+' wrong page after jump');
   }
   t.diagnostic('12 direct jumps, maximum error '+worst.toFixed(2)+' px at 384 × 512');
+});
+
+test('2.45x upper-left view actually replaces the tiny top line in the scan',t=>{
+  const soft=render({x:11,y:40,angle:-.05}),near=render({x:7,y:19,angle:.041,z:2.45});
+  const g=soft.shot.getContext('2d');
+  g.resetTransform();
+  const temp=createCanvas(1536,2048);
+  temp.getContext('2d').drawImage(g.canvas,0,0);
+  g.filter='blur(3px)';g.drawImage(temp,100,302,535,213,100,302,535,213);
+  const a=createCanvas(width,height).getContext('2d');
+  a.drawImage(g.canvas,0,0,width,height);
+  soft.im=gray(a.getImageData(0,0,width,height));
+  soft.edges=borders(soft.im);
+  const dst=createCanvas(1,1);
+  const m=createPage(dst,soft.im,soft.edges.H);
+  function scan(v){
+    assert.ok(m.merge(v.im,v.edges,v.shot));
+    assert.equal(m.progress,m.mask.reduce((n,k)=>n+k,0));
+    return Math.floor(100*m.progress/N);
+  }
+  function strokes(){
+    m.release();
+    const pix=gray(dst.getContext('2d').getImageData(88,202,240,33)).values;
+    return pix.reduce((sum,c)=>sum+(c<130),0);
+  }
+  const initial=[scan(soft),scan(soft),scan(soft)],before=strokes();
+  const next=[scan(near),scan(near),scan(near)],after=strokes();
+  t.diagnostic(JSON.stringify({initial,before,next,after}));
+  assert.ok(before<70,'early thin line not actually blurred');
+  assert.ok(after>200,'registered but not improved');
+  assert.ok(Math.min(...next)>=initial.at(-1));
 });
