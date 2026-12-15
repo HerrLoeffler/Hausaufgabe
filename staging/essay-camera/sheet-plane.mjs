@@ -32,17 +32,21 @@ export function solve(pairs){
     for(const a of [[x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v]])
       for(let j=0;j<8;j++)if(a[j])for(let k=0;k<9;k++)r[j][k]+=a[j]*a[k];
   }
-  for(let j=0;j<8;j++){
+  const a=solveLinear(r,8);
+  if(a)return [...a.map((v,i)=>v*(i<6?512:1)),1];
+}
+function solveLinear(r,n){
+  for(let j=0;j<n;j++){
     let p=j;
-    for(let i=j+1;i<8;i++)if(Math.abs(r[i][j])>Math.abs(r[p][j]))p=i;
+    for(let i=j+1;i<n;i++)if(Math.abs(r[i][j])>Math.abs(r[p][j]))p=i;
     [r[j],r[p]]=[r[p],r[j]];
     const d=r[j][j];if(Math.abs(d)<1e-10)return;
-    for(let k=j;k<=8;k++)r[j][k]/=d;
-    for(let i=0;i<8;i++)if(i!==j){
-      const f=r[i][j];for(let k=j;k<=8;k++)r[i][k]-=f*r[j][k];
+    for(let k=j;k<=n;k++)r[j][k]/=d;
+    for(let i=0;i<n;i++)if(i!==j){
+      const f=r[i][j];for(let k=j;k<=n;k++)r[i][k]-=f*r[j][k];
     }
   }
-  return [...r.map((v,i)=>v[8]*(i<6?512:1)),1];
+  return r.map(v=>v[n]);
 }
 // Fit a boundary from many independent rays. Reject short marks inside the
 // sheet, shadows across its middle and page edges cropped out of view.
@@ -248,17 +252,39 @@ function lettering(pts,frame,H){
   }
   return n>=24?ab/Math.sqrt(aa*bb):0;
 }
-function consensus(rows,known){
+// With only one corner in view, two long measured edges still constrain
+// the pose. Express displacements in the two edge directions and solve
+// for two scales and two perspective terms using the matched lettering.
+// The corner alone never establishes identity or confirms coverage.
+function cornerFit(rows,anchor,edges){
+  const [x,y,u,v]=anchor,a=edges.lines[y?2:0][0],b=edges.lines[x?1:3][0];
+  const r=Array.from({length:4},()=>new Float64Array(5));
+  for(const [i,j,p,q] of rows){
+    const X=i-x,Y=j-y,U=(p-u)/512,V=(q-v)/512;
+    for(const s of [[X,b*Y,-U*X,-U*Y,U],[a*X,Y,-V*X,-V*Y,V]])
+      for(let m=0;m<4;m++)for(let n=0;n<5;n++)r[m][n]+=s[m]*s[n];
+  }
+  const fit=solveLinear(r,4);
+  if(!fit)return;
+  const [w,h,g,t]=fit;
+  const Z=1-g*x-t*y;
+  if(Z<=0)return;
+  return [512*w+u*g,512*h*b+u*t,u*Z-512*(w*x+h*b*y),
+          512*w*a+v*g,512*h+v*t,v*Z-512*(w*a*x+h*y),g,t,Z].map(s=>s/Z);
+}
+function consensus(rows,known,edges){
+  const corner=known.length===1&&edges;
+  const estimate=some=>corner?cornerFit(some,known[0],edges):solve([...some,...known]);
   if(rows.length<7)return;
   let best=[],seed=31;
   const choose=()=>rows[(seed=seed*16807%2147483647)%rows.length];
   const error=(H,[x,y,u,v])=>dist(point(H,x,y),[u,v]);
   for(let t=0;t<80;t++){
-    const some=known.slice();
-    while(some.length<4)some.push(choose());
-    const H=solve(some);
+    const some=[];
+    while(some.length<(corner?3:4-known.length))some.push(choose());
+    const H=estimate(some);
     if(!isSane(H))continue;
-    const fit=rows.filter(p=>error(H,p)<1.9);
+    const fit=rows.filter(p=>error(H,p)<(corner?2.6:1.9));
     if(fit.length>best.length)best=fit;
     if(best.length>.9*rows.length)break;
   }
@@ -269,10 +295,10 @@ function consensus(rows,known){
   }
   // Refine from all matches once the seed transform is no longer tied
   // to four noisy landmarks. Reduces skew at the edge of a close-up.
-  let H=solve([...best,...known,...known]);
+  let H=estimate([...best,...known]);
   if(isSane(H)){
     const tight=rows.filter(p=>error(H,p)<1.25);
-    if(tight.length>=Math.max(8,best.length*.72))H=solve([...tight,...known,...known]);
+    if(tight.length>=Math.max(8,best.length*.72))H=estimate([...tight,...known]);
   }
   if(isSane(H)&&known.every(p=>error(H,p)<2))return H;
 }
@@ -393,8 +419,10 @@ function referenceTracker(ref,H0){
   const box=[Math.floor(Math.min(...x)),Math.floor(Math.min(...y)),Math.ceil(Math.max(...x)),Math.ceil(Math.max(...y))];
   const pts=patterns(orig,H0);
   const letters=pts.map(([x,y])=>[x,y,across(orig,H0,x,y)]).filter(p=>Math.abs(p[2])>5);
-  const features=landmarks(orig,box,13,18).map(p=>({...p,uv:point(inv,p.x,p.y)}))
+  const featuresAt=(nx,ny)=>landmarks(orig,box,nx,ny).map(p=>({...p,uv:point(inv,p.x,p.y)}))
     .filter(p=>p.uv.every(a=>a>.045&&a<.955));
+  const features=featuresAt(13,18);
+  let nearFeatures;
   const bank=landmarksAtScale(orig,1,inv);
   let last=H0,lost=0;
   return (im,edges,archived=false)=>{
@@ -411,7 +439,10 @@ function referenceTracker(ref,H0){
     });
     function fit(prediction){
       const warp=mul(prediction,inv),rows=[];
-      for(const p of features){
+      // A cropped corner contains only a fraction of the original landmarks.
+      // Densify on demand and cap the search to this case.
+      const samples=known.length===1?(nearFeatures??=featuresAt(17,24)):features;
+      for(const p of samples){
         const [u,v]=point(warp,p.x,p.y);
         if(u<0||v<0||u>=im.width||v>=im.height)continue;
         const q=match(frame,localAffine(warp,p.x,p.y),p);
@@ -420,6 +451,10 @@ function referenceTracker(ref,H0){
       // When all four edges are detected but the ink disagrees, forcing
       // those same four corners into every fit reproduces the bad pose.
       // Fit to ink alone, then require agreement with the physical edges.
+      if(known.length===1){
+        const constrained=consensus(rows,known,edges);
+        if(valid(constrained))return constrained;
+      }
       const H=consensus(rows,known.length===4?[]:known);
       if(valid(H))return H;
     }
@@ -513,10 +548,43 @@ function regions(im){
     const cols=cuts(NX,15,4,x=>seam(x+y*W,x+stop*W,2*W,1));
     for(let j=1;j<cols.length;j++){
       const x=cols[j-1]*pitch,w=cols[j]*pitch-x,h=stop-y;
-      blocks.push({x,y,w,h,rect:[x,y,w,h],best:0,run:0,ink:false,done:false});
+      // A curved paper edge can cross the fitted plane by a few pixels.
+      // Keep every output pixel but do not use the desk as a focus target.
+      const l=x===0?9:0,t=y===0?9:0;
+      const rect=[x+l,y+t,w-l-(x+w===W?9:0),h-t-(y+h===D?9:0)];
+      blocks.push({x,y,w,h,rect,best:0,run:0,ink:false,done:false});
     }
   }
   return blocks;
+}
+
+// Test local contrast at a larger scale than sensor noise. Keep faint
+// pencil strokes in the focus test even in a low-contrast, soft overview.
+function hasStroke(a,[x,y,w,h]){
+  const sum=k=>a[k]+a[k-1]+a[k+1]+a[k-W]+a[k-W-1]+a[k-W+1]+a[k+W]+a[k+W-1]+a[k+W+1];
+  let n=0;
+  for(let j=y+5;j<y+h-5;j+=2)for(let i=x+5;i<x+w-5;i+=2){
+    const k=j*W+i;
+    if(Math.max(sum(k-4),sum(k+4),sum(k-4*W),sum(k+4*W))-sum(k)>90&&++n>=4)return true;
+  }
+  return false;
+}
+
+// A broad coloured obstruction on near-white paper must not be used as
+// sharp handwriting. Thin markings still pass. This is a conservative
+// photometric heuristic, not object recognition.
+function obstructed(data,[x,y,w,h]){
+  for(let j=y+6;j<y+h-6;j+=6)for(let i=x+6;i<x+w-6;i+=6){
+    const k=4*(i+j*W);
+    if(data[k]-data[k+2]<51||data[k]-data[k+1]<24)continue;
+    let hits=0;
+    for(let v=-6;v<=6;v+=3)for(let u=-6;u<=6;u+=3){
+      const p=k+4*(u+v*W);
+      if(data[p]-data[p+2]>50&&data[p]-data[p+1]>23)hits++;
+    }
+    if(hits>=22)return true;
+  }
+  return false;
 }
 
 // Correlate actual stroke shapes against the unmixed reference. The peak
@@ -617,7 +685,7 @@ export function createPage(photo,ref,H0){
     for(let i=0;i<current.values.length;i+=257)if(raw.data[4*i+3]){
       samples++;if(current.values[i]>=253)white++;
     }
-    const whitePaper=white>samples*.53,problems={distance:0,light:0,focus:0,align:0,steady:0};
+    const whitePaper=white>samples*.53,problems={covered:0,distance:0,light:0,focus:0,align:0,steady:0};
     const candidates=[];
     let sharp=0;
     for(const b of blocks){
@@ -626,19 +694,23 @@ export function createPage(photo,ref,H0){
       if(!visible(raw.data,x,y,w,h)){b[run]=0;continue;}
       const q=quality(current,b.rect);
       const density=sampling(H,shot.width/im.width,shot.height/im.height,b);
-      const ink=!q.flat&&q.features>=12;
+      const ink=!q.flat&&q.features>=12&&hasStroke(current.values,b.rect);
       let fail;
-      if(q.light<123||q.shaded||(!whitePaper&&(q.glare||q.clipped>.9)))fail='light';
+      if(obstructed(raw.data,b.rect))fail='covered';
+      else if(q.light<123||q.shaded||(!whitePaper&&(q.glare||q.clipped>.9)))fail='light';
       else if(density<.71)fail='distance';
       else if(ink&&(!q.focused||q.detail<.61||q.score<.70))fail='focus';
       else if(!ink&&b.ink)fail='align';
-      if(ink&&fail!=='light'){
-        if(!b.ink){b.run=0;b.earlyRun=0;}
-        if(!b.ink&&b.done){
-          // A sharper view exposed previously invisible writing. White
-          // paper is not evidence that these strokes were captured.
-          b.done=false;b.best=0;
-        }
+      // A transient edge must not un-green stored paper or permanently
+      // raise the denominator. Require repeated writing evidence there.
+      const evidence=ink&&fail!=='light'&&fail!=='covered';
+      if(!b.ink&&b.done&&evidence&&(!b.suspect||archived)){
+        if(!archived)b.suspect=true;
+        continue;
+      }
+      if(!archived)b.suspect=false;
+      if(evidence){
+        if(!b.ink){b.run=0;b.earlyRun=0;b.done=false;b.best=0;}
         b.ink=true;
         if(!fail)sharp++;
       }
