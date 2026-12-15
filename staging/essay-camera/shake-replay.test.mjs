@@ -118,3 +118,20 @@ test('later shake cannot displace stored sharp ink', async t=>{
   assert.equal(page.improvements,improved);
   assert.deepEqual(after,before);
 });
+
+test('stationary dark school ruling is not directional motion',()=>{
+  const shot=createCanvas(1536,2048),g=shot.getContext('2d');
+  g.fillStyle='#35312c';g.fillRect(0,0,1536,2048);
+  g.fillStyle='#efefef';g.fillRect(136,128,W,H);
+  g.fillStyle='#67677f';
+  for(let y=228;y<1860;y+=42)g.fillRect(173,y,1180,2);
+  g.fillStyle='#202025';g.font='29px Arial';g.fillText('Der erste Schnee fiel heute.',206,308);
+  const p=createCanvas(384,512).getContext('2d');
+  p.drawImage(shot,0,0,384,512);
+  const im=gray(p.getImageData(0,0,384,512)),edge=borders(im);
+  assert.ok(edge.H);
+  const m=createPage(createCanvas(1,1),im,edge.H);
+  for(let i=0;i<3;i++)assert.ok(m.merge(im,edge,shot));
+  assert.equal(m.moving,false);
+  assert.ok(m.progress>N*.9);
+});
