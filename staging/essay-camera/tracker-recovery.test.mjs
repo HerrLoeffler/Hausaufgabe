@@ -42,14 +42,20 @@ function render(quad,{shade=false,other=false,blur=0}={}){
   while(blur-->0)im=soften(im);
   return {im,edges:borders(im),H};
 }
-function verify(v,H,epsilon=2.3){
+function maxError(v,H){
   assert.ok(H,'sheet not registered');
+  let worst=0;
   for(let y=.12;y<1;y+=.1)for(let x=.1;x<1;x+=.12){
     const [u,vv]=point(v.H,x,y);
     if(u<8||u>=width-8||vv<8||vv>=height-8)continue;
     const [a,b]=point(H,x,y);
-    assert.ok(Math.hypot(u-a,vv-b)<epsilon,'bad position '+[a-u,b-vv]);
+    worst=Math.max(worst,Math.hypot(u-a,vv-b));
   }
+  return worst;
+}
+function verify(v,H,epsilon=2.3){
+  const error=maxError(v,H);
+  assert.ok(error<epsilon,'bad position, error '+error);
 }
 const ref=render(full,{shade:true,blur:2});
 test('recover full paper under changed light, focus, perspective and narrow edge error',()=>{
@@ -81,6 +87,46 @@ test('focus improves after the reference image, then the camera moves close and 
     const v=render(full.map(([x,y],j)=>[x+(inside[j][0]-x)*t,y+(inside[j][1]-y)*t]),{shade:i%2===0});
     verify(v,locate(v.im,v.edges),3.7);
   }
+});
+test('one visible corner on a tilted close-up constrains the lettering, then the whole sheet returns',()=>{
+  for(const quad of [
+    [[63,-442],[710,-391],[729,494],[46,468]],
+    [[64,-491],[769,-480],[776,496],[60,474]]
+  ]){
+    const locate=tracker(ref.im,ref.edges.H),v=render(quad);
+    assert.deepEqual(v.edges.quad.map(Boolean),[false,false,false,true]);
+    verify(v,locate(v.im,v.edges),3);
+    const other=render(quad,{other:true});
+    assert.equal(locate(other.im,other.edges),undefined);
+    const back=render(tilted);
+    verify(back,locate(back.im,back.edges));
+  }
+});
+test('independent angled corner views recover the same paper and reject the other text',t=>{
+  let assigned=0,accurate=0,rejected=0,worst=0;
+  for(let corner=0;corner<4;corner++)for(let j=0;j<20;j++){
+    const zoom=1.38+j*.046,a=Math.sin(j*.5)*.084,c=Math.cos(a),s=Math.sin(a);
+    const quad=full.map(([x,y])=>{
+      const u=x*zoom+((corner===0||corner===3)?-5:width*(1-zoom))-width/2;
+      const v=y*zoom+(corner<2?0:height*(1-zoom))-height/2;
+      return [width/2+c*u-s*v,height/2+c*v+s*u];
+    });
+    const v=render(quad),other=render(quad,{other:true});
+    const H=tracker(ref.im,ref.edges.H)(v.im,v.edges);
+    if(H){
+      assigned++;
+      const error=maxError(v,H);
+      if(error<3.8)accurate++;
+      worst=Math.max(worst,error);
+    }
+    assert.equal(tracker(ref.im,ref.edges.H)(other.im,other.edges),undefined);
+    rejected++;
+  }
+  t.diagnostic('80 views, '+assigned+' registered, '+accurate+' within tolerance, '+
+    rejected+' mismatches rejected, maximum error '+worst.toFixed(2)+' px at 384 × 512');
+  assert.ok(accurate>=65);
+  assert.ok(assigned-accurate<=4);
+  assert.ok(worst<7);
 });
 test('reject other pages even when the heading and line heights match',()=>{
   const locate=tracker(ref.im,ref.edges.H);
