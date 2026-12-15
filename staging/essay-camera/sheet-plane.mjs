@@ -740,6 +740,93 @@ function matchSoftPrint(a,b,{x,y,w,h}){
   if(best&&Math.max(Math.abs(best[0]),Math.abs(best[1]))<5)return best;
 }
 
+// The page transform cannot account for every fold. Use real overlap
+// outside each proposed cut, including neighbours written earlier in this
+// same frame. Keep the two signed gradient components: a horizontal rule
+// constrains height but must not force a sideways jump in the word.
+function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy){
+  const seams=[];
+  function side(start,along,inside,len){
+    const pts=[];
+    let energy=0,edge=0;
+    for(let i=0;i<len;i+=2){
+      const p=start+along*i;
+      if(!confirmed[Math.floor(p/W/pitch)*NX+Math.floor(p%W/pitch)])continue;
+      for(let j=2;j<=14;j+=2){
+        const k=p-j*inside,px=k%W;
+        if(px<12||px>=W-12||k<12*W||k>=(D-12)*W)continue;
+        const u=a[k+2]-a[k-2],v=a[k+2*W]-a[k-2*W],e=u*u+v*v;
+        if(e<400)continue;
+        if(j<=6)edge+=e;
+        energy+=e;pts.push(k,u,v);
+      }
+    }
+    if(edge<2400||pts.length<15)return;
+    const similarity=(u,v)=>{
+      let cross=0,power=0;
+      const offset=u+v*W;
+      for(let i=0;i<pts.length;i+=3){
+        const k=pts[i]+offset;
+        if(!alpha[4*k+3]||!alpha[4*(k-2)+3]||!alpha[4*(k+2)+3]||
+            !alpha[4*(k-2*W)+3]||!alpha[4*(k+2*W)+3])return -1;
+        const gx=b[k+2]-b[k-2],gy=b[k+2*W]-b[k-2*W];
+        cross+=gx*pts[i+1]+gy*pts[i+2];power+=gx*gx+gy*gy;
+      }
+      return cross/Math.sqrt(energy*Math.max(power,1));
+    };
+    seams.push(similarity);
+  }
+  if(x)side(y*W+x-1,W,1,h);
+  if(x+w<W)side(y*W+x+w,W,-1,h);
+  if(y)side((y-1)*W+x,1,W,w);
+  if(y+h<D)side((y+h)*W+x,1,-W,w);
+  if(!seams.length)return [dx,dy];
+  // All crossing sides must agree. Leave the old pixels intact on a
+  // conflict and request a new view rather than averaging pen strokes.
+  function score(u,v){
+    let low=1,sum=0;
+    for(const match of seams){
+      const c=match(u,v);
+      if(c<.57)return -1;
+      low=Math.min(low,c);sum+=c;
+    }
+    return .5*(low+sum/seams.length)-.001*((u-dx)**2+(v-dy)**2);
+  }
+  let best=score(dx,dy),shift=best>=0?[dx,dy]:null;
+  if(best>.95)return shift;
+  for(let v=-9;v<=9;v++)for(let u=-9;u<=9;u++){
+    const q=score(u,v);
+    if(q>best){best=q;shift=[u,v];}
+  }
+  return shift;
+}
+
+// A plain strip of a ruled sheet can be high contrast and still have
+// no letters to focus on. Require a long, axis-aligned line with clean
+// paper on both sides. A dot, diagonal stroke or loop vetoes the shortcut.
+function ruling(s,[x,y,w,h],q){
+  if(q.axes>5||q.features<28)return false;
+  function straight(n,rows,along,across){
+    let marked=0,span=0;
+    for(let r=3;r<rows-3;r++){
+      let lo=255,hi=0;
+      const start=y*W+x+r*across;
+      for(let i=3;i<n-3;i+=2){
+        const k=start+i*along,v=(2*s[k]+s[k-1]+s[k+1])/4;
+        lo=Math.min(lo,v);hi=Math.max(hi,v);
+      }
+      if(hi-lo>12)return false;
+      if(hi<q.light-8){
+        if(!marked)span=r;
+        if(r-span>9)return false;
+        marked++;
+      }
+    }
+    return marked>0;
+  }
+  return straight(w,h,1,W)||straight(h,w,W,1);
+}
+
 // Local sampling rate in real camera pixels per output pixel. Account
 // for perspective and foreshortening, not the size of the enlarged JPEG.
 function sampling(H,rx,ry,{x,y,w,h}){
@@ -766,14 +853,16 @@ function illumination(im,data){
     while(level>0&&left>hist[level])left-=hist[level--];
     gain[i+n*j]=242/Math.max(130,level);
   }
-  return (start,len,y,dest,source,offset)=>{
-    const row=clamp(y/size-.5,0,rows-1),lo=Math.floor(row),hi=Math.min(rows-1,lo+1),t=row-lo;
+  return (start,len,y,dest,source,dx,dy,luma)=>{
+    const offset=dx+dy*W;
+    const row=clamp((y+dy)/size-.5,0,rows-1),lo=Math.floor(row),hi=Math.min(rows-1,lo+1),t=row-lo;
     for(let x=start;x<start+len;x++){
-      const col=clamp(x/size-.5,0,n-1),l=Math.floor(col),r=Math.min(n-1,l+1),a=col-l;
+      const col=clamp((x+dx)/size-.5,0,n-1),l=Math.floor(col),r=Math.min(n-1,l+1),a=col-l;
       const scale=(gain[l+n*lo]*(1-a)+gain[r+n*lo]*a)*(1-t)+(gain[l+n*hi]*(1-a)+gain[r+n*hi]*a)*t;
       const i=4*(x+y*W),k=i+offset*4;
       for(let c=0;c<3;c++)dest[i+c]=source[k+c]*scale;
       dest[i+3]=255;
+      luma[i/4]=(dest[i]+2*dest[i+1]+dest[i+2])>>2;
     }
   };
 }
@@ -800,7 +889,7 @@ export function createPage(photo,ref,H0){
   const locate=tracker(ref,H0);
   photo.width=W;photo.height=D;
   const ctx=photo.getContext('2d'),out=ctx.createImageData(W,D),raw=ctx.createImageData(W,D);
-  const owner=new Uint32Array(N),mask=new Uint8Array(N);
+  const owner=new Uint32Array(N),mask=new Uint8Array(N),composite=new Uint8Array(W*D);
   let frames=0,base,blocks,count=0,progress=0,improvements=0,reason='steady';
   let measured=0,registered=0,target=null,prior,moving=false,pendingText=0;
   // One extra luminance plane, independent of the first frame and of the
@@ -864,7 +953,7 @@ export function createPage(photo,ref,H0){
       samples++;if(current.values[i]>=253)white++;
       if(raw.data[i*4]-raw.data[i*4+2]>50)warm++;
     }
-    const whitePaper=white>samples*.53,problems={covered:0,distance:0,light:0,focus:0,align:0,steady:0};
+    const whitePaper=white>samples*.53,problems={covered:0,distance:0,light:0,focus:0,align:0,seam:0,steady:0};
     const candidates=[];
     let sharp=0;
     for(const b of blocks){
@@ -876,7 +965,8 @@ export function createPage(photo,ref,H0){
       const q=quality(current,b.rect);
       const density=sampling(H,shot.width/im.width,shot.height/im.height,b);
       if(!archived)b.density=density;
-      const ink=!q.flat&&q.features>=12&&hasStroke(current.values,b.rect);
+      const ruled=!b.ink&&ruling(current.values,b.rect,q);
+      const ink=!ruled&&!q.flat&&q.features>=12&&hasStroke(current.values,b.rect);
       let fail;
       if(warm<samples*.35&&obstructed(raw.data,b.rect))fail='covered';
       else if(q.light<123||q.shaded||(!whitePaper&&(q.glare||q.clipped>.9)))fail='light';
@@ -923,10 +1013,16 @@ export function createPage(photo,ref,H0){
         (!emerging||previous&&b.lastSharp===sequence)&&
         (!b.done||score>=b.best-.02&&detail>=b.detail-.02))&&
       candidates.some(({b,score,ink})=>ink&&score>b.best+.022)&&progress<N;
-    let upgraded=false,write,stored;
+    let upgraded=false,write;
     const copy=(b,dx,dy)=>{
       write??=illumination(current,raw.data);
-      for(let j=b.y;j<b.y+b.h;j++)write(b.x,b.w,j,out.data,raw.data,dx+dy*W);
+      // Preserve only the narrow exterior strip missing in this view.
+      // Resetting the displacement on the whole block tears the first word.
+      const left=Math.max(b.x,-dx),right=Math.min(b.x+b.w,W-dx);
+      for(let j=Math.max(b.y,-dy);j<Math.min(b.y+b.h,D-dy);j++)
+        write(left,right-left,j,out.data,raw.data,dx,dy,composite);
+      if(b.done)for(let j=b.y/pitch;j<(b.y+b.h)/pitch;j++)
+        mask.fill(1,j*NX+b.x/pitch,j*NX+(b.x+b.w)/pitch);
       for(let j=b.y/pitch;j<(b.y+b.h)/pitch;j++)
         owner.fill(frames,j*NX+b.x/pitch,j*NX+(b.x+b.w)/pitch);
     };
@@ -961,8 +1057,7 @@ export function createPage(photo,ref,H0){
         if(!shift&&b.done){
           // The first exposure can remain blurry long after a better
           // patch was saved. Match that patch in fixed page coordinates.
-          stored??=gray(out);
-          shift=strokeOffset(stored.values,current.values,b);
+          shift=strokeOffset(composite,current.values,b);
         }
         if(!shift&&(!b.done||!b.ink))shift=matchSoftPrint(base.values,current.values,b);
         if(shift)[dx,dy]=shift;
@@ -980,12 +1075,24 @@ export function createPage(photo,ref,H0){
           }
           b[run]=1;
         }
-        if(x+dx<0||x+w+dx>W)dx=0;
-        if(y+dy<0||y+h+dy>D)dy=0;
-        if(!visible(raw.data,x+dx,y+dy,w,h)){b[run]=0;continue;}
+        // Confirm against the output only once the patch is eligible.
       }
       // Only consecutive qualifying observations permit a new green region.
       if(!b.done&&++b[run]<2){problems.steady++;continue;}
+      if(!whole&&!first){
+        const joined=joinOffset(composite,current.values,raw.data,mask,b,dx,dy);
+        if(!joined){
+          if(!b.done)problems.seam++;
+          if(!archived)b.issue='seam';
+          continue;
+        }
+        [dx,dy]=joined;
+        const left=Math.max(0,x+dx),top=Math.max(0,y+dy);
+        if(!visible(raw.data,left,top,Math.min(W,x+w+dx)-left,Math.min(D,y+h+dy)-top)){
+          if(!archived)b.issue='context';
+          continue;
+        }
+      }
       if(!archived&&b.done&&ink&&(emerging||detail>b.detail+.014))repairs++;
       b.done=true;b.ink=ink;b.best=score;b.detail=detail;
       if(!first){copy(b,dx,dy);if(ink)upgraded=true;}
