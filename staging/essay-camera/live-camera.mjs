@@ -90,13 +90,16 @@ import {gray,quality} from './page-mosaic.mjs';
 import {borders,outline,createPage,paint,NX,NY,N} from './sheet-plane.mjs';
 
 function cacheDetails(source,im,cache,now){
-  if(cache.length&&now-cache.at(-1).now<350)return;
+  if(cache.length&&now-cache.at(-1).now<160)return;
   const q=quality(im,[4,4,im.width-8,im.height-8]);
   if(q.features<45||q.axes<8)return;
-  const shot=element('canvas');
-  shot.width=source.width;shot.height=source.height;
+  // Keep the first pair and the most recent pair. Reuse the third canvas
+  // instead of allocating another high-resolution surface on every pass.
+  const shot=cache.length>=4?cache.splice(2,1)[0].shot:element('canvas');
+  if(shot.width!==source.width||shot.height!==source.height){
+    shot.width=source.width;shot.height=source.height;
+  }
   shot.getContext('2d',{willReadFrequently:true}).drawImage(source,0,0);
-  if(cache.length>=3)cache.splice(1,1)[0].shot.width=0;
   cache.push({shot,im,now});
 }
 
@@ -116,6 +119,17 @@ function direction(mask){
   for(let i=0;i<N;i++)if(!mask[i])areas[Math.floor(i/(NX*NY/3))*3+Math.floor(i%NX*3/NX)]++;
   const i=areas.indexOf(Math.max(...areas));
   return ['oben links','oben','oben rechts','links','in der Mitte','rechts','unten links','unten','unten rechts'][i];
+}
+function guideScan(mosaic){
+  if(mosaic.count===N)return 'Alles grün. Tippe auf „Fertig“.';
+  switch(mosaic.reason){
+    case 'distance':return mosaic.count?'Geh '+direction(mosaic.mask)+' näher ran.':'Geh etwas näher an die Schrift.';
+    case 'light':return 'Mach mehr Licht. Vermeide Spiegelungen.';
+    case 'focus':return 'Halte still, bis die Schrift scharf ist.';
+    case 'align':return 'Halte die Kamera gerade über das Blatt.';
+    case 'steady':return 'Halte die Kamera kurz still.';
+    default:return mosaic.count?'Zeig die Stelle '+direction(mosaic.mask)+'.':'Blatt gefunden. Kurz stillhalten.';
+  }
 }
 
 export function scanPage({number,previous=[],signal,practice=false,recognition=false}){
@@ -144,7 +158,12 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     video.setAttribute('playsinline','');video.setAttribute('muted','');
     const dimensions='width:100%;height:clamp(155px,calc(100dvh - 262px),74dvh);object-fit:contain;display:block;max-width:none';
     video.style.cssText=photo.style.cssText=dimensions;
-    overlay.style.cssText=dimensions+';position:absolute;inset:0;pointer-events:none;z-index:4;opacity:1;visibility:visible;transform:translateZ(0)';
+    // Both layers come from one exposure. Leave the video playing inline
+    // underneath for immediate fallback if the pose or frame is missing.
+    const layer=dimensions+';position:absolute;inset:0;pointer-events:none';
+    shot.style.cssText=layer+';z-index:3;visibility:hidden';
+    shot.setAttribute('aria-hidden','true');shot.dataset.scanExposure='';
+    overlay.style.cssText=layer+';z-index:4;opacity:1;visibility:visible';
     overlay.setAttribute('aria-hidden','true');
     bar.max=N;bar.value=0;bar.style.cssText='width:100%;height:9px;display:block;accent-color:#58e6b1';
     bar.setAttribute('aria-label','Scharf erfasste Bereiche');
@@ -169,12 +188,16 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       for(const v of details)v.shot.width=v.shot.height=0;
       details.length=0;
     }
+    function showNative(){
+      shot.style.visibility='hidden';
+      shown.clearRect(0,0,overlay.width,overlay.height);
+    }
     function clear(){
       used=0;examined=0;dropDetails();live.textContent='';
       mosaic?.release();mosaic=null;anchor=null;overlay.width=0;bar.value=0;count.textContent='';
     }
     function stop(preserve=false){
-      serial++;scheduleGeneration++;dropDetails();shot.width=0;clearTimeout(timer);clearTimeout(watch);
+      serial++;scheduleGeneration++;dropDetails();shot.width=0;shot.style.visibility='hidden';clearTimeout(timer);clearTimeout(watch);
       if(callback!=null)video.cancelVideoFrameCallback?.(callback);
       callback=null;
       if(track)track.onended=null;
@@ -218,7 +241,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       const redo=control('Noch mal',()=>start());
       const resume=control('Weiter scannen',()=>start(true),!complete);
       const accept=()=>{
-        hint.textContent=complete?'Ist alles drauf?':'Noch nicht alles ist scharf. Prüfe das Bild.';
+        hint.textContent=complete?'Kannst du alle Wörter gut erkennen?':'Es fehlt noch Schärfe. Scanne weiter.';
         note.textContent=practice?'Nur auf diesem Gerät.':recognition?
           'Nur erfundene Texte. Beim Tippen auf „Speichern und lesen lassen“ geht diese Seite an die KI.':
           'Erst beim Speichern wird das Foto übertragen.';
@@ -241,7 +264,8 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       const token=serial;
       frame.style.maxHeight='';overlay.width=0;
       map.hidden=true;bar.style.display='block';photo.style.cssText=dimensions;frame.style.overflow='hidden';
-      frame.replaceChildren(video,overlay);actions.replaceChildren(exit);
+      frame.replaceChildren(video,overlay,shot);actions.replaceChildren(exit);
+      count.textContent='';live.textContent='';live.title='';
       hint.textContent='Die Kamera startet …';
       note.textContent='Zeig zuerst das ganze Blatt auf einem dunklen Tisch.';
       const fail=error=>{
@@ -303,7 +327,8 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
           try{
             const w=video.videoWidth,h=video.videoHeight,now=performance.now();
             if(lastPaint&&now-lastPaint>650&&!waiting){
-              shown.clearRect(0,0,overlay.width,overlay.height);
+              showNative();
+              count.textContent='Kamera pausiert';note.textContent='Dein Scan bleibt erhalten.';
               waiting=true;live.textContent='Warte auf Kamerabild …';
               hint.textContent='Die Kamera pausiert. Dein Scan bleibt erhalten.';
               if(video.paused)video.play().catch(()=>{});
@@ -318,10 +343,11 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 probe.width=overlay.width=width;probe.height=overlay.height=height;
                 const f=Math.min(1,2200/Math.max(w,h));
                 shot.width=Math.round(w*f);shot.height=Math.round(h*f);
+                live.title='Kamerabild '+w+' × '+h+' px · Verarbeitung '+shot.width+' × '+shot.height+' px';
                 actions.replaceChildren(...(mosaic?[restart,exit]:[exit]));
               }
-              // Keep the native video visible. A single uncoloured exposure
-              // supplies both the pose and the pixels being accepted.
+              // Draw once, then analyse, merge and paint synchronously.
+              // Re-reading video after processing would shift the tint.
               source.drawImage(video,0,0,shot.width,shot.height);
               ctx.drawImage(shot,0,0,width,height);
               const pixels=ctx.getImageData(0,0,width,height),im=gray(pixels);
@@ -384,28 +410,28 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 if(covered<mosaic.count||before<mosaic.improvements)changesAt=now;
                 paint(pixels,mini,mosaic.mask,H,edges,true);
                 tiny.putImageData(mini,0,0);map.hidden=false;
-                bar.value=mosaic.count;
-                count.textContent=Math.floor(100*mosaic.count/N)+' % gescannt';
+                bar.value=mosaic.progress;
+                count.textContent=H?Math.floor(100*mosaic.progress/N)+' % gescannt':'Blatt gesucht';
                 if(!canFinish&&mosaic.frames>=3&&mosaic.count>0&&!details.length){
                   canFinish=true;actions.replaceChildren(finishScan,restart,exit);
                 }
                 if(!H){
                   misses++;
-                  text=misses<5?'Halte kurz still. Ich suche die Stelle.':'Geh langsam etwas zurück.';
-                  note.textContent='Blatt gesucht · Dein Scan bleibt erhalten.';
+                  text=edges.H||edges.candidate?'Halte still. Ich vergleiche die Schrift.':
+                    misses<5?'Halte kurz still. Ich suche die Stelle.':'Zeig wieder das ganze Blatt.';
+                  note.textContent='Dein Scan bleibt erhalten.';
                 }else{
                   misses=0;
-                  text=mosaic.count===N?'Alles grün. Tippe auf „Fertig“.':
-                    mosaic.frames<=2?'Blatt gefunden. Kurz stillhalten.':
-                    mosaic.count?'Zeig die Stelle '+direction(mosaic.mask)+' näher.':'Halte ruhig. Achte auf gutes Licht.';
-                  if(!mosaic.count&&mosaic.frames>=3)text='Geh etwas zurück und halte kurz still.';
+                  text=guideScan(mosaic);
                   note.textContent=changesAt&&now-changesAt<700?'Neue Details gespeichert.':
                     mosaic.count===N?'Ich scanne weiter, bis du fertig bist.':'Orange fehlt noch. Grün ist gespeichert.';
                 }
               }
-              if(pose)shown.putImageData(pixels,0,0);
-              else shown.clearRect(0,0,width,height);
-              outline(shown,pose||edges.H||edges.candidate,!!pose&&mosaic.count===N);
+              if(pose){
+                shown.putImageData(pixels,0,0);
+                outline(shown,pose,mosaic.count===N);
+                shot.style.visibility='visible';
+              }else showNative();
               analysisErrors=0;delete live.dataset.scanError;
               lastPaint=performance.now();
               if(now-lastStats>=220||live.textContent.startsWith('Warte')){
@@ -416,7 +442,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
             }
             schedule();
           }catch(error){
-            shown.clearRect(0,0,overlay.width,overlay.height);
+            showNative();count.textContent='Blatt gesucht';note.textContent='Dein Scan bleibt erhalten.';
             analysisErrors++;
             const name=String(error?.name||'Bildfehler');
             live.dataset.scanError=name;
