@@ -60,3 +60,15 @@ Bestehende ID fortführen; Lernziel/Zielgruppe, eigene Aufgabenidee, Interaktion
 ## GradeCrew-Homepage: kuratierte Beispiele und Erstellungsweise —25Oct2026
 
 Die freigegebene Startseite ist als öffentliches, lokal bewertetes Showcase auf gradecrew.de veröffentlicht (GC-DESIGN-05, f8274f06,Hosting-only). [Arbeitsweise und Grenzen](HOMEPAGE_QUESTION_CREATION.md), [zehn maschinenlesbare Baupläne](homepage-task-blueprints.v1.json), [Nachweise](../../workstreams/homepage-release-20261025.md). VIS08,MOD01,VIS02,VIS04,EXP05 undVIS07-Variante sind zugeordnet; Standardmarkierung/Gruppe/Reihenfolge nutzen vorhandene Typen. Das ist keine Zulassung zum pädagogischen Laufzeitpool und kein Nachweis, dass Remy alle Demo-Widgets produktiv erzeugt. Das getrennt belegte echte KI-Labor PR296 für die nächste Anbindung wiederverwenden.
+
+
+## EXP05 und MOD05 · Abstimmung kippen im Aufgabenlabor
+
+**Stand 15.12.2026 · GC-EXTENDED-QUESTION-TYPES-01 · OSKAR-0b9f576c.** Eigene Testidee für GPG und Mathematik, Jahrgangsstufe 7. Keine Fremdassets. Ziel ist das Argumentieren über Mehrheiten mit mehreren möglichen Lösungen.
+
+Lernende ändern in einem fiktiven Gemeinderat so wenige Ja-Stimmen wie möglich, damit ein Antrag scheitert. Erst nach Festlegung folgt eine neue Abstimmung mit einer veränderten Koalition. Deren Ausgangslage hängt von der ersten Sitzwahl ab. Die absolute Mehrheit ist ausdrücklich vorgegeben. Die Sitzanzahl je Gruppe ist ablesbar. Während der Auswahl erscheint keine Rückmeldung zur Richtigkeit.
+
+* Ein Punkt für die kleinstmögliche Zahl von Wechseln, unabhängig von der Verteilung. Ein weiterer Punkt für die fehlenden Stimmen ausgehend von der eigenen Auswahl. Bei einem Fehler in Schritt eins bleibt Schritt zwei eigenständig lösbar.
+* Übertragbare Regel für EXP05 und MOD05. Den konstruierten Zustand festhalten, alle gültigen Wege anerkennen und die Folgefrage aus diesem Zustand neu berechnen. Verwandte Laboransätze verwenden VIS10 mit MOD08, EXP04 mit VIS12 sowie VIS11 mit VIS12.
+* Privater Laborzweig feature/oskar-credit-0b9f576c, Kern 824b4b8 und 6c4641e. Bei 20 Parameterfällen alle 8.620 Kombinationen der beiden Wechselzahlen gegen eine unabhängige Aufzählung geprüft. Davon erfüllen 110 Verteilungen das Minimum. Die Zahl bezeichnet Verteilungen, keine Schülerleistungen. UI-Teilfehler im simulierten DOM geprüft.
+* Nächster Test auf einem Touchgerät mit zwei gleich guten Sitzverteilungen und unterschiedlichem Folgeergebnis. Prüfen, ob Lehrkräfte das Verfahren und die Teilpunkte fachlich bestätigen. Keine Online-, Unterrichts- oder Poolfreigabe. [Übergabe](../../workstreams/oskar-hybrid-20261215.md#api-pilot-und-methodenprüfung).
