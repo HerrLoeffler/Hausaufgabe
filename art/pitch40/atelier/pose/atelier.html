@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GradeCrew · Figurenatelier</title>
+<style>
+:root{color-scheme:light;--green:#123e34;--muted:#546e63;--sage:#d9e8d8;--line:#dce1d7;--lime:#d8f09d;--paper:#fffef9;--amber:#eaa64e}
+*{box-sizing:border-box}
+body{margin:0;color:var(--green);font:500 14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f6f5ee}
+button,select,input,textarea{font:inherit;color:inherit;accent-color:var(--green)}
+button,select{cursor:pointer;background:var(--paper);border:1px solid var(--line);border-radius:11px;min-height:38px;padding:8px 13px;font-weight:600;transition:background .16s ease,color .16s ease}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+button:hover,select:hover{background:#edf4e9;border-color:#acc4ac}
+button:active{transform:translateY(1px)}
+button.active,.primary,.primary:hover{color:white;background:var(--green);border-color:transparent}
+.primary:hover{background:#23594b}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,canvas:focus-visible{outline:3px solid #db953b;outline-offset:2px}
+button svg,.glyph{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.row,.spread{display:flex;align-items:center;gap:10px}
+.spread,header{justify-content:space-between}
+header{height:81px;padding:0 3vw;background:var(--paper);border-bottom:1px solid var(--line)}
+.brand{font-size:21px;font-weight:750;letter-spacing:-.7px;gap:8px}
+.brand img{width:40px;height:40px;object-fit:contain}
+.brand small{font-size:15px;letter-spacing:0;border-left:1px solid #c5d0c4;padding:3px 0 3px 16px;margin-left:10px;color:var(--muted);font-weight:550}
+nav{display:flex;gap:4px;padding:4px;background:#eff1e8;border-radius:16px}
+nav button{background:transparent;border:0;min-width:88px;font-size:14px}
+nav button i{border-radius:99px;background:var(--dot);width:10px;height:10px;display:inline-block}
+main{width:min(96vw,1720px);margin:2vh auto;display:grid;grid-template-columns:1fr clamp(342px,29vw,420px);gap:18px;height:calc(96dvh - 81px);min-height:590px}
+.stage,aside{border-radius:23px;border:1px solid var(--line);overflow:hidden}
+.stage{isolation:isolate;position:relative;background:radial-gradient(ellipse at 38% 30%,#fffbdd 4%,#e0ebd9 47%,#bed6c1 100%)}
+.garden{height:100%;width:100%;position:absolute;inset:0;pointer-events:none}
+#view,#floor{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#view{cursor:grab}#view:active{cursor:grabbing}#floor{pointer-events:none}
+.placard{position:absolute;top:5%;left:5%;pointer-events:none}
+h1{font:500 clamp(42px,4.7vw,80px)/1 Georgia,serif;letter-spacing:-.055em;margin:4px 0 6px}
+.placard p{margin:0;font-size:15px;letter-spacing:.01em}
+.eyebrow{font-size:11px;font-weight:750;letter-spacing:.15em;text-transform:uppercase}
+.tools{position:absolute;top:5%;right:4%;display:flex;flex-direction:column;gap:6px}
+.tools button{width:41px;height:41px;background:#fffef9d9;border:1px solid #ffffff99;box-shadow:0 2px 6px #19331609}
+.tools button:hover{background:white}
+.tools button.active{background:var(--green)}
+.stageFoot{position:absolute;bottom:3.2%;width:100%;text-align:center;pointer-events:none}
+#hint{font-size:13px;font-weight:550;display:block;margin:auto;margin-bottom:12px}
+#gestures{pointer-events:auto;display:inline-flex;gap:3px;background:#fffef9e8;padding:5px;border-radius:17px;box-shadow:0 4px 22px #34563719}
+#gestures button{border:0;background:transparent}
+#gestures button:hover,#gestures button.active{background:var(--green);color:white}
+aside{background:var(--paper);overflow:auto;scrollbar-width:thin;padding:clamp(17px,1.8vw,28px)}
+h2{font-size:20px;letter-spacing:-.04em;margin:0;font-weight:680}
+p{margin:0}
+.sub{font-size:13px;color:var(--muted)}
+select{width:100%;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#speech{background:#f1f5eb;border:1px solid #e0ead9;border-radius:16px;padding:14px;margin:12px 0 21px}
+#speech select{margin-bottom:13px;background:transparent;min-height:27px;padding:0;border:none;font-size:13px;color:var(--muted)}
+#sentence{font:500 22px/1.22 Georgia,serif;letter-spacing:-.025em;margin-bottom:15px}
+#play{border-radius:50%;height:42px;width:42px;flex:none;padding:0}
+input[type=range]{width:100%;min-width:0;height:20px;cursor:pointer;margin:0}
+time,output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted);font-size:13px}
+#joint{margin:12px 0}
+.ctrl{margin-bottom:10px;display:block;font-size:13px;font-weight:580}
+.ctrl output{font-weight:500}
+.ctrl input{display:block;margin-top:3px}
+.text{border:none;background:none;min-height:28px;padding:3px 6px;font-size:13px;color:var(--muted)}
+.check{display:flex;align-items:center;gap:6px;cursor:pointer;font-size:13px}
+.check input{width:16px;height:16px}
+hr{margin:20px 0;border:none;border-top:1px solid var(--line)}
+dialog{background:var(--paper);color:var(--green);padding:24px;width:min(92vw,580px);border:none;border-radius:18px;box-shadow:0 25px 100px #132f2940}
+dialog::backdrop{background:#102e2973;backdrop-filter:blur(6px)}
+textarea{display:block;width:100%;height:37vh;margin:17px 0;padding:14px;font:13px/1.55 ui-monospace,monospace;resize:vertical;border-radius:10px;border:1px solid var(--line)}
+#notice{min-height:22px;color:var(--muted);margin:10px 0}
+#poses .row{flex-wrap:wrap}
+[hidden]{display:none!important}
+@media (max-width:1060px){header{height:auto;flex-wrap:wrap;padding:12px 3vw}nav{width:100%;order:4}nav button{flex:1;min-width:0}main{height:calc(96dvh - 130px)}.placard p{font-size:13px}#gestures button{padding:7px 9px;font-size:13px}}
+@media(max-width:785px){main{grid-template-columns:1fr;height:auto;margin:10px auto;width:95vw;gap:12px}.stage{height:clamp(418px,64svh,650px)}.brand small{display:none}.brand{font-size:18px}.brand img{width:32px;height:32px}.tools button{width:34px;height:34px}.eyebrow{font-size:9px}h1{font-size:35px}.placard p{font-size:12px}#gestures button,nav button{padding:7px;font-size:12px}.stageFoot{bottom:2%}#hint{font-size:11px;margin-bottom:6px}}
+@media(max-width:398px){.brand img{display:none}#gestures button{font-size:11px;padding:5px}header button{padding:7px;font-size:13px}}
+
+.mode{position:absolute;left:50%;top:5%;transform:translateX(-50%);padding:4px;display:inline-flex;gap:2px;background:#fffff6cf;border:1px solid #fff9;border-radius:16px;box-shadow:0 3px 14px #3456370b}
+.mode button{min-height:33px;padding:5px 12px;font-size:13px;border:0}
+.mode button:not(.active){background:none}
+.mode button:not(.active):hover{background:#eff4e8}
+#hold{width:100%;margin:0 0 15px}
+#hold svg{height:16px;width:16px}
+#view.edit{cursor:crosshair}#view.edit:active{cursor:grabbing}
+#view.zoomed~.placard{opacity:.16}
+#hint {min-height:18px}
+select{max-width:100%}
+aside,main,.stage{min-width:0}
+@media (max-width:1140px){.mode{top:auto;bottom:calc(3.2% + 66px)}#hint{display:none}.mode button{font-size:12px;padding:4px 10px;min-height:27px}}
+@media(max-width:785px){.mode{bottom:calc(2% + 55px)}.mode button{font-size:12px;min-height:24px}.mode button svg{height:15px;width:15px}.tools{right:2%;top:3%}}
+@media(max-width:398px){.mode{bottom:calc(2% + 52px)}}
+
+#png:disabled{opacity:.68}
+#result{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--green);color:white;box-shadow:0 6px 16px #132f2933;border-radius:12px;padding:13px 20px;z-index:5;pointer-events:none}
+@media(max-width:474px){.actions{gap:4px}.actions button{font-size:12px;padding:6px 9px}.actions svg{display:none}.brand{font-size:16px}}
+@media(max-width:365px){.actions button{font-size:11px;padding:5px 7px}.brand{font-size:14px}}
+
+.fine{display:flex;padding:3px;margin:12px 0 0;background:#f0f3eb;border-radius:12px}
+.fine button{flex:1;background:transparent;min-height:31px;border:none;padding:5px;font-size:13px;font-weight:600}
+.fine button.active{background:white;color:var(--green);box-shadow:0 1px 5px #2549341d}
+.fine button:hover{background:#ffffffa8}
+#piece{margin:12px 0}
+
+#speech .sound{margin:0 0 11px;gap:4px}
+#speech .sound select{margin-bottom:0}
+#speech #rate{width:72px;margin-left:auto;border:1px solid #d5e0d1;background:#fffefa;text-align:center;padding:1px 5px;border-radius:8px;flex-shrink:0}
+#one{color:var(--muted);font-size:13px;font-weight:600}
+.soundtrack{position:relative;flex:1;min-width:0;height:38px;display:grid;align-items:center}
+#wave{position:absolute;inset:1px 6px;display:flex;align-items:center;gap:1px;pointer-events:none}
+#wave i{background:#a9bfab;border-radius:3px;flex:1}
+#wave i.heard{background:#21604b}
+#seek{position:relative;appearance:none;background:transparent;height:100%}
+#seek::-webkit-slider-thumb{appearance:none;width:3px;height:36px;border-radius:4px;box-shadow:0 0 0 2px #f1f5eb;background:#133f35}
+#seek::-moz-range-thumb{width:3px;height:36px;border-radius:4px;box-shadow:0 0 0 2px #f1f5eb;border:0;background:#133f35}
+#poses .row{gap:7px}
+#poses .row button{font-size:13px;padding:7px 10px;flex:1}
+</style>
+</head>
+<body>
+<header>
+<div class="brand row"><img src="data:image/png;base64,##MARK##" alt="">GradeCrew <small>Figurenatelier</small></div>
+<nav aria-label="Figur auswählen" id="actors"></nav>
+<div class="row actions"><button id="png" title="Aktuelle Figur als transparentes PNG für eine 4K-Folie speichern"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 6"/></svg><span>PNG · 4K</span></button>
+<button class="primary" id="share"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 13v7h16v-7"/></svg> Pose teilen</button></div>
+</header>
+<main>
+<section class="stage" aria-label="Drehbare Figur">
+<svg class="garden" viewBox="0 0 1000 800" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="stone" x2=".32" y2="1"><stop stop-color="#f8f6df"/><stop offset="1" stop-color="#d8dfc7"/></linearGradient>
+<linearGradient id="light"><stop stop-color="#fffcef"/><stop offset="1" stop-color="#fffcec" stop-opacity="0"/></linearGradient>
+<filter id="soft"><feGaussianBlur stdDeviation="13"/></filter>
+<g id="leaf" fill="currentColor">
+<path d="M0 200Q90 90 60 0Q-28 45 0 200M4 240Q-50 102-151 112Q-120 210 4 240M-2 240Q60 115 148 132Q89 241-2 240M0 143Q-36 37-100 35Q-93 119 0 143"/>
+<path d="M0 260Q-2 125 15 68" fill="none" stroke="currentColor" stroke-width="5"/>
+</g></defs>
+<path d="M0 468 Q100 440 180 499T385 504T624 490T863 470T1000 390V640H0Z" fill="#699b79" opacity=".29" filter="url(#soft)"/>
+<g fill="none" stroke="#fffdf3" stroke-width="13" opacity=".48">
+<path d="M-25 556V348A525 458 0 0 1 1025 348V556M124 567V358A376 345 0 0 1 876 358V567M0 351H1000"/>
+<path d="M320 58V556M680 58V556" stroke-width="7"/>
+</g>
+<g filter="url(#soft)" opacity=".51" color="#47865c"><use href="#leaf" transform="translate(-22 255) rotate(-17) scale(1.46)"/><use href="#leaf" transform="translate(1010 224) rotate(20) scale(1.64)"/></g>
+<path d="M0 552Q540 539 1000 552V800H0Z" fill="url(#stone)"/>
+<path d="M0 555H313L48 800H0ZM422 554H512L293 800H149Z" fill="url(#light)" opacity=".51"/>
+<g filter="url(#soft)" color="#467557" opacity=".65"><use href="#leaf" transform="translate(53 581) rotate(26) scale(1.3)"/><use href="#leaf" transform="translate(940 662) rotate(-28) scale(1.4)"/></g>
+</svg>
+<canvas id="floor" aria-hidden="true"></canvas>
+<canvas id="view" tabindex="0" aria-label="Figur mit Maus oder Pfeiltasten drehen, mit Plus und Minus zoomen, Gelenk anklicken"></canvas>
+<div class="placard"><span class="eyebrow" id="number"></span><h1 id="name"></h1><p id="role"></p></div>
+<div class="mode" role="group" aria-label="Maus und Touch">
+<button id="orbit" class="active" aria-pressed="true" title="Kamera um die Figur drehen"><svg viewBox="0 0 24 24"><path d="M7 6l2-3h6l2 3h4v14H3V6z"/><circle cx="12" cy="13" r="4"/></svg>Drehen</button>
+<button id="move" aria-pressed="false" title="Körperteil anfassen und in die gewünschte Richtung ziehen"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M8 7l4-4 4 4M8 17l4 4 4-4M7 8l-4 4 4 4M17 8l4 4-4 4"/></svg>Bewegen</button>
+</div>
+<div class="tools">
+<button id="front" title="Vorderansicht" aria-label="Vorderansicht"><svg viewBox="0 0 24 24"><path d="M4 9a9 9 0 1 1 1 9M4 4v6h6"/></svg></button>
+<button id="spin" title="Rundumansicht" aria-label="Rundumansicht"><svg viewBox="0 0 24 24"><path d="M14 7q8 1 8 5c0 3-5 5-10 5S2 15 2 12q0-4 8-5M6 4l4 3-4 4"/></svg></button>
+<button id="pan" title="Bildausschnitt verschieben · auch mit Umschalttaste und Ziehen" aria-label="Bildausschnitt verschieben" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M3 16v5h5m8 0h5v-5M8 12h8M12 8v8"/></svg></button>
+<button id="zoomIn" title="Vergrößern" aria-label="Vergrößern"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+<button id="zoomOut" title="Verkleinern" aria-label="Verkleinern"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+</div>
+<div class="stageFoot"><span id="hint">Ziehen zum Drehen · Körperteil antippen zum Bearbeiten</span><div id="gestures"></div></div>
+</section>
+<aside>
+<div class="spread"><h2>Stimme</h2><span class="sub" id="take"></span></div>
+<div id="speech">
+<div class="row sound"><select id="line" aria-label="Filmsatz auswählen"></select><span id="one" hidden></span><select id="rate" title="Sprechtempo zur Vorschau" aria-label="Sprechtempo zur Vorschau"><option value="0.5">0,5 ×</option><option value="0.75">0,75 ×</option><option value="0.9">0,9 ×</option><option selected value="1">1 ×</option><option value="1.1">1,1 ×</option></select></div>
+<p id="sentence"></p>
+<div class="row"><button id="play" class="primary" aria-label="Abspielen"></button><div class="soundtrack"><div id="wave" aria-hidden="true"></div><input id="seek" type="range" min="0" step=".001" value="0" aria-label="Sprachposition"></div><time id="clock"></time></div>
+<audio id="clip" preload="auto"></audio>
+</div>
+<button id="hold" title="Wiedergabe anhalten und die momentane Haltung bearbeiten · Leertaste"><svg viewBox="0 0 24 24"><path d="M5 8v-4h5M14 4h5v4M5 16v4h5M14 20h5v-4M10 9v6M14 9v6"/></svg><span>Moment als Pose übernehmen</span></button>
+<div class="spread"><h2>Feinsteuerung</h2><button class="text" id="jointReset">Zurücksetzen</button></div>
+<div class="fine" role="group" aria-label="Was möchtest du bewegen?"><button id="skeleton" class="active" aria-pressed="true">Gelenke</button><button id="detail" aria-pressed="false">Einzelteile</button></div>
+<select id="joint" aria-label="Gelenk auswählen"></select>
+<select id="piece" aria-label="Einzelteil auswählen" hidden></select>
+<div id="axes"></div>
+<p class="sub" id="count"></p>
+<hr>
+<div class="spread"><h2>Mimik</h2><label class="check"><input id="idle" type="checkbox" checked>Lebendige Pose</label></div>
+<div id="eyes" style="margin-top:14px"></div>
+<button id="reset" style="width:100%">Grundpose wiederherstellen</button>
+</aside>
+</main>
+<div role="status" id="result" hidden></div>
+<dialog id="poses">
+<div class="spread"><h2>Pose übertragen</h2><button id="close" class="text">Schließen</button></div>
+<p class="sub">Kopiere den aktuellen Moment für die Regie oder füge eine gespeicherte Pose ein. Die Daten bleiben auf diesem Gerät.</p>
+<textarea id="code" aria-label="Pose als JSON" spellcheck="false"></textarea>
+<div id="notice" role="status"></div>
+<div class="row"><button id="copy" class="primary">Kopieren</button><button id="save">JSON sichern</button><button id="read">Datei öffnen</button><input id="import" type="file" accept=".json,application/json" hidden><button id="apply">Pose laden</button></div>
+</dialog>
+<script id="data" type="application/json">##DATA##</script>
+<script>
+##CODE##
+</script>
+</body></html>

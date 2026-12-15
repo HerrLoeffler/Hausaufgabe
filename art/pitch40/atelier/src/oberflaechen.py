@@ -114,7 +114,7 @@ blank(600,150,deep);mid(300,75,'Im Schulgarten',61,'b',sun);finish('title')
 blank(540,93,deep);mid(270,47,'gradecrew.de',48,'b','#f4e3a9');finish('url')
 base('','Testentwurf')
 mid(500,194,'Im Schulgarten',62,'b')
-mid(500,263,'Ein Test mit der GradeCrew',32,'m',soft)
+mid(500,263,'Was weiß deine Klasse?',32,'m',soft)
 for i in [-1,0,1]:bed(500+i*174,396,1.36,i)
 finish('start')
 base('Remy','Neuer Test')
@@ -132,13 +132,15 @@ for i,z in enumerate(['Sch','Schul','Schulga','Schulgarten','5']):
 base('Remy','Klasse 5')
 t(49,144,'Im Schulgarten',46,'b');chip(844,143,214,44,'3 Aufgaben',mint,teal,23)
 finish('entwurf')
-for i,(name,task,bg) in enumerate([('Wortarten','Markieren','#fff0cd'),('Pflanzplan','Punkte setzen','#dbeefb'),('Wasserbedarf','Begründen','#dfefe3')]):
+for i,(name,task,bg) in enumerate([('Wortarten','Markieren','#fff0cd'),('Pflanzplan','Punkte setzen','#dbeefb'),('Wasserbedarf','Rechnen','#dfefe3')]):
  blank(280,284,white);box(0,0,280,151,1,bg)
  if i==0:
   for j,(ww,xx,z,col,fg) in enumerate([(145,98,'kleine','#bedcfe',b),(144,184,'fliegt','#ffce97',o)]):
    chip(xx,47+j*58,ww,49,z,col,fg,26)
  elif i==1:gridicon(140,75)
- else:bed(140,80,2.04)
+ else:
+  box(49,39,182,74,16,white)
+  mid(141,77,'6 × 4',45,'b',teal)
  mid(140,199,name,30,'b');mid(140,242,task,23,'m',soft);finish('karte'+str(i))
 base('Emmi','Aufgabe 3 von 3')
 t(55,142,'Wasserbedarf',42,'b');chip(840,139,203,45,'Zahl eingeben','#f5e8d4','#8d5728',20)
@@ -162,9 +164,6 @@ for i in range(6):
  blank(210,58)
  t(4,29,'Nein.'[:i]+('|' if i<5 else ''),30,'d')
  finish('nein'+str(i))
-base('Secure','01     /     Wortarten',1)
-t(53,175,'Markiere die Verben und Adjektive.',37,'b')
-box(49,316,899,128,21,white,line,1.7)
 tokens='Die kleine Biene fliegt und sammelt süßen Nektar.'.split()
 size=32
 total=sum(font(size,'d').getlength(a)/S for a in tokens)+len(tokens)*10+7*1
@@ -179,8 +178,7 @@ for i,z in enumerate(tokens):
    mid(w*.5,28,z,size,'d',ink)
    if j:ln([(5,53),(w-5,53)],o if i in (3,5) else b,3)
    finish('wort%d%d'%(i,j))
- else:
-  dr2=ImageDraw.Draw(im) if False else None
+
  X+=w+1
 # redraw unmarked words on full sheet, exact spacing like separate meshes
 base('Secure','01     /     Wortarten',1)
@@ -225,14 +223,22 @@ base('Secure','Schulgarten')
 dot(500,205,62,mint);tick(500,205,4.0,teal);mid(500,330,'Test abgegeben',51,'b');mid(500,401,'Alle drei Antworten sind da.',28,'d',soft);finish('fertig')
 base('Wilma','Vorkorrektur')
 t(50,131,'Reichen 20 Liter?',34,'b')
-box(52,180,405,226,20,'#fff0ce');t(81,225,'Antwort',24,'b','#805219');t(80,299,'„Nein.“',48,'b')
-t(80,368,'6 × 4 l = 24 l',28,'d')
+box(52,175,406,112,18,'#fff0ce')
+t(76,207,'Schülerantwort',21,'d','#805219');t(76,253,'„Nein.“',40,'b')
+box(52,303,406,136,18,'#edf1ee')
+t(76,332,'Musterlösung',21,'b',soft)
+t(76,374,'6 × 4 Liter = 24 Liter',26,'d')
+t(76,412,'Es fehlen 4 Liter.',26,'b',teal)
 t(508,194,'Punktevorschlag',25,'b',soft)
-t(53,474,'Du entscheidest.',29,'b',teal)
+t(53,487,'Du entscheidest.',29,'b',teal)
 finish('wertung')
 for i,(txt1,clr,fg) in enumerate([('Antwort richtig',mint,teal),('Begründung fehlt','#ffe6d4','#9d3e09')]):
  blank(435,62,clr);dot(31,31,17,fg)
  if i:mid(31,31,'!',24,'b',white)
  else:tick(31,31,1.15)
  t(63,32,txt1,27,'b',fg);finish('pruef'+str(i))
-blank(435,69,deep);mid(217.5,35,'1 von 2 Punkten',30,'b',white);finish('vorschlag')
+blank(435,69,deep);mid(217.5,35,'1 von 2 Punkten',29,'b',white)
+for x0,tag0 in [(38,'−'),(397,'+')]:
+ dot(x0,34,22,'#31675e');mid(x0,33,tag0,27,'d',white)
+finish('vorschlag')
+blank(435,69,teal);mid(217.5,35,'1 von 2 Punkten',29,'b',white);tick(38,34,1.3,white);finish('entschieden')

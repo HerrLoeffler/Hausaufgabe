@@ -142,3 +142,7 @@ Der eigenständige Durchlauf zur Prozentrechnung ist als Ergänzung zur Fassung 
 ### 16.12.2026 · Werkstatt 05, erste Kameraproben
 - TB und TC im laufenden Blender geprüft. Emmis Pfoten folgen jetzt dem Tisch, alle vier Tiere haben eigene Sprechbewegungen und Augenlider. Geometrisch gerundete Mundinnenräume für Remy und Emmi ergänzt. Titel- und Rollenplatten im Bildbereich. 05 bleibt vom alten Projekt getrennt.
 - Schulgarten, Wortmarkierung, Plan, Beete und ausgefüllte Bewertung entstehen als eigene Filmansichten. Mitmachstudio mit lokalen Aufgaben und Notizen am Zeitcode mit Testbildern geprüft. Weiter mit den Reaktionen des iPads, Übergaben und vollständigem Kontrolllauf.
+
+### 16.12.2026 · Werkstatt 05, Feinschliff vor der Ausspielung
+- 1.200 Bilder geplant mit neun Dialogeinsätzen, vier gemeinsam geführten Gelenkmodellen und 3D-Pflanzen. Die Auflage des iPads trägt ein Holzschlitten. Gesten für die Übergaben, kein physikalischer Handschlag. Separate Schülerantwort und Musterlösung. Die Lehrkraft bestätigt den Vorschlag. Material in dieser Version auf Ruhepose beleuchtet.
+- TD–TF im laufenden Blender geprüft, Blende an den Rand verlegt und Abstand der Rüsselspitze korrigiert. Pose mit 90 benutzten Gelenken und 880 Einzelteilen, lokaler 4K-PNG-Export. Regiebuch-Script bindet später die tatsächlichen Bilder ein. Weiter mit 8-facher Kantenglättung, gepackter Szenendatei, H.264-Master und Prüfung.

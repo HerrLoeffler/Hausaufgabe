@@ -27,7 +27,7 @@ sh.show_shadows=False
 sh.show_object_outline=False
 sh.show_cavity=False
 sh.show_specular_highlight=False
-choice(s.display,'render_aa','5')
+choice(s.display,'render_aa','8')
 r.use_file_extension=True
 r.use_overwrite=False
 r.use_placeholder=False
