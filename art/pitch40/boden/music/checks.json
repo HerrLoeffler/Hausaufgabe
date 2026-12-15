@@ -1,0 +1,68 @@
+{
+  "mix": {
+    "wav": {
+      "seconds": 40,
+      "sample_rate": 48000,
+      "samples_per_channel": 1920000,
+      "channels": 2,
+      "lufs": -23.79,
+      "peak_dBTP": -5.3,
+      "stereo_correlation": 0.524,
+      "tail_nonzero_samples": 0
+    },
+    "m4a": {
+      "seconds": 40,
+      "sample_rate": 48000,
+      "samples_per_channel": 1920000,
+      "channels": 2,
+      "lufs": -23.8,
+      "peak_dBTP": -5.3,
+      "stereo_correlation": 0.524,
+      "tail_nonzero_samples": 0
+    }
+  },
+  "score": {
+    "wav": {
+      "seconds": 40,
+      "sample_rate": 48000,
+      "samples_per_channel": 1920000,
+      "channels": 2,
+      "lufs": -23.9,
+      "peak_dBTP": -5.61,
+      "stereo_correlation": 0.517,
+      "tail_nonzero_samples": 0
+    },
+    "m4a": {
+      "seconds": 40,
+      "sample_rate": 48000,
+      "samples_per_channel": 1920000,
+      "channels": 2,
+      "lufs": -23.91,
+      "peak_dBTP": -5.61,
+      "stereo_correlation": 0.517,
+      "tail_nonzero_samples": 0
+    }
+  },
+  "foley": {
+    "wav": {
+      "seconds": 40,
+      "sample_rate": 48000,
+      "samples_per_channel": 1920000,
+      "channels": 2,
+      "lufs": -36.82,
+      "peak_dBTP": -12.85,
+      "stereo_correlation": 0.796,
+      "tail_nonzero_samples": 0
+    },
+    "m4a": {
+      "seconds": 40,
+      "sample_rate": 48000,
+      "samples_per_channel": 1920000,
+      "channels": 2,
+      "lufs": -36.85,
+      "peak_dBTP": -12.88,
+      "stereo_correlation": 0.796,
+      "tail_nonzero_samples": 0
+    }
+  }
+}

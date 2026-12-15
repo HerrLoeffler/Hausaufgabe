@@ -1,0 +1,9 @@
+# Atelier 03.1  /  GC-DESIGN-05
+
+Die Dateien gehören zur Vorproduktion des 40-Sekunden-Pitches. Die 120 Bilder der Bewegungsprobe sind eine separate Choreografie. Für die Bedienung und Grenzen siehe Atelier.md.
+
+1. Regiematerial unter buch aufbauen. Reihenfolge in buch/src/README.md. Die lokalen Markenbilder und gerenderten Dateien liegen außerhalb von Git.
+2. Ton unter music mit palette.py, score.py, foley.py und finish.py produzieren. Die generierten .npy-Dateien sind Zwischenprodukte. Python 3.12 mit NumPy und PyAV.
+3. In der bereits geöffneten Blender-Sitzung 5.2.2 die neue Szene getrennt erzeugen. Vorher Unterordner proof, stage und output anlegen. Für den Atelier-Auftrag die Textdatei proof/auftrag mit dem Inhalt „atelier 2“ anlegen. src/go.py in der laufenden App mit runpy.run_path starten. Ein Token nur für einen Durchlauf. Vor dem Rendern den bisherigen Tab sichern. Erst nach beendeter Animation weiterarbeiten. Das Skript tastet den Vorgängerschnitt nicht an. Blender setzt beim Speichern der separaten Szene die Zielauflösung 3840 × 2160. Die schnelle Bewegungskontrolle rechnet mit halber Kantenlänge.
+4. Über src/netz.py die Webgeometrie erstellen und in src/atelier.html den Marker __NETZ__ mit dem Inhalt von stage/netz.json ersetzen. Das Ergebnis heißt stage/Atelier.html. src/testatelier.cjs simuliert die JavaScript-Steuerung und überprüft die Transformationsmatrizen. Die Shader selbst brauchen eine WebGL-2-Umgebung.
+5. Mit src/filmprobe.py die MP4 schreiben. src/pultbau.py sowie src/pultbau.py --check einbetten und prüfen. Mit node buch/src/testpult.cjs output/GradeCrew-Regiepult-31.html die Notizen und Navigation prüfen. src/paket.py führt die Ausgaben zusammen und sichert Prüfsummen. Die separaten Nutzdateien sind mit ihren Prüfsummen in abnahme.json beschrieben.

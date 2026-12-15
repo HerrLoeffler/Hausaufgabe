@@ -1,0 +1,383 @@
+{
+  "fx": [
+    {
+      "start": 5,
+      "end": 9,
+      "pan": -0.04,
+      "peak": -34,
+      "name": "Cocos Einatmer"
+    },
+    {
+      "start": 42,
+      "end": 52,
+      "pan": -0.16,
+      "peak": -37,
+      "name": "Flügel öffnet"
+    },
+    {
+      "start": 67,
+      "end": 72,
+      "pan": -0.05,
+      "peak": -31,
+      "name": "Falz fassen"
+    },
+    {
+      "start": 76,
+      "end": 85,
+      "pan": 0.07,
+      "peak": -33,
+      "name": "Karte herausziehen"
+    },
+    {
+      "start": 103,
+      "end": 120,
+      "pan": 0.25,
+      "peak": -21,
+      "name": "Vorderkante passiert"
+    },
+    {
+      "start": 121,
+      "end": 126,
+      "pan": 0.3,
+      "peak": -26,
+      "name": "Karte ankommen lassen"
+    },
+    {
+      "start": 127,
+      "end": 136,
+      "pan": 0.29,
+      "peak": -24,
+      "name": "Rüssel fängt"
+    },
+    {
+      "start": 148,
+      "end": 151,
+      "pan": 0.19,
+      "peak": -36,
+      "name": "Gehäuse unter Last"
+    },
+    {
+      "start": 157,
+      "end": 164,
+      "pan": 0.17,
+      "peak": -33,
+      "name": "Papier in der Walze"
+    },
+    {
+      "start": 181,
+      "end": 184,
+      "pan": 0.14,
+      "peak": -31,
+      "name": "Erster Anschlag"
+    },
+    {
+      "start": 188,
+      "end": 192,
+      "pan": 0.21,
+      "peak": -34,
+      "name": "Zweiter Anschlag"
+    },
+    {
+      "start": 196,
+      "end": 200,
+      "pan": 0.17,
+      "peak": -35,
+      "name": "Feder löst"
+    },
+    {
+      "start": 232,
+      "end": 239,
+      "pan": 0.23,
+      "peak": -19,
+      "name": "Einmal Return"
+    },
+    {
+      "start": 245,
+      "end": 253,
+      "pan": -0.11,
+      "peak": -27,
+      "name": "Stapel entspannt"
+    },
+    {
+      "start": 255,
+      "end": 264,
+      "pan": -0.26,
+      "peak": -25,
+      "name": "Erste Karte steigt"
+    },
+    {
+      "start": 265,
+      "end": 277,
+      "pan": -0.07,
+      "peak": -22,
+      "name": "Durch die Kartenebene"
+    },
+    {
+      "start": 278,
+      "end": 286,
+      "pan": 0.09,
+      "peak": -26,
+      "name": "Fächer öffnet"
+    },
+    {
+      "start": 299,
+      "end": 303,
+      "pan": 0.2,
+      "peak": -36,
+      "name": "Kanten bremsen"
+    },
+    {
+      "start": 315,
+      "end": 317,
+      "pan": -0.25,
+      "peak": -29,
+      "name": "Wortpaar sitzt"
+    },
+    {
+      "start": 340,
+      "end": 346,
+      "pan": 0,
+      "peak": -29,
+      "name": "Wortfeld füllt sich"
+    },
+    {
+      "start": 361,
+      "end": 378,
+      "pan": -0.18,
+      "peak": -35,
+      "name": "Reihe zieht vorüber"
+    },
+    {
+      "start": 391,
+      "end": 406,
+      "pan": 0.04,
+      "peak": -27,
+      "name": "Fläche kommt näher"
+    },
+    {
+      "start": 409,
+      "end": 416,
+      "pan": 0.25,
+      "peak": -22,
+      "name": "Spitze stoppt Papier"
+    },
+    {
+      "start": 428,
+      "end": 432,
+      "pan": 0.16,
+      "peak": -34,
+      "name": "Zweite Pfote stützt"
+    },
+    {
+      "start": 467,
+      "end": 471,
+      "pan": -0.09,
+      "peak": -36,
+      "name": "Stift frei"
+    },
+    {
+      "start": 491,
+      "end": 508,
+      "pan": -0.1,
+      "peak": -30,
+      "name": "Belag freilegen"
+    },
+    {
+      "start": 518,
+      "end": 525,
+      "pan": -0.15,
+      "peak": -29,
+      "name": "Fläche beruhigt sich"
+    },
+    {
+      "start": 561,
+      "end": 567,
+      "pan": -0.07,
+      "peak": -23,
+      "name": "Aufgabe übernehmen"
+    },
+    {
+      "start": 579,
+      "end": 587,
+      "pan": 0.08,
+      "peak": -33,
+      "name": "Karte vorschieben"
+    },
+    {
+      "start": 588,
+      "end": 604,
+      "pan": 0.02,
+      "peak": -31,
+      "name": "Papier wird Glas"
+    },
+    {
+      "start": 636,
+      "end": 640,
+      "pan": -0.14,
+      "peak": -29,
+      "name": "Orange wählen"
+    },
+    {
+      "start": 657,
+      "end": 663,
+      "pan": 0.13,
+      "peak": -31,
+      "name": "„springt“ markieren"
+    },
+    {
+      "start": 681,
+      "end": 687,
+      "pan": -0.13,
+      "peak": -31,
+      "name": "„landet“ markieren"
+    },
+    {
+      "start": 702,
+      "end": 706,
+      "pan": 0.03,
+      "peak": -34,
+      "name": "Blau wählen"
+    },
+    {
+      "start": 720,
+      "end": 722,
+      "pan": -0.09,
+      "peak": -26,
+      "name": "„flinke“ markieren"
+    },
+    {
+      "start": 743,
+      "end": 749,
+      "pan": 0.05,
+      "peak": -28,
+      "name": "„weichen“ markieren"
+    },
+    {
+      "start": 769,
+      "end": 774,
+      "pan": 0.19,
+      "peak": -25,
+      "name": "Weiter"
+    },
+    {
+      "start": 807,
+      "end": 812,
+      "pan": -0.17,
+      "peak": -26,
+      "name": "Aktives A antippen"
+    },
+    {
+      "start": 842,
+      "end": 850,
+      "pan": 0.11,
+      "peak": -23,
+      "name": "A setzen"
+    },
+    {
+      "start": 867,
+      "end": 872,
+      "pan": -0.17,
+      "peak": -26,
+      "name": "B auswählen"
+    },
+    {
+      "start": 895,
+      "end": 903,
+      "pan": 0.18,
+      "peak": -23,
+      "name": "B setzen"
+    },
+    {
+      "start": 921,
+      "end": 929,
+      "pan": 0.19,
+      "peak": -22,
+      "name": "Abgeben"
+    },
+    {
+      "start": 931,
+      "end": 942,
+      "pan": -0.15,
+      "peak": -26,
+      "name": "Antwort vorlegen"
+    },
+    {
+      "start": 1003,
+      "end": 1012,
+      "pan": -0.12,
+      "peak": -28,
+      "name": "Schatten unterstreichen"
+    },
+    {
+      "start": 1091,
+      "end": 1097,
+      "pan": -0.07,
+      "peak": -30,
+      "name": "Vorschlag bestätigen"
+    },
+    {
+      "start": 1111,
+      "end": 1126,
+      "pan": 0,
+      "peak": -23,
+      "name": "Karte zum Logo drehen"
+    }
+  ],
+  "dialogue": [
+    {
+      "start": 10,
+      "end": 102,
+      "who": "Coco"
+    },
+    {
+      "start": 143,
+      "end": 198,
+      "who": "Remy"
+    },
+    {
+      "start": 207,
+      "end": 229,
+      "who": "Coco"
+    },
+    {
+      "start": 287,
+      "end": 379,
+      "who": "Coco"
+    },
+    {
+      "start": 433,
+      "end": 513,
+      "who": "Emmi"
+    },
+    {
+      "start": 570,
+      "end": 612,
+      "who": "Coco"
+    },
+    {
+      "start": 626,
+      "end": 674,
+      "who": "Coco"
+    },
+    {
+      "start": 694,
+      "end": 735,
+      "who": "Emmi"
+    },
+    {
+      "start": 973,
+      "end": 1050,
+      "who": "Wilma"
+    },
+    {
+      "start": 1058,
+      "end": 1102,
+      "who": "Coco"
+    },
+    {
+      "start": 1127,
+      "end": 1171,
+      "who": "Coco"
+    }
+  ]
+}

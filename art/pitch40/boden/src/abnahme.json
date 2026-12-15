@@ -1,0 +1,30 @@
+{
+  "GradeCrew-Atelier-31.blend": {
+    "sha256": "e4455fc4014a2f5d94838045d64c4ff0146c4a83a28fb3e749ca92fb8465aa7c",
+    "bytes": 3116800
+  },
+  "GradeCrew-Atelier-4K.jpg": {
+    "sha256": "0baf495e8ade479ba1160fd6eab1404114689386eabe7306b237432290e48166",
+    "bytes": 1179108
+  },
+  "GradeCrew-Bewegungsprobe.mp4": {
+    "sha256": "cb50c44977ab51732e7ec58e6b0eb3ebe9241eee8ea8e70e3dcacda6e9e1a05d",
+    "bytes": 4006203
+  },
+  "GradeCrew-Die-Uebergabe.m4a": {
+    "sha256": "eb1ba4bf9dedfe0c875cd24f8f1a0ce802053c898d175c7fc8835d357aaf38c6",
+    "bytes": 1089517
+  },
+  "GradeCrew-Produktionsdaten-31.zip": {
+    "sha256": "727dac8c682ad92ab4e82884ba7a24c375554aad6707a0c06728a8912e75541c",
+    "bytes": 30099406
+  },
+  "GradeCrew-Regiebuch-31.pdf": {
+    "sha256": "409f948ec1283db0a2e3a5c2b25a0f51b7fb08878c339e78768477657d311682",
+    "bytes": 18116031
+  },
+  "GradeCrew-Regiepult-31.html": {
+    "sha256": "fc328425a5f9d910cc2471a2efb1881523a9122ccb8647a17a8f7c165e472f56",
+    "bytes": 26990687
+  }
+}

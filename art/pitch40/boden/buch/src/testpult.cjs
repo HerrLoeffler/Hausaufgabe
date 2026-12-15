@@ -1,6 +1,6 @@
 /* node src/testpult.cjs [output/GradeCrew-Regiebuch.html] — offline DOM and reference checks */
 const fs=require('node:fs'),path=require('node:path'),A=require('node:assert/strict');
-let lib;try{lib=require('jsdom')}catch{lib=require('../../../math-classroom-learning-ux-20261016/tools/games/node_modules/jsdom')}
+let lib;try{lib=require('jsdom')}catch{lib=require('../../../../math-classroom-learning-ux-20261016/tools/games/node_modules/jsdom')}
 const {JSDOM,VirtualConsole}=lib;
 const read=p=>fs.readFileSync(path.resolve(__dirname,p),'utf8');
 let source=process.argv[2]?fs.readFileSync(process.argv[2],'utf8'):read('pult.html');

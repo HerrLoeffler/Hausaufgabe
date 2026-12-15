@@ -1,0 +1,205 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GradeCrew · Figurenatelier</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0;color:#f5f6ff;background:#0d1832;font:15px/1.48 'Avenir Next',-apple-system,BlinkMacSystemFont,Arial,sans-serif;accent-color:#d6c9ff}
+button,input{font:inherit;color:inherit;cursor:pointer}button{border:0;background:transparent;padding:9px 13px;border-radius:7px;line-height:1.28}button:hover{background:#324365}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #ffc874;outline-offset:-2px}
+main{display:grid;grid-template-columns:1fr clamp(270px,28vw,370px);min-height:100%}#scene{position:relative;min-height:390px;background:#0b2850}
+canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}canvas:active{cursor:grabbing}
+nav{display:flex;position:absolute;top:15px;left:50%;transform:translateX(-50%);background:rgba(8,19,44,.84);border:1px solid #ffffff36;border-radius:10px;padding:4px;box-shadow:0 6px 40px #05173045}
+nav button{font-weight:620;color:#dddff6;font-size:14px}nav button[aria-pressed=true]{color:#111b37;background:#f8f9ff}
+#tip{position:absolute;left:10px;right:10px;bottom:15px;text-align:center;pointer-events:none;color:#dae6ff;text-shadow:0 1px 5px #061b2e;font-size:13px}
+aside{padding:clamp(16px,2.1vw,30px);display:flex;flex-direction:column;justify-content:center;gap:15px;border-left:1px solid #35425e}
+h1,p{margin:0}h1{font-size:clamp(24px,2.35vw,33px);letter-spacing:-.7px}p{font-size:14px;color:#c3d1ee;text-wrap:pretty}#desc{min-height:3em}
+#cue{padding:12px 16px;font-weight:650;color:#101936;background:#d6caff;display:flex;align-items:center;justify-content:center;gap:8px}#cue:hover{background:#ede7ff}#cue[aria-pressed=true]{background:#ffd392}
+.row{display:flex;justify-content:space-between;align-items:center;font-weight:560}
+input{display:block;width:100%;margin:7px 0 0;height:22px}
+output{font:13px Menlo,monospace;color:#e3ddff}
+.bar{border-top:1px solid #30415e;display:flex;padding-top:11px;gap:5px;flex-wrap:wrap;justify-content:space-between;align-items:center}#ground{color:#92e5d6;font-size:13px}#reset{background:#263451;font-size:14px}#reset:hover{background:#354867}
+#error{position:absolute;inset:40% 10% auto;text-align:center;background:#101b38;padding:20px;border-radius:14px}
+@media(max-width:670px){main{grid-template-columns:1fr;grid-template-rows:minmax(320px,58vh) auto}#scene{min-height:320px}aside{border-left:0;border-top:1px solid #35425e;gap:11px;padding:14px 18px 22px}#desc{min-height:0}h1{font-size:23px}nav{top:9px}nav button{font-size:13px;padding:8px 11px}#tip{font-size:12px;bottom:8px}input{margin-top:3px}}
+@media(max-height:500px) and (min-width:671px){aside{gap:7px;padding:11px 16px}nav{top:8px}#scene{min-height:350px}.bar{padding-top:7px}#cue{padding:9px}input{margin-top:1px}}
+</style></head>
+<body><main>
+<section id="scene" aria-label="Figur in 3D">
+ <canvas id="view" tabindex="0" aria-label="Figur drehen mit der Maus oder den Pfeiltasten"></canvas>
+ <nav id="tabs" aria-label="Figur auswählen"></nav>
+ <div id="tip">Zum Drehen ziehen · Pfeiltasten für feine Schritte</div>
+ <div id="error" hidden>Die interaktive Ansicht braucht WebGL 2. Das Foto und der kurze Film lassen sich auch ohne WebGL ansehen.</div>
+</section>
+<aside>
+ <div><h1 id="name">Coco</h1><p id="desc"></p></div>
+ <button type="button" id="cue" aria-pressed="false">Geste abspielen</button>
+ <label><span class="row">Ansicht<output id="out0"></output></span><input id="ang" type="range" min="-180" max="180" value="0"></label>
+ <label><span class="row">Kopfdrehung<output id="out1"></output></span><input id="turn" type="range" min="-22" max="22" value="0"></label>
+ <label><span class="row"><span id="part">Flosse</span><output id="out2"></output></span><input id="pose" type="range" min="0" max="100" value="0"></label>
+ <div class="bar"><span id="ground"></span><button type="button" id="reset">Zurücksetzen</button></div>
+</aside>
+</main>
+<script type="application/json" id="models">__NETZ__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),canvas=$('view'),gl=canvas.getContext('webgl2',{alpha:false,antialias:true,preserveDrawingBuffer:false});
+const actors=JSON.parse($('models').textContent), $a=[$('ang'),$('turn'),$('pose')];
+const config={
+ Remy:['Rüssel','Remy nimmt die Ohren zurück und hebt die Rüsselspitze. Die Maschine bleibt am Platz.','Sitz und Füße',[-.46,-.38,.33,.32],[.75,-.38,.33,.32],[.31,-.82,.54,.32],[-.04,.04,.65,.56]],
+ Emmi:['Stift','Emmi spitzt ein Ohr und hebt den Stift. Das Blatt liegt in der anderen Pfote.','Beide Pfoten',[-.26,-.1,.19,.23],[.26,-.1,.19,.23],[0,0,.001,.001],[0,0,.5,.31]],
+ Coco:['Flosse','Coco gibt das Wort weiter. Schau von der Seite, wie die Flosse den Bogen führt.','Sitz und Fersen',[-.41,-.43,.22,.21],[.41,-.43,.22,.21],[0,.05,.38,.38],[0,-.08,.61,.52]],
+ Wilma:['Schreibflügel','Wilma senkt den Blick zum Prüfbogen und setzt zum Haken an. Die Brille folgt dem Kopf.','Beide Füße',[-.26,-.15,.22,.2],[.26,-.15,.22,.2],[0,0,.001,.001],[0,-.05,.55,.3]]
+};
+const vs=`#version 300 es
+layout(location=0) in vec3 position;
+layout(location=1) in vec3 normal;
+uniform mat4 M;
+uniform vec2 size;
+uniform vec2 dir;
+uniform float span;
+out vec3 N;
+out vec3 P;
+void main(){
+ P=(M*vec4(position*.0001,1.)).xyz;
+ N=mat3(M)*normal;
+ vec3 q=P-vec3(0.,-.075,.995);
+ vec2 p=vec2(q.x*dir.x-q.y*dir.y,q.x*dir.y+q.y*dir.x);
+ vec3 c=vec3(p.x,.201*p.y+.97959*q.z,.97959*p.y-.201*q.z);
+ gl_Position=vec4((c.xy*2./span)*vec2(size.y/size.x,1.)+vec2(0.,-min(.086,33./size.y)),c.z*.05,1.);
+}`;
+const fs=`#version 300 es
+precision highp float;
+in vec3 N;in vec3 P;
+out vec4 frag;
+uniform vec3 rgb;
+uniform vec2 dir;
+uniform float shine;
+void main(){
+ vec3 n=normalize(N);
+ vec3 eye=vec3(-dir.y*.97959,-dir.x*.97959,.201);
+ vec3 right=vec3(dir.x,-dir.y,0.);
+ vec3 key=normalize(eye*.58-right*.55+vec3(0.,0.,.95));
+ vec3 fill=normalize(eye*.63+right*.83+vec3(0.,0.,.31));
+ float l1=max(dot(n,key),0.), l2=max(dot(n,fill),0.);
+ float rim=pow(max(0.,1.-max(0.,dot(n,eye))),2.)*max(0.,dot(n,normalize(vec3(0.,0.,1.)-eye*.53)));
+ float hi=pow(max(0.,dot(n,normalize(key+eye))),shine>0.5?72.:22.);
+ vec3 base=pow(rgb,vec3(2.2));
+ vec3 col=base*(vec3(.31,.345,.405)+vec3(.72,.64,.59)*l1+vec3(.24,.275,.31)*l2);
+ col+=vec3(.34,.45,.67)*rim*(.25+rgb*.69)+vec3(1.,.98,.93)*hi*(shine*.24+.014);
+ col*=.8+.2*smoothstep(0.,.25,P.z);
+ frag=vec4(pow(clamp(col,0.,1.),vec3(.4545)),1.);
+}`;
+const planeVS=`#version 300 es
+out vec2 uv;
+void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2); gl_Position=vec4(uv*2.-1.,.98,1.);}`;
+const planeFS=`#version 300 es
+precision highp float;
+out vec4 frag;in vec2 uv;
+uniform vec2 dir;uniform vec2 size;uniform float span;uniform vec4 pts[4];
+void main(){
+ vec2 a=(uv*2.-1.+vec2(0.,min(.086,33./size.y)))*vec2(size.x/size.y,1.)*span*.5;
+ a.y=(a.y+.995*.97959)/.201;
+ vec2 p=vec2(a.x*dir.x+a.y*dir.y,-a.x*dir.y+a.y*dir.x)-vec2(0.,.075);
+ float shade=0.;
+ for(int i=0;i<4;i++){vec2 d=(p-pts[i].xy)/pts[i].zw;shade+=exp(-dot(d,d)*(i==3?.54:1.18))*(i==3?.44:.57);}
+ float halo=exp(-dot((uv-.5)*vec2(1.7,1.25),(uv-.5)*vec2(1.7,1.25)));
+ vec3 bg=mix(vec3(.029,.069,.17),vec3(.13,.317,.515),halo);
+ bg+=vec3(.04,.016,.076)*uv.x+vec3(.013,.066,.059)*(1.-uv.x);
+ bg+=.045*exp(-abs(a.y)*.5);
+ frag=vec4(bg*exp(-shade*1.65),1.);
+}`;
+function program(a,b){
+ const s=gl.createProgram();
+ for(const [kind,src] of [[gl.VERTEX_SHADER,a],[gl.FRAGMENT_SHADER,b]]){
+  const k=gl.createShader(kind);gl.shaderSource(k,src);gl.compileShader(k);
+  if(!gl.getShaderParameter(k,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(k));
+  gl.attachShader(s,k);
+ }
+ gl.linkProgram(s);if(!gl.getProgramParameter(s,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(s));
+ const u={};for(const n of ['size','dir','M','span','rgb','shine','pts[0]'])u[n]=gl.getUniformLocation(s,n);
+ return {s,u};
+}
+const D=Math.PI/180,unit=()=>[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1];
+function mul(a,b){const r=new Float32Array(16);for(let i=0;i<16;i++){const j=i&3,k=i&12;r[i]=a[j]*b[k]+a[j+4]*b[k+1]+a[j+8]*b[k+2]+a[j+12]*b[k+3]}return r}
+function mat(p,x=0,y=0,z=0){
+ const X=x*D,Y=y*D,Z=z*D,c=Math.cos,s=Math.sin;
+ let a=unit(),b=unit(),d=unit();
+ a[5]=a[10]=c(X);a[6]=s(X);a[9]=-a[6];
+ b[0]=b[10]=c(Y);b[8]=s(Y);b[2]=-b[8];
+ d[0]=d[5]=c(Z);d[1]=s(Z);d[4]=-d[1];
+ let m=mul(d,mul(b,a));
+ for(let j=0;j<3;j++)m[12+j]=p[j]-m[j]*p[0]-m[j+4]*p[1]-m[j+8]*p[2];
+ return m;
+}
+function raw(txt){const a=atob(txt),b=new Uint8Array(a.length);for(let i=0;i<b.length;i++)b[i]=a.charCodeAt(i);return b}
+function setup(a) {
+ const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+ for(const [name,target] of [['v',gl.ARRAY_BUFFER],['i',gl.ELEMENT_ARRAY_BUFFER]]){
+  gl.bindBuffer(target,gl.createBuffer());gl.bufferData(target,raw(a[name]),gl.STATIC_DRAW);
+ }
+ for(let j=0;j<2;j++){gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,3,gl.SHORT,j===1,12,j*6)}
+ a.vao=vao;
+}
+let model,bg,who,dir,pose,turn,loop=0,base,ready=false;
+function draw(){
+ if(!ready)return;
+ const W=canvas.clientWidth,H=canvas.clientHeight;if(!W||!H)return;
+ const dp=Math.min(window.devicePixelRatio||1,2.25,2150/Math.max(W,H));
+ const w=Math.round(W*dp),h=Math.round(H*dp),size=Math.max(2.77,2.75*h/w,2.6+Math.max(0,480-H)*.003);
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+ gl.viewport(0,0,w,h);gl.clear(gl.DEPTH_BUFFER_BIT|gl.COLOR_BUFFER_BIT);
+ const [yaw,t,p]=$a.map(e=>Number(e.value));dir=yaw*D;pose=p/100;turn=t;
+ [yaw+'°',t+'°',p+' %'].forEach((z,i)=>$('out'+i).value=z);
+ function use({s,u}){gl.useProgram(s);gl.uniform2f(u.dir,Math.cos(dir),Math.sin(dir));gl.uniform2f(u.size,W,H);gl.uniform1f(u.span,size)}
+ gl.bindVertexArray(null);gl.disable(gl.DEPTH_TEST);use(bg);gl.uniform4fv(bg.u['pts[0]'],config[who.name].slice(3).flat());gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.enable(gl.DEPTH_TEST);use(model);gl.bindVertexArray(who.vao);
+ const rot={'Kopf':[0,0,turn],'Blick.L':[0,0,turn*.19],'Blick.R':[0,0,turn*.19]};
+ if(who.name==='Coco'){rot['Arm.L']=[12*pose,64*pose,13*pose];rot.Kopf[1]=-5+8*pose;rot.Kiefer=[6*pose,0,0]}
+ if(who.name==='Remy'){rot['Rüssel']=[-8*pose,-10*pose,0];rot['Rüsselbogen']=[0,-14*pose,0];rot['Ohr.L']=[0,-4*pose,7*pose];rot['Ohr.R']=[0,4*pose,-7*pose]}
+ if(who.name==='Emmi'){rot['Arm.L']=[-6*pose,15*pose,12*pose];rot['Hand.L']=[0,-11*pose,0];rot['Ohr.R']=[-6*pose,5*pose,0]}
+ if(who.name==='Wilma'){rot.Kopf[0]=7*pose;rot['Arm.L']=[2.5*pose,3*pose,0];rot['Federohren.R']=[0,5*pose,0]}
+ const done={};
+ function calc(key){
+  if(!key)return unit();if(done[key])return done[key];
+  const [pt,parent]=who.joints[key];
+  return done[key]=mul(calc(parent),mat(pt,...(rot[key]||[])));
+ }
+ for(const [name,j,col,kind,index,count] of who.parts){
+  if(j.startsWith('Lid.'))continue;
+  const n=parseInt(col.replace('#',''),16);
+  gl.uniform3f(model.u.rgb,(n>>16)/255,((n>>8)&255)/255,(n&255)/255);
+  gl.uniform1f(model.u.shine,kind==='eye'||kind==='metal'?.89:kind==='satin'?.18:.04);
+  gl.uniformMatrix4fv(model.u.M,false,calc(j));
+  gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,index*4);
+ }
+}
+function stop(){if(loop)cancelAnimationFrame(loop);loop=0;$('cue').textContent='Geste abspielen';$('cue').setAttribute('aria-pressed','false')}
+function reset(){stop();$a.forEach(k=>k.value='0');draw()}
+function pick(a){
+ who=a;const c=config[a.name];$('name').textContent=a.name;$('part').textContent=c[0];$('desc').textContent=c[1];$('ground').textContent=c[2];
+ document.querySelectorAll('nav button').forEach(k=>k.setAttribute('aria-pressed',String(k.textContent===a.name)));
+ reset()
+}
+function run(){
+ if(loop){stop();return}
+ const t0=performance.now();
+ $('cue').textContent='Anhalten';$('cue').setAttribute('aria-pressed','true');
+ function step(t){
+  const s=Math.min(1,(t-t0)/2600),u=Math.sin(Math.PI*s)**2;
+  $('pose').value=Math.round(u*(92+8*Math.cos(s*Math.PI*8)));
+  $('turn').value=Math.round((who.name==='Wilma'?-1:1)*12*Math.sin(Math.PI*(s*1.84))*Math.sin(Math.PI*s));
+  draw();if(s<1)loop=requestAnimationFrame(step);else stop()
+ }
+ loop=requestAnimationFrame(step)
+}
+function shift(x){$('ang').value=((x+180)%360+360)%360-180;draw()}
+try{
+ if(!gl)throw Error('WebGL 2');
+ model=program(vs,fs);bg=program(planeVS,planeFS);
+ for(const a of actors){setup(a);const b=document.createElement('button');b.textContent=a.name;b.onclick=()=>pick(a);$('tabs').append(b)}
+ ready=true;pick(actors.find(a=>a.name==='Coco'));
+ $('cue').onclick=run;$('reset').onclick=reset;
+ $a.forEach(e=>e.oninput=()=>{stop();draw()});
+ canvas.onpointerdown=e=>{base=[e.clientX,+$('ang').value];canvas.setPointerCapture(e.pointerId)};
+ canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)&&base)shift(Math.round(base[1]+(e.clientX-base[0])*250/canvas.clientWidth))};
+ canvas.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){shift(+$('ang').value+(e.key==='ArrowRight'?3:-3));e.preventDefault()}};
+ new ResizeObserver(draw).observe($('scene'));document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+ canvas.addEventListener('webglcontextlost',()=>{$('error').hidden=false;stop()});
+}catch(e){console.error(e);$('error').hidden=false;$('cue').disabled=true}
+</script></body></html>
