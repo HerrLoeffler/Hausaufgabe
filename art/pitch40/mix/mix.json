@@ -1,0 +1,52 @@
+{
+  "scoreSHA256": "68d138612778289bd847d79f52ee33d40c89d4dd9ac0747cf116672b5364d2d4",
+  "scoreLUFS": -14.650968263316177,
+  "lines": [
+    {
+      "file": "remy.wav",
+      "SHA256": "e9b650c7e237f4a44c131448d38b23710b1558ea5eb1ee33cc575bbc200bd50f",
+      "cue": 6.27,
+      "speaker": "Remy",
+      "line": "Sag mir das Thema und die Klasse. Dann legen wir los!",
+      "firstSpeech": 6.3553749999999996,
+      "lastSpeech": 9.128041666666666,
+      "peak": -4.013189010928365,
+      "musicLUFS": -23.538043060423302,
+      "voiceLUFS": -14.79131391876331,
+      "marginLU": 8.746729141659992
+    },
+    {
+      "file": "emmi.wav",
+      "SHA256": "845f2dff60f41eeaea53314dae1822e6e1a56d76cdb843c52ac3499409b0eba3",
+      "cue": 14.32,
+      "speaker": "Emmi",
+      "line": "Diese Frage können wir noch klarer machen.",
+      "firstSpeech": 14.363041666666668,
+      "lastSpeech": 17.060000000000002,
+      "peak": -4.013189010928365,
+      "musicLUFS": -23.309350469697534,
+      "voiceLUFS": -14.431695589535142,
+      "marginLU": 8.877654880162392
+    },
+    {
+      "file": "wilma-points.wav",
+      "SHA256": "7e5ce40177fa7cf44e46eec33ccf1ec75ef2c72fc2f21f3dd9cdee776bad396b",
+      "cue": 32.6,
+      "speaker": "Wilma",
+      "line": "Passen die Lösungen und die Punkte?",
+      "firstSpeech": 32.642,
+      "lastSpeech": 34.567708333333336,
+      "peak": -4.013189010928365,
+      "musicLUFS": -23.690884746374877,
+      "voiceLUFS": -14.338371250508024,
+      "marginLU": 9.352513495866853
+    }
+  ],
+  "duration": 40.0,
+  "sampleRate": 48000,
+  "channels": 2,
+  "mixLUFS": -14.650265706622816,
+  "peakDBFS": -2.491709011742144,
+  "peak4x": -2.492233578631185,
+  "mixSHA256": "6b10de1869ab660270dd88bfb4ca08785156595ecbc656949bf1d4e2601d3bc6"
+}
