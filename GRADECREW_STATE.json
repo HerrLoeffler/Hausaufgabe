@@ -6606,6 +6606,22 @@
       "unchanged_files": 886,
       "device_test": "physical_ios_retest_pending",
       "evidence": "staging/essay-camera/HANDOFF.md · Scan 7. 153 local tests incl. 65.52 s virtual camera, late focus to verified JPEG, intermittent tracking, paused playback, hidden character, tilted grid, long paragraph and dense print. Existing student entry verified at three widths. Three public hashes and versioned imports match. No OCR call or submission. Physical device check pending."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX",
+      "verified_commit": "08345be723d439f3c469056a2e84589badd894e1",
+      "version": "dd38907aaae88139",
+      "release": "1797350305149000",
+      "previous_version": "e081080f0e7c84fb",
+      "verified_files": 896,
+      "unchanged_files": 893,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Scan 8. 186 local tests, two further targeted output-veto tests. Late repair at 65.52 s simulated camera time, short directional blur, dark paper, squared and ruled pencil JPEG, local metrics without page data and full review viewport. 11/33 raster pages complete on short sweep, 14/33 on extended sweep. Three public module hashes and both versioned imports checked. No OCR call, submission or live camera. Device tests pending."
     }
   ],
   "blockers": [

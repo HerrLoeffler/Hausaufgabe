@@ -228,3 +228,22 @@ test('dark paper needs the same motion test before and after brightness correcti
     assert.ok((await damage(page,photo,truth)).body[2]<.05);
   }
 });
+
+for (const w of [100,180]) test('bright paper veto '+w,async()=>{
+  const bad=frame(0,3,0,[498,685,w,60],'#ffffff'),photo=createCanvas(1,1);
+  const m=createPage(photo,bad[0],bad[1].H);
+  m.merge(...bad);m.merge(...bad);
+  assert.equal(m.progress,N);
+  assert.ok(m.audit.outputChecks>0&&!m.complete&&m.pendingText);
+  const cover=frame(0,0,0),ctx=cover[2].getContext('2d');
+  ctx.fillStyle='#ececec';ctx.fillRect(136+435,128+555,12,43);
+  const probe=createCanvas(384,512).getContext('2d');
+  probe.drawImage(cover[2],0,0,384,512);
+  cover[0]=gray(probe.getImageData(0,0,384,512));cover[1]=borders(cover[0]);
+  for(let i=0;i<4;i++){m.merge(...cover,false,false,2000+i*500);assert.ok(!m.complete);}
+  const clear=frame(0,0,0);
+  for(const [i,x] of [0,4,-4,0].entries())m.merge(...frame(0,0,x),false,false,44000+i*500);
+  assert.ok(m.complete);
+  const truth=gray(clear[2].getContext('2d').getImageData(136,128,W,H)).values;
+  assert.ok((await damage(m,photo,truth)).body[2]<.05);
+});
