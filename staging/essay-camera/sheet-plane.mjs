@@ -423,14 +423,48 @@ function focusIndex(im,H){
   }
   return fine/Math.max(1,coarse);
 }
+// During a shake the anchor can retain the page outline but lose thin
+// strokes in one direction. For identification only, integrate the NEW
+// lettering along a short path in page coordinates. Require one path to
+// explain three distinct bands of body text, excluding shared headers and
+// footers. Never copy the simulated blur to the output or use it for focus.
+function motionMatch(letters,frame,H,H0){
+  const bands=[[],[],[]];
+  let original=0,current=0;
+  for(const p of letters){
+    const [x,y,a]=p;
+    if(x<.08||x>.92||y<.17||y>=.83)continue;
+    bands[Math.floor((y-.17)/.22)].push(p);
+    original+=a*a;current+=across(frame,H,x,y)**2;
+  }
+  if(bands.some(b=>b.length<28)||current<original*1.35)return false;
+  const [a,b,c,d]=corners(H0);
+  const w=(dist(a,b)+dist(d,c))/2,h=(dist(a,d)+dist(b,c))/2;
+  for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]])for(const radius of [3,5]){
+    let total=0;
+    for(const band of bands){
+      let aa=0,ab=0,bb=0;
+      for(const [x,y,u] of band){
+        let v=0;
+        for(let i=-radius;i<=radius;i++)v+=across(frame,H,x+i*dx/w,y+i*dy/h);
+        aa+=u*u;ab+=u*v;bb+=v*v;
+      }
+      const correlation=ab/Math.sqrt(aa*bb);
+      if(!(correlation>.48)){ total=0;break; }
+      total+=correlation;
+    }
+    if(total>1.74)return true;
+  }
+  return false;
+}
 export function tracker(ref,H0){
   const focus=focusIndex(ref,H0);
   let locate=referenceTracker(ref,H0),renewed=false;
   return (im,edges,archived=false)=>{
-    const H=locate(im,edges,archived);
+    const H=locate(im,edges,archived,!renewed);
     // Replace a soft initial template once, only after matching the same
     // complete page. Never chain successive close-ups into the reference.
-    if(!renewed&&!archived&&H&&edges.H&&focusIndex(im,H)>focus*1.6){
+    if(!renewed&&!archived&&H&&edges.H&&(locate.recovered||focusIndex(im,H)>focus*1.6)){
       locate=referenceTracker(im,H);renewed=true;
     }
     return H;
@@ -448,7 +482,7 @@ function referenceTracker(ref,H0){
   let nearFeatures;
   const bank=landmarksAtScale(orig,1,inv);
   let last=H0,lost=0;
-  return (im,edges,archived=false)=>{
+  return function locate(im,edges,archived,allowRecovery){
     if(im.width!==orig.width||im.height!==orig.height)return;
     const frame=soften(im);
     // At > 1.8× magnification a 3 px probe can fall entirely inside
@@ -487,7 +521,13 @@ function referenceTracker(ref,H0){
     }
     if(edges.H){
       const refined=fit(edges.H);
-      return refined&&keep(refined);
+      if(refined)return keep(refined);
+      if(allowRecovery&&!archived&&known.length===4&&isSane(edges.H)&&
+         edgeError(edges.H,edges,im.width,im.height)<3&&motionMatch(letters,frame,edges.H,H0)){
+        locate.recovered=true;
+        return keep(edges.H);
+      }
+      return;
     }
     const next=fit(last);
     if(next)return keep(next);
