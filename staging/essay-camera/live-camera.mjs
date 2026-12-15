@@ -87,7 +87,7 @@ function element(tag,text){
 }
 
 import {gray,quality} from './page-mosaic.mjs';
-import {borders,outline,createPage,paint,NX,NY,N,point,corners} from './sheet-plane.mjs?v=20261215-4';
+import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261215-5';
 
 function cacheDetails(source,im,cache,now){
   if(cache.length&&now-cache.at(-1).now<160)return;
@@ -139,27 +139,27 @@ function showTarget(ctx,H,target,w,h){
   ctx.strokeStyle='#733400';ctx.lineWidth=5;ctx.stroke();
   ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.restore();
 }
-function guideScan(mosaic,H,w,h,fast){
+export function guideScan(mosaic,H,w,h,fast){
   if(mosaic.progress===N)return 'Alles grün. Tippe auf „Fertig“.';
   if(fast)return 'Halt kurz still. Ich warte auf ein scharfes Bild.';
-  if(mosaic.reason==='covered')return 'Mach das Blatt frei.';
-  const target=mosaic.target,area=target&&place(target);
-  if(target&&mosaic.progress){
+  const target=mosaic.progress&&mosaic.target;
+  if(target){
     const [x,y]=point(H,...target);
-    if(x<8||y<8||x>w-8||y>h-8)return 'Zeig mir die Stelle '+area+'.';
+    if(x<8||y<8||x>w-8||y>h-8)return 'Zeig mir die Stelle '+place(target)+'.';
   }
-  if(mosaic.progress&&!mosaic.pendingText&&area&&mosaic.reason!=='light')
-    return 'Zeig mir '+area+' mit etwas Schrift.';
-  switch(mosaic.reason){
+  // Cropped corners are expected on a close pass. They tell us nothing
+  // about the lens's minimum focus distance or the target's sharpness.
+  switch(target?mosaic.targetReason:mosaic.reason){
+    case 'covered':return 'Mach das Blatt frei.';
+    case 'outside':return 'Schieb den Kreis in die Mitte.';
     case 'distance':return 'Geh ein Stück näher ran.';
-    case 'light':return 'Lass mehr Licht aufs Blatt.';
-    case 'focus':
-      if(!mosaic.progress)return 'Halte kurz still.';
-      return !H||corners(H).some(([x,y])=>x<-.25*w||y<-.25*h||x>1.25*w||y>1.25*h)?
-        'Geh ein Stück zurück. Halt still.':'Geh näher an den Kreis.';
-    case 'align':return area?'Zeig mir '+area+' und etwas Text.':'Zeig das ganze Blatt.';
-    case 'steady':return 'Halte kurz still.';
-    default:return area?'Zeig mir die Stelle '+area+'.':'Halte kurz still.';
+    case 'light':return 'Such einen Platz ohne Schatten und Glanz.';
+    case 'focus':return target?(mosaic.targetDensity<1.12?
+      'Geh langsam näher an den Kreis.':'Halt die Kamera ruhig und gerade.'):'Halte kurz still.';
+    case 'paper':return 'Bleib kurz so. Ich prüfe den Rand.';
+    case 'context':return 'Zeig den Kreis und ein paar Wörter.';
+    case 'align':return target?'Halte den Kreis und etwas Schrift im Bild.':'Zeig das ganze Blatt.';
+    default:return 'Halte kurz still.';
   }
 }
 
@@ -206,7 +206,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     live.dataset.scanStats='';
     const info=element('details'),resolution=element('div');
     info.style.cssText='font:13px system-ui;color:#b9cfdf;margin:10px auto 0';
-    info.append(element('summary','Kamera-Info · Scan 4'),live,resolution);
+    info.append(element('summary','Kamera-Info · Scan 5'),live,resolution);
     top.append(title,count);dialog.append(top,frame,bar,guide,actions,note,info);
     const ctx=probe.getContext('2d',{willReadFrequently:true});
     let stream,timer,done=false,anchor,track,watch,serial=0,mosaic;
@@ -288,7 +288,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         };
         if(complete)return offerSave();
         const missing=mosaic.pendingText>0;
-        hint.textContent=missing?'Ein Teil der Schrift ist noch unscharf.':'Es fehlt noch ein Stück.';
+        hint.textContent=missing&&mosaic.targetReason==='focus'?'Ein Teil der Schrift ist noch unscharf.':'Es fehlt noch ein Stück.';
         note.textContent=mosaic.target?'Zeig mir '+place(mosaic.target)+' mit etwas Schrift.':'Halte die Kamera kurz still.';
         actions.replaceChildren(resume);
         // Keep a partial preview local. Do not offer the first few
@@ -332,7 +332,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         try{await video.play();}catch(error){playError=error;}
         if(token!==serial)return;
         let lastClock=NaN,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0,analysisErrors=0;
-        let previousProbe,stallSince=0,changesAt=0,waiting=false,hintAt=0;
+        let previousProbe,stallSince=0,changesAt=0,changed='',waiting=false,hintAt=0;
         let previousId,previousTime;
         const restart=control('Neu starten',()=>start());
         let canFinish=false;
@@ -447,7 +447,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               if(anchor){
                 // Keep following the sheet between full-resolution fusions.
                 const trackingOnly=mosaic.frames>=2&&now-lastSample<135;
-                const before=mosaic.improvements,covered=mosaic.count;
+                const before=mosaic.repairs,covered=mosaic.count;
                 const H=mosaic.merge(im,edges,shot,false,trackingOnly,now);
                 pose=H;fast=mosaic.moving;
                 if(H&&!trackingOnly)lastSample=performance.now();
@@ -457,7 +457,10 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                   saved.shot.width=0;
                 }
                 used=mosaic.sources;
-                if(covered<mosaic.count||before<mosaic.improvements)changesAt=now;
+                if(covered<mosaic.count||before<mosaic.repairs){
+                  changesAt=now;
+                  changed=covered<mosaic.count?'Mehr vom Blatt gespeichert.':'Schrift nachgebessert.';
+                }
                 paint(pixels,mini,mosaic.mask,H,edges,true);
                 tiny.putImageData(mini,0,0);map.hidden=!mosaic.progress;
                 bar.value=mosaic.progress;
@@ -477,9 +480,9 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 }else{
                   misses=0;
                   text=guideScan(mosaic,H,width,height,fast);
-                  note.textContent=mosaic.progress===N?'Ich scanne weiter, bis du fertig bist.':
-                    changesAt&&now-changesAt<800?'Neue Stellen gespeichert.':
-                    mosaic.progress?'Grün ist gespeichert. Orange fehlt noch.':'Ich prüfe die Schrift.';
+                  note.textContent=changesAt&&now-changesAt<900?changed:
+                    mosaic.progress===N?'Ich scanne weiter, bis du fertig bist.':
+                    mosaic.progress?'Ich prüfe auch die Stellen neben dem Kreis.':'Ich prüfe die Schrift.';
                 }
               }
               if(pose){
