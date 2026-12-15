@@ -148,19 +148,68 @@ plane=mesh('GradeCrew • paper plane',[(0,1.26,.055),(-.98,-.73,.27),(-.105,-.5
 plane.data.materials.append(peach)
 for i in [1,3]: plane.data.polygons[i].material_index=1
 plane.modifiers.new('Paper thickness','SOLIDIFY').thickness=.011
-cam=obj('Travelling',bpy.data.cameras.new('Glasshouse 32mm'))
+cam=obj('Travelling',bpy.data.cameras.new('Glasshouse 30mm'))
 s.camera=cam
-cam.data.lens=32
+cam.data.lens=30
 cam.data.clip_end=160
 for f in range(1,481):
     t=(f-1)/24
-    y=-12.3+3*t if t<16 else 35.7+3.6*(1-math.exp(-(t-16)/1.2))
-    cam.location=(.39*sin(.81*t),y,2.65+.097*cos(1.38*t))
-    cam.rotation_euler=Vector((-.038*sin(.81*t),1,.135+.02*cos(1.34*t))).to_track_quat('-Z','Y').to_euler()
-    plane.location=(1.23*sin(1.41*t+.45),y+5.65+.32*cos(.71*t),2.62+.235*sin(2.42*t))
-    plane.rotation_euler=(.11*cos(2.42*t),.33*sin(1.41*t+.45),-.38*cos(1.41*t+.45))
+    u=t%4
+    y=-11.6+3*t-1.46*sin(u*pi/2) if t<16 else 36.4+2.8*(1-math.exp(-(t-16)/1.72))
+    cam.location=(.39*sin(.81*t),y,2.79+.09*cos(1.38*t))
+    cam.rotation_euler=Vector((-.038*sin(.81*t),1,.164+.026*cos(1.34*t))).to_track_quat('-Z','Y').to_euler()
+    plane.location=(1.23*sin(1.41*t+.45),y+5.65+.32*cos(.71*t),2.45+.165*sin(2.42*t))
+    plane.rotation_euler=(-.115+.08*cos(2.42*t),.33*sin(1.41*t+.45),-.38*cos(1.41*t+.45))
     for ob in (cam,plane):
         for key in ('location','rotation_euler'): ob.keyframe_insert(data_path=key,frame=f)
+# Distant landscape and pendant fittings
+for side in [-1,1]:
+    for k in range(3):
+        verts=[]
+        for i in range(90):
+            a=i*.41+side*1.9+k*3
+            x=side*(12+k*6)
+            verts.extend([(x,i*1.5-25,-2),(x,i*1.5-25,1.35+k*1.7+.51*sin(a)+.57*sin(.38*a))])
+        mesh('Hills',verts,[(i,i+1,i+3,i+2) for i in range(0,178,2)],mat('Misty sage',[(.10,.32,.23),(.24,.53,.4),(.42,.65,.57)][k]))
+    for y0 in range(-9,60,6):
+        x=4.39*side
+        line((x,y0,4.0),(x,y0,8.52),.022,green,'Pendant')
+        line((x,y0,4.18),(x,y0,4.3),.295,gold,'Lamp')
+        line((x,y0,3.69),(x,y0,4.18),.21,white,'Lamp')
+        line((x,y0,3.60),(x,y0,3.69),.25,gold,'Lamp')
+        for q in (-1,1):
+            line((x+q*.19,y0,3.65),(x+q*.19,y0,4.2),.017,green,'Lamp')
 s.frame_set(1)
+bpy.context.window.scene=s
+s.world.color=(.60,.83,.88)
+s.view_settings.view_transform='Standard'
+s.render.engine='BLENDER_WORKBENCH'
+s.display.shading.light='STUDIO'
+s.display.shading.color_type='MATERIAL'
+s.display.shading.show_object_outline=False
+s.display.shading.show_specular_highlight=True
+s.display.shading.show_shadows=True
+s.display.shading.shadow_intensity=.29
+s.display.shading.show_cavity=True
+s.display.shading.cavity_type='WORLD'
+s.display.render_aa='5' if '5' in s.display.bl_rna.properties['render_aa'].enum_items.keys() else '8'
+s.render.film_transparent=False
+s.render.image_settings.file_format='JPEG'
+s.render.image_settings.quality=96
+s.render.filepath=str(out/'frames'/'GC-')
+for area in bpy.context.screen.areas:
+    if area.type=='VIEW_3D':
+        area.spaces.active.region_3d.view_perspective='CAMERA'
+        area.spaces.active.overlay.show_overlays=False
+        area.spaces.active.shading.color_type='MATERIAL'
+
 bpy.data.libraries.write(str(out/'GradeCrew.blend'),{s},fake_user=True,compress=True)
 print('Saved',s.name,len(s.objects),str(out/'GradeCrew.blend'))
+
+
+import gpu
+(out/'proof.txt').write_text(str((gpu.platform.renderer_get(), gpu.platform.backend_type_get(), s.name, len(s.objects),s.frame_end)))
+old=s.render.filepath
+s.render.filepath=str(out/'proof.jpg')
+bpy.ops.render.render(write_still=True,scene=s.name)
+s.render.filepath=old

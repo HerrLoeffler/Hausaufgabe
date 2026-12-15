@@ -1,8 +1,8 @@
 # Eine Matheprobe auf Reisen
 
-20 Sekunden, 480 Bilder, UHD. Die MP4 wird als eigenständige Animation mit Core Graphics und Core Text unter macOS gezeichnet. Die Blender-Studie ist ein eigener Szenenentwurf.
+20 Sekunden, 480 Bilder, UHD. Für die 3D-Fassung gilt die [Anleitung für Blender 5.2.2](blender/README.md). Die folgenden Schritte erzeugen die frühere illustrierte Fassung mit Core Graphics und Core Text unter macOS.
 
-## Film bauen
+## Illustrierte Fassung bauen
 
 Benötigt werden Apple Clang, die Schrift Avenir Next und ein aktives Python-3-Environment mit PyAV und NumPy. Im Projekt verwendet wurden PyAV 16.1.0 und NumPy 2.5.4. In diesem Verzeichnis mit neuem Ausgabepfad arbeiten. Die Vorschau erzeugt zehn JPEGs.
 
