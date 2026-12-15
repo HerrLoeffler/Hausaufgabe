@@ -1,0 +1,16 @@
+{
+  "pur": {
+    "bitrate": 224000,
+    "dBTP": -2.67,
+    "LUFS": -16.22,
+    "seconds": 30.0,
+    "tailPeak": 0.0
+  },
+  "mix": {
+    "bitrate": 224000,
+    "dBTP": -2.5,
+    "LUFS": -16.23,
+    "seconds": 30.0,
+    "tailPeak": 0.0
+  }
+}

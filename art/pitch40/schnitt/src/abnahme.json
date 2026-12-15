@@ -1,0 +1,117 @@
+{
+  "outputs": {
+    "GradeCrew-Pitch-30s-4K.mp4": {
+      "bytes": 66235648,
+      "sha256": "47e9e89404ca256d02f0823389c60ca527700d0c5eef35a3faf33ea034c1a64a"
+    },
+    "GradeCrew-Pitch-30s-Musik-4K.mp4": {
+      "bytes": 66221467,
+      "sha256": "01bca0cfc6052940a314b7c1fbb2634983b5387102da2b2a84232ce18af85000"
+    },
+    "GradeCrew-Pitch-32.blend": {
+      "bytes": 55109176,
+      "sha256": "ead0fe4d4b5d61a9ae64e79b0ae5d30a563d8846379e6d0a8a6d6b5361c8acf6"
+    },
+    "GradeCrew-Studio-32.html": {
+      "bytes": 17170542,
+      "sha256": "0483019193a47f1e36b2430fd6153e3ad9004d4a9af992ece0b5dab467317b84"
+    }
+  },
+  "pack": {
+    "scene": "GradeCrew • Die Übergabe • 03.003",
+    "objects": 296,
+    "images": 64,
+    "unpacked": 0,
+    "sound": 5760044,
+    "fps": 30,
+    "range": [
+      1,
+      900
+    ],
+    "size": [
+      3840,
+      2160
+    ],
+    "timecodes": [
+      1,
+      85,
+      196,
+      307,
+      439,
+      583,
+      697,
+      829
+    ]
+  },
+  "videos": [
+    {
+      "name": "GradeCrew-Pitch-30s-4K.mp4",
+      "bytes": 66235648,
+      "sha256": "47e9e89404ca256d02f0823389c60ca527700d0c5eef35a3faf33ea034c1a64a",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "fps": 30,
+      "duration_s": 30.0,
+      "frames": 900,
+      "format": "H.264 High 4:2:0 BT.709",
+      "audio": "AAC stereo 48 kHz",
+      "h264_sha256": "3b6a5a13c7df6c1a861cd459fa4c027c11c7a9e053d372ffc01c044e13616b41",
+      "faststart": true,
+      "samples_per_channel": 1440000,
+      "padding_samples": 768,
+      "sample_peak_dbfs": -2.74,
+      "rms_dbfs": -18.82,
+      "worst_frame_mean_luma_error": 0.503
+    },
+    {
+      "name": "GradeCrew-Pitch-30s-Musik-4K.mp4",
+      "bytes": 66221467,
+      "sha256": "01bca0cfc6052940a314b7c1fbb2634983b5387102da2b2a84232ce18af85000",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "fps": 30,
+      "duration_s": 30.0,
+      "frames": 900,
+      "format": "H.264 High 4:2:0 BT.709",
+      "audio": "AAC stereo 48 kHz",
+      "h264_sha256": "3b6a5a13c7df6c1a861cd459fa4c027c11c7a9e053d372ffc01c044e13616b41",
+      "faststart": true,
+      "samples_per_channel": 1440000,
+      "padding_samples": 768,
+      "sample_peak_dbfs": -2.7,
+      "rms_dbfs": -18.4,
+      "worst_frame_mean_luma_error": 0.503
+    },
+    {
+      "name": "Web.mp4",
+      "bytes": 12334269,
+      "sha256": "1b7855d83cd103332bcd6410a25d9aeb6ee6a522fb74093509e9a37b86c15029",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": 30.0,
+      "frames": 900,
+      "format": "H.264 High 4:2:0 BT.709",
+      "audio": "AAC stereo 48 kHz",
+      "h264_sha256": "c1e4baa279d3f95e239bad6731a94418b45c822515c32f99dccaba89aecc68b2",
+      "faststart": true,
+      "samples_per_channel": 1440000,
+      "padding_samples": 768,
+      "sample_peak_dbfs": -2.64,
+      "rms_dbfs": -18.83,
+      "worst_frame_mean_luma_error": 0.695
+    }
+  ],
+  "studio": {
+    "cut": "1b7855d83cd1",
+    "simulated": 2774,
+    "css": 24,
+    "browser": false
+  }
+}
