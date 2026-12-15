@@ -953,4 +953,4 @@ Production: f048ed1a, Hosting-only. Logo, Headline und Original-Crew bleiben bei
 - [ ] Enges Livepaket aus tatsächlichen Livequellen komponiert: nur3bestehende Funktionen/10Hostingpfade,213fremde Dateien und Konfiguration erhalten; je36komponierte Start-/Abgabetests grün. Unabhängiger finaler Paketreview PASS, keine offenen P0–P2; konkrete neue Productionfreigabe steht aus. Bisherige Livequelle6c094856 unverändert.
 - Historischer nicht rekonstruierbarer Aufgabenbezug bleibt offen; niemals als Leerabgabe/0 behandeln. Physische Geräte und universelle Modellqualität nicht behauptet. 4Lehrlaborfamilien bleiben ohne neuen Schülerhost. [Abnahme und Grenzen](docs/evidence/wilma-all-types-20261202/REPORT.md).
 
-- [ ] GC-EXTENDED-QUESTION-TYPES-01 · Idee [Hybridlabor und Remy-/Emmi-Abnahme](workstreams/oskar-hybrid-20261215.md) prüfen. Planung, branch_only.
+- [ ] GC-EXTENDED-QUESTION-TYPES-01 · [Hybridlabor](workstreams/oskar-hybrid-20261215.md) · privater Kandidat lokal getestet, branch_only. Betreiberabgleich und echte Geräte-/KI-Abnahme offen.
