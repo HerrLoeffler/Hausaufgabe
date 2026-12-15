@@ -6622,6 +6622,22 @@
       "unchanged_files": 893,
       "device_test": "physical_ios_retest_pending",
       "evidence": "staging/essay-camera/HANDOFF.md · Scan 8. 186 local tests, two further targeted output-veto tests. Late repair at 65.52 s simulated camera time, short directional blur, dark paper, squared and ruled pencil JPEG, local metrics without page data and full review viewport. 11/33 raster pages complete on short sweep, 14/33 on extended sweep. Three public module hashes and both versioned imports checked. No OCR call, submission or live camera. Device tests pending."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX",
+      "verified_commit": "97f0c879280e4d6865beb89a113502a59587516d",
+      "version": "6f38bc557942d368",
+      "release": "1797353805988000",
+      "previous_version": "db4727cc8fa75aa7",
+      "verified_files": 906,
+      "unchanged_files": 903,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Scan 9. 204 local tests passed. Immediate motion feedback, marker and zoom on the missing part in review, warm/cool joins and faint strokes. 0 of 86 synthetic whole-sheet smears complete vs 9 previously. 17/33 raster pages complete on short sweep and 21/33 on extended sweep. Public student module chain and three SHA256 hashes verified. No live device, OCR or submission. Physical iOS test pending."
     }
   ],
   "blockers": [
