@@ -4,6 +4,20 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {gray,quality} from './build-green/scan/page-mosaic.mjs';
 import {mountScan} from './build-green/scan/scan-ui.mjs';
+import {guideScan} from './build-green/scan/essay-camera.mjs?v=20261215-5';
+
+test('a cropped sheet does not trigger contradictory distance advice at 99%',()=>{
+ const m={progress:15540,target:[.93,.77],reason:'focus',targetReason:'paper'};
+ const guide=()=>guideScan(m,[690,0,-353,0,981,-480,0,0,1],384,512,false);
+ assert.match(guide(),/Bleib kurz/);
+ m.targetReason='focus';m.targetDensity=1.6;
+ assert.match(guide(),/ruhig/);
+ m.targetDensity=.91;
+ assert.match(guide(),/näher/);
+ m.targetReason='light';
+ assert.match(guide(),/Glanz/);
+ m.target=[.1,.1];assert.match(guide(),/oben links/);
+});
 const require=createRequire(import.meta.url);
 const {JSDOM}=require(process.env.JSDOM_PATH||'jsdom');
 const {createCanvas,loadImage}=require('@napi-rs/canvas');
@@ -256,7 +270,7 @@ test('late strokes improve incomplete preview after resume without losing the fi
   await f.click('Ich kann alles lesen');
   assert.ok(f.btn('Speichern und lesen lassen'));
   assert.deepEqual(f.calls,['list']);
-  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 4'));
+  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 5'));
   assert.ok(f.btn('Weiter scannen'));
   const count=document.querySelector('progress').value;
   assert.ok(count>0&&count<15645);
