@@ -258,3 +258,25 @@ test('late strokes improve incomplete preview after resume without losing the fi
   assert.deepEqual(f.calls,['list']);
   await f.click('Abbrechen');await f.ready();
 });
+
+test('a late focused exposure still changes the page after twelve seconds with a constant Safari mediaTime',async t=>{
+  const f=setup('vfc-stale');t.after(f.close);
+  f.expose('bottom');
+  await f.click('Aufsatz live scannen');
+  await wait(()=>f.btn('Fertig'));
+  const measured=()=>Number(document.querySelector('[data-scan-stats]').textContent.match(/(\d+) geprüft/)?.[1]);
+  const coverage=()=>document.querySelector('progress').value;
+  const initial=coverage(),start=measured();
+  assert.ok(initial>0&&initial<15645);
+  await new Promise(resolve=>setTimeout(resolve,12000));
+  assert.equal(coverage(),initial,'unchanged soft text must stay incomplete');
+  assert.ok(measured()>start+12);
+  f.expose('top');
+  await wait(()=>coverage()===15645);
+  t.diagnostic('12 s synthetic loop: '+start+' → '+measured()+' analysed, '+initial+' → '+coverage()+' saved cells');
+  assert.equal(f.stops(),0);assert.deepEqual(f.calls,['list']);
+  await f.click('Fertig');await f.click('Speichern und lesen lassen');await f.ready();
+  const jpeg=await loadImage(f.img()),g=createCanvas(jpeg.width,jpeg.height).getContext('2d');
+  g.drawImage(jpeg,0,0);
+  for(const y of [180,1220])assert.ok(quality(gray(g.getImageData(370,y,375,290)),[0,0,375,290]).focused);
+});
