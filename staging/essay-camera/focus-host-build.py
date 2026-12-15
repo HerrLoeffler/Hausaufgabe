@@ -68,8 +68,8 @@ def versioned_entry():
             data = gzip.decompress(data)
         if res.url != url or sha(data) != OLD[ENTRY]:
             raise ValueError('student entry changed')
-    data = data.replace(b"import('./essay-camera.mjs?v=20261215-9')", b"import('./essay-camera.mjs?v=20261215-9a')")
-    if sha(data) != '8807595e9264f49381529fb3ffbf90b7acba95adae642e7611ced54eb33916ed':
+    data = data.replace(b"import('./essay-camera.mjs?v=20261215-9')", b"import('./essay-camera.mjs?v=20261215-9b')")
+    if sha(data) != '06eecd9ac34fdc378ef04a6a38f774fcbf8f1a8a24e58c41939ca5afcf3709a5':
         raise ValueError('unexpected student entry diff')
     return data
 
@@ -122,11 +122,11 @@ def build(commit, version, release, count, mapping):
     swap("    if mode=='release':", """    check(json.loads((folder/'intent').read_text())==
           dict(project=project,base=base,release=release,target=digest(target)), 'journal mismatch')
     if mode=='release':""")
-    swap('iPhone scan 61a6e88b · four files', 'Scan 9.1 ' + commit + ' · three files')
+    swap('iPhone scan 61a6e88b · four files', 'Scan 9.2 ' + commit + ' · three files')
     swap('833 files, 829 preserved, four', f'{count} files, {int(count)-3} preserved, three')
     swap('Four pinned files verified', 'Three pinned files verified')
     swap('    current(v,r);print(\'Verified\'', """    for k in ('/scan/essay-camera.mjs','/scan/sheet-plane.mjs'):
-        public(k+'?v=20261215-9a',pinned[k])
+        public(k+'?v=20261215-9b',pinned[k])
     current(v,r);print('Verified'""")
     start = source.index('        for path,h in ')
     end = source.index('        print(', start)

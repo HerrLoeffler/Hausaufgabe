@@ -1074,6 +1074,30 @@ function straightBands(s,[x,y,w,h],q,rgba){
 // 14-level edge threshold. On blank-looking bright paper look for a
 // connected sequence of darker centres flanked by paper on both sides.
 // A flat field, an isolated speck or a one-sided shadow cannot vote here.
+// Severe defocus can spread a fine line until the usual four-pixel
+// contrast measure sees only blank paper. Look for repeated, wide,
+// smooth troughs on bright paper, with structure in both directions.
+// A uniform shadow, a straight ruling or isolated speckles do not vote.
+function broadTrace(s,[x,y,w,h]){
+  let count=0,rows=0;
+  for(let j=Math.max(14,y+3);j<Math.min(D-14,y+h-3);j+=3){
+    let marked=0;
+    for(let i=x+14;i<x+w-14;i+=3){
+      const k=j*W+i,v=s[k];
+      if(v>245||v<150)continue;
+      if(Math.abs(s[k+1]-s[k-1])+Math.abs(s[k+W]-s[k-W])>10)continue;
+      const dx=Math.min(s[k-13],s[k+13])-v,dy=Math.min(s[k-W*13],s[k+W*13])-v;
+      if(dx>=8&&Math.max(s[k-3],s[k+3])-v<=6&&Math.max(s[k-13*W],s[k+13*W])-v>=6||
+         dy>=8&&Math.max(s[k-3*W],s[k+3*W])-v<=6&&Math.max(s[k-13],s[k+13])-v>=6){
+        count++;marked++;
+      }
+    }
+    if(marked>=3)rows++;
+    if(rows>=3&&count>=20)return true;
+  }
+  return false;
+}
+
 function paleTrace(s,[x,y,w,h]){
   let run=0;
   const sum=k=>s[k]+s[k-1]+s[k+1]+s[k-W]+s[k-W-1]+s[k-W+1]+s[k+W]+s[k+W-1]+s[k+W+1];
@@ -1573,7 +1597,7 @@ export function createPage(photo,ref,H0){
     const focus=withoutRulings(current,raw.data);
     const streaks=localStreaks(focus.grid||focus.values,raw.data);
     const oldTarget=target;
-    const candidates=[];
+    const candidates=[],diffuse=[];
     let sharp=0;
     for(const b of blocks){
       const {x,y,w,h}=b;
@@ -1586,7 +1610,8 @@ export function createPage(photo,ref,H0){
       if(!archived)b.density=density;
       const ruled=!b.ink&&(ruling(focus.values,b.rect,q)||
         straightBands(current.values,b.rect,focus===current?q:quality(current,b.rect),raw.data));
-      const pale=!ruled&&q.features<12&&q.light>=249&&paleTrace(focus.values,b.rect);
+      const broad=!ruled&&q.features<12&&q.light>=226&&broadTrace(focus.values,b.rect);
+      const pale=broad||!ruled&&q.features<12&&q.light>=249&&paleTrace(focus.values,b.rect);
       const ink=pale||(!ruled&&!q.flat&&q.features>=12&&hasStroke(focus.values,b.rect));
       let fail,pencil=false;
       if(warm<samples*.35&&obstructed(raw.data,b.rect))fail='covered';
@@ -1633,6 +1658,7 @@ export function createPage(photo,ref,H0){
       }
       if(b.late&&!ink){if(!archived)b.issue=fail||'align';continue;}
       if(fail){
+        if(broad&&fail==='focus')diffuse.push(b);
         if(!archived&&fail==='focus')audit.rejectedFocus++;
         if(!b.done)problems[fail]++;
         if(!archived)b.issue=fail;
@@ -1645,6 +1671,19 @@ export function createPage(photo,ref,H0){
       if(ink&&b.done&&b.ink&&!b.late&&q.detail<b.detail-.035)continue;
       const repeat=!!(ink&&!archived&&previous&&b.lastSharp===sequence);
       candidates.push({b,pencil,ink,score,detail:q.detail,recheck,emerging,repeat});
+    }
+    // A broad trace can meet the next cut on apparently blank paper.
+    // Do not pin either half of a soft word to a provisional alignment.
+    // Keep that horizontal band and touching rows open for the next sharp view.
+    if(diffuse.length){
+      for(let i=candidates.length-1;i>=0;i--){
+        const {b}=candidates[i];
+        if(!diffuse.some(d=>d.y<=b.y+b.h&&b.y<=d.y+d.h))continue;
+        if(candidates[i].ink&&!candidates[i].pencil)sharp--;
+        b[run]=0;
+        if(!archived&&!b.done)b.issue='focus';
+        candidates.splice(i,1);
+      }
     }
     // A bad frame cannot confirm even blank regions merely by being bright.
     // Prefer a coherent full exposure when it improves the whole document.
