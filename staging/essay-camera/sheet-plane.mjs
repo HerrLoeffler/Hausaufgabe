@@ -481,6 +481,23 @@ function referenceTracker(ref,H0){
     .filter(p=>p.uv.every(a=>a>.045&&a<.955));
   const features=featuresAt(13,18);
   let nearFeatures,interiorFeatures;
+  // A pair of short lines cannot constrain an eight-parameter transform.
+  // Cache only corners whose ink is concentrated in one narrow band.
+  const bands=unit.map(([u,v])=>{
+    const band=letters.filter(([x,y])=>Math.abs(x-u)<.48&&Math.abs(y-v)<.46);
+    if(band.length<80||band.length>600||band.at(-1)[1]-band[0][1]>.10)return;
+    const inner=band.filter(([x])=>Math.abs(x-u)<.23),outer=band.filter(([x])=>Math.abs(x-u)>=.23);
+    if(inner.length<32||outer.length<32)return;
+    // A soft reference can have fewer than 24 high-contrast samples
+    // inside this crop. Reserve interleaved points, not used to fit
+    // scale, for an independent test of the lettering on both sides.
+    const extra=[];
+    for(const [x,y] of band){
+      const a=across(orig,H0,x+.0045,y);
+      if(Math.abs(a)>9)extra.push([x+.0045,y,a]);
+    }
+    return {band,inner,outer,extra};
+  });
   const bank=landmarksAtScale(orig,1,inv);
   let last=H0,lost=0;
   return function locate(im,edges,archived,allowRecovery){
@@ -496,11 +513,18 @@ function referenceTracker(ref,H0){
     const valid=H=>isSane(H)&&edgeError(H,edges,im.width,im.height)<3&&distinct(H)&&
       (similarity(pts,frame,H)>.70&&lettering(letters,frame,H)>.38||
        known.length===1&&Math.abs(H[0])>1.8*H0[0]&&similarity(pts,frame,H,6)>.70&&lettering(letters,frame,H)>.5)&&
-      (edges.H||agreesWithPaper(frame,H,edges.cut??135));
+      (edges.H||agreesWithPaper(frame,H,edges.cut??135))&&
+      // Do not let a shared header vouch for a different visible paragraph.
+      (!site||lettering(site.band,frame,H)>.38||
+       site.band.filter(([x,y])=>Number.isFinite(across(frame,H,x,y))).length<24);
     const keep=H=>{if(!archived){last=H;lost=0;}return H;};
     const known=[];
+    let site;
     edges.quad.forEach((p,i)=>{
-      if(p&&p[0]>=0&&p[1]>=0&&p[0]<im.width&&p[1]<im.height)known.push([...unit[i],...p]);
+      if(p&&p[0]>=0&&p[1]>=0&&p[0]<im.width&&p[1]<im.height){
+        known.push([...unit[i],...p]);
+        site=known.length===1?bands[i]:undefined;
+      }
     });
     // Grid lines can dominate the ordinary similarity on a tilted sheet.
     // A second route is only available for all four measured corners and
@@ -560,17 +584,57 @@ function referenceTracker(ref,H0){
     }
     const next=fit(last);
     if(next)return keep(next);
-    if(!archived&&lost++%4!==0)return;
+    const globalSearch=archived||lost++%4===0;
+    if(!globalSearch&&!site)return;
     // A visible corner pins translation and both edge directions. Search
     // distance, then refine with matched ink rather than guessing a zoom.
     if(known.length){
       const [x,y,u,v]=known[0],a=edges.lines[y?2:0][0],b=edges.lines[x?1:3][0];
       const w=dist(quad[0],quad[1]),h=dist(quad[0],quad[3]);
+      const pose=(z,r=z)=>{
+        const W=z*w/Math.hypot(1,a),D=r*h/Math.hypot(1,b);
+        return [W,b*D,u-W*x-b*D*y,a*W,D,v-a*W*x-D*y,0,0,1];
+      };
+      // The measured edges pin the corner and both directions. Search
+      // scale at that corner, then refine each axis for a small tilt.
+      // Verify both ends of the band and all visible strokes.
+      if(site){
+        let best=0,pred,sx,sy;
+        function score(z,r){
+          const H=pose(z,r),s=lettering(site.band,frame,H);
+          if(s>best){best=s;pred=H;sx=z;sy=r;}
+        }
+        for(let z=1.2;z<2.4;z+=.01)score(z,z);
+        if(best>.2){
+          const coarse=sx;
+          for(let i=-9;i<=9;i++)score(coarse+i*.001,coarse+i*.001);
+          const uniform=pred,peak=best;
+          for(const d of [.004,.001]){
+            const u=sx;
+            for(let i=-12;i<=12;i++)score(u+i*d,sy);
+            const v=sy;
+            for(let i=-12;i<=12;i++)score(sx,v+i*d);
+          }
+          // A weak improvement is not enough to justify stretching the page.
+          if(best-peak<.025){pred=uniform;best=peak;}
+        }
+        const confirmed=H=>lettering(anchors,frame,H)>.64||
+          (best>.60&&lettering(site.inner,frame,H)>.53&&lettering(site.outer,frame,H)>.53&&
+           anchors.filter(([x,y])=>Number.isFinite(across(frame,H,x,y))).length<24&&
+           // Match spatial bandwidth only for verification. The original
+           // exposure always supplies the output and all sharpness tests.
+           lettering(site.extra,soften(soften(frame)),H)>.59);
+        if(best>.55&&isSane(pred)&&edgeError(pred,edges,im.width,im.height)<3&&
+           lettering(letters,frame,pred)>.53&&confirmed(pred)&&
+           lettering(site.inner,frame,pred)>.4&&lettering(site.outer,frame,pred)>.4&&
+           (similarity(pts,frame,pred,5)>.70||similarity(pts,frame,pred,6)>.70)&&
+           agreesWithPaper(frame,pred,edges.cut??135))return keep(pred);
+      }
+      if(!globalSearch)return;
       const subset=pts.filter((_,i)=>i%5===0);
       let best=0,pred;
       for(let z=.85;z<=3;z+=.025){
-        const W=z*w/Math.hypot(1,a),D=z*h/Math.hypot(1,b);
-        const H=[W,b*D,u-W*x-b*D*y,a*W,D,v-a*W*x-D*y,0,0,1];
+        const H=pose(z);
         const s=similarity(subset,frame,H);
         if(s>best){best=s;pred=H;}
       }
@@ -844,12 +908,19 @@ function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy,recheckedPaper=false,ref
             ((px<18||px>=W-18)&&Math.abs(v)<5||
              (k<18*W||k>=(D-18)*W)&&Math.abs(u)<5))continue;
         if(e<400)continue;
-        // At a T-junction the gradient along this cut can reach into an
-        // unconfirmed neighbour. Its temporary paper tone changes after
-        // exposure correction. Never use that weak, bright step as a
-        // registration mark. The actual stroke crossing is checked below.
-        if(e<=40*40&&a[k]>210&&Math.abs(along===W?u:v)<5&&
-            (!saved(k-2*along)||!saved(k+2*along)))continue;
+        // At a junction the derivative can cross from corrected paper
+        // into a provisional neighbour with a different white point.
+        // On bright, flat paper replace only that mixed measurement
+        // with independent checks on each side and in the new frame.
+        // The actual stroke crossing is checked independently below.
+        if(a[k]>210&&Math.abs(along===W?u:v)<5&&
+            (!saved(k-2*along)||!saved(k+2*along))){
+          const step=saved(k-2*along)?-along:along;
+          if(saved(k+4*step)&&Math.abs(a[k+4*step]-a[k])<5&&
+             Math.abs(a[k-2*step]-a[k-4*step])<5&&
+             alpha[4*(k-2*along)+3]&&alpha[4*(k+2*along)+3]&&
+             Math.abs(b[k-2*along]-b[k+2*along])<5)continue;
+        }
         if(j<=6)edge+=e;
         energy+=e;pts.push(k,u,v);
       }
@@ -1742,10 +1813,20 @@ export function createPage(photo,ref,H0){
   // One extra luminance plane, independent of the first frame and of the
   // composited JPEG. Only a fully visible, sharp block can vote twice.
   let previous,repairs=0,sequence=0,lastFull=-Infinity,missedPreview=false;
+  // Keep the destination in page coordinates through partial visibility
+  // and focus changes. All other regions still receive every exposure.
+  // Never aim at an already green neighbour just because a probe overlaps.
+  let aim;
   function chooseTarget(){
+    if(target&&aim&&(!target.done||target.late))return;
+    target=aim=null;
+    if(!progress)return;
     const rank=b=>(b.seen?4:0)+(b.ink?1:0)+(b.strong?1:0);
-    if(target?.done&&!target.late)target=null;
     for(const b of blocks)if((!b.done||b.late)&&(!target||rank(b)>rank(target)))target=b;
+    if(!target)return;
+    const {x,y,w,h,soft}=target;
+    aim=soft&&soft[0]*W>=x&&soft[0]*W<x+w&&soft[1]*D>=y&&soft[1]*D<y+h?
+      soft:[(x+w/2)/W,(y+h/2)/D];
   }
   function interrupt(){
     previous=null;missedPreview=false;
@@ -2165,7 +2246,8 @@ export function createPage(photo,ref,H0){
     get progress(){return progress;},get reason(){return reason;},
     get targetReason(){return target?.probe&&target.issue==='focus'?'detail':target?.issue||reason;},get targetDensity(){return target?.density;},
     get repairs(){return repairs;},
-    get target(){return target&&(target.soft||[(target.x+target.w/2)/W,(target.y+target.h/2)/D]);},
+    get target(){return aim?.slice()||null;},
+    get confirming(){return !!(target?.seen&&target.issue==='steady'&&target.run===1);},
     get moving(){return moving;},get pendingText(){return pendingText;},
     get sources(){return new Set(owner).size;},release(){ctx.putImageData(out,0,0);}};
 }

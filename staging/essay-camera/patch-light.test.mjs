@@ -75,7 +75,7 @@ function shadowPass(dx,dim,z=1){
   g.fillStyle='#262524';g.font='23px Arial';
   for(let i=0;i<14;i++)g.fillText('Die Pflanzen im Beet sind noch klein. '+i,95,142+i*70);
   const shadow=g.createRadialGradient(40+4*dx,1530,180,95+3*dx,1390,655);
-  shadow.addColorStop(0,'rgba(40,34,32,'+(dim ? .47 : .18)+')');shadow.addColorStop(1,'rgba(40,34,32,0)');
+  shadow.addColorStop(0,'rgba(40,34,32,'+dim+')');shadow.addColorStop(1,'rgba(40,34,32,0)');
   g.fillStyle=shadow;g.fillRect(0,0,1260,1788);
   const p=createCanvas(384,512).getContext('2d');
   p.drawImage(shot,0,0,384,512);
@@ -83,16 +83,16 @@ function shadowPass(dx,dim,z=1){
   return [im,borders(im),shot];
 }
 
-test('lifting a shadow unlocks the last paper joins during a close pass',async ()=>{
-  const first=shadowPass(0,true);
+for(const dim of [.47,.56])test('lifting a shadow unlocks the last paper joins during a close pass '+dim,async ()=>{
+  const first=shadowPass(0,dim);
   const photo=createCanvas(1,1),page=createPage(photo,first[0],first[1].H);
-  for(const sample of [first,shadowPass(4,true),shadowPass(-4,true)])assert.ok(page.merge(...sample));
+  for(const sample of [first,shadowPass(4,dim),shadowPass(-4,dim)])assert.ok(page.merge(...sample));
   assert.ok(page.progress>0&&!page.complete);
-  assert.ok(page.merge(...shadowPass(0,false,1.32)));
+  assert.ok(page.merge(...shadowPass(0,.18,1.32)));
   assert.ok(!page.complete);
-  assert.ok(page.merge(...shadowPass(4,false,1.32)));
+  assert.ok(page.merge(...shadowPass(4,.18,1.32)));
   assert.ok(page.complete);
-  for(const shift of [-4,2])assert.ok(page.merge(...shadowPass(shift,false)));
+  for(const shift of [-4,2])assert.ok(page.merge(...shadowPass(shift,.18)));
   assert.ok(page.complete);
   page.release();
   const g=photo.getContext('2d');

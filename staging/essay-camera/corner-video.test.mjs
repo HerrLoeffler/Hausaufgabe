@@ -23,12 +23,19 @@ function sheet(other){
   return c;
 }
 const sheets=[sheet(false),sheet(true)];
-function render({z=1,x=36,y=28,angle=0,other=false,blur=0}={}){
+function render({z=1,x=36,y=28,angle=0,other=false,blur=0,paper=sheets[+other],shadow=0,stretch=1}={}){
   const g=createCanvas(1536,2048).getContext('2d');
   g.fillStyle='#24282f';g.fillRect(0,0,1536,2048);
-  g.translate(x*4,y*4);g.rotate(angle);g.scale(z,z);g.drawImage(sheets[+other],0,0);
+  g.translate(x*4,y*4);g.rotate(angle);g.scale(z,z*stretch);g.drawImage(paper,0,0);
   const m=g.getTransform();
   const H=[m.a*W/4,m.c*D/4,m.e/4-.5,m.b*W/4,m.d*D/4,m.f/4-.5,0,0,1];
+  if(shadow){
+    g.resetTransform();
+    const c=g.createLinearGradient(0,400,860,1650);
+    for(const [f,v] of [[0,0],[.27,0],[.38,1],[.71,1],[.82,0],[1,0]])
+      c.addColorStop(f,'rgba(24,22,18,'+v*shadow+')');
+    g.fillStyle=c;g.fillRect(0,0,1536,2048);
+  }
   const p=createCanvas(width,height).getContext('2d');
   p.drawImage(g.canvas,0,0,width,height);
   let im=gray(p.getImageData(0,0,width,height));
@@ -116,4 +123,66 @@ test('a false edge at the viewport rim cannot pin an off-screen corner',t=>{
   }
   assert.ok(worst<4,'projected error '+worst);
   t.diagnostic('12 rim crops, maximum error '+worst.toFixed(2)+' px at 384 × 512');
+});
+
+function twoLines(other){
+  const c=createCanvas(W,D),g=c.getContext('2d');
+  g.fillStyle='#efece5';g.fillRect(0,0,W,D);
+  g.fillStyle='#27272b';g.font='13px Arial';
+  g.fillText('Schreibwerkstatt | Eine Erfindung aus Papier und Holz',96,221);
+  g.font='20px Arial';
+  for(let i=0;i<5;i++)g.fillText('Heute malte ich einen kleinen Vogel auf das Blatt. '+i,95,i*35+336);
+  if(other!==2){
+    g.fillText(other?'Und so erzählte er mir die Geschichte vom Wald.':'Am Ende befand ich mich wieder ganz am Anfang.',68,1278);
+    g.fillText(other?'Mein bester Freund und ich gingen ins Bett.':'Nach drei Wochen konnte ich wieder laufen.',68,1306);
+  }
+  g.font='15px Arial';g.fillStyle='#939393';g.fillText('Schreibwerkstatt · Seite 2',934,1708);
+  return c;
+}
+
+test('two lines above a real corner in a diagonal shadow need their own ink match',t=>{
+  const [paper,other,blank]=[0,1,2].map(twoLines);
+  const ref=render({x:35,y:33,paper});
+  let worst=0,accepted=0;
+  for(const z of [1.4,1.53,1.65,1.8,1.94,2])for(const angle of [-.023,.032]){
+    const stretch=z===1.65?1.01:1,depth=z*stretch*D/4;
+    const opts={z,angle,stretch,shadow:.35,x:19+Math.sin(angle)*depth,y:481-depth*Math.cos(angle)};
+    const near=render({...opts,paper});
+    assert.ok(near.edges.quad[3]);
+    const locate=tracker(ref.im,ref.edges.H),H=locate(near.im,near.edges);
+    if(H){
+      accepted++;
+      worst=Math.max(worst,maxError(near,H));
+    }
+    for(const different of [other,blank]){
+      const wrong=render({...opts,paper:different});
+      assert.equal(locate(wrong.im,wrong.edges),undefined,'unrelated local text');
+      assert.equal(tracker(ref.im,ref.edges.H)(wrong.im,wrong.edges),undefined,'shared heading after jump');
+    }
+  }
+  t.diagnostic(accepted+'/12 sparse corners, maximum error '+worst.toFixed(2)+' px at 384 × 512');
+  assert.ok(accepted>=11&&worst<4);
+});
+
+test('sparse crop after weak initial contrast uses independent letters and can refresh from a sharper overview',t=>{
+  const [paper,other,blank]=[0,1,2].map(twoLines);
+  const soft=render({x:35,y:33,paper,blur:2}),sharp=render({x:35,y:33,paper});
+  let found=0,recovered=0;
+  for(const z of [1.4,1.5,1.6,1.7,1.8,1.9,2]){
+    const opts={z,shadow:.28,x:19,y:481-z*D/4};
+    const near=render({...opts,paper}),locate=tracker(soft.im,soft.edges.H);
+    const H=locate(near.im,near.edges);
+    if(H){
+      found++;
+      assert.ok(maxError(near,H)<3);
+    }
+    for(const different of [other,blank]){
+      const wrong=render({...opts,paper:different});
+      assert.equal(tracker(soft.im,soft.edges.H)(wrong.im,wrong.edges),undefined);
+    }
+    assert.ok(locate(sharp.im,sharp.edges));
+    if(locate(near.im,near.edges))recovered++;
+  }
+  t.diagnostic('accepted before/after sharper overview '+found+'/7 and '+recovered+'/7');
+  assert.ok(found>=6&&recovered===7);
 });

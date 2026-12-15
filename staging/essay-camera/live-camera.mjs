@@ -87,9 +87,9 @@ function element(tag,text){
 }
 
 import {gray,quality} from './page-mosaic.mjs';
-import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261215-10';
+import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261215-11';
 
-const VERSION='Scan 10';
+const VERSION='Scan 11';
 // Collect numeric counters only. Never copy DOM text, device labels,
 // exception strings, timestamps, identifiers, coordinates or image data.
 const reasons=new Map([
@@ -222,14 +222,15 @@ export function guideScan(mosaic,H,w,h,fast){
     case 'detail':return mosaic.targetDensity<1.12?
       'Geh langsam näher an den Kreis.':'Bleib kurz so. Ich prüfe die Schrift.';
     case 'focus':return target?(mosaic.targetDensity<1.12?
-      'Geh langsam näher an den Kreis.':'Halt die Kamera ruhig und gerade.'):'Halte kurz still.';
+      'Geh langsam näher an den Kreis.':'So reicht es. Halt die Kamera ruhig.'):'Halte kurz still.';
     case 'seam':{
       const full=[[0,0],[1,0],[1,1],[0,1]].every(p=>{
         const [u,v]=point(H,...p);
         return u>=0&&u<w&&v>=0&&v<h;
       });
-      return full?'Halte das Blatt gerade im Bild.':'Geh etwas zurück. Zeig die Schrift neben dem Kreis.';
+      return full?'Geh langsam und gerade zum Kreis.':'Zeig die Schrift neben dem Kreis.';
     }
+    case 'steady':return mosaic.confirming?'Noch kurz so. Ich prüfe ein zweites Bild.':'Halte kurz still.';
     case 'overview':return 'Zeig das ganze Blatt und halte still.';
     case 'paper':return 'Bleib kurz so. Ich prüfe den Rand.';
     case 'context':return 'Zeig den Kreis und ein paar Wörter.';
@@ -491,7 +492,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         let lastClock=NaN,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0,analysisErrors=0;
         let previousProbe,stallSince=0,changesAt=0,changed='',waiting=false,hintAt=0;
         let previousId,previousTime,fullCost=0,overruns=0,native=false,draining=false;
-        let warnUntil=0,awaitingSample=false;
+        let warnUntil=0,awaitingSample=false,lastCue;
         let lastAdvance=performance.now(),nextSeries=0,followUps=0;
         let nextPlay=lastAdvance+800,playing=false;
         async function recoverPlayback(now){
@@ -671,7 +672,11 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 const checking=!mosaic.progress&&mosaic.uncertain.some(Boolean);
                 if(gain&&!awaitingSample)warnUntil=0;
                 const hold=!!H&&(awaitingSample||now<warnUntil);
-                warn(!H?'◐ Blatt gesucht':hold?'◐ Kurz stillhalten':checking?'◐ Ich prüfe …':'');
+                // Keep the map and saved area while the lens moves. On
+                // a cropped page we may have writing without a proven pose.
+                // Never project the last circle onto an unregistered image.
+                const searching=!H&&mosaic.progress&&mosaic.target;
+                warn(!H?(searching?'◐ Stelle gesucht':'◐ Blatt gesucht'):hold?'◐ Kurz stillhalten':checking?'◐ Ich prüfe …':'');
                 paint(pixels,mini,mosaic.mask,native?null:H,edges,!native,mosaic.uncertain,!!hold);
                 tiny.putImageData(mini,0,0);map.hidden=!mosaic.progress&&!checking;
                 if(mosaic.progress&&mosaic.target)showTarget(tiny,[NX,0,0,0,NY,0,0,0,1],mosaic.target,NX,NY,true);
@@ -680,7 +685,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 const shownProgress=mosaic.complete?N:Math.min(mosaic.progress,Math.floor(.99*N));
                 if(bar.value!==shownProgress)bar.value=shownProgress;
                 const percent=Math.floor(100*mosaic.progress/N);
-                count.textContent=H?(mosaic.progress===N&&!mosaic.complete?'Schrift prüfen':
+                count.textContent=(H||searching)?(mosaic.progress===N&&!mosaic.complete?'Schrift prüfen':
                   mosaic.progress?(percent||'< 1')+' % gescannt':'Blatt gefunden'):'Blatt gesucht';
                 const button=mosaic.complete?'Fertig':'Ansehen';
                 if(finishScan.textContent!==button){
@@ -693,23 +698,27 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 }
                 if(!H){
                   misses++;
-                  text=edges.H||edges.candidate?'Halte kurz still.':
+                  text=searching?(edges.H?'Zeig die Stelle '+place(mosaic.target)+' mit ein paar Wörtern.':
+                    'Zeig ein paar Wörter '+place(mosaic.target)+'.'):
+                    edges.H||edges.candidate?'Halte kurz still.':
                     edges.quad.some(p=>p&&p[0]>=0&&p[1]>=0&&p[0]<width&&p[1]<height)&&misses<25?
                     'Ecke gefunden. Zeig mehr Schrift.':
                     misses<5?'Langsam. Ich suche das Blatt.':'Zeig wieder das ganze Blatt.';
-                  note.textContent=mosaic.progress?'Dein Scan bleibt erhalten.':'Ich suche dein Blatt.';
+                  note.textContent=searching?'Der Kreis bleibt auf der kleinen Karte.':
+                    mosaic.progress?'Dein Scan bleibt erhalten.':'Ich suche dein Blatt.';
                 }else{
                   misses=0;
                   text=guideScan(mosaic,H,width,height,hold);
                   if(hold&&mosaic.complete)text='Dein Blatt ist schon gesichert.';
-                  if(!hold&&mosaic.targetReason==='detail'&&now-lastAdvance<900&&text.includes('näher'))
-                    text='Halte kurz still. Ich prüfe die Schrift.';
-                  if(!hold&&mosaic.targetReason==='detail'&&now-lastAdvance>3200&&text.includes('Bleib'))
-                    text='Geh etwas zurück. Zeig die ganze Zeile.';
-                  if(!hold&&mosaic.progress&&mosaic.target&&now-lastAdvance>2400&&
-                    (mosaic.targetReason==='seam'||mosaic.targetReason==='align')&&text.includes('Kreis'))
-                    text='Zeig die ganze Zeile '+place(mosaic.target)+'.';
-                  if(native&&mosaic.target&&!fast&&!mosaic.complete&&text.includes('Kreis'))
+                  // Only optical evidence changes the instruction. A
+                  // slow join does not imply the lens is too close.
+                  if(!hold&&mosaic.target&&mosaic.targetReason==='seam'&&
+                     text.includes('neben dem Kreis')){
+                    const [x,y]=point(H,...mosaic.target);
+                    if(Math.abs(x/width-.5)>.27||Math.abs(y/height-.5)>.28)
+                      text='Schieb den Kreis langsam zur Mitte.';
+                  }
+                  if(native&&mosaic.target&&!hold&&!mosaic.complete&&text.includes('Kreis'))
                     text='Zeig mir '+place(mosaic.target)+' mit etwas Schrift.';
                   note.textContent=hold?(mosaic.progress?'Grün auf der Karte bleibt gespeichert.':'Ich warte auf ein ruhiges Bild.'):
                     changesAt&&now-changesAt<900?changed:
@@ -724,7 +733,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               }else if(pose){
                 shown.putImageData(pixels,0,0);
                 outline(shown,pose,mosaic.complete,!warning.hidden);
-                if(mosaic.progress&&mosaic.target&&warning.hidden)showTarget(shown,pose,mosaic.target,width,height);
+                if(mosaic.progress&&mosaic.target)showTarget(shown,pose,mosaic.target,width,height);
                 shot.style.visibility='visible';
               }else{
                 showNative();
@@ -745,9 +754,14 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 live.textContent='LIVE · '+examined+' geprüft · '+(mosaic?.registered||0)+' zugeordnet · '+(mosaic?.audit?.targetFixed||0)+' Ziele verbessert · '+(mosaic?.frames||0)+' in voller Auflösung';
                 lastStats=now;
               }
-              if(hint.textContent!==text&&(!hintAt||now-hintAt>570||(pose&&mosaic?.complete)||fast||!warning.hidden&&!!pose)){
+              // A new tracking state must supersede the previous cue in
+              // this exposure, even during the normal text debounce period.
+              const cue=!anchor?'start':!pose?'search':!warning.hidden?'hold':
+                mosaic.complete?'done':mosaic.confirming?'confirm':'guide';
+              if(hint.textContent!==text&&(cue!==lastCue||!hintAt||now-hintAt>570||(pose&&mosaic?.complete)||fast||!warning.hidden&&!!pose)){
                 hint.textContent=text;hintAt=now;
               }
+              lastCue=cue;
             }
             schedule();
           }catch(error){
