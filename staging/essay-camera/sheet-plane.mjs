@@ -1,7 +1,7 @@
 // The same normalized flat sheet drives rectification, sampling and display.
 // Coordinates are on [0,1]². All image coordinates refer to the current
 // downsampled camera frame, never to the CSS rectangle of a video element.
-import {gray,landmarks,match,soften,recover,quality,align} from './page-mosaic.mjs';
+import {gray,landmarks,match,soften,recover,quality} from './page-mosaic.mjs';
 
 export const NX=105,NY=149,N=NX*NY;
 const unit=[[0,0],[1,0],[1,1],[0,1]];
@@ -479,116 +479,225 @@ function warp(src,im,H,out){
     }
   }
 }
-function patch(i){
-  const x=clamp((i%NX-1)*pitch,4,W-3*pitch-4);
-  const y=clamp((Math.floor(i/NX)-1)*pitch,4,D-3*pitch-4);
-  return [x,y,3*pitch,3*pitch];
-}
 function visible(data,x,y,w,h){
   const k=(x+y*W)*4+3,m=k+(h-1)*W*4;
   return data[k]&&data[k+(w-1)*4]&&data[m]&&data[m+(w-1)*4];
+}
+
+// The display has 2 mm cells. They are NOT independent image cut lines.
+// Choose seams near gaps between lines, then in gaps between words. Keep
+// these boundaries fixed for the entire sweep, including all close-ups.
+function regions(im){
+  const s=im.values,blocks=[];
+  function cuts(n,step,range,cost){
+    const cuts=[0];
+    for(let i=step;i<n-step*.55;i+=step){
+      let min=Infinity,at=i;
+      for(let j=i-range;j<=i+range;j++){
+        const v=cost(j*pitch)+Math.abs(i-j)*4;
+        if(v<min){min=v;at=j;}
+      }
+      cuts.push(at);
+    }
+    cuts.push(n);return cuts;
+  }
+  function seam(start,end,inc,d){
+    let diff=0;
+    for(let k=start;k<end;k+=inc)for(let t=-3;t<=3;t+=2)
+      diff+=Math.max(0,Math.abs(s[k+(t+2)*d]-s[k+(t-2)*d])-10);
+    return diff;
+  }
+  const rows=cuts(NY,7,2,y=>seam(y*W+6,y*W+W-6,2,W));
+  for(let r=1;r<rows.length;r++){
+    const y=rows[r-1]*pitch,stop=rows[r]*pitch;
+    const cols=cuts(NX,15,4,x=>seam(x+y*W,x+stop*W,2*W,1));
+    for(let j=1;j<cols.length;j++){
+      const x=cols[j-1]*pitch,w=cols[j]*pitch-x,h=stop-y;
+      blocks.push({x,y,w,h,rect:[x,y,w,h],best:0,run:0,ink:false,done:false});
+    }
+  }
+  return blocks;
+}
+
+// Correlate actual stroke shapes against the unmixed reference. The peak
+// position is independent of a constant brightness shift. Reject ambiguous
+// or off-window offsets instead of copying unregistered candidate pixels.
+function strokeOffset(a,b,{x,y,w,h}){
+  const points=[];
+  let sum=0,sq=0;
+  for(let j=y+8;j<y+h-8;j+=3)for(let i=x+8;i<x+w-8;i+=3){
+    const k=j*W+i;
+    if(Math.abs(a[k+3]-a[k-3])+Math.abs(a[k+3*W]-a[k-3*W])<19)continue;
+    points.push(k);sum+=a[k];sq+=a[k]*a[k];
+  }
+  const n=points.length,variance=sq-sum*sum/n;
+  if(n<10||variance<n*60)return;
+  let max=.54,dx,dy;
+  for(let v=-6;v<=6;v++)for(let u=-6;u<=6;u++){
+    let total=0,power=0,cross=0;
+    const offset=u+W*v;
+    for(let i=0;i<n;i++){
+      const k=points[i],v=b[k+offset];
+      total+=v;power+=v*v;cross+=a[k]*v;
+    }
+    const match=(cross-sum*total/n)/Math.sqrt(variance*(power-total*total/n))-.0006*(u*u+v*v);
+    if(match>max){max=match;dx=u;dy=v;}
+  }
+  if(Math.abs(dx)<6&&Math.abs(dy)<6)return [dx,dy];
+}
+
+// Local sampling rate in real camera pixels per output pixel. Account
+// for perspective and foreshortening, not the size of the enlarged JPEG.
+function sampling(H,rx,ry,{x,y,w,h}){
+  const u=(x+w*.5)/W,v=(y+h*.5)/D;
+  const [a,b]=point(H,u,v),[c,d]=point(H,u+1/W,v),[e,f]=point(H,u,v+1/D);
+  const ax=(c-a)*rx,ay=(d-b)*ry,bx=(e-a)*rx,by=(f-b)*ry;
+  return Math.abs(ax*by-ay*bx)/Math.max(Math.hypot(ax,ay),Math.hypot(bx,by),.001);
+}
+
+// A smooth illumination estimate, computed only from this exposure.
+// High percentile ignores dark strokes. Match paper across exposures
+// without alpha-blending double images of the text.
+function illumination(im,data){
+  const size=36,n=W/size,rows=Math.ceil(D/size),gain=new Float32Array(n*rows);
+  const hist=new Uint16Array(256);
+  for(let j=0;j<rows;j++)for(let i=0;i<n;i++){
+    hist.fill(0);let samples=0;
+    for(let y=j*size+1;y<Math.min(D,(j+1)*size);y+=3)
+      for(let x=i*size+1;x<(i+1)*size;x+=3){
+        const k=y*W+x;
+        if(data[4*k+3]){hist[im.values[k]]++;samples++;}
+      }
+    let level=255,left=samples*.17;
+    while(level>0&&left>hist[level])left-=hist[level--];
+    gain[i+n*j]=242/Math.max(130,level);
+  }
+  return (start,len,y,dest,source,offset)=>{
+    const row=clamp(y/size-.5,0,rows-1),lo=Math.floor(row),hi=Math.min(rows-1,lo+1),t=row-lo;
+    for(let x=start;x<start+len;x++){
+      const col=clamp(x/size-.5,0,n-1),l=Math.floor(col),r=Math.min(n-1,l+1),a=col-l;
+      const scale=(gain[l+n*lo]*(1-a)+gain[r+n*lo]*a)*(1-t)+(gain[l+n*hi]*(1-a)+gain[r+n*hi]*a)*t;
+      const i=4*(x+y*W),k=i+offset*4;
+      for(let c=0;c<3;c++)dest[i+c]=source[k+c]*scale;
+      dest[i+3]=255;
+    }
+  };
 }
 export function createPage(photo,ref,H0){
   const locate=tracker(ref,H0);
   photo.width=W;photo.height=D;
   const ctx=photo.getContext('2d'),out=ctx.createImageData(W,D),raw=ctx.createImageData(W,D);
-  const dst=new Uint32Array(out.data.buffer),src=new Uint32Array(raw.data.buffer);
-  const best=new Float32Array(N),owner=new Uint32Array(N),mask=new Uint8Array(N);
-  const first=new Array(N),confirmed=new Uint8Array(N);
-  let frames=0,base,count=0,improvements=0;
+  const owner=new Uint32Array(N),mask=new Uint8Array(N);
+  let frames=0,base,blocks,count=0,progress=0,improvements=0,reason='steady';
   let measured=0,registered=0;
   function merge(im,edges,shot,archived=false,trackOnly=false){
     const H=frames?locate(im,edges,archived):H0;
     if(!archived)measured++;
-    if(!H)return;
+    const run=archived?'earlyRun':'run';
+    if(!H){
+      if(blocks)for(const b of blocks)b[run]=0;
+      return;
+    }
     if(!archived)registered++;
     if(trackOnly)return H;
     const g=shot.getContext('2d',{willReadFrequently:true});
     warp(g.getImageData(0,0,shot.width,shot.height),im,H,raw);
     const current=gray(raw);
     frames++;
-    if(!base){base=current;dst.set(src);owner.fill(1);}
-    let upgraded=false;
-    const decisions=[],offsets=new Map(),windows=new Map();
-    // A uniformly white sheet can hit the sensor ceiling across the entire
-    // image. Distinguish that case from a local reflection on darker paper.
+    if(!base){base=current;blocks=regions(current);}
     let white=0,samples=0;
     for(let i=0;i<current.values.length;i+=257)if(raw.data[4*i+3]){
       samples++;if(current.values[i]>=253)white++;
     }
-    const whitePaper=white>samples*.53;
+    const whitePaper=white>samples*.53,problems={distance:0,light:0,focus:0,align:0,steady:0};
+    const candidates=[];
     let sharp=0;
-    for(let i=0;i<N;i++){
-      const x=i%NX*pitch,y=Math.floor(i/NX)*pitch,r=patch(i);
-      if(!visible(raw.data,x,y,pitch,pitch)||!visible(raw.data,...r))continue;
-      let q=quality(current,r);
-      // A tiny window sometimes captures just the tail of a single stroke.
-      // Widen the measurement around that same location before judging it.
-      if(!q.flat&&q.features<20){
-        const big=[clamp(Math.floor(x/36)*36-24,4,W-88),clamp(Math.floor(y/36)*36-24,4,D-88),84,84];
-        if(visible(raw.data,...big)){
-          const key=big[1]*W+big[0];
-          if(!windows.has(key))windows.set(key,quality(current,big));
-          const wide=windows.get(key);
-          if(wide.features>=20&&(!q.focused||wide.focused)){
-            q={...q,focused:wide.focused,detail:wide.detail};
-          }
+    for(const b of blocks){
+      const {x,y,w,h}=b;
+      b[run]??=0;
+      if(!visible(raw.data,x,y,w,h)){b[run]=0;continue;}
+      const q=quality(current,b.rect);
+      const density=sampling(H,shot.width/im.width,shot.height/im.height,b);
+      const ink=!q.flat&&q.features>=12;
+      if(frames===1)b.original=q;
+      let fail;
+      if(q.light<123||q.shaded||(!whitePaper&&(q.glare||q.clipped>.9)))fail='light';
+      else if(density<.71)fail='distance';
+      else if(ink&&(!q.focused||q.detail<.665||q.score<.78))fail='focus';
+      else if(!ink&&b.ink)fail='align';
+      if(ink&&fail!=='light'){
+        if(!b.ink&&b.done){
+          // A sharper view exposed previously invisible writing. White
+          // paper is not evidence that these strokes were captured.
+          b.done=false;b.run=0;b.earlyRun=0;b.best=0;
         }
+        b.ink=true;
+        if(!fail)sharp++;
       }
-      if(frames===1)first[i]=q;
-      if(q.light<119||(!whitePaper&&(q.glare||q.clipped>.9)))continue;
-      if(frames>1)confirmed[i]=1;
-      if(q.focused)sharp++;
-      const flat=q.flat&&first[i]&&(first[i].flat||(!first[i].focused&&Math.abs(q.light-first[i].light)<7))&&(q.light>=first[i].light-42);
-      if(!flat&&!q.focused)continue;
-      if(!flat&&first[i]?.focused&&first[i]?.features>25&&q.features<first[i].features*.12)continue;
-      const score=flat ? .05 : q.detail;
-      if(best[i]&&score<best[i]+.024){
-        // Fuse two comparable exposures of clean paper. Never average text.
-        if(frames===2&&flat&&Math.abs(q.light-first[i].light)<10){
-          for(let j=0,k=x+y*W;j<pitch;j++,k+=W)
-            for(let l=k;l<k+pitch;l++)dst[l]=(src[l]&dst[l])+(((src[l]^dst[l])&0xfefefefe)>>>1);
-          owner[i]=frames;
-        }
+      if(fail){if(!b.done)problems[fail]++;b[run]=0;continue;}
+      const score=ink?q.detail+.09*Math.log2(density):.05;
+      candidates.push({b,ink,score,q});
+    }
+    // A bad frame cannot confirm even blank regions merely by being bright.
+    // Prefer a coherent full exposure when it improves the whole document.
+    const whole=candidates.length===blocks.length&&sharp>0&&
+      candidates.every(({b,score})=>!b.done||score>=b.best-.035)&&
+      candidates.some(({b,score,ink})=>ink&&score>b.best+.022);
+    let upgraded=false,write;
+    const copy=(b,dx,dy)=>{
+      write??=illumination(current,raw.data);
+      for(let j=b.y;j<b.y+b.h;j++)write(b.x,b.w,j,out.data,raw.data,dx+dy*W);
+      for(let j=b.y/pitch;j<(b.y+b.h)/pitch;j++)
+        owner.fill(frames,j*NX+b.x/pitch,j*NX+(b.x+b.w)/pitch);
+    };
+    if(frames===1)copy({x:0,y:0,w:W,h:D},0,0);
+    const promote=whole&&blocks.every(b=>b.done||b[run]>0);
+    for(const {b,ink,score,q} of candidates){
+      const {x,y,w,h}=b;
+      if(!sharp){b[run]=0;continue;}
+      if(whole&&!promote){
+        if(!b.done){b[run]++;problems.steady++;}
         continue;
       }
+      if(!whole&&b.done&&score<b.best+.022)continue;
       let dx=0,dy=0;
-      if(frames>1&&!flat){
-        const left=clamp(Math.floor(x/72)*72-10,0,W-92),top=clamp(Math.floor(y/72)*72-10,0,D-92);
-        const k=left+top*W;
-        if(!offsets.has(k))offsets.set(k,align(base,current,[left,top,92,92]));
-        const shift=offsets.get(k);
+      if(!whole&&ink&&frames>1){
+        const shift=strokeOffset(base.values,current.values,b);
         if(shift)[dx,dy]=shift;
-        else if(first[i]?.features>10){
-          // Strong dispersion can erase the fine edges of an otherwise
-          // recognisable line. Confirm the local line at a coarser scale.
-          let delta=0,ink=0;
-          for(let j=r[1]+3;j<r[1]+33;j+=3)for(let l=r[0]+3;l<r[0]+33;l+=3){
-            const k=l+j*W;
-            if(Math.min(base.values[k],current.values[k])<190){ink++;delta+=Math.abs(base.values[k]-current.values[k]);}
-          }
-          if(ink&&delta/ink>85&&Math.abs(q.light-first[i].light)>12)continue;
-        }
+        else if(b.original.features>=25||q.features<25){problems.align++;b[run]=0;continue;}
+        if(x+dx<0||x+w+dx>W)dx=0;
+        if(y+dy<0||y+h+dy>D)dy=0;
+        if(!visible(raw.data,x+dx,y+dy,w,h)){b[run]=0;continue;}
       }
-      if(x+dx<0||y+dy<0||x+dx+pitch>W||y+dy+pitch>D||!visible(raw.data,x+dx,y+dy,pitch,pitch))continue;
-      decisions.push([i,x+y*W,dx+dy*W,score]);
+      // Only consecutive qualifying observations permit a new green region.
+      if(!b.done&&++b[run]<2){problems.steady++;continue;}
+      b.done=true;b.best=score;
+      if(frames>1){copy(b,dx,dy);if(ink)upgraded=true;}
     }
-    if(sharp<4)return H;
-    for(const [i,start,shift,score] of decisions){
-      if(frames>1&&score>.05&&(!best[i]||score>best[i]+.024))upgraded=true;
-      best[i]=score;
-      if(frames===1)continue;
-      owner[i]=frames;
-      for(let j=0,k=start;j<pitch;j++,k+=W)
-        for(let l=k;l<k+pitch;l++)dst[l]=src[l+shift];
+    if(promote&&upgraded){
+      base=current;
+      for(const {b,q} of candidates)b.original=q;
     }
     if(upgraded)improvements++;
-    // A second registered exposure validates the sheet before any green.
-    if(frames>1)for(let i=0;i<N;i++)if(!mask[i]&&confirmed[i]&&best[i]){mask[i]=1;count++;}
+    count=0;
+    let writing=0,saved=0;
+    for(const b of blocks){
+      if(b.ink){writing++;if(b.done)saved++;}
+      for(let j=b.y/pitch;j<(b.y+b.h)/pitch;j++)
+        mask.fill(+b.done,j*NX+b.x/pitch,j*NX+(b.x+b.w)/pitch);
+      if(b.done)count+=b.w*b.h/(pitch*pitch);
+    }
+    // Empty margins cannot hide unreadable lines in the progress bar.
+    progress=writing?Math.min(count,Math.floor(N*saved/writing)):0;
+    if(!archived){
+      reason='ok';
+      for(const k in problems)if(problems[k]>(problems[reason]||0))reason=k;
+    }
     return H;
   }
   return {merge,mask,owner,get measured(){return measured;},get registered(){return registered;},
     get improvements(){return improvements;},get frames(){return frames;},get count(){return count;},
+    get progress(){return progress;},get reason(){return reason;},
     get sources(){return new Set(owner).size;},release(){ctx.putImageData(out,0,0);}};
 }
 
