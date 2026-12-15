@@ -11,3 +11,9 @@
 - [ ] Zusammenhängender Zugang von der Testübersicht, Prüfläufe als Start, nächste Aktion je Zustand. Keine Erweiterung von Rollen.
 - [ ] Oskars Lernrunde mit fokussierter Entscheidung, echter lokaler Probeantwort vor Lösungsvergleich, direktem Zugriff auf Freigaben, Rücknahme und Kostenstatus. Original-/Varianten-Zahlen trennen.
 - [ ] Schmal, Tablet und Desktop prüfen. Geschützte Einzelmontage mit Dateinachweis an vorhandenen Betreiber übergeben und anschließend live abnehmen. Keine isolierte Probe als Livebeleg anrechnen.
+
+## Wiederanlauf über GitHub
+Der Mac war ab etwa 00:53 MEZ nicht mehr erreichbar. Nach erneuter Prüfung von START_HERE, CHAT_RECOVERY und #474 ist der identische Auftrag auf einem eigenen Folgebranch gesichert. Manuell wiederhergestellte Browserquellen aus dem Arbeitsverlauf sind keine byteweise Kopie des Mac-Checkouts. Keine privaten Archive, Laufdaten oder Schlüssel auf GitHub.
+- 1e5a192d dokumentiert den Staging-Befund. 5564c33e bringt fokussierte Entscheidungen, prüft die Rundenkennung vor der Gegenprüfung, trennt Vorschläge, Varianten, Fundus und Methoden und erhält die Einzelbestätigung vor jeder KI-Runde. Status, Kosten und Morgenbericht bleiben getrennt.
+- In einer isolierten JS-Laufzeit 12/12 Verhaltensprüfungen für den Entscheidungsbereich und 4/4 für den Einstiegsweg mit fiktiven DOM-Elementen und nachgebildetem Abfrageparameter. Kein CI-, Browser- oder Anbieterbeleg. Nur nach den existierenden Adminprüfungen wird die Verwaltungsansicht geöffnet, ihr Server prüft erneut. Lehrkräfte behalten die bisherige Laborroute.
+- Nur die gebundene Lernrunde aus dem parallelen Arbeitsbereich private/oskar-learning-0b9f576c verwenden. Den letzten lokalen Arbeitsstand und die Operatorquittungen frisch abgleichen. Der neue Bereich ist für die Admin-Vorschau bestimmt und wird nicht in Schülerprüfungen eingebunden.
