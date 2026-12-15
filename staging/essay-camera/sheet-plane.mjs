@@ -734,6 +734,9 @@ function smeared(s,rgba){
        !rgba[4*(k-W+1)+3]||!rgba[4*(k+W-1)+3])continue;
     const dx=s[k+1]-s[k-1],dy=s[k+W]-s[k-W];
     if(dx*dx+dy*dy<900)continue;
+    // Long straight rules on an exercise book aren't a camera pan.
+    if(Math.abs(dx)<9&&x>40&&x<W-40&&rgba[4*(k-37)+3]&&rgba[4*(k+37)+3]&&
+       Math.abs(s[k+W-37]-s[k-W-37]-dy)<14&&Math.abs(s[k+W+37]-s[k-W+37]-dy)<14)continue;
     xx+=dx*dx;yy+=dy*dy;xy+=dx*dy;n++;
   }
   return n>380&&Math.hypot(xx-yy,2*xy)>.79*(xx+yy);
@@ -744,7 +747,7 @@ export function createPage(photo,ref,H0){
   const ctx=photo.getContext('2d'),out=ctx.createImageData(W,D),raw=ctx.createImageData(W,D);
   const owner=new Uint32Array(N),mask=new Uint8Array(N);
   let frames=0,base,blocks,count=0,progress=0,improvements=0,reason='steady';
-  let measured=0,registered=0,target=null,prior,moving=false;
+  let measured=0,registered=0,target=null,prior,moving=false,pendingText=0;
   function chooseTarget(){
     // Prioritise actual writing, then the remaining paper. Stay on
     // the same area until the user has recorded it.
@@ -786,7 +789,7 @@ export function createPage(photo,ref,H0){
     warp(g.getImageData(0,0,shot.width,shot.height),im,H,raw);
     const current=gray(raw);
     frames++;
-    if(smeared(current.values,raw.data)||(!base&&!edges.H)){
+    if(smeared(current.values,raw.data)||(!base&&(!edges.H||archived))){
       // Never let a streak become handwriting, a cut line or a reference
       // for later alignment. An unconfirmed preview is not exportable.
       if(frames===1)out.data.set(raw.data);
@@ -819,26 +822,32 @@ export function createPage(photo,ref,H0){
       else if(!ink&&b.ink)fail='align';
       // A transient edge must not un-green stored paper or permanently
       // raise the denominator. Require repeated writing evidence there.
-      const evidence=ink&&fail!=='light'&&fail!=='covered';
-      if(!b.ink&&b.done&&evidence&&(!b.suspect||archived)){
-        if(!archived)b.suspect=true;
-        continue;
+      const evidence=ink&&fail!=='light'&&fail!=='covered'&&fail!=='distance';
+      if(!b.ink&&b.done&&evidence){
+        // Keep confirmed paper until actual focused, registered lettering
+        // can replace it. A moving crease crossing a seam is not new ink.
+        if(archived||fail||!b.suspect){
+          if(!archived)b.suspect=!fail;
+          continue;
+        }
       }
       if(!archived)b.suspect=false;
       if(evidence){
-        if(!b.ink){b.run=0;b.earlyRun=0;b.done=false;b.best=0;}
-        b.ink=true;
+        if(!b.ink&&!b.done){b.run=0;b.earlyRun=0;b.ink=true;}
         if(!fail)sharp++;
       }
       if(fail){if(!b.done)problems[fail]++;b[run]=0;continue;}
       // Score real detail after warping. A close shot may win even on
       // already green text, but zoom alone may not rescue poor focus.
       const score=ink?q.detail+.11*Math.log2(Math.min(2,density)):.05;
-      if(ink&&b.done&&q.detail<b.detail-.035)continue;
+      if(ink&&b.done&&b.ink&&q.detail<b.detail-.035)continue;
       candidates.push({b,ink,score,detail:q.detail});
     }
     // A bad frame cannot confirm even blank regions merely by being bright.
     // Prefer a coherent full exposure when it improves the whole document.
+    // White paper has no focus of its own. Only accept it when the
+    // registered image shows sharp writing, never on a lone bright edge.
+    const focusedPage=sharp>0&&sharp*3>=sharp+problems.focus;
     const whole=candidates.length===blocks.length&&sharp>0&&
       candidates.every(({b,score})=>!b.done||score>=b.best-.035)&&
       candidates.some(({b,score,ink})=>ink&&score>b.best+.022);
@@ -853,12 +862,12 @@ export function createPage(photo,ref,H0){
     const promote=whole&&blocks.every(b=>b.done||b[run]>0);
     for(const {b,ink,score,detail} of candidates){
       const {x,y,w,h}=b;
-      if(!sharp){b[run]=0;continue;}
+      if(!sharp||(!ink&&!focusedPage)){b[run]=0;continue;}
       if(whole&&!promote){
         if(!b.done){b[run]++;problems.steady++;}
         continue;
       }
-      if(!whole&&b.done&&(score<b.best+.014||detail<b.detail-.02))continue;
+      if(!whole&&b.done&&(!ink||b.ink&&(score<b.best+.014||detail<b.detail-.02)))continue;
       let dx=0,dy=0;
       if(!whole&&ink&&!first){
         let shift=strokeOffset(base.values,current.values,b);
@@ -868,7 +877,7 @@ export function createPage(photo,ref,H0){
           stored??=gray(out);
           shift=strokeOffset(stored.values,current.values,b);
         }
-        if(!shift&&!b.done)shift=matchSoftPrint(base.values,current.values,b);
+        if(!shift&&(!b.done||!b.ink))shift=matchSoftPrint(base.values,current.values,b);
         if(shift)[dx,dy]=shift;
         else{if(!b.done)problems.align++;b[run]=0;continue;}
         if(x+dx<0||x+w+dx>W)dx=0;
@@ -877,7 +886,7 @@ export function createPage(photo,ref,H0){
       }
       // Only consecutive qualifying observations permit a new green region.
       if(!b.done&&++b[run]<2){problems.steady++;continue;}
-      b.done=true;b.best=score;b.detail=detail;
+      b.done=true;b.ink=ink;b.best=score;b.detail=detail;
       if(!first){copy(b,dx,dy);if(ink)upgraded=true;}
     }
     if(promote&&upgraded){
@@ -892,8 +901,11 @@ export function createPage(photo,ref,H0){
         mask.fill(+b.done,j*NX+b.x/pitch,j*NX+(b.x+b.w)/pitch);
       if(b.done)count+=b.w*b.h/(pitch*pitch);
     }
-    // Empty margins cannot hide unreadable lines in the progress bar.
-    progress=writing?Math.min(count,Math.floor(N*saved/writing)):0;
+    // Show exact area of the same accepted regions as the overlay.
+    // The evolving number of detected text regions must not move this
+    // backwards. Track unreadable writing separately for the review.
+    progress=saved?count:0;
+    pendingText=writing-saved;
     chooseTarget();
     if(!progress){mask.fill(0);count=0;}
     if(!archived){
@@ -906,7 +918,7 @@ export function createPage(photo,ref,H0){
     get improvements(){return improvements;},get frames(){return frames;},get count(){return count;},
     get progress(){return progress;},get reason(){return reason;},
     get target(){return target&&[(target.x+target.w/2)/W,(target.y+target.h/2)/D];},
-    get moving(){return moving;},
+    get moving(){return moving;},get pendingText(){return pendingText;},
     get sources(){return new Set(owner).size;},release(){ctx.putImageData(out,0,0);}};
 }
 
