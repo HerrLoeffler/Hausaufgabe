@@ -637,6 +637,21 @@ function hasStroke(a,[x,y,w,h]){
   return false;
 }
 
+// Cuts for copying must be wide enough to avoid splitting letters. The
+// focus check can look inside these cuts. Use smaller probes only when
+// the parent looks good: a dark heading can swamp a nearby soft word.
+// Ignore isolated edges, ruled lines and areas without enough contrast.
+function softWord(im,[x,y,w,h]){
+  const nx=Math.ceil(w/68),ny=Math.ceil(h/64);
+  for(let row=0;row<ny;row++)for(let col=0;col<nx;col++){
+    const l=Math.floor(w*col/nx),t=Math.floor(h*row/ny);
+    const r=[x+l,y+t,Math.floor(w*(col+1)/nx)-l,Math.floor(h*(row+1)/ny)-t];
+    const q=quality(im,r);
+    if(q.features>=26&&q.axes>=7&&q.score<.55&&q.detail<.53&&hasStroke(im.values,r))
+      return [(r[0]+r[2]/2)/W,(r[1]+r[3]/2)/D];
+  }
+}
+
 // A broad coloured obstruction on near-white paper must not be used as
 // sharp handwriting. Thin markings still pass. This is a conservative
 // photometric heuristic, not object recognition.
@@ -856,7 +871,7 @@ export function createPage(photo,ref,H0){
       const {x,y,w,h}=b;
       b[run]??=0;
       const seen=visible(raw.data,x,y,w,h);
-      if(!archived){b.seen=!!seen;b.issue=seen?'steady':'outside';}
+      if(!archived){b.seen=!!seen;b.issue=seen?'steady':'outside';b.soft=null;}
       if(!seen){b[run]=0;if(!archived)b.blank=0;continue;}
       const q=quality(current,b.rect);
       const density=sampling(H,shot.width/im.width,shot.height/im.height,b);
@@ -867,6 +882,10 @@ export function createPage(photo,ref,H0){
       else if(q.light<123||q.shaded||(!whitePaper&&(q.glare||q.clipped>.9)))fail='light';
       else if(density<.71)fail='distance';
       else if(ink&&(!q.focused||q.detail<.61||q.score<.70))fail='focus';
+      else if(ink&&q.score<.98){
+        const spot=softWord(current,b.rect);
+        if(spot){fail='focus';if(!archived)b.soft=spot;}
+      }
       // A crease or passing shadow in the first view can set b.ink.
       // Permit a new paper observation only for *unfinished* regions.
       // Do not infer paper from glare or overwrite confidently seen ink.
@@ -1002,7 +1021,7 @@ export function createPage(photo,ref,H0){
     get progress(){return progress;},get reason(){return reason;},
     get targetReason(){return target?.issue||reason;},get targetDensity(){return target?.density;},
     get repairs(){return repairs;},
-    get target(){return target&&[(target.x+target.w/2)/W,(target.y+target.h/2)/D];},
+    get target(){return target&&(target.soft||[(target.x+target.w/2)/W,(target.y+target.h/2)/D]);},
     get moving(){return moving;},get pendingText(){return pendingText;},
     get sources(){return new Set(owner).size;},release(){ctx.putImageData(out,0,0);}};
 }
