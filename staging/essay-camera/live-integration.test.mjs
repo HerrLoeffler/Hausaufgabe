@@ -249,7 +249,14 @@ test('Safari waits for the first composited video frame before drawing',async t=
 });
 test('late strokes improve incomplete preview after resume without losing the first half',async t=>{
   const f=setup('split');t.after(f.close);
-  await f.click('Aufsatz live scannen');await f.click('Fertig');
+  await f.click('Aufsatz live scannen');await f.click('Ansehen');
+  assert.equal(f.btn('Fertig'),undefined);
+  assert.equal(f.btn('Speichern und lesen lassen'),undefined);
+  assert.ok(f.btn('Ich kann alles lesen'));
+  await f.click('Ich kann alles lesen');
+  assert.ok(f.btn('Speichern und lesen lassen'));
+  assert.deepEqual(f.calls,['list']);
+  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 4'));
   assert.ok(f.btn('Weiter scannen'));
   const count=document.querySelector('progress').value;
   assert.ok(count>0&&count<15645);
@@ -266,7 +273,8 @@ test('a late focused exposure still changes the page after twelve seconds with a
   const f=setup('vfc-stale');t.after(f.close);
   f.expose('bottom');
   await f.click('Aufsatz live scannen');
-  await wait(()=>f.btn('Fertig'));
+  await wait(()=>f.btn('Ansehen'));
+  assert.equal(f.btn('Fertig'),undefined);
   const measured=()=>Number(document.querySelector('[data-scan-stats]').textContent.match(/(\d+) geprüft/)?.[1]);
   const coverage=()=>document.querySelector('progress').value;
   const initial=coverage(),start=measured();
@@ -331,6 +339,29 @@ test('a lost unconfirmed first view automatically starts again on a stable sheet
   f.move(0);
   await wait(()=>document.querySelector('progress').value===15645);
   assert.equal(f.opens(),1);assert.equal(f.stops(),0);
+  assert.deepEqual(f.calls,['list']);
+  await f.click('Abbrechen');await f.ready();
+});
+
+test('a fragment of sharp text is a local preview only and the camera can recover',async t=>{
+  const f=setup('vfc');t.after(f.close);
+  const target=f.bitmap(document.createElement('video')),g=target.getContext('2d');
+  const copy=createCanvas(1536,2048);
+  copy.getContext('2d').drawImage(target,0,0);
+  g.save();g.beginPath();g.rect(198,370,1135,1468);g.clip();
+  g.filter='blur(4px)';g.drawImage(copy,0,0);g.restore();
+  await f.click('Aufsatz live scannen');
+  await f.click('Ansehen');
+  const fraction=document.querySelector('progress').value/15645;
+  assert.ok(fraction>0&&fraction<.35,'expected just a fragment, got '+fraction);
+  assert.equal(f.btn('Fertig'),undefined);
+  assert.equal(f.btn('Ich kann alles lesen'),undefined);
+  assert.equal(f.btn('Speichern und lesen lassen'),undefined);
+  f.expose('');
+  await f.click('Weiter scannen');
+  await f.click('Fertig');
+  assert.equal(document.querySelector('progress').value,15645);
+  assert.ok(f.btn('Speichern und lesen lassen'));
   assert.deepEqual(f.calls,['list']);
   await f.click('Abbrechen');await f.ready();
 });
