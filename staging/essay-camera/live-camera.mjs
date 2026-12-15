@@ -87,7 +87,7 @@ function element(tag,text){
 }
 
 import {gray,quality} from './page-mosaic.mjs';
-import {borders,outline,createPage,paint,NX,NY,N} from './sheet-plane.mjs';
+import {borders,outline,createPage,paint,NX,NY,N,point,corners} from './sheet-plane.mjs';
 
 function cacheDetails(source,im,cache,now){
   if(cache.length&&now-cache.at(-1).now<160)return;
@@ -114,21 +114,38 @@ async function continuousFocus(track){
   }catch{/* Leave the device's own automatic focus in charge. */}
 }
 
-function direction(mask){
-  const areas=Array(9).fill(0);
-  for(let i=0;i<N;i++)if(!mask[i])areas[Math.floor(i/(NX*NY/3))*3+Math.floor(i%NX*3/NX)]++;
-  const i=areas.indexOf(Math.max(...areas));
-  return ['oben links','oben','oben rechts','links','in der Mitte','rechts','unten links','unten','unten rechts'][i];
+function place([u,v]){
+  return ['oben links','oben','oben rechts','links','in der Mitte','rechts','unten links','unten','unten rechts'][Math.floor(v*3)*3+Math.floor(u*3)];
 }
-function guideScan(mosaic){
-  if(mosaic.count===N)return 'Alles grün. Tippe auf „Fertig“.';
+// The ring points at one unfinished piece of writing before empty margins.
+// Its centre comes from the same projection as the green paper.
+function showTarget(ctx,H,target,w,h){
+  const [x,y]=point(H,...target);
+  if(x<8||y<8||x>w-8||y>h-8)return;
+  ctx.save();
+  ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);
+  ctx.strokeStyle='#733400';ctx.lineWidth=5;ctx.stroke();
+  ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.restore();
+}
+function guideScan(mosaic,H,w,h,fast){
+  if(mosaic.progress===N)return 'Alles grün. Tippe auf „Fertig“.';
+  if(fast)return 'Bewege dich langsamer.';
+  if(mosaic.reason==='covered')return 'Mach das Blatt frei.';
+  const target=mosaic.target,area=target&&place(target);
+  if(target&&mosaic.progress){
+    const [x,y]=point(H,...target);
+    if(x<8||y<8||x>w-8||y>h-8)return 'Zeig mir die Stelle '+area+'.';
+  }
   switch(mosaic.reason){
-    case 'distance':return mosaic.count?'Geh '+direction(mosaic.mask)+' näher ran.':'Geh etwas näher an die Schrift.';
-    case 'light':return 'Mach mehr Licht. Vermeide Spiegelungen.';
-    case 'focus':return mosaic.progress?'Zeig die Schrift '+direction(mosaic.mask)+' näher. Halte kurz still.':'Halte kurz still, bis die Schrift scharf ist.';
-    case 'align':return 'Halte die Kamera gerade über das Blatt.';
-    case 'steady':return 'Halte die Kamera kurz still.';
-    default:return mosaic.count?'Zeig die Stelle '+direction(mosaic.mask)+'.':'Blatt gefunden. Kurz stillhalten.';
+    case 'distance':return 'Geh ein Stück näher ran.';
+    case 'light':return 'Lass mehr Licht aufs Blatt.';
+    case 'focus':
+      if(!mosaic.progress)return 'Halte kurz still.';
+      return !H||corners(H).some(([x,y])=>x<-.25*w||y<-.25*h||x>1.25*w||y>1.25*h)?
+        'Geh ein Stück zurück. Halt still.':'Geh näher an den Kreis.';
+    case 'align':return area?'Zeig mir '+area+' und etwas Text.':'Zeig das ganze Blatt.';
+    case 'steady':return 'Halte kurz still.';
+    default:return area?'Zeig mir die Stelle '+area+'.':'Halte kurz still.';
   }
 }
 
@@ -173,7 +190,10 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     live.style.cssText='font:600 12px/1.35 system-ui;color:#c5d5e5;margin:5px 0;font-variant-numeric:tabular-nums';
     live.setAttribute('aria-live','off');
     live.dataset.scanStats='';
-    top.append(title,count);dialog.append(top,frame,bar,live,guide,actions,note);
+    const info=element('details'),resolution=element('div');
+    info.style.cssText='font:13px system-ui;color:#b9cfdf;margin:10px auto 0';
+    info.append(element('summary','Kamera-Info'),live,resolution);
+    top.append(title,count);dialog.append(top,frame,bar,guide,actions,note,info);
     const ctx=probe.getContext('2d',{willReadFrequently:true});
     let stream,timer,done=false,anchor,track,watch,serial=0,mosaic;
     let scheduleGeneration=0;
@@ -242,7 +262,8 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       const redo=control('Noch mal',()=>start());
       const resume=control('Weiter scannen',()=>start(true),!complete);
       const accept=()=>{
-        hint.textContent=complete?'Kannst du alle Wörter gut erkennen?':'Es fehlt noch Schärfe. Scanne weiter.';
+        hint.textContent=complete?'Kannst du alle Wörter gut erkennen?':
+          mosaic.target?'Schau noch mal '+place(mosaic.target)+'.':'Scanne noch ein Stück.';
         note.textContent=practice?'Nur auf diesem Gerät.':recognition?
           'Nur erfundene Texte. Beim Tippen auf „Speichern und lesen lassen“ geht diese Seite an die KI.':
           'Erst beim Speichern wird das Foto übertragen.';
@@ -266,7 +287,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       frame.style.maxHeight='';overlay.width=0;
       map.hidden=true;bar.style.display='block';photo.style.cssText=dimensions;frame.style.overflow='hidden';
       frame.replaceChildren(video,overlay,shot);actions.replaceChildren(exit);
-      count.textContent='';live.textContent='';live.title='';
+      count.textContent='';live.textContent='';live.title='';resolution.textContent='';info.open=false;
       hint.textContent='Die Kamera startet …';
       note.textContent='Zeig zuerst das ganze Blatt auf einem dunklen Tisch.';
       const fail=error=>{
@@ -290,7 +311,8 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         try{await video.play();}catch(error){playError=error;}
         if(token!==serial)return;
         let lastClock=NaN,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0,analysisErrors=0;
-        let previousProbe,stallSince=0,changesAt=0,waiting=false;
+        let previousProbe,stallSince=0,changesAt=0,waiting=false,lastPose,hintAt=0;
+        let previousId,previousTime;
         const restart=control('Neu starten',()=>start());
         let canFinish=false;
 
@@ -305,9 +327,13 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
           const generation=++scheduleGeneration;
           if(typeof video.requestVideoFrameCallback==='function'){
             try{
-              callback=video.requestVideoFrameCallback(()=>{
+              callback=video.requestVideoFrameCallback((time,meta)=>{
                 if(token!==serial||generation!==scheduleGeneration)return;
                 callback=null;clearTimeout(timer);
+                if(meta?.presentedFrames!=null&&meta.presentedFrames===previousId&&meta.mediaTime===previousTime){
+                  clockTick();return;
+                }
+                previousId=meta?.presentedFrames;previousTime=meta?.mediaTime;
                 tick(true);
               });
               timer=setTimeout(()=>{
@@ -342,9 +368,11 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 resume=false;canFinish=false;
                 sourceWidth=w;sourceHeight=h;map.hidden=!mosaic;
                 probe.width=overlay.width=width;probe.height=overlay.height=height;
-                const f=Math.min(1,2200/Math.max(w,h));
+                // Retain a 2560px camera feed, bounding the four early
+                // exposures on devices offering even larger resolutions.
+                const f=Math.min(1,2560/Math.max(w,h));
                 shot.width=Math.round(w*f);shot.height=Math.round(h*f);
-                live.title='Kamerabild '+w+' × '+h+' px · Verarbeitung '+shot.width+' × '+shot.height+' px';
+                resolution.textContent=live.title='Kamerabild '+w+' × '+h+' px · Verarbeitung '+shot.width+' × '+shot.height+' px';
                 actions.replaceChildren(...(mosaic?[restart,exit]:[exit]));
               }
               // Draw once, then analyse, merge and paint synchronously.
@@ -366,7 +394,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               clearTimeout(watch);waiting=false;
               examined++;
               const edges=borders(im);
-              let pose;
+              let pose,fast=false;
               let text='Zeig alle vier Ecken des Blatts.';
               if(!anchor&&!edges.H){
                 cacheDetails(shot,im,details,now);
@@ -379,8 +407,9 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               // Autofocus can start on a completely blurred overview.
               // Only replace an unconfirmed reference. Keep every accepted
               // region until the student explicitly starts a different scan.
-              if(anchor&&edges.H&&!mosaic.count&&misses>=3){
-                anchor=null;mosaic=null;misses=0;lastSample=-Infinity;
+              if(anchor&&edges.H&&!mosaic.progress&&misses>=3){
+                dropDetails();anchor=null;mosaic=null;misses=0;lastSample=-Infinity;
+                lastPose=null;canFinish=false;
               }
               if(!anchor&&edges.H){
                 anchor=inspect(pixels);
@@ -401,6 +430,14 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 const before=mosaic.improvements,covered=mosaic.count;
                 const H=mosaic.merge(im,edges,shot,false,trackingOnly);
                 pose=H;
+                if(H){
+                  const quad=corners(H);
+                  if(lastPose&&now-lastPose.now<350){
+                    const drift=quad.map(([x,y],i)=>Math.hypot(x-lastPose.quad[i][0],y-lastPose.quad[i][1]));
+                    fast=Math.max(...drift)>.6*Math.max(20,now-lastPose.now);
+                  }
+                  lastPose={quad,now};
+                }
                 if(H&&!trackingOnly)lastSample=performance.now();
                 if(H&&details.length&&mosaic.frames>=2){
                   const saved=details.shift();
@@ -410,36 +447,48 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 used=mosaic.sources;
                 if(covered<mosaic.count||before<mosaic.improvements)changesAt=now;
                 paint(pixels,mini,mosaic.mask,H,edges,true);
-                tiny.putImageData(mini,0,0);map.hidden=!H;
+                tiny.putImageData(mini,0,0);map.hidden=!mosaic.progress;
                 bar.value=mosaic.progress;
-                count.textContent=H?Math.floor(100*mosaic.progress/N)+' % gescannt':'Blatt gesucht';
+                count.textContent=H?(mosaic.progress?Math.floor(100*mosaic.progress/N)+' % gescannt':'Blatt gefunden'):'Blatt gesucht';
                 if(!canFinish&&mosaic.frames>=3&&mosaic.progress>0&&!details.length){
                   canFinish=true;actions.replaceChildren(finishScan,restart,exit);
                 }
                 if(!H){
                   misses++;
-                  text=edges.H||edges.candidate?'Halte still. Ich vergleiche die Schrift.':
-                    misses<5?'Halte kurz still. Ich suche die Stelle.':'Zeig wieder das ganze Blatt.';
-                  note.textContent='Dein Scan bleibt erhalten.';
+                  text=edges.H||edges.candidate?'Halte kurz still.':
+                    misses<5?'Langsam. Ich suche das Blatt.':'Zeig wieder das ganze Blatt.';
+                  note.textContent=mosaic.progress?'Dein Scan bleibt erhalten.':'Ich suche dein Blatt.';
                 }else{
                   misses=0;
-                  text=guideScan(mosaic);
-                  note.textContent=changesAt&&now-changesAt<700?'Neue Details gespeichert.':
-                    mosaic.count===N?'Ich scanne weiter, bis du fertig bist.':'Orange fehlt noch. Grün ist gespeichert.';
+                  text=guideScan(mosaic,H,width,height,fast);
+                  note.textContent=mosaic.progress===N?'Ich scanne weiter, bis du fertig bist.':
+                    changesAt&&now-changesAt<800?'Das Bild ist jetzt besser.':
+                    mosaic.progress?'Grün ist gespeichert. Orange fehlt noch.':'Ich prüfe die Schrift.';
                 }
               }
               if(pose){
                 shown.putImageData(pixels,0,0);
-                outline(shown,pose,mosaic.count===N);
+                outline(shown,pose,mosaic.progress===N);
+                if(mosaic.progress&&mosaic.target)showTarget(shown,pose,mosaic.target,width,height);
                 shot.style.visibility='visible';
-              }else showNative();
+              }else{
+                showNative();
+                // Draw only a freshly measured contour on a tracking gap.
+                // Never project saved colour from stale coordinates.
+                if(edges.H||edges.candidate){
+                  outline(shown,edges.H||edges.candidate);
+                  shot.style.visibility='visible';
+                }
+              }
               analysisErrors=0;delete live.dataset.scanError;
               lastPaint=performance.now();
               if(now-lastStats>=220||live.textContent.startsWith('Warte')){
                 live.textContent='LIVE · '+examined+' geprüft · '+(mosaic?.registered||0)+' zugeordnet · '+(mosaic?.improvements||0)+' verbessert';
                 lastStats=now;
               }
-              if(hint.textContent!==text)hint.textContent=text;
+              if(hint.textContent!==text&&(!hintAt||now-hintAt>570||mosaic?.progress===N||waiting)){
+                hint.textContent=text;hintAt=now;
+              }
             }
             schedule();
           }catch(error){
