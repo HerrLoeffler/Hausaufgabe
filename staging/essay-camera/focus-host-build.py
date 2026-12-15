@@ -1,4 +1,4 @@
-"""GC-PEDAGOGY-KB-01. Read Staging pins, then build a two-path operator.
+"""GC-PEDAGOGY-KB-01. Read Staging pins, then build a three-path operator.
 
 python3 focus-host-build.py inventory
 python3 focus-host-build.py COMMIT VERSION RELEASE COUNT MAP_SHA256
@@ -17,9 +17,11 @@ TEMPLATE = ROOT / 'hosting.py'
 TEMPLATE_SHA = '7421d3e3d2eab133dfb80d43a296e81fb88e77b036c355304d25567b07ffbf5e'
 MODULES = {'/scan/essay-camera.mjs': 'live-camera.mjs',
            '/scan/sheet-plane.mjs': 'sheet-plane.mjs'}
+ENTRY = '/scan/scan-ui.mjs'
 OLD = {
-    '/scan/essay-camera.mjs': '34d370bb750810831dac52faf56509c2e2438fd133a2a3231ed5e340ffcff827',
-    '/scan/sheet-plane.mjs': '64d8db1ae8d1641339d6e6208b6595042e1f406d43d61906d0ceed55b276d021',
+    ENTRY: '89a743467eb54eb424a10d183b73f0e69f1b63e8033979c2d3b658ec594b6b85',
+    '/scan/essay-camera.mjs': '304bb4736ab096315b06ed1d23b0c9957718d1ff1b9d3671f657ba9db47e6dbc',
+    '/scan/sheet-plane.mjs': '472f81c97a9278e42bd9e46018e5ff73f3292870b2699c6eff9db06896361284',
 }
 
 
@@ -54,6 +56,24 @@ def inventory():
           len(files), hosting.digest(files))
 
 
+def versioned_entry():
+    # Keep the existing student workflow byte-for-byte, except for one
+    # versioned camera import. Never put this deployment asset into Git.
+    import urllib.request
+    url = 'https://gradecrew-staging-2026.web.app' + ENTRY
+    req = urllib.request.Request(url, headers={'Cache-Control': 'no-cache', 'Accept-Encoding': 'identity'})
+    with urllib.request.urlopen(req, timeout=25) as res:
+        data = res.read(100000)
+        if res.headers.get('Content-Encoding') == 'gzip':
+            data = gzip.decompress(data)
+        if res.url != url or sha(data) != OLD[ENTRY]:
+            raise ValueError('student entry changed')
+    data = data.replace(b"import('./essay-camera.mjs')", b"import('./essay-camera.mjs?v=20261215-4')")
+    if sha(data) != '535fa63c2b56fae203f1d954b6583973d0572200565389739f91b170450f8a0d':
+        raise ValueError('unexpected student entry diff')
+    return data
+
+
 def build(commit, version, release, count, mapping):
     for value, pattern in [(commit, '[a-f0-9]{40}'), (version, '[a-f0-9]{16}'),
                            (release, '[0-9]{12,20}'), (count, '[1-9][0-9]{1,3}'),
@@ -73,9 +93,10 @@ def build(commit, version, release, count, mapping):
             raise ValueError('uncommitted source: ' + name)
 
     files = {path: git('show', commit + ':./' + name) for path, name in MODULES.items()}
+    files[ENTRY] = versioned_entry()
     pinned = {path: sha(data) for path, data in files.items()}
     if any(not data or pinned[path] == OLD[path] for path, data in files.items()):
-        raise ValueError('expected two changed modules')
+        raise ValueError('expected three changed modules')
     payload = {path: base64.b64encode(gzip.compress(data, mtime=0)).decode()
                for path, data in files.items()}
     source = template()
@@ -95,15 +116,18 @@ def build(commit, version, release, count, mapping):
     swap('len(old)==832', 'len(old)==' + count)
     swap('80be6733285e114d0e8ff48962c91e9908263916012a82dfe5657fac49de0f90', mapping)
     swap('len(target)==833', 'len(target)==' + count)
-    swap('target.items())==4', 'target.items())==2')
+    swap('target.items())==4', 'target.items())==3')
     swap('base,832', 'base,' + count)
     swap("        if mode=='check':return", "        if mode=='check':return\n        current(base,release)")
     swap("    if mode=='release':", """    check(json.loads((folder/'intent').read_text())==
           dict(project=project,base=base,release=release,target=digest(target)), 'journal mismatch')
     if mode=='release':""")
-    swap('iPhone scan 61a6e88b · four files', 'Continuous focus ' + commit + ' · two files')
-    swap('833 files, 829 preserved, four', f'{count} files, {int(count)-2} preserved, two')
-    swap('Four pinned files verified', 'Two pinned files verified')
+    swap('iPhone scan 61a6e88b · four files', 'Scan 4 ' + commit + ' · three files')
+    swap('833 files, 829 preserved, four', f'{count} files, {int(count)-3} preserved, three')
+    swap('Four pinned files verified', 'Three pinned files verified')
+    swap('    current(v,r);print(\'Verified\'', """    for k in ('/scan/essay-camera.mjs','/scan/sheet-plane.mjs'):
+        public(k+'?v=20261215-4',pinned[k])
+    current(v,r);print('Verified'""")
     start = source.index('        for path,h in ')
     end = source.index('        print(', start)
     source = source[:start] + '        for path,h in ' + repr(OLD) + '.items():public(path,h)\n' + source[end:]
