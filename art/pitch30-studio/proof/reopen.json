@@ -1,0 +1,19 @@
+{
+  "scene": "GradeCrew \u2022 Pitchstudio.005",
+  "items": 273,
+  "textures": 32,
+  "missing": [],
+  "audio_bytes": 5760044,
+  "fps": 30,
+  "first": 1,
+  "last": 900,
+  "timeline_markers": [
+    "Anmeldung",
+    "Remy",
+    "Aufgaben",
+    "Emmi",
+    "Secure",
+    "Wilma",
+    "GradeCrew"
+  ]
+}

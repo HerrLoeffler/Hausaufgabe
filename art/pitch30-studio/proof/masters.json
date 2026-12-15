@@ -1,0 +1,22 @@
+{
+  "GradeCrew-Studio.html": {
+    "bytes": 18041320,
+    "sha256": "c9937ea3363bade332a09f3b7dcb152b52ba06ce8117b26a0a3f693f86f7f7c9"
+  },
+  "GradeCrew-Pitch-4K.mp4": {
+    "bytes": 55375731,
+    "sha256": "2f26a2edc342d573b217e39ad2bd67737b3b29ec55ef2af26a530b2ed07c425f"
+  },
+  "GradeCrew-Pitch-Musik-4K.mp4": {
+    "bytes": 55379418,
+    "sha256": "434887d2f4ff41a6ccc262b9b7457563ce42d9a815b60b8874d1e58a63e38c30"
+  },
+  "GradeCrew-Web.mp4": {
+    "bytes": 12390884,
+    "sha256": "d81a3756471d67c9f75ca4163861d94aeaa68563eb6d014c2afd5505dca1a920"
+  },
+  "GradeCrew-Pitch.blend": {
+    "bytes": 17932403,
+    "sha256": "bb9991db408633dd69594bb9bdc7d8460d9f95331ae6ae3b47b4a82176bb1d53"
+  }
+}

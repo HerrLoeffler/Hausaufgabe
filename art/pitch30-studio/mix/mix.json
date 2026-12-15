@@ -1,0 +1,65 @@
+{
+  "scoreSHA256": "bc18914cf348b4789e25c45538c77442aa6f4bd065c7b6ea0b3ac88bb0d54b0c",
+  "scoreLUFS": -14.395291166201897,
+  "lines": [
+    {
+      "file": "remy.wav",
+      "SHA256": "e9b650c7e237f4a44c131448d38b23710b1558ea5eb1ee33cc575bbc200bd50f",
+      "cue": 3.3,
+      "speaker": "Remy",
+      "line": "Sag mir das Thema und die Klasse. Dann legen wir los!",
+      "firstSpeech": 3.385375,
+      "lastSpeech": 6.158041666666667,
+      "peak": -4.013189010928365,
+      "musicLUFS": -24.41207510208186,
+      "voiceLUFS": -14.79131391876331,
+      "marginLU": 9.620761183318551
+    },
+    {
+      "file": "emmi.wav",
+      "SHA256": "845f2dff60f41eeaea53314dae1822e6e1a56d76cdb843c52ac3499409b0eba3",
+      "cue": 11.32,
+      "speaker": "Emmi",
+      "line": "Diese Frage können wir noch klarer machen.",
+      "firstSpeech": 11.363041666666668,
+      "lastSpeech": 14.06,
+      "peak": -4.013189010928365,
+      "musicLUFS": -23.7914056047191,
+      "voiceLUFS": -14.431695589535142,
+      "marginLU": 9.359710015183957
+    },
+    {
+      "file": "coco.wav",
+      "SHA256": "e579812bfca59d70916ab12aba73cc0892984b2e7d591f9acca6e0be48eaa88b",
+      "cue": 19.03,
+      "speaker": "Coco",
+      "line": "Und wenn die Antworten da sind?",
+      "firstSpeech": 19.1180625,
+      "lastSpeech": 20.9891875,
+      "peak": -4.013189010928365,
+      "musicLUFS": -23.841258205907575,
+      "voiceLUFS": -15.463852371803057,
+      "marginLU": 8.377405834104518
+    },
+    {
+      "file": "wilma.wav",
+      "SHA256": "feefd4616b631f3103aa13c4aac4aa30c4d07aa4541a691fd6384ab420c807a9",
+      "cue": 21.28,
+      "speaker": "Wilma",
+      "line": "Dann behalte ich die Ergebnisse im Blick.",
+      "firstSpeech": 21.290791666666667,
+      "lastSpeech": 23.54404166666667,
+      "peak": -4.013189010928365,
+      "musicLUFS": -24.57112986178362,
+      "voiceLUFS": -14.643501020596334,
+      "marginLU": 9.927628841187287
+    }
+  ],
+  "duration": 30.0,
+  "sampleRate": 48000,
+  "channels": 2,
+  "mixLUFS": -15.044325290484108,
+  "peakDBFS": -1.9685376907550614,
+  "peak4x": -1.8002098535298485,
+  "mixSHA256": "4e66c47eb15f7a1a514885700d14dad86eab01db7fc5121bed6253b9a55cb778"
+}

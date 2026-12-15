@@ -1,0 +1,77 @@
+{
+  "files": [
+    {
+      "name": "GradeCrew-Pitch-4K.mp4",
+      "bytes": 55375731,
+      "sha256": "2f26a2edc342d573b217e39ad2bd67737b3b29ec55ef2af26a530b2ed07c425f",
+      "resolution": [
+        3840,
+        2160
+      ],
+      "fps": 30,
+      "duration_s": 30.0,
+      "frames": 900,
+      "format": "H.264 High 4:2:0 BT.709",
+      "audio": "AAC stereo 48 kHz",
+      "samples_per_channel": 1440768,
+      "padding_samples": 768,
+      "sample_peak_dbfs": -2.11,
+      "rms_dbfs": -16.8
+    },
+    {
+      "name": "GradeCrew-Web.mp4",
+      "bytes": 12390884,
+      "sha256": "d81a3756471d67c9f75ca4163861d94aeaa68563eb6d014c2afd5505dca1a920",
+      "resolution": [
+        1920,
+        1080
+      ],
+      "fps": 30,
+      "duration_s": 30.0,
+      "frames": 900,
+      "format": "H.264 High 4:2:0 BT.709",
+      "audio": "AAC stereo 48 kHz",
+      "samples_per_channel": 1440768,
+      "padding_samples": 768,
+      "sample_peak_dbfs": -2.22,
+      "rms_dbfs": -16.82
+    }
+  ],
+  "stills": [
+    {
+      "scene": 1,
+      "label": "Anmeldung",
+      "frame": 51
+    },
+    {
+      "scene": 2,
+      "label": "Remy",
+      "frame": 163
+    },
+    {
+      "scene": 3,
+      "label": "Aufgaben",
+      "frame": 247
+    },
+    {
+      "scene": 4,
+      "label": "Emmi",
+      "frame": 411
+    },
+    {
+      "scene": 5,
+      "label": "Secure",
+      "frame": 577
+    },
+    {
+      "scene": 6,
+      "label": "Wilma",
+      "frame": 742
+    },
+    {
+      "scene": 7,
+      "label": "GradeCrew",
+      "frame": 862
+    }
+  ]
+}
