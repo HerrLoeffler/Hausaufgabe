@@ -1,0 +1,35 @@
+{
+  "pcm": {
+    "duration_s": 40.0,
+    "lufs": -15.781,
+    "peak_dbfs": -2.262,
+    "true_peak_dbtp": -2.23,
+    "rms_dbfs": -18.176,
+    "correlation": 0.928,
+    "mono_center_stereo_lufs": -15.924,
+    "mono_delta_lu": -0.143
+  },
+  "aac160": {
+    "duration_s": 40.0,
+    "lufs": -15.833,
+    "peak_dbfs": -2.327,
+    "true_peak_dbtp": -2.327,
+    "rms_dbfs": -18.216,
+    "correlation": 0.928,
+    "mono_center_stereo_lufs": -15.989,
+    "mono_delta_lu": -0.156
+  },
+  "aac256": {
+    "duration_s": 40.0,
+    "lufs": -15.809,
+    "peak_dbfs": -2.256,
+    "true_peak_dbtp": -2.244,
+    "rms_dbfs": -18.196,
+    "correlation": 0.928,
+    "mono_center_stereo_lufs": -15.963,
+    "mono_delta_lu": -0.154
+  },
+  "layers": 187,
+  "score_bars": 15,
+  "sha256": "3c29b39e14c4f9987ab6e513acef6f726fef86f432dfd72684b84eeee215c744"
+}

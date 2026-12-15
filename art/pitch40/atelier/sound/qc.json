@@ -1,0 +1,57 @@
+{
+  "dialog": {
+    "duration_s": 40.0,
+    "lufs": -15.35,
+    "peak_dbfs": -1.784,
+    "true_peak_dbtp": -1.716,
+    "rms_dbfs": -21.898,
+    "correlation": 0.993
+  },
+  "musik": {
+    "duration_s": 40.0,
+    "lufs": -19.496,
+    "peak_dbfs": -1.423,
+    "true_peak_dbtp": -1.391,
+    "rms_dbfs": -21.073,
+    "correlation": 0.877
+  },
+  "fx": {
+    "duration_s": 40.0,
+    "lufs": -33.43,
+    "peak_dbfs": -13.545,
+    "true_peak_dbtp": -13.541,
+    "rms_dbfs": -38.438,
+    "correlation": 0.892
+  },
+  "mix": {
+    "duration_s": 40.0,
+    "lufs": -15.781,
+    "peak_dbfs": -2.262,
+    "true_peak_dbtp": -2.23,
+    "rms_dbfs": -18.176,
+    "correlation": 0.928
+  },
+  "aac_256": {
+    "duration_s": 40.0,
+    "lufs": -15.809,
+    "peak_dbfs": -2.256,
+    "true_peak_dbtp": -2.244,
+    "rms_dbfs": -18.196,
+    "correlation": 0.928
+  },
+  "max_gain_reduction_db": 1.103,
+  "sample_rate_hz": 48000,
+  "samples_per_channel": 1920000,
+  "words_over_background_db": {
+    "0.24": 12.33,
+    "1.94": 11.4,
+    "5.6": 11.72,
+    "6.6": 8.97,
+    "10.75": 12.9,
+    "12.15": 12.65,
+    "29.16": 10.59,
+    "31.6": 8.43,
+    "37.72": 10.15
+  },
+  "sha256": "3c29b39e14c4f9987ab6e513acef6f726fef86f432dfd72684b84eeee215c744"
+}

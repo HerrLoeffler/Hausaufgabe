@@ -134,3 +134,7 @@ Der eigenständige Durchlauf zur Prozentrechnung ist als Ergänzung zur Fassung 
 ### 15.12.2026 · Gartenatelier 05 · Folgeauftrag
 - Spielprobe 04 wegen wechselnder Gliedmaßen, sitzendem Coco, alter Musik und geringer Beteiligung abgelehnt. Alte Render bleiben erhalten. Weiter im Zweig ab dea3d72e, gegenüber main 4e09043c 32 voraus, 0 zurück. Kein offener Pitch-PR. Development Status 49557082435 erfolgreich. Nur art/pitch40/atelier, eigener TODO-Eintrag, diese Übergabe.
 - Regie unter planung/Regie.md. Vollständige Gelenkmodelle statt der Frontreliefs, Coco steht, Wilma behält Flügel. Ein Schlitten trägt das Gerät. Thema Schulgarten mit stimmigen Aufgaben und eigenständig bedienbarer Ergänzung. Vier vorliegende echte GradeCrew-Sprachrollen im Projekt gefunden. Keine neuen Providerkosten. Rendering über laufende App. Erstellung und Sichtung stehen aus. Keine Integration und keine Bereitstellung.
+
+### 16.12.2026 · Werkstatt 05, Figuren und Ton
+- 04 H bleibt erhalten. Erster Sichttest mit stehendem Coco und gefiederten Flügeln im laufenden Blender. Neu aufgebautes Ensemble aus einzeln beweglichen Teilen, UV-Licht ist gebacken. Weiter mit Bühnenbild, Spiel und Aufgaben.
+- 9 Ausschnitte der vier vorhandenen GradeCrew-Stimmen, schnittbezogene Pegelkurven, neue Musik und Geräusche. Mischung C, 40 s bei 48 kHz, −15,78 LUFS. Keine neuen Sprachdienste. Quelldateien ohne Binärmedien, keine Veröffentlichung oder Änderung an der App.

@@ -1,0 +1,1163 @@
+[
+  {
+    "at_s": 0,
+    "label": "Laub im Licht",
+    "pan": -0.82,
+    "peak_before_bus_dbfs": -46
+  },
+  {
+    "at_s": 0.041,
+    "label": "Gartenruf",
+    "pan": -0.72,
+    "peak_before_bus_dbfs": -35
+  },
+  {
+    "at_s": 0.122,
+    "label": "Gartenruf",
+    "pan": -0.7,
+    "peak_before_bus_dbfs": -38
+  },
+  {
+    "at_s": 0.43,
+    "label": "Vorbeiflug",
+    "pan": [
+      -0.9,
+      0.9
+    ]
+  },
+  {
+    "at_s": 1.48,
+    "label": "Auf die Crew",
+    "pan": [
+      -0.48,
+      0.31
+    ],
+    "peak_before_bus_dbfs": -25.3
+  },
+  {
+    "at_s": 1.54,
+    "label": "Laub im Licht",
+    "pan": 0.81,
+    "peak_before_bus_dbfs": -46
+  },
+  {
+    "at_s": 1.718,
+    "label": "Gartenruf",
+    "pan": 0.72,
+    "peak_before_bus_dbfs": -38
+  },
+  {
+    "at_s": 2.4,
+    "label": "Typenhebel",
+    "pan": -0.23,
+    "peak_before_bus_dbfs": -21.5
+  },
+  {
+    "at_s": 2.405,
+    "label": "Schlag an der Walze",
+    "pan": -0.23,
+    "peak_before_bus_dbfs": -26.4
+  },
+  {
+    "at_s": 2.4324,
+    "label": "Rückfeder",
+    "pan": -0.162,
+    "peak_before_bus_dbfs": -30.2
+  },
+  {
+    "at_s": 2.5593,
+    "label": "Typenhebel",
+    "pan": -0.19,
+    "peak_before_bus_dbfs": -23.0
+  },
+  {
+    "at_s": 2.5643,
+    "label": "Schlag an der Walze",
+    "pan": -0.19,
+    "peak_before_bus_dbfs": -27.4
+  },
+  {
+    "at_s": 2.6034,
+    "label": "Rückfeder",
+    "pan": -0.122,
+    "peak_before_bus_dbfs": -30.4
+  },
+  {
+    "at_s": 2.6631,
+    "label": "Typenhebel",
+    "pan": -0.164,
+    "peak_before_bus_dbfs": -22.1
+  },
+  {
+    "at_s": 2.6681,
+    "label": "Schlag an der Walze",
+    "pan": -0.164,
+    "peak_before_bus_dbfs": -28.6
+  },
+  {
+    "at_s": 2.7064,
+    "label": "Rückfeder",
+    "pan": -0.096,
+    "peak_before_bus_dbfs": -29.5
+  },
+  {
+    "at_s": 2.8028,
+    "label": "Typenhebel",
+    "pan": -0.129,
+    "peak_before_bus_dbfs": -24.0
+  },
+  {
+    "at_s": 2.8077,
+    "label": "Schlag an der Walze",
+    "pan": -0.129,
+    "peak_before_bus_dbfs": -26.7
+  },
+  {
+    "at_s": 2.8499,
+    "label": "Rückfeder",
+    "pan": -0.061,
+    "peak_before_bus_dbfs": -32.6
+  },
+  {
+    "at_s": 2.9621,
+    "label": "Typenhebel",
+    "pan": -0.089,
+    "peak_before_bus_dbfs": -23.7
+  },
+  {
+    "at_s": 2.9671,
+    "label": "Schlag an der Walze",
+    "pan": -0.089,
+    "peak_before_bus_dbfs": -28.2
+  },
+  {
+    "at_s": 2.996,
+    "label": "Rückfeder",
+    "pan": -0.021,
+    "peak_before_bus_dbfs": -31.1
+  },
+  {
+    "at_s": 3.1876,
+    "label": "Typenhebel",
+    "pan": -0.032,
+    "peak_before_bus_dbfs": -21.7
+  },
+  {
+    "at_s": 3.1926,
+    "label": "Schlag an der Walze",
+    "pan": -0.032,
+    "peak_before_bus_dbfs": -25.9
+  },
+  {
+    "at_s": 3.225,
+    "label": "Rückfeder",
+    "pan": 0.036,
+    "peak_before_bus_dbfs": -30.5
+  },
+  {
+    "at_s": 3.2771,
+    "label": "Typenhebel",
+    "pan": -0.01,
+    "peak_before_bus_dbfs": -25.8
+  },
+  {
+    "at_s": 3.2821,
+    "label": "Schlag an der Walze",
+    "pan": -0.01,
+    "peak_before_bus_dbfs": -28.2
+  },
+  {
+    "at_s": 3.3204,
+    "label": "Rückfeder",
+    "pan": 0.058,
+    "peak_before_bus_dbfs": -32.6
+  },
+  {
+    "at_s": 3.4561,
+    "label": "Typenhebel",
+    "pan": 0.036,
+    "peak_before_bus_dbfs": -23.9
+  },
+  {
+    "at_s": 3.4611,
+    "label": "Schlag an der Walze",
+    "pan": 0.036,
+    "peak_before_bus_dbfs": -25.3
+  },
+  {
+    "at_s": 3.4939,
+    "label": "Rückfeder",
+    "pan": 0.104,
+    "peak_before_bus_dbfs": -29.0
+  },
+  {
+    "at_s": 3.7962,
+    "label": "Typenhebel",
+    "pan": 0.121,
+    "peak_before_bus_dbfs": -25.3
+  },
+  {
+    "at_s": 3.8012,
+    "label": "Schlag an der Walze",
+    "pan": 0.121,
+    "peak_before_bus_dbfs": -28.1
+  },
+  {
+    "at_s": 3.837,
+    "label": "Rückfeder",
+    "pan": 0.189,
+    "peak_before_bus_dbfs": -32.1
+  },
+  {
+    "at_s": 3.9215,
+    "label": "Typenhebel",
+    "pan": 0.152,
+    "peak_before_bus_dbfs": -23.2
+  },
+  {
+    "at_s": 3.9265,
+    "label": "Schlag an der Walze",
+    "pan": 0.152,
+    "peak_before_bus_dbfs": -25.5
+  },
+  {
+    "at_s": 3.9639,
+    "label": "Rückfeder",
+    "pan": 0.221,
+    "peak_before_bus_dbfs": -30.2
+  },
+  {
+    "at_s": 4.156,
+    "label": "Typenhebel",
+    "pan": 0.211,
+    "peak_before_bus_dbfs": -23.7
+  },
+  {
+    "at_s": 4.161,
+    "label": "Schlag an der Walze",
+    "pan": 0.211,
+    "peak_before_bus_dbfs": -27.5
+  },
+  {
+    "at_s": 4.163,
+    "label": "Wagenrücklauf",
+    "pan": 0.21,
+    "peak_before_bus_dbfs": -29
+  },
+  {
+    "at_s": 4.1942,
+    "label": "Rückfeder",
+    "pan": 0.279,
+    "peak_before_bus_dbfs": -31.1
+  },
+  {
+    "at_s": 4.35,
+    "label": "Schiene · anlegen",
+    "pan": -0.4,
+    "peak_before_bus_dbfs": -25.0
+  },
+  {
+    "at_s": 4.35,
+    "label": "Holzschiene · Fahrt 1",
+    "pan": [
+      -0.6,
+      0.6
+    ]
+  },
+  {
+    "at_s": 4.7394,
+    "label": "Rolle 1",
+    "pan": -0.17,
+    "peak_before_bus_dbfs": -26.5
+  },
+  {
+    "at_s": 4.9695,
+    "label": "Rolle 2",
+    "pan": 0.02,
+    "peak_before_bus_dbfs": -25.5
+  },
+  {
+    "at_s": 5.0816,
+    "label": "Kontakt Dickhaut",
+    "pan": 0.31,
+    "peak_before_bus_dbfs": -31.8
+  },
+  {
+    "at_s": 5.1288,
+    "label": "Rolle 3",
+    "pan": 0.21,
+    "peak_before_bus_dbfs": -24.5
+  },
+  {
+    "at_s": 5.235,
+    "label": "Anschlag 1",
+    "pan": 0.42,
+    "peak_before_bus_dbfs": -20.2
+  },
+  {
+    "at_s": 5.2996,
+    "label": "Nachklang am Holz",
+    "pan": 0.43,
+    "peak_before_bus_dbfs": -29.4
+  },
+  {
+    "at_s": 6.85,
+    "label": "Tastenanschlag",
+    "pan": -0.13,
+    "peak_before_bus_dbfs": -29.5
+  },
+  {
+    "at_s": 6.9309,
+    "label": "Tastenanschlag",
+    "pan": -0.101,
+    "peak_before_bus_dbfs": -31.2
+  },
+  {
+    "at_s": 6.9873,
+    "label": "Tastenanschlag",
+    "pan": -0.08,
+    "peak_before_bus_dbfs": -30.2
+  },
+  {
+    "at_s": 7.0681,
+    "label": "Tastenanschlag",
+    "pan": -0.051,
+    "peak_before_bus_dbfs": -29.2
+  },
+  {
+    "at_s": 7.1379,
+    "label": "Tastenanschlag",
+    "pan": -0.025,
+    "peak_before_bus_dbfs": -28.5
+  },
+  {
+    "at_s": 7.1839,
+    "label": "Tastenanschlag",
+    "pan": -0.008,
+    "peak_before_bus_dbfs": -27.4
+  },
+  {
+    "at_s": 7.2611,
+    "label": "Tastenanschlag",
+    "pan": 0.02,
+    "peak_before_bus_dbfs": -30.9
+  },
+  {
+    "at_s": 7.3501,
+    "label": "Tastenanschlag",
+    "pan": 0.052,
+    "peak_before_bus_dbfs": -27.7
+  },
+  {
+    "at_s": 7.4495,
+    "label": "Tastenanschlag",
+    "pan": 0.088,
+    "peak_before_bus_dbfs": -27.2
+  },
+  {
+    "at_s": 7.52,
+    "label": "Tastenanschlag",
+    "pan": 0.114,
+    "peak_before_bus_dbfs": -28.8
+  },
+  {
+    "at_s": 7.592,
+    "label": "Tastenanschlag",
+    "pan": 0.14,
+    "peak_before_bus_dbfs": -30.1
+  },
+  {
+    "at_s": 8.36,
+    "label": "Test erstellen",
+    "pan": 0.31,
+    "peak_before_bus_dbfs": -20.4
+  },
+  {
+    "at_s": 8.378,
+    "label": "Glaskante · Test erstellen",
+    "pan": 0.31,
+    "peak_before_bus_dbfs": -28.3
+  },
+  {
+    "at_s": 8.513,
+    "label": "Karte dreht auf",
+    "pan": [
+      -0.41,
+      -0.3
+    ],
+    "peak_before_bus_dbfs": -28.8
+  },
+  {
+    "at_s": 8.6,
+    "label": "Drei Fächer",
+    "pan": -0.3,
+    "peak_before_bus_dbfs": -28.0
+  },
+  {
+    "at_s": 8.723,
+    "label": "Karte dreht auf",
+    "pan": [
+      -0.41,
+      0.01
+    ],
+    "peak_before_bus_dbfs": -29.8
+  },
+  {
+    "at_s": 8.81,
+    "label": "Drei Fächer",
+    "pan": 0.01,
+    "peak_before_bus_dbfs": -27.4
+  },
+  {
+    "at_s": 8.938,
+    "label": "Karte dreht auf",
+    "pan": [
+      -0.41,
+      0.32
+    ],
+    "peak_before_bus_dbfs": -30.8
+  },
+  {
+    "at_s": 9.025,
+    "label": "Drei Fächer",
+    "pan": 0.32,
+    "peak_before_bus_dbfs": -26.9
+  },
+  {
+    "at_s": 9.05,
+    "label": "Laub im Licht",
+    "pan": -0.39,
+    "peak_before_bus_dbfs": -46
+  },
+  {
+    "at_s": 10.1,
+    "label": "Schiene · anlegen",
+    "pan": -0.4,
+    "peak_before_bus_dbfs": -23.8
+  },
+  {
+    "at_s": 10.1,
+    "label": "Holzschiene · Fahrt 2",
+    "pan": [
+      -0.6,
+      0.6
+    ]
+  },
+  {
+    "at_s": 10.35,
+    "label": "Blatt im Fahrtwind",
+    "pan": [
+      -0.46,
+      0.01
+    ],
+    "peak_before_bus_dbfs": -30
+  },
+  {
+    "at_s": 10.42,
+    "label": "Stiftkontakt",
+    "pan": 0.04,
+    "peak_before_bus_dbfs": -28
+  },
+  {
+    "at_s": 10.9959,
+    "label": "Kontakt Pfote",
+    "pan": 0.31,
+    "peak_before_bus_dbfs": -31.8
+  },
+  {
+    "at_s": 11.1837,
+    "label": "Anschlag 2",
+    "pan": 0.42,
+    "peak_before_bus_dbfs": -20.2
+  },
+  {
+    "at_s": 11.2537,
+    "label": "Nachklang am Holz",
+    "pan": 0.43,
+    "peak_before_bus_dbfs": -29.4
+  },
+  {
+    "at_s": 11.2705,
+    "label": "Aufgestelltes Ohr",
+    "pan": 0.27,
+    "peak_before_bus_dbfs": -34.4
+  },
+  {
+    "at_s": 12.52,
+    "label": "Überarbeiten",
+    "pan": 0.32,
+    "peak_before_bus_dbfs": -21.7
+  },
+  {
+    "at_s": 12.538,
+    "label": "Glaskante · Überarbeiten",
+    "pan": 0.32,
+    "peak_before_bus_dbfs": -29.6
+  },
+  {
+    "at_s": 12.62,
+    "label": "Laub im Licht",
+    "pan": 0.56,
+    "peak_before_bus_dbfs": -46
+  },
+  {
+    "at_s": 13.0,
+    "label": "Beet 1",
+    "pan": -0.43,
+    "peak_before_bus_dbfs": -28.8
+  },
+  {
+    "at_s": 13.019,
+    "label": "Keimblatt",
+    "pan": -0.38,
+    "peak_before_bus_dbfs": -37.6
+  },
+  {
+    "at_s": 13.191,
+    "label": "Beet 2",
+    "pan": -0.269,
+    "peak_before_bus_dbfs": -27.5
+  },
+  {
+    "at_s": 13.21,
+    "label": "Keimblatt",
+    "pan": -0.223,
+    "peak_before_bus_dbfs": -37.6
+  },
+  {
+    "at_s": 13.391,
+    "label": "Beet 3",
+    "pan": -0.108,
+    "peak_before_bus_dbfs": -27.4
+  },
+  {
+    "at_s": 13.41,
+    "label": "Keimblatt",
+    "pan": -0.066,
+    "peak_before_bus_dbfs": -37.6
+  },
+  {
+    "at_s": 13.592,
+    "label": "Beet 4",
+    "pan": 0.053,
+    "peak_before_bus_dbfs": -28.6
+  },
+  {
+    "at_s": 13.611,
+    "label": "Keimblatt",
+    "pan": 0.091,
+    "peak_before_bus_dbfs": -37.6
+  },
+  {
+    "at_s": 13.79,
+    "label": "Beet 5",
+    "pan": 0.214,
+    "peak_before_bus_dbfs": -29.9
+  },
+  {
+    "at_s": 13.809,
+    "label": "Keimblatt",
+    "pan": 0.248,
+    "peak_before_bus_dbfs": -37.6
+  },
+  {
+    "at_s": 13.98,
+    "label": "Beet 6",
+    "pan": 0.375,
+    "peak_before_bus_dbfs": -30.2
+  },
+  {
+    "at_s": 13.999,
+    "label": "Keimblatt",
+    "pan": 0.405,
+    "peak_before_bus_dbfs": -37.6
+  },
+  {
+    "at_s": 15.203,
+    "label": "Gartenruf",
+    "pan": 0.56,
+    "peak_before_bus_dbfs": -40
+  },
+  {
+    "at_s": 15.325,
+    "label": "Gartenruf",
+    "pan": 0.36,
+    "peak_before_bus_dbfs": -41
+  },
+  {
+    "at_s": 15.58,
+    "label": "Speichern",
+    "pan": 0.29,
+    "peak_before_bus_dbfs": -22.1
+  },
+  {
+    "at_s": 15.598,
+    "label": "Glaskante · Speichern",
+    "pan": 0.29,
+    "peak_before_bus_dbfs": -30.0
+  },
+  {
+    "at_s": 15.612,
+    "label": "Gespeichert",
+    "pan": 0.32,
+    "peak_before_bus_dbfs": -28
+  },
+  {
+    "at_s": 16.0,
+    "label": "Schiene · anlegen",
+    "pan": -0.4,
+    "peak_before_bus_dbfs": -24.6
+  },
+  {
+    "at_s": 16.0,
+    "label": "Holzschiene · Fahrt 3",
+    "pan": [
+      -0.6,
+      0.6
+    ]
+  },
+  {
+    "at_s": 16.095,
+    "label": "Übergang zum Glas",
+    "pan": [
+      -0.61,
+      0.71
+    ],
+    "peak_before_bus_dbfs": -29
+  },
+  {
+    "at_s": 16.33,
+    "label": "Spiegelung",
+    "pan": -0.32,
+    "peak_before_bus_dbfs": -32.5
+  },
+  {
+    "at_s": 16.456,
+    "label": "Spiegelung",
+    "pan": -0.07,
+    "peak_before_bus_dbfs": -31.5
+  },
+  {
+    "at_s": 16.582,
+    "label": "Spiegelung",
+    "pan": 0.18,
+    "peak_before_bus_dbfs": -30.5
+  },
+  {
+    "at_s": 16.868,
+    "label": "Kontakt Ärmel",
+    "pan": 0.31,
+    "peak_before_bus_dbfs": -31.8
+  },
+  {
+    "at_s": 17.05,
+    "label": "Anschlag 3",
+    "pan": 0.42,
+    "peak_before_bus_dbfs": -20.2
+  },
+  {
+    "at_s": 17.119,
+    "label": "Nachklang am Holz",
+    "pan": 0.43,
+    "peak_before_bus_dbfs": -29.4
+  },
+  {
+    "at_s": 17.94,
+    "label": "Orange wählen",
+    "pan": -0.27,
+    "peak_before_bus_dbfs": -22.7
+  },
+  {
+    "at_s": 17.952,
+    "label": "Orange wählen · Ton",
+    "pan": -0.27,
+    "peak_before_bus_dbfs": -26.3
+  },
+  {
+    "at_s": 17.958,
+    "label": "Glaskante · Orange wählen",
+    "pan": -0.27,
+    "peak_before_bus_dbfs": -30.6
+  },
+  {
+    "at_s": 18.59,
+    "label": "fliegt",
+    "pan": 0.16,
+    "peak_before_bus_dbfs": -24.5
+  },
+  {
+    "at_s": 18.6,
+    "label": "Markierstrich",
+    "pan": 0.25,
+    "peak_before_bus_dbfs": -29.2
+  },
+  {
+    "at_s": 18.602,
+    "label": "fliegt · Ton",
+    "pan": 0.16,
+    "peak_before_bus_dbfs": -28.4
+  },
+  {
+    "at_s": 18.608,
+    "label": "Glaskante · fliegt",
+    "pan": 0.16,
+    "peak_before_bus_dbfs": -32.4
+  },
+  {
+    "at_s": 19.24,
+    "label": "sammelt",
+    "pan": -0.12,
+    "peak_before_bus_dbfs": -24.5
+  },
+  {
+    "at_s": 19.25,
+    "label": "Markierstrich",
+    "pan": -0.03,
+    "peak_before_bus_dbfs": -29.2
+  },
+  {
+    "at_s": 19.252,
+    "label": "sammelt · Ton",
+    "pan": -0.12,
+    "peak_before_bus_dbfs": -28.4
+  },
+  {
+    "at_s": 19.258,
+    "label": "Glaskante · sammelt",
+    "pan": -0.12,
+    "peak_before_bus_dbfs": -32.4
+  },
+  {
+    "at_s": 19.99,
+    "label": "Blau wählen",
+    "pan": 0.2,
+    "peak_before_bus_dbfs": -22.7
+  },
+  {
+    "at_s": 20,
+    "label": "Laub im Licht",
+    "pan": 0.32,
+    "peak_before_bus_dbfs": -46
+  },
+  {
+    "at_s": 20.002,
+    "label": "Blau wählen · Ton",
+    "pan": 0.2,
+    "peak_before_bus_dbfs": -26.3
+  },
+  {
+    "at_s": 20.008,
+    "label": "Glaskante · Blau wählen",
+    "pan": 0.2,
+    "peak_before_bus_dbfs": -30.6
+  },
+  {
+    "at_s": 20.6,
+    "label": "kleine",
+    "pan": -0.22,
+    "peak_before_bus_dbfs": -24.5
+  },
+  {
+    "at_s": 20.61,
+    "label": "Markierstrich",
+    "pan": -0.13,
+    "peak_before_bus_dbfs": -29.2
+  },
+  {
+    "at_s": 20.612,
+    "label": "kleine · Ton",
+    "pan": -0.22,
+    "peak_before_bus_dbfs": -28.4
+  },
+  {
+    "at_s": 20.618,
+    "label": "Glaskante · kleine",
+    "pan": -0.22,
+    "peak_before_bus_dbfs": -32.4
+  },
+  {
+    "at_s": 21.29,
+    "label": "süßen",
+    "pan": 0.26,
+    "peak_before_bus_dbfs": -24.5
+  },
+  {
+    "at_s": 21.3,
+    "label": "Markierstrich",
+    "pan": 0.35,
+    "peak_before_bus_dbfs": -29.2
+  },
+  {
+    "at_s": 21.302,
+    "label": "süßen · Ton",
+    "pan": 0.26,
+    "peak_before_bus_dbfs": -28.4
+  },
+  {
+    "at_s": 21.308,
+    "label": "Glaskante · süßen",
+    "pan": 0.26,
+    "peak_before_bus_dbfs": -32.4
+  },
+  {
+    "at_s": 22.67,
+    "label": "Weiter",
+    "pan": 0.43,
+    "peak_before_bus_dbfs": -23.9
+  },
+  {
+    "at_s": 22.688,
+    "label": "Glaskante · Weiter",
+    "pan": 0.43,
+    "peak_before_bus_dbfs": -31.8
+  },
+  {
+    "at_s": 22.704,
+    "label": "Seitenwechsel",
+    "pan": [
+      0.43,
+      -0.46
+    ],
+    "peak_before_bus_dbfs": -27
+  },
+  {
+    "at_s": 22.752,
+    "label": "Fingerkuppe",
+    "pan": 0.22,
+    "peak_before_bus_dbfs": -34
+  },
+  {
+    "at_s": 23.45,
+    "label": "A wählen",
+    "pan": -0.29,
+    "peak_before_bus_dbfs": -22.5
+  },
+  {
+    "at_s": 23.462,
+    "label": "Auswahl",
+    "pan": -0.29,
+    "peak_before_bus_dbfs": -30
+  },
+  {
+    "at_s": 23.468,
+    "label": "Glaskante · A wählen",
+    "pan": -0.29,
+    "peak_before_bus_dbfs": -30.4
+  },
+  {
+    "at_s": 24.1,
+    "label": "Laub im Licht",
+    "pan": -0.48,
+    "peak_before_bus_dbfs": -46
+  },
+  {
+    "at_s": 24.21,
+    "label": "Sonnenblume",
+    "pan": -0.19,
+    "peak_before_bus_dbfs": -22.5
+  },
+  {
+    "at_s": 24.221,
+    "label": "Wurzel",
+    "pan": -0.19,
+    "peak_before_bus_dbfs": -25
+  },
+  {
+    "at_s": 24.228,
+    "label": "Glaskante · Sonnenblume",
+    "pan": -0.19,
+    "peak_before_bus_dbfs": -30.4
+  },
+  {
+    "at_s": 24.239,
+    "label": "Stiel",
+    "pan": -0.19,
+    "peak_before_bus_dbfs": -29.3
+  },
+  {
+    "at_s": 24.37,
+    "label": "Blüte",
+    "pan": -0.14,
+    "peak_before_bus_dbfs": -29.9
+  },
+  {
+    "at_s": 25.02,
+    "label": "B wählen",
+    "pan": -0.28,
+    "peak_before_bus_dbfs": -22.5
+  },
+  {
+    "at_s": 25.032,
+    "label": "Auswahl",
+    "pan": -0.28,
+    "peak_before_bus_dbfs": -30
+  },
+  {
+    "at_s": 25.038,
+    "label": "Glaskante · B wählen",
+    "pan": -0.28,
+    "peak_before_bus_dbfs": -30.4
+  },
+  {
+    "at_s": 25.78,
+    "label": "Erdbeere",
+    "pan": 0.37,
+    "peak_before_bus_dbfs": -22.5
+  },
+  {
+    "at_s": 25.791,
+    "label": "Wurzel",
+    "pan": 0.37,
+    "peak_before_bus_dbfs": -25
+  },
+  {
+    "at_s": 25.798,
+    "label": "Glaskante · Erdbeere",
+    "pan": 0.37,
+    "peak_before_bus_dbfs": -30.4
+  },
+  {
+    "at_s": 25.809,
+    "label": "Stiel",
+    "pan": 0.37,
+    "peak_before_bus_dbfs": -29.3
+  },
+  {
+    "at_s": 25.94,
+    "label": "Blüte",
+    "pan": 0.42,
+    "peak_before_bus_dbfs": -29.9
+  },
+  {
+    "at_s": 26.75,
+    "label": "Weiter",
+    "pan": 0.41,
+    "peak_before_bus_dbfs": -23.9
+  },
+  {
+    "at_s": 26.768,
+    "label": "Glaskante · Weiter",
+    "pan": 0.41,
+    "peak_before_bus_dbfs": -31.8
+  },
+  {
+    "at_s": 26.784,
+    "label": "Seitenwechsel",
+    "pan": [
+      0.41,
+      -0.46
+    ],
+    "peak_before_bus_dbfs": -27
+  },
+  {
+    "at_s": 26.832,
+    "label": "Fingerkuppe",
+    "pan": 0.22,
+    "peak_before_bus_dbfs": -34
+  },
+  {
+    "at_s": 28.0,
+    "label": "Tastenanschlag",
+    "pan": -0.13,
+    "peak_before_bus_dbfs": -27.4
+  },
+  {
+    "at_s": 28.1017,
+    "label": "Tastenanschlag",
+    "pan": -0.066,
+    "peak_before_bus_dbfs": -29.7
+  },
+  {
+    "at_s": 28.2047,
+    "label": "Tastenanschlag",
+    "pan": -0.002,
+    "peak_before_bus_dbfs": -31.6
+  },
+  {
+    "at_s": 28.2707,
+    "label": "Tastenanschlag",
+    "pan": 0.04,
+    "peak_before_bus_dbfs": -27.7
+  },
+  {
+    "at_s": 28.4142,
+    "label": "Tastenanschlag",
+    "pan": 0.129,
+    "peak_before_bus_dbfs": -28.4
+  },
+  {
+    "at_s": 29.8,
+    "label": "Abgabe",
+    "pan": 0.31,
+    "peak_before_bus_dbfs": -20.4
+  },
+  {
+    "at_s": 29.818,
+    "label": "Glaskante · Abgabe",
+    "pan": 0.31,
+    "peak_before_bus_dbfs": -28.3
+  },
+  {
+    "at_s": 29.857,
+    "label": "Brief liegt vor",
+    "pan": 0.31,
+    "peak_before_bus_dbfs": -29
+  },
+  {
+    "at_s": 30.15,
+    "label": "Schiene · anlegen",
+    "pan": -0.4,
+    "peak_before_bus_dbfs": -24.4
+  },
+  {
+    "at_s": 30.15,
+    "label": "Holzschiene · Fahrt 4",
+    "pan": [
+      -0.6,
+      0.6
+    ]
+  },
+  {
+    "at_s": 31.1235,
+    "label": "Deckfedern",
+    "pan": 0.3,
+    "peak_before_bus_dbfs": -28.6
+  },
+  {
+    "at_s": 31.173,
+    "label": "Kontakt Federkleid",
+    "pan": 0.31,
+    "peak_before_bus_dbfs": -31.8
+  },
+  {
+    "at_s": 31.338,
+    "label": "Flügelspitze",
+    "pan": 0.23,
+    "peak_before_bus_dbfs": -34.9
+  },
+  {
+    "at_s": 31.3875,
+    "label": "Anschlag 4",
+    "pan": 0.42,
+    "peak_before_bus_dbfs": -20.2
+  },
+  {
+    "at_s": 31.4615,
+    "label": "Nachklang am Holz",
+    "pan": 0.43,
+    "peak_before_bus_dbfs": -29.4
+  },
+  {
+    "at_s": 32.648,
+    "label": "Feder auf Papier",
+    "pan": -0.31,
+    "peak_before_bus_dbfs": -26.7
+  },
+  {
+    "at_s": 32.708,
+    "label": "Kriterium 1",
+    "pan": -0.31,
+    "peak_before_bus_dbfs": -24.8
+  },
+  {
+    "at_s": 33.628,
+    "label": "Feder auf Papier",
+    "pan": 0.09,
+    "peak_before_bus_dbfs": -25.7
+  },
+  {
+    "at_s": 33.688,
+    "label": "Kriterium 2",
+    "pan": 0.09,
+    "peak_before_bus_dbfs": -24.8
+  },
+  {
+    "at_s": 34.578,
+    "label": "Feder auf Papier",
+    "pan": -0.18,
+    "peak_before_bus_dbfs": -24.7
+  },
+  {
+    "at_s": 34.638,
+    "label": "Kriterium 3",
+    "pan": -0.18,
+    "peak_before_bus_dbfs": -24.8
+  },
+  {
+    "at_s": 34.667,
+    "label": "Punktvorschlag",
+    "pan": -0.18,
+    "peak_before_bus_dbfs": -29
+  },
+  {
+    "at_s": 35,
+    "label": "Laub im Licht",
+    "pan": -0.81,
+    "peak_before_bus_dbfs": -46
+  },
+  {
+    "at_s": 36.36,
+    "label": "Lehrkraft bestätigt",
+    "pan": 0.28,
+    "peak_before_bus_dbfs": -19.9
+  },
+  {
+    "at_s": 36.378,
+    "label": "Glaskante · Lehrkraft bestätigt",
+    "pan": 0.28,
+    "peak_before_bus_dbfs": -27.8
+  },
+  {
+    "at_s": 36.403,
+    "label": "Freigabe",
+    "pan": 0.31,
+    "peak_before_bus_dbfs": -26
+  },
+  {
+    "at_s": 36.78,
+    "label": "Öffnung auf die Gruppe",
+    "pan": [
+      0.43,
+      -0.46
+    ],
+    "peak_before_bus_dbfs": -23
+  },
+  {
+    "at_s": 37.078,
+    "label": "Signet",
+    "pan": -0.37,
+    "peak_before_bus_dbfs": -27.4
+  },
+  {
+    "at_s": 37.198,
+    "label": "Signet",
+    "pan": 0.08,
+    "peak_before_bus_dbfs": -27.4
+  },
+  {
+    "at_s": 37.29,
+    "label": "Gartenruf",
+    "pan": 0.61,
+    "peak_before_bus_dbfs": -38
+  },
+  {
+    "at_s": 37.343,
+    "label": "Signet",
+    "pan": 0.37,
+    "peak_before_bus_dbfs": -27.4
+  },
+  {
+    "at_s": 37.41,
+    "label": "Gartenruf",
+    "pan": 0.59,
+    "peak_before_bus_dbfs": -39
+  },
+  {
+    "at_s": 38.1,
+    "label": "Flügelschlag zur Marke",
+    "pan": [
+      -0.9,
+      0.9
+    ]
+  }
+]
