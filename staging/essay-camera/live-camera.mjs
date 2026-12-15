@@ -117,6 +117,18 @@ async function continuousFocus(track){
 function place([u,v]){
   return ['oben links','oben','oben rechts','links','in der Mitte','rechts','unten links','unten','unten rechts'][Math.floor(v*3)*3+Math.floor(u*3)];
 }
+// Indicate just the measured corner before a page coordinate system
+// exists. Only show visible segments, never a guessed sheet or progress.
+function showCorner(ctx,edges,w,h){
+  const i=edges.quad.findIndex(p=>p&&p[0]>=0&&p[1]>=0&&p[0]<w&&p[1]<h);
+  if(i<0)return false;
+  const [x,y]=edges.quad[i],dx=i===0||i===3?34:-34,dy=i<2?34:-34;
+  const a=edges.lines[i<2?0:2][0],b=edges.lines[dx>0?3:1][0];
+  ctx.save();ctx.strokeStyle='#ff8300';ctx.lineWidth=4;ctx.lineJoin='round';
+  ctx.beginPath();ctx.moveTo(x+dx,y+dx*a);ctx.lineTo(x,y);ctx.lineTo(x+dy*b,y+dy);
+  ctx.stroke();ctx.restore();
+  return true;
+}
 // The ring points at one unfinished piece of writing before empty margins.
 // Its centre comes from the same projection as the green paper.
 function showTarget(ctx,H,target,w,h){
@@ -311,7 +323,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         try{await video.play();}catch(error){playError=error;}
         if(token!==serial)return;
         let lastClock=NaN,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0,analysisErrors=0;
-        let previousProbe,stallSince=0,changesAt=0,waiting=false,lastPose,hintAt=0;
+        let previousProbe,stallSince=0,changesAt=0,waiting=false,hintAt=0;
         let previousId,previousTime;
         const restart=control('Neu starten',()=>start());
         let canFinish=false;
@@ -409,7 +421,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               // region until the student explicitly starts a different scan.
               if(anchor&&edges.H&&!mosaic.progress&&misses>=3){
                 dropDetails();anchor=null;mosaic=null;misses=0;lastSample=-Infinity;
-                lastPose=null;canFinish=false;
+                canFinish=false;
               }
               if(!anchor&&edges.H){
                 anchor=inspect(pixels);
@@ -428,18 +440,10 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 // Keep following the sheet between full-resolution fusions.
                 const trackingOnly=mosaic.frames>=2&&now-lastSample<135;
                 const before=mosaic.improvements,covered=mosaic.count;
-                const H=mosaic.merge(im,edges,shot,false,trackingOnly);
-                pose=H;
-                if(H){
-                  const quad=corners(H);
-                  if(lastPose&&now-lastPose.now<350){
-                    const drift=quad.map(([x,y],i)=>Math.hypot(x-lastPose.quad[i][0],y-lastPose.quad[i][1]));
-                    fast=Math.max(...drift)>.6*Math.max(20,now-lastPose.now);
-                  }
-                  lastPose={quad,now};
-                }
-                if(H&&!trackingOnly)lastSample=performance.now();
-                if(H&&details.length&&mosaic.frames>=2){
+                const H=mosaic.merge(im,edges,shot,false,trackingOnly,now);
+                pose=H;fast=mosaic.moving;
+                if(H&&!trackingOnly&&!fast)lastSample=performance.now();
+                if(H&&!fast&&details.length&&mosaic.frames>=2){
                   const saved=details.shift();
                   mosaic.merge(saved.im,borders(saved.im),saved.shot,true);
                   saved.shot.width=0;
@@ -462,7 +466,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                   misses=0;
                   text=guideScan(mosaic,H,width,height,fast);
                   note.textContent=mosaic.progress===N?'Ich scanne weiter, bis du fertig bist.':
-                    changesAt&&now-changesAt<800?'Das Bild ist jetzt besser.':
+                    changesAt&&now-changesAt<800?'Neue Stellen gespeichert.':
                     mosaic.progress?'Grün ist gespeichert. Orange fehlt noch.':'Ich prüfe die Schrift.';
                 }
               }
@@ -478,6 +482,9 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 if(edges.H||edges.candidate){
                   outline(shown,edges.H||edges.candidate);
                   shot.style.visibility='visible';
+                }else if(showCorner(shown,edges,width,height)){
+                  shot.style.visibility='visible';
+                  if(!anchor)text='Ecke gefunden. Zeig das ganze Blatt.';
                 }
               }
               analysisErrors=0;delete live.dataset.scanError;
@@ -486,7 +493,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 live.textContent='LIVE · '+examined+' geprüft · '+(mosaic?.registered||0)+' zugeordnet · '+(mosaic?.improvements||0)+' verbessert';
                 lastStats=now;
               }
-              if(hint.textContent!==text&&(!hintAt||now-hintAt>570||mosaic?.progress===N||waiting)){
+              if(hint.textContent!==text&&(!hintAt||now-hintAt>570||(pose&&mosaic?.progress===N))){
                 hint.textContent=text;hintAt=now;
               }
             }
