@@ -87,7 +87,7 @@ function element(tag,text){
 }
 
 import {gray,quality} from './page-mosaic.mjs';
-import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261215-6';
+import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261215-7';
 
 function cacheDetails(source,im,cache,now){
   if(cache.length&&now-cache.at(-1).now<160)return;
@@ -208,7 +208,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     live.dataset.scanStats='';
     const info=element('details'),resolution=element('div');
     info.style.cssText='font:13px system-ui;color:#b9cfdf;margin:10px auto 0';
-    info.append(element('summary','Kamera-Info · Scan 6'),live,resolution);
+    info.append(element('summary','Kamera-Info · Scan 7'),live,resolution);
     top.append(title,count);dialog.append(top,frame,bar,guide,actions,note,info);
     const ctx=probe.getContext('2d',{willReadFrequently:true});
     let stream,timer,done=false,anchor,track,watch,serial=0,mosaic;
@@ -232,9 +232,13 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       used=0;examined=0;dropDetails();live.textContent='';
       mosaic?.release();mosaic=null;anchor=null;overlay.width=0;bar.value=0;count.textContent='';
     }
+    function cancelFrame(id){
+      // A stale callback is harmless because of the generation check.
+      try{if(id!=null)video.cancelVideoFrameCallback?.(id);}catch{}
+    }
     function stop(preserve=false){
       serial++;scheduleGeneration++;dropDetails();shot.width=0;shot.style.visibility='hidden';clearTimeout(timer);clearTimeout(watch);
-      if(callback!=null)video.cancelVideoFrameCallback?.(callback);
+      cancelFrame(callback);
       callback=null;
       if(track)track.onended=null;
       stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;
@@ -337,6 +341,14 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         let lastClock=NaN,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0,analysisErrors=0;
         let previousProbe,stallSince=0,changesAt=0,changed='',waiting=false,hintAt=0;
         let previousId,previousTime;
+        let lastAdvance=performance.now(),nextSeries=0,followUps=0;
+        let nextPlay=lastAdvance+800,playing=false;
+        async function recoverPlayback(now){
+          if(playing||now<nextPlay||document.hidden||!video.paused||token!==serial)return;
+          playing=true;nextPlay=now+1000;
+          try{await video.play();}catch{/* Retry on this same visible stream. */}
+          finally{playing=false;}
+        }
         const restart=control('Neu starten',()=>start());
         let canFinish=false;
 
@@ -362,7 +374,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               timer=setTimeout(()=>{
                 if(token!==serial||generation!==scheduleGeneration)return;
                 const pending=callback;callback=null;
-                if(pending!=null)video.cancelVideoFrameCallback?.(pending);
+                cancelFrame(pending);
                 clockTick();
               },stallSince?130:280);
               return;
@@ -381,8 +393,8 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               count.textContent='Kamera pausiert';note.textContent='Dein Scan bleibt erhalten.';
               waiting=true;live.textContent='Warte auf Kamerabild …';
               hint.textContent='Die Kamera pausiert. Dein Scan bleibt erhalten.';
-              if(video.paused)video.play().catch(()=>{});
             }
+            if(waiting||!lastPaint)void recoverPlayback(now);
             if(w&&h&&video.readyState>=2){
               const scale=512/Math.max(w,h);
               const width=Math.round(w*scale),height=Math.round(h*scale);
@@ -449,17 +461,31 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               }
               if(anchor){
                 // Keep following the sheet between full-resolution fusions.
-                const trackingOnly=mosaic.frames>=2&&now-lastSample<135;
-                const before=mosaic.repairs,covered=mosaic.count;
+                // Measure from acquisition, not the end of a costly merge.
+                // A fixed sampling period can miss every brief in-focus view.
+                // On a plateau, take a small series of real successive frames.
+                // Never queue a backlog or let elapsed time confirm anything.
+                const due=mosaic.frames<2||now-lastSample>=135;
+                const stalled=!mosaic.complete&&now-lastAdvance>=1050;
+                if(!stalled||due)followUps=0;
+                const trackingOnly=!due&&!followUps;
+                const before=mosaic.repairs,covered=mosaic.count,frames=mosaic.frames;
                 const H=mosaic.merge(im,edges,shot,false,trackingOnly,now);
                 pose=H;fast=mosaic.moving;
-                if(H&&!trackingOnly)lastSample=performance.now();
+                if(mosaic.frames>frames){
+                  lastSample=now;
+                  if(followUps)followUps--;
+                  else if(stalled&&now>=nextSeries){
+                    followUps=2;nextSeries=now+820;
+                  }
+                }
                 if(H&&!fast&&details.length&&mosaic.frames>=2){
                   const saved=details.shift();
                   mosaic.merge(saved.im,borders(saved.im),saved.shot,true);
                   saved.shot.width=0;
                 }
                 used=mosaic.sources;
+                if(covered<mosaic.count)lastAdvance=now;
                 if(covered<mosaic.count||before<mosaic.repairs){
                   changesAt=now;
                   changed=covered<mosaic.count?'Mehr vom Blatt gespeichert.':'Schrift nachgebessert.';

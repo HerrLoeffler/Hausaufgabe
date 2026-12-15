@@ -476,6 +476,7 @@ function referenceTracker(ref,H0){
   const box=[Math.floor(Math.min(...x)),Math.floor(Math.min(...y)),Math.ceil(Math.max(...x)),Math.ceil(Math.max(...y))];
   const pts=patterns(orig,H0);
   const letters=pts.map(([x,y])=>[x,y,across(orig,H0,x,y)]).filter(p=>Math.abs(p[2])>5);
+  const anchors=letters.filter(p=>Math.abs(p[2])>24);
   const featuresAt=(nx,ny)=>landmarks(orig,box,nx,ny).map(p=>({...p,uv:point(inv,p.x,p.y)}))
     .filter(p=>p.uv.every(a=>a>.045&&a<.955));
   const features=featuresAt(13,18);
@@ -497,7 +498,16 @@ function referenceTracker(ref,H0){
     edges.quad.forEach((p,i)=>{
       if(p&&p[0]>=0&&p[1]>=0&&p[0]<im.width&&p[1]<im.height)known.push([...unit[i],...p]);
     });
+    // Grid lines can dominate the ordinary similarity on a tilted sheet.
+    // A second route is only available for all four measured corners and
+    // requires independent, strong evidence from high-contrast lettering.
+    if(edges.H&&known.length===4&&anchors.length>=50&&letters.length>5000&&
+       lettering(anchors,frame,edges.H)<.5)return;
     if(edges.H&&valid(edges.H))return keep(edges.H);
+    if(!archived&&edges.H&&known.length===4&&anchors.length>=50&&
+       isSane(edges.H)&&edgeError(edges.H,edges,im.width,im.height)<3&&
+       similarity(pts,frame,edges.H)>.58&&lettering(letters,frame,edges.H)>.65&&
+       lettering(anchors,frame,edges.H)>.84)return keep(edges.H);
     function fit(prediction){
       const warp=mul(prediction,inv),rows=[];
       // A cropped corner contains only a fraction of the original landmarks.
@@ -627,12 +637,24 @@ function regions(im){
 
 // Test local contrast at a larger scale than sensor noise. Keep faint
 // pencil strokes in the focus test even in a low-contrast, soft overview.
-function hasStroke(a,[x,y,w,h]){
+function hasStroke(a,[x,y,w,h],cluster=false){
   const sum=k=>a[k]+a[k-1]+a[k+1]+a[k-W]+a[k-W-1]+a[k-W+1]+a[k+W]+a[k+W-1]+a[k+W+1];
   let n=0;
+  const hits=cluster?[]:null;
   for(let j=y+5;j<y+h-5;j+=2)for(let i=x+5;i<x+w-5;i+=2){
     const k=j*W+i;
-    if(Math.max(sum(k-4),sum(k+4),sum(k-4*W),sum(k+4*W))-sum(k)>90&&++n>=4)return true;
+    const c=sum(k),l=sum(k-4),r=sum(k+4),u=sum(k-4*W),v=sum(k+4*W);
+    if(Math.max(l,r,u,v)-c<=90)continue;
+    if(!cluster){if(++n>=4)return true;continue;}
+    // Scattered sensor noise can look like faint writing for one frame.
+    // Only a local cluster can permanently veto later clean paper.
+    if(Math.max(l+r,u+v)-2*c<162)continue;
+    let local=1;
+    for(let i2=hits.length-1;i2>=0;i2--){
+      if(k-hits[i2]>6*W+6)break;
+      if(Math.abs(i-hits[i2]%W)<=6&&++local>=4)return true;
+    }
+    hits.push(k);
   }
   return false;
 }
@@ -1055,14 +1077,14 @@ export function createPage(photo,ref,H0){
   let measured=0,registered=0,target=null,prior,moving=false,pendingText=0;
   // One extra luminance plane, independent of the first frame and of the
   // composited JPEG. Only a fully visible, sharp block can vote twice.
-  let previous,repairs=0,sequence=0;
+  let previous,repairs=0,sequence=0,lastFull=-Infinity,missedPreview=false;
   function chooseTarget(){
     const rank=b=>(b.seen?4:0)+(b.ink?1:0)+(b.strong?1:0);
     if(target?.done&&!target.late)target=null;
     for(const b of blocks)if((!b.done||b.late)&&(!target||rank(b)>rank(target)))target=b;
   }
   function interrupt(){
-    previous=null;
+    previous=null;missedPreview=false;
     for(const b of blocks||[]){b.run=0;b.blank=0;}
   }
   function merge(im,edges,shot,archived=false,trackOnly=false,now){
@@ -1070,11 +1092,16 @@ export function createPage(photo,ref,H0){
     if(!archived)measured++;
     const run=archived?'earlyRun':'run';
     if(!H){
-      if(!archived)interrupt();
-      else for(const b of blocks||[])b.earlyRun=0;
+      // Preview-only frames never vote. A single missing preview between
+      // two fresh, registered exposures must not wipe out the first vote.
+      if(archived){for(const b of blocks||[])b.earlyRun=0;}
+      else if(trackOnly&&!missedPreview&&now>=lastFull&&now-lastFull<170)
+        missedPreview=true;
+      else interrupt();
       return;
     }
     if(!archived){
+      if(missedPreview&&!(now>=lastFull&&now-lastFull<=350))interrupt();
       registered++;moving=false;
       // Use the movement of inner page points, not far-off, extrapolated
       // corners. This is a conservative veto for a whip pan, not a way
@@ -1094,6 +1121,7 @@ export function createPage(photo,ref,H0){
       }
     }
     if(trackOnly)return H;
+    if(!archived){missedPreview=false;lastFull=now;}
     const g=shot.getContext('2d',{willReadFrequently:true});
     warp(g.getImageData(0,0,shot.width,shot.height),im,H,raw);
     const current=gray(raw);
@@ -1152,9 +1180,9 @@ export function createPage(photo,ref,H0){
       // One passing crease or unregistered frame cannot erase the page.
       if(evidence){
         // Keep a veto after a two-axis stroke, even if a later view loses contrast.
-        if(q.axes>=q.features*.08||q.focused)b.shaped=true;
+        if(!b.shaped&&(q.axes>=q.features*.08||q.focused)&&hasStroke(focus.values,b.rect,true))b.shaped=true;
         if(!b.ink&&!b.done){b.run=0;b.earlyRun=0;b.ink=true;}
-        if(!fail){sharp++;if(!archived)b.strong=true;}
+        if(!fail){sharp++;if(!archived&&b.shaped)b.strong=true;}
       }
       // The previous green paper stays in storage. Two registered sightings
       // of the same low-contrast word suspend completion until it is clear.
@@ -1220,7 +1248,7 @@ export function createPage(photo,ref,H0){
         // A sparse page may have no writing anywhere near a margin.
         // Require a sharp full view and at most one-axis evidence in the past.
         const margin=(x===0||x+w===W||y===0||y+h===D);
-        const full=margin&&!b.shaped&&edges.H&&sharp>=3&&candidates.length===blocks.length;
+        const full=!b.shaped&&edges.H&&sharp>=3&&candidates.length===blocks.length;
         if(b.shaped||(!nearby&&!full)){
           b.blank=0;b.issue=b.shaped?'align':margin?'overview':'context';continue;
         }
