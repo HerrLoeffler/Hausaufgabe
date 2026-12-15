@@ -85,6 +85,17 @@ for side in [-1,1]:
         box(x*side,26,.004,w,84,.012,ma,'Gallery')
     for z in [1.05,4.61,4.94,5.08]:
         line((side*6,-15,z),(side*6,67,z),.072,gold if z in (1.05,5.08) else green)
+glass=mat("Glazing",(.35,.76,.9),.09,.12)
+tree=glass.node_tree
+p=next(n for n in tree.nodes if n.type=='BSDF_PRINCIPLED')
+outnode=next(n for n in tree.nodes if n.type=='OUTPUT_MATERIAL')
+mix=tree.nodes.new('ShaderNodeMixShader')
+trans=tree.nodes.new('ShaderNodeBsdfTransparent')
+mix.inputs[0].default_value=.074
+tree.links.new(trans.outputs[0],mix.inputs[1])
+tree.links.new(p.outputs[0],mix.inputs[2])
+tree.links.new(mix.outputs[0],outnode.inputs['Surface'])
+mesh('Glazed canopy',[(6.015*cos(i*pi/24),yy,5+5.015*sin(i*pi/24)) for i in range(25) for yy in (-15,66)],[(i,i+2,i+3,i+1) for i in range(0,48,2)],glass)
 for i in range(25):
     a=pi*i/24
     x,z=6*cos(a),5+5*sin(a)
@@ -143,10 +154,10 @@ cam.data.lens=32
 cam.data.clip_end=160
 for f in range(1,481):
     t=(f-1)/24
-    y=-12.3+3*t if t<16 else 35.7+3*(t-16)-.375*(t-16)**2
-    cam.location=(.59*sin(.81*t),y,2.65+.145*cos(1.38*t))
-    cam.rotation_euler=Vector((-.047*sin(.81*t),1,.135+.02*cos(1.34*t))).to_track_quat('-Z','Y').to_euler()
-    plane.location=(1.68*sin(1.41*t+.45),y+5.25+.41*cos(.71*t),2.52+.32*sin(2.42*t))
+    y=-12.3+3*t if t<16 else 35.7+3.6*(1-math.exp(-(t-16)/1.2))
+    cam.location=(.39*sin(.81*t),y,2.65+.097*cos(1.38*t))
+    cam.rotation_euler=Vector((-.038*sin(.81*t),1,.135+.02*cos(1.34*t))).to_track_quat('-Z','Y').to_euler()
+    plane.location=(1.23*sin(1.41*t+.45),y+5.65+.32*cos(.71*t),2.47+.235*sin(2.42*t))
     plane.rotation_euler=(.11*cos(2.42*t),.33*sin(1.41*t+.45),-.38*cos(1.41*t+.45))
     for ob in (cam,plane):
         for key in ('location','rotation_euler'): ob.keyframe_insert(data_path=key,frame=f)
