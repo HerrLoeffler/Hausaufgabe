@@ -68,11 +68,23 @@ test('a third soft overview cannot confirm a missing stroke, a sharp close view 
   assert.ok(r.two.ink>70&&r.two.lost>.25*r.two.ink,'expected a real local loss');
   assert.equal(r.three.lost,r.two.lost,'a translated repeat cannot reveal new detail');
   assert.ok(!r.checks[1][1]&&!r.checks[2][1],'repeated blur yielded false completion');
+  assert.ok(!r.checks[3][1],'a single new sighting must wait for confirmation');
   assert.ok(r.checks.at(-1)[1]&&r.close.lost+r.close.spurious<.10*r.close.ink,
     'late close view failed to restore the word');
 });
 test('a sharp fine word does not require an extra pass just for its size',async t=>{
   const r=await evaluate(0);
   t.diagnostic(JSON.stringify(r));
-  assert.ok(r.checks[2][1]&&r.three.lost+r.three.spurious<.10*r.three.ink);
+  assert.ok(r.checks[1][1]&&r.three.lost+r.three.spurious<.10*r.three.ink);
+  assert.deepEqual(r.close,r.three,'zoom alone displaced already crisp strokes');
+});
+test('a nearby cut can be aligned without leaving a blurry word behind',async()=>{
+  const r=await evaluate(1.3,494,14);
+  assert.ok(!r.checks[2][1]&&!r.checks[3][1]);
+  assert.ok(r.checks[4][1]&&r.close.lost+r.close.spurious<r.three.lost);
+});
+test('refocusing the overview itself can supply the missing detail',async()=>{
+  const r=await evaluate(1.3,494,21,'blüht','#242424',670,1);
+  assert.ok(!r.checks[2][1]&&!r.checks[3][1]);
+  assert.ok(r.checks[4][1]&&r.close.lost+r.close.spurious<.05*r.close.ink);
 });

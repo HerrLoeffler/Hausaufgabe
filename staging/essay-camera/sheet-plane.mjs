@@ -806,7 +806,7 @@ function matchSoftPrint(a,b,{x,y,w,h}){
 // outside each proposed cut, including neighbours written earlier in this
 // same frame. Keep the two signed gradient components: a horizontal rule
 // constrains height but must not force a sideways jump in the word.
-function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy,recheckedPaper=false){
+function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy,recheckedPaper=false,refine=false){
   const seams=[],edges=[];
   function side(start,along,inside,len){
     const pts=[];
@@ -894,7 +894,18 @@ function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy,recheckedPaper=false){
     const q=score(u,v);
     if(q>best){best=q;shift=[u,v];}
   }
-  return shift&&intact(...shift)?shift:null;
+  if(shift&&intact(...shift))return shift;
+  // The peak of the overlap can fall between pixels. On a confirmed
+  // retry, try the neighbouring samples of the stroke fit as well.
+  // Never relax the ink check or move farther along a repeated line.
+  if(!refine||!shift)return null;
+  let floor=Math.max(.68,best-.17),alternate=null;
+  for(let v=dy-1;v<=dy+1;v++)for(let u=dx-1;u<=dx+1;u++){
+    if(Math.abs(u-shift[0])>1||Math.abs(v-shift[1])>1)continue;
+    const q=score(u,v);
+    if(q>floor&&intact(u,v)){alternate=[u,v];floor=q;}
+  }
+  return alternate;
 }
 
 // A grid printed inside an exercise may cover very little of the page.
@@ -1439,13 +1450,61 @@ function localStreaks(a,rgba){
   let scene=0,sharp=0;
   for(let i=0;i<size;i++){scene+=count[i];sharp+=high[i];}
   const spots=[];
+  const image={values:a,width:W,height:D};
   for(let j=1;j<ny-2;j++){
+    let shortLast=-2,shortAxis=0,shortRun=0;
     let last=-2,px=0,py=0,chain=0,weak=-2,run=0;
     for(let col=1;col<nx-2;col++){
       const i=nx*j+col,n=total(count,i);
       if(n<46||total(strength,i)>90*n||total(high,i)>.28*n)continue;
+      // Reuse the overlapping windows for defocus too. Unlike a pan,
+      // optical blur can soften letters equally in both directions.
+      // Check the width of the transitions, not just faintness: pencil
+      // and ruled paper should not trigger a mandatory close pass.
+      if(sharp>scene*.24&&n>=55&&total(strength,i)<47*n&&total(high,i)<.035*n){
+        const x=col*16,y=j*12,r=[x-3,y-3,38,30];
+        if(visible(rgba,...r)){
+          const q=quality(image,r);
+          if(q.detail<.65&&q.score<.76&&q.features>=64&&q.axes>=.18*q.features&&
+             hasStroke(a,r)&&!finePencil(image,r,q)&&
+             (q.light<224&&total(high,i)===0||!fineEdges(image,r,q,true))){
+            spots.push([x+16,y+12,r]);
+            continue;
+          }
+        }
+      }
       const A=total(xx,i),B=total(yy,i),u=(A-B)/(A+B),v=total(xy,i)/(A+B);
       const power=u*u+v*v;
+      // A three-pixel pan erases fine print before a two-pixel gradient
+      // lag becomes convincing. Compare at a one-pixel lag along the pan
+      // and demand a reversal across it over consecutive printed windows.
+      // Even at low contrast a sharp stroke can jump by half its range
+      // on one pixel. Exclude these strokes before counting the run.
+      if(n>=60&&sharp>scene*.35&&total(high,i)<.22*n&&power<.64&&
+          Math.abs(u)>.14&&Math.abs(v)<.36){
+        const along=u<0?1:W,across=u<0?W:1;
+        let peak=0,low=255,dot=0,den=0,reverse=0,rows=0;
+        for(let t=0;t<24;t+=2){
+          let hits=0;
+          for(let l=0,k=(j*12+t)*W+col*16;l<32;l+=2,k+=2){
+            const dx=a[k+1]-a[k-1],dy=a[k+W]-a[k-W];
+            if((dx*dx+dy*dy)*gain*gain<256)continue;
+            hits++;low=Math.min(low,a[k]);
+            const g=a[k+across]-a[k-across];
+            for(let d=-1;d<=1;d+=2){
+              const p=k+along*d,h=a[p+across]-a[p-across],r=k+across*d*2;
+              peak=Math.max(peak,Math.abs(a[p]-a[k]));dot+=2*g*h;den+=g*g+h*h;
+              reverse+=dx*(a[r+1]-a[r-1])+dy*(a[r+W]-a[r-W]);
+            }
+          }
+          if(hits>=3)rows++;
+        }
+        if(rows>=7&&peak<.5*(white-low)&&dot>.795*den&&reverse<0){
+          shortRun=shortLast===col-1&&shortAxis===along?shortRun+1:1;
+          shortLast=col;shortAxis=along;
+          if(shortRun>=3&&visible(rgba,col*16-4,j*12-4,40,32))spots.push([col*16+16,j*12+12]);
+        }
+      }
       // A shallow diagonal can spread the edge energy across both
       // axes. Require a dense loss of strong edges relative to crisp
       // type on both sides before considering that weaker signal.
@@ -1626,10 +1685,26 @@ export function createPage(photo,ref,H0){
         if(spot){fail='focus';if(!archived)b.soft=spot;}
       }
       if(!archived&&fail!=='covered'&&fail!=='light')b.observed=true;
-      const streak=streaks.find(([u,v])=>u>=x-56&&u<x+w+56&&v>=y-17&&v<y+h+17);
+      const streak=streaks.find(([u,v,r])=>r?
+        u>=x-13&&u<x+w+13&&v>=y-9&&v<y+h+9:
+        u>=x-56&&u<x+w+56&&v>=y-17&&v<y+h+17);
       if(streak&&ink){
         fail='focus';
+        if(streak[2]&&!b.done&&!archived)b.probe=streak[2];
         if(!archived)b.soft=[streak[0]/W,streak[1]/D];
+      }
+      // A closer camera can lose the context of a sharp overview. Check
+      // the suspect word again at the same page coordinates even when
+      // the surroundings are cropped or the autofocus has changed.
+      if(b.probe&&!fail){
+        const r=b.probe;
+        if(!visible(raw.data,...r))fail='align';
+        else{
+          const probe=quality(focus,r);
+          if(!ink||probe.axes<7||!hasStroke(focus.values,r))fail='align';
+          else if(probe.detail<.68&&!finePencil(focus,r,probe))fail='focus';
+        }
+        if(fail&&!archived)b.soft=[(r[0]+19)/W,(r[1]+15)/D];
       }
       // A crease or passing shadow in the first view can set b.ink.
       // Permit a new paper observation only for *unfinished* regions.
@@ -1668,6 +1743,8 @@ export function createPage(photo,ref,H0){
       // Score real detail after warping. A close shot may win even on
       // already green text, but zoom alone may not rescue poor focus.
       const score=ink?q.detail+.11*Math.log2(Math.min(2,density)):.05;
+      // At equal sharpness prefer the original, coherent strokes over
+      // resampling another (possibly warmer or misregistered) exposure.
       if(ink&&b.done&&b.ink&&!b.late&&q.detail<b.detail-.035)continue;
       const repeat=!!(ink&&!archived&&previous&&b.lastSharp===sequence);
       candidates.push({b,pencil,ink,score,detail:q.detail,recheck,emerging,repeat});
@@ -1755,7 +1832,8 @@ export function createPage(photo,ref,H0){
           if(!archived)b.issue=repeat?'align':'steady';
           continue;
         }
-      }else if(!whole&&b.done&&(!ink||b.ink&&(score<b.best+.014||detail<b.detail-.02)))continue;
+      }else if(!whole&&b.done&&(!ink||b.ink&&
+        (score<b.best+.014||detail<b.detail+(b.detail>.875 ? .04 : .01))))continue;
       let dx=0,dy=0;
       if(!whole&&ink&&!first){
         let shift=strokeOffset(base.values,current.values,b);
@@ -1788,7 +1866,8 @@ export function createPage(photo,ref,H0){
       if(!whole&&!first){
         const blocked=ink&&conflicts.some(c=>
           c.y===y&&c.x+c.w===x||c.y+c.h===y&&x<c.x+c.w&&c.x<x+w);
-        const joined=!blocked&&joinOffset(composite,current.values,raw.data,mask,b,dx,dy,recheck&&b.blank>=3);
+        const joined=!blocked&&joinOffset(composite,current.values,raw.data,mask,b,dx,dy,recheck&&b.blank>=3,
+          !!b.probe&&repeat);
         if(!joined){
           if(!b.done&&ink)conflicts.push(b);
           if(!archived)audit.rejectedJoin++;
@@ -1807,7 +1886,7 @@ export function createPage(photo,ref,H0){
         }
       }
       if(!archived&&b.done&&ink&&(flagged||emerging||detail>b.detail+.014))repairs++;
-      b.done=true;b.late=false;b.ink=ink;b.best=score;b.detail=detail;
+      b.done=true;b.late=false;b.ink=ink;b.best=score;b.detail=detail;b.probe=null;
       if(!first){copy(b,dx,dy);if(ink)upgraded=true;}
     }
     if(!archived&&previous&&conflicts.length){
@@ -1817,7 +1896,7 @@ export function createPage(photo,ref,H0){
       const group=repairGroup(seed,blocks,candidates,previous.values,current.values,raw.data,mask,composite);
       if(group){
         for(const {b,score,detail} of group){
-          b.done=true;b.best=score;b.detail=detail;b.issue='steady';
+          b.done=true;b.best=score;b.detail=detail;b.issue='steady';b.probe=null;
           copy(b,0,0);
         }
         upgraded=true;repairs++;
