@@ -709,7 +709,7 @@ function softWord(im,[x,y,w,h]){
     const r=[x+l,y+t,Math.floor(w*(col+1)/nx)-l,Math.floor(h*(row+1)/ny)-t];
     const q=quality(im,r);
     if(q.features>=26&&q.axes>=7&&q.score<.55&&q.detail<.53&&hasStroke(im.values,r)&&
-        !fineEdges(im,r,q,true))
+        !fineEdges(im,r,q,true)&&!finePencil(im,r,q))
       return [(r[0]+r[2]/2)/W,(r[1]+r[3]/2)/D];
   }
 }
@@ -1008,6 +1008,48 @@ function straightBands(s,[x,y,w,h],q,rgba){
   return rows(w,h,1,W)||rows(h,w,W,1);
 }
 
+// An extremely pale, defocused pencil loop can fall below the normal
+// 14-level edge threshold. On blank-looking bright paper look for a
+// connected sequence of darker centres flanked by paper on both sides.
+// A flat field, an isolated speck or a one-sided shadow cannot vote here.
+function paleTrace(s,[x,y,w,h]){
+  let run=0;
+  const sum=k=>s[k]+s[k-1]+s[k+1]+s[k-W]+s[k-W-1]+s[k-W+1]+s[k+W]+s[k+W-1]+s[k+W+1];
+  for(let j=y+7;j<y+h-7;j+=2){
+    let marked=0;
+    for(let i=x+7;i<x+w-7;i+=2){
+      const k=j*W+i;
+      if(s[k]>247)continue;
+      const dark=sum(k);
+      if(Math.max(Math.min(sum(k-6),sum(k+6)),Math.min(sum(k-6*W),sum(k+6*W)))-dark>68)marked++;
+    }
+    run=marked>=3?run+1:0;
+    if(run>=4)return true;
+  }
+  return false;
+}
+
+// Faint lines can have less contrast than the absolute 'sharp' threshold.
+// Measure the actual transition width at full pixel density. Apply only
+// to low-contrast marks on bright paper and require texture elsewhere.
+function finePencil(im,[x,y,w,h],q){
+  if(q.light<226||q.features<12)return false;
+  const s=im.values;
+  let steep=0,broad=0,n=0,dark=0;
+  for(let j=y+3;j<y+h-3;j++)for(let i=x+3;i<x+w-3;i++){
+    const k=j*W+i,dx=Math.abs(s[k+2]-s[k-2]),dy=Math.abs(s[k+2*W]-s[k-2*W]);
+    const d=dx>dy?1:W,delta=Math.max(dx,dy);
+    if(delta<12)continue;
+    const step=Math.max(Math.abs(s[k]-s[k-d]),Math.abs(s[k]-s[k+d]),
+      Math.abs(s[k-d]-s[k-2*d]),Math.abs(s[k+d]-s[k+2*d]));
+    n++;
+    if(delta>42)dark++;
+    if(step>=delta*.45)steep++;
+    if(step<delta*.35)broad++;
+  }
+  return n>=48&&dark<.18*n&&steep>=.72*n&&broad<.065*n;
+}
+
 // With soft grey pencil the absolute edge threshold in quality() can
 // discard a sharply resolved mark. Estimate edge width independently:
 // what share of each 4-pixel transition occurs in a single pixel?
@@ -1190,18 +1232,36 @@ function sampling(H,rx,ry,{x,y,w,h}){
 // without alpha-blending double images of the text.
 function illumination(im,data){
   const size=36,n=W/size,rows=Math.ceil(D/size),gain=new Float32Array(n*rows);
-  const hist=new Uint16Array(256);
+  // Estimate a single white point from bright, near-neutral paper. The
+  // median ignores thin coloured strokes. Never use an independent white
+  // point per block, which can wash out a highlighter or a coloured rule.
+  const hist=new Uint16Array(256),red=new Uint32Array(129),blue=new Uint32Array(129);
+  let valid=0,paper=0;
   for(let j=0;j<rows;j++)for(let i=0;i<n;i++){
     hist.fill(0);let samples=0;
     for(let y=j*size+1;y<Math.min(D,(j+1)*size);y+=3)
       for(let x=i*size+1;x<(i+1)*size;x+=3){
         const k=y*W+x;
-        if(data[4*k+3]){hist[im.values[k]]++;samples++;}
+        if(!data[4*k+3])continue;
+        hist[im.values[k]]++;samples++;valid++;
+        if(im.values[k]<165)continue;
+        const g=data[4*k+1];
+        const dr=Math.round(256*(data[4*k]-g)/g),db=Math.round(256*(data[4*k+2]-g)/g);
+        if(Math.abs(dr)>64||Math.abs(db)>64)continue;
+        red[64+dr]++;blue[64+db]++;paper++;
       }
     let level=255,left=samples*.17;
     while(level>0&&left>hist[level])left-=hist[level--];
     gain[i+n*j]=242/Math.max(130,level);
   }
+  function ratio(bins){
+    if(paper<Math.max(500,valid*.55))return 1;
+    let i=0,total=0;
+    while((total+=bins[i])<paper*.5)i++;
+    return 1+(i-64)/256;
+  }
+  const rGain=ratio(red),bGain=ratio(blue);
+  const kg=(rGain+2+bGain)*.25,kr=kg/rGain,kb=kg/bGain;
   return (start,len,y,dest,source,dx,dy,luma)=>{
     const offset=dx+dy*W;
     const row=clamp((y+dy)/size-.5,0,rows-1),lo=Math.floor(row),hi=Math.min(rows-1,lo+1),t=row-lo;
@@ -1209,7 +1269,9 @@ function illumination(im,data){
       const col=clamp((x+dx)/size-.5,0,n-1),l=Math.floor(col),r=Math.min(n-1,l+1),a=col-l;
       const scale=(gain[l+n*lo]*(1-a)+gain[r+n*lo]*a)*(1-t)+(gain[l+n*hi]*(1-a)+gain[r+n*hi]*a)*t;
       const i=4*(x+y*W),k=i+offset*4;
-      for(let c=0;c<3;c++)dest[i+c]=source[k+c]*scale;
+      dest[i]=source[k]*scale*kr;
+      dest[i+1]=source[k+1]*scale*kg;
+      dest[i+2]=source[k+2]*scale*kb;
       dest[i+3]=255;
       luma[i/4]=(dest[i]+2*dest[i+1]+dest[i+2])>>2;
     }
@@ -1450,13 +1512,16 @@ export function createPage(photo,ref,H0){
       if(!archived)b.density=density;
       const ruled=!b.ink&&(ruling(focus.values,b.rect,q)||
         straightBands(current.values,b.rect,focus===current?q:quality(current,b.rect),raw.data));
-      const ink=!ruled&&!q.flat&&q.features>=12&&hasStroke(focus.values,b.rect);
-      let fail;
+      const pale=!ruled&&q.features<12&&q.light>=249&&paleTrace(focus.values,b.rect);
+      const ink=pale||(!ruled&&!q.flat&&q.features>=12&&hasStroke(focus.values,b.rect));
+      let fail,pencil=false;
       if(warm<samples*.35&&obstructed(raw.data,b.rect))fail='covered';
       else if(((q.light<123||q.shaded)&&!(ink&&densePrint(focus,b.rect,q)))||
           (!whitePaper&&(q.glare||q.clipped>.9)))fail='light';
       else if(density<.71)fail='distance';
-      else if(ink&&(!q.focused||q.detail<.61||q.score<.70)&&!fineEdges(focus,b.rect,q))fail='focus';
+      else if(pale)fail='focus';
+      else if(ink&&(!q.focused||q.detail<.61||q.score<.70)&&!fineEdges(focus,b.rect,q)&&
+          !(pencil=finePencil(focus,b.rect,q)))fail='focus';
       else if(ink&&q.score<.98){
         const spot=softWord(focus,b.rect);
         if(spot){fail='focus';if(!archived)b.soft=spot;}
@@ -1483,7 +1548,7 @@ export function createPage(photo,ref,H0){
         if(!b.shaped&&(q.axes>=q.features*.08||q.focused)&&
            hasStroke(focus.values,b.rect,true)&&!(fail==='focus'&&crossingFold(focus,b.rect,q,raw.data)))b.shaped=true;
         if(!b.ink&&!b.done){b.run=0;b.earlyRun=0;b.ink=true;}
-        if(!fail){sharp++;if(!archived&&b.shaped)b.strong=true;}
+        if(!fail&&!pencil){sharp++;if(!archived&&b.shaped)b.strong=true;}
       }
       // The previous green paper stays in storage. Two registered sightings
       // of the same low-contrast word suspend completion until it is clear.
@@ -1505,7 +1570,7 @@ export function createPage(photo,ref,H0){
       const score=ink?q.detail+.11*Math.log2(Math.min(2,density)):.05;
       if(ink&&b.done&&b.ink&&!b.late&&q.detail<b.detail-.035)continue;
       const repeat=!!(ink&&!archived&&previous&&b.lastSharp===sequence);
-      candidates.push({b,ink,score,detail:q.detail,recheck,emerging,repeat});
+      candidates.push({b,pencil,ink,score,detail:q.detail,recheck,emerging,repeat});
     }
     // A bad frame cannot confirm even blank regions merely by being bright.
     // Prefer a coherent full exposure when it improves the whole document.
@@ -1541,10 +1606,10 @@ export function createPage(photo,ref,H0){
     // join. It could pin the other side to a different displacement and
     // make a subsequent good image impossible to insert.
     const conflicts=[];
-    for(const {b,ink,score,detail,recheck,emerging,repeat} of candidates){
+    for(const {b,pencil,ink,score,detail,recheck,emerging,repeat} of candidates){
       const {x,y,w,h}=b;
       if(ink&&!archived)b.lastSharp=sequence+1;
-      if(!sharp||(!ink&&!focusedPage)){
+      if(!sharp||((!ink||pencil)&&!focusedPage)){
         if(!archived){b.blank=0;b.issue='context';}
         b[run]=0;continue;
       }
