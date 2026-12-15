@@ -8,7 +8,7 @@
           (day&&value.round?.day!==day))throw Error('version');
       return value;
     }
-    async function request(msg){
+    async function request(msg,selectionIndex=-1){
       if(busy||!valid()||dialog)return;
       setBusy(true);
       const paid=msg.op==='roundStart';
@@ -27,7 +27,7 @@
         }
         if(!valid())return;
         setBusy(false);
-        render(data,stale,msg);
+        render(data,stale,{...msg,selectionIndex});
       }catch(e){failure(e,paid)}
       finally{if(valid())setBusy(false)}
     }
@@ -98,12 +98,12 @@
       const recommended=shortlist.filter(c=>c.verdict==='recommended');
       const other=cards.filter(c=>!shortlist.includes(c));
       const methods=new Map();
-      for(const c of cards)if(c.live||c.canRelease)methods.set(c.tactic||c.id,c);
+      for(const c of cards)if(c.live||(c.canRelease&&c.vote==='accept'&&c.verdict==='recommended'&&!c.score.blocked.length))methods.set(c.tactic||c.id,c);
       const menu=oxGroup(body,'choice');
       add(menu,'strong',shortlist.length?(shortlist.length===1?'Ein Vorschlag':shortlist.length+' Vorschläge')+' von Oskar':'Keine offenen Vorschläge','ox-heading');
       const vote=(idea,value,confirm)=>{
         if(!valid()||busy||dialog||confirm&&!win.confirm(confirm))return;
-        request({op:'roundVote',roundId:r.id,revision:lab.revision,idea,vote:value,...(r.day?{day:r.day}:{})});
+        request({op:'roundVote',roundId:r.id,revision:lab.revision,idea,vote:value,...(r.day?{day:r.day}:{})},cards.findIndex(c=>c.id===idea));
       };
       if(recommended.length>1)button(menu,'Alle '+recommended.length+' Empfehlungen übernehmen',()=>vote('top','accept',
         recommended.length+' Empfehlungen im Fundus speichern? Eine Freigabe für Remy erfolgt separat.'));
@@ -118,7 +118,7 @@
           c.score.blocked.length||c.verdict==='blocked'?'Gesperrt':c.verdict==='recommended'?'Empfohlen':'Noch prüfen';
         const meta=oxGroup(article,'row');
         add(meta,'strong',label,'ox-flag');
-        add(meta,'span',[c.source==='KI'?'KI-Idee':'Variation',c.field,c.view,'Fassung '+c.version].filter(Boolean).join(' · '));
+        add(meta,'span',[c.source==='KI'?'KI-Idee':c.source==='Überarbeitung'?'Überarbeitung':'Variation',c.field,c.view,'Fassung '+c.version].filter(Boolean).join(' · '));
         const title=add(article,'h3',c.title);
         add(article,'p',c.scene);
         if(c.transfer){
@@ -135,9 +135,10 @@
           if(c.version<3)voteAction(actions,c,'revise','Weiterentwickeln',c.version===2?'Letzte Überarbeitung mit erneuter Prüfung starten?':null,c.verdict!=='recommended');
           else add(actions,'small','Zwei Überarbeitungen durchgeführt.');
         }
-        if(c.vote!=='reject'&&!c.live)voteAction(actions,c,'reject',c.vote==='accept'?'Aus Fundus entfernen':'Verwerfen',
-          'Diese Idee verwerfen? Das setzt auch die Belege und eine mögliche Freigabe derselben Methode zurück. Der Verlauf bleibt erhalten.');
+        if(!c.vote&&!c.live)voteAction(actions,c,'reject','Verwerfen',
+          'Diese Idee verwerfen? Eine betroffene Freigabe kann dadurch entfallen. Der Verlauf bleibt erhalten.');
         if(!actions.children.length)actions.remove();
+        if(!c.vote&&c.verdict==='recommended'&&!c.score.blocked.length)add(article,'p','Übernehmen speichert die Idee im Fundus. Die Freigabe für Remy entscheidest du separat.','ox-sub');
         if(c.vote==='accept'&&!c.live&&!c.canRelease)add(article,'p','Im Fundus gespeichert. Für Remy fehlen noch Bestätigungen aus anderen Situationen oder Fächern.','ox-sub');
         const score=c.score;
         const proof=oxMore(article,'Prüfergebnis · '+(score.total??0)+' von 36 Punkten');
@@ -161,7 +162,7 @@
         links.set(c.id,b);
       }
       for(const c of shortlist)link(list,c);
-      const revised=msg.vote==='revise'?byId.get(msg.idea):null;
+      const revised=msg.vote==='revise'?(byId.get(msg.idea)||cards[msg.selectionIndex]):null;
       const first=revised||shortlist[0];
       if(!shortlist.length)layout.classList.add('ox-single');
       if(methods.size){
@@ -182,13 +183,13 @@
       }
       if(first)choose(first,msg.op==='roundVote');
       else{
-        const heading=add(article,'h3','Auswahl abgeschlossen');
+        const heading=add(article,'h3',other.some(c=>!c.vote)?'Keine weitere Empfehlung':'Auswahl abgeschlossen');
         add(article,'p','Du kannst die übrigen Entwürfe und deine Entscheidungen weiterhin ansehen.');
         if(msg.op==='roundVote')focusHere(heading);
       }
       const m=data.memory||{};
       const memory=oxMore(body,'Was Oskar gelernt hat · '+(m.active??0)+' Methoden für Remy aktiv');
-      add(memory,'p','Bisherige Entscheidungen · '+(m.accepted??0)+' übernommen · '+(m.refined??0)+' weiterentwickelt · '+(m.rejected??0)+' verworfen');
+      add(memory,'p','Gespeicherte Entscheidungen · '+(m.accepted??0)+' übernommen · '+(m.refined??0)+' weiterentwickelt · '+(m.rejected??0)+' verworfen');
       if(m.next){add(memory,'strong','Nächste Prüfung');add(memory,'p',m.next)}
       for(const lesson of m.lessons||[])add(memory,'p',lesson);
     }

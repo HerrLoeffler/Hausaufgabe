@@ -59,7 +59,7 @@ test('Choice is version bound; focus moves to the next open idea',async()=>{
  const x=mount(after);x.api.render(state());await x.click(/^Übernehmen$/);
  equal(x.sent,[{op:'roundVote',roundId:'r',revision:8,idea:'A',vote:'accept'}]);
  equal(x.doc.activeElement.textContent,'Aufgabe B');
- await x.click(/Aufgabe A/);equal(x.doc.activeElement.textContent,'Aufgabe A');ok(x.find(/Aus Fundus entfernen/));
+ await x.click(/Aufgabe A/);equal(x.doc.activeElement.textContent,'Aufgabe A');ok(!x.find(/Aus Fundus entfernen|Verwerfen/));
 });
 test('Another idea opens in place, titles stay plain text',async()=>{
  const d=state([card('A'),card('B',{title:'<img src=x>'})],['A']);const x=mount();x.api.render(d);
@@ -90,4 +90,13 @@ test('Status and history reads never start automatic checks or generation',async
  const d=state();delete d.round.lab;d.round.previous='old';const older=state();older.round.id='old';
  const x=mount(d,older);await x.api.load();ok(x.find(/^Kostenlos prüfen$/));await x.click(/Vorherige Runde/);
  equal(x.sent,[{op:'roundState'},{op:'roundState',roundId:'old'}]);
+});
+test('Review follows revised position even when the new card has a fresh id',async()=>{
+ const revised=state([card('new',{version:2,source:'Überarbeitung'}),card('B')],['B','new']);
+ const x=mount(revised);x.api.render(state());await x.click(/Weiterentwickeln/);
+ equal(x.doc.activeElement.textContent,'Aufgabe new');equal(x.sent[0].vote,'revise');
+});
+test('Previously rejected or blocked proposals never expose a release control',()=>{
+ const d=state([card('A',{vote:'accept',verdict:'review',canRelease:true})],[]);
+ const x=mount();x.api.render(d);ok(!x.find(/Für Remy freigeben/));
 });
