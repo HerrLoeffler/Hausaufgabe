@@ -657,7 +657,7 @@ function obstructed(data,[x,y,w,h]){
 // Correlate actual stroke shapes against the unmixed reference. The peak
 // position is independent of a constant brightness shift. Reject ambiguous
 // or off-window offsets instead of copying unregistered candidate pixels.
-function strokeOffset(a,b,{x,y,w,h}){
+function strokeOffset(a,b,{x,y,w,h},minMatch=.54){
   // Sparse writing can have too few features for a correlation peak.
   // Before rejecting it, verify direct agreement, including the margins.
   let same=true;
@@ -675,7 +675,7 @@ function strokeOffset(a,b,{x,y,w,h}){
   }
   const n=points.length,variance=sq-sum*sum/n;
   if(n<10||variance<n*60)return;
-  let max=.54,dx,dy;
+  let max=minMatch,dx,dy;
   for(let v=-6;v<=6;v++)for(let u=-6;u<=6;u++){
     let total=0,power=0,cross=0;
     const offset=u+W*v;
@@ -788,21 +788,25 @@ export function createPage(photo,ref,H0){
   const owner=new Uint32Array(N),mask=new Uint8Array(N);
   let frames=0,base,blocks,count=0,progress=0,improvements=0,reason='steady';
   let measured=0,registered=0,target=null,prior,moving=false,pendingText=0;
+  // One extra luminance plane, independent of the first frame and of the
+  // composited JPEG. Only a fully visible, sharp block can vote twice.
+  let previous,repairs=0,sequence=0;
   function chooseTarget(){
-    // Prioritise actual writing, then the remaining paper. Stay on
-    // the same area until the user has recorded it.
-    if(target&&!target.done&&target.ink)return;
-    target=blocks.find(b=>b.ink&&!b.done)||blocks.find(b=>!b.done);
+    const rank=b=>(b.seen?4:0)+(b.ink?1:0)+(b.strong?1:0);
+    if(target?.done)target=null;
+    for(const b of blocks)if(!b.done&&(!target||rank(b)>rank(target)))target=b;
+  }
+  function interrupt(){
+    previous=null;
+    for(const b of blocks||[]){b.run=0;b.blank=0;}
   }
   function merge(im,edges,shot,archived=false,trackOnly=false,now){
     const H=frames?locate(im,edges,archived):H0;
     if(!archived)measured++;
     const run=archived?'earlyRun':'run';
     if(!H){
-      if(blocks)for(const b of blocks){
-        b[run]=0;
-        if(!archived)b.suspect=false;
-      }
+      if(!archived)interrupt();
+      else for(const b of blocks||[])b.earlyRun=0;
       return;
     }
     if(!archived){
@@ -820,7 +824,7 @@ export function createPage(photo,ref,H0){
         prior={H,now};
       }
       if(moving){
-        for(const b of blocks||[]){b.run=0;b.suspect=false;}
+        interrupt();
         return H;
       }
     }
@@ -833,7 +837,8 @@ export function createPage(photo,ref,H0){
       // Never let a streak become handwriting, a cut line or a reference
       // for later alignment. An unconfirmed preview is not exportable.
       if(frames===1)out.data.set(raw.data);
-      for(const b of blocks||[]){b[run]=0;b.suspect=false;}
+      if(!archived)interrupt();
+      else for(const b of blocks||[])b.earlyRun=0;
       if(!archived){reason='steady';moving=true;}
       return H;
     }
@@ -850,38 +855,44 @@ export function createPage(photo,ref,H0){
     for(const b of blocks){
       const {x,y,w,h}=b;
       b[run]??=0;
-      if(!visible(raw.data,x,y,w,h)){b[run]=0;continue;}
+      const seen=visible(raw.data,x,y,w,h);
+      if(!archived){b.seen=!!seen;b.issue=seen?'steady':'outside';}
+      if(!seen){b[run]=0;if(!archived)b.blank=0;continue;}
       const q=quality(current,b.rect);
       const density=sampling(H,shot.width/im.width,shot.height/im.height,b);
+      if(!archived)b.density=density;
       const ink=!q.flat&&q.features>=12&&hasStroke(current.values,b.rect);
       let fail;
       if(warm<samples*.35&&obstructed(raw.data,b.rect))fail='covered';
       else if(q.light<123||q.shaded||(!whitePaper&&(q.glare||q.clipped>.9)))fail='light';
       else if(density<.71)fail='distance';
       else if(ink&&(!q.focused||q.detail<.61||q.score<.70))fail='focus';
-      else if(!ink&&b.ink)fail='align';
-      // A transient edge must not un-green stored paper or permanently
-      // raise the denominator. Require repeated writing evidence there.
+      // A crease or passing shadow in the first view can set b.ink.
+      // Permit a new paper observation only for *unfinished* regions.
+      // Do not infer paper from glare or overwrite confidently seen ink.
+      const recheck=!ink&&b.ink;
+      if(recheck&&!fail&&(b.done||archived||b.strong||q.clipped>.20||
+          hasStroke(current.values,b.rect)))fail='align';
+      if(!archived&&(!recheck||fail))b.blank=0;
       const evidence=ink&&fail!=='light'&&fail!=='covered'&&fail!=='distance';
-      if(!b.ink&&b.done&&evidence){
-        // Keep confirmed paper until actual focused, registered lettering
-        // can replace it. A moving crease crossing a seam is not new ink.
-        if(archived||fail||!b.suspect){
-          if(!archived)b.suspect=!fail;
-          continue;
-        }
-      }
-      if(!archived)b.suspect=false;
+      const emerging=ink&&b.done&&!b.ink;
+      // Preserve the evidence that a sharply focused stroke existed.
+      // One passing crease or unregistered frame cannot erase the page.
       if(evidence){
         if(!b.ink&&!b.done){b.run=0;b.earlyRun=0;b.ink=true;}
-        if(!fail)sharp++;
+        if(!fail){sharp++;if(!archived)b.strong=true;}
       }
-      if(fail){if(!b.done)problems[fail]++;b[run]=0;continue;}
+      if(fail){
+        if(!b.done)problems[fail]++;
+        if(!archived)b.issue=fail;
+        b[run]=0;continue;
+      }
+      if(emerging&&archived)continue;
       // Score real detail after warping. A close shot may win even on
       // already green text, but zoom alone may not rescue poor focus.
       const score=ink?q.detail+.11*Math.log2(Math.min(2,density)):.05;
       if(ink&&b.done&&b.ink&&q.detail<b.detail-.035)continue;
-      candidates.push({b,ink,score,detail:q.detail});
+      candidates.push({b,ink,score,detail:q.detail,recheck,emerging});
     }
     // A bad frame cannot confirm even blank regions merely by being bright.
     // Prefer a coherent full exposure when it improves the whole document.
@@ -889,8 +900,10 @@ export function createPage(photo,ref,H0){
     // registered image shows sharp writing, never on a lone bright edge.
     const focusedPage=sharp>0&&sharp*3>=sharp+problems.focus;
     const whole=candidates.length===blocks.length&&sharp>0&&
-      candidates.every(({b,score})=>!b.done||score>=b.best-.035)&&
-      candidates.some(({b,score,ink})=>ink&&score>b.best+.022);
+      candidates.every(({b,score,detail,recheck,emerging})=>!recheck&&
+        (!emerging||previous&&b.lastSharp===sequence)&&
+        (!b.done||score>=b.best-.02&&detail>=b.detail-.02))&&
+      candidates.some(({b,score,ink})=>ink&&score>b.best+.022)&&progress<N;
     let upgraded=false,write,stored;
     const copy=(b,dx,dy)=>{
       write??=illumination(current,raw.data);
@@ -900,9 +913,24 @@ export function createPage(photo,ref,H0){
     };
     if(first)copy({x:0,y:0,w:W,h:D},0,0);
     const promote=whole&&blocks.every(b=>b.done||b[run]>0);
-    for(const {b,ink,score,detail} of candidates){
+    for(const {b,ink,score,detail,recheck,emerging} of candidates){
       const {x,y,w,h}=b;
-      if(!sharp||(!ink&&!focusedPage)){b[run]=0;continue;}
+      const repeat=ink&&!archived&&previous&&b.lastSharp===sequence;
+      if(ink&&!archived)b.lastSharp=sequence+1;
+      if(!sharp||(!ink&&!focusedPage)){
+        if(!archived){b.blank=0;b.issue='context';}
+        b[run]=0;continue;
+      }
+      if(recheck){
+        // No contrast means no independent focus estimate. Three clean
+        // views with sharp text nearby can disprove a transient dark edge.
+        const nearby=candidates.some(c=>c.ink&&Math.abs(c.b.x-x)<W*.31&&Math.abs(c.b.y-y)<D*.24);
+        if(!nearby){b.blank=0;b.issue='context';continue;}
+        b.blank=(b.blank||0)+1;
+        if(b.blank<3){b.issue='paper';continue;}
+        b[run]=1;
+      }
+      if(emerging&&!repeat)continue;
       if(whole&&!promote){
         if(!b.done){b[run]++;problems.steady++;}
         continue;
@@ -919,19 +947,34 @@ export function createPage(photo,ref,H0){
         }
         if(!shift&&(!b.done||!b.ink))shift=matchSoftPrint(base.values,current.values,b);
         if(shift)[dx,dy]=shift;
-        else{if(!b.done)problems.align++;b[run]=0;continue;}
+        else{
+          // The first exposure may contain no usable lettering. Require
+          // a second independently registered view of this same location.
+          // Compare fresh strokes, never add the inter-frame displacement
+          // to the page pose. Never replace different confirmed writing.
+          const fresh=repeat&&(!b.done||emerging)&&
+            strokeOffset(previous.values,current.values,b,.82);
+          if(!fresh){
+            if(!b.done)problems.align++;
+            if(!archived)b.issue='align';
+            b[run]=0;continue;
+          }
+          b[run]=1;
+        }
         if(x+dx<0||x+w+dx>W)dx=0;
         if(y+dy<0||y+h+dy>D)dy=0;
         if(!visible(raw.data,x+dx,y+dy,w,h)){b[run]=0;continue;}
       }
       // Only consecutive qualifying observations permit a new green region.
       if(!b.done&&++b[run]<2){problems.steady++;continue;}
+      if(!archived&&b.done&&ink&&(emerging||detail>b.detail+.014))repairs++;
       b.done=true;b.ink=ink;b.best=score;b.detail=detail;
       if(!first){copy(b,dx,dy);if(ink)upgraded=true;}
     }
     if(promote&&upgraded){
       base=current;
     }
+    if(!archived){previous=current;sequence++;}
     if(upgraded)improvements++;
     count=0;
     let writing=0,saved=0;
@@ -957,6 +1000,8 @@ export function createPage(photo,ref,H0){
   return {merge,mask,owner,get measured(){return measured;},get registered(){return registered;},
     get improvements(){return improvements;},get frames(){return frames;},get count(){return count;},
     get progress(){return progress;},get reason(){return reason;},
+    get targetReason(){return target?.issue||reason;},get targetDensity(){return target?.density;},
+    get repairs(){return repairs;},
     get target(){return target&&[(target.x+target.w/2)/W,(target.y+target.h/2)/D];},
     get moving(){return moving;},get pendingText(){return pendingText;},
     get sources(){return new Set(owner).size;},release(){ctx.putImageData(out,0,0);}};
