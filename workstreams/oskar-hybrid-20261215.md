@@ -17,3 +17,14 @@ Umgesetzt sind lokale Vorlagenläufe, vier Formate, persönliche Versionsentsche
 29 lokale Kern-, Datenbank- und Brückentests sowie sechs Montageprüfungen erfolgreich. Aufruf der registrierten Funktion aus der privaten Prüffassung mit synthetischem Datenbank- und Modelltransport. Zuvor real veröffentlichtes Studio zeigt 108 Modelle, Oskar-Adminzugriff am besichtigten Konto unbestätigt. Login des lokalen Codex erkannt, Modellantwort nicht bestätigt. Lokales Öffnen des Webserver-Ports durch diese Arbeitsumgebung blockiert. Standalone-Bedienablauf im simulierten DOM geprüft. Keine Aussage zu echter Geräteansicht, API-Erfolg, Staging-Deployment des Hybridlabors oder Dauerbetrieb. Keine Änderung von Produktion, Zugriffsrollen oder vorherigen Budgets.
 
 Nächster Schritt im bestehenden Betreiberweg ist der erneute Abgleich der laufenden Versionen mit dem privaten Hybrid-Kandidaten für die selektive Staging-Montage. Kein zweiter Releaseauftrag. Anschließend Abnahme am berechtigten Konto mit zwei Geräten und getrennten tatsächlichen API-, Editor- und Mac-Belegen.
+
+
+## API-Pilot und Methodenprüfung
+
+15.12.2026 · GC-AI-ROUTING-02 und GC-EXTENDED-QUESTION-TYPES-01 · OSKAR-0b9f576c. Ausführender Fachchat API-Einsatz. Eigener privater Worktree feature/oskar-credit-0b9f576c ab ba268c2. Dieser datensparsame Nachtrag basiert auf #478, ohne Änderung an dessen Zweig. Zustand branch_only. Die API-Strategie aus 51fd72f2 wird am Hybridlabor erprobt. Kein separater Releaseauftrag.
+
+* de2162a, b631c0a. Einmaliger gemeinsamer Kostenrahmen für den privaten Hybrid-Piloten, Rollenübersicht und Sperre bei unbestätigten Antworten. Vorherige Vormerkungen bleiben unberührt. Keine Aussage über die Zuordnung eines Cloud-Schlüssels zu einem bestimmten Konto. Drei zusätzliche Risikofragen prüfen ausschließlich die sichtbare Laboraufgabe. Die fachliche Entscheidung bleibt beim Menschen.
+* af233d8, 0a05a46. Fünf Aufgabenfamilien und drei Folgeaufträge je Familie, manuelle Suche nach weiteren Mechaniken und Sperre gegen Wiederholung. Konzepte bleiben getrennt von erprobbaren Entwürfen. Kein automatischer Aufstieg in den allgemeinen Aufgabenpool. 37 lokale Tests plus 6 Montageprüfungen. Die registrierte Funktion wird mit simuliertem Transport geprüft.
+* Zwei einzelne synthetische Playground-Abfragen zur Preisgabe einer Lösung. Keine Wiederholung, keine Testpersonen, keine Aussage zur Güte aller Aufgaben und kein Nachweis einer integrierten Staging-Abrechnung. Weder Konto- noch Dienstkonfiguration verändert.
+
+Offen bleiben gesonderte Gegenproben, Prüfung der zusammengebauten API-Wege und Übergabe der Testfassung vor dem bestehenden Staging-Abgleich.
