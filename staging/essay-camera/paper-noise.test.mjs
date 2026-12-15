@@ -77,6 +77,23 @@ test('a sharp title cannot turn faint, blurred writing into blank paper',t=>{
   assert.ok(progress.at(-1)<.95,'blurred pencil strokes must still require focus');
 });
 
+test('a single noisy exposure cannot lock out clean views after ten seconds',t=>{
+  const first=exposure(4,16,6,12);
+  const page=createPage(createCanvas(1,1),first[0],first[1].H);
+  assert.ok(page.merge(...first,false,false,100));
+  const history=[];
+  let ms=2000;
+  for(const shadow of [0,4,8,2,6,3]){
+    const sharp=exposure(history.length,0,6,shadow);
+    assert.ok(page.merge(...sharp,false,false,ms+=3000));
+    history.push(page.progress);
+  }
+  t.diagnostic(JSON.stringify({history,registered:page.registered,reason:page.targetReason}));
+  assert.ok(history.every((p,i)=>!i||p>=history[i-1]),'lost confirmed areas');
+  assert.equal(page.progress,N,'noise on blank paper still vetoes later sharp images');
+  assert.ok(page.complete);
+});
+
 for(const edge of [0,6]){
   test('a noisy frame cannot permanently erase confirmed blank paper, edge bow '+edge+' px',t=>{
     const progress=sequence(edge,[[1,0,0],[2,0,4],[3,0,8],[4,10,12],[5,0,14],[6,0,16]]);

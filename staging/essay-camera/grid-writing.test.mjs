@@ -26,12 +26,55 @@ function exposure(grid,blur,shift=0,letters=true){
     g.stroke();
     g.fillStyle='#6d6d6d';g.font='italic 22px Arial';g.fillText('Ein Schif.  3,5',237,808);
   }
+  return read(shot);
+}
+function read(shot){
   const p=createCanvas(384,512).getContext('2d');
   p.drawImage(shot,0,0,384,512);
   const im=gray(p.getImageData(0,0,384,512)),ed=borders(im);
   assert.ok(ed.H);
   return [im,ed,shot];
 }
+
+// Changing the viewing angle changes how the thin grid falls onto the
+// sensor. The strokes remain in the same physical positions on the page.
+function tilted(letters){
+  const shot=createCanvas(1536,2048),g=shot.getContext('2d');
+  g.fillStyle='#35312c';g.fillRect(0,0,1536,2048);
+  g.translate(768,1024);g.rotate(3*Math.PI/180);g.scale(.96,.96);
+  g.drawImage(exposure(true,0,0,letters)[2],-768,-1024);
+  return read(shot);
+}
+
+test('a late straight view reacquires the writing on a tilted squared sheet',t=>{
+  const first=tilted(true);
+  const page=createPage(createCanvas(1,1),first[0],first[1].H);
+  for(const ms of [100,350])assert.ok(page.merge(...first,false,false,ms));
+  const start=page.progress,registered=page.registered,history=[];
+  assert.ok(start>0,'an initial pass should save some writing');
+  let ms=10000;
+  for(const dx of [4,0,-4,8,-8,0]){
+    page.merge(...exposure(true,0,dx),false,false,ms+=2000);
+    history.push(page.progress);
+  }
+  t.diagnostic(JSON.stringify({start,history,registered:page.registered-registered}));
+  assert.ok(page.registered>registered,'all subsequent clean views were lost');
+  assert.ok(history.every(p=>p>=start),'saved writing was discarded');
+  assert.ok(page.complete,'a tilted first view permanently blocked the clean return');
+});
+
+test('an empty sheet with the same grid cannot complete or overwrite saved writing',()=>{
+  const first=tilted(true),blank=tilted(false);
+  const page=createPage(createCanvas(1,1),first[0],first[1].H);
+  for(const ms of [100,350])assert.ok(page.merge(...first,false,false,ms));
+  const saved=page.owner.slice(),before=page.progress,complete=page.complete;
+  assert.ok(before>0);
+  for(const ms of [12000,14000,16000])page.merge(...blank,false,false,ms);
+  assert.equal(page.progress,before);
+  assert.equal(page.complete,complete);
+  assert.deepEqual(page.owner,saved,'the empty grid supplied pixels');
+});
+
 for(const grid of [true,false]){
   const type=grid?'squared':'ruled';
   test(type+' paper alone cannot prove focus',()=>{

@@ -88,6 +88,43 @@ for(const mode of ['continuous','blocked','automatic'])test('camera focus: '+mod
   abort.abort();assert.equal(await result,null);
 });
 
+test('a paused camera resumes even when the first play retry is rejected',async t=>{
+  const {dom,stops}=setup(),abort=new AbortController(),win=dom.window;
+  t.after(()=>{abort.abort();win.close();});
+  const video=win.HTMLVideoElement.prototype;
+  let now=1000,plays=0,paused=false,frames=0;
+  t.mock.method(performance,'now',()=>now);
+  t.mock.timers.enable({apis:['setTimeout']});
+  Object.defineProperty(video,'paused',{get:()=>paused});
+  video.play=async()=>{
+    if(++plays===2)throw new win.DOMException('temporary interruption','AbortError');
+    paused=false;
+  };
+  video.requestVideoFrameCallback=fn=>setTimeout(()=>{
+    if(!paused)fn(now,{mediaTime:0,presentedFrames:++frames});
+  },25);
+  const result=scanPage({number:1,signal:abort.signal,practice:true});
+  const advance=async ms=>{
+    for(let i=0;i<ms;i+=50){
+      now+=50;t.mock.timers.tick(50);
+      await Promise.resolve();await Promise.resolve();
+    }
+  };
+  await advance(500);
+  assert.ok(frames>2);assert.equal(plays,1);
+  paused=true;
+  const before=frames;
+  await advance(6000);
+  assert.equal(plays,3,'retry a transient rejection without reopening the camera');
+  assert.ok(frames>before);
+  assert.match(document.querySelector('[data-scan-stats]').textContent,/LIVE/);
+  assert.equal(stops(),0);
+  abort.abort();assert.equal(await result,null);assert.equal(stops(),1);
+  const end=frames;
+  await advance(1500);
+  assert.equal(frames,end);assert.equal(plays,3);
+});
+
 test('a changing image restarts stalled callbacks with a frozen clock, a still does not count again', async t=>{
   const {dom}=setup(),abort=new AbortController(),win=dom.window;
   t.after(()=>{abort.abort();win.close();});

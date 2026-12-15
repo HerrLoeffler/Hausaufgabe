@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {gray,quality} from './build-green/scan/page-mosaic.mjs';
 import {mountScan} from './build-green/scan/scan-ui.mjs';
-import {guideScan} from './build-green/scan/essay-camera.mjs?v=20261215-6';
+import {guideScan} from './build-green/scan/essay-camera.mjs?v=20261215-7';
 
 test('a cropped sheet does not trigger contradictory distance advice at 99%',()=>{
  const m={progress:15540,target:[.93,.77],reason:'focus',targetReason:'paper'};
@@ -279,7 +279,7 @@ test('late strokes improve incomplete preview after resume without losing the fi
   await f.click('Ich kann alles lesen');
   assert.ok(f.btn('Speichern und lesen lassen'));
   assert.deepEqual(f.calls,['list']);
-  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 6'));
+  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 7'));
   assert.ok(f.btn('Weiter scannen'));
   const count=document.querySelector('progress').value;
   assert.ok(count>0&&count<15645);
@@ -310,6 +310,61 @@ test('a late focused exposure still changes the page after twelve seconds with a
   t.diagnostic('12 s synthetic loop: '+start+' → '+measured()+' analysed, '+initial+' → '+coverage()+' saved cells');
   assert.equal(f.stops(),0);assert.deepEqual(f.calls,['list']);
   await f.click('Fertig');await f.click('Speichern und lesen lassen');await f.ready();
+  const jpeg=await loadImage(f.img()),g=createCanvas(jpeg.width,jpeg.height).getContext('2d');
+  g.drawImage(jpeg,0,0);
+  for(const y of [180,1220])assert.ok(quality(gray(g.getImageData(370,y,375,290)),[0,0,375,290]).focused);
+});
+
+// Feed the real student dialog one camera exposure at a time. Only the
+// presentation clock is virtual. Each image still goes through the full
+// rendering, registration, focus and JPEG paths.
+for(const dropout of [false,true])test(dropout?
+  'one dropped tracking frame between sharp views cannot starve the scan':
+  'after a minute a brief recurring focus window still reaches the saved JPEG',async t=>{
+  const f=setup('split');t.after(f.close);
+  let now=1000,receive,index=0;
+  t.mock.method(performance,'now',()=>now);
+  const video=window.HTMLVideoElement.prototype;
+  video.requestVideoFrameCallback=fn=>{receive=fn;return 1;};
+  video.cancelVideoFrameCallback=()=>{receive=null;};
+  const step=ms=>{
+    now=ms;
+    const fn=receive;receive=null;
+    assert.ok(fn,'camera loop stopped');
+    fn(now,{mediaTime:0,presentedFrames:++index});
+  };
+  await f.click('Aufsatz live scannen');
+  await wait(()=>receive);
+  const coverage=()=>document.querySelector('progress').value;
+  for(let i=0;i<4;i++)step(1000+i*200);
+  const initial=coverage();
+  assert.ok(initial>0&&initial<15645);
+  if(!dropout){
+    for(let ms=2000;ms<65000;ms+=500)step(ms);
+    assert.equal(coverage(),initial,'elapsed time cannot certify a blurry region');
+    assert.equal(f.btn('Fertig'),undefined);
+  }
+  for(let i=0;i<12&&!f.btn('Fertig');i++){
+    const at=(dropout?2000:65000)+i*200;
+    if(dropout){
+      f.expose('top');step(at);
+      if(f.btn('Fertig'))break;
+      const saved=coverage();
+      f.move(3000);step(at+40);
+      assert.equal(coverage(),saved,'a lost frame must not change stored area');
+    }else{
+      f.expose('bottom');step(at);
+      f.expose('top');
+      for(const dt of [40,80,120])step(at+dt);
+    }
+  }
+  t.diagnostic('virtual ms '+now+', presented '+index+', stored '+initial+' → '+coverage());
+  assert.equal(coverage(),15645);
+  assert.ok(f.btn('Fertig'));
+  assert.equal(f.opens(),1);assert.equal(f.stops(),0);assert.deepEqual(f.calls,['list']);
+  await f.click('Fertig');
+  assert.equal(f.stops(),1);assert.deepEqual(f.calls,['list']);
+  await f.click('Speichern und lesen lassen');await f.ready();
   const jpeg=await loadImage(f.img()),g=createCanvas(jpeg.width,jpeg.height).getContext('2d');
   g.drawImage(jpeg,0,0);
   for(const y of [180,1220])assert.ok(quality(gray(g.getImageData(370,y,375,290)),[0,0,375,290]).focused);
