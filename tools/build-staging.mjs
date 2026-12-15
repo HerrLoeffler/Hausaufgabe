@@ -76,6 +76,10 @@ for (const name of await homepageFiles(path.join(root, 'homepage'))) {
 const originalIndex = await fs.readFile(path.join(output, 'index.html'), 'utf8');
 await fs.writeFile(path.join(output, 'workspace.html'), originalIndex);
 files.push('workspace.html');
+if (environment.name === 'staging' && environment.projectId === 'gradecrew-staging-2026') {
+  const {default: oskar} = await import('./oskar/workspace-build.cjs');
+  oskar.attachToStaging(output, files);
+}
 const appVersion = originalIndex.match(/name="app-version" content="([^"]+)"/)[1];
 const homepage = await fs.readFile(path.join(output, 'homepage/index.html'), 'utf8');
 await fs.writeFile(path.join(output, 'index.html'), homepage.replace('</head>', `<meta name="app-version" content="${appVersion}"></head>`));
