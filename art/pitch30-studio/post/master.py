@@ -278,12 +278,20 @@ def main():
     parser.add_argument("--preset",default='fast',choices=('veryfast','faster','fast','medium'))
     parser.add_argument("--threads",type=int,default=10)
     parser.add_argument("--replace",action='store_true')
-    parser.add_argument("--verify-only",action='store_true')
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument("--verify-only",action='store_true')
+    actions.add_argument("--remix",action='store_true',help='First argument is a folder with encoded MP4s. Supply a new audio file and new output folder.')
     parser.add_argument("--shots",type=float,nargs=7,default=SHOTS,help='Time in seconds for the seven scene stills')
     cfg=parser.parse_args()
     require(all(0 <= round(t*FPS) < 900 for t in cfg.shots), "Shot times must be within 900 frames")
     cfg.output.mkdir(exist_ok=True,parents=True)
-    if not cfg.verify_only:
+    if cfg.remix:
+        from remix import remix
+        for name in (MASTER, WEB):
+            require(not (cfg.output/name).exists(), "Use a fresh output directory for --remix")
+        for name in (MASTER, WEB):
+            remix(cfg.frames/name, cfg.audio, cfg.output/name, bitrate=256000 if name==MASTER else 160000)
+    elif not cfg.verify_only:
         encode(cfg)
     verify_pair(cfg.output,shots=cfg.shots)
 
