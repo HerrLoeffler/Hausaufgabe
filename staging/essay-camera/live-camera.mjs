@@ -100,6 +100,17 @@ function cacheDetails(source,im,cache,now){
   cache.push({shot,im,now});
 }
 
+// Focus is a device capability. Do not constantly reset a moving lens, or
+// make starting video depend on an optional constraint being accepted.
+async function continuousFocus(track){
+  try{
+    const modes=track.getCapabilities?.().focusMode;
+    if(!modes?.includes('continuous')||track.getSettings?.().focusMode==='continuous')return;
+    const defaults=track.getConstraints?.()||{};
+    await track.applyConstraints({...defaults,advanced:[...(defaults.advanced||[]),{focusMode:'continuous'}]});
+  }catch{/* Leave the device's own automatic focus in charge. */}
+}
+
 function direction(mask){
   const areas=Array(9).fill(0);
   for(let i=0;i<N;i++)if(!mask[i])areas[Math.floor(i/(NX*NY/3))*3+Math.floor(i%NX*3/NX)]++;
@@ -146,7 +157,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     top.append(title,count);dialog.append(top,frame,bar,live,guide,actions,note);
     const ctx=probe.getContext('2d',{willReadFrequently:true});
     let stream,timer,done=false,anchor,track,watch,serial=0,mosaic;
-    let scheduleGeneration=0,frameSequence=0;
+    let scheduleGeneration=0;
     function control(label,run,primary=false){
       const btn=element('button',label);btn.type='button';
       btn.style.cssText='min-height:46px;padding:10px 13px;border:0;border-radius:13px;font:650 16px system-ui;color:#10273a;background:'+(primary?'#65ecd0;flex:1 0 95%':'#eef5fc');
@@ -249,10 +260,12 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         if(token!==serial){media.getTracks().forEach(t=>t.stop());return;}
         stream=media;track=media.getVideoTracks()[0];track.onended=()=>fail({name:'NotReadableError'});
         video.srcObject=media;
+        void continuousFocus(track);
         let playError;
         try{await video.play();}catch(error){playError=error;}
         if(token!==serial)return;
-        let last='',lastClock=NaN,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0,analysisErrors=0;
+        let lastClock=NaN,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0,analysisErrors=0;
+        let previousProbe,stallSince=0,changesAt=0,waiting=false;
         const restart=control('Neu starten',()=>start());
         let canFinish=false;
 
@@ -261,11 +274,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         // At most one callback generation may advance the pipeline. Safari
         // may repeat mediaTime for a live MediaStream, while presentedFrames
         // continues to identify genuinely new camera frames.
-        function clockTick(){
-          const clock=video.currentTime;
-          if(clock===lastClock){schedule();return;}
-          lastClock=clock;tick('clock:'+clock);
-        }
+        function clockTick(){tick(false);}
         function schedule(){
           if(token!==serial)return;
           const generation=++scheduleGeneration;
@@ -274,19 +283,14 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               callback=video.requestVideoFrameCallback(()=>{
                 if(token!==serial||generation!==scheduleGeneration)return;
                 callback=null;clearTimeout(timer);
-                if(Number.isFinite(video.currentTime))lastClock=video.currentTime;
-                // Every rVFC invocation represents a newly presented frame.
-                // A local sequence remains safe even when WebKit reports 0
-                // for both mediaTime and presentedFrames on a live stream.
-                const stamp='frame:'+ ++frameSequence;
-                tick(stamp);
+                tick(true);
               });
               timer=setTimeout(()=>{
                 if(token!==serial||generation!==scheduleGeneration)return;
                 const pending=callback;callback=null;
                 if(pending!=null)video.cancelVideoFrameCallback?.(pending);
                 clockTick();
-              },500);
+              },stallSince?130:280);
               return;
             }catch{}
           }
@@ -294,13 +298,18 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
             if(token===serial&&generation===scheduleGeneration)clockTick();
           },70);
         }
-        function tick(stamp){
+        function tick(presented){
           if(token!==serial)return;
           try{
-            const w=video.videoWidth,h=video.videoHeight;
-            if(w&&h&&video.readyState>=2&&stamp!==last){
-              last=stamp;clearTimeout(watch);
-              const scale=512/Math.max(w,h),now=performance.now();
+            const w=video.videoWidth,h=video.videoHeight,now=performance.now();
+            if(lastPaint&&now-lastPaint>650&&!waiting){
+              shown.clearRect(0,0,overlay.width,overlay.height);
+              waiting=true;live.textContent='Warte auf Kamerabild …';
+              hint.textContent='Die Kamera pausiert. Dein Scan bleibt erhalten.';
+              if(video.paused)video.play().catch(()=>{});
+            }
+            if(w&&h&&video.readyState>=2){
+              const scale=512/Math.max(w,h);
               const width=Math.round(w*scale),height=Math.round(h*scale);
               if(!overlay.width||sourceWidth!==w||sourceHeight!==h){
                 if(!resume||sourceWidth!==w||sourceHeight!==h)clear();
@@ -311,19 +320,34 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 shot.width=Math.round(w*f);shot.height=Math.round(h*f);
                 actions.replaceChildren(...(mosaic?[restart,exit]:[exit]));
               }
-              // Sample once. A live video behind a delayed transparent mask
-              // would slide out of register even with a perfect homography.
+              // Keep the native video visible. A single uncoloured exposure
+              // supplies both the pose and the pixels being accepted.
               source.drawImage(video,0,0,shot.width,shot.height);
               ctx.drawImage(shot,0,0,width,height);
               const pixels=ctx.getImageData(0,0,width,height),im=gray(pixels);
+              // Some MediaStreams stop reporting both timestamps and rVFC.
+              // Only admit a fallback sample on evidence of a new exposure.
+              if(!presented&&previousProbe&&video.currentTime===lastClock&&previousProbe.length===im.values.length){
+                stallSince ||= now;
+                let changed=0;
+                for(let i=0;i<im.values.length;i+=13)
+                  if(Math.abs(im.values[i]-previousProbe[i])>2&&++changed>=8)break;
+                if(changed<8){schedule();return;}
+              }
+              if(presented)stallSince=0;
+              previousProbe=im.values;lastClock=video.currentTime;
+              clearTimeout(watch);waiting=false;
               examined++;
               const edges=borders(im);
               let pose;
               let text='Zeig alle vier Ecken des Blatts.';
               if(!anchor&&!edges.H){
                 cacheDetails(shot,im,details,now);
-                count.textContent='Blatt gesucht';
-                note.textContent='Lege das Blatt flach auf einen dunklen Tisch.';
+                count.textContent=edges.candidate?'Rand gefunden':'Blatt gesucht';
+                text=edges.candidate?'Halte kurz still, bis die Schrift scharf ist.':
+                  !edges.lines.length?'Mach mehr Licht. Zeig das ganze Blatt.':
+                  edges.lines.some(Boolean)?'Geh etwas zurück. Zeig alle vier Ecken.':'Zeig das ganze Blatt auf einem dunklen Tisch.';
+                note.textContent=edges.candidate?'Ist es noch unscharf? Geh ein Stück zurück.':'Lege das Blatt flach hin.';
               }
               // Autofocus can start on a completely blurred overview.
               // Only replace an unconfirmed reference. Keep every accepted
@@ -347,16 +371,18 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               if(anchor){
                 // Keep following the sheet between full-resolution fusions.
                 const trackingOnly=mosaic.frames>=2&&now-lastSample<135;
+                const before=mosaic.improvements,covered=mosaic.count;
                 const H=mosaic.merge(im,edges,shot,false,trackingOnly);
                 pose=H;
-                if(H&&!trackingOnly)lastSample=now;
+                if(H&&!trackingOnly)lastSample=performance.now();
                 if(H&&details.length&&mosaic.frames>=2){
                   const saved=details.shift();
                   mosaic.merge(saved.im,borders(saved.im),saved.shot,true);
                   saved.shot.width=0;
                 }
                 used=mosaic.sources;
-                paint(pixels,mini,mosaic.mask,H,edges);
+                if(covered<mosaic.count||before<mosaic.improvements)changesAt=now;
+                paint(pixels,mini,mosaic.mask,H,edges,true);
                 tiny.putImageData(mini,0,0);map.hidden=false;
                 bar.value=mosaic.count;
                 count.textContent=Math.floor(100*mosaic.count/N)+' % gescannt';
@@ -372,25 +398,25 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                   text=mosaic.count===N?'Alles grün. Tippe auf „Fertig“.':
                     mosaic.frames<=2?'Blatt gefunden. Kurz stillhalten.':
                     mosaic.count?'Zeig die Stelle '+direction(mosaic.mask)+' näher.':'Halte ruhig. Achte auf gutes Licht.';
-                  note.textContent=mosaic.count===N?'Ich scanne weiter, bis du fertig bist.':'Orange fehlt noch. Grün ist gespeichert.';
+                  if(!mosaic.count&&mosaic.frames>=3)text='Geh etwas zurück und halte kurz still.';
+                  note.textContent=changesAt&&now-changesAt<700?'Neue Details gespeichert.':
+                    mosaic.count===N?'Ich scanne weiter, bis du fertig bist.':'Orange fehlt noch. Grün ist gespeichert.';
                 }
               }
-              shown.putImageData(pixels,0,0);
-              outline(shown,pose||edges.H,!!pose&&mosaic.count===N);
+              if(pose)shown.putImageData(pixels,0,0);
+              else shown.clearRect(0,0,width,height);
+              outline(shown,pose||edges.H||edges.candidate,!!pose&&mosaic.count===N);
               analysisErrors=0;delete live.dataset.scanError;
-              lastPaint=now;
-              if(now-lastStats>=220){
+              lastPaint=performance.now();
+              if(now-lastStats>=220||live.textContent.startsWith('Warte')){
                 live.textContent='LIVE · '+examined+' geprüft · '+(mosaic?.registered||0)+' zugeordnet · '+(mosaic?.improvements||0)+' verbessert';
                 lastStats=now;
               }
               if(hint.textContent!==text)hint.textContent=text;
             }
-            if(lastPaint&&performance.now()-lastPaint>650){
-              shown.clearRect(0,0,overlay.width,overlay.height);
-              lastPaint=0;live.textContent='Warte auf Kamerabild …';
-            }
             schedule();
           }catch(error){
+            shown.clearRect(0,0,overlay.width,overlay.height);
             analysisErrors++;
             const name=String(error?.name||'Bildfehler');
             live.dataset.scanError=name;
