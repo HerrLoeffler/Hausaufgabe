@@ -6670,6 +6670,22 @@
       "unchanged_files": 903,
       "device_test": "physical_ios_retest_pending",
       "evidence": "staging/essay-camera/HANDOFF.md · Scan 10. 227/227 local tests. In 48 synthetic soft word cases 18 to 0 early completions on three repeated overviews. 32 further cases complete after two refocused views, 29 after two close views. 21/33 raster pages complete on extended sweep. Student entry and public module chain plus three deployed SHA256 hashes verified. No OCR or submission. Physical iOS retest pending."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX",
+      "verified_commit": "cc0c528d7285b67f52d39d93877c85e8633ae048",
+      "version": "6b538bd7e3ec8f25",
+      "release": "1797376849886000",
+      "previous_version": "05d2347ae60c7883",
+      "verified_files": 911,
+      "unchanged_files": 908,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Scan 11. 243/243 local tests. 24/24 simulated fixed lettering zoom sequences complete, previously 12/24. 62/63 sparse crops matched. 0/29 premature completions with persistent soft lines. Extended raster sweep 22/33 complete. Student entry, public imports, three hashes and unrelated files checked. No OCR or submission. Physical iOS retest pending."
     }
   ],
   "blockers": [
