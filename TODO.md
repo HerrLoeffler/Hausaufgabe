@@ -957,3 +957,5 @@ Production: f048ed1a, Hosting-only. Logo, Headline und Original-Crew bleiben bei
 - [ ] GC-AI-ROUTING-02 · OSKAR-0b9f576c · [API-Pilot und Methodenprüfung](workstreams/oskar-hybrid-20261215.md#gemeinsame-laborprüfung) mit identifiziertem Abrechnungsprojekt, Bildwechsel und Remy-Regeln lokal geprüft. Eine gemeinsame Staging-Montage, echter Beleg des neuen Dienstes, Geräte- und Fachabnahme offen.
 
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · GC-AI-ROUTING-02 · OSKAR-0b9f576c · [Acht Testify-Rollen](workstreams/oskar-hybrid-20261215.md#acht-gespeicherte-testify-rollen) im privaten Labor verdrahtet, Stand branch_only. Offene Reservierungen und Grenzen im gemeinsamen Kostenbuch vor echter Teamrunde abgleichen. Keine zusätzliche Produktions- oder Kostenfreigabe.
+
+- [x] GC-EXTENDED-QUESTION-TYPES-01 · GC-AI-ROUTING-02 · OSKAR-0b9f576c · [2 USD je kompletter Teamrunde](workstreams/oskar-hybrid-20261215.md#zwei-usd-pro-teamrunde) umgesetzt und lokal geprüft, branch_only. Die bestehende Freigabe zur Teamgrenze bleibt erhalten. Betreiberübernahme und Live-Nachweis weiter offen.
