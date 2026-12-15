@@ -6510,6 +6510,22 @@
       "unchanged_files": 858,
       "device_test": "physical_ios_retest_pending",
       "evidence": "staging/essay-camera/HANDOFF.md · Native preview, focus, camera fallback, paper contour. 81 local tests. Both HTTP hashes verified. No new OCR or submission."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX",
+      "verified_commit": "75cb983e5e36241d6f8b5b9d6b1d84488544fae6",
+      "version": "3cc2674abd4fe19e",
+      "release": "1797334331926000",
+      "previous_version": "60f3d339875f9d5a",
+      "verified_files": 867,
+      "unchanged_files": 865,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Synchronized exposure overlay and optical confirmation. 91 local tests, two public SHA-256 verified. Existing student session connected. No OCR call or submission."
     }
   ],
   "blockers": [
