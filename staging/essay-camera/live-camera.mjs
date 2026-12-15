@@ -125,7 +125,7 @@ function guideScan(mosaic){
   switch(mosaic.reason){
     case 'distance':return mosaic.count?'Geh '+direction(mosaic.mask)+' näher ran.':'Geh etwas näher an die Schrift.';
     case 'light':return 'Mach mehr Licht. Vermeide Spiegelungen.';
-    case 'focus':return 'Halte still, bis die Schrift scharf ist.';
+    case 'focus':return mosaic.progress?'Zeig die Schrift '+direction(mosaic.mask)+' näher. Halte kurz still.':'Halte kurz still, bis die Schrift scharf ist.';
     case 'align':return 'Halte die Kamera gerade über das Blatt.';
     case 'steady':return 'Halte die Kamera kurz still.';
     default:return mosaic.count?'Zeig die Stelle '+direction(mosaic.mask)+'.':'Blatt gefunden. Kurz stillhalten.';
@@ -230,7 +230,8 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     }
     function review(complete){
       stop(true);count.textContent='Vorschau';
-      live.textContent=examined+' geprüft · '+mosaic.registered+' zugeordnet · '+used+' im Ergebnis';map.hidden=true;bar.style.display='none';frame.replaceChildren(photo);frame.style.overflow='auto';
+      live.textContent=examined+' geprüft · '+mosaic.registered+' zugeordnet · '+used+' im Ergebnis';
+      map.hidden=true;bar.style.display='none';frame.replaceChildren(photo);frame.style.overflow='auto';
       const duplicate=previous.some(s=>similar(s,anchor.signature));
       const zoom=control('Größer',()=>{
         const large=zoom.textContent==='Größer';
@@ -293,7 +294,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         const restart=control('Neu starten',()=>start());
         let canFinish=false;
 
-        const finishScan=control('Fertig',()=>review(mosaic.count===N));
+        const finishScan=control('Fertig',()=>review(mosaic.progress===N));
         finishScan.style.background='#65ecd0';
         // At most one callback generation may advance the pipeline. Safari
         // may repeat mediaTime for a live MediaStream, while presentedFrames
@@ -409,10 +410,10 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 used=mosaic.sources;
                 if(covered<mosaic.count||before<mosaic.improvements)changesAt=now;
                 paint(pixels,mini,mosaic.mask,H,edges,true);
-                tiny.putImageData(mini,0,0);map.hidden=false;
+                tiny.putImageData(mini,0,0);map.hidden=!H;
                 bar.value=mosaic.progress;
                 count.textContent=H?Math.floor(100*mosaic.progress/N)+' % gescannt':'Blatt gesucht';
-                if(!canFinish&&mosaic.frames>=3&&mosaic.count>0&&!details.length){
+                if(!canFinish&&mosaic.frames>=3&&mosaic.progress>0&&!details.length){
                   canFinish=true;actions.replaceChildren(finishScan,restart,exit);
                 }
                 if(!H){
