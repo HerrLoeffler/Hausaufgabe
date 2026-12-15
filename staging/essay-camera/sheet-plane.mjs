@@ -897,6 +897,62 @@ function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy,recheckedPaper=false){
   return shift&&intact(...shift)?shift:null;
 }
 
+// A grid printed inside an exercise may cover very little of the page.
+// Test for a narrow line of pale blue ink between brighter neighbours,
+// continuing beyond individual letters. Require both axes, each with a
+// regular pitch. Neither blue handwriting nor a single underline is a
+// grid. Work exclusively on the focus copy, never on the saved colours.
+function exerciseGrid(src,rgba){
+  function axis(n,len,across,along){
+    const peaks=[];
+    for(let i=5;i<n-5;i++){
+      let hits=0,start=0,last=-100,low,high;
+      for(let j=6,k=i*across+6*along;j<len-6;j+=7,k+=7*along){
+        if(src[k]<150||!rgba[4*k+3]||rgba[4*k+2]-rgba[4*k]<12||
+           Math.min(src[k-4*across],src[k+4*across])-src[k]<14)continue;
+        if(j-last>35){start=j;hits=0;}
+        last=j;
+        if(++hits>=10&&hits*11>=j-start){low??=start;high=j;}
+      }
+      if(low===undefined)continue;
+      let p=peaks.at(-1);
+      if(!p||i>p.end+1){p={start:i,low,high};peaks.push(p);}
+      p.end=i;p.low=Math.min(low,p.low);p.high=Math.max(high,p.high);
+    }
+    const lines=new Set();
+    for(let i=2;i<peaks.length;i++){
+      const a=peaks[i-2],b=peaks[i-1],c=peaks[i];
+      if([a,b,c].some(p=>p.end-p.start>4)||b.start-a.start<16||b.start-a.start>64||
+         Math.abs(c.start-2*b.start+a.start)>2||
+         Math.min(a.high,b.high,c.high)-Math.max(a.low,b.low,c.low)<45)continue;
+      lines.add(a);lines.add(b);lines.add(c);
+    }
+    return [...lines];
+  }
+  const rows=axis(D,W,W,1);
+  if(!rows.length)return;
+  const cols=axis(W,D,1,W);
+  if(!cols.length)return;
+  const values=src.slice();
+  function remove(lines,perpendicular,len,across,along){
+    for(const {start,end,low,high} of lines){
+      const cross=perpendicular.filter(p=>p.start>=low-32&&p.start<=high+32&&start>=p.low-32&&start<=p.high+32);
+      if(cross.length<3)continue;
+      for(let j=Math.max(5,low-16);j<=Math.min(len-6,high+16);j++){
+        const left=j*along+(start-3)*across,right=j*along+(end+3)*across;
+        const paper=Math.max(src[left],src[right],src[left+4*along],src[right-4*along]);
+        for(let i=start-1;i<=end+1;i++){
+          const k=j*along+i*across;
+          if(src[k]>=150&&rgba[4*k+2]-rgba[4*k]>=5)
+            values[k]=Math.max(values[k],Math.min(paper,src[k]+2*(rgba[4*k+2]-rgba[4*k])));
+        }
+      }
+    }
+  }
+  remove(rows,cols,W,W,1);remove(cols,rows,D,1,W);
+  return values;
+}
+
 // Camera focus must be supported by the writing, not the preprinted grid.
 // Estimate only repeated, page-spanning, narrow lines after rectification.
 // Subtract their median contrast on an analysis copy, never on the output.
@@ -945,7 +1001,10 @@ function withoutRulings(im,rgba){
     return lines;
   }
   const rows=detect(D,W,W,1),cols=detect(W,D,1,W);
-  if(!rows.length&&!cols.length)return im;
+  if(!rows.length&&!cols.length){
+    const grid=exerciseGrid(src,rgba);
+    return grid?{values:grid,width:W,height:D}:im;
+  }
   const values=src.slice();
   function remove(lines,n,across,along){
     for(const [i,contrast] of lines)for(let j=4;j<n-4;j++){
@@ -958,7 +1017,10 @@ function withoutRulings(im,rgba){
   }
   remove(rows,W,W,1);
   remove(cols,D,1,W);
-  return {values,width:W,height:D};
+  // When one axis already spans the page, keep its existing focus
+  // evidence. Use the local grid only to verify possible motion trails.
+  const grid=(!rows.length||!cols.length)&&exerciseGrid(src,rgba);
+  return {values,width:W,height:D,grid};
 }
 
 // A printed rule can tilt slightly across a photograph or end at a
@@ -1509,7 +1571,7 @@ export function createPage(photo,ref,H0){
     }
     const whitePaper=white>samples*.53,problems={covered:0,distance:0,light:0,focus:0,align:0,seam:0,steady:0};
     const focus=withoutRulings(current,raw.data);
-    const streaks=localStreaks(focus.values,raw.data);
+    const streaks=localStreaks(focus.grid||focus.values,raw.data);
     const oldTarget=target;
     const candidates=[];
     let sharp=0;
@@ -1732,7 +1794,7 @@ export function createPage(photo,ref,H0){
     if((upgraded||progress<N)&&blocks.every(b=>b.done&&!b.late)){
       audit.outputChecks++;
       const finalFocus=withoutRulings({values:composite,width:W,height:D},out.data);
-      for(const [u,v] of localStreaks(finalFocus.values,out.data)){
+      for(const [u,v] of localStreaks(finalFocus.grid||finalFocus.values,out.data)){
         const b=blocks.find(b=>u>=b.x&&u<b.x+b.w&&v>=b.y&&v<b.y+b.h);
         if(b&&b.ink){b.late=true;b.issue='focus';b.soft=[u/W,v/D];}
       }
