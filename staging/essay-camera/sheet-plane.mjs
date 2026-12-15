@@ -899,7 +899,7 @@ function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy,recheckedPaper=false,ref
   // retry, try the neighbouring samples of the stroke fit as well.
   // Never relax the ink check or move farther along a repeated line.
   if(!refine||!shift)return null;
-  let floor=Math.max(.68,best-.17),alternate=null;
+  let floor=Math.max(.64,best-.26),alternate=null;
   for(let v=dy-1;v<=dy+1;v++)for(let u=dx-1;u<=dx+1;u++){
     if(Math.abs(u-shift[0])>1||Math.abs(v-shift[1])>1)continue;
     const q=score(u,v);
@@ -1335,9 +1335,10 @@ function sampling(H,rx,ry,{x,y,w,h}){
 // without alpha-blending double images of the text.
 function illumination(im,data){
   const size=36,n=W/size,rows=Math.ceil(D/size),gain=new Float32Array(n*rows);
-  // Estimate a single white point from bright, near-neutral paper. The
-  // median ignores thin coloured strokes. Never use an independent white
-  // point per block, which can wash out a highlighter or a coloured rule.
+  // Measure broad colour gradients only, never white-balance individual
+  // blocks. Median slopes across distant strips ignore isolated drawings.
+  const strip=()=>({r:new Uint16Array(129),b:new Uint16Array(129),count:0});
+  const across=Array.from({length:n},strip),down=Array.from({length:rows},strip);
   const hist=new Uint16Array(256),red=new Uint32Array(129),blue=new Uint32Array(129);
   let valid=0,paper=0;
   for(let j=0;j<rows;j++)for(let i=0;i<n;i++){
@@ -1352,25 +1353,43 @@ function illumination(im,data){
         const dr=Math.round(256*(data[4*k]-g)/g),db=Math.round(256*(data[4*k+2]-g)/g);
         if(Math.abs(dr)>64||Math.abs(db)>64)continue;
         red[64+dr]++;blue[64+db]++;paper++;
+        const a=across[i],b=down[j];
+        a.r[64+dr]++;a.b[64+db]++;a.count++;
+        b.r[64+dr]++;b.b[64+db]++;b.count++;
       }
     let level=255,left=samples*.17;
     while(level>0&&left>hist[level])left-=hist[level--];
     gain[i+n*j]=242/Math.max(130,level);
   }
-  function ratio(bins){
-    if(paper<Math.max(500,valid*.55))return 1;
+  function ratio(bins,count=paper){
     let i=0,total=0;
-    while((total+=bins[i])<paper*.5)i++;
+    while((total+=bins[i])<count*.5)i++;
     return 1+(i-64)/256;
   }
-  const rGain=ratio(red),bGain=ratio(blue);
-  const kg=(rGain+2+bGain)*.25,kr=kg/rGain,kb=kg/bGain;
+  const enough=paper>=Math.max(500,valid*.55);
+  function slope(strips,channel){
+    if(!enough)return 0;
+    const values=strips.map(s=>s.count>=420?ratio(s[channel],s.count):null),slopes=[];
+    for(let i=0;i<values.length;i++)if(values[i]!=null)
+      for(let j=i+Math.ceil(values.length/3);j<values.length;j++)if(values[j]!=null)
+        slopes.push((values[j]-values[i])/(j-i));
+    if(slopes.length<20)return 0;
+    slopes.sort((a,b)=>a-b);
+    return clamp(slopes[slopes.length>>1],-.32/values.length,.32/values.length);
+  }
+  const rx=slope(across,'r'),ry=slope(down,'r'),bx=slope(across,'b'),by=slope(down,'b');
+  const rGain=enough?ratio(red):1,bGain=enough?ratio(blue):1;
+  const cx=across.reduce((sum,s,i)=>sum+i*s.count,0)/(paper||1);
+  const cy=down.reduce((sum,s,i)=>sum+i*s.count,0)/(paper||1);
   return (start,len,y,dest,source,dx,dy,luma)=>{
     const offset=dx+dy*W;
     const row=clamp((y+dy)/size-.5,0,rows-1),lo=Math.floor(row),hi=Math.min(rows-1,lo+1),t=row-lo;
     for(let x=start;x<start+len;x++){
       const col=clamp((x+dx)/size-.5,0,n-1),l=Math.floor(col),r=Math.min(n-1,l+1),a=col-l;
       const scale=(gain[l+n*lo]*(1-a)+gain[r+n*lo]*a)*(1-t)+(gain[l+n*hi]*(1-a)+gain[r+n*hi]*a)*t;
+      const redRatio=clamp(rGain+rx*(col-cx)+ry*(row-cy),.75,1.25);
+      const blueRatio=clamp(bGain+bx*(col-cx)+by*(row-cy),.75,1.25);
+      const kg=(redRatio+2+blueRatio)*.25,kr=kg/redRatio,kb=kg/blueRatio;
       const i=4*(x+y*W),k=i+offset*4;
       dest[i]=source[k]*scale*kr;
       dest[i+1]=source[k+1]*scale*kg;
@@ -1456,7 +1475,7 @@ function localStreaks(a,rgba){
     let last=-2,px=0,py=0,chain=0,weak=-2,run=0;
     for(let col=1;col<nx-2;col++){
       const i=nx*j+col,n=total(count,i);
-      if(n<46||total(strength,i)>90*n||total(high,i)>.28*n)continue;
+      if(n<46||total(strength,i)>100*n||total(high,i)>.36*n)continue;
       // Reuse the overlapping windows for defocus too. Unlike a pan,
       // optical blur can soften letters equally in both directions.
       // Check the width of the transitions, not just faintness: pencil
@@ -1477,19 +1496,19 @@ function localStreaks(a,rgba){
       const power=u*u+v*v;
       // A three-pixel pan erases fine print before a two-pixel gradient
       // lag becomes convincing. Compare at a one-pixel lag along the pan
-      // and demand a reversal across it over consecutive printed windows.
+      // and check for much weaker correlation across it in adjacent windows.
       // Even at low contrast a sharp stroke can jump by half its range
       // on one pixel. Exclude these strokes before counting the run.
-      if(n>=60&&sharp>scene*.35&&total(high,i)<.22*n&&power<.64&&
-          Math.abs(u)>.14&&Math.abs(v)<.36){
+      if(n>=60&&sharp>scene*.35&&total(high,i)<.33*n&&power<.64&&
+          Math.abs(u)>.06&&Math.abs(v)<.36){
         const along=u<0?1:W,across=u<0?W:1;
-        let peak=0,low=255,dot=0,den=0,reverse=0,rows=0;
+        let energy2=0,peak=0,low=255,dot=0,den=0,reverse=0,rows=0;
         for(let t=0;t<24;t+=2){
           let hits=0;
           for(let l=0,k=(j*12+t)*W+col*16;l<32;l+=2,k+=2){
             const dx=a[k+1]-a[k-1],dy=a[k+W]-a[k-W];
             if((dx*dx+dy*dy)*gain*gain<256)continue;
-            hits++;low=Math.min(low,a[k]);
+            hits++;low=Math.min(low,a[k]);energy2+=2*(dx*dx+dy*dy);
             const g=a[k+across]-a[k-across];
             for(let d=-1;d<=1;d+=2){
               const p=k+along*d,h=a[p+across]-a[p-across],r=k+across*d*2;
@@ -1499,12 +1518,13 @@ function localStreaks(a,rgba){
           }
           if(hits>=3)rows++;
         }
-        if(rows>=7&&peak<.5*(white-low)&&dot>.795*den&&reverse<0){
+        if(rows>=7&&peak<.54*(white-low)&&dot>.815*den&&reverse<.08*energy2){
           shortRun=shortLast===col-1&&shortAxis===along?shortRun+1:1;
           shortLast=col;shortAxis=along;
           if(shortRun>=3&&visible(rgba,col*16-4,j*12-4,40,32))spots.push([col*16+16,j*12+12]);
         }
       }
+      if(total(strength,i)>90*n||total(high,i)>.28*n)continue;
       // A shallow diagonal can spread the edge energy across both
       // axes. Require a dense loss of strong edges relative to crisp
       // type on both sides before considering that weaker signal.
@@ -1701,7 +1721,12 @@ export function createPage(photo,ref,H0){
         if(!visible(raw.data,...r))fail='align';
         else{
           const probe=quality(focus,r);
-          if(!ink||probe.axes<7||!hasStroke(focus.values,r))fail='align';
+          // A long smear can extend into the whitespace between two
+          // letters. Allow a small halo to establish stroke presence,
+          // keeping the actual detail estimate inside the original area.
+          const halo=[r[0]-5,r[1]-5,r[2]+10,r[3]+10];
+          if(!ink||probe.axes<7||!hasStroke(focus.values,r)&&
+             !(probe.features>=20&&probe.detail>.78&&visible(raw.data,...halo)&&hasStroke(focus.values,halo)))fail='align';
           else if(probe.detail<.68&&!finePencil(focus,r,probe))fail='focus';
         }
         if(fail&&!archived)b.soft=[(r[0]+19)/W,(r[1]+15)/D];
@@ -1734,7 +1759,7 @@ export function createPage(photo,ref,H0){
       if(b.late&&!ink){if(!archived)b.issue=fail||'align';continue;}
       if(fail){
         if(broad&&fail==='focus')diffuse.push(b);
-        if(!archived&&fail==='focus')audit.rejectedFocus++;
+        if(!archived&&fail==='focus'){audit.rejectedFocus++;if(ink&&!b.done)b.retry=true;}
         if(!b.done)problems[fail]++;
         if(!archived)b.issue=fail;
         b[run]=0;continue;
@@ -1743,8 +1768,6 @@ export function createPage(photo,ref,H0){
       // Score real detail after warping. A close shot may win even on
       // already green text, but zoom alone may not rescue poor focus.
       const score=ink?q.detail+.11*Math.log2(Math.min(2,density)):.05;
-      // At equal sharpness prefer the original, coherent strokes over
-      // resampling another (possibly warmer or misregistered) exposure.
       if(ink&&b.done&&b.ink&&!b.late&&q.detail<b.detail-.035)continue;
       const repeat=!!(ink&&!archived&&previous&&b.lastSharp===sequence);
       candidates.push({b,pencil,ink,score,detail:q.detail,recheck,emerging,repeat});
@@ -1832,6 +1855,8 @@ export function createPage(photo,ref,H0){
           if(!archived)b.issue=repeat?'align':'steady';
           continue;
         }
+      // A closer camera alone cannot displace crisp printed letters.
+      // Compare edge detail in page space before applying the zoom bonus.
       }else if(!whole&&b.done&&(!ink||b.ink&&
         (score<b.best+.014||detail<b.detail+(b.detail>.875 ? .04 : .01))))continue;
       let dx=0,dy=0;
@@ -1867,7 +1892,7 @@ export function createPage(photo,ref,H0){
         const blocked=ink&&conflicts.some(c=>
           c.y===y&&c.x+c.w===x||c.y+c.h===y&&x<c.x+c.w&&c.x<x+w);
         const joined=!blocked&&joinOffset(composite,current.values,raw.data,mask,b,dx,dy,recheck&&b.blank>=3,
-          !!b.probe&&repeat);
+          !b.done&&!!b.retry&&repeat&&!!strokeOffset(previous.values,current.values,b,.82));
         if(!joined){
           if(!b.done&&ink)conflicts.push(b);
           if(!archived)audit.rejectedJoin++;
@@ -1912,9 +1937,14 @@ export function createPage(photo,ref,H0){
     if((upgraded||progress<N)&&blocks.every(b=>b.done&&!b.late)){
       audit.outputChecks++;
       const finalFocus=withoutRulings({values:composite,width:W,height:D},out.data);
-      for(const [u,v] of localStreaks(finalFocus.grid||finalFocus.values,out.data)){
+      for(const [u,v,r] of localStreaks(finalFocus.grid||finalFocus.values,out.data)){
         const b=blocks.find(b=>u>=b.x&&u<b.x+b.w&&v>=b.y&&v<b.y+b.h);
-        if(b&&b.ink){b.late=true;b.issue='focus';b.soft=[u/W,v/D];}
+        if(b&&b.ink){
+          // This exposure failed the final check. It cannot count as
+          // evidence towards its own repair, even on a sharp block.
+          b.late=true;b.lastSharp=-1;b.issue='focus';b.soft=[u/W,v/D];
+          if(r)b.probe=r;
+        }
       }
     }
     if(oldTarget?.done&&!oldTarget.late)audit.targetFixed++;
@@ -1946,7 +1976,7 @@ export function createPage(photo,ref,H0){
     get improvements(){return improvements;},get frames(){return frames;},get count(){return count;},
     get complete(){return progress===N&&!pendingText;},
     get progress(){return progress;},get reason(){return reason;},
-    get targetReason(){return target?.issue||reason;},get targetDensity(){return target?.density;},
+    get targetReason(){return target?.probe&&target.issue==='focus'?'detail':target?.issue||reason;},get targetDensity(){return target?.density;},
     get repairs(){return repairs;},
     get target(){return target&&(target.soft||[(target.x+target.w/2)/W,(target.y+target.h/2)/D]);},
     get moving(){return moving;},get pendingText(){return pendingText;},

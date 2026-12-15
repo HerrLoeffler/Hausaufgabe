@@ -87,14 +87,14 @@ function element(tag,text){
 }
 
 import {gray,quality} from './page-mosaic.mjs';
-import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261215-9b';
+import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261215-10';
 
-const VERSION='Scan 9.2';
+const VERSION='Scan 10';
 // Collect numeric counters only. Never copy DOM text, device labels,
 // exception strings, timestamps, identifiers, coordinates or image data.
 const reasons=new Map([
   ['covered','verdeckt'],['outside','außerhalb'],['distance','Abstand'],
-  ['light','Licht'],['focus','Schärfe'],['seam','Übergang'],['align','Zuordnung'],
+  ['light','Licht'],['focus','Schärfe'],['detail','Feine Schrift'],['seam','Übergang'],['align','Zuordnung'],
   ['overview','Übersicht'],['paper','Papierrand'],['context','Umgebung'],
   ['steady','Bestätigung'],['motion','Bewegung'],['tracking','Blatt gesucht'],
   ['paused','Kamera pausiert'],['ok','abgeschlossen']
@@ -219,6 +219,8 @@ export function guideScan(mosaic,H,w,h,fast){
     case 'outside':return 'Schieb den Kreis in die Mitte.';
     case 'distance':return 'Geh ein Stück näher ran.';
     case 'light':return 'Such einen Platz ohne Schatten und Glanz.';
+    case 'detail':return mosaic.targetDensity<1.12?
+      'Geh langsam näher an den Kreis.':'Bleib kurz so. Ich prüfe die Schrift.';
     case 'focus':return target?(mosaic.targetDensity<1.12?
       'Geh langsam näher an den Kreis.':'Halt die Kamera ruhig und gerade.'):'Halte kurz still.';
     case 'seam':{
@@ -441,7 +443,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         if(complete)return offerSave();
         const missing=mosaic.pendingText>0;
         hint.textContent=mosaic.targetReason==='seam'?'Die Schrift passt hier noch nicht zusammen.':
-          missing&&mosaic.targetReason==='focus'?'Ein Teil der Schrift ist noch unscharf.':'Es fehlt noch ein Stück.';
+          missing&&['focus','detail'].includes(mosaic.targetReason)?'Ein Teil der Schrift ist noch unscharf.':'Es fehlt noch ein Stück.';
         note.textContent=mosaic.target?'Schau in den gelben Kreis '+place(mosaic.target)+'.':'Halte die Kamera kurz still.';
         actions.replaceChildren(resume);
         // Keep a partial preview local. Do not offer the first few
@@ -692,12 +694,18 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 if(!H){
                   misses++;
                   text=edges.H||edges.candidate?'Halte kurz still.':
+                    edges.quad.some(p=>p&&p[0]>=0&&p[1]>=0&&p[0]<width&&p[1]<height)&&misses<25?
+                    'Ecke gefunden. Zeig mehr Schrift.':
                     misses<5?'Langsam. Ich suche das Blatt.':'Zeig wieder das ganze Blatt.';
                   note.textContent=mosaic.progress?'Dein Scan bleibt erhalten.':'Ich suche dein Blatt.';
                 }else{
                   misses=0;
                   text=guideScan(mosaic,H,width,height,hold);
                   if(hold&&mosaic.complete)text='Dein Blatt ist schon gesichert.';
+                  if(!hold&&mosaic.targetReason==='detail'&&now-lastAdvance<900&&text.includes('näher'))
+                    text='Halte kurz still. Ich prüfe die Schrift.';
+                  if(!hold&&mosaic.targetReason==='detail'&&now-lastAdvance>3200&&text.includes('Bleib'))
+                    text='Geh etwas zurück. Zeig die ganze Zeile.';
                   if(!hold&&mosaic.progress&&mosaic.target&&now-lastAdvance>2400&&
                     (mosaic.targetReason==='seam'||mosaic.targetReason==='align')&&text.includes('Kreis'))
                     text='Zeig die ganze Zeile '+place(mosaic.target)+'.';

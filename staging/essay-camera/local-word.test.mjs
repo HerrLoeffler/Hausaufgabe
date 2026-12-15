@@ -4,21 +4,23 @@ import {createCanvas,loadImage} from '@napi-rs/canvas';
 import {gray} from './page-mosaic.mjs';
 import {borders,createPage} from './sheet-plane.mjs';
 const W=1260,H=1788;
-function exposure(blur=0,z=1,shift=0,x=494,size=17,text='blüht',color='#242424',y=670){
+function exposure(blur=0,z=1,shift=0,x=494,size=17,text='blüht',color='#242424',y=670,options={}){
  const shot=createCanvas(1536,2048),g=shot.getContext('2d');
  g.fillStyle='#35312c';g.fillRect(0,0,1536,2048);
- g.translate(Math.round(766-z*630)+shift,Math.round(1022-z*894));
- g.scale(z,z);g.fillStyle='#f2f2f2';g.fillRect(0,0,W,H);
+ const {angle=0,white=242,face='Arial'}=options;
+ if(angle){g.translate(766+shift,1022);g.rotate(angle);g.scale(z,z);g.translate(-630,-894);}
+ else{g.translate(Math.round(766-z*630)+shift,Math.round(1022-z*894));g.scale(z,z);}
+ g.fillStyle='rgb('+[white,white,white]+')';g.fillRect(0,0,W,H);
  g.fillStyle='#242424';g.font='bold 34px Arial';g.fillText('Ein Spaziergang im Garten',92,140);
  const lines=['Wir gehen jeden Morgen in den Garten und nehmen dazu unseren Hund mit.',
  'Ein rotes Blatt fällt aus dem Baum. Der kleine Igel läuft quer über den Weg.',
  'Ein kleiner Vogel sitzt hoch oben in der Eiche und sucht sein Nest.',
  'Die Vögel zwitschern und die Bienen summen. Alles ist so schön bunt.',
  'Als es langsam dunkel wird, gehe ich über den Hof zu meiner Mutter.'];
- g.font='24px Arial';
+ g.font='24px '+face;
  for(let i=0;i<19;i++){if(i===6)continue;g.fillText(lines[(i*3+Math.floor(i/5))%5],88+(i*61)%107,250+i*70);}
- g.font='20px Arial';g.fillText('Die Wiese vor dem Haus',x-242,y);g.fillText('im Frühling und im Sommer.',x+96,y);
- g.font=size+'px Arial';g.fillStyle=color;
+ g.font='20px Arial';g.fillText('Die Wiese vor dem Haus',x-242,y);g.fillText('im Frühling und im Sommer.',x+(options.gap||96),y);
+ g.font=size+'px '+face;g.fillStyle=color;
  if(blur)g.filter='blur('+blur+'px)';
  g.fillText(text,x,y);
  const probe=createCanvas(384,512).getContext('2d');
@@ -41,9 +43,9 @@ function damage(a,t,x,y){
  }
  return detail;
 }
-async function evaluate(blur,x=575,size=16,text='blüht',color='#242424',y=670,near=1.5){
- const view=(b,z=1,d=0)=>exposure(b,z,d,x,size,text,color,y);
- const first=view(blur),truth=gray(view(0)[2].getContext('2d').getImageData(136,128,W,H)).values;
+async function evaluate(blur,x=575,size=16,text='blüht',color='#242424',y=670,near=1.5,options={}){
+ const view=(b,z=1,d=0)=>exposure(b,z,d,x,size,text,color,y,options);
+ const first=view(blur),truth=gray(exposure(0,1,0,x,size,text,color,y,{...options,angle:0})[2].getContext('2d').getImageData(136,128,W,H)).values;
  const photo=createCanvas(1,1),p=createPage(photo,first[0],first[1].H);
  const report=async()=>{
  p.release();
@@ -87,4 +89,9 @@ test('refocusing the overview itself can supply the missing detail',async()=>{
   const r=await evaluate(1.3,494,21,'blüht','#242424',670,1);
   assert.ok(!r.checks[2][1]&&!r.checks[3][1]);
   assert.ok(r.checks[4][1]&&r.close.lost+r.close.spurious<.05*r.close.ink);
+});
+test('a failed output check cannot serve as the first sharp observation',async()=>{
+  const r=await evaluate(1.55,679,15,'Tiere','#202020',669,1,
+    {face:'Times New Roman',angle:-.027,white:226,gap:132});
+  assert.ok(!r.checks[2][1]&&!r.checks[3][1]&&r.checks[4][1],JSON.stringify(r.checks));
 });

@@ -97,3 +97,8 @@ test('a somewhat larger three-line band must not survive sharp retries unchanged
   assert.ok(!r.checks[1][1]&&!r.checks[2][1],'repeated movement yielded a false completion');
   assert.ok(r.checks.at(-1)[1]&&r.clear.rmse<10,'late sharp frames should repair the band');
 });
+for(const size of [20,22])test('short exposure smear in larger print '+size,async()=>{
+  const r=await evaluate(3,size);
+  assert.ok(r.three.rmse>35&&!r.checks[2][1],'blurred group reported complete');
+  assert.ok(r.checks[4][1]&&r.clear.rmse<10);
+});
