@@ -227,6 +227,12 @@ test('slow full frames change to native playback, retain a map and recover the s
  assert.ok(!map.hidden);
  assert.equal(f.bitmap(overlay).getContext('2d').getImageData(0,0,overlay.width,overlay.height).data.some(Boolean),false);
  const before=document.querySelector('progress').value;
+ f.move(144);step(60);
+ const warning=document.querySelector('[data-scan-warning]');
+ assert.ok(!warning.hidden&&warning.textContent.includes('stillhalten'));
+ assert.equal(shot.style.visibility,'hidden');
+ assert.equal(document.querySelector('progress').value,before);
+ f.expose('bottom');
  step(30);step(30);
  assert.equal(document.querySelector('progress').value,before);
  cost=10;f.expose('top');
@@ -382,6 +388,20 @@ test('Safari waits for the first composited video frame before drawing',async t=
 test('late strokes improve incomplete preview after resume without losing the first half',async t=>{
   const f=setup('split');t.after(f.close);
   await f.click('Aufsatz live scannen');await f.click('Ansehen');
+  const ring=document.querySelector('[data-scan-review-target]');
+  assert.ok(ring);
+  const photo=ring.previousElementSibling,frame=ring.parentElement;
+  assert.equal(ring.width*photo.height,ring.height*photo.width);
+  const pixels=f.bitmap(ring).getContext('2d').getImageData(0,0,ring.width,ring.height).data;
+  const ringPixels=pixels.filter((x,i)=>i%4===3&&x>100).length;
+  assert.ok(ringPixels>200&&ringPixels<3000);
+  assert.match(document.querySelector('dialog small').textContent,/gelben Kreis/);
+  Object.defineProperties(photo,{offsetHeight:{value:1020},offsetWidth:{value:720}});
+  Object.defineProperties(frame,{clientHeight:{value:400},clientWidth:{value:360}});
+  await f.click('Größer');
+  assert.equal(ring.style.width,'200%');
+  assert.ok(frame.scrollTop>200,'zoom should reveal the open part of the lower half');
+  await f.click('Kleiner');assert.equal(frame.scrollTop,0);
   assert.equal(f.btn('Fertig'),undefined);
   assert.equal(f.btn('Speichern und lesen lassen'),undefined);
   assert.ok(f.btn('Ich kann alles lesen'));
@@ -394,8 +414,10 @@ test('late strokes improve incomplete preview after resume without losing the fi
   assert.ok(count>0&&count<15645);
   f.expose('top');
   await f.click('Weiter scannen');
+  assert.equal(document.querySelector('[data-scan-review-target]'),null);
   await wait(()=>document.querySelector('progress').value===15645);
   await f.click('Fertig');
+  assert.equal(document.querySelector('[data-scan-review-target]'),null);
   assert.match(document.querySelector('[data-scan-stats]').textContent,/[2-9] im Ergebnis/);
   assert.deepEqual(f.calls,['list']);
   await f.click('Abbrechen');await f.ready();

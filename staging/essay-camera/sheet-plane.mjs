@@ -1035,18 +1035,24 @@ function paleTrace(s,[x,y,w,h]){
 function finePencil(im,[x,y,w,h],q){
   if(q.light<226||q.features<12)return false;
   const s=im.values;
-  let steep=0,broad=0,n=0,dark=0;
+  let steep=0,broad=0,n=0,dark=0,centres=0,mass=0,sharp=0,soft=0;
   for(let j=y+3;j<y+h-3;j++)for(let i=x+3;i<x+w-3;i++){
     const k=j*W+i,dx=Math.abs(s[k+2]-s[k-2]),dy=Math.abs(s[k+2*W]-s[k-2*W]);
     const d=dx>dy?1:W,delta=Math.max(dx,dy);
+    // A genuine thin stroke has bright paper on both sides.
+    if(Math.max(Math.min(s[k-2],s[k+2]),Math.min(s[k-2*W],s[k+2*W]))-s[k]>=12)centres++;
     if(delta<12)continue;
     const step=Math.max(Math.abs(s[k]-s[k-d]),Math.abs(s[k]-s[k+d]),
       Math.abs(s[k-d]-s[k-2*d]),Math.abs(s[k+d]-s[k+2*d]));
     n++;
     if(delta>42)dark++;
-    if(step>=delta*.45)steep++;
-    if(step<delta*.35)broad++;
+    mass+=delta;
+    if(step>=delta*.45){steep++;sharp+=delta;}
+    if(step<delta*.35){broad++;soft+=delta;}
   }
+  // Measure narrow strokes at full density, weighting the transition
+  // by its contrast to separate repeated real strokes from paper noise.
+  if(n>=48&&q.features<=650&&centres>=12&&sharp>=.76*mass&&soft<.065*mass)return true;
   return n>=48&&dark<.18*n&&steep>=.72*n&&broad<.065*n;
 }
 

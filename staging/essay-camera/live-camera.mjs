@@ -242,6 +242,10 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       hint=element('div'),video=element('video'),photo=element('canvas'),probe=element('canvas'),
       bar=element('progress'),actions=element('div'),frame=element('div'),overlay=element('canvas');
     const guide=element('div'),map=element('canvas'),warning=element('div');
+    const reviewRing=element('canvas');
+    reviewRing.setAttribute('aria-hidden','true');
+    reviewRing.dataset.scanReviewTarget='';
+    reviewRing.style.cssText='position:absolute;inset:0 auto auto 0;object-fit:contain;display:block;max-width:none;pointer-events:none';
     warning.dataset.scanWarning='';
     warning.hidden=true;
     warning.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:5;box-shadow:inset 0 0 0 5px #ffdf23;border-radius:12px';
@@ -251,7 +255,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     warning.append(badge);
     function warn(message=''){
       if(badge.textContent!==message)badge.textContent=message;
-      if(warning.hidden!==!message)warning.hidden=!message;
+      warning.hidden=!message;
     }
     guide.style.cssText='display:flex;align-items:center;gap:12px;min-height:70px';
     map.width=NX;map.height=NY;
@@ -366,7 +370,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       if(done)return;
       done=true;stop();signal.removeEventListener('abort',cancel);
       document.removeEventListener('visibilitychange',hide);window.removeEventListener('pagehide',cancel);
-      dialog.remove();photo.width=probe.width=overlay.width=0;
+      dialog.remove();photo.width=probe.width=overlay.width=reviewRing.width=0;
       if(error)reject(new Error(error));else resolve(value);
     }
     function cancel(){finish(null);}
@@ -395,11 +399,24 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       // magnification should put text or a footer below the scroll edge.
       const reviewHeight='54dvh';
       photo.style.height=reviewHeight;frame.style.maxHeight=reviewHeight;
+      // Match the exact sheet aspect ratio at both zoom levels. Mark only
+      // the perimeter so the user can read the original letters underneath.
+      // The canvas exported by save() never contains this annotation.
+      if(!complete&&mosaic.target){
+        reviewRing.width=NX*6;reviewRing.height=NY*6;
+        reviewRing.style.width='100%';reviewRing.style.height=reviewHeight;
+        const [u,v]=mosaic.target,pen=reviewRing.getContext('2d');
+        pen.beginPath();pen.arc(u*reviewRing.width,v*reviewRing.height,31,0,Math.PI*2);
+        pen.strokeStyle='#493509';pen.lineWidth=7;pen.stroke();
+        pen.strokeStyle='#ffdf23';pen.lineWidth=4;pen.stroke();
+        frame.append(reviewRing);
+      }
       frame.scrollTop=frame.scrollLeft=0;
       const duplicate=previous.some(s=>similar(s,anchor.signature));
       const zoom=control('Größer',()=>{
         const large=zoom.textContent==='Größer';
         photo.style.width=large?'200%':'100%';photo.style.height=large?'auto':reviewHeight;
+        reviewRing.style.width=photo.style.width;reviewRing.style.height=photo.style.height;
         if(!large)frame.scrollTop=frame.scrollLeft=0;
         else if(!complete&&mosaic.target){
           const [u,v]=mosaic.target;
@@ -425,7 +442,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         const missing=mosaic.pendingText>0;
         hint.textContent=mosaic.targetReason==='seam'?'Die Schrift passt hier noch nicht zusammen.':
           missing&&mosaic.targetReason==='focus'?'Ein Teil der Schrift ist noch unscharf.':'Es fehlt noch ein Stück.';
-        note.textContent=mosaic.target?'Noch offen '+place(mosaic.target)+'. Mit „Größer“ siehst du die Stelle.':'Halte die Kamera kurz still.';
+        note.textContent=mosaic.target?'Schau in den gelben Kreis '+place(mosaic.target)+'.':'Halte die Kamera kurz still.';
         actions.replaceChildren(resume);
         // Keep a partial preview local. Do not offer the first few
         // fragments as a submission. Allow the reader to check the rest.
@@ -651,7 +668,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 else if(H&&sampled)awaitingSample=false;
                 const checking=!mosaic.progress&&mosaic.uncertain.some(Boolean);
                 if(gain&&!awaitingSample)warnUntil=0;
-                const hold=H&&(awaitingSample||now<warnUntil);
+                const hold=!!H&&(awaitingSample||now<warnUntil);
                 warn(!H?'◐ Blatt gesucht':hold?'◐ Kurz stillhalten':checking?'◐ Ich prüfe …':'');
                 paint(pixels,mini,mosaic.mask,native?null:H,edges,!native,mosaic.uncertain,!!hold);
                 tiny.putImageData(mini,0,0);map.hidden=!mosaic.progress&&!checking;
@@ -681,6 +698,9 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                   misses=0;
                   text=guideScan(mosaic,H,width,height,hold);
                   if(hold&&mosaic.complete)text='Dein Blatt ist schon gesichert.';
+                  if(!hold&&mosaic.progress&&mosaic.target&&now-lastAdvance>2400&&
+                    (mosaic.targetReason==='seam'||mosaic.targetReason==='align')&&text.includes('Kreis'))
+                    text='Zeig die ganze Zeile '+place(mosaic.target)+'.';
                   if(native&&mosaic.target&&!fast&&!mosaic.complete&&text.includes('Kreis'))
                     text='Zeig mir '+place(mosaic.target)+' mit etwas Schrift.';
                   note.textContent=hold?(mosaic.progress?'Grün auf der Karte bleibt gespeichert.':'Ich warte auf ein ruhiges Bild.'):
