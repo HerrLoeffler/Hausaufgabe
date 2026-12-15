@@ -191,3 +191,30 @@ test('a late faint word on an initially covered white region needs confirmation'
   assert.equal(page.complete,true);
   assert.ok(page.mask.every(Boolean));
 });
+
+for(const dot of [false,true])test('a passing fold crossing a tile boundary, separate pencil mark '+dot, async()=>{
+  const first=shot(0,0,0),photo=createCanvas(1,1);
+  const g=first[2].getContext('2d');
+  g.resetTransform();g.translate(136,128);
+  g.strokeStyle='rgba(54,54,54,.4)';g.filter='blur(1.7px)';g.lineWidth=6;
+  g.beginPath();g.moveTo(712,194);g.quadraticCurveTo(778,199,822,216);g.stroke();
+  if(dot){
+    g.fillStyle='#777';
+    g.beginPath();g.arc(697,194,3,0,2*Math.PI);g.fill();
+  }
+  const probe=createCanvas(384,512).getContext('2d');
+  probe.drawImage(first[2],0,0,384,512);
+  first[0]=gray(probe.getImageData(0,0,384,512));first[1]=borders(first[0]);
+  const page=createPage(photo,first[0],first[1].H);
+  assert.ok(page.merge(...first));
+  for(const [i,x] of [-4,0,4,8].entries()){
+    assert.ok(page.merge(...shot(x,0,0),false,false,22000+i*250));
+    if(i<2)assert.ok(!page.complete);
+  }
+  const pixels=await result(page,photo);
+  let min=255;
+  for(let y=184;y<221;y++)for(let x=684;x<823;x++)min=Math.min(min,pixels[x+y*W]);
+  assert.equal(page.complete,!dot);
+  if(dot)assert.ok(min<190,'a covered pencil dot was erased');
+  else assert.ok(min>222,'fold still in saved image');
+});

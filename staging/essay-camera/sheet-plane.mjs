@@ -661,6 +661,43 @@ function hasStroke(a,[x,y,w,h],cluster=false){
   return false;
 }
 
+// An end of a soft fold cut by a tile boundary looks like a two-axis
+// dot. Verify that it belongs to a much longer one-axis band beyond
+// that tile before allowing the normal three clean-paper observations.
+function crossingFold(im,[x,y,w,h],q,rgba){
+  if(q.features>96||q.detail>.56)return false;
+  const a=im.values;
+  let l=x+w,t=y+h,r=x,b=y;
+  for(let j=y+3;j<y+h-3;j+=2)for(let i=x+3;i<x+w-3;i+=2){
+    const k=j*W+i;
+    if(Math.max(Math.abs(a[k+2]-a[k-2]),Math.abs(a[k+2*W]-a[k-2*W]))<14)continue;
+    l=Math.min(l,i);t=Math.min(t,j);r=Math.max(r,i);b=Math.max(b,j);
+  }
+  if(Math.max(r-l,b-t)>28)return false;
+  const left=l-x<8,right=x+w-r<8,top=t-y<8,bottom=y+h-b<8;
+  if(!left&&!right&&!top&&!bottom)return false;
+  l=Math.max(3,l-(left?92:24));t=Math.max(3,t-(top?92:24));
+  r=Math.min(W-3,r+(right?92:24));b=Math.min(D-3,b+(bottom?92:24));
+  if(!visible(rgba,l,t,r-l,b-t))return false;
+  let xx=0,xy=0,yy=0,n=0,loX=W,loY=D,hiX=0,hiY=0;
+  const rows=new Uint8Array(b-t),cols=new Uint8Array(r-l);
+  for(let j=t+3;j<b-3;j+=2)for(let i=l+3;i<r-3;i+=2){
+    const k=j*W+i,dx=a[k+2]-a[k-2],dy=a[k+2*W]-a[k-2*W];
+    if(Math.max(Math.abs(dx),Math.abs(dy))<14)continue;
+    if(a[k]<q.light-94)return false;
+    rows[j-t]=cols[i-l]=1;
+    xx+=dx*dx;yy+=dy*dy;xy+=dx*dy;n++;
+    loX=Math.min(loX,i);loY=Math.min(loY,j);
+    hiX=Math.max(hiX,i);hiY=Math.max(hiY,j);
+  }
+  if(n<=q.features*3||Math.min(hiX-loX,hiY-loY)>=39||Math.max(hiX-loX,hiY-loY)<=65||
+     Math.hypot(xx-yy,2*xy)<=.83*(xx+yy))return false;
+  const horizontal=hiX-loX>hiY-loY,band=horizontal?cols:rows;
+  const end=horizontal?hiX-l:hiY-t;
+  for(let i=horizontal?loX-l:loY-t;i<end;i+=2)if(!band[i])return false;
+  return true;
+}
+
 // Cuts for copying must be wide enough to avoid splitting letters. The
 // focus check can look inside these cuts. Use smaller probes only when
 // the parent looks good: a dark heading can swamp a nearby soft word.
@@ -769,7 +806,7 @@ function matchSoftPrint(a,b,{x,y,w,h}){
 // outside each proposed cut, including neighbours written earlier in this
 // same frame. Keep the two signed gradient components: a horizontal rule
 // constrains height but must not force a sideways jump in the word.
-function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy){
+function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy,recheckedPaper=false){
   const seams=[],edges=[];
   function side(start,along,inside,len){
     const pts=[];
@@ -782,6 +819,12 @@ function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy){
         const k=p-j*inside,px=k%W;
         if(px<12||px>=W-12||k<12*W||k>=(D-12)*W)continue;
         const u=a[k+2]-a[k-2],v=a[k+2*W]-a[k-2*W],e=u*u+v*v;
+        // A feathered paper silhouette may reach the next block along
+        // the outer 3 mm. Only disregard its weak *normal* gradient on
+        // repeatedly confirmed blank paper. Keep the actual cut check.
+        if(recheckedPaper&&e<=40*40&&a[k]>185&&
+            ((px<18||px>=W-18)&&Math.abs(v)<5||
+             (k<18*W||k>=(D-18)*W)&&Math.abs(u)<5))continue;
         if(e<400)continue;
         if(j<=6)edge+=e;
         energy+=e;pts.push(k,u,v);
@@ -1165,11 +1208,52 @@ function smeared(s,rgba){
   }
   return n>380&&Math.hypot(xx-yy,2*xy)>.79*(xx+yy);
 }
+// Pool gradients in overlapping word-sized windows. One crisp heading
+// should not outweigh the coherent direction of a blurred line. Require
+// neighbouring windows with matching orientation and weak transitions,
+// excluding single ruled lines and strong, well-resolved lettering.
+function localStreaks(a,rgba){
+  const nx=Math.ceil(W/32),ny=Math.ceil(D/18),size=nx*ny;
+  const xx=new Float32Array(size),yy=new Float32Array(size),xy=new Float32Array(size);
+  const count=new Uint16Array(size),high=new Uint16Array(size),strength=new Uint32Array(size);
+  for(let y=10;y<D-10;y+=2){
+    const row=Math.floor(y/18)*nx;
+    for(let x=10,k=y*W+10;x<W-10;x+=2,k+=2){
+      const u=a[k+1]-a[k-1],v=a[k+W]-a[k-W],sq=u*u+v*v;
+      if(sq<256||!rgba[4*k+3])continue;
+      const i=row+(x>>5);
+      xx[i]+=u*u;yy[i]+=v*v;xy[i]+=2*u*v;
+      count[i]++;strength[i]+=Math.max(Math.abs(u),Math.abs(v));
+      if(sq>128*128)high[i]++;
+    }
+  }
+  const total=(a,i)=>a[i]+a[i+1]+a[i+nx]+a[i+nx+1];
+  const spots=[];
+  for(let j=0;j<ny-1;j++){
+    let chain=0,px=0,py=0;
+    for(let col=0;col<nx-1;col++){
+      const i=nx*j+col,n=total(count,i);
+      if(n<100||total(strength,i)>85*n||total(high,i)>.24*n){chain=0;continue;}
+      const A=total(xx,i),B=total(yy,i),u=(A-B)/(A+B),v=total(xy,i)/(A+B);
+      const power=u*u+v*v;
+      if(power<.45||power>.987||(Math.abs(v)<.25&&power<.69)){
+        chain=0;continue;
+      }
+      chain=(u*px+v*py>.42)?chain+1:1;
+      px=u;py=v;
+      if(chain>=3)spots.push([col*32,j*18+18]);
+    }
+  }
+  return spots;
+}
+
 export function createPage(photo,ref,H0){
   const locate=tracker(ref,H0);
   photo.width=W;photo.height=D;
   const ctx=photo.getContext('2d'),out=ctx.createImageData(W,D),raw=ctx.createImageData(W,D);
   const owner=new Uint32Array(N),mask=new Uint8Array(N),composite=new Uint8Array(W*D);
+  const uncertain=new Uint8Array(N);
+  const audit={rejectedFocus:0,rejectedJoin:0,rejectedMotion:0,targetFixed:0,outputChecks:0};
   let frames=0,base,blocks,count=0,progress=0,improvements=0,reason='steady';
   let measured=0,registered=0,target=null,prior,moving=false,pendingText=0;
   // One extra luminance plane, independent of the first frame and of the
@@ -1213,6 +1297,7 @@ export function createPage(photo,ref,H0){
         prior={H,now};
       }
       if(moving){
+        audit.rejectedMotion++;
         interrupt();
         return H;
       }
@@ -1229,7 +1314,7 @@ export function createPage(photo,ref,H0){
       if(frames===1)out.data.set(raw.data);
       if(!archived)interrupt();
       else for(const b of blocks||[])b.earlyRun=0;
-      if(!archived){reason='steady';moving=true;}
+      if(!archived){reason='steady';moving=true;audit.rejectedMotion++;}
       return H;
     }
     const first=!base;
@@ -1241,6 +1326,8 @@ export function createPage(photo,ref,H0){
     }
     const whitePaper=white>samples*.53,problems={covered:0,distance:0,light:0,focus:0,align:0,seam:0,steady:0};
     const focus=withoutRulings(current,raw.data);
+    const streaks=localStreaks(focus.values,raw.data);
+    const oldTarget=target;
     const candidates=[];
     let sharp=0;
     for(const b of blocks){
@@ -1265,6 +1352,12 @@ export function createPage(photo,ref,H0){
         const spot=softWord(focus,b.rect);
         if(spot){fail='focus';if(!archived)b.soft=spot;}
       }
+      if(!archived&&fail!=='covered'&&fail!=='light')b.observed=true;
+      const streak=streaks.find(([u,v])=>u>=x-56&&u<x+w+56&&v>=y-17&&v<y+h+17);
+      if(streak&&ink){
+        fail='focus';
+        if(!archived)b.soft=[streak[0]/W,streak[1]/D];
+      }
       // A crease or passing shadow in the first view can set b.ink.
       // Permit a new paper observation only for *unfinished* regions.
       // Do not infer paper from glare or overwrite confidently seen ink.
@@ -1278,7 +1371,8 @@ export function createPage(photo,ref,H0){
       // One passing crease or unregistered frame cannot erase the page.
       if(evidence){
         // Keep a veto after a two-axis stroke, even if a later view loses contrast.
-        if(!b.shaped&&(q.axes>=q.features*.08||q.focused)&&hasStroke(focus.values,b.rect,true))b.shaped=true;
+        if(!b.shaped&&(q.axes>=q.features*.08||q.focused)&&
+           hasStroke(focus.values,b.rect,true)&&!(fail==='focus'&&crossingFold(focus,b.rect,q,raw.data)))b.shaped=true;
         if(!b.ink&&!b.done){b.run=0;b.earlyRun=0;b.ink=true;}
         if(!fail){sharp++;if(!archived&&b.shaped)b.strong=true;}
       }
@@ -1291,6 +1385,7 @@ export function createPage(photo,ref,H0){
       }
       if(b.late&&!ink){if(!archived)b.issue=fail||'align';continue;}
       if(fail){
+        if(!archived&&fail==='focus')audit.rejectedFocus++;
         if(!b.done)problems[fail]++;
         if(!archived)b.issue=fail;
         b[run]=0;continue;
@@ -1383,6 +1478,7 @@ export function createPage(photo,ref,H0){
           const fresh=repeat&&(!b.done||emerging)&&
             strokeOffset(previous.values,current.values,b,.82);
           if(!fresh){
+            if(!archived)audit.rejectedJoin++;
             if(!b.done)problems.align++;
             if(!archived)b.issue='align';
             b[run]=0;continue;
@@ -1396,9 +1492,10 @@ export function createPage(photo,ref,H0){
       if(!whole&&!first){
         const blocked=ink&&conflicts.some(c=>
           c.y===y&&c.x+c.w===x||c.y+c.h===y&&x<c.x+c.w&&c.x<x+w);
-        const joined=!blocked&&joinOffset(composite,current.values,raw.data,mask,b,dx,dy);
+        const joined=!blocked&&joinOffset(composite,current.values,raw.data,mask,b,dx,dy,recheck&&b.blank>=3);
         if(!joined){
           if(!b.done&&ink)conflicts.push(b);
+          if(!archived)audit.rejectedJoin++;
           if(!b.done)problems.seam++;
           if(!archived)b.issue='seam';
           continue;
@@ -1432,6 +1529,16 @@ export function createPage(photo,ref,H0){
     }
     if(!archived){previous=current;sequence++;}
     if(upgraded)improvements++;
+    // Inspect the actual output after writing, including seams. An old
+    // green appearance must not override a localized failure in storage.
+    if((upgraded||progress<N)&&blocks.every(b=>b.done&&!b.late)){
+      audit.outputChecks++;
+      for(const [u,v] of localStreaks(composite,out.data)){
+        const b=blocks.find(b=>u>=b.x&&u<b.x+b.w&&v>=b.y&&v<b.y+b.h);
+        if(b&&b.ink){b.late=true;b.issue='focus';b.soft=[u/W,v/D];}
+      }
+    }
+    if(oldTarget?.done&&!oldTarget.late)audit.targetFixed++;
     count=0;
     let writing=0,saved=0;
     for(const b of blocks){
@@ -1439,6 +1546,8 @@ export function createPage(photo,ref,H0){
       if(b.ink){writing++;if(b.done)saved++;}
       for(let j=b.y/pitch;j<(b.y+b.h)/pitch;j++)
         mask.fill(+(b.done&&!b.late),j*NX+b.x/pitch,j*NX+(b.x+b.w)/pitch);
+      for(let j=b.y/pitch;j<(b.y+b.h)/pitch;j++)
+        uncertain.fill(+!!(b.observed&&(!b.done||b.late)),j*NX+b.x/pitch,j*NX+(b.x+b.w)/pitch);
       if(b.done)count+=b.w*b.h/(pitch*pitch);
     }
     // Show exact area of the same accepted regions as the overlay.
@@ -1454,7 +1563,7 @@ export function createPage(photo,ref,H0){
     }
     return H;
   }
-  return {merge,mask,owner,get measured(){return measured;},get registered(){return registered;},
+  return {merge,mask,owner,uncertain,audit,get measured(){return measured;},get registered(){return registered;},
     get improvements(){return improvements;},get frames(){return frames;},get count(){return count;},
     get complete(){return progress===N&&!pendingText;},
     get progress(){return progress;},get reason(){return reason;},
@@ -1467,12 +1576,12 @@ export function createPage(photo,ref,H0){
 
 // Both views read the exact same cells after all updates for this frame.
 // No pose means no camera tint, even if an earlier frame was complete.
-export function paint(pixels,map,mask,H,edges,tintOnly=false){
+export function paint(pixels,map,mask,H,edges,tintOnly=false,uncertain=null){
   const {width:w,height:h,data}=pixels,m=map.data;
   const inv=H&&inverse(H);
   for(let i=0;i<N;i++){
     const p=i*4;
-    m[p]=mask[i]?36:255;m[p+1]=mask[i]?225:145;m[p+2]=mask[i]?141:30;m[p+3]=255;
+    m[p]=mask[i]?36:255;m[p+1]=mask[i]?225:uncertain?.[i]?219:125;m[p+2]=mask[i]?141:30;m[p+3]=255;
   }
   if(!inv){if(tintOnly)data.fill(0);return;}
   let warm=0;
@@ -1488,13 +1597,13 @@ export function paint(pixels,map,mask,H,edges,tintOnly=false){
     if(!(u>.004&&v>.003&&u<.996&&v<.997))continue;
     if((t&&y<t[0]*x+t[1]+1)||(B&&y>B[0]*x+B[1]-1)||
        (l&&x<l[0]*y+l[1]+1)||(r&&x>r[0]*y+r[1]-1))continue;
-    const saved=mask[(u*NX|0)+(v*NY|0)*NX];
+    const index=(u*NX|0)+(v*NY|0)*NX,saved=mask[index],seen=uncertain?.[index];
     if(tintOnly){
-      data[i]=saved?0:255;data[i+1]=saved?224:140;data[i+2]=saved?103:8;data[i+3]=saved?99:62;
+      data[i]=saved?0:255;data[i+1]=saved?224:seen?218:123;data[i+2]=saved?103:8;data[i+3]=saved?99:62;
       continue;
     }
     if(!saved){
-      data[i]=data[i]*.62+97;data[i+1]=data[i+1]*.62+50;data[i+2]*=.62;
+      data[i]=data[i]*.62+97;data[i+1]=data[i+1]*.62+(seen?83:47);data[i+2]*=.62;
       continue;
     }
     data[i]*=.54;data[i+1]=data[i+1]*.54+111;data[i+2]=data[i+2]*.54+55;
