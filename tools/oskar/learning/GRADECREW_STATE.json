@@ -1,0 +1,25 @@
+{
+  "task": "GC-EXTENDED-QUESTION-TYPES-01",
+  "operation": "OSKAR-0b9f576c",
+  "pr": 474,
+  "stage": "branch_only",
+  "target": "gradecrew-staging-2026",
+  "prior_admin_rounds": {
+    "hosting": "a36a117061aa735f",
+    "remyMehrfeld30Review": "00034-jej",
+    "processAiTestJob": "00022-yen"
+  },
+  "learning": {
+    "deployed": false,
+    "scheduled": false,
+    "new_model_requests": 0,
+    "tests": {
+      "synthetic_js": 32,
+      "private_package": "pending",
+      "browser": "pending",
+      "live": "pending"
+    }
+  },
+  "production": false,
+  "follow_up": "Private Montage mit geprüftem Admin-Runden-Paket und vollständige Abnahme laut README.md"
+}

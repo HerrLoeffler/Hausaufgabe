@@ -6,7 +6,7 @@ const distinct=xs=>[...new Set(xs)];
 const lenses=['Direkt','Fehlersuche','Gegenprobe'];
 const id=x=>hash(x).slice(0,24);
 const signature=p=>id([p.kind,p.kind==='system'?p.steps:[...p.steps].sort(),p.lens||'Direkt']);
-const blank=binding=>({binding,revision:0,rows:[],grants:{},revoked:{},serial:0});
+const blank=binding=>({schema:'learn.1',binding,revision:0,rows:[],grants:{},revoked:{},serial:0});
 function eligible(c){
  const s=c.score;
  return Boolean(c.transfer&&s&&s.total>=28&&s.total<=36&&s.criteria.length===12&&
@@ -86,7 +86,7 @@ function rank(lab,m){
 function start(G,plans,m,seed,origin=seed){
  if(!Array.isArray(plans)||!plans.length||plans.length>10||!origin)throw Error('Keine gültige Ausgangsserie.');
  const {explored,candidates}=explore(G,plans,m,seed);
- const lab={seed,origin,explored,revision:0,cards:candidates.map(x=>check(G,x.plan,seed,x.source))};
+ const lab={seed,origin,originals:plans,explored,revision:0,cards:candidates.map(x=>check(G,x.plan,seed,x.source))};
  if(!lab.cards.length)throw Error('Keine prüfbaren Ideen.');
  lab.top=rank(lab,m);
  return lab
