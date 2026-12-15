@@ -1,0 +1,70 @@
+{
+  "source": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "codec": "h264",
+    "count": 900,
+    "seconds": 30.0,
+    "fps": 30,
+    "rate": 48000,
+    "audio": "aac",
+    "channels": 2,
+    "peak": -1.429,
+    "frames_sha": "64d7cc99e076db905943fc438dfc78717d39e5458fbcc2eb2187cebe4e88d4d7",
+    "sha": "1e41e363faf57fefee502319eaad9961b74d3ad0b92d662842a10f8bfe9a902d"
+  },
+  "musicSrc": {
+    "resolution": [
+      1920,
+      1080
+    ],
+    "codec": "h264",
+    "count": 900,
+    "seconds": 30.0,
+    "fps": 30,
+    "rate": 48000,
+    "audio": "aac",
+    "channels": 2,
+    "peak": -2.835,
+    "frames_sha": "64d7cc99e076db905943fc438dfc78717d39e5458fbcc2eb2187cebe4e88d4d7",
+    "sha": "a9fb5ac8f30f8f01d5e0fc2fc3b6d235e21c85f6087cdf50861cc037c839665b"
+  },
+  "GradeCrew-Deck-4K.mp4": {
+    "resolution": [
+      3840,
+      2160
+    ],
+    "codec": "h264",
+    "count": 900,
+    "seconds": 30.0,
+    "fps": 30,
+    "rate": 48000,
+    "audio": "aac",
+    "channels": 2,
+    "peak": -1.429,
+    "frames_sha": "c7669a5c8f7ec211a0100813e357422deb76e4947bc4a2ba70c223eeda61fa0c",
+    "sha": "65a963ed1d43106c2c26fe16cac2ff0a0dce3deccc9dc99e4da627b595a78d3e"
+  },
+  "GradeCrew-Pitch-Musik-4K.mp4": {
+    "resolution": [
+      3840,
+      2160
+    ],
+    "codec": "h264",
+    "count": 900,
+    "seconds": 30.0,
+    "fps": 30,
+    "rate": 48000,
+    "audio": "aac",
+    "channels": 2,
+    "peak": -2.899,
+    "frames_sha": "c7669a5c8f7ec211a0100813e357422deb76e4947bc4a2ba70c223eeda61fa0c",
+    "sha": "434887d2f4ff41a6ccc262b9b7457563ce42d9a815b60b8874d1e58a63e38c30"
+  },
+  "Studio": {
+    "sha": "51139b231407a1f39c26e3bac0a4f1adc3b7a836a32f37025b3bae2284fec66c",
+    "bytes": 35244509
+  }
+}
