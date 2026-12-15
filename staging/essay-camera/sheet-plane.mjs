@@ -1010,6 +1010,94 @@ function ruling(s,[x,y,w,h],q){
   return straight(w,h,1,W)||straight(h,w,W,1);
 }
 
+// Dense, black printed markings can make the mean brightness look like
+// shadow. Require repeated sharp transitions in both directions AND real
+// light paper between dark marks. A flat obstruction cannot qualify.
+function densePrint(im,[x,y,w,h],q){
+  if(!q.focused||q.score<.79||q.detail<.74||q.axes<Math.max(28,q.features*.20))return false;
+  const a=im.values;
+  let white=0,dark=0,across=0,down=0,n=0;
+  for(let j=y+4;j<y+h-4;j+=2)for(let i=x+4;i<x+w-4;i+=2){
+    const k=j*W+i;
+    n++;if(a[k]>180)white++;if(a[k]<85)dark++;
+    if(Math.abs(a[k-2]-a[k+2])>100)across++;
+    if(Math.abs(a[k-2*W]-a[k+2*W])>100)down++;
+  }
+  return white>n*.21&&dark>n*.12&&Math.min(across,down)>n*.075;
+}
+
+// Replacing several neighbours together is allowed only if their saved
+// strokes survive in the new exposure. Estimate a common translation in
+// the saved ink, then check every old block, including short words. This
+// is a verification transform only. No cumulative resampling of the JPEG.
+function retainedInk(saved,next,alpha,group){
+  const marks=[];
+  for(const {b} of group){
+    if(!b.done||!b.ink)continue;
+    const points=[];
+    for(let j=b.y+2;j<b.y+b.h-2;j+=2)for(let i=b.x+2;i<b.x+b.w-2;i+=2){
+      const k=j*W+i;
+      if(saved[k]<180&&Math.max(saved[k-2],saved[k+2],saved[k-2*W],saved[k+2*W])-saved[k]>42)points.push(k);
+    }
+    if(points.length<8)return false;
+    marks.push(points);
+  }
+  if(!marks.length)return false;
+  const sample=marks.flat(),step=Math.max(1,Math.floor(sample.length/96));
+  if(sample.length<36)return false;
+  let best=-1,offset=0;
+  for(let v=-14;v<=14;v++)for(let u=-14;u<=14;u++){
+    const d=v*W+u;
+    let score=0;
+    for(let i=0;i<sample.length;i+=step){
+      const k=sample[i],p=k+d;
+      if(!alpha[4*p+3]||Math.abs(p%W-k%W)>14)continue;
+      score+=Math.max(next[p-2],next[p+2],next[p-2*W],next[p+2*W])-next[p];
+    }
+    if(score>best){best=score;offset=d;}
+  }
+  for(const points of marks){
+    let matched=0;
+    for(const k of points){
+      const p=k+offset;
+      if(Math.abs(p%W-k%W)>14||!alpha[4*p+3])continue;
+      if(Math.min(next[p],next[p+1],next[p-1],next[p-W],next[p+W])<=saved[k]+42)matched++;
+    }
+    if(matched<points.length*.94)return false;
+  }
+  return true;
+}
+
+// Reopen the *cut*, not the saved work. A fold can move one whole line
+// relative to the rest of the sheet. Two independently confirmed sides
+// can then disagree forever at a fixed cut. Move the cut to the outer
+// perimeter of a contiguous group captured sharply in one exposure.
+// Validate everything before writing the first pixel.
+function repairGroup(seed,blocks,candidates,previous,current,rgba,mask,composite){
+  const touches=(a,b)=>((a.x+a.w===b.x||b.x+b.w===a.x)&&a.y===b.y)||
+    ((a.y+a.h===b.y||b.y+b.h===a.y)&&a.x<b.x+b.w&&b.x<a.x+a.w);
+  const region=new Set([seed]);
+  for(const b of region){
+    for(const n of blocks)if(!region.has(n)&&(n.ink||n.late)&&touches(b,n)){
+      if(region.size>=24)return;
+      region.add(n);
+    }
+  }
+  const group=candidates.filter(c=>region.has(c.b));
+  if(group.length!==region.size||group.some(({b,ink,detail,repeat})=>
+    !ink||!repeat||b.late||b.done&&(!b.ink||detail<b.detail-.018)||
+    !strokeOffset(previous,current,b,.82)))return;
+  if(!retainedInk(composite,current,rgba,group))return;
+  const outside=mask.slice();
+  for(const {b} of group)for(let j=b.y/pitch;j<(b.y+b.h)/pitch;j++)
+    outside.fill(0,j*NX+b.x/pitch,j*NX+(b.x+b.w)/pitch);
+  for(const {b} of group){
+    const shift=joinOffset(composite,current,rgba,outside,b,0,0);
+    if(!shift||shift[0]||shift[1])return;
+  }
+  return group;
+}
+
 // Local sampling rate in real camera pixels per output pixel. Account
 // for perspective and foreshortening, not the size of the enlarged JPEG.
 function sampling(H,rx,ry,{x,y,w,h}){
@@ -1160,7 +1248,8 @@ export function createPage(photo,ref,H0){
       const ink=!ruled&&!q.flat&&q.features>=12&&hasStroke(focus.values,b.rect);
       let fail;
       if(warm<samples*.35&&obstructed(raw.data,b.rect))fail='covered';
-      else if(q.light<123||q.shaded||(!whitePaper&&(q.glare||q.clipped>.9)))fail='light';
+      else if(((q.light<123||q.shaded)&&!(ink&&densePrint(focus,b.rect,q)))||
+          (!whitePaper&&(q.glare||q.clipped>.9)))fail='light';
       else if(density<.71)fail='distance';
       else if(ink&&(!q.focused||q.detail<.61||q.score<.70)&&!fineEdges(focus,b.rect,q))fail='focus';
       else if(ink&&q.score<.98){
@@ -1202,7 +1291,8 @@ export function createPage(photo,ref,H0){
       // already green text, but zoom alone may not rescue poor focus.
       const score=ink?q.detail+.11*Math.log2(Math.min(2,density)):.05;
       if(ink&&b.done&&b.ink&&q.detail<b.detail-.035)continue;
-      candidates.push({b,ink,score,detail:q.detail,recheck,emerging});
+      const repeat=!!(ink&&!archived&&previous&&b.lastSharp===sequence);
+      candidates.push({b,ink,score,detail:q.detail,recheck,emerging,repeat});
     }
     // A bad frame cannot confirm even blank regions merely by being bright.
     // Prefer a coherent full exposure when it improves the whole document.
@@ -1213,7 +1303,12 @@ export function createPage(photo,ref,H0){
       candidates.every(({b,score,detail,recheck,emerging})=>!recheck&&
         (!emerging||previous&&b.lastSharp===sequence)&&
         (!b.done||score>=b.best-.02&&detail>=b.detail-.02))&&
-      candidates.some(({b,score,ink})=>ink&&score>b.best+.022)&&progress<N;
+      candidates.some(({b,score,ink})=>ink&&score>b.best+.022)&&progress<N&&
+      // An otherwise sharp sheet can still hide a whole word. If the
+      // latest exposure cannot account for existing writing, only try
+      // checked local joins, never replace the whole image wholesale.
+      candidates.every(({b})=>!b.done||!b.ink||
+        strokeOffset(composite,current.values,b,.78));
     let upgraded=false,write;
     const copy=(b,dx,dy)=>{
       write??=illumination(current,raw.data);
@@ -1233,9 +1328,8 @@ export function createPage(photo,ref,H0){
     // join. It could pin the other side to a different displacement and
     // make a subsequent good image impossible to insert.
     const conflicts=[];
-    for(const {b,ink,score,detail,recheck,emerging} of candidates){
+    for(const {b,ink,score,detail,recheck,emerging,repeat} of candidates){
       const {x,y,w,h}=b;
-      const repeat=ink&&!archived&&previous&&b.lastSharp===sequence;
       if(ink&&!archived)b.lastSharp=sequence+1;
       if(!sharp||(!ink&&!focusedPage)){
         if(!archived){b.blank=0;b.issue='context';}
@@ -1310,6 +1404,19 @@ export function createPage(photo,ref,H0){
       if(!archived&&b.done&&ink&&(emerging||detail>b.detail+.014))repairs++;
       b.done=true;b.late=false;b.ink=ink;b.best=score;b.detail=detail;
       if(!first){copy(b,dx,dy);if(ink)upgraded=true;}
+    }
+    if(!archived&&previous&&conflicts.length){
+      // Try one blocked region at a time. On a continued conflict rotate
+      // between regions. Never bypass registration or focus by waiting.
+      const seed=conflicts[sequence%conflicts.length];
+      const group=repairGroup(seed,blocks,candidates,previous.values,current.values,raw.data,mask,composite);
+      if(group){
+        for(const {b,score,detail} of group){
+          b.done=true;b.best=score;b.detail=detail;b.issue='steady';
+          copy(b,0,0);
+        }
+        upgraded=true;repairs++;
+      }
     }
     if(promote&&upgraded){
       base=current;
