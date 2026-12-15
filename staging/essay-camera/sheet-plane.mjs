@@ -50,7 +50,7 @@ function solveLinear(r,n){
 }
 // Fit a boundary from many independent rays. Reject short marks inside the
 // sheet, shadows across its middle and page edges cropped out of view.
-function line(hits,size){
+function line(hits,size,minSpan=.24){
   if(hits.length<10)return;
   let best=[],span=0;
   const step=Math.max(1,Math.floor(hits.length/12));
@@ -61,7 +61,7 @@ function line(hits,size){
     if(c.length>best.length)best=c;
   }
   if(best.length<10||best.length<hits.length*.5)return;
-  span=best.at(-1)[0]-best[0][0];if(span<size*.24)return;
+  span=best.at(-1)[0]-best[0][0];if(span<size*minSpan)return;
   let x=0,y=0,xx=0,xy=0;
   for(const [u,v] of best){x+=u;y+=v;xx+=u*u;xy+=u*v;}
   const a=(xy-x*y/best.length)/(xx-x*x/best.length);
@@ -158,6 +158,29 @@ export function borders(im){
       paperCut=Math.max(paperCut,local.level);
     }else lines.push(refineBoundary(im,side,direct));
   }
+  // A tilted close-up may show a wedge of desk just a few pixels
+  // wide. Only look for this short second side beside an established
+  // long edge, using densely sampled, high-contrast crossings.
+  if(lines.filter(Boolean).length===1){
+    const side=lines.findIndex(Boolean);
+    for(const i of [(side+1)%4,(side+3)%4]){
+      const along=i%2===0,dim=along?h:w,len=along?w:h;
+      const rev=i===1||i===2,step=(along?w:1)*(rev?-1:1),hits=[];
+      for(let q=1;q<len-1;q++){
+        const start=(along?q:q*w)+(rev?(dim-1)*-step:0);
+        const outer=s[start],inner=s[start+16*step],mid=(outer+inner)*.5;
+        if(inner<130||inner-outer<52)continue;
+        for(let d=2;d<15;d++){
+          const k=start+d*step;
+          if(s[k]<mid||s[k-step]>=mid)continue;
+          const v=d-(s[k]-mid)/(s[k]-s[k-step]);
+          hits.push([q,rev?dim-1-v:v]);break;
+        }
+      }
+      const edge=line(hits,len,.12);
+      if(edge&&hits.length>=len*.10)lines[i]=edge;
+    }
+  }
   const [t,r,b,l]=lines;
   const quad=[cross(l,t),cross(r,t),cross(r,b),cross(l,b)];
   const result={lines,quad,cut:paperCut};
@@ -206,9 +229,9 @@ function edgeError(H,edges,w,h){
 
 // Compare stroke locations independently of the boundary detector. Repeated
 // page outlines cannot establish that the camera is still on the same sheet.
-function stroke(im,u,v){
+function stroke(im,u,v,r=3){
   const w=im.width,k=Math.round(u)+w*Math.round(v),s=im.values;
-  return Math.max(0,Math.max(s[k-3],s[k+3],s[k-3*w],s[k+3*w])-s[k]-8);
+  return Math.max(0,Math.max(s[k-r],s[k+r],s[k-r*w],s[k+r*w])-s[k]-8);
 }
 function patterns(im,H){
   const pts=[];
@@ -218,12 +241,12 @@ function patterns(im,H){
   }
   return pts;
 }
-function similarity(pts,im,H){
+function similarity(pts,im,H,r=3){
   let aa=0,bb=0,ab=0,n=0;
   for(const [x,y,a] of pts){
     const [u,v]=point(H,x,y);
-    if(u<5||v<5||u>=im.width-5||v>=im.height-5)continue;
-    const b=stroke(im,u,v);
+    if(u<r+2||v<r+2||u>=im.width-r-2||v>=im.height-r-2)continue;
+    const b=stroke(im,u,v,r);
     if(a>10&&b>10)n++;
     aa+=a*a;bb+=b*b;ab+=a*b;
   }
@@ -428,15 +451,19 @@ function referenceTracker(ref,H0){
   return (im,edges,archived=false)=>{
     if(im.width!==orig.width||im.height!==orig.height)return;
     const frame=soften(im);
-    const valid=H=>isSane(H)&&edgeError(H,edges,im.width,im.height)<3&&similarity(pts,frame,H)>.70&&
-      lettering(letters,frame,H)>.38&&
+    // At > 1.8× magnification a 3 px probe can fall entirely inside
+    // a stroke. Retry at twice the radius only with stronger independent
+    // letter agreement, both bounding sides, and the same paper checks.
+    const valid=H=>isSane(H)&&edgeError(H,edges,im.width,im.height)<3&&
+      (similarity(pts,frame,H)>.70&&lettering(letters,frame,H)>.38||
+       known.length===1&&Math.abs(H[0])>1.8*H0[0]&&similarity(pts,frame,H,6)>.70&&lettering(letters,frame,H)>.5)&&
       (edges.H||agreesWithPaper(frame,H,edges.cut??135));
     const keep=H=>{if(!archived){last=H;lost=0;}return H;};
-    if(edges.H&&valid(edges.H))return keep(edges.H);
     const known=[];
     edges.quad.forEach((p,i)=>{
       if(p&&p[0]>=0&&p[1]>=0&&p[0]<im.width&&p[1]<im.height)known.push([...unit[i],...p]);
     });
+    if(edges.H&&valid(edges.H))return keep(edges.H);
     function fit(prediction){
       const warp=mul(prediction,inv),rows=[];
       // A cropped corner contains only a fraction of the original landmarks.
@@ -695,6 +722,22 @@ function illumination(im,data){
     }
   };
 }
+// A horizontal shake can leave the horizontal edges of every line
+// razor sharp. Check both axes of the structure tensor, including the
+// cross term for diagonal motion. Exclude the desk, outer paper edges
+// and invalid pixels in cropped views. Featureless paper has no vote.
+function smeared(s,rgba){
+  let xx=0,yy=0,xy=0,n=0;
+  for(let y=16;y<D-16;y+=3)for(let x=16;x<W-16;x+=3){
+    const k=x+y*W;
+    if(!rgba[4*(k-W-1)+3]||!rgba[4*(k+W+1)+3]||
+       !rgba[4*(k-W+1)+3]||!rgba[4*(k+W-1)+3])continue;
+    const dx=s[k+1]-s[k-1],dy=s[k+W]-s[k-W];
+    if(dx*dx+dy*dy<900)continue;
+    xx+=dx*dx;yy+=dy*dy;xy+=dx*dy;n++;
+  }
+  return n>380&&Math.hypot(xx-yy,2*xy)>.79*(xx+yy);
+}
 export function createPage(photo,ref,H0){
   const locate=tracker(ref,H0);
   photo.width=W;photo.height=D;
@@ -743,7 +786,16 @@ export function createPage(photo,ref,H0){
     warp(g.getImageData(0,0,shot.width,shot.height),im,H,raw);
     const current=gray(raw);
     frames++;
-    if(!base){base=current;blocks=regions(current);}
+    if(smeared(current.values,raw.data)||(!base&&!edges.H)){
+      // Never let a streak become handwriting, a cut line or a reference
+      // for later alignment. An unconfirmed preview is not exportable.
+      if(frames===1)out.data.set(raw.data);
+      for(const b of blocks||[]){b[run]=0;b.suspect=false;}
+      if(!archived){reason='steady';moving=true;}
+      return H;
+    }
+    const first=!base;
+    if(first){base=current;blocks=regions(current);}
     let white=0,samples=0,warm=0;
     for(let i=0;i<current.values.length;i+=257)if(raw.data[4*i+3]){
       samples++;if(current.values[i]>=253)white++;
@@ -797,7 +849,7 @@ export function createPage(photo,ref,H0){
       for(let j=b.y/pitch;j<(b.y+b.h)/pitch;j++)
         owner.fill(frames,j*NX+b.x/pitch,j*NX+(b.x+b.w)/pitch);
     };
-    if(frames===1)copy({x:0,y:0,w:W,h:D},0,0);
+    if(first)copy({x:0,y:0,w:W,h:D},0,0);
     const promote=whole&&blocks.every(b=>b.done||b[run]>0);
     for(const {b,ink,score,detail} of candidates){
       const {x,y,w,h}=b;
@@ -808,7 +860,7 @@ export function createPage(photo,ref,H0){
       }
       if(!whole&&b.done&&(score<b.best+.014||detail<b.detail-.02))continue;
       let dx=0,dy=0;
-      if(!whole&&ink&&frames>1){
+      if(!whole&&ink&&!first){
         let shift=strokeOffset(base.values,current.values,b);
         if(!shift&&b.done){
           // The first exposure can remain blurry long after a better
@@ -826,7 +878,7 @@ export function createPage(photo,ref,H0){
       // Only consecutive qualifying observations permit a new green region.
       if(!b.done&&++b[run]<2){problems.steady++;continue;}
       b.done=true;b.best=score;b.detail=detail;
-      if(frames>1){copy(b,dx,dy);if(ink)upgraded=true;}
+      if(!first){copy(b,dx,dy);if(ink)upgraded=true;}
     }
     if(promote&&upgraded){
       base=current;
