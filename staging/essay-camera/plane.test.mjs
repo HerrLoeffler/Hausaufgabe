@@ -29,6 +29,50 @@ const ref=fake(page),start=borders(ref);
 test('projective paper fit on four tilted sides',()=>{
   corners(start.H).forEach(([x,y],i)=>assert.ok(Math.hypot(x-page[i][0],y-page[i][1])<1.6));
 });
+function desk(quad,level,shadow=false){
+  const im=fake(quad);
+  for(let i=0;i<im.values.length;i++){
+    const x=i%width,y=Math.floor(i/width),v=im.values[i];
+    const shade=shadow?Math.min(1,.54+Math.max(0,x+y*.3-200)/160):1;
+    im.values[i]=Math.round((v===35?level:v)*shade+2*Math.sin(i*37));
+  }
+  return im;
+}
+for(const [name,q,level,shadow] of [
+  ['light desk',page,202,false],
+  ['deep diagonal shadow',page,54,true],
+  ['narrow margin',[[19,3],[365,4],[365,508],[18,508]],45,false]
+])test('full paper boundary on '+name,()=>{
+  const im=desk(q,level,shadow),edge=borders(im);
+  assert.ok(edge.H,'four edges missing');
+  corners(edge.H).forEach(([x,y],i)=>assert.ok(Math.hypot(x-q[i][0],y-q[i][1])<2));
+  assert.ok(tracker(im,edge.H)(im,edge),'same sheet must register twice');
+});
+test('do not mistake cropped text or plain tabletop for a full sheet',()=>{
+  for(const im of [desk(corner,202),desk([[-30,-14],[413,-17],[424,535],[-28,529]],206)]){
+    assert.equal(borders(im).H,undefined);
+  }
+  const plain=desk(page,201);
+  plain.values.fill(207);assert.equal(borders(plain).H,undefined);
+});
+test('a sheet without resolved text has only a tentative outline',()=>{
+  const im=fake(page);
+  for(let i=0;i<im.values.length;i++)if(im.values[i]!==35)im.values[i]=230;
+  const edges=borders(im);
+  assert.equal(edges.H,undefined);
+  assert.ok(edges.candidate);
+  corners(edges.candidate).forEach(([x,y],i)=>assert.ok(Math.hypot(x-page[i][0],y-page[i][1])<2));
+});
+test('a zoomed corner still registers on a light desk',()=>{
+  const first=desk(page,201),H=borders(first).H;
+  assert.ok(H,'initial full page');
+  const im=desk(corner,201),edges=borders(im);
+  assert.ok(edges.quad[3],'corner must be visible');
+  const pose=tracker(first,H)(im,edges);
+  assert.ok(pose,'corner not recognised');
+  const [x,y]=point(pose,0,1);
+  assert.ok(Math.hypot(x-corner[3][0],y-corner[3][1])<3);
+});
 test('green follows the physical sheet and agrees with all visible map coordinates',()=>{
   const H=start.H,inv=inverse(H);
   const mask=Uint8Array.from({length:N},(_,i)=>Number(i%NX<NX*.52&&i>N*.57));
