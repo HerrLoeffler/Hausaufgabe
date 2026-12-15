@@ -121,7 +121,12 @@ function setup(mode){
  const click=async t=>{await wait(()=>btn(t)&&!btn(t).disabled);btn(t).click()};
  const ready=()=>wait(()=>!host.querySelector('[aria-busy]'));
  const dispose=mountScan(host,{call,answer});
- return {move,expose,bitmap,host,answer,click,btn,ready,dispose,calls,state,img:()=>img,stops:()=>stops,opens:()=>opens,close:()=>{dispose();win.close();}};
+ function pencil(soft){
+   ctx.drawImage(master,0,0);
+   ctx.save();ctx.fillStyle='#777';ctx.font='25px Arial';
+   ctx.filter=soft?'blur(2px)':'none';ctx.fillText('Wolken',1190,1380);ctx.restore();
+ }
+ return {pencil,move,expose,bitmap,host,answer,click,btn,ready,dispose,calls,state,img:()=>img,stops:()=>stops,opens:()=>opens,close:()=>{dispose();win.close();}};
 }
 for(const mode of ['pilot','delayed','cancel','deny','manual','wrong','error']){
  test('live student '+mode,async t=>{
@@ -380,6 +385,24 @@ test('a fragment of sharp text is a local preview only and the camera can recove
   await f.click('Fertig');
   assert.equal(document.querySelector('progress').value,15645);
   assert.ok(f.btn('Speichern und lesen lassen'));
+  assert.deepEqual(f.calls,['list']);
+  await f.click('Abbrechen');await f.ready();
+});
+
+test('late pencil word replaces the finish button with a check, then a sharp view resolves it',async t=>{
+  const f=setup('pilot');t.after(f.close);
+  await f.click('Aufsatz live scannen');
+  await wait(()=>f.btn('Fertig'));
+  f.pencil(true);
+  await wait(()=>f.btn('Ansehen'));
+  assert.equal(f.btn('Fertig'),undefined);
+  assert.equal(document.querySelector('dialog span').textContent,'Schrift prüfen');
+  assert.equal(f.stops(),0);
+  assert.deepEqual(f.calls,['list']);
+  f.pencil(false);
+  await wait(()=>f.btn('Fertig'));
+  assert.equal(document.querySelector('dialog span').textContent,'100 % gescannt');
+  await f.click('Fertig');await wait(()=>f.btn('Speichern und lesen lassen'));
   assert.deepEqual(f.calls,['list']);
   await f.click('Abbrechen');await f.ready();
 });

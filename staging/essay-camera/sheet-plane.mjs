@@ -753,6 +753,7 @@ function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy){
       const p=start+along*i;
       if(!confirmed[Math.floor(p/W/pitch)*NX+Math.floor(p%W/pitch)])continue;
       for(let j=2;j<=14;j+=2){
+        if(along===W&&(p%W-j*inside<0||p%W-j*inside>=W))continue;
         const k=p-j*inside,px=k%W;
         if(px<12||px>=W-12||k<12*W||k>=(D-12)*W)continue;
         const u=a[k+2]-a[k-2],v=a[k+2*W]-a[k-2*W],e=u*u+v*v;
@@ -773,6 +774,11 @@ function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy){
         if(!confirmed[Math.floor(k/W/pitch)*NX+Math.floor(k%W/pitch)])continue;
         const q=k+offset;
         if(!alpha[4*q+3])return false;
+        // Never allow a +/-4 sample to wrap into the next row or read
+        // stale colour in the transparent part of a cropped exposure.
+        if(q%W<4||q%W>=W-4||q<4*W||q>=(D-4)*W||
+            !alpha[4*(q-4*along)+3]||!alpha[4*(q+4*along)+3]||
+            !alpha[4*(q-4*inside)+3])continue;
         if(a[k]>199&&b[q]>199)continue;
         const paperA=Math.max(a[k-4*along],a[k+4*along],a[k-4*inside],a[k]);
         const paperB=Math.max(b[q-4*along],b[q+4*along],b[q-4*inside],b[q]);
@@ -821,6 +827,69 @@ function joinOffset(a,b,alpha,confirmed,{x,y,w,h},dx,dy){
     if(q>best){best=q;shift=[u,v];}
   }
   return shift&&intact(...shift)?shift:null;
+}
+
+// Camera focus must be supported by the writing, not the preprinted grid.
+// Estimate only repeated, page-spanning, narrow lines after rectification.
+// Subtract their median contrast on an analysis copy, never on the output.
+// A lone underline, local dash or short row of numbers is not a pattern.
+function withoutRulings(im,rgba){
+  const src=im.values;
+  function detect(size,len,across,along){
+    const peaks=[],hist=new Uint16Array(256);
+    for(let i=5;i<size-5;i++){
+      let total=0,hits=0;
+      const start=i*across;
+      for(let j=12;j<len-12;j+=11){
+        const k=start+j*along;
+        if(!rgba[4*k+3])continue;
+        total++;
+        if(Math.min(src[k-4*across],src[k+4*across])-src[k]>=10)hits++;
+      }
+      if(total<35||hits<total*.64)continue;
+      let p=peaks.at(-1);
+      if(!p||i>p.end+1){p={start:i,end:i};peaks.push(p);}
+      p.end=i;
+    }
+    const runs=peaks.filter(p=>p.end-p.start<=4);
+    if(runs.length<3)return [];
+    const repeated=new Set();
+    for(let k=2;k<runs.length;k++){
+      const a=runs[k-2].start,b=runs[k-1].start,c=runs[k].start;
+      if(b-a>=16&&b-a<=120&&Math.abs(c-2*b+a)<=2)
+        for(let r=k-2;r<=k;r++)repeated.add(runs[r]);
+    }
+    const lines=[];
+    for(const {start,end} of repeated)for(let i=start-1;i<=end+1;i++){
+      hist.fill(0);let n=0;
+      for(let j=12;j<len-12;j+=5){
+        const k=i*across+j*along;
+        if(!rgba[4*k+3])continue;
+        const ref=Math.max(src[(start-3)*across+j*along],src[(end+3)*across+j*along]);
+        hist[Math.max(0,ref-src[k])]++;
+        n++;
+      }
+      let mid=n/2,contrast=0;
+      while(contrast<255&&mid>hist[contrast])mid-=hist[contrast++];
+      if(contrast>=4)lines.push([i,contrast]);
+    }
+    return lines;
+  }
+  const rows=detect(D,W,W,1),cols=detect(W,D,1,W);
+  if(!rows.length&&!cols.length)return im;
+  const values=src.slice();
+  function remove(lines,n,across,along){
+    for(const [i,contrast] of lines)for(let j=4;j<n-4;j++){
+      const k=i*across+j*along;
+      // The grid intersection has only one visible top layer.
+      const paper=Math.max(src[k-4*across],src[k+4*across],
+        src[k-4*across+4*along],src[k+4*across-4*along]);
+      values[k]=Math.max(values[k],Math.min(paper,src[k]+contrast));
+    }
+  }
+  remove(rows,W,W,1);
+  remove(cols,D,1,W);
+  return {values,width:W,height:D};
 }
 
 // A plain strip of a ruled sheet can be high contrast and still have
@@ -976,6 +1045,7 @@ export function createPage(photo,ref,H0){
       if(raw.data[i*4]-raw.data[i*4+2]>50)warm++;
     }
     const whitePaper=white>samples*.53,problems={covered:0,distance:0,light:0,focus:0,align:0,seam:0,steady:0};
+    const focus=withoutRulings(current,raw.data);
     const candidates=[];
     let sharp=0;
     for(const b of blocks){
@@ -984,18 +1054,18 @@ export function createPage(photo,ref,H0){
       const seen=visible(raw.data,x,y,w,h);
       if(!archived){b.seen=!!seen;b.issue=seen?'steady':'outside';b.soft=null;}
       if(!seen){b[run]=0;if(!archived)b.blank=0;continue;}
-      const q=quality(current,b.rect);
+      const q=quality(focus,b.rect);
       const density=sampling(H,shot.width/im.width,shot.height/im.height,b);
       if(!archived)b.density=density;
-      const ruled=!b.ink&&ruling(current.values,b.rect,q);
-      const ink=!ruled&&!q.flat&&q.features>=12&&hasStroke(current.values,b.rect);
+      const ruled=!b.ink&&ruling(focus.values,b.rect,q);
+      const ink=!ruled&&!q.flat&&q.features>=12&&hasStroke(focus.values,b.rect);
       let fail;
       if(warm<samples*.35&&obstructed(raw.data,b.rect))fail='covered';
       else if(q.light<123||q.shaded||(!whitePaper&&(q.glare||q.clipped>.9)))fail='light';
       else if(density<.71)fail='distance';
       else if(ink&&(!q.focused||q.detail<.61||q.score<.70))fail='focus';
       else if(ink&&q.score<.98){
-        const spot=softWord(current,b.rect);
+        const spot=softWord(focus,b.rect);
         if(spot){fail='focus';if(!archived)b.soft=spot;}
       }
       // A crease or passing shadow in the first view can set b.ink.
@@ -1003,7 +1073,7 @@ export function createPage(photo,ref,H0){
       // Do not infer paper from glare or overwrite confidently seen ink.
       const recheck=!ink&&b.ink;
       if(recheck&&!fail&&(b.done||archived||b.strong||q.clipped>.20||
-          hasStroke(current.values,b.rect)))fail='align';
+          hasStroke(focus.values,b.rect)))fail='align';
       if(!archived&&(!recheck||fail))b.blank=0;
       const evidence=ink&&fail!=='light'&&fail!=='covered'&&fail!=='distance';
       const emerging=ink&&b.done&&!b.ink;
