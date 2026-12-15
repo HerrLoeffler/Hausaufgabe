@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createCanvas,loadImage} from '@napi-rs/canvas';
+import {gray} from './page-mosaic.mjs';
+import {borders,createPage} from './sheet-plane.mjs';
+const W=1260,H=1788;
+function exposure(blur=0,z=1,shift=0,x=494,size=17,text='blüht',color='#242424',y=670){
+ const shot=createCanvas(1536,2048),g=shot.getContext('2d');
+ g.fillStyle='#35312c';g.fillRect(0,0,1536,2048);
+ g.translate(Math.round(766-z*630)+shift,Math.round(1022-z*894));
+ g.scale(z,z);g.fillStyle='#f2f2f2';g.fillRect(0,0,W,H);
+ g.fillStyle='#242424';g.font='bold 34px Arial';g.fillText('Ein Spaziergang im Garten',92,140);
+ const lines=['Wir gehen jeden Morgen in den Garten und nehmen dazu unseren Hund mit.',
+ 'Ein rotes Blatt fällt aus dem Baum. Der kleine Igel läuft quer über den Weg.',
+ 'Ein kleiner Vogel sitzt hoch oben in der Eiche und sucht sein Nest.',
+ 'Die Vögel zwitschern und die Bienen summen. Alles ist so schön bunt.',
+ 'Als es langsam dunkel wird, gehe ich über den Hof zu meiner Mutter.'];
+ g.font='24px Arial';
+ for(let i=0;i<19;i++){if(i===6)continue;g.fillText(lines[(i*3+Math.floor(i/5))%5],88+(i*61)%107,250+i*70);}
+ g.font='20px Arial';g.fillText('Die Wiese vor dem Haus',x-242,y);g.fillText('im Frühling und im Sommer.',x+96,y);
+ g.font=size+'px Arial';g.fillStyle=color;
+ if(blur)g.filter='blur('+blur+'px)';
+ g.fillText(text,x,y);
+ const probe=createCanvas(384,512).getContext('2d');
+ probe.drawImage(shot,0,0,384,512);
+ const im=gray(probe.getImageData(0,0,384,512));
+ return [im,borders(im),shot];
+}
+function damage(a,t,x,y){
+ let best=Infinity,detail;
+ for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){
+ let lost=0,spurious=0,ink=0,err=0,n=0;
+ for(let j=y-19;j<=y+5;j++)for(let i=x-3;i<x+78;i++){
+ const k=i+j*W,v=t[k],p=a[k+dx+dy*W];
+ if(v<132){ink++;if(p>175)lost++;}
+ if(v>222&&p<155)spurious++;
+ if(v<215||p<215){err+=(v-p)**2;n++;}
+ }
+ const e=Math.sqrt(err/n);
+ if(e<best){best=e;detail={ink,lost,spurious,rmse:+e.toFixed(2),dx,dy};}
+ }
+ return detail;
+}
+async function evaluate(blur,x=575,size=16,text='blüht',color='#242424',y=670,near=1.5){
+ const view=(b,z=1,d=0)=>exposure(b,z,d,x,size,text,color,y);
+ const first=view(blur),truth=gray(view(0)[2].getContext('2d').getImageData(136,128,W,H)).values;
+ const photo=createCanvas(1,1),p=createPage(photo,first[0],first[1].H);
+ const report=async()=>{
+ p.release();
+ const saved=await loadImage(photo.toBuffer('image/jpeg',93));
+ const g=createCanvas(W,H).getContext('2d');g.drawImage(saved,0,0);
+ return damage(gray(g.getImageData(0,0,W,H)).values,truth,x,y);
+ };
+ const checks=[];let now=0;
+ const feed=shot=>{const h=p.merge(...shot,false,false,now+=360);checks.push([p.progress,p.complete,p.pendingText,p.targetReason,!!h]);};
+ feed(first);feed(view(blur,1,4));
+ const two=await report();feed(view(blur,1,-4));const three=await report();
+ feed(view(0,near,0));feed(view(0,near,4));const close=await report();
+ return {blur,x,size,y,color,near,checks,two,three,close};
+}
+// One word is affected while all neighbouring print stays in focus.
+// Re-render at the actual new sampling scale instead of resizing a saved image.
+// Decode the JPEG for each check. A dark reference pixel <132 counts as lost
+// if it appears above 175; compare the entire word with one common shift.
+test('a third soft overview cannot confirm a missing stroke, a sharp close view can',async t=>{
+  const r=await evaluate(1.5);
+  t.diagnostic(JSON.stringify(r));
+  assert.ok(r.two.ink>70&&r.two.lost>.25*r.two.ink,'expected a real local loss');
+  assert.equal(r.three.lost,r.two.lost,'a translated repeat cannot reveal new detail');
+  assert.ok(!r.checks[1][1]&&!r.checks[2][1],'repeated blur yielded false completion');
+  assert.ok(r.checks.at(-1)[1]&&r.close.lost+r.close.spurious<.10*r.close.ink,
+    'late close view failed to restore the word');
+});
+test('a sharp fine word does not require an extra pass just for its size',async t=>{
+  const r=await evaluate(0);
+  t.diagnostic(JSON.stringify(r));
+  assert.ok(r.checks[2][1]&&r.three.lost+r.three.spurious<.10*r.three.ink);
+});
