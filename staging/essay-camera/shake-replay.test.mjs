@@ -185,3 +185,29 @@ test('stationary dark school ruling is not directional motion',()=>{
   assert.equal(m.moving,false);
   assert.ok(m.progress>N*.9);
 });
+
+test('short streaks next to sharp words need a fresh shot, even after 22 seconds',async()=>{
+  const clear=frame(0,0,0);
+  const truth=gray(clear[2].getContext('2d').getImageData(136,128,W,H)).values;
+  const shots=[4,2,-2,0,3].map(sh=>frame(0,0,sh));
+  for(const [dx,dy] of [[7,7],[0,9],[9,0],[4,9],[4,4],[3,0]]){
+    for(const width of [64,96,132,180,228]){
+      const label=JSON.stringify({dx,dy,width});
+      const bad=frame(dx,dy,0,[498,685,width,60]),photo=createCanvas(1,1);
+      const page=createPage(photo,bad[0],bad[1].H);
+      for(let i=0;i<3;i++){
+        page.merge(...bad,false,false,200*i);
+        assert.equal(page.complete,false,label);
+      }
+      assert.ok(page.uncertain.some(Boolean),label);
+      let first;
+      for(let i=0;i<shots.length;i++){
+        page.merge(...shots[i],false,false,22000+i*250);
+        if(page.complete&&!first)first=await damage(page,photo,truth);
+      }
+      assert.ok(page.complete&&page.audit.outputChecks>0,label);
+      assert.ok(first.body[2]<.05,label+' on first confirmation');
+      assert.ok((await damage(page,photo,truth)).body[2]<.05,label+' on export');
+    }
+  }
+});

@@ -238,6 +238,38 @@ test('slow full frames change to native playback, retain a map and recover the s
  assert.deepEqual(f.calls,['list']);
 });
 
+test('review fits the whole page, local zoom and resume reset only the picture frame',async t=>{
+ const f=setup('pilot');t.after(f.close);
+ await f.click('Aufsatz live scannen');
+ await wait(()=>f.btn('Fertig'));
+ const video=document.querySelector('dialog video'),frame=video.parentElement;
+ const liveHeight=video.style.height;
+ await f.click('Fertig');
+ const photo=frame.querySelector('canvas'),fit=photo.style.height;
+ assert.equal(fit,'54dvh');
+ assert.equal(frame.style.maxHeight,'54dvh');
+ assert.equal(photo.style.objectFit,'contain');
+ await f.click('Größer');
+ assert.equal(photo.style.width,'200%');
+ assert.equal(photo.style.height,'auto');
+ frame.scrollLeft=100;frame.scrollTop=90;
+ await f.click('Kleiner');
+ assert.equal(photo.style.height,fit);
+ assert.equal(photo.style.width,'100%');
+ assert.equal(frame.scrollLeft+frame.scrollTop,0);
+ await f.click('Größer');
+ frame.scrollLeft=100;frame.scrollTop=90;
+ await f.click('Weiter scannen');
+ assert.equal(frame.style.maxHeight,'');
+ assert.equal(frame.scrollLeft+frame.scrollTop,0);
+ assert.equal(video.style.height,liveHeight);
+ await f.click('Fertig');
+ assert.equal(photo.style.height,fit);
+ assert.equal(photo.style.width,'100%');
+ await f.click('Abbrechen');await f.ready();
+ assert.deepEqual(f.calls,['list']);
+});
+
 test('page map stays visible during a long sweep after full green, finish only opens preview',async t=>{
  const f=setup('pilot');t.after(f.close);
  await f.click('Aufsatz live scannen');

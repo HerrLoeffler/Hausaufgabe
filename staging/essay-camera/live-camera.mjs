@@ -379,13 +379,18 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       stop(true);count.textContent='Vorschau';
       live.textContent=examined+' geprüft · '+mosaic.registered+' zugeordnet · '+mosaic.sources+' im Ergebnis';
       map.hidden=true;bar.style.display='none';legend.hidden=true;frame.replaceChildren(photo);frame.style.overflow='auto';
+      // Fit the whole page within the review viewport. Only deliberate
+      // magnification should put text or a footer below the scroll edge.
+      const reviewHeight='54dvh';
+      photo.style.height=reviewHeight;frame.style.maxHeight=reviewHeight;
+      frame.scrollTop=frame.scrollLeft=0;
       const duplicate=previous.some(s=>similar(s,anchor.signature));
       const zoom=control('Größer',()=>{
         const large=zoom.textContent==='Größer';
-        photo.style.width=large?'200%':'100%';photo.style.height=large?'auto':pictureHeight;
+        photo.style.width=large?'200%':'100%';photo.style.height=large?'auto':reviewHeight;
+        if(!large)frame.scrollTop=frame.scrollLeft=0;
         zoom.textContent=large?'Kleiner':'Größer';
       });
-      frame.style.maxHeight='54dvh';
       const redo=control('Noch mal',()=>start());
       const resume=control('Weiter scannen',()=>start(true),!complete);
       const accept=()=>{
@@ -419,7 +424,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       stop(resume);
       if(!resume)clear();
       const token=serial;
-      frame.style.maxHeight='';overlay.width=0;
+      frame.style.maxHeight='';frame.scrollTop=frame.scrollLeft=0;overlay.width=0;
       map.hidden=true;bar.style.display='block';photo.style.cssText=dimensions;frame.style.overflow='hidden';
       frame.replaceChildren(video,overlay,shot);actions.replaceChildren(exit);
       count.textContent='';live.textContent='';live.title='';resolution.textContent='';info.open=false;

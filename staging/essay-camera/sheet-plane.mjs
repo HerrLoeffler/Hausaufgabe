@@ -1208,40 +1208,80 @@ function smeared(s,rgba){
   }
   return n>380&&Math.hypot(xx-yy,2*xy)>.79*(xx+yy);
 }
-// Pool gradients in overlapping word-sized windows. One crisp heading
-// should not outweigh the coherent direction of a blurred line. Require
-// neighbouring windows with matching orientation and weak transitions,
-// excluding single ruled lines and strong, well-resolved lettering.
+// A single fast pan can leave crisp edges perpendicular to the motion.
+// Look for parallel streaks across a word, including short words between
+// sharp neighbours. Pool 16 x 12 cells into overlapping 32 x 24 windows.
+// A ruling or a pen stroke also has a preferred direction. Require texture
+// across both axes and repeated gradients *along* the inferred motion.
 function localStreaks(a,rgba){
-  const nx=Math.ceil(W/32),ny=Math.ceil(D/18),size=nx*ny;
+  const nx=Math.ceil(W/16),ny=Math.ceil(D/12),size=nx*ny;
   const xx=new Float32Array(size),yy=new Float32Array(size),xy=new Float32Array(size);
-  const count=new Uint16Array(size),high=new Uint16Array(size),strength=new Uint32Array(size);
+  const count=new Uint8Array(size),high=new Uint8Array(size),strength=new Uint16Array(size);
   for(let y=10;y<D-10;y+=2){
-    const row=Math.floor(y/18)*nx;
+    const row=Math.floor(y/12)*nx;
     for(let x=10,k=y*W+10;x<W-10;x+=2,k+=2){
       const u=a[k+1]-a[k-1],v=a[k+W]-a[k-W],sq=u*u+v*v;
       if(sq<256||!rgba[4*k+3])continue;
-      const i=row+(x>>5);
+      const i=row+(x>>4);
       xx[i]+=u*u;yy[i]+=v*v;xy[i]+=2*u*v;
       count[i]++;strength[i]+=Math.max(Math.abs(u),Math.abs(v));
       if(sq>128*128)high[i]++;
     }
   }
+  // Local loss of detail matters in relation to *this* page. A naturally
+  // faint pencil stroke, handwriting slant or regular ruling on its own
+  // is not evidence that the camera moved.
   const total=(a,i)=>a[i]+a[i+1]+a[i+nx]+a[i+nx+1];
+  let scene=0,sharp=0;
+  for(let i=0;i<size;i++){scene+=count[i];sharp+=high[i];}
   const spots=[];
-  for(let j=0;j<ny-1;j++){
-    let chain=0,px=0,py=0;
-    for(let col=0;col<nx-1;col++){
+  for(let j=1;j<ny-2;j++){
+    let last=-2,px=0,py=0,chain=0;
+    for(let col=1;col<nx-2;col++){
       const i=nx*j+col,n=total(count,i);
-      if(n<100||total(strength,i)>85*n||total(high,i)>.24*n){chain=0;continue;}
+      if(n<61||total(strength,i)>87*n||total(high,i)>.28*n)continue;
       const A=total(xx,i),B=total(yy,i),u=(A-B)/(A+B),v=total(xy,i)/(A+B);
       const power=u*u+v*v;
-      if(power<.45||power>.987||(Math.abs(v)<.25&&power<.69)){
-        chain=0;continue;
+      if(power<.33||power>.987)continue;
+      const x=col*16,y=j*12;
+      if(!visible(rgba,x-4,y-4,40,32))continue;
+      const angle=Math.atan2(v,u)/2;
+      const step=Math.abs(Math.round(2*Math.cos(angle))*W-Math.round(2*Math.sin(angle)));
+      if(!step)continue;
+      let cross=0,energy=0,rows=0,cols=0;
+      for(let t=0;t<24;t+=2){
+        let hits=0;
+        for(let l=0,k=(y+t)*W+x;l<32;l+=2,k+=2){
+          const dx=a[k+1]-a[k-1],dy=a[k+W]-a[k-W],sq=dx*dx+dy*dy;
+          if(sq<256)continue;
+          hits++;cols|=1<<(l>>1);
+          for(let d=-step;d<=step;d+=2*step){
+            const p=k+d,g=a[p+1]-a[p-1],h=a[p+W]-a[p-W];
+            cross+=2*(dx*g+dy*h);energy+=sq+g*g+h*h;
+          }
+        }
+        if(hits>=3)rows++;
       }
-      chain=(u*px+v*py>.42)?chain+1:1;
-      px=u;py=v;
-      if(chain>=3)spots.push([col*32,j*18+18]);
+      if(rows<7||cross<.62*energy)continue;
+      let span=0;
+      while(cols){span++;cols&=cols-1;}
+      if(span<11)continue;
+      const avg=total(strength,i)/n;
+      let nearby=0,resolved=0;
+      for(let d=Math.max(0,col-9);d<=Math.min(nx-1,col+10);d++){
+        if(d===col||d===col+1)continue;
+        const k=nx*j+d;
+        nearby+=count[k]+count[k+nx];resolved+=high[k]+high[k+nx];
+      }
+      const contrast=nearby>=125&&resolved>nearby*.35&&
+        (avg<42||power>.78||sharp>scene*.40)&&total(high,i)*nearby<.56*resolved*n;
+      const reliable=cross>.84*energy&&power>.44&&span>=12&&n>=70;
+      chain=last===col-1&&u*px+v*py>.42?chain+1:1;
+      if(contrast||reliable&&(sharp>scene*.35&&chain>=2||
+          chain>=4&&n>=82&&span>=14&&(Math.abs(v)>.32&&avg<37||cross>.946*energy))){
+        spots.push([x+16,y+12]);
+      }
+      last=col;px=u;py=v;
     }
   }
   return spots;
