@@ -68,6 +68,34 @@ const cross=(x,y)=>{
   const u=(x[1]+x[0]*y[1])/(1-x[0]*y[0]);
   return [u,y[0]*u+y[1]];
 };
+// A pale desk and a shadowed sheet can sit on the same side of the global
+// threshold. Find a sustained local rise with a quiet outside margin. Keep
+// the same robust line fit and corner/ink checks as on a dark background.
+function contrastEdge(im,side){
+  const {width:w,height:h,values:s}=im;
+  const along=side%2===0,dim=along?h:w,len=along?w:h;
+  const rev=side===1||side===2,hits=[];
+  const step=(along?w:1)*(rev?-1:1);
+  for(let q=1;q<len-1;q+=3){
+    const start=(along?q:q*w)+(rev?(dim-1)*-step:0);
+    for(let d=3;d<dim*.53;d++){
+      const k=start+d*step;
+      if(s[k+step]-s[k-2*step]<13)continue;
+      const outer=s[k-3*step],inner=s[k+2*step];
+      if(inner<110||inner-outer<18||Math.abs(inner-s[k+6*step])>13)continue;
+      if(Math.abs(outer-s[start+Math.max(0,d-9)*step])>12)continue;
+      const mid=(outer+inner)*.5;
+      if(s[k]<mid||s[k-step]>=mid)continue;
+      hits.push([q,rev?dim-d-.5:d-.5,mid]);break;
+    }
+  }
+  const edge=line(hits,len);
+  if(!edge)return;
+  const levels=hits.filter(([x,y])=>Math.abs(edge[0]*x+edge[1]-y)<2.7).map(p=>p[2]);
+  if(levels.length<len*.12)return;
+  levels.sort((a,b)=>a-b);
+  return {edge,level:levels[levels.length>>1]};
+}
 export function borders(im){
   const {width:w,height:h,values:s}=im;
   const level=[];
@@ -76,6 +104,7 @@ export function borders(im){
   const light=level[Math.floor(level.length*.77)];
   if(light<115)return {lines:[],quad:[]};
   const cut=clamp(light*.66,80,173);
+  let paperCut=cut;
   const lines=[];
   for(let side=0;side<4;side++){
     const along=side%2===0,dim=along?h:w,len=along?w:h;
@@ -94,11 +123,18 @@ export function borders(im){
         dark=0;
       }
     }
-    lines.push(line(hits,len));
+    const direct=line(hits,len),local=contrastEdge(im,side);
+    // A shadow crossing many strokes can itself look like a straight edge.
+    // Prefer a supported physical boundary farther out than that shadow.
+    const middle=l=>l[0]*len*.5+l[1];
+    if(local&&(!direct||(middle(direct)-middle(local.edge))*(rev?-1:1)>3)){
+      lines.push(local.edge);
+      paperCut=Math.max(paperCut,local.level);
+    }else lines.push(direct);
   }
   const [t,r,b,l]=lines;
   const quad=[cross(l,t),cross(r,t),cross(r,b),cross(l,b)];
-  const result={lines,quad,cut};
+  const result={lines,quad,cut:paperCut};
   if(!quad.every(p=>p&&p[0]>=.2&&p[1]>=.2&&p[0]<w-.2&&p[1]<h-.2))return result;
   const lengths=quad.map((p,i)=>dist(p,quad[(i+1)%4]));
   const ratio=(lengths[0]+lengths[2])/(lengths[1]+lengths[3]);
@@ -112,6 +148,7 @@ export function borders(im){
     if(s[k]+23<Math.max(s[k-2],s[k+2],s[k-w*2],s[k+w*2]))ink++;
   }
   if(ink>=10)result.H=H;
+  else result.candidate=H;
   return result;
 }
 function isSane(H){
@@ -473,13 +510,14 @@ export function createPage(photo,ref,H0){
 
 // Both views read the exact same cells after all updates for this frame.
 // No pose means no camera tint, even if an earlier frame was complete.
-export function paint(pixels,map,mask,H,edges){
+export function paint(pixels,map,mask,H,edges,tintOnly=false){
   const {width:w,height:h,data}=pixels,m=map.data;
   const inv=H&&inverse(H);
   for(let i=0;i<N;i++){
     const p=i*4;
     m[p]=mask[i]?36:255;m[p+1]=mask[i]?225:145;m[p+2]=mask[i]?141:30;m[p+3]=255;
   }
+  if(tintOnly)data.fill(0);
   if(!inv)return;
   const [a,b,c,d,e,f,g,j,k]=inv;
   const [t,r,B,l]=edges.lines;
@@ -488,7 +526,12 @@ export function paint(pixels,map,mask,H,edges){
     if(!(u>.004&&v>.003&&u<.996&&v<.997))continue;
     if((t&&y<t[0]*x+t[1]+1)||(B&&y>B[0]*x+B[1]-1)||
        (l&&x<l[0]*y+l[1]+1)||(r&&x>r[0]*y+r[1]-1))continue;
-    if(!mask[(u*NX|0)+(v*NY|0)*NX]){
+    const saved=mask[(u*NX|0)+(v*NY|0)*NX];
+    if(tintOnly){
+      data[i]=saved?0:255;data[i+1]=saved?224:140;data[i+2]=saved?103:8;data[i+3]=saved?99:62;
+      continue;
+    }
+    if(!saved){
       data[i]=data[i]*.62+97;data[i+1]=data[i+1]*.62+50;data[i+2]*=.62;
       continue;
     }
