@@ -96,6 +96,28 @@ function contrastEdge(im,side){
   levels.sort((a,b)=>a-b);
   return {edge,level:levels[levels.length>>1]};
 }
+// A global cutoff can move a blurred border several pixels into a shadow.
+// Re-estimate its local halfway point between desk and paper on each ray.
+function refineBoundary(im,side,edge){
+  if(!edge)return;
+  const {width:w,height:h,values:s}=im;
+  const along=side%2===0,dim=along?h:w,len=along?w:h;
+  const stride=along?w:1,sign=side===1||side===2?-1:1,hits=[];
+  for(let q=1;q<len-1;q+=3){
+    const d=Math.round(edge[0]*q+edge[1]);
+    if(d<5||d>=dim-5)continue;
+    const k=(along?q:q*w)+d*stride,l=s[k-5*stride],r=s[k+5*stride];
+    if((r-l)*sign<18)continue;
+    const m=(l+r)*.5;
+    for(let i=-4;i<4;i++){
+      const a=s[k+i*stride],b=s[k+(i+1)*stride];
+      if((m-a)*sign>=0&&(b-m)*sign>0){
+        hits.push([q,d+i+(m-a)/(b-a)]);break;
+      }
+    }
+  }
+  return line(hits,len)||edge;
+}
 export function borders(im){
   const {width:w,height:h,values:s}=im;
   const level=[];
@@ -128,9 +150,9 @@ export function borders(im){
     // Prefer a supported physical boundary farther out than that shadow.
     const middle=l=>l[0]*len*.5+l[1];
     if(local&&(!direct||(middle(direct)-middle(local.edge))*(rev?-1:1)>3)){
-      lines.push(local.edge);
+      lines.push(refineBoundary(im,side,local.edge));
       paperCut=Math.max(paperCut,local.level);
-    }else lines.push(direct);
+    }else lines.push(refineBoundary(im,side,direct));
   }
   const [t,r,b,l]=lines;
   const quad=[cross(l,t),cross(r,t),cross(r,b),cross(l,b)];
@@ -203,6 +225,29 @@ function similarity(pts,im,H){
   }
   return n>=18?ab/Math.sqrt(aa*bb):0;
 }
+// A paragraph with the same line spacing can pass an ink-only cosine
+// comparison. Check the variations *along* the lines independently. Use
+// subpixel samples in page space so their physical spacing survives zoom.
+function sampleAt(im,H,x,y){
+  const z=H[6]*x+H[7]*y+H[8];
+  const u=(H[0]*x+H[1]*y+H[2])/z,v=(H[3]*x+H[4]*y+H[5])/z;
+  const i=u|0,j=v|0,w=im.width,k=i+w*j,d=u-i,e=v-j,a=im.values;
+  if(i<0||j<0||i>=w-1||j>=im.height-1)return NaN;
+  return ((1-d)*a[k]+d*a[k+1])*(1-e)+((1-d)*a[k+w]+d*a[k+w+1])*e;
+}
+function across(im,H,x,y){
+  return sampleAt(im,H,x+.006,y)-sampleAt(im,H,x-.006,y);
+}
+function lettering(pts,frame,H){
+  let aa=0,ab=0,bb=0,n=0;
+  for(const [x,y,a] of pts){
+    const b=across(frame,H,x,y);
+    if(!Number.isFinite(b))continue;
+    aa+=a*a;bb+=b*b;ab+=a*b;
+    n++;
+  }
+  return n>=24?ab/Math.sqrt(aa*bb):0;
+}
 function consensus(rows,known){
   if(rows.length<7)return;
   let best=[],seed=31;
@@ -222,7 +267,13 @@ function consensus(rows,known){
     const a=best.map(p=>p[i]);
     if(Math.max(...a)-Math.min(...a)<.14)return;
   }
-  const H=solve([...best,...known,...known]);
+  // Refine from all matches once the seed transform is no longer tied
+  // to four noisy landmarks. Reduces skew at the edge of a close-up.
+  let H=solve([...best,...known,...known]);
+  if(isSane(H)){
+    const tight=rows.filter(p=>error(H,p)<1.25);
+    if(tight.length>=Math.max(8,best.length*.72))H=solve([...tight,...known,...known]);
+  }
   if(isSane(H)&&known.every(p=>error(H,p)<2))return H;
 }
 // Look for distinctive groups of strokes at several viewing distances. The
@@ -312,11 +363,36 @@ function agreesWithPaper(frame,H,cut){
   }
   return rim<26&&paper>90&&wrong<Math.max(14,outside*.28)&&dark<.14*paper;
 }
+// Compare the same physical spans in the central area of the page. A
+// moving shadow changes contrast but should not win as a sharper anchor.
+function focusIndex(im,H){
+  let fine=0,coarse=0;
+  for(let y=.085;y<.92;y+=.009)for(let x=.09;x<.92;x+=.013){
+    const a=sampleAt(im,H,x,y);
+    fine+=(a-sampleAt(im,H,x+.003,y))**2+(a-sampleAt(im,H,x,y+.002))**2;
+    coarse+=(a-sampleAt(im,H,x+.012,y))**2+(a-sampleAt(im,H,x,y+.008))**2;
+  }
+  return fine/Math.max(1,coarse);
+}
 export function tracker(ref,H0){
+  const focus=focusIndex(ref,H0);
+  let locate=referenceTracker(ref,H0),renewed=false;
+  return (im,edges,archived=false)=>{
+    const H=locate(im,edges,archived);
+    // Replace a soft initial template once, only after matching the same
+    // complete page. Never chain successive close-ups into the reference.
+    if(!renewed&&!archived&&H&&edges.H&&focusIndex(im,H)>focus*1.6){
+      locate=referenceTracker(im,H);renewed=true;
+    }
+    return H;
+  };
+}
+function referenceTracker(ref,H0){
   const orig=soften(ref),inv=inverse(H0),quad=corners(H0);
   const x=quad.map(p=>p[0]),y=quad.map(p=>p[1]);
   const box=[Math.floor(Math.min(...x)),Math.floor(Math.min(...y)),Math.ceil(Math.max(...x)),Math.ceil(Math.max(...y))];
   const pts=patterns(orig,H0);
+  const letters=pts.map(([x,y])=>[x,y,across(orig,H0,x,y)]).filter(p=>Math.abs(p[2])>5);
   const features=landmarks(orig,box,13,18).map(p=>({...p,uv:point(inv,p.x,p.y)}))
     .filter(p=>p.uv.every(a=>a>.045&&a<.955));
   const bank=landmarksAtScale(orig,1,inv);
@@ -325,9 +401,10 @@ export function tracker(ref,H0){
     if(im.width!==orig.width||im.height!==orig.height)return;
     const frame=soften(im);
     const valid=H=>isSane(H)&&edgeError(H,edges,im.width,im.height)<3&&similarity(pts,frame,H)>.70&&
+      lettering(letters,frame,H)>.38&&
       (edges.H||agreesWithPaper(frame,H,edges.cut??135));
     const keep=H=>{if(!archived){last=H;lost=0;}return H;};
-    if(edges.H)return valid(edges.H)?keep(edges.H):undefined;
+    if(edges.H&&valid(edges.H))return keep(edges.H);
     const known=[];
     edges.quad.forEach((p,i)=>{
       if(p&&p[0]>=0&&p[1]>=0&&p[0]<im.width&&p[1]<im.height)known.push([...unit[i],...p]);
@@ -340,8 +417,15 @@ export function tracker(ref,H0){
         const q=match(frame,localAffine(warp,p.x,p.y),p);
         if(q)rows.push([...p.uv,q.u,q.v]);
       }
-      const H=consensus(rows,known);
+      // When all four edges are detected but the ink disagrees, forcing
+      // those same four corners into every fit reproduces the bad pose.
+      // Fit to ink alone, then require agreement with the physical edges.
+      const H=consensus(rows,known.length===4?[]:known);
       if(valid(H))return H;
+    }
+    if(edges.H){
+      const refined=fit(edges.H);
+      return refined&&keep(refined);
     }
     const next=fit(last);
     if(next)return keep(next);
