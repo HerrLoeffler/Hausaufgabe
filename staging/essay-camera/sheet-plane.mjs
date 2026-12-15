@@ -647,7 +647,8 @@ function softWord(im,[x,y,w,h]){
     const l=Math.floor(w*col/nx),t=Math.floor(h*row/ny);
     const r=[x+l,y+t,Math.floor(w*(col+1)/nx)-l,Math.floor(h*(row+1)/ny)-t];
     const q=quality(im,r);
-    if(q.features>=26&&q.axes>=7&&q.score<.55&&q.detail<.53&&hasStroke(im.values,r))
+    if(q.features>=26&&q.axes>=7&&q.score<.55&&q.detail<.53&&hasStroke(im.values,r)&&
+        !fineEdges(im,r,q,true))
       return [(r[0]+r[2]/2)/W,(r[1]+r[3]/2)/D];
   }
 }
@@ -842,7 +843,7 @@ function withoutRulings(im,rgba){
       const start=i*across;
       for(let j=12;j<len-12;j+=11){
         const k=start+j*along;
-        if(!rgba[4*k+3])continue;
+        if(!rgba[4*k+3]||!rgba[4*(k-4*across)+3]||!rgba[4*(k+4*across)+3])continue;
         total++;
         if(Math.min(src[k-4*across],src[k+4*across])-src[k]>=10)hits++;
       }
@@ -864,8 +865,9 @@ function withoutRulings(im,rgba){
       hist.fill(0);let n=0;
       for(let j=12;j<len-12;j+=5){
         const k=i*across+j*along;
-        if(!rgba[4*k+3])continue;
-        const ref=Math.max(src[(start-3)*across+j*along],src[(end+3)*across+j*along]);
+        const left=(start-3)*across+j*along,right=(end+3)*across+j*along;
+        if(!rgba[4*k+3]||!rgba[4*left+3]||!rgba[4*right+3])continue;
+        const ref=Math.max(src[left],src[right]);
         hist[Math.max(0,ref-src[k])]++;
         n++;
       }
@@ -890,6 +892,74 @@ function withoutRulings(im,rgba){
   remove(rows,W,W,1);
   remove(cols,D,1,W);
   return {values,width:W,height:D};
+}
+
+// A printed rule can tilt slightly across a photograph or end at a
+// printed margin. Accept only long, very straight supported bands with
+// no local branches. Never remove these pixels from the saved image.
+function straightBands(s,[x,y,w,h],q,rgba){
+  if(q.axes>Math.max(5,q.features*.055)||q.features<12)return false;
+  function rows(n,m,along,across){
+    const row=new Uint16Array(m);
+    let total=0;
+    for(let j=3;j<m-3;j++){
+      const k=x+y*W+j*across;
+      for(let i=3;i<n-3;i+=2){
+        const p=k+i*along;
+        if(Math.max(s[p-3*across],s[p+3*across])-s[p]>=11){
+          row[j]++;total++;
+        }
+      }
+    }
+    if(!total)return false;
+    let r=3;
+    while(r<m-3){
+      if(!row[r]){r++;continue;}
+      const start=r;
+      let peak=0;
+      while(r<m-3&&row[r])peak=Math.max(peak,row[r++]);
+      if(r-start>8||peak<Math.max(14,.29*(n-6)))return false;
+      // The line may cross a block, but it must be visibly long in
+      // page coordinates. A short pencil mark is not a printed rule.
+      if(peak<.4*(n-6)){
+        let extra=0;
+        for(let i=-48;i<n+48;i+=2){
+          if(i>=0&&i<n)continue;
+          if(along===1?(x+i<4||x+i>=W-4):(y+i<4||y+i>=D-4))continue;
+          const k=x+y*W+i*along;
+          for(let j=start;j<r;j++){
+            const p=k+j*across;
+            if(rgba[4*p+3]&&rgba[4*(p-3*across)+3]&&rgba[4*(p+3*across)+3]&&
+                Math.max(s[p-3*across],s[p+3*across])-s[p]>=11){extra++;break;}
+          }
+        }
+        if(extra<16)return false;
+      }
+    }
+    return true;
+  }
+  return rows(w,h,1,W)||rows(h,w,W,1);
+}
+
+// With soft grey pencil the absolute edge threshold in quality() can
+// discard a sharply resolved mark. Estimate edge width independently:
+// what share of each 4-pixel transition occurs in a single pixel?
+function fineEdges(im,[x,y,w,h],q,small=false){
+  if(!q.focused||q.axes<10||q.score<(small ? .38 : .54)||q.detail<(small ? .39 : .54))return false;
+  let n=0,steep=0,broad=0,horizontal=0;
+  const s=im.values;
+  for(let j=y+4;j<y+h-4;j+=2)for(let i=x+4;i<x+w-4;i+=2){
+    const k=j*W+i,dx=Math.abs(s[k+2]-s[k-2]),dy=Math.abs(s[k+2*W]-s[k-2*W]);
+    const d=dx>dy?1:W,delta=Math.max(dx,dy);
+    if(delta<28)continue;
+    const step=Math.max(Math.abs(s[k]-s[k-d]),Math.abs(s[k]-s[k+d]),
+      Math.abs(s[k-d]-s[k-2*d]),Math.abs(s[k+d]-s[k+2*d]));
+    n++;if(d===1)horizontal++;
+    if(step>=delta*.43)steep++;
+    if(step<delta*.34)broad++;
+  }
+  return n>=(small?20:48)&&Math.min(horizontal,n-horizontal)>=.18*n&&
+    steep>=(small ? .67 : .62)*n&&broad<.11*n;
 }
 
 // A plain strip of a ruled sheet can be high contrast and still have
@@ -1057,13 +1127,14 @@ export function createPage(photo,ref,H0){
       const q=quality(focus,b.rect);
       const density=sampling(H,shot.width/im.width,shot.height/im.height,b);
       if(!archived)b.density=density;
-      const ruled=!b.ink&&ruling(focus.values,b.rect,q);
+      const ruled=!b.ink&&(ruling(focus.values,b.rect,q)||
+        straightBands(current.values,b.rect,focus===current?q:quality(current,b.rect),raw.data));
       const ink=!ruled&&!q.flat&&q.features>=12&&hasStroke(focus.values,b.rect);
       let fail;
       if(warm<samples*.35&&obstructed(raw.data,b.rect))fail='covered';
       else if(q.light<123||q.shaded||(!whitePaper&&(q.glare||q.clipped>.9)))fail='light';
       else if(density<.71)fail='distance';
-      else if(ink&&(!q.focused||q.detail<.61||q.score<.70))fail='focus';
+      else if(ink&&(!q.focused||q.detail<.61||q.score<.70)&&!fineEdges(focus,b.rect,q))fail='focus';
       else if(ink&&q.score<.98){
         const spot=softWord(focus,b.rect);
         if(spot){fail='focus';if(!archived)b.soft=spot;}
