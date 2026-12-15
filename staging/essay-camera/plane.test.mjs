@@ -135,8 +135,10 @@ test('real lower left coverage changes only from a successfully located brighter
   const near=exposure(1.55,-119,-980);
   const H=m.merge(...near);
   assert.ok(H,'bottom left must be registered');
+  assert.equal(m.mask[i],0,'one bright view is not confirmation');
+  assert.ok(m.merge(...near));
   assert.equal(m.mask[i],1);assert.ok(m.count>prev);
-  assert.equal(m.owner[i],3);
+  assert.equal(m.owner[i],4);
   assert.equal(m.owner[0],2);
 });
 
@@ -210,8 +212,10 @@ test('late sharp exposure replaces blurred text and stays sharp during another b
   const count=m.count;
   const close=view(1.86,90,-130,.052,false,true);
   checkPosition(m.merge(close.im,close.e,close.shot),close,'late');
+  assert.equal(m.count,count,'require two focused observations');
+  checkPosition(m.merge(close.im,close.e,close.shot),close,'repeat');
   assert.ok(m.count>count);
-  assert.ok(m.owner.filter(i=>i===6).length>300);
+  assert.ok(m.owner.filter(i=>i===7).length>300);
   m.merge(base.im,base.e,base.shot);
   m.release();
   const g=photo.getContext('2d');
