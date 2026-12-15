@@ -6558,6 +6558,22 @@
       "unchanged_files": 865,
       "device_test": "physical_ios_retest_pending",
       "evidence": "staging/essay-camera/HANDOFF.md · Scan 4. 112 local tests. Directional motion, corner replay, saved area and partial preview. Three public SHA-256 and two versioned imports verified. Existing student session connected. No OCR call or submission."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX",
+      "verified_commit": "a4fe95818e48e37eb814304aab9f5767c8a7da65",
+      "version": "5d3d67d78715c2af",
+      "release": "1797340943247000",
+      "previous_version": "e5b47a7eecbce47e",
+      "verified_files": 868,
+      "unchanged_files": 865,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Scan 5. 122 local tests including short words, shadow vs pencil, motion recovery and JPEG. Three public hashes and versioned imports verified. Existing student session connected, confirmed text retained. No OCR call or submission."
     }
   ],
   "blockers": [
