@@ -16,7 +16,7 @@ const lines=[
   'Ein Hase! Er hoppelte zum Tor. Die Spuren blieben im Schnee zurück.'
 ];
 
-function frame(dx,dy,shift){
+function frame(dx,dy,shift,strip){
   const shot=createCanvas(1536,2048),ctx=shot.getContext('2d');
   ctx.fillStyle='#30291a';ctx.fillRect(0,0,1536,2048);
   ctx.save();ctx.translate(136+shift,128);
@@ -38,7 +38,9 @@ function frame(dx,dy,shift){
       g.globalAlpha=1/(i+n+1);
       g.drawImage(shot,Math.round(dx*i/n),Math.round(dy*i/n));
     }
-    ctx.drawImage(blend,0,0);
+    // A mosaic can retain just a strip of a moving exposure.
+    if(strip)ctx.drawImage(blend,...strip,...strip);
+    else ctx.drawImage(blend,0,0);
   }
   const probe=createCanvas(384,512).getContext('2d');
   probe.drawImage(shot,0,0,384,512);
@@ -94,6 +96,54 @@ for(const [dx,dy] of [[11,0],[0,12],[16,5],[12,12]])test('steady page after moti
   assert.ok(after.corner.every(v=>v<.10),'fine text still missing from corner');
   assert.ok(after.body.every(v=>v<.05),'a smeared line is still in the JPEG');
 });
+
+// Motion in one line must not be hidden by good contrast in its neighbours.
+// The last two samples cover only the middle of two lines, with sharp text
+// on either side of the blurred words. Rectangles refer to the camera frame.
+const oneLine=[136,685,W,60],partial=[498,685,214,164];
+const streaks=[
+  [7,7],[5,5],[0,9],[7,-7],[0,12],[12,0],[11,0],[0,7],
+  [9,0],[12,12],[16,5],[5,16],[4,9,partial],[7,-7,partial]
+];
+for(const [dx,dy,strip=oneLine] of [[0,0],...streaks]){
+  const control=!dx&&!dy;
+  const area=strip===partial?'partial words':'one line';
+  test('late sharp return after '+(control?'clear control':area+' smeared '+dx+','+dy),async t=>{
+    const first=frame(dx,dy,0,strip);
+    const photo=createCanvas(1,1),page=createPage(photo,first[0],first[1].H);
+    const early=[];
+    for(let i=0;i<3;i++){
+      page.merge(...first,false,false,100+250*i);
+      early.push(page.complete);
+    }
+    const truth=gray(frame(0,0,0)[2].getContext('2d').getImageData(136,128,W,H)).values;
+    const before=await damage(page,photo,truth);
+    const initial=page.progress;
+    const shifts=[4,2,-2,0,3];
+    let firstReady;
+    for(const [i,shift] of shifts.entries()){
+      page.merge(...frame(0,0,shift),false,false,22000+250*i);
+      // The child can tap Finish as soon as the first green signal appears.
+      if(page.complete&&!firstReady)firstReady=await damage(page,photo,truth);
+    }
+    const after=await damage(page,photo,truth);
+    t.diagnostic(JSON.stringify({early,initial,before:before.body,registered:page.registered,
+      progress:page.progress,complete:page.complete,after:after.body}));
+    if(control){
+      assert.equal(early.at(-1),true,'clear page stalled before the gap');
+      assert.ok(before.body.every(v=>v<.05));
+    }else{
+      assert.ok(before.body[2]>.1,'fixture did not damage the third line');
+      if(strip===partial)assert.ok(before.body[3]>.1,'fixture did not damage the fourth line');
+      assert.ok(!early.includes(true),'reported ready with unreadable text');
+    }
+    assert.ok(page.complete,'still stalled after five clear views');
+    for(const jpeg of [firstReady,after]){
+      assert.ok(jpeg.body.every(v=>v<.05),'damaged line in a confirmed JPEG');
+      assert.ok(jpeg.corner.every(v=>v<.10),'fine print lost during repair');
+    }
+  });
+}
 
 test('later shake cannot displace stored sharp ink', async t=>{
   const stable=frame(0,0,4);
