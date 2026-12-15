@@ -1,0 +1,141 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createCanvas,loadImage} from '@napi-rs/canvas';
+import {gray} from './page-mosaic.mjs';
+import {borders,createPage,N} from './sheet-plane.mjs';
+
+const W=1260,H=1788;
+const lines=[
+  'Erst blies der Wind durch die Gräser.',
+  'Die kleine Maus hörte es rascheln.',
+  'Unter dem Busch lagen drei rote Nüsse.',
+  'Sie rollten immer weiter, bis zum Teich.',
+  'Mutig lief die Maus zum Wasser.',
+  'Schon sprang der Frosch vom Blatt!',
+  'Er lachte und schwamm zurück.'
+];
+// The first two small lines can disappear into a soft background while
+// the larger heading and part of the body remain perfectly sharp.
+function shot(shift,blur,last,{allSoft=false,shadow=false,pencil=false}={}){
+  const photo=createCanvas(1536,2048),g=photo.getContext('2d');
+  g.fillStyle='#322e24';g.fillRect(0,0,1536,2048);
+  g.translate(136+shift,128);
+  g.fillStyle='#e7e7e7';g.fillRect(0,0,W,H);
+  if(allSoft)g.filter='blur(3px)';
+  g.fillStyle='#222';g.font='bold 34px Arial';g.fillText('Ein Windstoß',674,122);
+  const write=(text,x,y,soft)=>{
+    g.filter=soft?'blur('+soft+'px)':'none';g.fillText(text,x,y);
+  };
+  g.font='16px Arial';
+  write('Der Weg',70,122,blur);
+  write('Die Maus',76,208,blur);
+  g.font='27px Arial';
+  lines.forEach((s,i)=>write(s,104+i*29,394+i*111,(allSoft||i%3)?Math.min(blur,4):0));
+  write('Ein Sprung!',914,1518,last);
+  // A soft shadow across a fold on unmarked paper can look like faint ink.
+  if(shadow){
+    g.fillStyle='rgba(125,125,125,.32)';
+    g.filter='blur(1.7px)';
+    g.fillRect(1120,1380,94,5);
+  }
+  if(pencil){
+    g.fillStyle='#777';
+    g.font='20px Arial';
+    write('Wolken',1113,1387,2);
+  }
+  const probe=createCanvas(384,512).getContext('2d');
+  probe.drawImage(photo,0,0,384,512);
+  const im=gray(probe.getImageData(0,0,384,512)),ed=borders(im);
+  assert.ok(ed.H);
+  return [im,ed,photo];
+}
+async function result(page,photo){
+  page.release();
+  const saved=await loadImage(photo.toBuffer('image/jpeg',93));
+  const g=createCanvas(W,H).getContext('2d');
+  g.drawImage(saved,0,0);
+  return gray(g.getImageData(0,0,W,H)).values;
+}
+// Count missing and displaced strokes per complete line, allowing a single
+// small translation of the line to account for edge-finding differences.
+function damage(actual,truth,x,y,w){
+  let best=Infinity;
+  for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){
+    let lost=0,extra=0,ink=0;
+    for(let j=y-30;j<y+9;j++)for(let i=x-10;i<x+w;i++){
+      const k=i+j*W,v=truth[k],a=actual[k+dx+dy*W];
+      if(v<115){ink++;if(a>165)lost++;}
+      if(v>215&&a<125)extra++;
+    }
+    assert.ok(ink>80);
+    best=Math.min(best,(lost+extra)/ink);
+  }
+  return +best.toFixed(3);
+}
+
+test('a later pass repairs small letters while another part of the sheet remains soft',async t=>{
+  const reference=shot(0,0,0)[2].getContext('2d').getImageData(136,128,W,H);
+  const truth=gray(reference).values;
+  const anchor=shot(0,9,3),photo=createCanvas(1,1);
+  const page=createPage(photo,anchor[0],anchor[1].H);
+  const measure=f=>{
+    assert.ok(page.merge(...f),'same sheet must register');
+    return page.progress;
+  };
+  const damageByLine=async()=>{
+    const pixels=await result(page,photo);
+    const bad=(...r)=>damage(pixels,truth,...r);
+    return [bad(70,122,108),bad(76,208,108),bad(133,505,535),bad(914,1518,180)];
+  };
+  const start=[measure(anchor),measure(anchor),measure(anchor)];
+  const before=await damageByLine();
+  // Four distinct exposures. The last line stays blurred, so no whole-page
+  // replacement can mask a failed repair elsewhere on the sheet.
+  const next=[4,8,-4,-8].map(x=>measure(shot(x,0,3)));
+  const after=await damageByLine();
+  // Finally make the last line sharp while the first two become soft again.
+  const finish=[4,-4,8,-8].map(x=>measure(shot(x,3,0)));
+  const final=await damageByLine();
+  t.diagnostic(JSON.stringify({start,before,next,after,finish,final}));
+  assert.ok(start.every(v=>v<N)&&next.every(v=>v<N),'blurred last word credited');
+  assert.ok(before.every(v=>v>.5),'initial strokes should actually be lost');
+  assert.ok(after[3]>.5,'the last line was never in focus');
+  assert.ok(after.slice(0,3).every(v=>v<.10),'repeated clear views failed to repair the saved JPEG');
+  assert.equal(finish.at(-1),N,'every area has now been seen sharply');
+  assert.ok(final.every(v=>v<.10),'focus moving elsewhere must preserve the recovered letters');
+});
+
+test('more blurry exposures cannot finish the sheet',()=>{
+  let page;
+  for(const x of [0,4,-4,8,-8,0]){
+    const f=shot(x,3,3,{allSoft:true});
+    page??=createPage(createCanvas(1,1),f[0],f[1].H);
+    assert.ok(page.merge(...f),'same blurred sheet must register');
+    assert.ok(page.progress<N,'blur alone cannot earn full coverage');
+  }
+});
+
+for(const pencil of [false,true])test(pencil?
+  'repeated soft pencil writing must remain open':
+  'one passing shadow cannot pin the last target on blank paper',async t=>{
+  const first=shot(0,0,0,{shadow:true,pencil}),photo=createCanvas(1,1);
+  const page=createPage(photo,first[0],first[1].H);
+  assert.ok(page.merge(...first));
+  const history=[4,8,-4,-8,4,0].map(x=>{
+    assert.ok(page.merge(...shot(x,0,0,{pencil})));
+    return page.progress;
+  });
+  const image=await result(page,photo);
+  let min=255;
+  for(let y=1360;y<1398;y++)for(let x=1105;x<1220;x++)min=Math.min(min,image[x+y*W]);
+  t.diagnostic(JSON.stringify({history,target:page.target,min}));
+  if(pencil){
+    assert.ok(history.every(v=>v<N),'blurred writing counted as blank paper');
+    assert.ok(page.pendingText>0);
+    assert.ok(min<210,'blurred pencil should remain visible in the partial preview');
+  }else{
+    assert.equal(page.progress,N,'confirmed blank area remains stuck');
+    assert.equal(page.pendingText,0);
+    assert.ok(min>225,'the shadow is still present in the JPEG');
+  }
+});
