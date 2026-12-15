@@ -43,3 +43,9 @@ clang -fobjc-arc -framework Metal -framework CoreGraphics -framework Foundation 
 ```
 
 Der kleine Test ermittelt die Metal-Geräte des aufrufenden Prozesses. Beim dokumentierten Export sah dieser Test kein Gerät. Blender im geöffneten App-Fenster meldete über `gpu.platform` gleichzeitig Metal. Der Test ist für die Produktion des Films optional.
+
+## Bearbeitbare Szene mit Musik mitgeben
+
+Nach Abschluss des Renderlaufs in derselben Blender-Sitzung und mit vorhandener `../audio/score.wav` im Texteditor einmal [portable.py](tools/portable.py) ausführen. Das Skript verpackt die Musik ab Bild 1 in der Datei `GradeCrew-4K-Reise.blend`. Der Ordner `frames/` und die externe WAV-Datei müssen zur Wiedergabe der Animation nicht mitgegeben werden. Die eingebettete Musik lässt sich im Video-Sequencer bearbeiten.
+
+Die Datei enthält die animierte Szene und die Musik für die Vorschau. Die nachträgliche Farbkorrektur befindet sich im MP4-Export. Vor einem erneuten Renderlauf den Zielordner prüfen. Die portable Variante schreibt relativ zur Blend-Datei nach `//frames/GC-` und hat Überschreiben aktiviert.

@@ -1,6 +1,6 @@
 # GradeCrew – gemeinsame To-do-Liste
 
-- [x] **GC-DESIGN-05 · 20 Sekunden durch GradeCrew.** Blender-Film mit eigener Musik lokal gerendert und vollständig dekodiert. 480 Bilder, 3840 × 2160, 24 Bilder/s, beide Spuren 20 Sekunden. [Anleitung](art/gc-palace-4k/blender/README.md) und [Prüfnachweis](workstreams/gc-palace-4k-20261215.md).
+- [x] **GC-DESIGN-05 · 20 Sekunden durch GradeCrew.** Blender-Film mit Musik vollständig dekodiert. 480 Bilder in 3840 × 2160 bei 24 Bildern/s. Animierte Blender-Datei mit eingebetteter Originalmusik geprüft. [Anleitung](art/gc-palace-4k/blender/README.md) und [Prüfnachweis](workstreams/gc-palace-4k-20261215.md).
 
 - [x] **GC-PEDAGOGY-KB-01 · Automatische Wilma-Vorschläge Live und angenommen:** Quelle694/Hosting69a993a0, beide Origins215/215 Hashes,213 Dateien/Config und Tutorial ec7 erhalten; exakte CI40959952965 grün. Martin bestätigt Vorschläge ohne KI-Start; C1/2 per KI und D2/2 ohne API sind bestätigt gespeichert. Nur A/C haben Providerbelege: insgesamt2, konservativ2178MikroEUR, Reserve0. Neue Freitexte bleiben lehrerpflichtig. Weiterführende Qualitätstests und physische Geräteabnahme sind separat offen. [Beleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md).
 
