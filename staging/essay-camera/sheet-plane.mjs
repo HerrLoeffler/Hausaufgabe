@@ -523,6 +523,14 @@ function regions(im){
 // position is independent of a constant brightness shift. Reject ambiguous
 // or off-window offsets instead of copying unregistered candidate pixels.
 function strokeOffset(a,b,{x,y,w,h}){
+  // Sparse writing can have too few features for a correlation peak.
+  // Before rejecting it, verify direct agreement, including the margins.
+  let same=true;
+  for(let j=y;j<y+h&&same;j++)for(let i=x;i<x+w;i++){
+    const k=j*W+i;
+    if(Math.abs(a[k]-b[k])>14){same=false;break;}
+  }
+  if(same)return [0,0];
   const points=[];
   let sum=0,sq=0;
   for(let j=y+8;j<y+h-8;j+=3)for(let i=x+8;i<x+w-8;i+=3){
@@ -619,24 +627,24 @@ export function createPage(photo,ref,H0){
       const q=quality(current,b.rect);
       const density=sampling(H,shot.width/im.width,shot.height/im.height,b);
       const ink=!q.flat&&q.features>=12;
-      if(frames===1)b.original=q;
       let fail;
       if(q.light<123||q.shaded||(!whitePaper&&(q.glare||q.clipped>.9)))fail='light';
       else if(density<.71)fail='distance';
-      else if(ink&&(!q.focused||q.detail<.665||q.score<.78))fail='focus';
+      else if(ink&&(!q.focused||q.detail<.61||q.score<.70))fail='focus';
       else if(!ink&&b.ink)fail='align';
       if(ink&&fail!=='light'){
+        if(!b.ink){b.run=0;b.earlyRun=0;}
         if(!b.ink&&b.done){
           // A sharper view exposed previously invisible writing. White
           // paper is not evidence that these strokes were captured.
-          b.done=false;b.run=0;b.earlyRun=0;b.best=0;
+          b.done=false;b.best=0;
         }
         b.ink=true;
         if(!fail)sharp++;
       }
       if(fail){if(!b.done)problems[fail]++;b[run]=0;continue;}
       const score=ink?q.detail+.09*Math.log2(density):.05;
-      candidates.push({b,ink,score,q});
+      candidates.push({b,ink,score});
     }
     // A bad frame cannot confirm even blank regions merely by being bright.
     // Prefer a coherent full exposure when it improves the whole document.
@@ -652,7 +660,7 @@ export function createPage(photo,ref,H0){
     };
     if(frames===1)copy({x:0,y:0,w:W,h:D},0,0);
     const promote=whole&&blocks.every(b=>b.done||b[run]>0);
-    for(const {b,ink,score,q} of candidates){
+    for(const {b,ink,score} of candidates){
       const {x,y,w,h}=b;
       if(!sharp){b[run]=0;continue;}
       if(whole&&!promote){
@@ -664,7 +672,7 @@ export function createPage(photo,ref,H0){
       if(!whole&&ink&&frames>1){
         const shift=strokeOffset(base.values,current.values,b);
         if(shift)[dx,dy]=shift;
-        else if(b.original.features>=25||q.features<25){problems.align++;b[run]=0;continue;}
+        else{if(!b.done)problems.align++;b[run]=0;continue;}
         if(x+dx<0||x+w+dx>W)dx=0;
         if(y+dy<0||y+h+dy>D)dy=0;
         if(!visible(raw.data,x+dx,y+dy,w,h)){b[run]=0;continue;}
@@ -676,7 +684,6 @@ export function createPage(photo,ref,H0){
     }
     if(promote&&upgraded){
       base=current;
-      for(const {b,q} of candidates)b.original=q;
     }
     if(upgraded)improvements++;
     count=0;
