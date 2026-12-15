@@ -163,6 +163,11 @@ for(const mode of ['split','close']){
   assert.ok(overlay&&overlay.style.position==='absolute'&&overlay.style.zIndex==='4');
   const b=f.bitmap(overlay),ctx=b.getContext('2d');
   const pixels=ctx.getImageData(0,0,b.width,b.height).data;
+  assert.equal(pixels[3],0,'native video is obscured by the low-resolution analysis on the desk');
+  // The ink and desk must stay visible. A narrow outline may be opaque.
+  let opaque=0;
+  for(let i=3;i<pixels.length;i+=4)if(pixels[i]>=220)opaque++;
+  assert.ok(opaque<b.width*b.height*.05,'opaque thumbnail is covering the native video');
   let green=0,lower=0;
   for(let i=0;i<pixels.length;i+=4){
     if(pixels[i+1]>pixels[i]+60&&pixels[i+3]>35){
