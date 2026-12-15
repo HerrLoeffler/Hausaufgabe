@@ -16,10 +16,11 @@ const lines=[
   'Ein Hase! Er hoppelte zum Tor. Die Spuren blieben im Schnee zurück.'
 ];
 
-function frame(dx,dy,shift,strip,paper='#ececec'){
+function frame(dx,dy,shift,strip,paper='#ececec',scale=1,angle=0,fractional=false){
   const shot=createCanvas(1536,2048),ctx=shot.getContext('2d');
   ctx.fillStyle='#30291a';ctx.fillRect(0,0,1536,2048);
-  ctx.save();ctx.translate(136+shift,128);
+  ctx.save();ctx.translate(766+shift,1022);ctx.rotate(angle*Math.PI/180);
+  ctx.scale(scale,scale);ctx.translate(-W*.5,-H*.5);
   ctx.fillStyle=paper;ctx.fillRect(0,0,W,H);
   ctx.fillStyle='#202025';ctx.font='16px Arial';
   fine.forEach((s,i)=>ctx.fillText(s,87,136+i*37));
@@ -33,10 +34,10 @@ function frame(dx,dy,shift,strip,paper='#ececec'){
   if(dx||dy){
     // Integrate an exposure along one motion path. Include the paper edges.
     const blend=createCanvas(1536,2048),g=blend.getContext('2d');
-    const n=Math.max(Math.abs(dx),Math.abs(dy));
+    const n=fractional?6:Math.max(Math.abs(dx),Math.abs(dy));
     for(let i=-n;i<=n;i++){
       g.globalAlpha=1/(i+n+1);
-      g.drawImage(shot,Math.round(dx*i/n),Math.round(dy*i/n));
+      g.drawImage(shot,fractional?dx*i/n:Math.round(dx*i/n),fractional?dy*i/n:Math.round(dy*i/n));
     }
     // A mosaic can retain just a strip of a moving exposure.
     if(strip)ctx.drawImage(blend,...strip,...strip);
@@ -260,4 +261,29 @@ for(const [dx,dy] of [[5,2],[5,-2],[5,1],[0,2],[0,3],[3,0]])test('small smear af
   const truth=gray(frame(0,0,0)[2].getContext('2d').getImageData(136,128,W,H)).values;
   const jpeg=await damage(page,photo,truth);
   assert.ok(jpeg.body.every(x=>x<.05)&&jpeg.corner.every(x=>x<.10));
+});
+
+for(const [scale,angle,dx,dy,partial] of [
+  [.95,3,5,1,false],[1,2.4,4,0,false],[1.04,-3.3,1,2,false],
+  [.95,0,3,1,true],[.95,3,2,2,true],[.95,3,4,-1,true]
+])test('no false finish after rectification '+[scale,angle,dx,dy,partial],async()=>{
+  const take=(x,y)=>frame(x,y,0,partial?[188,612,1080,180]:null,'#ececec',scale,angle,partial);
+  const a=take(dx,dy),b=take(0,0),photo=createCanvas(1,1);
+  const page=createPage(photo,a[0],a[1].H);
+  for(const ms of [100,250,400]){
+    assert.ok(page.merge(...a,false,false,ms));
+    assert.ok(!page.complete);
+  }
+  const ref=createCanvas(1,1),base=createPage(ref,b[0],b[1].H);
+  for(const ms of [100,250])base.merge(...b,false,false,ms);
+  assert.ok(base.complete);
+  base.release();
+  const truth=gray(ref.getContext('2d').getImageData(0,0,W,H)).values;
+  for(const ms of [22000,22200,22400,22600]){
+    page.merge(...b,false,false,ms);
+    if(page.complete)break;
+  }
+  assert.ok(page.complete);
+  const jpeg=await damage(page,photo,truth);
+  assert.ok(jpeg.body.every(x=>x<=.05)&&jpeg.corner.every(x=>x<=.10));
 });

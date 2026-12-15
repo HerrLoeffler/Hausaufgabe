@@ -1303,9 +1303,12 @@ function smeared(s,rgba){
   }
   if(n<=380)return false;
   const energy=xx+yy,power=Math.hypot(xx-yy,2*xy);
-  return power>.79*energy||n>900&&power>.55*energy&&high<.31*n&&
-    (Math.min(horiz,vert)>-.50*energy&&Math.max(horiz,vert)>.68*energy&&
+  return power>.79*energy||n>900&&power>.52*energy&&high<.31*n&&
+    (power>.55*energy&&Math.min(horiz,vert)>-.50*energy&&Math.max(horiz,vert)>.68*energy&&
      Math.min(horiz,vert)<-.06*energy||
+     // Interpolation during rectification weakens the signed
+     // cross-trail contrast on a slightly rotated page.
+     high<.17*n&&Math.max(horiz,vert)>.62*energy&&Math.abs(Math.min(horiz,vert))<.12*energy||
      Math.abs(2*xy)>.32*energy&&high<.08*n&&power>.62*energy);
 }
 // A single fast pan can leave crisp edges perpendicular to the motion.
@@ -1376,7 +1379,7 @@ function localStreaks(a,rgba){
         }
         if(hits>=3)rows++;
       }
-      if(rows<7||cross<(mixed ? .55 : .62)*energy)continue;
+      if(rows<7||cross<(mixed ? .52 : .60)*energy)continue;
       let span=0;
       while(cols){span++;cols&=cols-1;}
       if(span<11||mixed&&(rows<8||span<13))continue;
@@ -1396,7 +1399,7 @@ function localStreaks(a,rgba){
       // In the middle of a whole smeared line, both neighbours can be
       // smeared as well. Require three consecutive dense, soft windows
       // with similar gradients and a clear loss relative to this page.
-      if(sharp>scene*.45&&n>=82&&avg<54&&total(high,i)<.055*n&&
+      if(sharp>scene*.39&&n>=76&&avg<64&&total(high,i)<.10*n&&
           rows>=8&&span>=14&&cross>.56*energy){
         run=weak===col-1&&u*px+v*py>.14?run+1:1;
         weak=col;
@@ -1463,7 +1466,10 @@ export function createPage(photo,ref,H0){
         if(dt>0&&dt<350){
           const drift=[[.25,.25],[.75,.25],[.25,.75],[.75,.75]].map(
             ([u,v])=>dist(point(H,u,v),point(prior.H,u,v)));
-          moving=drift.sort((a,b)=>a-b)[1]>.58*Math.max(20,dt);
+          // On a slow phone a fast sweep can span the whole frame between
+          // callbacks. Cap the allowed displacement in 512px probe space.
+          // A stable return is still eligible immediately after a move.
+          moving=drift.sort((a,b)=>a-b)[1]>Math.min(24,.42*Math.max(20,dt));
         }
         prior={H,now};
       }
@@ -1761,9 +1767,10 @@ export function createPage(photo,ref,H0){
     get sources(){return new Set(owner).size;},release(){ctx.putImageData(out,0,0);}};
 }
 
-// Both views read the exact same cells after all updates for this frame.
-// No pose means no camera tint, even if an earlier frame was complete.
-export function paint(pixels,map,mask,H,edges,tintOnly=false,uncertain=null){
+// The small map shows stored evidence. A moving exposure gets a live
+// yellow warning, never a green tint inferred from an earlier exposure.
+// No pose means no projection. Neither view changes the output image.
+export function paint(pixels,map,mask,H,edges,tintOnly=false,uncertain=null,warning=false){
   const {width:w,height:h,data}=pixels,m=map.data;
   const inv=H&&inverse(H);
   for(let i=0;i<N;i++){
@@ -1784,9 +1791,9 @@ export function paint(pixels,map,mask,H,edges,tintOnly=false,uncertain=null){
     if(!(u>.004&&v>.003&&u<.996&&v<.997))continue;
     if((t&&y<t[0]*x+t[1]+1)||(B&&y>B[0]*x+B[1]-1)||
        (l&&x<l[0]*y+l[1]+1)||(r&&x>r[0]*y+r[1]-1))continue;
-    const index=(u*NX|0)+(v*NY|0)*NX,saved=mask[index],seen=uncertain?.[index];
+    const index=(u*NX|0)+(v*NY|0)*NX,saved=!warning&&mask[index],seen=warning||uncertain?.[index];
     if(tintOnly){
-      data[i]=saved?0:255;data[i+1]=saved?224:seen?218:123;data[i+2]=saved?103:8;data[i+3]=saved?99:62;
+      data[i]=saved?0:255;data[i+1]=saved?224:seen?222:112;data[i+2]=saved?103:0;data[i+3]=saved?90:seen?126:89;
       continue;
     }
     if(!saved){
@@ -1799,11 +1806,11 @@ export function paint(pixels,map,mask,H,edges,tintOnly=false,uncertain=null){
 
 // Stroke only the four projected sheet edges. Let the canvas clip off-screen
 // segments so a close-up never produces a fake frame around the viewport.
-export function outline(ctx,H,complete=false){
+export function outline(ctx,H,complete=false,warning=false){
   if(!H)return;
   const quad=corners(H);
   ctx.save();
-  ctx.strokeStyle=complete?'#00ce79':'#ff8300';
+  ctx.strokeStyle=warning?'#ffde00':complete?'#00ce79':'#ff8300';
   ctx.lineWidth=3.4;ctx.lineJoin='round';ctx.lineCap='round';
   ctx.beginPath();ctx.moveTo(...quad[0]);
   for(let i=1;i<4;i++)ctx.lineTo(...quad[i]);

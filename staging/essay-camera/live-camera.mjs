@@ -87,9 +87,9 @@ function element(tag,text){
 }
 
 import {gray,quality} from './page-mosaic.mjs';
-import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261215-8';
+import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261215-9';
 
-const VERSION='Scan 8';
+const VERSION='Scan 9';
 // Collect numeric counters only. Never copy DOM text, device labels,
 // exception strings, timestamps, identifiers, coordinates or image data.
 const reasons=new Map([
@@ -123,7 +123,7 @@ function scanMetrics(){
       totalCost+=cost;maxCost=Math.max(maxCost,cost);checks++;
       if(native)slow++;
       if(!pose)lost++;
-      reason=!pose?'tracking':page.complete?'ok':page.moving?'motion':
+      reason=!pose?'tracking':page.moving?'motion':page.complete?'ok':
         page.targetReason==='ok'?'steady':page.targetReason;
       if(reason!=='ok'&&reason!=='steady')lastReason=reason;
       const fixed=integer(page?.audit?.targetFixed);
@@ -205,8 +205,8 @@ function showTarget(ctx,H,target,w,h,small=false){
   ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.restore();
 }
 export function guideScan(mosaic,H,w,h,fast){
-  if(mosaic.complete)return 'Alles grün. Tippe auf „Fertig“.';
   if(fast)return 'Halt kurz still. Ich warte auf ein scharfes Bild.';
+  if(mosaic.complete)return 'Alles grün. Tippe auf „Fertig“.';
   const target=mosaic.progress&&mosaic.target;
   if(target){
     const [x,y]=point(H,...target);
@@ -226,7 +226,7 @@ export function guideScan(mosaic,H,w,h,fast){
         const [u,v]=point(H,...p);
         return u>=0&&u<w&&v>=0&&v<h;
       });
-      return full?'Halte das Blatt gerade im Bild.':'Zeig die Schrift neben dem Kreis.';
+      return full?'Halte das Blatt gerade im Bild.':'Geh etwas zurück. Zeig die Schrift neben dem Kreis.';
     }
     case 'overview':return 'Zeig das ganze Blatt und halte still.';
     case 'paper':return 'Bleib kurz so. Ich prüfe den Rand.';
@@ -241,7 +241,18 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     const dialog=element('dialog'),title=element('strong','Seite '+number),
       hint=element('div'),video=element('video'),photo=element('canvas'),probe=element('canvas'),
       bar=element('progress'),actions=element('div'),frame=element('div'),overlay=element('canvas');
-    const guide=element('div'),map=element('canvas');
+    const guide=element('div'),map=element('canvas'),warning=element('div');
+    warning.dataset.scanWarning='';
+    warning.hidden=true;
+    warning.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:5;box-shadow:inset 0 0 0 5px #ffdf23;border-radius:12px';
+    const badge=element('b');
+    badge.style.cssText='position:absolute;top:8px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:96%;padding:5px 12px;border-radius:16px;background:#ffdf23;color:#182334;font:750 16px/1.3 system-ui;box-shadow:0 1px 5px #0005';
+    warning.setAttribute('aria-hidden','true');
+    warning.append(badge);
+    function warn(message=''){
+      if(badge.textContent!==message)badge.textContent=message;
+      if(warning.hidden!==!message)warning.hidden=!message;
+    }
     guide.style.cssText='display:flex;align-items:center;gap:12px;min-height:70px';
     map.width=NX;map.height=NY;
     const tiny=map.getContext('2d'),mini=tiny.createImageData(NX,NY);
@@ -283,7 +294,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     live.dataset.scanStats='';
     const legend=element('div');
     legend.style.cssText='font:600 13px/1.35 system-ui;margin-top:5px';
-    for(const [color,label] of [['#ffaf62','○ Fehlt'],['#ffe276','◐ Prüfen'],['#90f2ce','✓ Scharf']]){
+    for(const [color,label] of [['#ffaf62','○ Fehlt'],['#ffe276','◐ Prüfen'],['#90f2ce','✓ Gesichert']]){
       const item=element('span',label);
       item.style.cssText='display:inline-block;margin:0 6px;color:'+color;
       legend.append(item);
@@ -377,6 +388,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     }
     function review(complete){
       stop(true);count.textContent='Vorschau';
+      warn();
       live.textContent=examined+' geprüft · '+mosaic.registered+' zugeordnet · '+mosaic.sources+' im Ergebnis';
       map.hidden=true;bar.style.display='none';legend.hidden=true;frame.replaceChildren(photo);frame.style.overflow='auto';
       // Fit the whole page within the review viewport. Only deliberate
@@ -389,6 +401,11 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         const large=zoom.textContent==='Größer';
         photo.style.width=large?'200%':'100%';photo.style.height=large?'auto':reviewHeight;
         if(!large)frame.scrollTop=frame.scrollLeft=0;
+        else if(!complete&&mosaic.target){
+          const [u,v]=mosaic.target;
+          frame.scrollLeft=Math.max(0,photo.offsetWidth*u-frame.clientWidth/2);
+          frame.scrollTop=Math.max(0,photo.offsetHeight*v-frame.clientHeight/2);
+        }
         zoom.textContent=large?'Kleiner':'Größer';
       });
       const redo=control('Noch mal',()=>start());
@@ -408,7 +425,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         const missing=mosaic.pendingText>0;
         hint.textContent=mosaic.targetReason==='seam'?'Die Schrift passt hier noch nicht zusammen.':
           missing&&mosaic.targetReason==='focus'?'Ein Teil der Schrift ist noch unscharf.':'Es fehlt noch ein Stück.';
-        note.textContent=mosaic.target?'Zeig mir '+place(mosaic.target)+' mit etwas Schrift.':'Halte die Kamera kurz still.';
+        note.textContent=mosaic.target?'Noch offen '+place(mosaic.target)+'. Mit „Größer“ siehst du die Stelle.':'Halte die Kamera kurz still.';
         actions.replaceChildren(resume);
         // Keep a partial preview local. Do not offer the first few
         // fragments as a submission. Allow the reader to check the rest.
@@ -426,7 +443,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       const token=serial;
       frame.style.maxHeight='';frame.scrollTop=frame.scrollLeft=0;overlay.width=0;
       map.hidden=true;bar.style.display='block';photo.style.cssText=dimensions;frame.style.overflow='hidden';
-      frame.replaceChildren(video,overlay,shot);actions.replaceChildren(exit);
+      warn();frame.replaceChildren(video,overlay,shot,warning);actions.replaceChildren(exit);
       count.textContent='';live.textContent='';live.title='';resolution.textContent='';info.open=false;
       legend.hidden=false;fallback.value='';fallback.hidden=true;
       copyState.textContent='Nur Messwerte. Keine Bilder oder Texte vom Blatt.';
@@ -455,6 +472,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         let lastClock=NaN,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0,analysisErrors=0;
         let previousProbe,stallSince=0,changesAt=0,changed='',waiting=false,hintAt=0;
         let previousId,previousTime,fullCost=0,overruns=0,native=false,draining=false;
+        let warnUntil=0,awaitingSample=false;
         let lastAdvance=performance.now(),nextSeries=0,followUps=0;
         let nextPlay=lastAdvance+800,playing=false;
         async function recoverPlayback(now){
@@ -504,6 +522,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
             const w=video.videoWidth,h=video.videoHeight,now=performance.now();
             if(lastPaint&&now-lastPaint>650&&!waiting){
               metrics.stalled();
+              warn();
               showNative();
               count.textContent='Kamera pausiert';note.textContent='Dein Scan bleibt erhalten.';
               waiting=true;live.textContent='Warte auf Kamerabild …';
@@ -516,7 +535,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               if(!overlay.width||sourceWidth!==w||sourceHeight!==h){
                 if(!resume||sourceWidth!==w||sourceHeight!==h)clear();
                 lastAdvance=now;nextSeries=0;followUps=0;lastSample=-Infinity;
-                fullCost=0;overruns=0;native=false;
+                fullCost=0;overruns=0;native=false;warnUntil=0;awaitingSample=false;
                 resume=false;canFinish=false;
                 sourceWidth=w;sourceHeight=h;map.hidden=!mosaic;
                 probe.width=overlay.width=width;probe.height=overlay.height=height;
@@ -557,6 +576,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               let pose,fast=false,gain=false,sampled=false;
               let text='Zeig alle vier Ecken des Blatts.';
               if(!anchor&&!edges.H){
+                warn(edges.candidate?'◐ Kurz stillhalten':'');
                 cacheDetails(shot,im,details,now);
                 count.textContent=edges.candidate?'Rand gefunden':'Blatt gesucht';
                 text=edges.candidate?'Halte kurz still, bis die Schrift scharf ist.':
@@ -624,8 +644,17 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                   if(overruns>=3)native=true;
                   if(!overruns)native=false;
                 }
-                paint(pixels,mini,mosaic.mask,native?null:H,edges,!native,mosaic.uncertain);
-                tiny.putImageData(mini,0,0);map.hidden=!mosaic.progress;
+                // A tracking-only callback cannot clear a blur warning.
+                // Hold the cue across short gaps without delaying analysis
+                // or counting elapsed time as a positive observation.
+                if(H&&fast){warnUntil=now+650;awaitingSample=true;}
+                else if(H&&sampled)awaitingSample=false;
+                const checking=!mosaic.progress&&mosaic.uncertain.some(Boolean);
+                if(gain&&!awaitingSample)warnUntil=0;
+                const hold=H&&(awaitingSample||now<warnUntil);
+                warn(!H?'◐ Blatt gesucht':hold?'◐ Kurz stillhalten':checking?'◐ Ich prüfe …':'');
+                paint(pixels,mini,mosaic.mask,native?null:H,edges,!native,mosaic.uncertain,!!hold);
+                tiny.putImageData(mini,0,0);map.hidden=!mosaic.progress&&!checking;
                 if(mosaic.progress&&mosaic.target)showTarget(tiny,[NX,0,0,0,NY,0,0,0,1],mosaic.target,NX,NY,true);
                 // The exact count stays in the diagnostics. Do not show a
                 // full progress bar while the output check has an open veto.
@@ -650,10 +679,12 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                   note.textContent=mosaic.progress?'Dein Scan bleibt erhalten.':'Ich suche dein Blatt.';
                 }else{
                   misses=0;
-                  text=guideScan(mosaic,H,width,height,fast);
+                  text=guideScan(mosaic,H,width,height,hold);
+                  if(hold&&mosaic.complete)text='Dein Blatt ist schon gesichert.';
                   if(native&&mosaic.target&&!fast&&!mosaic.complete&&text.includes('Kreis'))
                     text='Zeig mir '+place(mosaic.target)+' mit etwas Schrift.';
-                  note.textContent=changesAt&&now-changesAt<900?changed:
+                  note.textContent=hold?(mosaic.progress?'Grün auf der Karte bleibt gespeichert.':'Ich warte auf ein ruhiges Bild.'):
+                    changesAt&&now-changesAt<900?changed:
                     mosaic.complete?'Ich scanne weiter, bis du fertig bist.':
                     stalled&&mosaic.progress?'Ich prüfe weiter · '+mosaic.frames+' Bilder':
                     mosaic.progress?'Ich prüfe auch die Stellen neben dem Kreis.':'Ich prüfe die Schrift.';
@@ -664,8 +695,8 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 if(shot.style.visibility!=='hidden')showNative();
               }else if(pose){
                 shown.putImageData(pixels,0,0);
-                outline(shown,pose,mosaic.complete);
-                if(mosaic.progress&&mosaic.target&&!fast)showTarget(shown,pose,mosaic.target,width,height);
+                outline(shown,pose,mosaic.complete,!warning.hidden);
+                if(mosaic.progress&&mosaic.target&&warning.hidden)showTarget(shown,pose,mosaic.target,width,height);
                 shot.style.visibility='visible';
               }else{
                 showNative();
@@ -686,13 +717,14 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 live.textContent='LIVE · '+examined+' geprüft · '+(mosaic?.registered||0)+' zugeordnet · '+(mosaic?.audit?.targetFixed||0)+' Ziele verbessert · '+(mosaic?.frames||0)+' in voller Auflösung';
                 lastStats=now;
               }
-              if(hint.textContent!==text&&(!hintAt||now-hintAt>570||(pose&&mosaic?.complete))){
+              if(hint.textContent!==text&&(!hintAt||now-hintAt>570||(pose&&mosaic?.complete)||fast||!warning.hidden&&!!pose)){
                 hint.textContent=text;hintAt=now;
               }
             }
             schedule();
           }catch(error){
             metrics.error();
+            warn();
             showNative();count.textContent='Blatt gesucht';note.textContent='Dein Scan bleibt erhalten.';
             analysisErrors++;
             const name=String(error?.name||'Bildfehler');

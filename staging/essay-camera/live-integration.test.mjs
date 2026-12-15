@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {gray,quality} from './build-green/scan/page-mosaic.mjs';
 import {mountScan} from './build-green/scan/scan-ui.mjs';
-import {guideScan} from './build-green/scan/essay-camera.mjs?v=20261215-8';
+import {guideScan} from './build-green/scan/essay-camera.mjs?v=20261215-9';
 
 test('a cropped sheet does not trigger contradictory distance advice at 99%',()=>{
  const m={progress:15540,target:[.93,.77],reason:'focus',targetReason:'paper'};
@@ -162,15 +162,15 @@ for(const mode of ['pilot','delayed','cancel','deny','manual','wrong','error']){
   assert.deepEqual(calls.filter(c=>c!=='list'),['add','recognize','confirm']);
  });
 }
-test('Scan 8 diagnostics use only counters on request, stay available in review and clear on restart',async t=>{
+test('Scan 9 diagnostics use only counters on request, stay available in review and clear on restart',async t=>{
  const f=setup('split');t.after(f.close);
  const reports=[];
  Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>reports.push(text)}});
  await f.click('Aufsatz live scannen');
  await wait(()=>f.btn('Ansehen'));
  const dialog=document.querySelector('dialog'),info=dialog.querySelector('details');
- assert.match(dialog.querySelector('strong').textContent,/Scan 8/);
- assert.match(dialog.textContent,/○ Fehlt.*◐ Prüfen.*✓ Scharf/);
+ assert.match(dialog.querySelector('strong').textContent,/Scan 9/);
+ assert.match(dialog.textContent,/○ Fehlt.*◐ Prüfen.*✓ Gesichert/);
  info.open=true;
  const secret='FAKE-SIGNATURE-42';
  dialog.querySelector('strong').textContent=secret;
@@ -178,7 +178,7 @@ test('Scan 8 diagnostics use only counters on request, stay available in review 
  assert.equal(reports.length,0);
  await f.click('Diagnose kopieren');
  await wait(()=>info.textContent.includes('Kopiert.'));
- assert.match(reports[0],/Scan 8/);
+ assert.match(reports[0],/Scan 9/);
  assert.match(reports[0],/Kamera 1536 × 2048 px/);
  assert.match(reports[0],/Ziel verbessert \d+ · Ergebnis geprüft \d+/);
  assert.match(reports[0],/Schrift offen [1-9]\d* · in Prüfung/);
@@ -388,7 +388,7 @@ test('late strokes improve incomplete preview after resume without losing the fi
   await f.click('Ich kann alles lesen');
   assert.ok(f.btn('Speichern und lesen lassen'));
   assert.deepEqual(f.calls,['list']);
-  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 8'));
+  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 9'));
   assert.ok(f.btn('Weiter scannen'));
   const count=document.querySelector('progress').value;
   assert.ok(count>0&&count<15645);
@@ -570,6 +570,64 @@ test('late pencil word replaces the finish button with a check, then a sharp vie
   await wait(()=>f.btn('Fertig'));
   assert.equal(document.querySelector('dialog span').textContent,'100 % gescannt');
   await f.click('Fertig');await wait(()=>f.btn('Speichern und lesen lassen'));
+  assert.deepEqual(f.calls,['list']);
+  await f.click('Abbrechen');await f.ready();
+});
+
+test('yellow is visible on the first observation, during shaking, and after the saved page turns green',async t=>{
+  const f=setup('pilot');t.after(f.close);
+  let now=1000,receive,index=0;
+  t.mock.method(performance,'now',()=>now);
+  const video=window.HTMLVideoElement.prototype;
+  video.requestVideoFrameCallback=fn=>{receive=fn;return 1;};
+  video.cancelVideoFrameCallback=()=>{receive=null;};
+  const step=(ms,y)=>{
+    f.move(y);now+=ms;
+    const fn=receive;receive=null;
+    assert.ok(fn);
+    fn(now,{mediaTime:0,presentedFrames:++index});
+    assert.equal(document.querySelector('[data-scan-stats]').dataset.scanError,undefined);
+  };
+  await f.click('Aufsatz live scannen');await wait(()=>receive);
+  const warning=document.querySelector('[data-scan-warning]');
+  const overlay=document.querySelector('dialog video + canvas');
+  const map=document.querySelector('dialog canvas[width="105"]');
+  const coverage=()=>document.querySelector('progress').value;
+  const pixel=(node,x,y)=>Array.from(f.bitmap(node).getContext('2d').getImageData(x,y,1,1).data);
+  const yellow=()=>{const [r,g,b,a]=pixel(overlay,170,152);assert.ok(r>250&&g>215&&g<228&&b<5&&a>=120);};
+  step(150,-80);
+  assert.equal(coverage(),0);
+  assert.equal(warning.hidden,false);assert.match(warning.textContent,/prüfe/);
+  assert.equal(map.hidden,false);yellow();
+  for(const y of [80,-80,80,-80,80]){
+    step(150,y);
+    assert.equal(coverage(),0);assert.equal(f.btn('Fertig'),undefined);
+    assert.equal(warning.hidden,false);assert.match(warning.textContent,/stillhalten/);
+    yellow();
+  }
+  step(150,80);
+  assert.equal(coverage(),0);yellow();
+  step(250,80);
+  assert.equal(coverage(),15645);assert.equal(warning.hidden,true);
+  assert.ok(f.btn('Fertig'));
+  const stored=pixel(map,34,52);
+  assert.ok(stored[1]>stored[0]+120);
+  step(150,-80);
+  yellow();
+  assert.ok(!warning.hidden);assert.match(warning.textContent,/stillhalten/);
+  assert.deepEqual(pixel(map,34,52),stored);
+  assert.equal(coverage(),15645);
+  assert.match(document.querySelector('dialog [role="status"]').textContent,/gesichert/);
+  step(35,-80);yellow();
+  step(40,3000);
+  assert.match(warning.textContent,/gesucht/);
+  assert.equal(pixel(overlay,170,152)[3],0,'no projection without registration');
+  step(1200,0);
+  assert.ok(warning.hidden);
+  assert.ok(pixel(overlay,170,152)[1]>200);
+  assert.equal(coverage(),15645);
+  await f.click('Fertig');
+  assert.equal(document.querySelector('[data-scan-warning]'),null);
   assert.deepEqual(f.calls,['list']);
   await f.click('Abbrechen');await f.ready();
 });
