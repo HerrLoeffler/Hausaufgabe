@@ -252,3 +252,37 @@ test('a later, closer sighting improves already green lettering without control 
   assert.ok(m.owner.filter(a=>a===5).length>20);
   assert.equal(m.count,N);
 });
+
+test('whip pan keeps registration but cannot confirm new content until two steady views',()=>{
+  const base=exposure(),m=createPage(createCanvas(1,1),base[0],base[1].H);
+  const next=exposure(1,0,125);
+  m.merge(...base,false,false,5);
+  assert.ok(m.merge(...next,false,false,38));
+  assert.equal(m.moving,true);
+  assert.equal(m.frames,1);
+  assert.equal(m.progress,0);
+  assert.ok(m.merge(...next,false,false,200));
+  assert.equal(m.moving,false);
+  assert.equal(m.progress,0);
+  assert.ok(m.merge(...next,false,false,400));
+  assert.ok(m.progress>0);
+});
+
+test('a broad warm obstruction is not stamped green and cannot block subsequent paper',()=>{
+  const v=exposure(),b=exposure();
+  const g=b[2].getContext('2d');
+  g.fillStyle='#cc7853';g.fillRect(190,1824,60,55);
+  const probe=createCanvas(width,height).getContext('2d');
+  probe.drawImage(b[2],0,0,width,height);
+  const pixels=probe.getImageData(0,0,width,height);
+  b[0]=gray(pixels);b[1]=borders(b[0]);
+  const m=createPage(createCanvas(1,1),b[0],b[1].H);
+  m.merge(...b);m.merge(...b);
+  assert.equal(m.mask[N-NX],0);
+  m.merge(...v);m.merge(...v);
+  assert.equal(m.mask[N-NX],1);
+  const map={data:new Uint8ClampedArray(N*4)};
+  paint(pixels,map,m.mask,b[1].H,b[1],true);
+  assert.equal(pixels.data[4*(55+463*width)+3],0,'overlay on obstruction');
+  assert.ok(pixels.data[4*(77+463*width)+3]>0,'adjacent paper');
+});
