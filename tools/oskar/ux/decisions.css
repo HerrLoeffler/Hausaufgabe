@@ -1,0 +1,46 @@
+#oskarWorkspace{container:oskar / inline-size;color:var(--gc-colors-text,#202b3c);background:var(--gc-colors-surface,#fff);line-height:1.5}
+#oskarWorkspace *{min-inline-size:0;box-sizing:border-box}
+#oskarWorkspace [role=status]:empty,#oskarWorkspace .ox-row:empty,#oskarWorkspace .ox-list:empty{display:none}
+#oskarWorkspace :is(button,input,textarea,select,summary){max-inline-size:100%;min-block-size:var(--gc-layout-minimum-touch-target,44px);height:auto;white-space:normal;overflow-wrap:anywhere;line-height:1.35;font-family:inherit}
+#oskarWorkspace :focus-visible{outline:3px solid var(--gc-colors-primary,#285ac9);outline-offset:3px}
+#oskarWorkspace :is(h3,p){margin:0;line-height:1.5}
+#oskarWorkspace .ox-row,#oskarWorkspace .ox-choice{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#oskarWorkspace .ox-choice{justify-content:space-between}
+#oskarWorkspace .ox-heading{font-size:1.2rem;letter-spacing:-.02em}
+#oskarWorkspace .ox-layout{display:grid;grid-template-columns:minmax(205px,.85fr) minmax(0,2fr);border:1px solid var(--gc-colors-border,#dfe5ec);border-radius:var(--gc-radius-card,16px);align-items:start;background:var(--gc-colors-background,#f6f7f9)}
+#oskarWorkspace .ox-list{display:grid;padding:8px;gap:4px}
+#oskarWorkspace .ox-select,#oskarWorkspace .ox-name{border:0;background:transparent;text-align:start;padding:12px;cursor:pointer;color:inherit;font-size:.95rem;display:grid;gap:4px;border-radius:var(--gc-radius-control,9px);justify-content:stretch;box-shadow:none}
+#oskarWorkspace .ox-name{color:var(--gc-colors-primary-pressed,#1e48a6);text-decoration:underline;text-underline-offset:3px;font-weight:650}
+#oskarWorkspace .ox-select span,#oskarWorkspace .ox-sub,#oskarWorkspace .ox-row span{color:var(--gc-colors-muted,#5e6b7b);font-size:.875rem}
+#oskarWorkspace .ox-select:hover,#oskarWorkspace .ox-name:hover{background:#e6edf9}
+#oskarWorkspace .ox-select[aria-pressed=true]{color:var(--gc-colors-primary-pressed,#1e48a6);box-shadow:inset 4px 0 var(--gc-colors-primary,#285ac9);background:var(--gc-colors-soft,#edf3fd)}
+#oskarWorkspace .ox-idea{align-self:stretch;border-radius:15px;display:grid;align-content:start;gap:14px;background:var(--gc-colors-surface,#fff);padding:clamp(14px,3cqi,28px)}
+#oskarWorkspace .ox-idea h3{font-size:clamp(1.25rem,3cqi,1.62rem);letter-spacing:-.025em;line-height:1.2;scroll-margin-block:110px 24px}
+#oskarWorkspace .ox-flag{font-size:.9rem;color:var(--gc-colors-primary-pressed,#1e48a6)}
+#oskarWorkspace .ox-why{font-size:.94rem;color:#37485b}
+#oskarWorkspace [data-vote=reject]{color:var(--gc-colors-danger,#a6261c);background:transparent;border-color:transparent}
+#oskarWorkspace .ox-more{border:0;border-top:1px solid var(--gc-colors-border,#dfe5ec);border-radius:0;padding:0;background:transparent}
+#oskarWorkspace .ox-more>summary{cursor:pointer;padding:12px 0;font-weight:650;color:var(--gc-colors-text,#202b3c)}
+#oskarWorkspace .ox-more[open]>:not(summary){margin-block:8px}
+#oskarWorkspace .ox-sample{background:var(--gc-colors-soft,#edf3fd);padding:0 12px;border:0;border-radius:var(--gc-radius-control,9px)}
+#oskarWorkspace .ox-sample>summary{color:var(--gc-colors-primary-pressed,#1e48a6)}
+#oskarWorkspace .ox-criterion{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:3px 12px;font-size:.92rem;padding:8px 0;border-top:1px solid var(--gc-colors-border,#dfe5ec)}
+#oskarWorkspace .ox-criterion span{grid-column:1/-1}
+#oskarWorkspace .ox-warning{color:#734810;background:#fffaec;padding:10px 12px;border-left:3px solid #ae771c;font-size:.92rem}
+#oskarWorkspace .ox-methods{padding:14px;border:1px solid var(--gc-colors-border,#dfe5ec);border-radius:12px}
+#oskarWorkspace .ox-methods .ox-row{margin-top:8px}
+#oskarWorkspace .ox-methods span{margin-inline-end:auto}
+#oskarWorkspace .ox-others{display:grid;gap:4px;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+#oskarWorkspace .ox-single{grid-template-columns:minmax(0,1fr)}
+@container oskar (max-width:680px){
+ #oskarWorkspace .ox-layout{grid-template-columns:minmax(0,1fr)}
+ #oskarWorkspace .ox-list{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:8px}
+ #oskarWorkspace .ox-list .ox-select{flex:0 0 min(82%,230px);scroll-snap-align:start}
+ #oskarWorkspace .ox-idea h3{scroll-margin-block:70px 20px}
+ #oskarWorkspace .ox-idea>.ox-row>.button{flex:1 1 124px}
+ #oskarWorkspace .ox-methods .ox-name{flex:1 1 100%;padding-inline:0}
+}
+@container oskar (max-width:360px){
+ #oskarWorkspace .ox-row>.button,#oskarWorkspace .ox-choice>.button{width:100%}
+ #oskarWorkspace .ox-idea{padding:12px;gap:10px}
+}

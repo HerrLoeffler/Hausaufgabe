@@ -1,5 +1,7 @@
 # GradeCrew — Runtime-Unteraufträge
 
+- [ ] GC-EXTENDED-QUESTION-TYPES-01 · OSKAR-0b9f576c · [Bedienung und Abnahme #477](tools/oskar/ux/HANDOFF.md). Vorgänger auf Staging mit 16 sichtbaren Fällen und einer vollständigen Probeantwort geprüft. Neue UI branch_only. Nächster Schritt ist der Abgleich der gebundenen Lernrunde mit dem tatsächlichen Staging-Stand und die gemeinsame Browserabnahme.
+
 Zentrale Prioritäten und Releasezustände stehen auf aktuellem main.
 
 

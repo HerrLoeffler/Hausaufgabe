@@ -1,0 +1,65 @@
+/* Standardlabor. Geometrie und Farben aus den vorhandenen GradeCrew-Tokens. */
+body{color:var(--gc-colors-text);background:var(--gc-colors-background)}
+main{padding-top:12px;max-width:var(--gc-layout-compact-content-max);font-size:var(--gc-typography-body)}
+main header{margin-bottom:8px}
+main header h1{font-size:clamp(1.7rem,4vw,var(--gc-typography-page-title));letter-spacing:-.03em;line-height:1.2;margin:0}
+main .lab-return{margin:0;color:var(--gc-colors-primary-pressed);text-decoration:none;font-weight:650}
+main .lab-return:hover{text-decoration:underline}
+#labSession{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+#labSession button{max-width:100%;overflow-wrap:anywhere}
+#labSession #logout{margin-left:auto;background:transparent;border-color:transparent;color:var(--gc-colors-muted)}
+#workspace .lab-nav{gap:4px;margin:12px 0 16px;border-bottom:1px solid var(--gc-colors-border)}
+#workspace .lab-nav button{background:transparent;color:var(--gc-colors-muted);border:0;border-bottom:3px solid transparent;border-radius:0;flex:0 1 auto;padding:10px 16px}
+#workspace .lab-nav button[aria-current=page]{color:var(--gc-colors-primary-pressed);border-color:var(--gc-colors-primary)}
+#workspace .lab-nav button:hover{background:var(--gc-colors-soft)}
+#labRuns{border:1px solid var(--gc-colors-border);border-radius:var(--gc-radius-card);box-shadow:var(--gc-shadows-card);padding:clamp(14px,2.4vw,24px)}
+#labRuns>p{margin:6px 0}
+#labRuns>p:empty,#labRuns>.run-actions:has(>button):not(:has(>button:not([hidden]))),#labRuns>.run-focus:empty,#labRuns>.run-list:empty{display:none}
+#labRuns h2{font-size:1.24rem;line-height:1.3}
+#labRuns h2+p,#labRuns [data-run-next],#labRuns details p{color:var(--gc-colors-muted)}
+#labRuns [data-run-status]{font-weight:680;margin-top:16px}
+#labRuns>progress{display:block;border:none;background:var(--gc-colors-soft);accent-color:var(--gc-colors-primary);border-radius:999px;height:7px;overflow:hidden;margin:10px 0}
+#labRuns>progress::-webkit-progress-bar{background:var(--gc-colors-soft)}
+#labRuns>progress::-webkit-progress-value{background:var(--gc-colors-primary)}
+#labRuns [data-run-case-link]{color:var(--gc-colors-primary-pressed);font-weight:650;text-underline-offset:4px}
+#labRuns>.bar{margin:4px 0 12px}
+#labRuns>.bar button,#labRuns>details button,#labRuns>.run-focus>button{max-width:100%;overflow-wrap:anywhere;white-space:normal;border-radius:var(--gc-radius-control)}
+#labRuns>.bar button:not(.secondary),#labRuns [data-run-action=create]{background:var(--gc-colors-primary)}
+#labRuns>.bar button:not(.secondary):hover:not(:disabled),#labRuns [data-run-action=create]:hover:not(:disabled){background:var(--gc-colors-primary-pressed)}
+#labRuns>.bar button.secondary,#labRuns [data-run-action=back-to-cases]{border:1px solid var(--gc-colors-border);background:white;color:var(--gc-colors-primary-pressed)}
+#labRuns .run-options button,#labRuns>.bar [data-run-action=cancel]{background:white;color:var(--gc-colors-muted);border-color:var(--gc-colors-border)}
+#labRuns :is(summary,button,select),#labRuns :is(label,summary):has(input[type=checkbox]){min-height:var(--gc-layout-minimum-touch-target)}
+#labRuns :is(label,summary):has(input[type=checkbox]),#labRuns summary{align-content:center}
+#labRuns>details,.live-review>details,#labRuns .run-focus>details{padding:0;border:0;border-radius:0;border-top:1px solid var(--gc-colors-border);margin:4px 0 0}
+#labRuns>details>summary{font-size:.94rem;color:var(--gc-colors-primary-pressed);font-weight:630}
+#labRuns>details>select,#labRuns>details>button{margin:8px 0}
+#labRuns #lab-run-cases{font-size:1.1rem;margin:18px 0 8px;scroll-margin-top:15px}
+#labRuns .run-filter{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.94rem}
+#labRuns .run-filter select{width:auto;max-width:100%;margin:0}
+#labRuns .run-list{margin:0 0 16px}
+#labRuns .run-list [data-run-case]{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:56px;margin:0;padding:10px 8px;border:0;border-radius:0;border-top:1px solid var(--gc-colors-border);background:var(--gc-colors-surface);color:var(--gc-colors-text);font-weight:630}
+#labRuns .run-list [data-run-case] small{font-weight:500;max-width:48%;color:var(--gc-colors-muted);font-size:.85rem;line-height:1.4;text-align:right}
+#labRuns .run-list [data-problem] small{color:var(--gc-colors-danger);font-weight:650}
+#labRuns .run-list [data-run-case]:is([aria-current=true],:hover,:focus-visible){background:var(--gc-colors-soft);color:var(--gc-colors-primary-pressed)}
+#labRuns .run-focus{padding:0;border:0;border-radius:0;border-top:1px solid var(--gc-colors-border);padding-top:12px}
+#labRuns .run-focus [data-run-detail-title]{scroll-margin-top:64px;font-size:1.24rem;margin:14px 0}
+#labRuns .run-focus>section{padding:0;border:0}
+#labRuns .run-focus>section h4{margin:12px 0 4px}
+#labRuns .run-focus>[data-run-recheck]{margin-top:20px;border-top:1px solid var(--gc-colors-border)}
+#labRuns .run-focus [data-run-judge] button,#labRuns .run-focus [data-run-recheck] button{max-width:100%;white-space:normal}
+#labRuns [data-run-detail-title]:focus,#labRuns [data-lab-heading]:focus{outline:2px solid var(--gc-colors-primary);outline-offset:3px}
+@media(min-width:700px){
+ main:has(#labSession:not([hidden])) header{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+ main:has(#labSession:not([hidden])) header .lab-return{order:2;margin-left:auto}
+ #labRuns>details>select{display:inline-block;width:min(52%,340px);margin-right:12px}
+}
+@media(max-width:600px){
+ main{padding:6px 12px 40px}
+ #workspace .lab-nav{display:grid;grid-template-columns:1fr 1.4fr .85fr;gap:0}
+ #workspace .lab-nav button{padding:8px 2px;font-size:.84rem;min-width:0;overflow-wrap:anywhere}
+ #labRuns .run-list [data-run-case]{display:grid;gap:3px}
+ #labRuns .run-list [data-run-case] small{max-width:100%;text-align:left}
+ #labRuns .run-filter select,#labRuns>.run-actions>button,#labRuns [data-run-action=create]{width:100%}
+ #labRuns textarea,#labRuns select{font-size:16px}
+ #labRuns>.run-actions{gap:6px}
+}
