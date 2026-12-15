@@ -1,0 +1,242 @@
+[
+  {
+    "sec": 0, "actor": "Coco",
+    "body": "F1 Coco sitzt tief. Beide Fersen liegen an, das Becken trägt das Gewicht. F6 Die Brust hebt sich zum Einatmen. F10 Coco quittiert Martins Einsatz mit einem kleinen Nicken. F23 Der Nacken richtet sich wieder auf.",
+    "face": "Die Pupillen bleiben links auf Martins Augenhöhe. Das M in „Martin“ schließt den Schnabel kurz. Die Wangen heben sich, die äußeren Flaumspitzen folgen dem Nicken zwei Bilder später.",
+    "blink": []
+  },
+  {
+    "sec": 1, "actor": "Coco",
+    "body": "F31 Der Kopf dreht zur Kamera, der Brustkorb folgt ab F36. F42 Der bildrechte Flügel öffnet sich aus der Schulter. F55 Seine Spitze schwebt ein wenig unter Schnabelhöhe und hält die Einladung.",
+    "face": "Beim Wechsel zur Linse blinzeln. Der dunkle Wimpernsaum folgt dem Oberlid rasch abwärts und langsamer zurück. Dann beide Pupillen auf die Linse richten. Beim eigenen Namen die Brauen leicht heben.",
+    "blink": [[31,36]]
+  },
+  {
+    "sec": 2, "actor": "Coco",
+    "body": "F61 Coco neigt sich nach rechts. F67 Die Flügelspitze hakt unter den kleinen Falz. F76 Coco zieht die Karte neben die Brust. F87 Der Flügel dreht sich flach gegen die rückwärtige Kante und lädt den Schub vor.",
+    "face": "Die Augen springen dem Flügel zum Falz voraus. Sobald die Karte Halt hat, geht der Blick an ihr vorbei nach rechts zu Remy. Der Schnabel folgt dem Blick, eine Braue steht fragend höher.",
+    "blink": []
+  },
+  {
+    "sec": 3, "actor": "Coco",
+    "body": "F91 Die linke Ferse sichert den Sitz. F96 Coco dreht den Brustkorb nach rechts und schiebt die Karte schräg zur Linse. F103 Die Kante löst sich vom Flügel. F114 Die Spitze federt weich zurück, bereits hinter der Karte.",
+    "face": "Die Augen bleiben auf Remy, so hat der Ruf eine Adresse. Beim Schlusslaut von „Einsatz“ verengt sich der Schnabel. Das Lächeln bleibt im Unterlid, bis die Karte den Kopf verdeckt.",
+    "blink": []
+  },
+  {
+    "sec": 4, "actor": "Remy",
+    "body": "F121 Remy sitzt fest hinter der Maschine. Der Rüssel öffnet sich zur Karte. F127 Die Spitze legt sich um den Falz. F134 Rüssel und Brust weichen gemeinsam zurück und bremsen die Karte. F148 Die Vorderfüße stützen sich am Maschinengehäuse ab.",
+    "face": "Beide Pupillen folgen dem Falz und gehen zum Eingabefeld links, bevor Remy spricht. Die großen Ohren laufen beim Abfangen drei Bilder nach. Die Härchen rechts am Schopf legen sich zuletzt.",
+    "blink": []
+  },
+  {
+    "sec": 5, "actor": "Remy",
+    "body": "F151 Der Rüssel führt die Unterkante an die Walze. F157 Die Walze fasst das Blatt, die Spitze löst sich. F166 Ein Vorderfuß wandert auf die Tasten. F176 Der andere gleicht die Gewichtsverlagerung am Gehäuse aus.",
+    "face": "Bei „Klasse sieben“ liest Remy am Feld entlang. Beim kurzen Lidschluss zwischen den Satzteilen entspannt sich die Stirn. Danach ein Seitenblick zu Coco links außerhalb des Bilds.",
+    "blink": [[160,165]]
+  },
+  {
+    "sec": 6, "actor": "Remy",
+    "body": "F181 Der vordere Zeh drückt eine Taste, F188 der gegenüberliegende die nächste. F196 Beide lösen sich, der Rüssel hebt sich über die Tastatur. F208 Die Ohransätze kommen in Erwartung der Antwort leicht nach vorn.",
+    "face": "Remy prüft das Feld. Zum Ende der Frage hebt sich die Braue zur Bildmitte, der Mundwinkel wird neben dem Rüssel sichtbar. Auf Cocos erste Silbe hält der Blick einen Moment inne.",
+    "blink": []
+  },
+  {
+    "sec": 7, "actor": "Remy",
+    "body": "F211 Der Rüssel peilt die Eingabetaste an. F217 Er streicht knapp über sie hinaus und hält acht Bilder inne. F232 Die eingerollte Spitze drückt einmal. F238 Der Druck lässt nach, der Rüssel hebt mit der Taste ab.",
+    "face": "Nur die Pupillen korrigieren den kleinen Ausflug nach unten. Die Brauen verharren völlig ernst. Beim tatsächlichen Druck entspannen sich die Wangen. Der beiläufige Blick trägt den Witz.",
+    "blink": []
+  },
+  {
+    "sec": 8, "actor": "Remy",
+    "body": "F241 Der Rüssel räumt die Flugbahn nach rechts. F248 Remy lehnt sich von der Maschine weg. F255 Die linke Karte steigt aus dem Stapel. F265 Die Vorderfüße bleiben stehen, während der Kartenrand den Blick auf Remy schließt.",
+    "face": "Die Pupillen wandern vom Tastenkopf zur aufsteigenden Ecke. Die Ohrflächen kippen leicht nach hinten, der Schopf folgt. Beim Verschwinden schaut Remy bereits dorthin, wo sich der Fächer öffnen wird.",
+    "blink": []
+  },
+  {
+    "sec": 9, "actor": "Karte",
+    "body": "F271 Die Vorderkarte führt den Schwung aus Remys Einstellung fort. F278 Die hinteren Karten lösen sich nacheinander. F288 Die mittlere Karte richtet sich auf. F299 Die äußeren beiden bremsen seitlich aus.",
+    "face": "Zuerst löst sich der Kontaktschatten unter dem violetten Falz. Jede Karte bleibt steif. Die Kanten werfen schmale, sich trennende Schatten, bis drei eigene Silhouetten lesbar sind.",
+    "blink": []
+  },
+  {
+    "sec": 10, "actor": "Karte",
+    "body": "F301 Die Englischkarte dreht ihre Fläche zur Linse. F308 Die Zeile mit „door“ sitzt ruhig. F315 Die Linie nähert sich dem Wort „Tür“. F326 Die Karte gibt die Tiefenführung sanft an Deutsch ab.",
+    "face": "Eine knappe Bewegung der zwei Wortfelder zeigt die Zuordnung. Beide enden gleichzeitig, ohne zurückzuprallen. Die Verbindung liegt unter der Schrift und lässt die Buchstaben frei.",
+    "blink": []
+  },
+  {
+    "sec": 11, "actor": "Karte",
+    "body": "F331 Die Deutschkarte hebt sich vor die Nachbarn. F340 Das erste Wortfeld trägt einen blauen Strich. F349 Die Karte mit dem Gitter kippt etwas auf. F358 Alle drei liegen für die seitliche Fahrt fast parallel.",
+    "face": "Die farbige Fläche läuft unter den Buchstaben durch. Die Außenkante bleibt ruhig, damit das Auge die Markierung verfolgen kann. Am Gitter übernimmt zuerst die senkrechte Achse die Führung.",
+    "blink": []
+  },
+  {
+    "sec": 12, "actor": "Karte",
+    "body": "F361 Die Reihe zieht nach links. F369 Die bisher rechte Gitterkarte wandert auf den linken Platz. F378 Das Rechteck übernimmt die Mitte. F388 Die Baumkarte erreicht rechts bündig ihre Endstellung.",
+    "face": "Das Gitter verbindet beide Gruppen. Ein Punkt setzt auf einem Kreuz ein, während das Rechteck einläuft. Die neue Mitte wird erst groß, sobald beide Maßangaben an der Kante Platz haben.",
+    "blink": []
+  },
+  {
+    "sec": 13, "actor": "Karte",
+    "body": "F391 Die Rechteckkarte löst sich nach vorn. F401 Ihre rechte Kante nähert sich der orangefarbenen Stiftspitze. F409 Die Spitze fängt sie ab. F418 Karte und Stift kommen nach kurzem gemeinsamem Nachgeben zur Ruhe.",
+    "face": "Den Kontakt am unbedruckten Rand halten. Der Stift weicht mit der Karte zurück und bleibt aufgesetzt. Derselbe Berührungspunkt verbindet die Großaufnahme mit Emmis erster Geste.",
+    "blink": []
+  },
+  {
+    "sec": 14, "actor": "Emmi",
+    "body": "F421 Beide Hinterpfoten stehen fest. Emmi hält links den Stift am Rand. F428 Die andere Pfote stützt von hinten. F433 Der Brustkorb hebt sich zum Sprechen. F445 Die Verlagerung auf die Ballen bringt die Schulter zum Rechteck.",
+    "face": "Der Blick ruht auf der Stiftspitze, wechselt zu den beiden Maßen und stützt das Wort „Rechteck“. Das Ohr zur Karte dreht sich ein wenig nach vorn. Die langen Wangenhaare folgen der Kopfdrehung.",
+    "blink": []
+  },
+  {
+    "sec": 15, "actor": "Emmi",
+    "body": "F451 Den Stift aus der Pfote heraus zur langen Seite führen. F460 Der projizierte Farbtupfer erreicht die kurze Seite. F467 Die Pfote hebt ab. F478 Emmi setzt oberhalb der Fläche zum gemeinsamen Zug aus Schulter und Ellbogen an.",
+    "face": "Erst die Maße, dann die eingeblendete Bitte der Lehrkraft lesen. Beim Blinzeln sinkt das Kinn etwas ab. Ein Ohr bleibt auf die Karte gerichtet, das andere dreht zur gedachten Lehrkraft.",
+    "blink": [[468,473]]
+  },
+  {
+    "sec": 16, "actor": "Emmi",
+    "body": "F481 Die Pfote senkt sich zur Fläche. F491 Der projizierte Stiftpunkt berührt den Startpunkt des Belags. F499 Die Pfote führt die Spur bis zum Rand. F508 Die Spitze hebt ab, der Schwanz gleicht den Gewichtswechsel aus.",
+    "face": "Die Pupillen eilen der Spitze jeweils um eine halbe Plankenbreite voraus. Das Unterlid hebt sich bei der Verwandlung. Der hintere Ohrrand federt kurz nach, wenn der Strich ausläuft.",
+    "blink": []
+  },
+  {
+    "sec": 17, "actor": "Emmi",
+    "body": "F511 Emmi zieht den Stift an die Brust. F518 Die stützende Pfote lockert sich am Kartenrand. F529 Das Körpergewicht geht auf beide Hinterläufe zurück. F538 Die Karte steht zur Lektüre still.",
+    "face": "Beim Auslaut von „Terrasse“ öffnet sich die Schnauze ein letztes Mal leicht. Der Blick geht zur Packungsangabe und bleibt dort. Die helle Schwanzspitze kommt hinter der Hüfte zur Ruhe.",
+    "blink": []
+  },
+  {
+    "sec": 18, "actor": "Emmi",
+    "body": "F541 Der Stift bleibt an der Brust. F552 Die freie Pfote öffnet sich unter der Karte und bietet sie an. F561 Die Lehrkraft bestätigt. F568 Emmi verlagert sich zum Vorschieben auf den vorderen Ballen.",
+    "face": "Emmi sieht fragend über den Kartenrand zur Lehrkraft. Erst nach der Bestätigung neigt sich das Kinn. Die Lider folgen dem Nicken leicht, die aufgestellten Ohren bleiben gut erkennbar.",
+    "blink": []
+  },
+  {
+    "sec": 19, "actor": "Emmi",
+    "body": "F571 Die freie Pfote drückt gegen die Rückseite. F579 Schulter und Unterarm schieben die Karte in die Bildmitte. F587 Die Pfote lässt los. F597 Nur der breiter werdende Rahmen führt die Bewegung zur Kamera weiter.",
+    "face": "Auf Cocos Übergabe geht Emmis Blick in die Linse. Beim Loslassen folgt sie der oberen Kante, bis diese den Blick verdeckt. Die Stiftpfote bleibt eng am Körper und frei vom Geräteumriss.",
+    "blink": []
+  },
+  {
+    "sec": 20, "actor": "Stift",
+    "body": "F601 Der Rahmen richtet sich frontal aus. F610 Der Satz steht in zwei Zeilen. F618 Die Stiftspitze fährt von rechts unten über das Glas. F629 Sie bremst in der Nähe der Farbe für Verben ab.",
+    "face": "Der Schaft bleibt schräg nach rechts unten gerichtet. An der Spitze läuft ein kleiner Lichtreflex entlang. Der Schatten verengt sich mit der Annäherung ans Glas, die Wörter bleiben frei.",
+    "blink": []
+  },
+  {
+    "sec": 21, "actor": "Stift",
+    "body": "F631 Die Spitze sinkt zur Leiste. F636 Sie wählt Orange für Verben. F641 Die Spitze hebt ab und zieht in einem flachen Bogen zum ersten Zeilenende. F657 Sie setzt mittig auf „springt“ auf.",
+    "face": "Der erste Kontakt macht die aktive Farbe zusammen mit ihrer Bezeichnung lesbar. Erst der zweite Kontakt färbt das Wort. Die Spitze hebt gleich wieder an und gibt das letzte Wort der Zeile frei.",
+    "blink": []
+  },
+  {
+    "sec": 22, "actor": "Stift",
+    "body": "F661 Die Spitze löst sich vom ersten Verb. F668 Der Schaft schwenkt beim Zeilenwechsel leicht nach. F681 Der zweite Kontakt setzt „landet“ in Orange. F688 Die Spitze hebt in Richtung Farbleiste ab.",
+    "face": "Auf dem Weg zum zweiten Verb bleibt ein heller Spalt unter der Spitze sichtbar. Beim Auftreffen schließt sich der Spalt. Beide Verben behalten denselben warmen Farbton und ihre dunkle Schrift.",
+    "blink": []
+  },
+  {
+    "sec": 23, "actor": "Stift",
+    "body": "F691 Der Stift schwenkt zur zweiten Farbe. F702 Die Spitze wählt Blau für Adjektive. F707 Sie verlässt die Leiste und bremst über dem ersten Satzteil. F720 Die Berührung hebt „flinke“ blau hervor.",
+    "face": "Auf Emmis kurze Frage verlangsamt sich die Spitze unmittelbar vor „flinke“. Der Schaft dreht etwas aus der Zeile heraus, damit der Bezug zum Fuchs und die beiden orangefarbenen Verben sichtbar bleiben.",
+    "blink": []
+  },
+  {
+    "sec": 24, "actor": "Stift",
+    "body": "F721 Die Spitze hält über „flinke“ kurz inne. F726 Sie geht schräg zur zweiten Zeile. F743 Sie berührt „weichen“. F749 Der Stift zieht sich aus der Satzfläche zurück, die zweite blaue Markierung bleibt stehen.",
+    "face": "Das kleine Innehalten lässt Platz für Emmis „Passt“. Der folgende Zug wird in der Mitte schneller und endet fast senkrecht zum Glas. Der Schatten löst sich sauber vom zweiten Adjektiv.",
+    "blink": []
+  },
+  {
+    "sec": 25, "actor": "Stift",
+    "body": "F751 Der Schaft parkt am unteren Rand. F761 Die Spitze bewegt sich zu „Weiter“. F769 Ein kurzer Druck wechselt die Aufgabe. F777 Die Spitze schwebt wieder deutlich über der Oberfläche.",
+    "face": "Dem Publikum einen letzten Blick auf die vier Wörter lassen. Beim Seitenwechsel den Stift vor dem Gerät halten. Der gleichbleibende Winkel des Schafts verankert die neue Aufgabe im selben Raum.",
+    "blink": []
+  },
+  {
+    "sec": 26, "actor": "Stift",
+    "body": "F781 Der Stift schwebt kurz über dem unteren Geräterand. F788 Die Spitze zieht zur Legende links. F800 Sie bremst am blauen Feld. F807 Die Spitze tippt einmal auf das bereits aktive A (2|4).",
+    "face": "Die Ziffern in der Legende bleiben frei. Die Spitze trifft das zugehörige Farbfeld, löst sich sofort und zeigt durch ihre Richtung auf das noch leere Gitter rechts.",
+    "blink": []
+  },
+  {
+    "sec": 27, "actor": "Stift",
+    "body": "F811 Der Schaft zieht aus der Legende heraus. F819 Die Spitze schwenkt über das Gitter. F831 Der Weg flacht am Zielkreuz ab. F839 Der noch sichtbare Luftspalt wird kleiner, A ist noch ungesetzt.",
+    "face": "Die Schattenkante wandert unter dem Stift mit und bleibt weich. Während des Zielens trägt allein die Spitze die Bewegung. Bis zum Kontakt bleiben Achsenzahlen, Raster und Legende unverändert.",
+    "blink": []
+  },
+  {
+    "sec": 28, "actor": "Stift",
+    "body": "F842 Die Spitze setzt A präzise auf (2|4). F847 Der Schaft hebt an. F856 Beim Rückweg zur Legende dreht die Spitze zum orangefarbenen Kreis ein. F867 Der Stift wählt B mit den Koordinaten (5|1).",
+    "face": "Der Kreis entsteht genau am Berührungspunkt, die Beschriftung seitlich davon. Die abhebende Spitze legt den Mittelpunkt frei. In der Legende gibt der orangefarbene Kreis den Impuls für den zweiten Weg.",
+    "blink": []
+  },
+  {
+    "sec": 29, "actor": "Stift",
+    "body": "F871 Die Bewegung beginnt an B in der Legende. F882 Die Spitze zieht zur unteren rechten Gitterhälfte. F891 Sie bremst über dem Kreuz ab. F895 Sie setzt den orangefarbenen Kreis B auf (5|1) und hebt wieder an.",
+    "face": "Die Spitze bleibt bis zur Landung vor dem Glas. Der Mittelpunkt des orangefarbenen Kreises sitzt auf der Kreuzung. Beim Abheben den Schaft von der Beschriftung wegdrehen und beide gesetzten Punkte zeigen.",
+    "blink": []
+  },
+  {
+    "sec": 30, "actor": "Stift",
+    "body": "F901 Die Spitze weicht zum Rand der Antwortfläche aus. F912 Sie steht dicht über der Abgabe, beide Punkte bleiben bis F917 sichtbar. F921 Der Stift gibt die Arbeit mit einem einzigen Druck ab.",
+    "face": "Das Gitter bleibt zum Vergleichen stehen. Nach dem Druck geht die Spitze rechts unten aus dem Bild. Die Lösung verschwindet mit dem Gerät, bevor Wilmas neue Frage einsetzt.",
+    "blink": []
+  },
+  {
+    "sec": 31, "actor": "Wilma",
+    "body": "F931 Wilma steht rechts und hält den Bleistift am Brustgefieder. F939 Der bildlinke Flügel öffnet sich etwas. F948 Sie neigt den Kopf zur Frage links. F958 Die Krallen bleiben belastet, die Brust sinkt beim Ausatmen.",
+    "face": "Den Blick zum Zeilenanfang mit einer kleinen Kopfdrehung führen. Die Brille folgt am Nasensteg. Beim Wort „zwei“ hebt sich ein Federbüschel über dem Rahmen, als merke sich Wilma den Maßstab.",
+    "blink": []
+  },
+  {
+    "sec": 32, "actor": "Wilma",
+    "body": "F961 Der Kopf senkt sich zur Antwort. F969 Die Flügelspitze lockert den Griff um den Bleistift. F973 Wilma setzt an und dreht den Stift zum Papier. F987 Die Mine weist auf die Textzeile.",
+    "face": "Ein kurzer Lidschluss hinter der Brille trennt Frage und Antwort. Danach richtet sich das Gesicht auf „Schatten“. Der kleine Unterschnabel öffnet sich rhythmisch, die Fassung bleibt ruhig.",
+    "blink": [[962,967]]
+  },
+  {
+    "sec": 33, "actor": "Wilma",
+    "body": "F991 Den Flügel am Ansatz etwas heben. F998 Die projizierte Spitze senkt sich unter den ersten Buchstaben. F1003 Die Spitze beginnt die Linie unter „Schatten“. F1015 Die Spitze löst sich am Wortende.",
+    "face": "Mit einer kleinen Drehung des ganzen Kopfs den Strich begleiten. Ein knappes Nicken bestätigt den Inhalt. Das Federkleid am Hals staucht sich kurz, die runde Brille behält ihre Form.",
+    "blink": []
+  },
+  {
+    "sec": 34, "actor": "Wilma",
+    "body": "F1021 Wilma zieht den Stift aus der Zeile. F1029 Die freie Flügelspitze zeigt offen zum zweiten Kriterium. F1040 Sie dreht sich leicht aufwärts zum Punktevorschlag. F1049 Beide Flügel kommen zur Ruhe.",
+    "face": "Beim fehlenden Grund bleibt der Ausdruck freundlich und sachlich. Den Kopf zum zweiten Kriterium mitführen, die Brauenfedern entspannen. Beim letzten Wort schließt sich der Schnabel weich.",
+    "blink": []
+  },
+  {
+    "sec": 35, "actor": "Wilma",
+    "body": "F1051 Die Flügelspitze mit dem Bleistift sinkt unter den Vorschlag. F1058 Auf Cocos Stimme dreht sich der Oberkörper zur Lehrkraft. F1068 Die freie Schwinge bietet die Karte an. F1079 Die Schaltfläche liegt ganz frei.",
+    "face": "Den Kopf von der Bewertung zur Linse drehen. Die Augen bleiben hinter beiden Gläsern zentriert. Die leichte Kopfneigung lässt eine Antwort offen, während der Schnabel geschlossen bleibt.",
+    "blink": []
+  },
+  {
+    "sec": 36, "actor": "Wilma",
+    "body": "F1081 Beide Schwingen halten Abstand zur Karte. F1091 Die Lehrkraft bestätigt. F1096 Erst jetzt neigt Wilma den Kopf. F1106 Sie zieht den Bleistift nah an die Brust und macht Platz für die Drehung der Karte.",
+    "face": "Bis zur Bestätigung den Blick bei der Lehrkraft halten. Das folgende Nicken mit einem leichten Lidschluss verbinden. Beim Öffnen dreht sich der Kopf bereits zum oberen Rand der Karte.",
+    "blink": [[1096,1101]]
+  },
+  {
+    "sec": 37, "actor": "Coco",
+    "body": "F1111 Die Karte dreht auf. Alle vier haben Bodenkontakt. F1119 Remy und Coco sitzen, Emmi und Wilma stehen. F1127 Coco richtet die Brust zum Publikum. F1137 Der bildlinke Flügel öffnet sich für die Rückgabe.",
+    "face": "Coco löst den Blick vom Logo und findet die Linse. Die anderen drei richten ihre Köpfe etwas zu Coco. Beim ersten Laut senkt sich der Unterschnabel zum Brustflaum, die Augen bleiben offen.",
+    "blink": []
+  },
+  {
+    "sec": 38, "actor": "Coco",
+    "body": "F1141 Coco dreht die Brust nach links. Becken und Fersen bleiben fest. F1148 Der offene Flügel weist zu Martin. F1155 Emmi und Remy drehen sich leicht mit, Wilma folgt kurz darauf. F1166 Die Flügelspitze ruht in der offenen Geste.",
+    "face": "Cocos Pupillen führen die Drehung zu Martins Platz an. Emmi folgt dem Blick, Remy nimmt das nahe Ohr zurück und Wilma dreht den Kopf nach links. Alle treffen dieselbe Blickhöhe.",
+    "blink": []
+  },
+  {
+    "sec": 39, "actor": "Coco",
+    "body": "F1171 Der letzte Laut endet in der gehaltenen Geste. F1172 Alle vier halten ihre Pose. F1185 Die Brustfedern ruhen nach dem Ausatmen. F1200 Die offene Silhouette bleibt bis ins letzte Bild erhalten.",
+    "face": "Den Schnabel nach „Martin“ sanft schließen. Die Augen aller vier Figuren bleiben links beim Vortragenden. Die letzten Lichtpunkte in den Pupillen stabil halten, damit die Rückgabe auch als Standbild wirkt.",
+    "blink": []
+  }
+]

@@ -70,3 +70,6 @@ GC-DESIGN-05, Pitch-Fachchat auf design/gc-pitch30-studio-20261215. Aufbau ab dc
 
 ### 17:31 MEZ · 03.1 · Bodenkontakt und Musik
 Nutzerwunsch nach stabilen Figuren, beweglichen Einzelteilen und einer leichten Musikprobe. Freigabedialog im Client erneut abgelaufen, Ursache unbekannt. Die laufende Blender-Sitzung antwortet auf die Szenenabfrage (5.2.2, Protokoll 13 statt 21). Kein neuer Prozessstart. Vorgängerschnitt unverändert. Zwischenstand gesichert mit Modellbeschreibungen, Partitur und Geräuschen. In Arbeit sind der separate Modelltest, die Bildabnahme und das neue Regiepult. Keine bezahlten Dienste, keine Produktion, branch_only.
+
+### 17:48 MEZ · 03.1 · Eigenständiges 3D-Atelier
+Neue Szene über die bereits laufende Blender-App erstellt, ohne Neustart. Aus den vier Markenmotiven parametrisch neu modellierte, getrennt schwenkbare Körperteile. Die exportierte separate .blend-Datei wurde wieder eingelesen. 531 Objekte, davon 450 Körperteile und Requisiten, 74 Hierarchiegriffe, 48 animierte Steuerobjekte, Boden, Kamera und fünf Flächenleuchten. 120 Bilder Bewegungstest, 30 fps, Renderziel UHD. Für jeden Charakter alle 120 Bilder in der Szene vermessen. Identische Bodenkontakte, kleinster Z-Wert je Figur 0. Die gespeicherten Testdaten folgen mit der Abnahme. 4K-Standbild und Bewegtvorschau in Arbeit. Kein bezahlter Dienst.

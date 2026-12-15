@@ -1,0 +1,792 @@
+{
+  "dialogue": [
+    {
+      "who": "Coco",
+      "off": false,
+      "text": "Danke, Martin. Ich bin Coco. Remy, dein Einsatz.",
+      "start": 10,
+      "end": 102,
+      "acting": "Die ersten beiden Worte gelten Martin im Saal. Dann die Stimme direkt ans Publikum richten. Remy mit einem freundlichen Impuls rufen, als säße er einen Meter weiter.",
+      "beats": [
+        {
+          "start": 10,
+          "end": 18,
+          "text": "Danke,",
+          "pose": "Kurze Öffnung auf A. Den Schnabel auf der Endsilbe nur halb schließen."
+        },
+        {
+          "start": 19,
+          "end": 31,
+          "text": "Martin.",
+          "pose": "M geschlossen ansetzen, warmes A tragen, auf „tin“ zurücknehmen."
+        },
+        {
+          "start": 38,
+          "end": 42,
+          "text": "Ich",
+          "pose": "Enger Spalt auf I. Der Blick ist schon in der Linse."
+        },
+        {
+          "start": 43,
+          "end": 47,
+          "text": "bin",
+          "pose": "Auf B einmal ganz schließen und klein öffnen."
+        },
+        {
+          "start": 48,
+          "end": 61,
+          "text": "Coco.",
+          "pose": "Zwei weiche O-Öffnungen, die zweite kleiner. Den Namen ruhig setzen."
+        },
+        {
+          "start": 68,
+          "end": 79,
+          "text": "Remy,",
+          "pose": "Erstes E klar anheben. Auf M Kontakt, das I kurz und hell."
+        },
+        {
+          "start": 82,
+          "end": 88,
+          "text": "dein",
+          "pose": "Auf EI weit öffnen und wieder schmal werden."
+        },
+        {
+          "start": 89,
+          "end": 102,
+          "text": "Einsatz.",
+          "pose": "Erste Silbe tragen, A kürzer öffnen. Auf TZ endet die Bewegung."
+        }
+      ]
+    },
+    {
+      "who": "Remy",
+      "off": false,
+      "text": "Klasse sieben. Darf’s bunt sein?",
+      "start": 143,
+      "end": 198,
+      "acting": "Leicht sonorer Ton, wach und kollegial. Die Klasse für sich mitlesen. Erst bei „bunt“ das Publikum einbeziehen. Die Frage ernst meinen, den Witz dem Rüssel überlassen.",
+      "beats": [
+        {
+          "start": 143,
+          "end": 153,
+          "text": "Klasse",
+          "pose": "Maul unter dem Rüssel auf A öffnen. Zweite Silbe knapp abfedern."
+        },
+        {
+          "start": 154,
+          "end": 165,
+          "text": "sieben.",
+          "pose": "Langes I schmal halten. Auf B weich schließen, Satzton senken."
+        },
+        {
+          "start": 172,
+          "end": 180,
+          "text": "Darf’s",
+          "pose": "Kiefer kurz aufs A. Für F die Unterlippe sanft anheben."
+        },
+        {
+          "start": 181,
+          "end": 189,
+          "text": "bunt",
+          "pose": "B schließen. Auf dem kurzen U die Wangen leicht heben. Hauptakzent."
+        },
+        {
+          "start": 190,
+          "end": 198,
+          "text": "sein?",
+          "pose": "Vom offenen A ins schmale I, am Ende nur wenig nach oben fragen."
+        }
+      ]
+    },
+    {
+      "who": "Coco",
+      "off": true,
+      "text": "Unbedingt.",
+      "start": 207,
+      "end": 229,
+      "acting": "Trocken und ohne hörbares Grinsen antworten. Die kurze Pause vor der Antwort stehen lassen. „Dingt“ bestimmt, aber leise beenden. Remy hört nur zu.",
+      "beats": [
+        {
+          "start": 207,
+          "end": 229,
+          "text": "Unbedingt.",
+          "pose": "Off. U ruhig ansetzen, B weich schließen. „Dingt“ trägt die Antwort."
+        }
+      ]
+    },
+    {
+      "who": "Coco",
+      "off": true,
+      "text": "Zuordnen. Markieren. Punkte setzen.",
+      "start": 287,
+      "end": 379,
+      "acting": "Als würde Coco auf drei Dinge auf einem Tisch zeigen. Das erste Wort neugierig, das zweite mit einem Lächeln, das letzte als ruhigen Abschluss. Die Lücken offen lassen.",
+      "beats": [
+        {
+          "start": 287,
+          "end": 306,
+          "text": "Zuordnen.",
+          "pose": "Off. Z sauber, dann U zu O öffnen. Gewicht auf der ersten Silbe."
+        },
+        {
+          "start": 317,
+          "end": 337,
+          "text": "Markieren.",
+          "pose": "Off. M geschlossen ansetzen, langes I tragen. Endung leicht absenken."
+        },
+        {
+          "start": 348,
+          "end": 361,
+          "text": "Punkte",
+          "pose": "Off. P ohne Luftstoß, kurzes U mit rundem Klang."
+        },
+        {
+          "start": 362,
+          "end": 379,
+          "text": "setzen.",
+          "pose": "Off. Erstes E betonen, TZ präzise lösen. Stimme zur Ruhe führen."
+        }
+      ]
+    },
+    {
+      "who": "Emmi",
+      "off": false,
+      "text": "Aus dem Rechteck machen wir eine Terrasse.",
+      "start": 433,
+      "end": 513,
+      "acting": "Den Entwurf mit dem Auge abmessen, dabei ganz normal sprechen. Ein kleiner gedanklicher Wechsel nach „Rechteck“. „Terrasse“ mit heller, voller Stimme ausklingen lassen.",
+      "beats": [
+        {
+          "start": 433,
+          "end": 439,
+          "text": "Aus",
+          "pose": "Maul auf A öffnen, auf U leicht einengen. S präzise absetzen."
+        },
+        {
+          "start": 440,
+          "end": 445,
+          "text": "dem",
+          "pose": "Schmales E, Lippen am Ende weich zusammenführen."
+        },
+        {
+          "start": 446,
+          "end": 463,
+          "text": "Rechteck",
+          "pose": "Beide E artikulieren. Das erste trägt den Akzent, K bleibt im Hals."
+        },
+        {
+          "start": 468,
+          "end": 478,
+          "text": "machen",
+          "pose": "M mit Lippenschluss, dann offenes A. Schnauze entspannt lassen."
+        },
+        {
+          "start": 479,
+          "end": 484,
+          "text": "wir",
+          "pose": "Unterlippe beim W kurz einziehen, heller Vokal."
+        },
+        {
+          "start": 485,
+          "end": 492,
+          "text": "eine",
+          "pose": "Offenes EI, Endsilbe zum nächsten Wort hin verkürzen."
+        },
+        {
+          "start": 493,
+          "end": 513,
+          "text": "Terrasse.",
+          "pose": "Das mittlere A weit öffnen und tragen. Auf der letzten Silbe lösen."
+        }
+      ]
+    },
+    {
+      "who": "Coco",
+      "off": true,
+      "text": "Jetzt seid ihr dran.",
+      "start": 570,
+      "end": 612,
+      "acting": "Zum Zuschauerraum öffnen. „Ihr“ leicht hervorheben und den Wechsel zur Schülerperspektive mit einem entschiedenen, freundlichen „dran“ landen lassen.",
+      "beats": [
+        {
+          "start": 570,
+          "end": 579,
+          "text": "Jetzt",
+          "pose": "Off. Helles E als Einsatz, TZ sehr kurz abschließen."
+        },
+        {
+          "start": 580,
+          "end": 589,
+          "text": "seid",
+          "pose": "Off. A zu I verengen, die Stimme in Bewegung halten."
+        },
+        {
+          "start": 590,
+          "end": 598,
+          "text": "ihr",
+          "pose": "Off. I etwas dehnen und zu den Zuhörern richten."
+        },
+        {
+          "start": 599,
+          "end": 612,
+          "text": "dran.",
+          "pose": "Off. A tief und warm setzen. Das N weich auslaufen lassen."
+        }
+      ]
+    },
+    {
+      "who": "Coco",
+      "off": true,
+      "text": "Verben orange. Adjektive blau.",
+      "start": 626,
+      "end": 674,
+      "acting": "Eine knappe Spielregel für die Klasse. Die Farben erhalten gleich viel Gewicht. Das zweite Farbpaar vorab ansagen, damit der Stift erst danach zu Blau wechselt.",
+      "beats": [
+        {
+          "start": 626,
+          "end": 636,
+          "text": "Verben",
+          "pose": "Off. Weiches V und klares E, auf B knapp schließen."
+        },
+        {
+          "start": 637,
+          "end": 648,
+          "text": "orange.",
+          "pose": "Off. O schmal beginnen, die zweite Silbe tragen. Weicher Auslaut."
+        },
+        {
+          "start": 651,
+          "end": 665,
+          "text": "Adjektive",
+          "pose": "Off. K knapp lösen, langes I betonen, Endsilbe federleicht."
+        },
+        {
+          "start": 666,
+          "end": 674,
+          "text": "blau.",
+          "pose": "Off. B kurz schließen, A in U runden und den Satz abschließen."
+        }
+      ]
+    },
+    {
+      "who": "Emmi",
+      "off": true,
+      "text": "Flink? Passt.",
+      "start": 694,
+      "end": 735,
+      "acting": "Emmi erkennt sich im Beispielsatz wieder. Erst eine kleine, echte Rückfrage. Auf die gelungene Markierung warten, dann so beiläufig wie möglich zustimmen. Kein Kichern.",
+      "beats": [
+        {
+          "start": 694,
+          "end": 705,
+          "text": "Flink?",
+          "pose": "Off. F mit wenig Luft, das kurze I fragend heben. K sauber lösen."
+        },
+        {
+          "start": 723,
+          "end": 735,
+          "text": "Passt.",
+          "pose": "Off. Erst nach der Markierung P lösen, trockenes A, kurzes ST."
+        }
+      ]
+    },
+    {
+      "who": "Wilma",
+      "off": false,
+      "text": "Schatten stimmt. Der zweite Grund fehlt.",
+      "start": 973,
+      "end": 1050,
+      "acting": "Erst die Leistung anerkennen. Die Pause gibt dem Bleistift Platz. Den zweiten Satz sachlich und freundlich sprechen. „Zweite“ hervorheben und „fehlt“ sanft landen lassen.",
+      "beats": [
+        {
+          "start": 973,
+          "end": 986,
+          "text": "Schatten",
+          "pose": "Schnabel auf SCH schmal, auf A öffnen. Am Ende weich senken."
+        },
+        {
+          "start": 987,
+          "end": 999,
+          "text": "stimmt.",
+          "pose": "Auf I nur leicht öffnen, M schließen und T kurz lösen. Bestätigen."
+        },
+        {
+          "start": 1008,
+          "end": 1012,
+          "text": "Der",
+          "pose": "Eine kleine Öffnung als Auftakt, tief bleiben."
+        },
+        {
+          "start": 1013,
+          "end": 1027,
+          "text": "zweite",
+          "pose": "Mit der Öffnung auf EI den Hauptakzent setzen. Endsilbe leicht."
+        },
+        {
+          "start": 1028,
+          "end": 1037,
+          "text": "Grund",
+          "pose": "Kurzes U mit mittlerer Schnabelöffnung, dann auf D verengen."
+        },
+        {
+          "start": 1038,
+          "end": 1050,
+          "text": "fehlt.",
+          "pose": "F als schmaler Spalt. E ruhig halten. Mit T den Schnabel schließen."
+        }
+      ]
+    },
+    {
+      "who": "Coco",
+      "off": true,
+      "text": "Du entscheidest.",
+      "start": 1058,
+      "end": 1102,
+      "acting": "Sehr persönlich, fast so leise wie im direkten Gespräch. Das „Du“ stehen lassen. Die Bestätigung im Bild gehört der Lehrkraft. Die Schlusskonsonanten gut hörbar lassen.",
+      "beats": [
+        {
+          "start": 1058,
+          "end": 1069,
+          "text": "Du",
+          "pose": "Off. U warm halten, Gewicht auf der angesprochenen Person."
+        },
+        {
+          "start": 1074,
+          "end": 1102,
+          "text": "entscheidest.",
+          "pose": "Off. SCH knapp bündeln, EI klar aussprechen, ST behutsam lösen."
+        }
+      ]
+    },
+    {
+      "who": "Coco",
+      "off": false,
+      "text": "Zurück zu dir, Martin.",
+      "start": 1127,
+      "end": 1171,
+      "acting": "Wie nach einer gelungenen Übergabe unter Kollegen. Mit der Stimme von der Mitte zu Martin führen, seine erste Live-Silbe gedanklich schon hören. Kein Werbeabschluss.",
+      "beats": [
+        {
+          "start": 1127,
+          "end": 1138,
+          "text": "Zurück",
+          "pose": "Z mit kleinem Spalt, auf Ü etwas weiter öffnen. Akzent auf „rück“."
+        },
+        {
+          "start": 1139,
+          "end": 1143,
+          "text": "zu",
+          "pose": "Schnabel nur kurz öffnen und zum nächsten Wort führen."
+        },
+        {
+          "start": 1144,
+          "end": 1153,
+          "text": "dir,",
+          "pose": "I hell und schmal, Ton in Richtung Martin leicht heben."
+        },
+        {
+          "start": 1157,
+          "end": 1171,
+          "text": "Martin.",
+          "pose": "Auf M schließen, A offen tragen. Nach dem I warm ausklingen lassen."
+        }
+      ]
+    }
+  ],
+  "fx": [
+    {
+      "start": 5,
+      "end": 9,
+      "name": "Cocos Einatmer",
+      "detail": "Den leisen echten Atem aus dem Take behalten. Sein Ende markiert den Wechsel vom Saal zur Leinwand.",
+      "peak": -34,
+      "pan": -0.04
+    },
+    {
+      "start": 42,
+      "end": 52,
+      "name": "Flügel öffnet",
+      "detail": "Kurzes Streifen von dichtem Flor am Brustgefieder. Helle Fasern unter der Vorstellung zurücknehmen.",
+      "peak": -37,
+      "pan": -0.16
+    },
+    {
+      "start": 67,
+      "end": 72,
+      "name": "Falz fassen",
+      "detail": "Eine Ecke starken Papiers mit einer weichen Fingerkuppe anheben. Nur das Ablösen ist hörbar.",
+      "peak": -31,
+      "pan": -0.05
+    },
+    {
+      "start": 76,
+      "end": 85,
+      "name": "Karte herausziehen",
+      "detail": "Karton über feines Leinen ziehen. Den Zug zu seinem Ende heller werden lassen und dann beruhigen.",
+      "peak": -33,
+      "pan": 0.07
+    },
+    {
+      "start": 103,
+      "end": 120,
+      "name": "Vorderkante passiert",
+      "detail": "Karte dicht am Mikrofon von der Mitte aus nach rechts führen. Der tiefe Luftdruck deckt die Naht.",
+      "peak": -21,
+      "pan": 0.25
+    },
+    {
+      "start": 121,
+      "end": 126,
+      "name": "Karte ankommen lassen",
+      "detail": "Den vorigen Luftzug rechts leiser und schmaler fortsetzen, bis der Rüssel die Ecke erreicht.",
+      "peak": -26,
+      "pan": 0.3
+    },
+    {
+      "start": 127,
+      "end": 136,
+      "name": "Rüssel fängt",
+      "detail": "Die Kartonecke weich zwischen zwei gewölbten Lederflächen abbremsen. Ein stumpfer, kurzer Drucklaut.",
+      "peak": -24,
+      "pan": 0.29
+    },
+    {
+      "start": 148,
+      "end": 151,
+      "name": "Gehäuse unter Last",
+      "detail": "Ein nachgiebiger, abgedämpfter Metallkörper unter Remys Vorderfüßen. Keine Taste auslösen.",
+      "peak": -36,
+      "pan": 0.19
+    },
+    {
+      "start": 157,
+      "end": 164,
+      "name": "Papier in der Walze",
+      "detail": "Die Gummiwalze greift das Blatt. Ihre feine Reibung hinter „sieben“ rasch ausblenden.",
+      "peak": -33,
+      "pan": 0.17
+    },
+    {
+      "start": 181,
+      "end": 184,
+      "name": "Erster Anschlag",
+      "detail": "Ein kleiner Hub einer echten mechanischen Taste. Nur die trockene Mitte des Anschlags stehen lassen.",
+      "peak": -31,
+      "pan": 0.14
+    },
+    {
+      "start": 188,
+      "end": 192,
+      "name": "Zweiter Anschlag",
+      "detail": "Den zweiten Hub minimal weicher und kürzer setzen. Er gehört zum gegenüberliegenden Vorderfuß.",
+      "peak": -34,
+      "pan": 0.21
+    },
+    {
+      "start": 196,
+      "end": 200,
+      "name": "Feder löst",
+      "detail": "Der letzte Tastenhebel hebt sich. Das tiefe Gehäuse darf kurz nachgeben, kein weiterer Anschlag.",
+      "peak": -35,
+      "pan": 0.17
+    },
+    {
+      "start": 232,
+      "end": 239,
+      "name": "Einmal Return",
+      "detail": "Nach dem lautlosen Vorbeistreichen genau ein satter Hub. Den Rückweg der Feder weich abdämpfen.",
+      "peak": -19,
+      "pan": 0.23
+    },
+    {
+      "start": 245,
+      "end": 253,
+      "name": "Stapel entspannt",
+      "detail": "Einen gebogenen Stapel Karteikarten aus dem Druck lassen. Tiefer Papierklang ohne lose Einzelklicks.",
+      "peak": -27,
+      "pan": -0.11
+    },
+    {
+      "start": 255,
+      "end": 264,
+      "name": "Erste Karte steigt",
+      "detail": "Obere Karte seitlich vom Stapel schälen. Kurzer rauer Beginn, dann nur der glatte Rand.",
+      "peak": -25,
+      "pan": -0.26
+    },
+    {
+      "start": 265,
+      "end": 277,
+      "name": "Durch die Kartenebene",
+      "detail": "Großes Blatt nah vorbeiführen. Den Luftzug über den Schnitt tragen und hinter der Kamera verengen.",
+      "peak": -22,
+      "pan": -0.07
+    },
+    {
+      "start": 278,
+      "end": 286,
+      "name": "Fächer öffnet",
+      "detail": "Zwei Blätter gegeneinander öffnen und gemeinsam abbremsen. Vor Cocos erstem Wort verstummen.",
+      "peak": -26,
+      "pan": 0.09
+    },
+    {
+      "start": 299,
+      "end": 303,
+      "name": "Kanten bremsen",
+      "detail": "Leichte Spannung im Material der äußeren Karten. Die Mitte für den Vokal von „Zuordnen“ freihalten.",
+      "peak": -36,
+      "pan": 0.2
+    },
+    {
+      "start": 315,
+      "end": 317,
+      "name": "Wortpaar sitzt",
+      "detail": "Zwei schmale Papierränder bündig aneinanderlegen. Ein einzelner weicher Kontakt markiert die Paarung.",
+      "peak": -29,
+      "pan": -0.25
+    },
+    {
+      "start": 340,
+      "end": 346,
+      "name": "Wortfeld füllt sich",
+      "detail": "Sehr kurze trockene Filzspur von links nach rechts als Vorahnung der späteren Markierung.",
+      "peak": -29,
+      "pan": 0
+    },
+    {
+      "start": 361,
+      "end": 378,
+      "name": "Reihe zieht vorüber",
+      "detail": "Seitliches Gleiten dünner Kartons hintereinander. Tief und breit halten, bis das Rechteck mittig steht.",
+      "peak": -35,
+      "pan": -0.18
+    },
+    {
+      "start": 391,
+      "end": 406,
+      "name": "Fläche kommt näher",
+      "detail": "Den leisen Zug einer großen Papierfläche ans Mikrofon heranholen. Die letzten zwei Bilder frei lassen.",
+      "peak": -27,
+      "pan": 0.04
+    },
+    {
+      "start": 409,
+      "end": 416,
+      "name": "Spitze stoppt Papier",
+      "detail": "Filz auf Kartonkante, ein weiches Tock mit einem kurzen Knicken der Ecke. Der Kontakt beendet die Fahrt.",
+      "peak": -22,
+      "pan": 0.25
+    },
+    {
+      "start": 428,
+      "end": 432,
+      "name": "Zweite Pfote stützt",
+      "detail": "Fell streift die Rückseite. Nur ein sehr nahes Geräusch, passend zum Wechsel der Perspektive.",
+      "peak": -34,
+      "pan": 0.16
+    },
+    {
+      "start": 467,
+      "end": 471,
+      "name": "Stift frei",
+      "detail": "Die Spitze löst sich vom Papier. Ein winziges Fasergeräusch füllt die Atempause nach „Rechteck“.",
+      "peak": -36,
+      "pan": -0.09
+    },
+    {
+      "start": 491,
+      "end": 508,
+      "name": "Belag freilegen",
+      "detail": "Echter breiter Filzstrich in einem Zug, auf dem Weg zum Rand feiner. Das A in „Terrasse“ freihalten.",
+      "peak": -30,
+      "pan": -0.1
+    },
+    {
+      "start": 518,
+      "end": 525,
+      "name": "Fläche beruhigt sich",
+      "detail": "Eine flach abgelegte, dünne Holzprobe auf Stoff ausklingen lassen. Die neue Aufgabe bekommt Ruhe.",
+      "peak": -29,
+      "pan": -0.15
+    },
+    {
+      "start": 561,
+      "end": 567,
+      "name": "Aufgabe übernehmen",
+      "detail": "Kleine trockene Betätigung mit abgerundeter Vorderkante. Diese Klangfarbe für die Lehrkraft reservieren.",
+      "peak": -23,
+      "pan": -0.07
+    },
+    {
+      "start": 579,
+      "end": 587,
+      "name": "Karte vorschieben",
+      "detail": "Papier unter sanftem Druck vorwärts schieben. Die Schrittgeräusche der Figur bleiben weg.",
+      "peak": -33,
+      "pan": 0.08
+    },
+    {
+      "start": 588,
+      "end": 604,
+      "name": "Papier wird Glas",
+      "detail": "Vom Rauschen der Papierkante zum gedämpften Gleiten von Kunststoff auf Glas überblenden.",
+      "peak": -31,
+      "pan": 0.02
+    },
+    {
+      "start": 636,
+      "end": 640,
+      "name": "Orange wählen",
+      "detail": "Spitze kurz auf Glas aufsetzen. Ein heller, weicher Kontakt kennzeichnet die Auswahl der Verben.",
+      "peak": -29,
+      "pan": -0.14
+    },
+    {
+      "start": 657,
+      "end": 663,
+      "name": "„springt“ markieren",
+      "detail": "Gedämpfter Glasanschlag, dahinter ein hauchdünner Filzstrich. Gleicher Pegel wie beim zweiten Verb.",
+      "peak": -31,
+      "pan": 0.13
+    },
+    {
+      "start": 681,
+      "end": 687,
+      "name": "„landet“ markieren",
+      "detail": "Ein zweiter, eigenständiger Take derselben Glas-Filz-Geste. Die kleine Pause nach „blau“ nutzen.",
+      "peak": -31,
+      "pan": -0.13
+    },
+    {
+      "start": 702,
+      "end": 706,
+      "name": "Blau wählen",
+      "detail": "Glasberührung mit etwas mehr Körper als bei Orange. Unter Emmis Frage sehr zurückhaltend mischen.",
+      "peak": -34,
+      "pan": 0.03
+    },
+    {
+      "start": 720,
+      "end": 722,
+      "name": "„flinke“ markieren",
+      "detail": "Extrem kurzer, weicher Stiftkontakt in der Dialoglücke. Die Pointe gehört ganz dem folgenden „Passt“.",
+      "peak": -26,
+      "pan": -0.09
+    },
+    {
+      "start": 743,
+      "end": 749,
+      "name": "„weichen“ markieren",
+      "detail": "Das letzte Adjektiv mit derselben sanften Filztextur abschließen. Kein Ton für richtig oder falsch.",
+      "peak": -28,
+      "pan": 0.05
+    },
+    {
+      "start": 769,
+      "end": 774,
+      "name": "Weiter",
+      "detail": "Kurzer, voller Druck mit dem Stift auf Glas. Die Spitze hebt ab, noch bevor die Aufgabe wechselt.",
+      "peak": -25,
+      "pan": 0.19
+    },
+    {
+      "start": 807,
+      "end": 812,
+      "name": "Aktives A antippen",
+      "detail": "Der Stift berührt den schon aktiven blauen Kreis links. Nur Glas hören lassen, kein Wechselgeräusch.",
+      "peak": -26,
+      "pan": -0.17
+    },
+    {
+      "start": 842,
+      "end": 850,
+      "name": "A setzen",
+      "detail": "Ein Punktkontakt mit kurzem, mattem Glasausklang rechts der Mitte. Keine klingende Bestätigung.",
+      "peak": -23,
+      "pan": 0.11
+    },
+    {
+      "start": 867,
+      "end": 872,
+      "name": "B auswählen",
+      "detail": "Zum helleren Materialklang von Orange zurückkehren. Die Position der Auswahl bleibt links.",
+      "peak": -26,
+      "pan": -0.17
+    },
+    {
+      "start": 895,
+      "end": 903,
+      "name": "B setzen",
+      "detail": "Das gleiche Gewicht wie bei A, etwas weiter rechts. Der Ausklang lässt Platz für die Sichtkontrolle.",
+      "peak": -23,
+      "pan": 0.18
+    },
+    {
+      "start": 921,
+      "end": 929,
+      "name": "Abgeben",
+      "detail": "Stift auf Glas und ein sehr kurzer tiefer Rahmenimpuls als gemeinsame Geste. Keinen Erfolgston spielen.",
+      "peak": -22,
+      "pan": 0.19
+    },
+    {
+      "start": 931,
+      "end": 942,
+      "name": "Antwort vorlegen",
+      "detail": "Eine flache Karte gleitet auf Filz. Das räumliche Papiergeräusch holt die Crew zurück ins Bild.",
+      "peak": -26,
+      "pan": -0.15
+    },
+    {
+      "start": 1003,
+      "end": 1012,
+      "name": "Schatten unterstreichen",
+      "detail": "Weicher Graphit auf leicht rauem Papier. Der Ansatz liegt in Wilmas Pause, unter „Der“ ausblenden.",
+      "peak": -28,
+      "pan": -0.12
+    },
+    {
+      "start": 1091,
+      "end": 1097,
+      "name": "Vorschlag bestätigen",
+      "detail": "Derselbe gedämpfte Kontakt wie beim Übernehmen in F561. Er kommt von der Lehrkraft, nicht von Wilma.",
+      "peak": -30,
+      "pan": -0.07
+    },
+    {
+      "start": 1111,
+      "end": 1126,
+      "name": "Karte zum Logo drehen",
+      "detail": "Die vertraute Papierkante ein letztes Mal drehen. Den Ausklang in die Mitte legen und vor Coco lösen.",
+      "peak": -23,
+      "pan": 0
+    }
+  ],
+  "direction": [
+    {
+      "title": "Die vier Stimmen",
+      "text": "Coco trägt den Film mit warmer, erwachsener Sprechstimme. Remy klingt gelassen und tief, Emmi hell und trocken, Wilma etwas dunkler und klar. Alle vier auf Augenhöhe besetzen. Jede Rolle neu aufnehmen, ohne Tonhöhenfilter oder Tierlaute. Für das Casting dieselben zwei Sätze und einen leisen Nachsatz aufnehmen."
+    },
+    {
+      "title": "Zwei Pointen mit Luft",
+      "text": "Remys Rüssel verfehlt die Taste bei F217 ohne Anschlag. Coco bleibt ernst. Erst F232 löst ein einzelner Anschlag die Spannung. Bei Emmi liegen 17 Bilder zwischen „Flink?“ und „Passt.“ Genau in diese Lücke fällt der Stiftkontakt bei F720. Die Stimme darf ein kleines Lächeln zeigen. Das Publikum darf ohne Wartepause weitersehen."
+    },
+    {
+      "title": "Stimme und Schnabel",
+      "text": "Trocken und nah in 48 kHz mit 24 Bit aufnehmen. Die Bildfenster sind Spielvorgaben. Nach der Aufnahme den ersten Laut markieren und jede Silbe gegen das Bild abhören. Mundschluss bei M, B und P ein bis zwei Bilder vorbereiten. Schnäbel nur öffnen und schließen. Im Off bleibt jede sichtbare Figur im Zuhören."
+    },
+    {
+      "title": "Mischung für den Saal",
+      "text": "„Die Übergabe“ unter den Sätzen zurücknehmen. Stimmen mittig, rund 10 dB vor den Effekten. Spitzen in dBFS je Effekt, Panorama −1 links bis +1 rechts. Ziel für den fertigen Mix −16 LUFS integriert und maximal −2 dBTP. Die Sprachverständlichkeit nach dem AAC-Export auf einem einzelnen Lautsprecher prüfen."
+    },
+    {
+      "title": "Zeit zum Lesen",
+      "text": "Nach dem Terrassensatz 47 Bilder bis zum Bestätigen freihalten. Beim Setzen der Punkte schweigen alle vier. A und B gleich gewichten, damit kein Geräusch eine richtige Lösung verrät. Die letzte Silbe endet mit F1171. Die 29 Bilder bis zum Ende bleiben still. Martin übernimmt mit Blickkontakt, ohne gegen einen Nachhall anzusprechen."
+    },
+    {
+      "title": "Fassung ohne Gastgeber",
+      "text": "Für eine eigenständige Vorführung kann Coco in F10 bis F102 sagen „Hallo zusammen. Ich bin Coco. Remy, dein Einsatz.“ Am Ende passt „Jetzt seid ihr dran.“ in F1127 bis F1171. Diese beiden Takes gesondert sprechen und die Kopfwendung zur Kamera führen. Die Lippenbewegungen an die neuen Laute anpassen."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "title":"Die Übergabe",
+  "key":"D-Dur",
+  "motif":"Fis – A – E",
+  "bpm":120,
+  "silenceFrom":1172,
+  "description":"Gedämpftes Klavier, gezupfte Saiten und ein hauchdünnes Streicherbett. Ein trockener Puls hält das Tempo, die größeren Bewegungen liegen auf jedem zweiten Schlag. Alle Zeiten beschreiben die Musikregie für den Dialogschnitt.",
+  "cues":[
+   {"start":1,"end":120,"title":"Cocos Auftakt","text":"Fis, A, E steigen über einem offenen D auf. Das Klavier antwortet auf Cocos Blick. Der erste Satz bleibt vorn."},
+   {"start":121,"end":270,"title":"Die verfehlte Taste","text":"Tiefe Zupfer übernehmen. Beim Vorbeistreichen F0217 keinen Anschlag setzen. Erst nach der Taste F0232 kommt der Puls zurück."},
+   {"start":271,"end":420,"title":"Fünf Karten","text":"Das hohe E spannt den Bogen über die erste Reihe. Die Streicher breiten sich aus. Die Karten behalten ihre eigenen Papiergeräusche."},
+   {"start":421,"end":600,"title":"Vom Maß zum Material","text":"Kurze, weich gedämpfte Klaviertöne steigen mit der Holzfläche auf. Beim Speichern bleibt der Klick deutlich vor dem Akkord."},
+   {"start":601,"end":780,"title":"„Flink?“","text":"Den Puls vor Emmis Einwurf ausdünnen. Im Zwischenraum gehört der Akzent dem Stift bei F0720. Kurze Zupfer nehmen wieder Fahrt auf."},
+   {"start":781,"end":930,"title":"Zwei gleichwertige Punkte","text":"Schlagwerk aussetzen. Die drei Töne stehen über sehr leisen Streichern. A und B bekommen denselben Kontaktklang, ohne Erfolgssignal."},
+   {"start":931,"end":1110,"title":"Wilmas Vorschlag","text":"Tiefes H und eine schmale Klavierantwort. Der Streicherklang trägt die Pause vor dem menschlichen Klick. Das Urteil bleibt bei der Lehrkraft."},
+   {"start":1111,"end":1171,"title":"Die Rückgabe","text":"Das Motiv erklingt zum Logo verkürzt. Beim Namen Martin ausklingen lassen. Alle Hallwege vor dem ersten stillen Bild schließen."},
+   {"start":1172,"end":1200,"title":"Martin übernimmt","text":"29 stille Bilder für den Blick in den Saal. Der Atem des Vortragenden darf der erste neue Klang sein."}
+  ]
+}
