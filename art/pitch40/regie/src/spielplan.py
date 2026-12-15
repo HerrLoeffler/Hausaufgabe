@@ -19,7 +19,7 @@ def rig(d,ton):
         angles=lin(f,K[s])
         lag=lin(f-2,K[s])[7];b=d['blink']
         # Eyelid travel is distributed between upper and lower rims. Lash roots are constrained.
-        res=[*angles[:7],lag,angles[8],.82*b,.18*b,r(f-1,*[(i,10*env(i,max(0,f-5),f+4)) for i in [f-2,f,f+1]])*b]
+        res=[*angles[:7],lag,angles[8],.82*b,.18*b,0.]
         res[-1]=max(0,12*b-2*lin(f-1,K[s])[7]*b/10)
         d['pose']=[round(x,3) for x in res]
         if s==2:d['move']=[round(q,3) for q in lin(f,TRUNK)]

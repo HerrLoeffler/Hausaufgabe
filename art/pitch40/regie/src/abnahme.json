@@ -1,0 +1,38 @@
+{
+  "plan": "GC-DESIGN-05 / Regie 03",
+  "duration_seconds": 40,
+  "fps": 30,
+  "frames": 1200,
+  "anchor_boxes": 7158,
+  "boards": 40,
+  "camera_center_checks": 1200,
+  "touch_targets": 12,
+  "dialogues": 11,
+  "beats": 47,
+  "fx": 46,
+  "silence_tail_frames": 29,
+  "actual_recording": false,
+  "film_render": false,
+  "product_test": false,
+  "pdf_pages": 120,
+  "internal_links": 387,
+  "html_dom_test": true,
+  "browser_visual_test": false,
+  "files": [
+    {
+      "filename": "GradeCrew-Produktionsdaten.zip",
+      "size": 4726454,
+      "sha256": "51d4ae38588219a22ec52329e9d6d05b803259d83308e28a8beaf4dfb3958b32"
+    },
+    {
+      "filename": "GradeCrew-Regiebuch.pdf",
+      "size": 17520194,
+      "sha256": "be52d8c6fbc07fc9ae208774954c81a77a79631a6f6627c487d6909c7a558b92"
+    },
+    {
+      "filename": "GradeCrew-Regiepult.html",
+      "size": 8945400,
+      "sha256": "c09e5bb8eeab9e4d794b723a9b67ba8c18ddaa1b75552a42cb3393d3af28c670"
+    }
+  ]
+}
