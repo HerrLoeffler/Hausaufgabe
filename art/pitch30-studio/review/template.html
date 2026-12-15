@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>GradeCrew · Pitchfilm bearbeiten</title>
+<style>
+:root{--room:#11121c;--tray:#1b1d2b;--field:#141620;--edge:#343749;--sub:#b9bbcc;--lilac:#c2b2ff;--action:#7544e3;--mark:#ffd785;--ink:#f7f7ff;--gap:clamp(20px,2.1vw,38px);--notes:clamp(332px,25vw,390px);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--room);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul{margin:0}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;color:inherit;min-width:0}
+button,select{background:none;border:none;padding:0;cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.28;min-height:36px;border-radius:8px;transition:background .16s,color .16s}
+button:hover,.icon:hover,select:hover{background:#ffffff0f;color:white}
+button[disabled]{opacity:.42;cursor:default}
+button:active:not(:disabled){opacity:.82}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}
+svg{display:block;width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.icon{width:36px;flex-shrink:0;color:var(--sub)}
+button[aria-pressed=true]:not(.scene){color:var(--lilac);background:#a88bff20}
+.bar{border-bottom:1px solid #ffffff15}
+.top,.layout{width:calc(100% - clamp(40px,6vw,140px));max-width:1760px;margin:auto}
+.top,.brand,.controls,.group,.row,.actions,.noteHead,.noteTime,.boxTitle{display:flex;align-items:center}
+.top{height:74px;justify-content:space-between;gap:10px}
+.brand{gap:10px}
+.brand img{height:37px;width:37px;object-fit:contain;background:white;border-radius:11px;padding:2px}
+.brand b{font:750 22px/1.2 "Avenir Next",-apple-system,sans-serif;letter-spacing:-.9px}
+h1{font-size:17px;font-weight:510;letter-spacing:-.35px;padding-left:18px;border-left:1px solid var(--edge);margin-left:8px;color:#dcdeec}
+.group{gap:8px}
+.actions{gap:10px}
+.neutral,.outline,.strong{font-weight:620;padding:0 14px;min-height:40px;font-size:14px}
+.neutral{background:#292c3d}
+.outline{border:1px solid #4d5169}
+.strong{background:var(--action);color:white}
+.strong:hover:not(:disabled){background:#8456ed}
+#saved{font-size:13px;color:var(--sub);margin-right:8px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) var(--notes);gap:var(--gap);margin:clamp(18px,3.2vh,46px) auto;max-width:min(1760px, max(1100px,calc((100vh - 302px)*1.7778 + var(--notes) + var(--gap))))}
+.cut{min-width:0}
+.viewer{position:relative;aspect-ratio:16/9;overflow:hidden;background:#050609;border-radius:12px;isolation:isolate;touch-action:manipulation}
+video{width:100%;height:100%;object-fit:contain;display:block;cursor:crosshair;transform-origin:0 0}
+#pins,#reader{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);border-radius:50%;font-weight:720;box-shadow:0 3px 14px #0006,0 0 0 3px #241c3d50;color:#17151e;background:var(--mark);border:2px solid white;width:29px;height:29px;min-height:0;font-size:13px;pointer-events:auto}
+.pin:hover{background:white;color:#1c192b}
+.pin.draft{pointer-events:none;width:24px;height:24px;box-shadow:0 0 0 7px #ffd78555}
+.pin.draft:after{content:'';border-radius:50%;width:7px;height:7px;background:#231b31}
+#reader{display:grid;place-content:center;background:#0a0a13c9;text-align:center;padding:20px;gap:10px;pointer-events:auto;font-size:15px}
+#reader button{justify-self:center}
+#zoomChip{position:absolute;top:14px;left:14px;padding:5px 10px;background:#191829e6;color:#eee9ff;display:flex;gap:7px;align-items:center;border-radius:6px;pointer-events:none;font-size:13px}
+#zoomChip svg{width:15px}
+.scrub{position:relative;height:32px;display:flex;align-items:center;--pos:0%;touch-action:none}
+.track{width:100%;height:5px;border-radius:6px;overflow:hidden;position:relative;background:#414459;pointer-events:none}
+.track:before{content:'';display:block;width:var(--pos);height:100%;background:#a285ff}
+.track span{background:var(--room);position:absolute;height:100%;width:3px;top:0}
+.scrub:after{content:'';position:absolute;left:var(--pos);transform:translateX(-50%);width:12px;height:12px;border-radius:50%;background:#f9f8ff;box-shadow:0 0 5px #0005;pointer-events:none}
+#seek{position:absolute;left:-6px;width:calc(100% + 12px);height:30px;opacity:0;cursor:pointer;margin:0;z-index:2}
+.scrub:focus-within .track{box-shadow:0 0 0 2px var(--mark)}
+#marks span{border-radius:50%;background:var(--mark);height:8px;width:8px;position:absolute;top:12px;transform:translateX(-50%);pointer-events:none}
+.controls{justify-content:space-between;gap:8px}
+.controls .group{gap:3px}
+#play{background:var(--ink);color:var(--room);width:40px;height:40px;border-radius:50%;margin-right:6px}
+#play svg{fill:currentColor;width:18px}
+#play:hover{background:var(--lilac)}
+.time{margin-left:9px;color:var(--sub);font-size:14px;white-space:nowrap;letter-spacing:.1px}
+.time strong{color:var(--ink);font-weight:550}
+#loop{padding:0 10px;gap:7px;font-size:14px;color:var(--sub)}
+#loop[aria-pressed=true]{color:var(--lilac)}
+#speed{border-radius:6px;appearance:none;-webkit-appearance:none;text-align:center;text-align-last:center;height:36px;padding:0 5px;width:54px;font-size:14px;font-weight:580}
+.scenes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(6px,.75vw,16px);margin-top:22px;border-top:1px solid #ffffff17;padding:22px 2px 6px}
+.scene{display:grid;align-content:start;text-align:left;justify-content:stretch;gap:9px;border-radius:0;color:var(--sub);font-size:14px;font-weight:560}
+.scene:hover{background:none}
+.scene span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:2px}
+.scene img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#2e3045;opacity:.76}
+.scene:hover img,.scene[aria-pressed=true] img{opacity:1}
+.scene[aria-pressed=true] img{outline:2px solid #b29dff;outline-offset:2px}
+.scene[aria-pressed=true]{color:var(--lilac)}
+.scene time{display:block;font-weight:440;color:#a2a5b9;font-size:12px;margin-top:3px}
+.scene time b{float:right;color:var(--mark)}
+.hint{color:#aeafc0;font-size:13px;line-height:1.5}
+.rail{display:flex;flex-direction:column;position:relative;background:var(--tray);border-radius:15px;min-width:0;border:1px solid #ffffff09}
+.compose,.bottom{padding:clamp(16px,1.55vw,26px)}
+.compose{padding-bottom:17px}
+.row,.noteHead,.boxTitle{justify-content:space-between;gap:8px}
+h2{font-size:20px;letter-spacing:-.5px;font-weight:650}
+h3{font-size:15px;font-weight:620}
+.when{display:flex;align-items:center;gap:7px;color:var(--lilac);font-size:13px;font-weight:560;white-space:nowrap}
+.when svg{width:16px}
+#draftHint{margin:8px 0 13px;color:#c1c3d1}
+textarea{display:block;resize:vertical;max-height:160px;width:100%;background:var(--field);border-radius:9px;border:1px solid #40445c;padding:12px;font-size:15px;line-height:1.43;min-height:80px}
+textarea::placeholder{color:#9497b0}
+textarea:focus{border-color:var(--lilac);outline:1px solid var(--lilac)}
+.submit{margin-top:10px;gap:6px;justify-content:flex-end}
+.draftTools{margin-right:auto;display:flex;gap:4px;flex-wrap:wrap}
+.textBtn{color:var(--sub);font-size:13px;padding:0 3px}
+#add{min-height:36px;padding:0 12px;font-size:14px;background:#e6dfff;color:#2d1f58}
+#add:not([disabled]):hover{background:white}
+#add svg{width:16px}
+.notesBox{display:flex;flex-direction:column;flex:1;min-height:148px;margin:0 clamp(16px,1.55vw,26px);border-top:1px solid var(--edge);padding-top:16px}
+.boxTitle{margin-bottom:5px}
+#count{display:inline-block;font-size:13px;color:var(--lilac);font-weight:500;margin-left:4px}
+#items{list-style:none;padding:0;overflow-y:auto;min-height:95px;flex:1 1 0;scrollbar-color:#555973 transparent;scrollbar-width:thin}
+#items li{border-bottom:1px solid var(--edge);padding:10px 0 12px}
+#items li:last-child{border-bottom:0}
+#items li.current{border-left:2px solid var(--mark);padding-left:12px}
+.noteTime{gap:7px;color:var(--lilac);font-size:13px;font-weight:580;min-height:30px;text-align:left;text-wrap:pretty}
+.noteTime .dot{display:inline-grid;flex-shrink:0;place-content:center;background:var(--mark);color:#1c1725;border-radius:50%;height:19px;width:19px;font-size:12px}
+.noteHead .group{gap:2px}
+.noteHead .icon{min-height:28px;width:30px}
+.noteHead svg{width:16px;height:16px}
+.noteContent{display:block;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap;min-height:0;font-size:14px;line-height:1.44;padding:5px 0 0;width:100%;border-radius:0;color:#e3e3ed}
+.noteContent:hover{text-decoration:underline;background:none;text-underline-offset:3px}
+#empty{margin:auto 0;display:grid;gap:9px;justify-items:center;align-content:center;padding:10px 9px 16px;text-align:center}
+#empty svg{color:#8e91ab;width:32px;height:32px;stroke-width:1.25}
+.bottom{padding-top:15px;border-top:1px solid var(--edge)}
+#copy{width:100%;height:44px}
+.bottom p{margin:9px 0 0;text-wrap:pretty}
+dialog{background:var(--tray);border:1px solid #51536a;color:inherit;width:min(410px,calc(100% - 32px));border-radius:17px;padding:20px 24px 24px;box-shadow:0 20px 120px #05051199}
+dialog::backdrop{background:#060611b8}
+dialog p{margin:10px 0 18px;font-size:14px;color:#cecfdf}
+dialog .actions{justify-content:flex-end;flex-wrap:wrap}
+dialog textarea{margin-bottom:14px}
+#archive .actions{flex-direction:column;align-items:stretch}
+#archive .actions button{justify-content:flex-start}
+#archive .hint{margin:6px 0 0}
+#preview{display:flex;width:100%;gap:16px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:10px 12px;background:#252637;border-radius:9px;margin:11px 0 0}
+#preview label{font-size:14px;font-weight:560}
+#zoom{flex:1 1 70px;min-width:75px;accent-color:var(--lilac)}
+#preview p{flex-basis:100%;margin-top:-10px}
+#preview button{padding:0 6px;min-height:28px;color:var(--lilac)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:12px 19px;background:#f3f1ff;color:#222033;border-radius:10px;font-weight:560;max-width:90%;width:max-content;box-shadow:0 5px 32px #0005;z-index:4;font-size:14px}
+@media(min-width:1000px) and (max-height:850px){.top{height:60px}.layout{margin:18px auto}.scenes{padding-top:15px;margin-top:15px}.compose,.bottom{padding:15px 18px}.notesBox{margin:0 18px}.scene{font-size:13px}.scene time{margin-top:1px}}
+@media(max-width:1150px){#loop span{display:none}.scene{font-size:12px}.time{font-size:13px;margin-left:4px}.controls .group{gap:0}}
+@media(max-width:999px){.layout{grid-template-columns:1fr;max-width:820px}.rail{display:grid;grid-template-columns:1fr 1fr}.compose{grid-column:1;grid-row:1}.notesBox{grid-column:2;grid-row:1/3;min-height:200px;border-top:none;padding-bottom:15px;margin-left:0}.bottom{grid-column:1;grid-row:2}.scene{font-size:14px}#loop span{display:inline}.layout,.top{width:calc(100% - 32px)}.top{height:64px}#saved{margin-right:3px}.scenes{margin-top:15px;padding-top:17px}}
+@media(max-width:720px){.rail{display:flex}.notesBox{border-top:1px solid var(--edge);margin:0 17px;padding-bottom:8px;min-height:110px}.compose,.bottom{padding:17px}.brand{gap:7px}.brand img{width:31px;height:31px}.brand b{font-size:19px}h1{font-size:15px;padding-left:10px;margin-left:3px}.top .actions{gap:3px}.top .actions button{padding:0 9px;font-size:13px;min-height:35px}.top{height:58px}#saved{display:none}#loop span{display:none}.scenes{display:flex;overflow-x:auto;gap:12px;padding:12px 4px 8px;scrollbar-width:thin;margin-top:10px}.scene{min-width:88px;flex-basis:22%;flex-shrink:0;gap:6px;font-size:13px}.scene time{font-size:11px}.cut{margin:0 -4px}.layout{margin:13px auto;gap:11px}.viewer{border-radius:9px}#items{flex-basis:auto;max-height:310px}.controls{gap:2px}.time{font-size:12px;letter-spacing:0}.end,.step,.slash{display:none}.icon{width:34px}#loop{padding:0 7px}#play{width:36px;height:36px;margin-right:3px}#speed{width:47px;font-size:13px}textarea{font-size:16px}#preview{gap:11px}.scrub{height:30px}.when{font-size:13px}#zoomChip{font-size:11px;top:7px;left:7px}}
+@media(max-width:440px){.top .actions button span{display:none}.time{font-size:13px}.brand b{font-size:17px}h2{font-size:18px}.when{font-size:12px}.layout,.top{width:calc(100% - 24px)}.icon{width:32px}#preview label{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="top">
+<div class="brand"><img alt="" src="__BRAND_DATA__"><b>GradeCrew</b><h1>Pitchfilm</h1></div>
+<div class="actions"><span id="saved">Lokal im Browser</span><button id="options" class="outline" aria-label="Notizen sichern oder laden" title="Notizen sichern oder laden" data-icon="folder"><span>Datei</span></button></div>
+</div></header>
+<main class="layout">
+<section class="cut" aria-label="Schnittvorschau">
+<div class="viewer" id="viewer">
+<video id="film" playsinline preload="auto" aria-label="30 Sekunden durch GradeCrew. Klicke ins Bild für eine Markierung."></video>
+<div id="pins"></div>
+<div id="zoomChip" hidden data-icon="zoom"><span></span></div>
+<div id="reader" hidden><p>Dieser Browser kann die Vorschau nicht abspielen. Wähle die 30-Sekunden-MP4 von GradeCrew aus.</p><button class="neutral" id="chooseFilm">Film auswählen</button></div>
+</div>
+<div class="scrub" id="scrub">
+<div class="track" id="track"></div><div id="marks"></div>
+<input type="range" min="0" max="900" value="0" step="1" id="seek" aria-label="Position im Film">
+</div>
+<div class="controls">
+<div class="group">
+<button class="icon" id="play" data-icon="play" aria-label="Abspielen" title="Abspielen (Leertaste)"></button>
+<button class="icon step" id="back" data-icon="prev" aria-label="Ein Bild zurück" title="Ein Bild zurück (←)"></button>
+<button class="icon step" id="forward" data-icon="next" aria-label="Ein Bild vor" title="Ein Bild vor (→)"></button>
+<div class="time"><strong id="time">00:00,000</strong><span class="slash"> / </span><span class="end">00:30</span></div>
+</div>
+<div class="group">
+<button id="loop" aria-pressed="false" title="Aktuelle Szene wiederholen" aria-label="Aktuelle Szene wiederholen" data-icon="repeat"><span>Szene wiederholen</span></button>
+<select id="speed" title="Geschwindigkeit" aria-label="Geschwindigkeit"><option value=".5">0,5×</option><option value=".75">0,75×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option></select>
+<button class="icon" id="mute" aria-label="Stummschalten" title="Stummschalten" data-icon="sound"></button>
+<button class="icon" id="magnify" aria-label="Zoom für diese Szene ausprobieren" title="Zoom für diese Szene ausprobieren" data-icon="zoom" aria-pressed="false"></button>
+<button class="icon" id="full" aria-label="Vollbild" title="Vollbild" data-icon="full"></button>
+</div>
+</div>
+<div id="preview" hidden>
+<label for="zoom" id="zoomName">Bild vergrößern</label>
+<input id="zoom" type="range" min="100" max="200" step="5" value="100"><output id="zoomLevel" for="zoom">100 %</output>
+<button id="resetZoom" class="textBtn">Zurücksetzen</button><button id="doneZoom" class="neutral">Fertig</button>
+<p class="hint">Klicke ins Bild, um den Fokus zu verschieben. Der Zoom gilt als Wunsch für diese Szene. Die MP4 bleibt unverändert.</p>
+</div>
+<nav id="scenes" class="scenes" aria-label="Szenen"></nav>
+</section>
+<aside class="rail" aria-label="Änderungen für den nächsten Schnitt">
+<section class="compose">
+<div class="row"><h2 id="editing">Änderung</h2><span class="when" data-icon="time"><span id="when">00:00,000</span></span></div>
+<p class="hint" id="draftHint">Klicke im Film auf die Stelle, die du ändern möchtest, oder schreib gleich los.</p>
+<textarea id="comment" rows="3" maxlength="1600" placeholder="Was soll hier anders werden?" aria-label="Änderung beschreiben" aria-describedby="draftHint"></textarea>
+<div class="row submit">
+<div class="draftTools"><button id="unpin" class="textBtn" hidden>Ohne Punkt</button><button id="cancel" class="textBtn" hidden>Abbrechen</button></div>
+<button id="add" class="strong" disabled data-icon="plus" title="Mit ⌘ oder Strg und Enter speichern"><span>Notiz sichern</span></button>
+</div>
+</section>
+<section class="notesBox">
+<div class="boxTitle"><h3>Deine Notizen <span id="count">0</span></h3><button class="textBtn" id="jump" hidden data-icon="time">Zur Stelle</button></div>
+<div id="empty" class="hint" data-icon="note"><p>Hier erscheinen deine Wünsche in der Reihenfolge des Films.</p></div>
+<ul id="items" hidden></ul>
+</section>
+<div class="bottom">
+<button class="strong" id="copy" disabled data-icon="copy">Für ChatGPT kopieren</button>
+<p class="hint" id="help">Füge den Text in deinen Chat zum Pitchfilm ein. Erst dann kann ChatGPT deine Wünsche im nächsten Schnitt umsetzen.</p>
+</div>
+</aside>
+</main>
+<dialog id="archive" aria-labelledby="archiveHeading">
+<div class="row"><h2 id="archiveHeading">Notizen verwalten</h2><button class="icon" data-close data-icon="x" aria-label="Schließen"></button></div>
+<p id="location">Die Notizen bleiben in diesem Browser. Sichere eine Datei, bevor du den Browser wechselst oder die HTML-Datei verschiebst.</p>
+<div class="actions"><button id="download" class="neutral" data-icon="down">Notizen als JSON sichern</button><button id="restore" class="outline" data-icon="folder">Notizen aus JSON ergänzen</button><button id="replaceFilm" class="outline" data-icon="play">4K-Original öffnen</button></div>
+<p class="hint">Dein Film und deine Notizen bleiben auf dem Gerät. Die JSON-Datei enthält nur die gespeicherten Wünsche und Zeitmarken.</p>
+</dialog>
+<dialog id="manual" aria-labelledby="copyHeading"><div class="row"><h2 id="copyHeading">Text für ChatGPT</h2><button class="icon" data-close data-icon="x" aria-label="Schließen"></button></div><p>Markiere und kopiere den Text. Füge ihn danach im Chat zum Pitchfilm ein.</p><textarea id="handoff" rows="8" readonly aria-label="Änderungsliste"></textarea><div class="actions"><button class="neutral" id="selectAll">Alles markieren</button><button class="strong" data-close>Fertig</button></div></dialog>
+<input type="file" id="import" accept=".json,application/json" hidden><input type="file" id="media" accept=".mp4,video/mp4,video/quicktime" hidden>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const art={
+ play:'<path d="M6 4v16l13-8z"/>',pause:'<path d="M6 4h3v16H6zM15 4h3v16h-3z"/>',
+ prev:'<path d="M5 5v14m14 0L9 12l10-7z"/>',next:'<path d="M19 5v14M5 5l10 7-10 7z"/>',
+ repeat:'<path d="M16 2l4 4-4 4M20 6H8a5 5 0 0 0-5 5M8 22l-4-4 4-4M4 18h12a5 5 0 0 0 5-5"/>',
+ sound:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q7 7 0 14"/>',
+ silent:'<path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/>',
+ full:'<path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/>',
+ time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>',x:'<path d="M6 6l12 12M6 18 18 6"/>',
+ zoom:'<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/>',
+ folder:'<path d="M3 17V6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3Z"/><path d="M3 11h18"/>',
+ down:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v2a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-2"/>',
+ note:'<path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM8 9h8m-8 4h5"/>',
+ edit:'<path d="M4 16l12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4"/>',
+ trash:'<path d="M4 6h16M9 6V3h6v3m-9 0 1 14h10l1-14m-8 4v6m4-6v6"/>'
+};
+function icon(name){return '<svg aria-hidden="true" viewBox="0 0 24 24">'+art[name]+'</svg>'}
+document.querySelectorAll('[data-icon]').forEach(n=>n.insertAdjacentHTML('afterbegin',icon(n.dataset.icon)));
+const video=by('film'),comment=by('comment'),fps=30,total=900,key='gradecrew.pitch30.v1';
+const names=['Anmeldung','Remy','Aufgaben','Emmi','Secure','Wilma','GradeCrew'];
+const cuts=[0,3,7,11,15,21,27,30].map(t=>t*fps);
+const thumbs=['__THUMB0__','__THUMB1__','__THUMB2__','__THUMB3__','__THUMB4__','__THUMB5__','__THUMB6__'];
+const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+const here=()=>clamp(Math.floor(video.currentTime*fps+0.0001)||0,0,total-1);
+const scene=f=>cuts.findIndex(t=>t>f)-1;
+const clock=(f,short=false)=>'00:'+String(Math.floor(f/fps)).padStart(2,'0')+(short?'':','+String(Math.round(f%fps*1000/fps)).padStart(3,'0'));
+const sceneName=s=>names[s]+' ('+clock(cuts[s],true)+'–'+clock(cuts[s+1],true)+')';
+const fresh=()=>({z:1,x:.5,y:.5});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2);
+let notes=[],zooms=names.map(fresh),draft=null,active=-1,loop=-1,wasPlaying=false,idle=0,raf=0,pinKey='',tempUrl='',local=true;
+function say(msg){clearTimeout(idle);by('toast').textContent=msg;by('toast').hidden=false;idle=setTimeout(()=>by('toast').hidden=true,3400)}
+function unavailable(){local=false;by('saved').textContent='Nur für diese Sitzung';by('location').textContent='Der Browser blockiert die lokale Speicherung. Sichere die Notizen als JSON, bevor du den Tab schließt.';by('help').textContent='Sichere vor dem Schließen unter „Datei“ eine JSON-Kopie. Füge deine Wünsche im Chat zum Pitchfilm ein.'}
+function payload(){return {project:key,fps,duration:30,scenes:names,notes:notes.map(n=>({...n,time:clock(n.frame),scene:names[scene(n.frame)]})),zooms}}
+function save(){try{localStorage.setItem(key,JSON.stringify(payload()));by('saved').textContent='Lokal gespeichert'}catch{unavailable()}}
+function safe(data){
+ const unit=v=>typeof v==='number'&&v>=0&&v<=1;
+ if(!data||data.project!==key||!Array.isArray(data.notes)||data.notes.length>2000||!Array.isArray(data.zooms)||data.zooms.length!==names.length)throw Error();
+ const items=data.notes.map(({id,frame,text,pin})=>{
+ if(!Number.isInteger(frame)||frame<0||frame>=total||typeof text!=='string'||!text.trim()||text.length>1600||!(pin===null||pin&&unit(pin.x)&&unit(pin.y)))throw Error();
+ return {id:typeof id==='string'&&/^[a-z0-9]{5,48}$/.test(id)?id:uid(),frame,text:text.trim(),pin:pin?{x:pin.x,y:pin.y}:null}});
+ const lens=data.zooms.map(({z,x,y})=>{if(typeof z!=='number'||!(z>=1&&z<=2)||!unit(x)||!unit(y))throw Error();return {z,x,y}});
+ return {items,lens}
+}
+try{const loaded=localStorage.getItem(key);if(loaded){const x=safe(JSON.parse(loaded));notes=x.items;zooms=x.lens}}catch{unavailable()}
+function node(tag,cls='',txt=''){const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e}
+function action(cls,label,handler,artName){const b=node('button',cls);b.type='button';b.title=label;b.setAttribute('aria-label',label);if(artName)b.innerHTML=icon(artName);b.onclick=handler;return b}
+const sceneButtons=names.map((name,i)=>{
+ const b=action('scene',sceneName(i),()=>{if(loop!==-1)loop=i;seek(cuts[i],true)});
+ const t=node('time','',clock(cuts[i],true)),label=node('span','',name),img=node('img');img.src=thumbs[i];img.alt='';t.append(node('b'));label.append(t);b.append(img,label);by('scenes').append(b);
+ if(i){let line=node('span');line.style.left=100*cuts[i]/total+'%';by('track').append(line)}return b
+});
+function setIcon(id,glyph,label){const b=by(id);b.innerHTML=icon(glyph);b.title=label;b.setAttribute('aria-label',label)}
+function view(){
+ const a=zooms[Math.max(active,0)],x=clamp(.5-a.x*a.z,1-a.z,0),y=clamp(.5-a.y*a.z,1-a.z,0);
+ return {...a,tx:x,ty:y}
+}
+function displayZoom(){
+ const a=view();video.style.transform='translate('+100*a.tx+'%,'+100*a.ty+'%) scale('+a.z+')';
+ by('zoomLevel').textContent=Math.round(a.z*100)+' %';by('zoom').value=Math.round(a.z*100);
+ by('zoomName').textContent='Zoom · '+names[active];by('zoomChip').hidden=a.z===1;by('zoomChip').querySelector('span').textContent='Vorschau · '+Math.round(a.z*100)+' %';
+ pinKey=''
+}
+function showZoom(open){by('preview').hidden=!open;by('magnify').setAttribute('aria-pressed',String(open));if(open){video.pause();displayZoom()}}
+function updateZoom(a){zooms[active]=a;displayZoom();refresh();save()}
+function timeNote(){const f=draft?draft.frame:here();by('when').textContent=names[scene(f)]+' · '+clock(f)}
+function syncDraft(){
+ by('editing').textContent=draft&&draft.id?'Bearbeiten':'Änderung';
+ by('draftHint').textContent=!draft?'Klicke im Film auf die Stelle, die du ändern möchtest, oder schreib gleich los.':draft.pin?'Bildpunkt markiert. Klicke erneut ins Bild, um die Stelle zu ändern.':'Zeitmarke gesetzt. Ein Klick ins Bild ergänzt einen Punkt und aktualisiert die Zeit.';
+ by('add').querySelector('span').textContent=draft&&draft.id?'Speichern':'Notiz sichern';
+ by('add').disabled=!comment.value.trim();by('cancel').hidden=!draft;by('jump').hidden=!draft;by('unpin').hidden=!draft||!draft.pin;timeNote();pinKey='';drawPins()
+}
+function clearDraft(){draft=null;comment.value='';syncDraft()}
+function noteFocus(){try{comment.focus({preventScroll:innerWidth>720})}catch{comment.focus()}}
+function moveTo(n){seek(n.frame,true);const s=scene(n.frame);if(n.pin&&zooms[s].z>1){let a=view();const x=n.pin.x*a.z+a.tx,y=n.pin.y*a.z+a.ty;if(x<0||x>1||y<0||y>1)say('Der Bildpunkt liegt außerhalb der Zoomvorschau. Setze den Zoom zurück, um ihn zu sehen.')} }
+function edit(n){
+ if(draft&&draft.id!==n.id&&comment.value.trim()&&!confirm('Aktuellen Entwurf verwerfen?'))return;
+ showZoom(false);moveTo(n);draft={...n};comment.value=n.text;syncDraft();noteFocus()
+}
+function remove(n){if(!confirm('Diese Notiz löschen?'))return;notes=notes.filter(x=>x.id!==n.id);if(draft&&draft.id===n.id)clearDraft();refresh();save()}
+function drawPins(){
+ const f=here(),d=draft&&draft.pin&&draft.frame===f;
+ const visible=notes.filter(n=>n.pin&&n.frame===f&&(!draft||draft.id!==n.id));
+ const token=visible.map(n=>n.id).join()+':'+(d?'1':'0');
+ if(token===pinKey)return;
+ pinKey=token;by('pins').replaceChildren();const a=view();
+ function put(pin,b){
+ const px=pin.x*a.z+a.tx,py=pin.y*a.z+a.ty;if(px<0||px>1||py<0||py>1)return;
+ b.style.left='clamp(15px,'+100*px+'%,100% - 15px)';b.style.top='clamp(15px,'+100*py+'%,100% - 15px)';by('pins').append(b)}
+ visible.forEach(n=>{const el=action('pin','Notiz bearbeiten · '+n.text,()=>edit(n));el.textContent=notes.indexOf(n)+1;put(n.pin,el)});
+ if(d)put(draft.pin,node('div','pin draft'))
+}
+function refresh(){
+ notes.sort((a,b)=>a.frame-b.frame);
+ const list=by('items');list.replaceChildren();by('marks').replaceChildren();
+ const entries=notes.map((n,i)=>({n,i,f:n.frame}));zooms.forEach((v,s)=>{if(v.z>1)entries.push({s,v,f:cuts[s]})});entries.sort((a,b)=>a.f-b.f);
+ entries.forEach(({n,i,f,s,v})=>{
+ const row=node('li'),head=node('div','noteHead'),actions=node('div','group'),label=clock(f)+' · '+names[scene(f)],go=()=>{if(n)moveTo(n);else{seek(f,true);showZoom(true)}};
+ const link=action('noteTime','Zu '+label,go);
+ if(n)link.append(node('span','dot',i+1));else link.innerHTML=icon('zoom');
+ link.append(document.createTextNode(label));
+ if(n)actions.append(action('icon','Notiz bearbeiten',()=>edit(n),'edit'));
+ actions.append(action('icon',n?'Notiz löschen':'Zoom zurücksetzen',()=>{if(n)remove(n);else{zooms[s]=fresh();displayZoom();refresh();save()}},'trash'));
+ const content=action('noteContent','Zeige '+label,go);content.textContent=n?n.text:'Zoom auf '+Math.round(v.z*100)+' % als Vorschau';
+ head.append(link,actions);row.append(head,content);list.append(row);
+ const mark=node('span');mark.style.left=100*f/total+'%';by('marks').append(mark)
+ });
+ sceneButtons.forEach((b,s)=>{const count=entries.filter(e=>scene(e.f)===s).length;b.querySelector('b').textContent=count?'• '+count:''});
+ by('count').textContent=entries.length;list.hidden=!entries.length;by('empty').hidden=!!entries.length;by('copy').disabled=!entries.length&&!comment.value.trim();by('download').disabled=by('copy').disabled;
+ pinKey='';drawPins()
+}
+function add(){
+ if(!comment.value.trim())return false;
+ const n={...(draft||{frame:here(),pin:null}),text:comment.value.trim()};if(n.id)notes=notes.filter(a=>a.id!==n.id);else n.id=uid();
+ notes.push(n);clearDraft();refresh();save();
+ const rows=Array.from(by('items').children),el=rows.find(x=>x.querySelector('.dot')?.textContent===String(notes.indexOf(n)+1));
+ if(el){const list=by('items');list.scrollTop+=el.getBoundingClientRect().top-list.getBoundingClientRect().top-6}
+ if(!local)say('Notiz erfasst. Bitte sichere deine JSON-Datei vor dem Schließen.');return true
+}
+function tick(){
+ if(loop!==-1&&!video.paused&&video.currentTime*fps>=cuts[loop+1]-.02)video.currentTime=cuts[loop]/fps;
+ const f=here(),s=scene(f),display=video.currentTime>=30?900:f;
+ if(active!==s){active=s;sceneButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===s)));displayZoom();
+ const strip=by('scenes'),b=sceneButtons[s];if(strip.scrollWidth>strip.clientWidth){const box=b.getBoundingClientRect(),outer=strip.getBoundingClientRect();if(box.left<outer.left||box.right>outer.right)strip.scrollLeft+=box.left-outer.left-(outer.width-box.width)/2}}
+ by('time').textContent=clock(display);by('seek').value=display;by('seek').setAttribute('aria-valuetext',names[s]+' '+clock(display));by('scrub').style.setProperty('--pos',100*display/total+'%');timeNote();drawPins()
+}
+function seek(f,pause=false){if(pause)video.pause();f=clamp(f,0,total-1);if(loop!==-1)loop=scene(f);video.currentTime=(f+.002)/fps;tick()}
+function frameLoop(){tick();if(!video.paused)raf=requestAnimationFrame(frameLoop)}
+function play(){if(video.ended||video.currentTime>=30)seek(loop===-1?0:cuts[loop]);video.play().catch(()=>{if(video.error)by('reader').hidden=false})}
+function toggle(){if(video.paused)play();else video.pause()}
+video.onplay=()=>{setIcon('play','pause','Pause (Leertaste)');cancelAnimationFrame(raf);frameLoop()};
+video.onpause=()=>{setIcon('play','play','Abspielen (Leertaste)');cancelAnimationFrame(raf);tick()};
+video.onended=()=>{if(loop!==-1){seek(cuts[loop]);play()}else tick()};
+video.ontimeupdate=video.onseeked=tick;
+video.onerror=()=>{by('reader').hidden=false};
+video.onloadedmetadata=()=>{by('reader').hidden=false;tick()};
+video.onclick=event=>{
+ if(document.fullscreenElement||video.webkitDisplayingFullscreen)return;
+ video.pause();const box=by('viewer').getBoundingClientRect(),a=view(),p={x:clamp(((event.clientX-box.left)/box.width-a.tx)/a.z,0,1),y:clamp(((event.clientY-box.top)/box.height-a.ty)/a.z,0,1)};
+ if(!by('preview').hidden){updateZoom({...p,z:a.z===1?1.25:a.z});return}
+ draft={id:draft?.id,frame:here(),pin:p};syncDraft();noteFocus()
+};
+comment.oninput=()=>{if(!draft){video.pause();draft={frame:here(),pin:null}}if(!comment.value&&!draft.pin&&!draft.id)draft=null;syncDraft();by('copy').disabled=by('download').disabled=Number(by('count').textContent)===0&&!comment.value.trim()};
+comment.onfocus=()=>{video.pause();showZoom(false)};
+comment.onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='Enter'){e.preventDefault();add()}};
+by('jump').onclick=()=>{if(draft)moveTo(draft)};
+by('add').onclick=add;by('cancel').onclick=clearDraft;
+by('unpin').onclick=()=>{if(draft){draft.pin=null;syncDraft()}};
+by('play').onclick=toggle;by('back').onclick=()=>seek(here()-1,true);by('forward').onclick=()=>seek(here()+1,true);
+by('speed').onchange=e=>video.playbackRate=Number(e.target.value);
+by('mute').onclick=()=>video.muted=!video.muted;
+video.onvolumechange=()=>setIcon('mute',video.muted?'silent':'sound',video.muted?'Ton einschalten':'Stummschalten');
+by('loop').onclick=()=>{loop=loop===-1?active:-1;by('loop').setAttribute('aria-pressed',String(loop!==-1));if(loop!==-1){seek(cuts[loop]);play()}};
+by('magnify').onclick=()=>showZoom(by('preview').hidden);
+by('doneZoom').onclick=()=>showZoom(false);by('resetZoom').onclick=()=>updateZoom(fresh());
+by('zoom').oninput=e=>{video.pause();updateZoom({...zooms[active],z:Number(e.target.value)/100})};
+by('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(video.requestFullscreen){video.controls=true;await video.requestFullscreen()}else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();else say('Vollbild ist hier nicht verfügbar.')}catch{video.controls=false;say('Öffne die Datei für Vollbild direkt im Browser.')}};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)video.controls=false});
+by('seek').onpointerdown=()=>{wasPlaying=!video.paused;video.pause()};
+by('seek').oninput=e=>seek(Number(e.target.value),true);
+by('seek').onchange=by('seek').onpointerup=by('seek').onpointercancel=()=>{if(wasPlaying)play();wasPlaying=false};
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||document.querySelector('dialog[open]')||e.target.closest('input,textarea,select'))return;
+ if(e.code==='Space'&&!e.target.closest('button')){e.preventDefault();toggle()}
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();seek(here()+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?fps:1),true)}
+});
+function describe(p){return 'x '+(p.x*100).toFixed(1)+' %, y '+(p.y*100).toFixed(1)+' %'}
+function brief(){
+ const out=['Bitte überarbeite den 30-sekündigen GradeCrew-Pitchfilm (GC-DESIGN-05) anhand dieser Wünsche. Behalte das 4K-Format und die übrigen Szenen bei. Zeitangaben beziehen sich auf die Originalfassung mit 30 Bildern pro Sekunde. Bildpunkte sind von links oben gemessen.',''];
+ names.forEach((_,s)=>{
+ const group=notes.filter(n=>scene(n.frame)===s),a=zooms[s];if(!group.length&&a.z===1)return;
+ out.push(sceneName(s));if(a.z>1)out.push('• Zoomwunsch für diese Szene auf '+Math.round(a.z*100)+' %, Fokus bei '+describe(a)+'.');
+ group.forEach(n=>out.push('• '+clock(n.frame)+' (Bild '+(n.frame+1)+' von 900)'+(n.pin?' bei '+describe(n.pin):'')+' — '+n.text));out.push('')
+ });return out.join('\n').trim()
+}
+by('copy').onclick=async()=>{
+ if(comment.value.trim())add();const value=brief();
+ try{await navigator.clipboard.writeText(value);say('Kopiert. Jetzt im Chat zum Pitchfilm einfügen.')}
+ catch{by('handoff').value=value;by('manual').showModal();by('handoff').focus();by('handoff').select()}
+};
+by('selectAll').onclick=()=>{by('handoff').focus();by('handoff').select()};
+by('options').onclick=()=>{video.pause();by('archive').showModal()};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+by('download').onclick=()=>{
+ if(comment.value.trim())add();
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(payload(),null,2)],{type:'application/json'}));a.download='GradeCrew-Pitchfilm-Notizen.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);by('archive').close()
+};
+by('restore').onclick=()=>by('import').click();
+by('import').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;by('archive').close();
+ try{
+ if(file.size>5000000)throw Error();
+ const {items,lens}=safe(JSON.parse(await file.text()));let added=0,conflict=0;
+ for(const n of items){
+ if(notes.some(x=>x.frame===n.frame&&x.text===n.text&&x.pin?.x===n.pin?.x&&x.pin?.y===n.pin?.y))continue;
+ if(notes.some(x=>x.id===n.id))n.id=uid();notes.push(n);added++}
+ lens.forEach((a,s)=>{if(a.z>1){if(zooms[s].z===1){zooms[s]=a;added++}else if(JSON.stringify(a)!==JSON.stringify(zooms[s]))conflict++}});
+ displayZoom();refresh();save();say(added+' Wünsche ergänzt.'+(conflict?' Bestehende Zoomwerte wurden beibehalten.':''))
+ }catch{say('Wähle die JSON-Datei mit den Notizen zu diesem Pitchfilm.')}
+};
+by('chooseFilm').onclick=by('replaceFilm').onclick=()=>by('media').click();
+by('media').onchange=e=>{
+ const file=e.target.files[0];e.target.value='';if(!file)return;by('archive').close();
+ const url=URL.createObjectURL(file),trial=document.createElement('video');trial.preload='metadata';
+ const reject=()=>{URL.revokeObjectURL(url);say('Bitte wähle den 30-Sekunden-Film von GradeCrew im Querformat.')};
+ trial.onerror=reject;trial.onloadedmetadata=()=>{if(!(Math.abs(trial.duration-30)<.12&&Math.abs(trial.videoWidth/trial.videoHeight-16/9)<.02))return reject();
+ const now=here();if(tempUrl)URL.revokeObjectURL(tempUrl);tempUrl=url;video.src=url;video.addEventListener('loadedmetadata',()=>{video.playbackRate=Number(by('speed').value);seek(now,true)},{once:true});say('Film für diese Sitzung geladen.')};trial.src=url
+};
+window.addEventListener('beforeunload',e=>{if(comment.value.trim()||(!local&&(notes.length||zooms.some(a=>a.z>1)))){e.preventDefault();e.returnValue=''}});
+tick();refresh();
+</script>
+<script type="application/octet-stream" id="source">__VIDEO_DATA__</script>
+<script>
+(()=>{
+ const src=by('source'),s=src.textContent.trim(),idx=s.indexOf(',')+1;src.remove();
+ try{
+ if(!idx)throw Error();const parts=[];
+ for(let i=idx;i<s.length;i+=65536){const part=atob(s.slice(i,i+65536)),b=new Uint8Array(part.length);for(let j=0;j<b.length;j++)b[j]=part.charCodeAt(j);parts.push(b)}
+ tempUrl=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));video.src=tempUrl
+ }catch{by('reader').hidden=false}
+})();
+</script>
+</body>
+</html>
