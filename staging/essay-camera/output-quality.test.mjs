@@ -94,3 +94,30 @@ test('a slight sheet displacement must not splice letters from incompatible posi
   assert.ok(after>before,'sharp text should add coverage');
   assert.ok(worst<.04,'letter damage on worst line: '+worst);
 });
+
+test('one good exposure followed by a well lit blur cannot confirm the writing',()=>{
+  const sharp=exposure(240,false),blur=exposure(240,true);
+  const page=createPage(createCanvas(1,1),sharp[0],sharp[1].H);
+  page.merge(...sharp);
+  assert.equal(page.progress,0);
+  assert.ok(page.merge(...blur));
+  assert.ok(page.progress<N*.35,'white margins must not dominate');
+  assert.ok(page.merge(...sharp));
+  assert.ok(page.progress<N,'the interrupted streak cannot turn green');
+  assert.ok(page.merge(...sharp));
+  assert.equal(page.progress,N);
+  assert.equal(page.count,N);
+});
+
+test('enlarging a small source cannot earn full resolution',()=>{
+  const [im,edge,original]=exposure(240,false),small=createCanvas(768,1024);
+  small.getContext('2d').drawImage(original,0,0,768,1024);
+  const page=createPage(createCanvas(1,1),im,edge.H);
+  for(let i=0;i<3;i++)assert.ok(page.merge(im,edge,small));
+  assert.equal(page.progress,0);
+  assert.equal(page.reason,'distance');
+  page.merge(im,edge,original);
+  assert.equal(page.progress,0);
+  page.merge(im,edge,original);
+  assert.equal(page.progress,N);
+});
