@@ -1220,7 +1220,7 @@ function illumination(im,data){
 // cross term for diagonal motion. Exclude the desk, outer paper edges
 // and invalid pixels in cropped views. Featureless paper has no vote.
 function smeared(s,rgba){
-  let xx=0,yy=0,xy=0,n=0;
+  let xx=0,yy=0,xy=0,n=0,high=0,horiz=0,vert=0;
   for(let y=16;y<D-16;y+=3)for(let x=16;x<W-16;x+=3){
     const k=x+y*W;
     if(!rgba[4*(k-W-1)+3]||!rgba[4*(k+W+1)+3]||
@@ -1231,8 +1231,20 @@ function smeared(s,rgba){
     if(Math.abs(dx)<9&&x>40&&x<W-40&&rgba[4*(k-37)+3]&&rgba[4*(k+37)+3]&&
        Math.abs(s[k+W-37]-s[k-W-37]-dy)<14&&Math.abs(s[k+W+37]-s[k-W+37]-dy)<14)continue;
     xx+=dx*dx;yy+=dy*dy;xy+=dx*dy;n++;
+    if(!rgba[4*(k-3*W-3)+3]||!rgba[4*(k+3*W+3)+3]||
+       !rgba[4*(k+3*W-3)+3]||!rgba[4*(k-3*W+3)+3])continue;
+    if(dx*dx+dy*dy>128*128)high++;
+    // A short streak can retain strong perpendicular edges. Check
+    // gradient persistence along the trail and across it separately.
+    horiz+=dx*(s[k+3]-s[k+1])+dy*(s[k+2+W]-s[k+2-W]);
+    vert+=dx*(s[k+2*W+1]-s[k+2*W-1])+dy*(s[k+3*W]-s[k+W]);
   }
-  return n>380&&Math.hypot(xx-yy,2*xy)>.79*(xx+yy);
+  if(n<=380)return false;
+  const energy=xx+yy,power=Math.hypot(xx-yy,2*xy);
+  return power>.79*energy||n>900&&power>.55*energy&&high<.31*n&&
+    (Math.min(horiz,vert)>-.50*energy&&Math.max(horiz,vert)>.68*energy&&
+     Math.min(horiz,vert)<-.06*energy||
+     Math.abs(2*xy)>.32*energy&&high<.08*n&&power>.62*energy);
 }
 // A single fast pan can leave crisp edges perpendicular to the motion.
 // Look for parallel streaks across a word, including short words between

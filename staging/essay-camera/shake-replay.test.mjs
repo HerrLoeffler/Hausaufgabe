@@ -247,3 +247,17 @@ for (const w of [100,180]) test('bright paper veto '+w,async()=>{
   const truth=gray(clear[2].getContext('2d').getImageData(136,128,W,H)).values;
   assert.ok((await damage(m,photo,truth)).body[2]<.05);
 });
+for(const [dx,dy] of [[5,2],[5,-2],[5,1],[0,2],[0,3],[3,0]])test('small smear after alternating displacement '+dx+','+dy,async()=>{
+  const moving=[-80,80].map(x=>frame(dx,dy,x)),photo=createCanvas(1,1);
+  const page=createPage(photo,moving[0][0],moving[0][1].H);
+  for(let i=0;i<4;i++){
+    assert.ok(page.merge(...moving[i%2],false,false,10+i*150));
+    assert.equal(page.progress,0);
+    assert.ok(!page.complete);
+  }
+  for(const [i,x] of [0,4,-4,0].entries())page.merge(...frame(0,0,x),false,false,22000+i*250);
+  assert.ok(page.complete);
+  const truth=gray(frame(0,0,0)[2].getContext('2d').getImageData(136,128,W,H)).values;
+  const jpeg=await damage(page,photo,truth);
+  assert.ok(jpeg.body.every(x=>x<.05)&&jpeg.corner.every(x=>x<.10));
+});
