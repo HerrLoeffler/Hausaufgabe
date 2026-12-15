@@ -6638,6 +6638,22 @@
       "unchanged_files": 903,
       "device_test": "physical_ios_retest_pending",
       "evidence": "staging/essay-camera/HANDOFF.md · Scan 9. 204 local tests passed. Immediate motion feedback, marker and zoom on the missing part in review, warm/cool joins and faint strokes. 0 of 86 synthetic whole-sheet smears complete vs 9 previously. 17/33 raster pages complete on short sweep and 21/33 on extended sweep. Public student module chain and three SHA256 hashes verified. No live device, OCR or submission. Physical iOS test pending."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX",
+      "verified_commit": "dea090356257a2bc501277ceeef9ef27c37ee98c",
+      "version": "8087a87c0b3571d9",
+      "release": "1797355452912000",
+      "previous_version": "6f38bc557942d368",
+      "verified_files": 906,
+      "unchanged_files": 903,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Scan 9.2. 208 local tests. 80 synthetic sharp loop variants complete, 80/80 diffuse strokes blocked until a sharp return at simulated 71 s. 0 of 86 synthetic whole-sheet smears complete. 17/33 raster pages complete on short sweep and 21/33 on extended sweep. Public student module chain and three SHA256 hashes verified. No live device, OCR or submission. Physical iOS test pending."
     }
   ],
   "blockers": [
