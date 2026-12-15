@@ -124,8 +124,8 @@ def studio():
      (6.2,1.26,-5.7,-23,34,-26,5.63,.023,'#211175','#969cff')]):
         a=ring(None,'Studio • orbit',rr,th,base,tint,1.47,252,24)
         for k in range(11):
-            t=3*k;ph=t*.41+(0 if j<2 else pi)
-            key(a,t,(x+.48*sin(ph),y+.65*cos(ph),z),(rx+sin(ph)*12,ry+cos(ph)*9,rz+6*t))
+            t=(3*k if k<=8 else (26.35 if k==9 else 27.72));ph=t*.41+(0 if j<2 else pi)
+            key(a,t,(x+.48*sin(ph)+(0 if k<=9 else (-6.7 if j<2 else 7.3)),y+.65*cos(ph),z-2.07),(rx+sin(ph)*12,ry+cos(ph)*9,rz+6*t))
 def lettering(p,t,size,col,weight='Bold',extra=1.0,depth=.014):
     # Glyphs are converted to real bevelled geometry before saving the scene.
     d=bpy.data.curves.new('Title',type='FONT')

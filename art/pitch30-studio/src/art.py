@@ -161,7 +161,7 @@ txt(370,151,'Am Test teilnehmen',32,'b')
 field(370,238,383,'DEMO7MAT','Testcode');field(370,350,383,'Alex','Name oder Kürzel')
 finish('secure')
 blank(800,520);header('','',secure=True)
-box(530,20,156,40,20,'#e1f6ee');lock(552,40,.64);txt(570,41,'Prüfungsmodus',14,'b',green);txt(772,41,'12:48',21,'d',ink,'rm')
+box(530,20,156,40,20,'#e1f6ee');lock(552,40,.64);txt(570,41,'Prüfungsmodus',14,'b',green);
 for i in range(3):box(35+i*245,97,239,5,2,blue if i==1 else '#99b5ef')
 tag(35,137,'AUFGABE 2 VON 3',blue,14);txt(761,138,'2 Punkte',17,'d',gray,'rm')
 ramp(32,173,237,226,'#f4f3ff','#d9d4ff',rounding=17)
@@ -170,6 +170,8 @@ for i,t in enumerate(['Kopfhörer kosten 80 €.','Du bekommst 20 % Rabatt.','Wi
 box(300,342,461,64,12,'#f8faff',blue,2)
 txt(38,462,'Zurück',19,'d',gray)
 finish('question')
+for v in ('48','47','46','45','44'):
+ blank(81,40);txt(79,20,'12:'+v,21,'d',ink,'rm');finish('time'+v)
 for v,a in [('one','1'),('answer','16 €')]:
  blank(123,44,'#f8faff');txt(1,23,a,28,'b',blue);finish(v)
 # Wilma
