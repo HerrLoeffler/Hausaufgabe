@@ -60,7 +60,7 @@ def label(p,x,y,W,F):
 # Relief with a registered focal surface. All 4 brand albedos are used as supplied.
 # Rotations take place in the real volume. The frame nearest the reference has an exact perspective projection.
 def mascot(p,n,x,y,H,sc,idx):
- npz=np.load(root/'layout'/(n+'.npz'))
+ npz=np.load(root/'layout'/(n+('-kopf' if sc in [2,4,6,10] else '')+'.npz'))
  V=npz['v'].copy();T=npz['uv'];idxs=npz['idx'];count=npz['count'];meta=npz['meta'];npz.close()
  X,Y,Z=V.T
  P=V*H
@@ -155,7 +155,7 @@ def mascot(p,n,x,y,H,sc,idx):
   part('Brustfedern | Nachlauf',(529,1002),(-2,3,1.2),(569,1151,222,102),pulse(cue+3,17),(0,5,1))
  blinks={(1,0):[(47,0),(121,2)],(1,1):[(39,2),(144,2)],(1,2):[(59,2),(152,2)],(1,3):[(29,2),(106,2)],(3,0):[(26,2),(89,2)],(5,0):[(25,2),(117,0)],(11,0):[(19,2),(102,2)]}
  ticks=blinks.get((sc,idx),[([33,11,49,20][idx],0 if idx==0 else 2)])
- if insert:ticks=[(8 if idx==0 else 35,2)]
+ if insert:ticks=[(8 if idx==0 else 35,2)] if n in ['remy','emmi'] else []
  for j,(ex,ey,rx,ry,col,ang) in enumerate(eyes):
   lid(p,n,j,P[el[j]],U,rx,ry,col,ang,ekeys[j],[(A+f,e<2) for f,e in ticks if e==2 or e==j])
 def stage(sc):

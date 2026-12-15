@@ -31,7 +31,7 @@ def prova(s,frames,label):
    bpy.ops.render.render(write_still=True,scene=s.name)
  finally:
   r.resolution_percentage=100
-  s.frame_set(130)
+  s.frame_set(147)
  log('Vorschau',len(frames))
 def pack(s):
  assert s['GC04']

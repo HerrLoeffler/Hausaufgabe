@@ -256,3 +256,10 @@ blank(1500,470);ramp(0,0,1500,470,'#365592','#091732')
 for j,(hh,co) in enumerate([(6,'#a4c7fc'),(4,'#5989d9'),(3,'#334d8d')]):
  box(0,[0,6,10][j],1500,hh,0,co)
 finish('desk')
+blank(1240,170)
+X,Y=np.mgrid[-6.2:6.2:4960j,0:1.70:680j]
+L=np.exp(-((X/3.15)**2+(Y/.34)**2))
+A=np.array([21,44,87])+np.array([10,25,43])*(1-Y[:,:,None]/2)+np.array([20,34,41])*(np.exp(-(X/4)**2))[:,:,None]
+A*=1-.62*L[:,:,None]
+A[0:,:3]+=[8,18,24]
+im=Image.fromarray(np.uint8(A.transpose(1,0,2)));finish('theke')

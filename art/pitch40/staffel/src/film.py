@@ -12,7 +12,7 @@ camtrack([(1,-.38,.10,18.85),(42,-.22,.04,18.28),(83,-.06,0,18.15),(119,.09,0,18
 # Speaker in a single quiet line, independent of the dolly compensation.
 for j,(lo,hi,w,who,line) in enumerate(json.loads((root/'layout'/'zeilen.json').read_text())):
  c=group(who+'  /  '+line,window(cam,'Lesefassung',lo,hi))
- c.location=(0,-2.798*14/18,-14);c.scale=(14/18,)*3
+ c.location=(0,-2.798*11.5/18,-11.5);c.scale=(11.5/18,)*3
  panel(c,'sub%d.png'%j,w/100,.56,.165)
 a=stage(1);logo=label(a,0,2.38,4.12,1)
 for j,(n,x,y,h) in enumerate(cast['1']):
@@ -28,23 +28,28 @@ def pass_ipad(sc,first,second,face):
  for idx,act in enumerate([first,second]):
   if act=='klasse':continue
   side=idx*2-1
-  h={'remy':5.95,'emmi':6.34,'coco':6.37,'wilma':6.51}[act]
+  h={'remy':5.83,'emmi':6.42,'coco':6.06,'wilma':6.04}[act]
   shift={'remy':-.33,'emmi':-.21,'coco':-.09,'wilma':.04}[act]
   b0=group('Mitspiel  /  '+act,a)
   sockets[act]=b0
-  mascot(b0,act,side*4.25+shift,2.78-h,h,sc,idx)
+  brust(b0,act,side)
+  other(b0,act,side,F)
+  headpiece=group('Schädel',b0)
+  if side==1 and act=='remy':
+   headpiece.scale.x=-1;side=-1
+  mascot(headpiece,act,side*4.29+shift,(3.045 if act=='wilma' else 2.85)-h,h,sc,idx)
   if idx==0:
    moves(b0,[(F,-.06,0,0,0,0,0),(F+19,.12,.08,0,0,0,0),(F+44,-.36,-.14,0,0,0,0)])
   else:
    moves(b0,[(F,.51,-.25,0,0,0,0),(F+17,-.17,.1,0,0,0,0),(F+44,.075,.02,0,0,0,0)])
- # The solid worktop occludes the stationary work props in the close-up.
- panel(a,'desk.png',15,4.7,.01,(0,-2.445,1.125))
+
+ panel(a,'theke.png',12.4,1.7,.01,(0,-3.04,3.54))
  b=group('iPad  /  '+first+' → '+second,a);device(b,10,5.36,tab=True)
  panel(b,face+'.png',10,5.36,.19)
  seq=[(0,-1.22,-.12,1.48,7,-11,5,.563),(9,-.72,.09,1.96,2,-6.8,2.15,.577),
       (17,-.265,.167,2.12,-.36,-2,.54,.583),(22,0,.11,2.13,-1,1.6,-.28,.585),
       (29,.30,.015,2.08,.38,4,-1.7,.58),(38,.89,.105,1.91,2.7,7,-2.55,.58),(44,1.21,.08,1.71,4,10,-3.75,.559)]
- moves(b,[(F+i,x*.52,y-.54,z+.70,rx,ry,rz,q*.88) for i,x,y,z,rx,ry,rz,q in seq])
+ moves(b,[(F+i,x*.52,y-.39,z+.70,rx,ry,rz,q*.88) for i,x,y,z,rx,ry,rz,q in seq])
  b['Geber']=first;b['Empfänger']=second
  b['Last geteilt']=[F+17,F+29]
  for name,side in [(first,-1),(second,1)]:

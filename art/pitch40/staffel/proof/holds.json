@@ -1,0 +1,42 @@
+{
+  "sets": {
+    "iPad  /  coco → remy.006": {
+      "start": 166,
+      "end": 210,
+      "dual_contact": [
+        183,
+        195
+      ],
+      "frames": 13
+    },
+    "iPad  /  remy → emmi.006": {
+      "start": 316,
+      "end": 360,
+      "dual_contact": [
+        333,
+        345
+      ],
+      "frames": 13
+    },
+    "iPad  /  emmi → klasse.006": {
+      "start": 511,
+      "end": 555,
+      "dual_contact": [
+        528,
+        540
+      ],
+      "frames": 13
+    },
+    "iPad  /  klasse → wilma.006": {
+      "start": 916,
+      "end": 960,
+      "dual_contact": [
+        933,
+        945
+      ],
+      "frames": 13
+    }
+  },
+  "shape_channels": 534,
+  "rigged_eyes": 29
+}

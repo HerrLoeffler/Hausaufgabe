@@ -22,7 +22,7 @@ def griff(tab,n,side,F):
              (32,.28,-.056,-.5),(36,1.52,-.32,-3.3),(40,3.88,-1.12,-6.5),(44,7.25,-2.14,-11)]
     for dt,dx,dy,angle in (approach if side>0 else release):
         if n!='klasse':
-            dy=min(1.,dx*.2);dx=min(2.94,dx*.68);angle=angle*.65
+            dy=min(.38,dx*.095);dx=min(2.24,dx*.47);angle=angle*.65
         k(hand,F+dt,(origin[0]+side*dx,origin[1]+dy,0),(0,0,side*angle))
 
     def control(name,pivot,lift=18,fan=4,delay=0):
@@ -186,12 +186,12 @@ def griff(tab,n,side,F):
                 oval(pt,'Nagelsaum %d'%(i+1),(-fit+.3,y-.066,.48),(.225,.179,.061),-11,'#7494C3')
                 oval(pt,'Elfenbein %d'%(i+1),(-fit+.296,y-.061,.495),(.209,.162,.076),-11,'#FFF1C8',24,.085)
         if bird:
-            for j in range(1):
+            for j in range(2):
                 for i in range(4):
-                    x=.827+j*.669+.086*i
+                    x=.74+j*.465+.032*i
                     y=-.114-x*.427+.653-i*(.443+.025*j)
                     shade=['#B56245','#BE6F50','#CB7853','#BB6F51','#A95C46'][j]
-                    z=[.429,.543,.61,.651,.68][j]-(.116 if i in (0,3) else 0)
+                    z=[.419,.367,.61,.651,.68][j]-(.116 if i in (0,3) else 0)
                     oval(sh,'Deckfeder %02d'%(j*4+i+1),(x,y,z),
-                         (.568,.29,.198),-9-i*6,shade,20,.034,1.02-.037*i)
+                         (.401,.244,.145),-9-i*6,shade,20,.034,1.02-.037*i)
     return hand
