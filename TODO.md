@@ -1,6 +1,6 @@
 # GradeCrew – gemeinsame To-do-Liste
 
-- [x] **GC-DESIGN-05 · Pitchstudio** Vorproduktion für Schnitt 03 dokumentiert. Regiebuch mit 120 Seiten, Regiepult und Produktionsdaten geprüft. Film noch nicht gedreht. branch_only. [Übergabe](workstreams/gc-design-05-pitch30-studio.md).
+- [ ] **GC-DESIGN-05 · Pitchstudio** Bodenkontakt, Musikprobe, 3D-Atelier und Regiepult 03.1 in Arbeit. Branch_only. [Übergabe](workstreams/gc-design-05-pitch30-studio.md).
 - [x] **GC-PEDAGOGY-KB-01 · Automatische Wilma-Vorschläge Live und angenommen:** Quelle694/Hosting69a993a0, beide Origins215/215 Hashes,213 Dateien/Config und Tutorial ec7 erhalten; exakte CI40959952965 grün. Martin bestätigt Vorschläge ohne KI-Start; C1/2 per KI und D2/2 ohne API sind bestätigt gespeichert. Nur A/C haben Providerbelege: insgesamt2, konservativ2178MikroEUR, Reserve0. Neue Freitexte bleiben lehrerpflichtig. Weiterführende Qualitätstests und physische Geräteabnahme sind separat offen. [Beleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md).
 
 - [x] **GC-PEDAGOGY-KB-01 · Wilma Server-Präzisierung:** Backend54f ist veröffentlicht und durch den angenommenen Frontendstand694 ergänzt. Früherer Zwischenstand wird durch den aktuellen [Productionbeleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md) abgelöst.
