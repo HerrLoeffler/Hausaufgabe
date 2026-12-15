@@ -316,3 +316,21 @@ test('synchronise five moving exposures and hide all tint when registration is l
   assert.equal(f.stops(),0);assert.deepEqual(f.calls,['list']);
   await f.click('Abbrechen');await f.ready();
 });
+
+test('a lost unconfirmed first view automatically starts again on a stable sheet',async t=>{
+  const f=setup('vfc');t.after(f.close);
+  const start=f.bitmap(document.createElement('video')).getContext('2d');
+  start.fillStyle='#f0eee6';start.fillRect(184,176,1168,1680);
+  start.fillStyle='#232323';start.font='46px Arial';
+  for(let i=0;i<12;i++)start.fillText('Wolken auf der Wiese '+i,460,250+i*82);
+  await f.click('Aufsatz live scannen');
+  await wait(()=>document.querySelector('dialog span')?.textContent==='Blatt gefunden');
+  f.move(3000);
+  await wait(()=>document.querySelector('dialog span').textContent==='Blatt gesucht');
+  await new Promise(resolve=>setTimeout(resolve,350));
+  f.move(0);
+  await wait(()=>document.querySelector('progress').value===15645);
+  assert.equal(f.opens(),1);assert.equal(f.stops(),0);
+  assert.deepEqual(f.calls,['list']);
+  await f.click('Abbrechen');await f.ready();
+});
