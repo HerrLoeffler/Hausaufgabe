@@ -1,0 +1,109 @@
+{
+  "lines": [
+    {
+      "speaker": "Coco",
+      "line": "Wie kann ich dir helfen?",
+      "start": 0.35,
+      "end": 1.514,
+      "file": "coco-intro.wav",
+      "SHA256": "562f4aec1a1cbc5ceeb7bd9c8d593687de0bc5c9c46c84bbd0292d049edc7817",
+      "cue": 0.305,
+      "peak": -4.268368996047171,
+      "voiceOverBedLU": 8.11
+    },
+    {
+      "speaker": "Remy",
+      "line": "Sag mir das Thema und die Klasse. Dann legen wir los!",
+      "start": 2.886,
+      "end": 5.515,
+      "file": "remy.wav",
+      "SHA256": "e9b650c7e237f4a44c131448d38b23710b1558ea5eb1ee33cc575bbc200bd50f",
+      "cue": 2.8,
+      "peak": -4.0131890109283646,
+      "voiceOverBedLU": 9.0
+    },
+    {
+      "speaker": "Emmi",
+      "line": "Diese Frage können wir noch klarer machen.",
+      "start": 10.544,
+      "end": 13.236,
+      "file": "emmi.wav",
+      "SHA256": "845f2dff60f41eeaea53314dae1822e6e1a56d76cdb843c52ac3499409b0eba3",
+      "cue": 10.5,
+      "peak": -5.317657421658421,
+      "voiceOverBedLU": 10.86
+    },
+    {
+      "speaker": "Coco",
+      "line": "Und wenn die Antworten da sind?",
+      "start": 21.823,
+      "end": 23.694,
+      "file": "coco.wav",
+      "SHA256": "e579812bfca59d70916ab12aba73cc0892984b2e7d591f9acca6e0be48eaa88b",
+      "cue": 21.735,
+      "peak": -4.013189010928365,
+      "voiceOverBedLU": 10.48
+    },
+    {
+      "speaker": "Wilma",
+      "line": "Passen die Lösungen und die Punkte?",
+      "start": 24.042,
+      "end": 25.967,
+      "file": "wilma-points.wav",
+      "SHA256": "7e5ce40177fa7cf44e46eec33ccf1ec75ef2c72fc2f21f3dd9cdee776bad396b",
+      "cue": 24.0,
+      "peak": -4.013189010928365,
+      "voiceOverBedLU": 10.12
+    }
+  ],
+  "mix": {
+    "rate": 48000,
+    "samplesPerChannel": 1440000,
+    "channels": 2,
+    "seconds": 30.0,
+    "lufs": -16.2,
+    "peak4x": -2.5,
+    "monoLUFS": -16.81,
+    "hash": "146050d6941b14e8e20be6b2dccbec7a67448d9ed03dd0ae316dbad9649852b3"
+  },
+  "pur": {
+    "rate": 48000,
+    "samplesPerChannel": 1440000,
+    "channels": 2,
+    "seconds": 30.0,
+    "lufs": -16.2,
+    "peak4x": -2.7,
+    "monoLUFS": -17.3,
+    "hash": "35a065a1bd5f9c2ad3b5ec1e96947903f31fcf7cc358333b1e295c4cdc01b942"
+  },
+  "music": {
+    "rate": 48000,
+    "samplesPerChannel": 1440000,
+    "channels": 2,
+    "seconds": 30.0,
+    "lufs": -17.72,
+    "peak4x": -4.08,
+    "monoLUFS": -18.86,
+    "hash": "8d7f8702799fe685ad40aacedfa42308c18ecf13bdeb68214772967390614f7a"
+  },
+  "foley": {
+    "rate": 48000,
+    "samplesPerChannel": 1440000,
+    "channels": 2,
+    "seconds": 30.0,
+    "lufs": -32.64,
+    "peak4x": -8.34,
+    "monoLUFS": -33.09,
+    "hash": "712bc250d965baa6f74660024688ccc00be375616090e341a269eb9521a97606"
+  },
+  "voices": {
+    "rate": 48000,
+    "samplesPerChannel": 1440000,
+    "channels": 2,
+    "seconds": 30.0,
+    "lufs": -16.42,
+    "peak4x": -3.83,
+    "monoLUFS": -16.42,
+    "hash": "9133f56e12f643a4ffa44aaf0ed4b82a6ce05d781928760e280a16152e172b63"
+  }
+}

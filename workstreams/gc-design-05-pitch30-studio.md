@@ -84,3 +84,6 @@ Blender 5.2.2 hat die neue separate Szene mit Cycles vollständig gerendert. Kei
 
 ### 18:02 MEZ · Schnitt 03.2 beginnt
 Martins Auftrag nach Sichtung der Bewegungsprobe. Die runden 3D-Nachbauten weichen zu stark von den Originalen ab. Die vollständige Neufassung dauert nun genau 30 Sekunden. Das Regiebuch 03.1 liefert die acht Szenen. Eigene Ordner art/pitch40/schnitt und work/pitch40/schnitt, vorhandene Originalmotive und vorhandene Tonaufnahmen. Nur Pitch-Artefakte, der Schnitt 03.1 bleibt als Vorstudie erhalten. Keine kostenpflichtigen Dienste oder Deployments. Main 4e09043c, Audit 49557082435 erfolgreich, Branch 6ab937e4, kein konkurrierender Pitch-PR. In Arbeit sind der Blender-Dreh, die Musikfassung, Prüfung und Studioausgabe.
+
+### 18:07 MEZ · 03.2 · Originalton und Vorlagen
+Fünf kurze deutsche Sätze aus den lokalen Stimmen. Beide neuen Mischungen umfassen je 1.440.000 Samples pro Kanal bei 48 kHz. Regie, Karten, UI, Schatten und Tiefenprofil der vier Originalfiguren sowie Encoding und Studio sind vorbereitet. Die reduzierte Probe für den Encoder und die Studio-Vorprüfung sind erfolgreich. Filmprüfung folgt separat. Keine API-Kosten, keine Änderung an der App. Die laufende Blender-Sitzung antwortet.

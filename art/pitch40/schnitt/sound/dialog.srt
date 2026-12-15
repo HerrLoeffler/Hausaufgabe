@@ -1,0 +1,21 @@
+1
+00:00:00,350 --> 00:00:01,514
+Coco · Wie kann ich dir helfen?
+
+2
+00:00:02,886 --> 00:00:05,515
+Remy · Sag mir das Thema und die Klasse.
+Dann legen wir los!
+
+3
+00:00:10,544 --> 00:00:13,236
+Emmi · Diese Frage können wir
+noch klarer machen.
+
+4
+00:00:21,823 --> 00:00:23,694
+Coco · Und wenn die Antworten da sind?
+
+5
+00:00:24,042 --> 00:00:25,967
+Wilma · Passen die Lösungen und die Punkte?
