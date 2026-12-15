@@ -116,7 +116,9 @@ for(const mode of ['pilot','delayed','cancel','deny','manual','wrong','error']){
   if(mode==='cancel'){await click('Abbrechen');await ready();assert.equal(f.stops(),1);assert.deepEqual(calls,['list']);return;}
   await click('Fertig');await wait(()=>btn('Noch mal'));assert.equal(f.stops(),1);
   assert.equal(document.querySelector('dialog span').textContent,'Vorschau');
-  assert.match(document.querySelector('[data-scan-stats]').textContent,/[2-9] im Ergebnis/);
+  // Identical exposures confirm the single coherent page. Never blend
+  // blank pixels just to increase a source counter.
+  assert.match(document.querySelector('[data-scan-stats]').textContent,/^[3-9]\d* geprüft · \d+ zugeordnet · 1 im Ergebnis/);
   assert.deepEqual(calls,['list']);
   await click(mode==='manual'?'Seite speichern':'Speichern und lesen lassen');await ready();
   if(['wrong','manual'].includes(mode)){assert.ok(!calls.includes('recognize'));return;}
@@ -181,8 +183,9 @@ for(const mode of ['split','close']){
   if(mode==='split')f.expose('top');
   else{
     // Pan left as well: the first close-up could only see the centre.
+    await new Promise(resolve=>setTimeout(resolve,400));
     f.expose('',1.55,310,-368);
-    await new Promise(resolve=>setTimeout(resolve,480));
+    await new Promise(resolve=>setTimeout(resolve,540));
     f.expose('bottom');
   }
   await wait(()=>label()==='100 % gescannt');
@@ -279,4 +282,37 @@ test('a late focused exposure still changes the page after twelve seconds with a
   const jpeg=await loadImage(f.img()),g=createCanvas(jpeg.width,jpeg.height).getContext('2d');
   g.drawImage(jpeg,0,0);
   for(const y of [180,1220])assert.ok(quality(gray(g.getImageData(370,y,375,290)),[0,0,375,290]).focused);
+});
+
+test('synchronise five moving exposures and hide all tint when registration is lost',async t=>{
+  const f=setup('vfc');t.after(f.close);
+  await f.click('Aufsatz live scannen');
+  const stats=()=>document.querySelector('[data-scan-stats]');
+  const measured=()=>Number(stats()?.textContent.match(/(\d+) geprüft/)?.[1]||0);
+  await wait(()=>measured()>=4);
+  const shot=document.querySelector('dialog canvas[data-scan-exposure]');
+  const overlay=document.querySelector('dialog video + canvas');
+  assert.equal(shot.width,1536);assert.equal(shot.height,2048);
+  assert.equal(shot.style.visibility,'visible');
+  assert.match(stats().title,/1536 × 2048/);
+  const bmp=f.bitmap(shot).getContext('2d'),tint=f.bitmap(overlay).getContext('2d');
+  const pix=(ctx,x,y)=>ctx.getImageData(x,y,1,1).data;
+  for(let i=1;i<=5;i++){
+    const before=measured();f.move(i*28);
+    await wait(()=>measured()>before);
+    const top=176+i*28;
+    // A one-frame lag of 28 pixels would tint the desk above this edge.
+    assert.equal(shot.style.visibility,'visible');
+    assert.ok(pix(bmp,560,top+14)[0]>200);
+    assert.ok(pix(bmp,560,top-14)[0]<100);
+    assert.ok(pix(tint,140,(top+14)/4)[3]>30);
+    assert.equal(pix(tint,140,(top-14)/4)[3],0);
+  }
+  f.move(3000);await wait(()=>shot.style.visibility==='hidden');
+  assert.equal(document.querySelector('dialog span').textContent,'Blatt gesucht');
+  assert.equal(tint.getImageData(0,0,overlay.width,overlay.height).data.some(Boolean),false);
+  f.move(0);await wait(()=>shot.style.visibility==='visible');
+  assert.ok(pix(tint,140,110)[3]>30);
+  assert.equal(f.stops(),0);assert.deepEqual(f.calls,['list']);
+  await f.click('Abbrechen');await f.ready();
 });
