@@ -495,7 +495,7 @@ function referenceTracker(ref,H0){
   const anchors=letters.filter(p=>Math.abs(p[2])>24);
   const featuresAt=(nx,ny)=>landmarks(orig,box,nx,ny).map(p=>({...p,uv:point(inv,p.x,p.y)}))
     .filter(p=>p.uv.every(a=>a>.045&&a<.955));
-  const features=featuresAt(13,18);
+  const features=featuresAt(13,18),sparse=features.length<13*18/2;
   let nearFeatures,interiorFeatures;
   // A pair of short lines cannot constrain an eight-parameter transform.
   // Cache only corners whose ink is concentrated in one narrow band.
@@ -549,7 +549,12 @@ function referenceTracker(ref,H0){
     // close-up. Match spatial bandwidth only for registration. Never
     // modify the exposure used for focus checks or compositing.
     const scaled=()=>smoothed??=soften(soften(frame));
-    const distinct=H=>!edges.H||known.length!==4||anchors.length<50||
+    // With only one corner, a shared heading and the same line spacing
+    // can survive the broad comparison. Verify independent fine detail
+    // when the live target has enough reference ink for a second check.
+    const distinct=H=>known.length===1&&aim&&!archived&&letters.length>400&&anchors.length>=50?
+      lettering(letters,frame,H)>.5||textDetail(frame,H)>.42:
+      !edges.H||known.length!==4||anchors.length<50||
       (letters.length<=5000||lettering(anchors,frame,H)>=.5)&&
       // Many weak gradients but little local detail is typical of
       // a shaded reference. An equal shadow cannot identify a page.
@@ -592,7 +597,10 @@ function referenceTracker(ref,H0){
       // of the original landmarks. Sample more densely only in these views.
       const samples=known.length===1&&!target?(nearFeatures??=featuresAt(17,24)):
         (!known.length||target)&&zoom>1.75?(interiorFeatures??=featuresAt(21,29)):features;
-      const source=(known.length!==1||target)&&zoom>1.5?scaled():frame;
+      // A dense page already has native texture across at least half the
+      // landmark grid. Preserve this detail and the original template of
+      // pre-overview shots. Match scales for sparse live close-ups.
+      const source=sparse&&!archived&&(known.length!==1||target)&&zoom>1.5?scaled():frame;
       for(const p of samples){
         const [u,v]=point(warp,p.x,p.y);
         if(u<0||v<0||u>=im.width||v>=im.height)continue;
@@ -648,7 +656,10 @@ function referenceTracker(ref,H0){
     // the closest visible side to seed a fit before throttling the costly
     // global search. A printed line can mimic a second side at the rim.
     // Always refit from fresh landmarks, never accept the seed directly.
-    if(!archived&&aim&&(!known.length||atRim)&&(edges.lines.some(Boolean)||lost%4!==0)){
+    // On a densely written sheet prefer the full landmark search when
+    // it is due. Between searches try the circle on every lost frame.
+    const between=lost%4!==0;
+    if(!archived&&aim&&(!known.length||atRim)&&(between||sparse&&edges.lines.some(Boolean))){
       const [x,y]=aim,b=edges.lines[3]||edges.lines[1];
       const a=b&&Math.min(x,1-x)<Math.min(y,1-y)?null:edges.lines[0]||edges.lines[2];
       const m=a?a[0]:b?-b[0]:0;
@@ -1603,7 +1614,13 @@ function repairGroup(seed,blocks,candidates,previous,current,rgba,mask,composite
   // A local attempt must preserve the suspect strokes as well as saved ink.
   const local=new Set([seed]),strip=new Uint8Array(N);
   for(const b of local){
-    if(local.size>18||!eligible(b))return;
+    const delta=eligible(b);
+    if(local.size>18||!delta)return;
+    // The full region was visible in both exposures. Stay inside that
+    // shared footprint while checking both directions of the local fit.
+    const inset=[b.x+6,b.y+6,b.w-12,b.h-12];
+    if(!keepsWord(previous,current,rgba,inset,...delta)||
+       !keepsWord(current,previous,rgba,inset,-delta[0],-delta[1]))return;
     if(!b.done){
       const offset=strokeOffset(composite,current,b)||matchSoftPrint(composite,current,b);
       if(!offset||Math.max(Math.abs(offset[0]),Math.abs(offset[1]))>2||
@@ -2304,6 +2321,13 @@ export function createPage(photo,ref,H0){
         }
         b.run=1;
       }
+      // A sharp half can pin a different displacement on its neighbour.
+      // Let the next exposure try both together once, then allow either
+      // side to progress independently. No extra vote is manufactured.
+      if(shadowed&&!b.done&&ink&&b.retry&&!b.waitedForJoin&&blocks.some(n=>n.y===y&&n.x===x+w&&n.ink&&!n.done&&n.retry&&
+          !candidates.some(c=>c.b===n&&c.repeat))){
+        b.waitedForJoin=true;b.issue='steady';continue;
+      }
       if(whole&&!promote){
         if(!b.done){b[run]++;problems.steady++;}
         continue;
@@ -2401,6 +2425,16 @@ export function createPage(photo,ref,H0){
           continue;
         }
         [dx,dy]=joined;
+        // The small focus probe can miss an occluded letter in an
+        // adjacent word within this same block. Check the original
+        // strokes across its extent, then compare both fresh views.
+        if(closer&&b.retry){
+          const fit=repeat&&strokeOffset(previous.values,current.values,b,.82);
+          if(!fit||!keepsWord(base.values,current.values,raw.data,b.rect,dx,dy)||
+             !matchesInk(previous.values,current.values,b,...fit)){
+            b.issue='align';audit.rejectedJoin++;continue;
+          }
+        }
         if(dim&&(!keepsWord(base.values,current.values,raw.data,b.rect,dx,dy)||
               !shadowInk(base.values,current.values,b.rect,dx,dy))||
            closer&&!keepsWord(base.values,current.values,raw.data,b.probe,dx,dy)||

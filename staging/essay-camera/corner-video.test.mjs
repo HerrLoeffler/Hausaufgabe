@@ -257,3 +257,16 @@ test('ink at the image rim cannot misdirect the zoom search away from the circle
     assert.ok(worst<3);
   }
 });
+
+test('a corner alone is insufficient when the words in the same layout differ',()=>{
+  for(const [x,y,z,dx,blur] of [[.24,.05,1.7,-5,0],[.21,.94,1.6,-5,0],[.21,.94,1.55,0,2]]){
+    const ref=render({x:34,y:32,angle:-.01,blur}),aim=[x,y];
+    const angle=.024+.0005*dx,ax=x*z*W/4,ay=y*z*D/4;
+    const opts={z,x:192+dx-ax*Math.cos(angle)+ay*Math.sin(angle),y:256-ax*Math.sin(angle)-ay*Math.cos(angle),angle};
+    const near=render(opts),wrong=render({...opts,other:true});
+    const locate=tracker(ref.im,ref.edges.H);
+    assert.ok(locate(near.im,near.edges,false,aim));
+    assert.equal(tracker(ref.im,ref.edges.H)(wrong.im,wrong.edges,false,aim),undefined);
+    assert.equal(locate(wrong.im,wrong.edges,false,aim),undefined);
+  }
+});

@@ -54,7 +54,7 @@ function make(z,blur,dx,k,aim,dim,mode){
  return [im,edge,shot];
 }
 
-for(const [k,dim,mode] of [[0,.35],[2,.45],[1,.35],[5,.45],[0,.45,'paper'],[0,.45,'covered'],[0,.45,'blur'],[0,.71,'dark'],[0,.45,'letter']])
+for(const [k,dim,mode] of [[2,.35],[0,.35],[2,.45],[1,.35],[5,.45],[0,.45,'paper'],[0,.45,'covered'],[0,.45,'blur'],[0,.71,'dark'],[0,.45,'letter']])
 test('table in phone shadow '+dim+' '+k+' '+(mode||'sharp'),async t=>{
   const out=createCanvas(1,1);
   let page,initial,at=0;

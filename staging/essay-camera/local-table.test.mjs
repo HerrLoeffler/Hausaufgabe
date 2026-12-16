@@ -6,10 +6,10 @@ import {N,borders,createPage} from './sheet-plane.mjs';
 
 // A close pass can see the entire target and its surroundings even
 // though the heading linked by neighbouring ink is outside the camera.
-const W=1260,H=1788
+const W=1260,H=1788;
 const lines=['Blumen und Bäume am Wegesrand','Die ersten Bienen kommen an und suchen Futter.','Die Blüten der Apfelbäume sind beinahe weiß.','Hinter der Brücke liegt der Garten der Schule.','Kleine Kartoffeln wachsen unter der Erde.','Auf dem Weg zur Schule hören wir Vögel singen.','Wir pflanzen die ersten bunten Blumen im Beet.']
-function make(z,blur,erase=false){
- const shot=createCanvas(1536,2048); let g=shot.getContext('2d')
+function make(z,blur,erase=0){
+ const shot=createCanvas(1536,2048); const g=shot.getContext('2d');
  g.fillStyle='#35312c';g.fillRect(0,0,1536,2048);
  g.translate(768,1024);g.scale(z,z);g.translate(z===1?-632:-510,-896);
  g.fillStyle='#eeeeee';g.fillRect(0,0,W,H);
@@ -23,7 +23,7 @@ function make(z,blur,erase=false){
  if(blur && i>=10&&i<=11)g.filter='blur(2px)';
  write(lines[(i*3+Math.floor(i/6))%lines.length],445+((i%3)*7),y,19);g.filter='none';
  }
- if(erase){g.fillStyle='#eee';g.fillRect(780,865,15,19)}
+ if(erase){g.fillStyle='#eee';g.fillRect(780,erase,15,19)}
  write('Bald ist Sommer',674,1050,24,true);write('22',1078,1050,24,true)
  write('Nach den Ferien sehen wir uns die Pflanzen noch einmal genau an.',75,1093,22)
  write('Im Herbst werden wir die Kartoffeln ausgraben und kochen.',75,1172,22)
@@ -53,7 +53,7 @@ async function check(photo){
  return lost/count;
 }
 
-for(const covered of [false,true])test('small table with a soft diagonal shadow, covered letters '+covered,async t=>{
+for(const covered of [0,865,878])test('small table with a soft diagonal shadow, covered letters '+covered,async t=>{
  const first=make(1,true),near=make(1.65,false),photo=createCanvas(1,1);
  const page=createPage(photo,first[0],first[1].H);
  let time=0;
@@ -67,7 +67,7 @@ for(const covered of [false,true])test('small table with a soft diagonal shadow,
  const before=await check(photo);
  time+=66000;
  if(covered){
-   take(make(1.65,false,true),12);
+   take(make(1.65,false,covered),12);
    assert.ok(!page.complete,'a repeated occlusion must not finish the scan');
  }
  take(near,1);
