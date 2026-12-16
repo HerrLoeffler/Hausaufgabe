@@ -7,4 +7,4 @@ Zentrale Prioritäten und Releasezustände stehen auf aktuellem main.
 
 - [ ] GC-DESIGN-05 / Homepage25Oct: Nutzer hat gradecrew.de-Veröffentlichung beauftragt. Zehnteilige freigegebene Demo wird getrennt von der bestehenden Live-App auf9497e756 paketiert; Bestandslinks bleiben erhalten. Auth303/visuelle265/300 bleiben getrennt. Entstehungsweise und KI-Grenzen unter docs/learning/HOMEPAGE_QUESTION_CREATION.md; Blueprints und Originalpläne dauerhaft sichern. Übergabe workstreams/homepage-release-20261025.md. Veröffentlichung noch offen.
 
-- [ ] GC-EXTENDED-QUESTION-TYPES-01 · Alte Probe digitalisieren. Privater Staging-Entwurf mit 29 P in der Vorschau geprüft. Vier Hostingdateien des neuen Importdialogs noch nicht ausgerollt. [Übergabe](workstreams/old-paper-native-20261215.md).
+- [ ] GC-EXTENDED-QUESTION-TYPES-01 · Alte Probe digitalisieren. Privater Staging-Entwurf mit 29 P und 20 Eingaben erneut geprüft. PR 479 korrigiert auch die Sammelaktion für Tabellen. 21 Modultests lokal bestanden. Vier Webdateien, 54 getrennte Online-Felder und echte Testabgabe bleiben offen. [Übergabe](workstreams/old-paper-native-20261215.md).

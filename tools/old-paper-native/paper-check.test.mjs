@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {inspectFiles,asManualDraft,checkCoverage,modelSuggestions,numericCells,equalShare} from './paper-check.mjs';
+import {planGroupAnswers,answerFieldCount,inspectFiles,asManualDraft,checkCoverage,modelSuggestions,numericCells,equalShare} from './paper-check.mjs';
 
 const file=(name,text)=>new File([text],name);
 const paper=file('Übung.docx','Auftrag'),key=file('Antwort.docx','Quelle');
@@ -142,4 +142,44 @@ test('Model help disappears after repair and cannot retain user changes',()=>{
   modelSuggestions(report)[0].wish='private words';
   assert.doesNotMatch(modelSuggestions(report)[0].wish,/private words/);
   assert.deepEqual(modelSuggestions(checkCoverage([group(1,1)],[question(1,'group1',1)])),[]);
+});
+
+test('Trailing repair plans a separate number for every empty cell and preserves the next parent',()=>{
+  const t={...table(),position:5}, other={...group(5,3),position:6};
+  const source=structuredClone([t,other]);
+  const plan=planGroupAnswers([t,other],3);
+  assert.deepEqual(plan.map(p=>[p.position,p.answers.length]),[[5,6],[12,1]]);
+  assert.deepEqual(plan[0].answers.map(a=>a.position),[6,7,8,9,10,11]);
+  assert(plan[0].answers.every(a=>a.points===.5 && a.type==='number' && a.parentId===t.id));
+  assert.equal(new Set(plan[0].answers.map(a=>a.text)).size,6);
+  assert.equal(plan[1].answers[0].type,'text');
+  assert.equal(plan[1].answers[0].position,13);
+  assert.equal(plan.flatMap(p=>p.answers).reduce((n,a)=>n+a.points,0),6);
+  assert.deepEqual([t,other],source);
+});
+test('Ambiguous tables never become one shared field by bulk action, no partial insert on overflow',()=>{
+  const g={...table(),position:9};
+  assert.equal(planGroupAnswers([g],95),null);
+  assert.equal(planGroupAnswers([{...g,displayedPoints:2}],0),null);
+  assert.equal(planGroupAnswers([{...g,position:Number.MAX_SAFE_INTEGER-5}],0),null);
+  assert.equal(planGroupAnswers([{...g,richBlocks:[...g.richBlocks,...g.richBlocks]}],0),null);
+  assert.equal(planGroupAnswers([g],94)[0].answers.length,6);
+  const two=planGroupAnswers([{...group(1,2),position:2},{...group(2,1),position:8}],0);
+  assert.deepEqual(two.map(p=>[p.position,p.answers[0].position]),[[2,3],[8,9]]);
+});
+test('Input count is based on explicit student fields and does not rely on the answer key',()=>{
+ const v={format:'table',spec:{rows:[[{input:false},{input:true},{input:true}],[{input:false},{input:true},{input:true}]]},solution:{cells:[{}]}};
+ const rows=[{type:'text'},{type:'number'},{type:'visual',visualTask:JSON.stringify(v)}];
+ assert.equal(answerFieldCount(rows),6);
+ for(const bad of ['{','{}',JSON.stringify({format:'points'}),JSON.stringify({format:'table',spec:{rows:[null]}})]){
+   assert.equal(answerFieldCount([{type:'visual',visualTask:bad}]),null);
+ }
+ assert.equal(answerFieldCount([{type:'unknown'}]),null);
+});
+test('Filled-in instructions are flagged even on the parent and in its paragraphs',()=>{
+ const g={...group(5,3),richBlocks:[{kind:'paragraph',text:'Gesucht: Preis'}]};
+ const clean={...g,richBlocks:[],text:'Gegeben: ___ und gesucht: …'};
+ const q=question(5,g.id,3);
+ assert.deepEqual(checkCoverage([g],[q]).hints.map(h=>h.format),['steps']);
+ assert.deepEqual(checkCoverage([clean],[q]).hints,[]);
 });

@@ -27,7 +27,37 @@ entry=once(entry,"terminalNotice=false;sourceFile=inputs.paper", "terminalNotice
 entry=once(entry,'render();if(start.disabled)return;', 'render();if(start.disabled||!preflight.beforeSend(sourceFile,solutionFile))return;');
 entry=once(entry,'input={sourceFile,solutionFile,sourceRights:', 'input={sourceFile,solutionFile,paperSummary:preflight.summary(),sourceRights:');
 
-app="import {asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare} from './paper-check.mjs';\n"+app;
+app="import {asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
+// Keep the legacy ownership, revision, consent and ordering checks for bulk
+// repair, but make its proposed answer fields match the individual action.
+app=once(app,' const list=candidates();if(!list.length)return;',` const list=candidates();if(!list.length)return;
+ const plan=planGroupAnswers(list,state.questions.length);
+ if(!plan)return;
+ const toAdd=plan.flatMap(p=>p.answers);
+ const numeric=toAdd.filter(a=>a.type==='number').length;`);
+app=once(app,'binding.session.draftRevision,candidates(),counts()','binding.session.draftRevision,candidates(),state.questions.length,counts()');
+app=once(app,"'Antwortaufgaben ergänzen ('+list.length+","'Antwortaufgaben ergänzen ('+toAdd.length+");
+app=once(app," for(const g of list){\n   add('strong','Aufgabe '",` for(const [index,g] of list.entries()){
+   const answers=plan[index].answers;
+   add('strong','Aufgabe '`);
+app=once(app,'   if(g.richBlocks?.length)box.append(renderDigitizedBlocks(document,g.richBlocks));',`   if(g.richBlocks?.length)box.append(renderDigitizedBlocks(document,g.richBlocks));
+   add('p',answers[0].type==='number'
+     ? answers.length+' einzelne Zahlenfelder mit je '+String(answers[0].points).replace('.',',')+' Punkten. Prüfe jede leere Zelle und die gleiche Gewichtung.'
+     : 'Ein Textfeld für Lösung und Rechenweg.');`);
+app=once(app," add('p','Jede Aufgabe erhält ein gemeinsames Textfeld für Lösung und Rechenweg. Die Einzelfelder des Originalblatts sind nur in der Vorschau ausfüllbar. Keine automatische Tabellenbewertung.');",
+  " if(numeric)add('p','Die Zahlenfelder erscheinen als eigene Teilaufgaben unter der jeweiligen Tabelle. Die gedruckte Tabelle selbst bleibt unverändert.');");
+app=once(app," const label=add('label',' Ich habe die Aufgaben und Punkte am Original geprüft.');",
+  " const label=add('label',numeric?' Ich habe die Tabellenfelder und die gleiche Punkteverteilung je Tabelle am Original geprüft.':' Ich habe die Aufgaben und Punkte am Original geprüft.');");
+app=once(app,`   let pos=list[0].position;
+   const pending=list.map(g=>{
+     const position=Math.max(pos,g.position);pos=position+2;
+     return {id:'local-'+crypto.randomUUID(),_digitizedNew:true,revision:0,type:'text',
+       text:'Trage deine Lösung und deinen Rechenweg zur Aufgabe oben ein.',
+       points:g.displayedPoints,position:position+1,parentId:g.id,options:[],richBlocks:[],digitizationVersion:1};
+   });
+   list.forEach((g,i)=>{g.position=pending[i].position-1});`,`   const pending=toAdd.map(fields=>({...fields,id:'local-'+crypto.randomUUID(),_digitizedNew:true,
+     revision:0,options:[],richBlocks:[],digitizationVersion:1}));
+   list.forEach((g,i)=>{g.position=plan[i].position});`);
 app=once(app,'  const rebuild=(input,context)=>{',`  async function openReviewedPaper(data,current){
     const actor=digitizationScope();
     const available=()=>current() && actor?.uid && auth.currentUser?.uid===actor.uid &&

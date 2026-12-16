@@ -125,6 +125,50 @@ export function numericCells(group) {
   return cells.map(c=>({...c,points}));
 }
 
+// The host has already checked that these are consecutive, unanswered parents
+// at the end of the draft. Prepare the WHOLE change before touching any row.
+export function planGroupAnswers(groups, existingCount) {
+  if (!groups.length || !Number.isSafeInteger(existingCount) || existingCount < 0) return null;
+  const plan=[];
+  let next=1, total=0;
+  for (const g of groups) {
+    if (!Number.isSafeInteger(g.position) || g.position<1 ||
+        !positive(g.displayedPoints) || g.displayedPoints>100) return null;
+    const table=g.richBlocks?.some(b=>b.kind==='table');
+    const rows=table ? numericCells(g) : [{
+      points:g.displayedPoints, text:'Trage deine Lösung und deinen Rechenweg zur Aufgabe oben ein.'
+    }];
+    total+=rows.length;
+    if (!rows.length || existingCount+total>100 || groups.length+total>100) return null;
+    const position=Math.max(next,g.position);
+    if (!Number.isSafeInteger(position+rows.length)) return null;
+    const answers=rows.map(({text,points},i)=>({
+      type:table?'number':'text',text,points,position:position+1+i,parentId:g.id
+    }));
+    plan.push({position,answers});
+    next=position+1+answers.length;
+  }
+  return plan;
+}
+
+// Count public input controls, never accepted answers or grading criteria.
+export function answerFieldCount(questions) {
+  let count=0;
+  for(const q of questions){
+    if(q.type==='number' || q.type==='text'){count++;continue;}
+    if(q.type!=='visual')return null;
+    let task;
+    try {task=JSON.parse(q.visualTask);} catch {return null;}
+    const rows=task?.spec?.rows;
+    if(task?.format!=='table'||!Array.isArray(rows)||!rows.length||
+       !rows.every(row=>Array.isArray(row)&&row.length&&row.every(c=>typeof c?.input==='boolean')))return null;
+    const cells=rows.flat().filter(c=>c.input).length;
+    if(!cells)return null;
+    count+=cells;
+  }
+  return count;
+}
+
 export function equalShare(group,rows) {
   if(!positive(group.displayedPoints)||rows.length<2||!rows.every(q=>q.points==null))return null;
   const unit=group.displayedPoints/rows.length;
@@ -138,12 +182,13 @@ export function checkCoverage(groups, questions, layout) {
   const actionable = q => typeof q.text === 'string' && q.text.trim() &&
     (['text','number','truefalse'].includes(q.type) || (['single','multi'].includes(q.type) &&
       q.options?.length >= 2 && q.options.every(o=>o.text?.trim())));
+  const suppliedStep = row => [row.text,...(row.richBlocks||[]).filter(b=>b.kind==='paragraph').map(b=>b.text)]
+    .some(text=>/\b(?:gegeben|gesucht)\s*:\s*[^\s._…–—-]/iu.test(text||''));
   if (!questions.length) issues.push({message:'Es fehlt eine Antwortaufgabe.'});
   for (const [i,q] of questions.entries()) {
     const title = 'Antwort '+(i+1);
     const blocks=q.richBlocks||[];
-    const text=[q.text,...blocks.filter(b=>b.kind==='paragraph').map(b=>b.text)].join(' ');
-    if(/\b(?:gegeben|gesucht)\s*:\s*[^\s._…–—-]/iu.test(text))
+    if(suppliedStep(q))
       hints.push({id:q.id,format:'steps',message:title+' enthält ausgefüllte Angaben zu „Gegeben“ oder „Gesucht“. Soll die Klasse diese selbst bestimmen?'});
     if(blocks.some(b=>b.kind==='diagram'&&b.shapes?.some(s=>s.label?.trim())))
       hints.push({id:q.id,format:'labels',message:title+' zeigt Diagrammbeschriftungen. Prüfe, ob sie eine gesuchte Antwort vorwegnehmen.'});
@@ -158,6 +203,7 @@ export function checkCoverage(groups, questions, layout) {
   for (const [i,g] of groups.entries()) {
     const rows = questions.filter(q=>q.parentId===g.id);
     const title = 'Aufgabe '+(g.number || i+1);
+    if(suppliedStep(g))hints.push({id:g.id,format:'steps',message:title+' enthält ausgefüllte Angaben zu „Gegeben“ oder „Gesucht“. Soll die Klasse diese selbst bestimmen?'});
     if(g.richBlocks?.some(b=>b.kind==='diagram'&&b.shapes?.some(s=>s.label?.trim())))
       hints.push({id:g.id,format:'labels',message:title+' zeigt Diagrammbeschriftungen. Prüfe, ob sie eine gesuchte Antwort vorwegnehmen.'});
     const share=equalShare(g,rows);
@@ -284,6 +330,12 @@ export function createCheck({dialog,active,openDraft,refresh,done}) {
     }
     if(solutionPages) review.append(el(doc,'p','Lösung · '+plural(solutionPages,'Seite','Seiten')+' · nur für die Lehrkraft'));
     if(draft) {
+      const count=answerFieldCount(draft.questions);
+      if(layout && count!=null && layout.fields!==count){
+        review.dataset.kind='warn';
+        review.append(el(doc,'strong',plural(count,'Eingabefeld','Eingabefelder')+' im Test · '+plural(layout.fields,'Feld','Felder')+' im Original'),
+          el(doc,'p','Mehrere Rechenschritte teilen sich ein Textfeld. Prüfe in der Schülervorschau, ob alle Antworten Platz haben.'));
+      }
       review.append(el(doc,'strong',draft.title),el(doc,'p',
         plural(draft.questionCount,'Editoraufgabe','Editoraufgaben')+' · '+pointText(draft.totalPoints)+' Punkte · eigener Notenschlüssel. Prüfe vor dem Speichern die Aufgaben und Musterlösungen.'));
       lead.textContent='Die Fassung passt zu beiden Originalen. Du kannst sie jetzt ohne KI im Editor öffnen.';
@@ -435,7 +487,7 @@ export function paintCoverage(node, report, {jump,add,split,layout}) {
       if(row.missing && add){
         const actions=el(doc,'div','','paperActions');
         if(row.cells)actions.append(button(doc,row.cells+' Zahlenfelder ergänzen',()=>add(row.id,true)));
-        actions.append(button(doc,'Freie Antwort ergänzen',()=>add(row.id,false)));
+        actions.append(button(doc,row.format==='table'?'Ein gemeinsames Textfeld ergänzen':'Freie Antwort ergänzen',()=>add(row.id,false)));
         line.append(actions);
       }
       else if(row.share && split)line.append(button(doc,'Gleich verteilen',()=>split(row.id)));
