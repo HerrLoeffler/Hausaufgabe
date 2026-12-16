@@ -37,3 +37,9 @@
   .paperCoverage .paperIssue { grid-template-columns:minmax(0,1fr) minmax(9rem, min(49%, 16rem)) }
   .paperIssue>span:only-child { grid-column:1/-1 }
 }
+.paperModels { border-top:1px solid #16314922; margin-top:.5rem }
+.paperModels label { display:grid; gap:.3rem; margin-top:.9rem; font-weight:650 }
+.paperModels select, .paperModels textarea { display:block; min-width:0; width:100%; box-sizing:border-box; padding:.7rem; font:inherit; font-weight:400; color:#18324b; background:white; border:1px solid #9aafc3; border-radius:9px }
+.paperModels > div { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; margin-top:.6rem }
+.paperModels a { color:#164e78; text-decoration:underline; text-underline-offset:.2em }
+.paperModels [hidden] { display:none!important }

@@ -144,37 +144,37 @@ export function checkCoverage(groups, questions, layout) {
     const blocks=q.richBlocks||[];
     const text=[q.text,...blocks.filter(b=>b.kind==='paragraph').map(b=>b.text)].join(' ');
     if(/\b(?:gegeben|gesucht)\s*:\s*[^\s._…–—-]/iu.test(text))
-      hints.push({id:q.id,message:title+' enthält ausgefüllte Angaben zu „Gegeben“ oder „Gesucht“. Soll die Klasse diese selbst bestimmen?'});
+      hints.push({id:q.id,format:'steps',message:title+' enthält ausgefüllte Angaben zu „Gegeben“ oder „Gesucht“. Soll die Klasse diese selbst bestimmen?'});
     if(blocks.some(b=>b.kind==='diagram'&&b.shapes?.some(s=>s.label?.trim())))
-      hints.push({id:q.id,message:title+' zeigt Diagrammbeschriftungen. Prüfe, ob sie eine gesuchte Antwort vorwegnehmen.'});
+      hints.push({id:q.id,format:'labels',message:title+' zeigt Diagrammbeschriftungen. Prüfe, ob sie eine gesuchte Antwort vorwegnehmen.'});
     if (q.parentId && !ids.has(q.parentId)) issues.push({id:q.id,message:title+' ist keiner vorhandenen Hauptaufgabe zugeordnet.'});
     if (!actionable(q)) issues.push({id:q.id,message:title+' braucht eine vollständige Frage und ein Antwortformat.'});
     if (positive(q.points)) points += q.points;
     else {
       known = false;
-      issues.push({id:q.id,missingPoints:true,message:title+' braucht eine positive Punktzahl in halben Schritten.'});
+      issues.push({id:q.id,missingPoints:true,format:'points',message:title+' braucht eine positive Punktzahl in halben Schritten.'});
     }
   }
   for (const [i,g] of groups.entries()) {
     const rows = questions.filter(q=>q.parentId===g.id);
     const title = 'Aufgabe '+(g.number || i+1);
     if(g.richBlocks?.some(b=>b.kind==='diagram'&&b.shapes?.some(s=>s.label?.trim())))
-      hints.push({id:g.id,message:title+' zeigt Diagrammbeschriftungen. Prüfe, ob sie eine gesuchte Antwort vorwegnehmen.'});
+      hints.push({id:g.id,format:'labels',message:title+' zeigt Diagrammbeschriftungen. Prüfe, ob sie eine gesuchte Antwort vorwegnehmen.'});
     const share=equalShare(g,rows);
-    if(share)issues.push({id:g.id,share,message:title+' hat '+rows.length+' Antworten ohne Punktzahl. Bei gleicher Gewichtung je '+pointText(share)+' Punkte.'});
-    if (!rows.length) issues.push({id:g.id,missing:true,cells:numericCells(g).length,message:title+' hat kein Antwortfeld.'});
+    if(share)issues.push({id:g.id,share,format:'points',message:title+' hat '+rows.length+' Antworten ohne Punktzahl. Bei gleicher Gewichtung je '+pointText(share)+' Punkte.'});
+    if (!rows.length) issues.push({id:g.id,missing:true,cells:numericCells(g).length,format:g.richBlocks?.some(b=>b.kind==='table')?'table':'answer',message:title+' hat kein Antwortfeld.'});
     else if (rows.some(actionable)) filled++;
     if (!g.text?.trim()) issues.push({id:g.id,message:title+' braucht eine Hauptanweisung.'});
     if (g.displayedPoints != null) {
       const sum = rows.reduce((a,q)=>a+q.points,0);
-      if (!positive(g.displayedPoints)) issues.push({id:g.id,message:title+' hat ungültige Gruppenpunkte.'});
+      if (!positive(g.displayedPoints)) issues.push({id:g.id,format:'points',message:title+' hat ungültige Gruppenpunkte.'});
       else if (rows.length && rows.every(q=>positive(q.points)) && sum !== g.displayedPoints)
-        issues.push({id:g.id,message:title+' hat '+pointText(sum)+' statt '+pointText(g.displayedPoints)+' Punkte.'});
+        issues.push({id:g.id,format:'points',message:title+' hat '+pointText(sum)+' statt '+pointText(g.displayedPoints)+' Punkte.'});
     }
     if (rows.some(q=>q.type==='text') && [g,...rows].some(r=>r.richBlocks?.some(b=>b.kind==='table')))
-      hints.push({id:g.id,message:title+' enthält eine Tabelle. Prüfe, ob die freie Antwort für alle Einträge reicht.'});
+      hints.push({id:g.id,format:'table',message:title+' enthält eine Tabelle. Prüfe, ob die freie Antwort für alle Einträge reicht.'});
   }
-  if (layout?.points && known && layout.points !== points) issues.push({message:'Die Vorlage hat '+pointText(layout.points)+' Punkte, der Entwurf '+pointText(points)+'.'});
+  if (layout?.points && known && layout.points !== points) issues.push({format:'points',message:'Die Vorlage hat '+pointText(layout.points)+' Punkte, der Entwurf '+pointText(points)+'.'});
   const assigned=new Set(issues.filter(row=>row.share).map(row=>row.id));
   const pendingIds=new Set(questions.filter(q=>assigned.has(q.parentId)).map(q=>q.id));
   const visible=issues.filter(row=> !(pendingIds.has(row.id)&&row.missingPoints));
@@ -333,6 +333,87 @@ export function createCheck({dialog,active,openDraft,refresh,done}) {
   }};
 }
 
+// Fixed texts only. Never copy a problem title, answer, number, ID or message.
+const modelIdeas = [
+  {format:'table',title:'Tabelle ausfüllen',
+   tip:'Vergleiche jede leere Zelle mit den Eingaben. Ergänze eindeutige Zahlenfelder. Fehlt diese Option, prüfe zuerst die Spalten und die Teilpunkte. Für gemischte Inhalte kannst du eine freie Antwort mit Zeile und Spalte vorsehen.',
+   wish:'Erstelle ein Tabellenmodell mit festen Vorgaben und leeren Eingabezellen. Jede Eingabe braucht eine Zeilen- und Spaltenbezeichnung. Prüfe jede Zelle einzeln und zeige der Klasse keine Lösungen.'},
+  {format:'points',title:'Teilpunkte verteilen',
+   tip:'Addiere die Einzelpunkte. Verteile sie nur bei gleichwertigen Antworten gleich. Sonst trägst du die Gewichte einzeln in halben Schritten ein und vergleichst die Summe mit der Vorlage.',
+   wish:'Entwirf eine Aufgabe mit mehreren Teilantworten und getrennt einstellbaren Gewichten in halben Punkten. Prüfe die Summe der Teilpunkte und zähle die Hauptanweisung nicht doppelt.'},
+  {format:'labels',title:'Diagramm beschriften',
+   tip:'Lass nur vorgegebene Beschriftungen stehen. Markiere gesuchte Stellen neutral und ergänze für jede Stelle eine Antwortmöglichkeit.',
+   wish:'Entwirf ein Diagramm mit neutral markierten Stellen, die Lernende selbst beschriften. Jede Stelle soll auch per Tastatur erreichbar sein. Halte die gesuchten Begriffe in der Schüleransicht verborgen.'},
+  {format:'steps',title:'Rechenweg gliedern',
+   tip:'Entferne vorweggenommene Arbeitsschritte aus dem Aufgabentext. Lass die Klasse Angaben, Fragestellung und Rechenweg selbst formulieren.',
+   wish:'Erstelle ein Modell für eine Sachaufgabe mit getrennten leeren Feldern für Gegebenes, Gesuchtes, Rechenweg und Antwort. Die Lehrkraft beurteilt die Zwischenschritte.'},
+  {format:'answer',title:'Antwortfelder zuordnen',
+   tip:'Ordne jeder Teilfrage ein ausfüllbares Feld zu. Prüfe Aufgabenfolge und Zuordnung am Original.',
+   wish:'Entwirf ein Modell mit einer gemeinsamen Hauptanweisung und eigenen Eingabefeldern für jede Teilfrage. Die Zuordnung soll auf kleinen Bildschirmen und mit Tastatur verständlich bleiben.'}
+];
+export function modelSuggestions({issues,hints}) {
+  const relevant=new Set([...issues,...hints].map(row=>row.format).filter(Boolean));
+  if(!relevant.size && (issues.length || hints.length))relevant.add('answer');
+  if(issues.some(row=>row.missing && row.format==='table' && !row.cells))relevant.add('points');
+  return modelIdeas.filter(item=>relevant.has(item.format)).map(item=>({...item}));
+}
+function modelHelp(node,report) {
+  const ideas=modelSuggestions(report);
+  if(!ideas.length)return;
+  const doc=node.ownerDocument;
+  const help=el(doc,'details','','paperModels');
+  // The form is opt-in. No automatic navigation, clipboard access or API calls.
+  help.dataset.telemetryPrivate='';
+  help.append(el(doc,'summary','Formathilfe und Modellwunsch für Oskar'));
+  for(const idea of ideas)help.append(el(doc,'strong',idea.title),el(doc,'p',idea.tip));
+  const select=el(doc,'select');
+  const label=el(doc,'label','Optionaler Modellwunsch');
+  const empty=el(doc,'option','Format auswählen …');
+  empty.value='';
+  select.append(empty);
+  for(const idea of ideas){
+    const option=el(doc,'option',idea.title);
+    option.value=idea.format;
+    select.append(option);
+  }
+  label.append(select);
+  const preview=el(doc,'textarea');
+  preview.readOnly=true;
+  preview.rows=4;
+  preview.setAttribute('aria-label','Anonymer Modellwunsch');
+  const status=el(doc,'p');
+  status.setAttribute('role','status');
+  const selected=()=>ideas.find(idea=>idea.format===select.value);
+  const copy=button(doc,'Wunsch kopieren',async()=>{
+    const idea=selected();
+    if(!idea)return;
+    try{
+      await doc.defaultView.navigator.clipboard.writeText(idea.wish);
+      if(selected()===idea)status.textContent='Kopiert. Füge den Wunsch in „Was soll Oskar bauen?“ ein.';
+    }catch{
+      if(selected()!==idea)return;
+      preview.value=idea.wish;
+      preview.focus();preview.select();
+      status.textContent='Text markiert. Bitte über das Gerätemenü kopieren.';
+    }
+  });
+  const link=el(doc,'a','Oskars Werkstatt öffnen ↗');
+  link.href='/remy-labor/studio/#bauen';
+  link.target='_blank';link.rel='noopener noreferrer';
+  link.referrerPolicy='no-referrer';
+  const actions=el(doc,'div');
+  actions.append(copy,link);
+  function show(){
+    const idea=selected();
+    status.textContent='';
+    preview.hidden=actions.hidden=!idea;
+    preview.value=idea?.wish||'';
+  }
+  select.addEventListener('change',show);show();
+  help.append(label,el(doc,'p','Du wählst einen anonymen Beispieltext. Es wird nichts an Oskar übertragen. Die Werkstatt öffnet in einem neuen Tab und erfordert Laborzugang. Prüfe dort vor „Ideen zeigen“ die Kosten. Dein Entwurf bleibt unverändert.'),preview,actions,status);
+  node.append(help);
+}
+
 export function paintCoverage(node, report, {jump,add,split,layout}) {
   const doc=node.ownerDocument;
   styles(doc);
@@ -372,4 +453,5 @@ export function paintCoverage(node, report, {jump,add,split,layout}) {
     for(const row of [...issues.slice(1),...hints])addRow(more,row);
     node.append(more);
   }
+  if(add)modelHelp(node,report);
 }

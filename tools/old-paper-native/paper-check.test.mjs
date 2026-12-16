@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {inspectFiles,asManualDraft,checkCoverage,numericCells,equalShare} from './paper-check.mjs';
+import {inspectFiles,asManualDraft,checkCoverage,modelSuggestions,numericCells,equalShare} from './paper-check.mjs';
 
 const file=(name,text)=>new File([text],name);
 const paper=file('Übung.docx','Auftrag'),key=file('Antwort.docx','Quelle');
@@ -117,4 +117,29 @@ test('Local PDF layout limits do not remove the original upload route, corrupt f
   assert.deepEqual(summary.omitted,['Probe','Lösung']);
   assert.equal(summary.layout,null);assert.equal(summary.solutionPages,null);
   await assert.rejects(inspectFiles({...docs,worksheets:async()=>({importWorksheet:()=>{throw Error('Ungültig')}})}),/Ungültig/);
+});
+test('Model help shows relevant ideas once, with no draft data in the text',()=>{
+  const marker='PRIVATE_123';
+  const g=table();g.number=marker;g.id=marker;g.richBlocks[0].columns[1]=marker;
+  const item={...question(1,null,null),text:'Gegeben: '+marker,acceptedAnswers:[marker],
+    richBlocks:[{kind:'diagram',shapes:[{label:marker}]}]};
+  const suggestions=modelSuggestions(checkCoverage([g],[item,{...item,id:'other'}]));
+  assert.deepEqual(suggestions.map(x=>x.format),['table','points','labels','steps']);
+  assert.doesNotMatch(JSON.stringify(suggestions),/PRIVATE_123|other/);
+  assert(suggestions.every(x=>x.wish.length>=5 && x.wish.length<=500));
+  assert.deepEqual(modelSuggestions({issues:[{format:marker,message:marker}],hints:[]}),[]);
+});
+test('Ambiguous cells and non-half weights suggest individual scoring',()=>{
+  const g=table();
+  const formats=()=>modelSuggestions(checkCoverage([g],[])).map(x=>x.format);
+  assert.deepEqual(formats(),['table']);
+  g.displayedPoints=2;
+  assert.deepEqual(formats(),['table','points']);
+  assert.equal(modelSuggestions(checkCoverage([group(1,1)],[1,2,3].map(i=>question(i,'group1',null))))[0].format,'points');
+});
+test('Model help disappears after repair and cannot retain user changes',()=>{
+  const report=checkCoverage([group(1,1)],[]);
+  modelSuggestions(report)[0].wish='private words';
+  assert.doesNotMatch(modelSuggestions(report)[0].wish,/private words/);
+  assert.deepEqual(modelSuggestions(checkCoverage([group(1,1)],[question(1,'group1',1)])),[]);
 });
