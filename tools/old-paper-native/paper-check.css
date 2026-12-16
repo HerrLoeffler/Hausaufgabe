@@ -1,0 +1,39 @@
+.oldTestDigitize .paperLead,
+.oldTestDigitize .paperPackage p,
+.paperScan p { color:#405b72; font:inherit; font-size:.9rem; line-height:1.45; margin:.35rem 0 }
+.oldTestDigitize .oldTestFiles { margin:14px 0 4px; display:grid; gap:10px }
+.oldTestDigitize .oldTestFile { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; padding:12px 14px; gap:5px 12px }
+.oldTestDigitize .oldTestFile>strong,
+.oldTestDigitize .oldTestFile>span { grid-column:1 }
+.oldTestDigitize .oldTestFile input[type=file] { grid-column:2; grid-row:1/3; justify-self:stretch; color:transparent; min-width:0; max-width:100%; padding:0; border:0; background:transparent; cursor:pointer }
+.oldTestDigitize .oldTestFile input[type=file]::file-selector-button { width:100%; margin:0; font-size:.9rem }
+.oldTestDigitize .oldTestFile small { grid-column:1/-1; overflow-wrap:anywhere; margin:0 }
+.oldTestDigitize .paperClear, .paperPackage button { min-height:40px; padding:5px 12px; justify-self:end }
+.oldTestDigitize .paperPackage { border-bottom:1px solid #d6e0e9; margin:4px 0 10px; padding:0 0 4px; min-width:0 }
+.oldTestDigitize .paperPackage summary, .paperCoverage summary { cursor:pointer; padding:11px 0; color:#1e527b; font-weight:650; font-size:.93rem }
+.oldTestDigitize .paperPackage input[type=file] { box-sizing:border-box; width:100%; padding:10px 0; border:0; background:transparent }
+.oldTestDigitize .paperPackage input[type=file]::file-selector-button { color:#173451; background:white; border:1px solid #a9bfd3; padding:.55em .9em; border-radius:8px; min-height:44px; margin-right:12px; cursor:pointer }
+.oldTestDigitize [hidden], .paperScan[hidden] { display:none!important }
+.paperScan { color:#18324b; background:#edf6ff; border:1px solid #c0d8f1; border-radius:14px; padding:14px 16px; max-width:100%; min-width:0; margin:12px 0; overflow-wrap:anywhere; scroll-margin-top:94px; font-size:.95rem; line-height:1.45 }
+.paperScan[data-kind=warn] { background:#fff8e9; border-color:#eed2a1 }
+.paperScan[data-kind=warn]>strong { color:#794109 }
+.paperScan strong { display:block; font-size:1rem }
+.paperCoverage .paperIssue { display:grid; gap:8px 18px; grid-template-columns:minmax(0,1fr) auto; align-items:center; padding:8px 0; border-top:1px solid #16314922 }
+.paperIssue button { font:inherit; font-weight:650; min-height:44px; white-space:normal; line-height:1.25; padding:8px 12px; overflow-wrap:anywhere }
+.paperCoverage { margin:0 0 12px; grid-column:1/-1 }
+.paperScan:focus-visible, .paperScan :focus-visible, .paperPackage :focus-visible { outline:3px solid #1460a7; outline-offset:3px }
+.oldTestDigitize footer { background:#fff; margin-top:10px; padding-top:6px; position:sticky; bottom:0; z-index:1 }
+.oldTestDigitize footer button { flex:1 1 0; overflow-wrap:anywhere }
+@media(max-width:520px) {
+  .oldTestDigitize .oldTestFile, .paperCoverage .paperIssue { grid-template-columns:minmax(0,1fr) }
+  .oldTestDigitize .oldTestFile input[type=file] { grid-column:1; grid-row:auto }
+  .oldTestDigitize footer { flex-direction:column-reverse; gap:6px; padding-top:8px }
+  .oldTestDigitize footer button { flex:0 0 auto; width:100% }
+  .paperCoverage .paperIssue button { width:100% }
+}
+.paperActions { display:grid; gap:7px; grid-template-columns:minmax(0,1fr) }
+.paperActions button { width:100% }
+@media(min-width:521px) {
+  .paperCoverage .paperIssue { grid-template-columns:minmax(0,1fr) minmax(9rem, min(49%, 16rem)) }
+  .paperIssue>span:only-child { grid-column:1/-1 }
+}

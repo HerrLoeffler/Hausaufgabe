@@ -1,0 +1,137 @@
+// Assemble exactly four hosting files from a verified staging snapshot. Does not publish.
+import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
+import {resolve,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+const [appDir,uploadDir,out]=process.argv.slice(2);
+if(!out || [appDir,uploadDir].some(dir=>resolve(dir)===resolve(out))) throw Error('node build.mjs <appDir> <uploadDir> <freshOutputDir>');
+function pinned(dir,file,digest) {
+  const b=readFileSync(join(dir,file));
+  if(createHash('sha256').update(b).digest('hex')!==digest) throw Error(file+' hat sich geändert. Bitte neu abgleichen.');
+  return b.toString('utf8');
+}
+let app=pinned(appDir,'app.js','aed72e2b3a4c07833d89292c39cacf13f2e19a441d4691dc0c36d6839e81ec47');
+let entry=pinned(uploadDir,'old-test-digitization.mjs','7b70cb31679fd788e63712c53ec2addbc84eadedf3ef7940bf034397dc57afda');
+function once(src,a,b) {
+  if(src.split(a).length!==2)throw Error('Anker nicht eindeutig: '+a);
+  return src.replace(a,()=>b);
+}
+entry="import {createCheck} from './paper-check.mjs';\n"+entry;
+entry=once(entry,'requestRebuild=null,openMyTests=', 'requestRebuild=null,openDraft=null,openMyTests=');
+entry=once(entry,' function issue(){',` const preflight=createCheck({dialog,active:live,openDraft,refresh:render,done:()=>close({restoreFocus:false})});
+ function issue(){`);
+entry=once(entry,' status.textContent=busy?',` preflight.paint({busy,start,sourceFile,solutionFile});
+ status.textContent=busy?`);
+entry=once(entry,'function clearFiles(){sourceFile=', 'function clearFiles(){preflight.reset(true);sourceFile=');
+entry=once(entry,"terminalNotice=false;sourceFile=inputs.paper", "terminalNotice=false;preflight.reset();consent.checked=false;sourceFile=inputs.paper");
+entry=once(entry,'render();if(start.disabled)return;', 'render();if(start.disabled||!preflight.beforeSend(sourceFile,solutionFile))return;');
+entry=once(entry,'input={sourceFile,solutionFile,sourceRights:', 'input={sourceFile,solutionFile,paperSummary:preflight.summary(),sourceRights:');
+
+app="import {asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare} from './paper-check.mjs';\n"+app;
+app=once(app,'  const rebuild=(input,context)=>{',`  async function openReviewedPaper(data,current){
+    const actor=digitizationScope();
+    const available=()=>current() && actor?.uid && auth.currentUser?.uid===actor.uid &&
+      digitizationScope()?.epoch===actor.epoch && firebaseConfig.projectId==='gradecrew-staging-2026' &&
+      !isSuspended() && currentViewId()==='createView';
+    if(!available())throw Error('Kontext geändert');
+    await stageBillingAuthoring.route('test.create');
+    if(!available())throw Error('Kontext geändert');
+    const draft=asManualDraft(data,normalizeImportedPayload,validateQuizQuestions);
+    if(!available())throw Error('Kontext geändert');
+    const quizId=randomCode();
+    disposeDigitizedPrivate(digitizedEditorSession);
+    digitizedEditorSession=null;
+    resumeManualDraft({...draft,quizId,ownerId:actor.uid});
+    toast('Im Editor geöffnet. Prüfe deinen Entwurf und wähle dann „Speichern“.');
+  }
+  const rebuild=(input,context)=>{`);
+app=once(app,'accepted:jobId=>{if(sheet)',`accepted:jobId=>{
+      if(input.paperSummary && actor?.uid===state.user?.uid && actor.epoch===authStateGeneration){
+        if(paperChecks.size>=20)paperChecks.delete(paperChecks.keys().next().value);
+        paperChecks.set(jobId,{...actor,...input.paperSummary});
+      }
+      if(sheet)`);
+app=once(app,'    requestRebuild:rebuild,openMyTests:', '    openDraft:openReviewedPaper,requestRebuild:rebuild,openMyTests:');
+app=once(app,'const digitizationSheets=new Map();','const digitizationSheets=new Map(),paperChecks=new Map();');
+app=once(app,'digitizationSheets.clear();','digitizationSheets.clear();paperChecks.clear();');
+app=once(app,'  if (wantsPublished && !await checkQuizAudioPublication(q)) {',`  if(wantsPublished && q.digitization?.version===1 && !q.published){
+    if(toggle)toggle.checked=false;
+    await openEditor(q.id);
+    toast('Prüfe zuerst die Antworten und Punkte im Editor.');
+    return false;
+  }
+  if (wantsPublished && !await checkQuizAudioPublication(q)) {`);
+app=once(app,'    if(current.freeDreisatzV1){await openEditor(code);',`    if(current.digitization?.version===1 && !current.published && !current.ended){
+      await openEditor(code);toast('Prüfe zuerst die Antworten und Punkte im Editor.');return;
+    }
+    if(current.freeDreisatzV1){await openEditor(code);`);
+app=once(app,'function renderDigitizedEditorQuestions(root){',`function paperCoverage(binding){
+  const quiz=state.currentQuiz,row=paperChecks.get(quiz.generationJobId);
+  const layout=row && row.uid===state.user?.uid && row.epoch===authStateGeneration &&
+    row.source===quiz.digitization.sourceRevision ? row.layout : null;
+  const groups=binding?.quizId===quiz.id ? binding.groups : quiz.digitization.groups||[];
+  return {layout,report:checkCoverage(groups,state.questions,layout)};
+}
+function refreshPaperCoverage(){
+  const root=$('questionList'),node=root?.querySelector('[data-paper-coverage]');
+  if(!node || state.currentQuiz?.digitization?.version!==1)return;
+  const binding=digitizedEditorSession,quiz=state.currentQuiz;
+  const {layout,report}=paperCoverage(binding);
+  const editable=()=>binding && binding===digitizedEditorSession && binding.quizId===quiz.id && state.currentQuiz===quiz &&
+    binding.session.isCurrent() && !digitizedLocked() && quiz.ownerId===state.user?.uid;
+  function jump(id){
+    const card=[...root.querySelectorAll('.digitizedQuestion[data-id]')].find(item=>item.dataset.id===id);
+    card?.scrollIntoView({block:'center'});
+    card?.querySelector('[data-digitized-field="text"]')?.focus({preventScroll:true});
+  }
+  function split(id){
+    if(!editable() || digitizedPrivateDirty() || digitizedPrivateBusy())return toast('Bitte zuerst die laufende Bearbeitung abschließen.','error');
+    const group=binding.groups.find(g=>g.id===id);
+    const rows=state.questions.filter(q=>q.parentId===id);
+    const share=group&&equalShare(group,rows);
+    if(!share || !confirm('Laut Original alle '+rows.length+' Antworten dieser Aufgabe mit jeweils '+String(share).replace('.',',')+' Punkten bewerten? Die zugehörigen Lösungen musst du anschließend erneut prüfen.'))return;
+    if(!editable())return;
+    for(const row of rows)row.points=share;
+    renderQuestions();markDirty();
+    toast('Punkte verteilt. Bitte speichere und prüfe die privaten Lösungen erneut.');
+  }
+  function add(id,table){
+    if(!editable() || digitizedPrivateDirty() || digitizedPrivateBusy())return toast('Bitte zuerst die laufende Bearbeitung abschließen.','error');
+    const group=binding.groups.find(g=>g.id===id);
+    if(!group || state.questions.some(q=>q.parentId===id))return;
+    if(state.questions.length>=100)return toast('Der Entwurf hat die Höchstzahl von Aufgaben erreicht.','error');
+    const positions=[...binding.groups,...state.questions].map(row=>row.position);
+    if(positions.some(n=>!Number.isSafeInteger(n)||n<1||n>=Number.MAX_SAFE_INTEGER))return toast('Die Reihenfolge ist unklar.','error');
+    // Keep existing versions and their private reviews. Never reorder other rows.
+    const position=Math.max(...positions)+1;
+    const points=Number.isFinite(group.displayedPoints)&&group.displayedPoints>0&&group.displayedPoints<=100&&
+      Number.isInteger(group.displayedPoints*2)?group.displayedPoints:null;
+    const rows=table?numericCells(group):[{text:'',points}];
+    if(!rows.length || rows.length+state.questions.length>100)return toast('Bitte die Tabelle und Anzahl der Aufgaben prüfen.','error');
+    if(table && !confirm('Alle '+rows.length+' leeren Zellen als einzelne Zahlenfragen mit je '+String(rows[0].points).replace('.',',')+' Punkten am Ende ergänzen? Die Tabelle bleibt erhalten. Du musst anschließend jede Lösung prüfen.'))return;
+    if(!editable())return;
+    const additions=rows.map((row,i)=>({id:'local-'+crypto.randomUUID(),_digitizedNew:true,revision:0,type:table?'number':'text',
+      text:row.text,points:row.points,position:position+i,parentId:id,options:[],richBlocks:[],digitizationVersion:1}));
+    state.questions.push(...additions);renderQuestions();markDirty();jump(additions[0].id);
+    toast(table?'Zahlenfragen ergänzt. Prüfe die Reihenfolge und speichere vor der Lösungsprüfung.':'Antwort am Ende ergänzt. Formuliere die Frage, prüfe die Punkte und speichere vor der Lösungsprüfung.');
+  }
+  paintCoverage(node,report,{jump,add:editable()?add:null,split:editable()?split:null,layout});
+}
+function renderDigitizedEditorQuestions(root){`);
+app=once(app,'  if(binding&&!locked)offerGroupQuestions(root,binding);',`  const audit=document.createElement('section');audit.dataset.paperCoverage='';root.append(audit);
+  if(binding&&!locked)offerGroupQuestions(root,binding);`);
+app=once(app,'function updateSummary() {','function updateSummary() {\n  if(state.currentQuiz?.digitization?.version===1)refreshPaperCoverage();');
+app=once(app,'  if(quiz.published){showPublish(quiz.id);return true;}',`  if(quiz.published){showPublish(quiz.id);return true;}
+  if(paperCoverage(binding).report.issues.length){
+    const audit=$('questionList').querySelector('[data-paper-coverage]');
+    audit?.focus();audit?.scrollIntoView({block:'center'});
+    throw Error('Bitte kläre die offenen Antworten und Punkte vor der Freigabe.');
+  }
+  const advisories=paperCoverage(binding).report.hints;
+  if(advisories.length && !confirm('Es gibt '+advisories.length+' Hinweise zu den Aufgaben. Sind Beschriftungen und Angaben für die Klasse vorgesehen und alle Antworten möglich? Abbrechen, um die Hinweise zu prüfen.'))return false;`);
+app=once(app,'  const expected=binding.session.draftRevision,snapshot=body(),sourceSha256=quiz.digitization.sourceRevision;',`  if(paperCoverage(binding).report.issues.length || state.isDirty)throw Error('Der Entwurf wurde geändert. Prüfe die Antworten und Punkte erneut.');
+  const expected=binding.session.draftRevision,snapshot=body(),sourceSha256=quiz.digitization.sourceRevision;`);
+mkdirSync(out);
+writeFileSync(join(out,'app.js'),app);
+writeFileSync(join(out,'old-test-digitization.mjs'),entry);
+for(const name of ['paper-check.mjs','paper-check.css']) copyFileSync(fileURLToPath(new URL(name,import.meta.url)),join(out,name));
