@@ -6106,6 +6106,19 @@
       },
       "testflight_availability": "unconfirmed; question pending with Martin",
       "physical_logo_acceptance": "open"
+    },
+    {
+      "id": "essay-live-camera-20261214",
+      "task_id": "GC-PEDAGOGY-KB-01",
+      "branch": "feat/essay-live-camera-20261214",
+      "stage": "ci_green",
+      "pull_request": 470,
+      "source_commit": "fbc2e86c4a78b6ca9ef38b98ae8898b4a5fe8632",
+      "handoff": "staging/essay-camera/HANDOFF.md",
+      "scope": "Scan 12, three Hosting assets. 275 local tests passed. No device approval.",
+      "ci": "49735673257 and 49735673266 success",
+      "staging": "Scan 11 remains active 6b538bd7e3ec8f25. Scan 12 candidate f5bef956054e7024 CREATED, 3 EXPECTED on 2026-12-16T06:36:02Z. Upload blocked pending explicit approval. No release.",
+      "production": "not_requested"
     }
   ],
   "deployments": [
