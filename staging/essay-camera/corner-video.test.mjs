@@ -186,3 +186,74 @@ test('sparse crop after weak initial contrast uses independent letters and can r
   t.diagnostic('accepted before/after sharper overview '+found+'/7 and '+recovered+'/7');
   assert.ok(found>=6&&recovered===7);
 });
+
+test('1.65x approach in a moving shadow keeps three or four visible sides and rejects identical shading on another page',t=>{
+  let good=0,bad=0,worst=0;
+  for(const z0 of [.67,.71])for(const blur of [0,2]){
+    const ref=render({z:z0,x:192-W*z0/8,y:256-D*z0/8,angle:-.01,blur});
+    const z=z0*1.65,aim=[.09,.72];
+    for(const shadow of [.49,.58]){
+      const locate=tracker(ref.im,ref.edges.H);
+      for(const dx of [0,-5,4,0]){
+        const opts={z,shadow,x:17+dx,y:492-D*z/4,angle:.024+.0005*dx};
+        const v=render(opts);
+        assert.equal(v.edges.lines.filter(Boolean).length,z0===.67?4:3);
+        const H=locate(v.im,v.edges,false,aim);
+        if(H){good++;worst=Math.max(worst,maxError(v,H));}
+        if(dx===4){
+          const wrong=render({...opts,other:true});
+          if(locate(wrong.im,wrong.edges,false,aim))bad++;
+        }
+      }
+    }
+  }
+  t.diagnostic(good+'/32 recognised, '+bad+'/8 other pages accepted, maximum error '+worst.toFixed(2)+' px at 384 × 512');
+  assert.equal(bad,0);
+  assert.equal(good,32);
+  assert.ok(worst<4);
+});
+
+test('with no corners the circle can guide search but cannot confirm the picture',t=>{
+  const ref=render({x:34,y:32,angle:-.01,blur:2});
+  const aim=[.067,.56],z=2.3;
+  const locate=tracker(ref.im,ref.edges.H);
+  let good=0,worst=0;
+  for(const dx of [0,-5,4,0]){
+    const angle=.024+.0005*dx,ax=aim[0]*z*W/4,ay=aim[1]*z*D/4;
+    const opts={z,x:192+dx-ax*Math.cos(angle)+ay*Math.sin(angle),y:256-ax*Math.sin(angle)-ay*Math.cos(angle),angle};
+    const near=render(opts);
+    assert.ok(!near.edges.quad.some(Boolean));
+    const H=locate(near.im,near.edges,false,aim);
+    if(H){good++;worst=Math.max(worst,maxError(near,H));}
+    if(dx===4){
+      const wrong=render({...opts,other:true});
+      assert.equal(locate(wrong.im,wrong.edges,false,aim),undefined);
+    }
+  }
+  t.diagnostic(good+'/4 recognised, maximum error '+worst.toFixed(2)+' px at 384 × 512');
+  assert.equal(good,4);
+  assert.ok(worst<3);
+  assert.ok(locate(ref.im,ref.edges,false,aim));
+});
+
+test('ink at the image rim cannot misdirect the zoom search away from the circle',t=>{
+  for(const z of [1.85,2.55]){
+    const ref=render({x:34,y:32,angle:-.01,blur:2});
+    const aim=[.067,.56],locate=tracker(ref.im,ref.edges.H);
+    let good=0,worst=0;
+    for(const dx of [0,-5,4,0]){
+      const angle=.024+.0005*dx,ax=aim[0]*z*W/4,ay=aim[1]*z*D/4;
+      const opts={z,x:192+dx-ax*Math.cos(angle)+ay*Math.sin(angle),y:256-ax*Math.sin(angle)-ay*Math.cos(angle),angle};
+      const near=render(opts);
+      assert.ok(near.H[5]<-100);
+      if(z>2)assert.ok(near.edges.quad[0]);
+      const H=locate(near.im,near.edges,false,aim);
+      if(H){good++;worst=Math.max(worst,maxError(near,H));}
+      const wrong=render({...opts,other:true});
+      assert.equal(locate(wrong.im,wrong.edges,false,aim),undefined);
+    }
+    t.diagnostic(z+'×, '+good+'/4 recognised, maximum error '+worst.toFixed(2)+' px at 384 × 512');
+    assert.equal(good,4);
+    assert.ok(worst<3);
+  }
+});

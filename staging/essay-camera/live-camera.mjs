@@ -87,9 +87,9 @@ function element(tag,text){
 }
 
 import {gray,quality} from './page-mosaic.mjs';
-import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261215-11';
+import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261216-12';
 
-const VERSION='Scan 11';
+const VERSION='Scan 12';
 // Collect numeric counters only. Never copy DOM text, device labels,
 // exception strings, timestamps, identifiers, coordinates or image data.
 const reasons=new Map([
@@ -102,6 +102,7 @@ const reasons=new Map([
 function scanMetrics(){
   let running,elapsed=0,previousId,previousTime,frames=0,frameMs=0;
   let maxCost=0,totalCost=0,checks=0,slow=0,errors=0,pauses=0,lost=0;
+  const targetChecks=new Map();
   let lastGain=0,longest=0,lastReason,reason='tracking',lastFix=0;
   const ms=()=>elapsed+(running==null?0:performance.now()-running);
   const integer=n=>Number.isSafeInteger(n)&&n>=0?n:0;
@@ -119,12 +120,14 @@ function scanMetrics(){
     pause(){elapsed=ms();running=undefined;previousId=undefined;},
     stalled(){pauses++;reason='paused';},
     error(){errors++;},
-    sample(cost,page,pose,gain,native){
+    sample(cost,page,pose,gain,native,sampled){
       totalCost+=cost;maxCost=Math.max(maxCost,cost);checks++;
       if(native)slow++;
       if(!pose)lost++;
       reason=!pose?'tracking':page.moving?'motion':page.complete?'ok':
         page.targetReason==='ok'?'steady':page.targetReason;
+      if(sampled&&page?.target&&!page.moving)
+        targetChecks.set(reason,(targetChecks.get(reason)||0)+1);
       if(reason!=='ok'&&reason!=='steady')lastReason=reason;
       const fixed=integer(page?.audit?.targetFixed);
       if(gain||fixed>lastFix){
@@ -145,6 +148,7 @@ function scanMetrics(){
         'Im Ergebnis '+integer(page?.sources)+' · Ziel verbessert '+integer(audit.targetFixed)+' · Ergebnis geprüft '+integer(audit.outputChecks),
         'Fläche '+(100*integer(page?.progress)/N).toFixed(1)+' % · Schrift offen '+integer(page?.pendingText)+' · '+(page?.complete?'fertig':'in Prüfung'),
         'Zurückgestellte Bereiche wegen Schärfe '+integer(audit.rejectedFocus)+' · Übergang '+integer(audit.rejectedJoin)+' · bewegte Bilder '+integer(audit.rejectedMotion),
+        'Prüfungen am Kreis '+([...targetChecks].map(([key,n])=>label(key)+' '+n).join(' · ')||'–'),
         'Aktuell '+label(reason)+' · zuletzt '+(lastReason?label(lastReason):'–'),
         'Letzter Fortschritt '+(lastGain?'vor '+seconds(elapsedMs-lastGain):'ausstehend')+' · längste Wartezeit '+seconds(Math.max(longest,page?.complete?0:elapsedMs-lastGain)),
         'Analyse Ø '+Math.round(totalCost/Math.max(1,checks))+' ms · max. '+Math.round(maxCost)+' ms · Direktbild '+slow,
@@ -332,6 +336,51 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     });
     copy.style.marginTop='8px';
     info.append(summary,live,resolution,copy,copyState,fallback);
+    // Rotation is useful for guidance during an optical dropout. It does
+    // not tell us which line or page is in view. No coordinates, motion
+    // samples or permissions enter the page, diagnostics or persistence.
+    const motion=window.DeviceMotionEvent;
+    let enabled=false,listening=false,turnUntil=0;
+    const motionInfo=element('div');
+    function turn(event){
+      const r=event.rotationRate;
+      if(!listening||!r||![r.alpha,r.beta,r.gamma].every(Number.isFinite))return;
+      if(Math.hypot(r.alpha,r.beta,r.gamma)>28)turnUntil=performance.now()+320;
+    }
+    function motionActive(on){
+      turnUntil=0;
+      if(listening===on)return;
+      if(on)window.addEventListener('devicemotion',turn);
+      else window.removeEventListener('devicemotion',turn);
+      listening=on;
+    }
+    function motionLabel(){
+      toggleMotion.textContent=enabled?'Bewegungshilfe ausschalten':'Bewegungshilfe einschalten';
+      motionInfo.textContent=enabled?'Drehungen helfen beim Stillhalten. Nur auf diesem Gerät.':
+        'Freiwillig. Drehungen werden nur hier für Hinweise genutzt.';
+    }
+    const toggleMotion=control('',async()=>{
+      const generation=serial;
+      toggleMotion.disabled=true;
+      try{
+        const permit=!enabled&&(typeof motion.requestPermission!=='function'||
+          await motion.requestPermission()==='granted');
+        if(generation!==serial)return;
+        const denied=!enabled&&!permit;
+        enabled=permit;motionActive(enabled);motionLabel();
+        if(denied)motionInfo.textContent='Kein Zugriff. Die Kamera scannt weiter.';
+      }catch{
+        if(generation!==serial)return;
+        enabled=false;motionActive(false);motionLabel();
+        motionInfo.textContent='Drehungen nicht verfügbar. Die Kamera scannt weiter.';
+      }finally{if(generation===serial)toggleMotion.disabled=false;}
+    });
+    const motionOptions=element('div');
+    if(motion&&window.isSecureContext!==false){
+      motionOptions.style.marginTop='12px';
+      motionOptions.append(toggleMotion,motionInfo);info.append(motionOptions);
+      motionLabel();
+    }
     top.append(title,count);dialog.append(top,frame,bar,legend,guide,actions,note,info);
     const ctx=probe.getContext('2d',{willReadFrequently:true});
     let stream,timer,done=false,anchor,track,watch,serial=0,mosaic;
@@ -361,6 +410,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       try{if(id!=null)video.cancelVideoFrameCallback?.(id);}catch{}
     }
     function stop(preserve=false){
+      motionActive(false);motionOptions.hidden=true;
       metrics.pause();
       serial++;scheduleGeneration++;dropDetails();shot.width=0;shot.style.visibility='hidden';clearTimeout(timer);clearTimeout(watch);
       cancelFrame(callback);
@@ -489,6 +539,9 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         let playError;
         try{await video.play();}catch(error){playError=error;}
         if(token!==serial)return;
+        motionOptions.hidden=false;toggleMotion.disabled=false;
+        if(enabled)motionActive(true);
+        let lastLocated=-Infinity,lastMessage='',lostAt;
         let lastClock=NaN,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0,analysisErrors=0;
         let previousProbe,stallSince=0,changesAt=0,changed='',waiting=false,hintAt=0;
         let previousId,previousTime,fullCost=0,overruns=0,native=false,draining=false;
@@ -593,7 +646,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               clearTimeout(watch);waiting=false;
               examined++;metrics.frame(now,frameId);
               const edges=borders(im);
-              let pose,fast=false,gain=false,sampled=false;
+              let pose,fast=false,gain=false,sampled=false,briefGap=false,turning=false;
               let text='Zeig alle vier Ecken des Blatts.';
               if(!anchor&&!edges.H){
                 warn(edges.candidate?'◐ Kurz stillhalten':'');
@@ -676,7 +729,13 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 // a cropped page we may have writing without a proven pose.
                 // Never project the last circle onto an unregistered image.
                 const searching=!H&&mosaic.progress&&mosaic.target;
-                warn(!H?(searching?'◐ Stelle gesucht':'◐ Blatt gesucht'):hold?'◐ Kurz stillhalten':checking?'◐ Ich prüfe …':'');
+                // Keep the text through a one-frame dropout. A cached pose
+                // is never drawn or used for fusion, even during this grace.
+                if(H){lastLocated=now;lostAt=undefined;}
+                else lostAt??=now;
+                turning=!!searching&&now<turnUntil;
+                briefGap=!!searching&&!turning&&now-lastLocated<=420&&now-lostAt<300;
+                if(!briefGap)warn(turning?'◐ Kurz stillhalten':!H?(searching?'◐ Stelle gesucht':'◐ Blatt gesucht'):hold?'◐ Kurz stillhalten':checking?'◐ Ich prüfe …':'');
                 paint(pixels,mini,mosaic.mask,native?null:H,edges,!native,mosaic.uncertain,!!hold);
                 tiny.putImageData(mini,0,0);map.hidden=!mosaic.progress&&!checking;
                 if(mosaic.progress&&mosaic.target)showTarget(tiny,[NX,0,0,0,NY,0,0,0,1],mosaic.target,NX,NY,true);
@@ -704,7 +763,8 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                     edges.quad.some(p=>p&&p[0]>=0&&p[1]>=0&&p[0]<width&&p[1]<height)&&misses<25?
                     'Ecke gefunden. Zeig mehr Schrift.':
                     misses<5?'Langsam. Ich suche das Blatt.':'Zeig wieder das ganze Blatt.';
-                  note.textContent=searching?'Der Kreis bleibt auf der kleinen Karte.':
+                  if(turning)text='Dreh das Handy langsamer. Halte es kurz ruhig.';
+                  if(!briefGap)note.textContent=searching?'Der Kreis bleibt auf der kleinen Karte.':
                     mosaic.progress?'Dein Scan bleibt erhalten.':'Ich suche dein Blatt.';
                 }else{
                   misses=0;
@@ -717,6 +777,8 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                     const [x,y]=point(H,...mosaic.target);
                     if(Math.abs(x/width-.5)>.27||Math.abs(y/height-.5)>.28)
                       text='Schieb den Kreis langsam zur Mitte.';
+                    else if(mosaic.targetDensity>=1.12)
+                      text='Bleib kurz so. Ich prüfe die Zeile.';
                   }
                   if(native&&mosaic.target&&!hold&&!mosaic.complete&&text.includes('Kreis'))
                     text='Zeig mir '+place(mosaic.target)+' mit etwas Schrift.';
@@ -749,19 +811,22 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               }
               analysisErrors=0;delete live.dataset.scanError;
               lastPaint=performance.now();
-              metrics.sample(lastPaint-now,mosaic,pose,gain,native);
+              metrics.sample(lastPaint-now,mosaic,pose,gain,native,sampled);
               if(now-lastStats>=220||live.textContent.startsWith('Warte')){
                 live.textContent='LIVE · '+examined+' geprüft · '+(mosaic?.registered||0)+' zugeordnet · '+(mosaic?.audit?.targetFixed||0)+' Ziele verbessert · '+(mosaic?.frames||0)+' in voller Auflösung';
                 lastStats=now;
               }
-              // A new tracking state must supersede the previous cue in
-              // this exposure, even during the normal text debounce period.
-              const cue=!anchor?'start':!pose?'search':!warning.hidden?'hold':
-                mosaic.complete?'done':mosaic.confirming?'confirm':'guide';
-              if(hint.textContent!==text&&(cue!==lastCue||!hintAt||now-hintAt>570||(pose&&mosaic?.complete)||fast||!warning.hidden&&!!pose)){
-                hint.textContent=text;hintAt=now;
+              // Report real motion, completion and reacquisition immediately.
+              // Intermittent alignment and confirmation on a stable target
+              // must not alternate the instruction on every exposure.
+              if(!briefGap){
+                const cue=!anchor?'start':turning?'turn':!pose?'search':!warning.hidden?'hold':
+                  mosaic.complete?'done':'guide';
+                if(hint.textContent!==text&&(cue!==lastCue||!hintAt||now-hintAt>800&&lastMessage===text)){
+                  hint.textContent=text;hintAt=now;
+                }
+                lastMessage=text;lastCue=cue;
               }
-              lastCue=cue;
             }
             schedule();
           }catch(error){

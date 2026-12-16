@@ -117,3 +117,37 @@ test('two matching close shots with a missing letter cannot confirm the word',as
   assert.ok(r.checks.every(c=>c[4]&&!c[1]),JSON.stringify(r.checks));
   assert.deepEqual(r.close,r.three,'a bad close shot overwrote the missing word');
 });
+
+// A pose miss between full-resolution calls can reset the same pending
+// word indefinitely on a slow phone. The missed frame supplies no pixels.
+for(const mode of ['full','preview','different word','missing letter','blur','second miss','expired'])
+test('one missed pose during a late close-up, '+mode,async t=>{
+  const view=(blur,z=1,dx=0,bad=false)=>exposure(blur,z,dx,575,16,
+    bad&&mode==='different word'?'Kraft':'blüht','#242424',670,{gapInWord:bad&&mode==='missing letter'});
+  const first=view(1.5),photo=createCanvas(1,1);
+  const page=createPage(photo,first[0],first[1].H);
+  const noPose=gray(createCanvas(384,512).getContext('2d').getImageData(0,0,384,512));
+  for(const x of [0,4,-4])assert.ok(page.merge(...view(1.5,1,x)));
+  const start=page.progress,good=mode==='full'||mode==='preview';
+  assert.ok(start>0&&!page.complete);
+  const gap=mode==='preview'?180:mode==='full'?360:200;
+  for(const [i,x] of [0,4,-4,8].entries()){
+    const at=65000+i*(mode==='expired'?1000:gap*2);
+    const bad=i%2;
+    assert.ok(page.merge(...view(bad&&mode==='blur'?1.5:0,1.5,x,bad),false,false,at));
+    if(i===0||!good)assert.equal(page.progress,start);
+    const progress=page.progress;
+    assert.equal(page.merge(noPose,borders(noPose),null,false,mode==='preview',at+gap),undefined);
+    if(mode==='second miss')assert.equal(page.merge(noPose,borders(noPose),null,false,false,at+gap+40),undefined);
+    assert.equal(page.progress,progress);
+  }
+  page.release();
+  const g=createCanvas(W,H).getContext('2d');
+  g.drawImage(await loadImage(photo.toBuffer('image/jpeg',93)),0,0);
+  const truth=gray(view(0)[2].getContext('2d').getImageData(136,128,W,H)).values;
+  const stats=damage(gray(g.getImageData(0,0,W,H)).values,truth,575,670);
+  t.diagnostic(JSON.stringify({start,end:page.progress,stats}));
+  assert.equal(page.complete,good);
+  if(good)assert.ok(stats.lost+stats.spurious<stats.ink*.10);
+  else assert.ok(page.pendingText&&stats.spurious===0);
+});
