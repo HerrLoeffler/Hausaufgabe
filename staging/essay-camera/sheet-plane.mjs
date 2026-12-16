@@ -1463,14 +1463,15 @@ function shadedPrint(im,[x,y,w,h],q){
 // a single global white point or an absolute darkness threshold.
 function shadowInk(a,b,[x,y,w,h],dx,dy){
   const shift=dy*W+dx;
-  for(let j=y+5;j<y+h-4;j+=3)for(let i=x+5;i<x+w-4;i+=3){
+  for(let j=y;j<y+h;j+=3)for(let i=x;i<x+w;i+=3){
+    if(j<4||j>=D-4||i<4||i>=W-4||j+dy<4||j+dy>=D-4||i+dx<4||i+dx>=W-4)continue;
     const k=j*W+i,p=k+shift;
     let low=255,high=0,light=0,dark=255;
     for(let v=-4;v<=4;v++)for(let r=v*W-4;r<=v*W+4;r++){
       low=Math.min(low,a[k+r]);high=Math.max(high,a[k+r]);
       light=Math.max(light,b[p+r]);dark=Math.min(dark,b[p+r]);
     }
-    if(high-low>30&&high-a[k]>18&&light-dark<14)return false;
+    if(high-low>28&&high-a[k]>15&&light-dark<14)return false;
   }
   return true;
 }
@@ -2137,6 +2138,7 @@ export function createPage(photo,ref,H0){
       const pale=broad||!ruled&&q.features<12&&q.light>=249&&paleTrace(focus.values,b.rect);
       const ink=pale||(!ruled&&!q.flat&&q.features>=12&&hasStroke(focus.values,b.rect));
       let fail,pencil=false,dim=false;
+      if(first&&ink&&q.shaded&&q.light>=105&&q.light<135&&!densePrint(focus,b.rect,q))b.hadShade=true;
       if(warm<samples*.35&&obstructed(raw.data,b.rect))fail='covered';
       else if(((q.light<123||q.shaded)&&!(ink&&densePrint(focus,b.rect,q))&&
           !(dim=ink&&b.ink&&b.retry&&!b.done&&!archived&&shadedPrint(focus,b.rect,q)))||
@@ -2217,6 +2219,15 @@ export function createPage(photo,ref,H0){
         if(!b.done)problems[fail]++;
         if(!archived)b.issue=fail;
         b[run]=0;continue;
+      }
+      // Even after the light improves, preserve the faint shapes of the
+      // initial shadow. A covered letter may straddle two cut lines.
+      if(!b.done&&b.hadShade&&ink&&!first){
+        const off=strokeOffset(base.values,current.values,b)||matchSoftPrint(base.values,current.values,b)||[0,0];
+        const [u,v,l,m]=b.rect;
+        if(!shadowInk(base.values,current.values,[u-8,v-8,l+16,m+16],...off)){
+          b.issue='align';b[run]=0;continue;
+        }
       }
       if(emerging&&archived)continue;
       // Score real detail after warping. A close shot may win even on
@@ -2324,7 +2335,8 @@ export function createPage(photo,ref,H0){
       // A sharp half can pin a different displacement on its neighbour.
       // Let the next exposure try both together once, then allow either
       // side to progress independently. No extra vote is manufactured.
-      if(shadowed&&!b.done&&ink&&b.retry&&!b.waitedForJoin&&blocks.some(n=>n.y===y&&n.x===x+w&&n.ink&&!n.done&&n.retry&&
+      if((b.hadShade||shadowed&&b.retry)&&!b.done&&ink&&!b.waitedForJoin&&
+          blocks.some(n=>n.y===y&&n.x===x+w&&n.ink&&!n.done&&n.retry&&
           !candidates.some(c=>c.b===n&&c.repeat))){
         b.waitedForJoin=true;b.issue='steady';continue;
       }

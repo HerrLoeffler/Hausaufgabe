@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {N,borders,createPage} from './sheet-plane.mjs';
 const W=1260,H=1788
 const lines=['Blumen und Bäume am Wegesrand','Die ersten Bienen kommen an und suchen Futter.','Die Blüten der Apfelbäume sind beinahe weiß.','Hinter der Brücke liegt der Garten der Schule.','Kleine Kartoffeln wachsen unter der Erde.','Auf dem Weg zur Schule hören wir Vögel singen.','Wir pflanzen die ersten bunten Blumen im Beet.']
-function make(z,blur,dx,k,aim,dim,mode){
+function make(z,blur,dx,k,aim,dim,mode,lift){
  const shot=createCanvas(1536,2048); let g=shot.getContext('2d')
  g.fillStyle='#35312c';g.fillRect(0,0,1536,2048);
  const shiftX=768+dx,shiftY=1024+Math.floor(dx*.35);
@@ -47,15 +47,19 @@ function make(z,blur,dx,k,aim,dim,mode){
  }
  if(!blur&&mode==='reference')return sheet;
  const shadow=g.createRadialGradient(612+dx*4,772,79,623+dx*3,770,380)
- shadow.addColorStop(0,'rgba(40,34,32,'+(blur?0.25:dim)+')');shadow.addColorStop(1,'rgba(40,34,32,0)');g.fillStyle=shadow;g.fillRect(0,0,W,H)
+ shadow.addColorStop(0,'rgba(40,34,32,'+(lift?(blur?dim:.23):(blur?0.25:dim))+')');shadow.addColorStop(1,'rgba(40,34,32,0)');g.fillStyle=shadow;g.fillRect(0,0,W,H)
  g=dest;g.drawImage(sheet,0,0,W,H)
  const p=createCanvas(384,512).getContext('2d');p.drawImage(shot,0,0,384,512)
  const im=gray(p.getImageData(0,0,384,512)),edge=borders(im)
  return [im,edge,shot];
 }
 
-for(const [k,dim,mode] of [[2,.35],[0,.35],[2,.45],[1,.35],[5,.45],[0,.45,'paper'],[0,.45,'covered'],[0,.45,'blur'],[0,.71,'dark'],[0,.45,'letter']])
-test('table in phone shadow '+dim+' '+k+' '+(mode||'sharp'),async t=>{
+// When a shadow lifts, the first clear view may hide a whole word
+// or a single letter precisely across the horizontal and vertical cuts.
+for(const [k,dim,mode,lift] of [
+  [0,.45,null,true],[0,.45,'paper',true],[0,.45,'letter',true],
+  [2,.35],[0,.35],[2,.45],[1,.35],[5,.45],[0,.45,'paper'],[0,.45,'covered'],[0,.45,'blur'],[0,.71,'dark'],[0,.45,'letter']])
+test('table in phone shadow '+dim+' '+k+' '+(mode||'sharp')+(lift?' with improving light':''),async t=>{
   const out=createCanvas(1,1);
   let page,initial,at=0;
   const sequence=[[1,true,0],[1,true,4],[1,true,-4]];
@@ -64,7 +68,7 @@ test('table in phone shadow '+dim+' '+k+' '+(mode||'sharp'),async t=>{
     for(const dx of [0,4,-4,8])sequence.push([1,false,dx]);
   }
   for(const [j,[z,blur,dx]] of sequence.entries()){
-    const frame=make(z,blur,dx,k,page?.target||[.5,.5],dim,mode);
+    const frame=make(z,blur,dx,k,page?.target||[.5,.5],dim,mode,lift);
     page??=createPage(out,frame[0],frame[1].H);
     page.merge(...frame,false,false,at+=(j===3||j===9)?600:j===13?65000:200);
     if(j===2)initial=page.progress;
