@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {gray,quality} from './build-green/scan/page-mosaic.mjs';
 import {mountScan} from './build-green/scan/scan-ui.mjs';
-import {guideScan,showEdges} from './build-green/scan/essay-camera.mjs?v=20261217-14';
+import {guideScan,showEdges} from './build-green/scan/essay-camera.mjs?v=20261217-15';
 
 test('a cropped sheet does not trigger contradictory distance advice at 99%',()=>{
  const m={progress:15540,target:[.93,.77],reason:'focus',targetReason:'paper'};
@@ -170,14 +170,14 @@ for(const mode of ['pilot','delayed','cancel','deny','manual','wrong','error']){
   assert.deepEqual(calls.filter(c=>c!=='list'),['add','recognize','confirm']);
  });
 }
-test('Scan 14 diagnostics use only counters on request, stay available in review and clear on restart',async t=>{
+test('Scan 15 diagnostics use only counters on request, stay available in review and clear on restart',async t=>{
  const f=setup('split');t.after(f.close);
  const reports=[];
  Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>reports.push(text)}});
  await f.click('Aufsatz live scannen');
  await wait(()=>f.btn('Ansehen'));
  const dialog=document.querySelector('dialog'),info=dialog.querySelector('details');
- assert.match(dialog.querySelector('strong').textContent,/Scan 14/);
+ assert.match(dialog.querySelector('strong').textContent,/Scan 15/);
  assert.match(dialog.textContent,/○ Fehlt.*◐ Prüfen.*✓ Gesichert/);
  info.open=true;
  const secret='FAKE-SIGNATURE-42';
@@ -186,7 +186,7 @@ test('Scan 14 diagnostics use only counters on request, stay available in review
  assert.equal(reports.length,0);
  await f.click('Diagnose kopieren');
  await wait(()=>info.textContent.includes('Kopiert.'));
- assert.match(reports[0],/Scan 14/);
+ assert.match(reports[0],/Scan 15/);
  assert.match(reports[0],/Kamera 1536 × 2048 px/);
  assert.match(reports[0],/Ziel verbessert \d+ · Ergebnis geprüft \d+/);
  assert.match(reports[0],/Schrift offen [1-9]\d* · in Prüfung/);
@@ -240,9 +240,9 @@ for(const load of [62,145])test('slow full frames retain map and recover tint '+
  const before=document.querySelector('progress').value;
  f.move(144);step(60);
  const warning=document.querySelector('[data-scan-warning]');
- assert.ok(!warning.hidden&&warning.textContent.includes('stillhalten'));
- const yellow=tint();
- assert.ok(yellow.some((v,i)=>i%4===3&&v===126&&Math.abs(yellow[i-2]-222)<=2&&yellow[i-3]>250&&yellow[i-1]<5));
+ assert.ok(warning.hidden);
+ const moving=tint();
+ assert.ok(moving.some((v,i)=>i%4===3&&v===90&&moving[i-2]===224));
  assert.equal(shot.style.visibility,'hidden');
  assert.equal(document.querySelector('progress').value,before);
  f.expose('bottom');
@@ -421,7 +421,7 @@ test('late strokes improve incomplete preview after resume without losing the fi
   await f.click('Ich kann alles lesen');
   assert.ok(f.btn('Speichern und lesen lassen'));
   assert.deepEqual(f.calls,['list']);
-  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 14'));
+  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 15'));
   assert.ok(f.btn('Weiter scannen'));
   const count=document.querySelector('progress').value;
   assert.ok(count>0&&count<15645);
@@ -545,7 +545,7 @@ test('synchronise five moving exposures and hide all tint when registration is l
     assert.equal(pix(tint,140,(top-14)/4)[3],0);
   }
   f.move(3000);step(250);assert.equal(shot.style.visibility,'hidden');
-  assert.equal(document.querySelector('dialog span').textContent,'Blatt gesucht');
+  assert.equal(document.querySelector('dialog span').textContent,'100 % gescannt');
   assert.equal(tint.getImageData(0,0,overlay.width,overlay.height).data.some(Boolean),false);
   f.move(0);step(250);assert.equal(shot.style.visibility,'visible');
   assert.ok(pix(tint,140,110)[3]>30);
@@ -613,7 +613,7 @@ test('late pencil word replaces the finish button with a check, then a sharp vie
   await f.click('Abbrechen');await f.ready();
 });
 
-test('yellow is visible on the first observation, during shaking, and after the saved page turns green',async t=>{
+test('shaking advice waits for sustained motion and never overrides completed evidence',async t=>{
   const f=setup('pilot');t.after(f.close);
   let now=1000,receive,index=0;
   t.mock.method(performance,'now',()=>now);
@@ -638,10 +638,11 @@ test('yellow is visible on the first observation, during shaking, and after the 
   assert.equal(coverage(),0);
   assert.equal(warning.hidden,false);assert.match(warning.textContent,/prüfe/);
   assert.equal(map.hidden,false);yellow();
-  for(const y of [80,-80,80,-80,80]){
+  for(const [i,y] of [80,-80,80,-80,80].entries()){
     step(150,y);
     assert.equal(coverage(),0);assert.equal(f.btn('Fertig'),undefined);
-    assert.equal(warning.hidden,false);assert.match(warning.textContent,/stillhalten/);
+    if(i<2)assert.doesNotMatch(warning.textContent,/stillhalten/);
+    else assert.match(warning.textContent,/stillhalten/);
     yellow();
   }
   step(150,80);
@@ -652,14 +653,15 @@ test('yellow is visible on the first observation, during shaking, and after the 
   const stored=pixel(map,34,52);
   assert.ok(stored[1]>stored[0]+120);
   step(150,-80);
-  yellow();
-  assert.ok(!warning.hidden);assert.match(warning.textContent,/stillhalten/);
+  assert.ok(warning.hidden);
+  assert.ok(pixel(overlay,170,152)[1]>200);
   assert.deepEqual(pixel(map,34,52),stored);
   assert.equal(coverage(),15645);
-  assert.match(document.querySelector('dialog [role="status"]').textContent,/gesichert/);
-  step(35,-80);yellow();
+  assert.match(document.querySelector('dialog [role="status"]').textContent,/Fertig/);
+  step(35,-80);assert.ok(warning.hidden);
   step(40,3000);
-  assert.match(warning.textContent,/gesucht/);
+  assert.ok(warning.hidden);
+  assert.equal(document.querySelector('dialog span').textContent,'100 % gescannt');
   assert.equal(pixel(overlay,170,152)[3],0,'no projection without registration');
   step(1200,0);
   assert.ok(warning.hidden);
@@ -671,17 +673,39 @@ test('yellow is visible on the first observation, during shaking, and after the 
   await f.click('Abbrechen');await f.ready();
 });
 
-test('an isolated corner requests more writing and keeps the scan',async t=>{
+test('an isolated corner keeps a completed scan actionable without asking for more writing',async t=>{
   const f=setup('vfc');t.after(f.close);
-  await f.click('Aufsatz live scannen');
-  await wait(()=>document.querySelector('progress')?.value===15645);
+  const {active,step}=controlledFrames(t);
+  await f.click('Aufsatz live scannen');await active();
+  for(let i=0;i<5&&document.querySelector('progress').value<15645;i++)step(200);
+  assert.equal(document.querySelector('progress').value,15645);
   const c=f.bitmap(document.createElement('video')).getContext('2d');
   c.fillStyle='#324656';c.fillRect(0,0,1536,2048);
   c.fillStyle='#f0eee6';c.fillRect(0,0,1328,1100);
-  await wait(()=>document.querySelector('dialog span').textContent==='Blatt gesucht');
-  await wait(()=>document.querySelector('dialog').textContent.includes('Ecke gefunden. Zeig mehr Schrift.'));
+  step(600);step(800);
+  assert.equal(document.querySelector('dialog span').textContent,'100 % gescannt');
+  assert.match(document.querySelector('dialog [role="status"]').textContent,/Fertig/);
+  assert.ok(f.btn('Fertig'));
+  assert.ok(document.querySelector('[data-scan-warning]').hidden);
   assert.equal(document.querySelector('progress').value,15645);
-  f.move(0);await wait(()=>document.querySelector('dialog span').textContent.includes('100 %'));
+  await f.click('Abbrechen');await f.ready();
+});
+
+test('approaching a target on a partial page does not trigger a shake warning',async t=>{
+  const f=setup('split');t.after(f.close);
+  const {active,step}=controlledFrames(t);
+  await f.click('Aufsatz live scannen');await active();
+  for(let i=0;i<5;i++)step(180);
+  const before=document.querySelector('progress').value;
+  assert.ok(before>0&&before<15645);
+  for(const z of [1.12,1.26,1.42,1.58,1.76,1.95]){
+    f.expose('bottom',z);step(160);
+    assert.doesNotMatch(document.querySelector('[data-scan-warning]').textContent,/stillhalten/);
+    assert.ok(document.querySelector('progress').value>=before);
+    assert.equal(document.querySelector('dialog canvas[width="105"]').hidden,false);
+  }
+  f.expose('top');for(let i=0;i<7;i++)step(200);
+  assert.ok(f.btn('Fertig'));
   await f.click('Abbrechen');await f.ready();
 });
 
@@ -839,4 +863,32 @@ test('one and two measured corners outline only visible edges',()=>{
    assert.equal(alpha(100,110),0);
    assert.equal(alpha(20,10),0);
  }
+});
+
+for(const grant of [true,false])test('orientation fallback respects permission, wrap and gaps '+grant,async t=>{
+  const f=setup('split');t.after(f.close);
+  const {active,step}=controlledFrames(t);
+  let prompts=0;
+  window.DeviceMotionEvent=undefined;
+  window.DeviceOrientationEvent={requestPermission:async()=>{prompts++;return grant?'granted':'denied';}};
+  await f.click('Aufsatz live scannen');await active();
+  for(let i=0;i<5;i++)step();
+  const before=document.querySelector('progress').value;
+  assert.equal(prompts,0);
+  await f.click('Bewegungshilfe einschalten');
+  await wait(()=>prompts===1);
+  const rotate=(alpha,beta=0,gamma=0)=>window.dispatchEvent(Object.assign(new window.Event('deviceorientation'),{alpha,beta,gamma}));
+  const cue=()=>document.querySelector('dialog [role=status]').textContent.includes('Dreh');
+  f.move(3000);step(700);
+  rotate(359.8);step(60);rotate(.2);step(80);
+  assert.equal(cue(),false);
+  for(const sample of [[6,0,0],[6,6,0],[6,6,6]]){
+    rotate(...sample);step(80);
+    assert.equal(cue(),grant);
+    assert.equal(document.querySelector('progress').value,before);
+  }
+  step(1200);rotate(55);step(90);
+  assert.equal(cue(),false);
+  await f.click('Abbrechen');await f.ready();
+  assert.deepEqual(f.calls,['list']);
 });

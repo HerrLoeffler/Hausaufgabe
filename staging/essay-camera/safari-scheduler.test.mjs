@@ -80,7 +80,7 @@ for(const blocked of [true,false])test('copy without clipboard access offers a l
   info.querySelector('button').click();
   await wait(()=>!report.hidden);
   assert.ok(report.readOnly);
-  assert.match(report.value,/GradeCrew · Scan 14/);
+  assert.match(report.value,/GradeCrew · Scan 15/);
   assert.doesNotMatch(report.value,/private-error|https|gradecrew-staging/);
   assert.equal(report.selectionEnd,report.value.length);
   assert.equal(stops(),0);

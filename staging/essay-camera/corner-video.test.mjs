@@ -292,3 +292,23 @@ test('one or two returning corners can register the first close-up after a gap',
   t.diagnostic('12 first views, maximum error '+worst.toFixed(2)+' px at 384 × 512');
   assert.ok(worst<2.5);
 });
+
+test('approach with all corners gone refits the original letters and refuses a replacement',t=>{
+  let count=0,total=0,worst=0;
+  for(const speed of [.088,.124,.159])for(const tilt of [0,.025]){
+    const ref=render(),locate=tracker(ref.im,ref.edges.H),aim=[.27,.64];
+    let last;
+    for(let z=1;z<3.25;z+=speed){
+      const opts={z,x:36-(z-1)*W*aim[0]/4,y:28-(z-1)*D*aim[1]/4,angle:(z-1)*tilt};
+      const view=render(opts),H=locate(view.im,view.edges,false,aim);
+      if(view.edges.quad.some(Boolean))continue;
+      total++;last=opts;
+      if(H){count++;worst=Math.max(worst,maxError(view,H));}
+    }
+    const other=render({...last,other:true}),blank={...ref.im,values:new Uint8Array(width*height).fill(222)};
+    assert.equal(locate(other.im,other.edges,false,aim),undefined);
+    assert.equal(locate(blank,borders(blank),false,aim),undefined);
+  }
+  t.diagnostic(count+'/'+total+' close-ups with no corners, max error '+worst.toFixed(2)+' px');
+  assert.ok(total>=100&&count>=total*.97&&worst<3);
+});

@@ -535,7 +535,7 @@ function referenceTracker(ref,H0){
     }
     return n>=64?ab/Math.sqrt(aa*bb):0;
   }
-  let last=H0,lost=0;
+  let last=H0,prior,lost=0;
   return function locate(im,edges,archived,allowRecovery,aim){
     if(im.width!==orig.width||im.height!==orig.height)return;
     const frame=soften(im);
@@ -560,6 +560,11 @@ function referenceTracker(ref,H0){
       // a shaded reference. An equal shadow cannot identify a page.
       (letters.length<10*anchors.length||letters.length<2*fineSamples().length||textDetail(frame,H)>.32);
     function scaledMatch(H){
+      if(!known.length&&!archived&&aim&&prior&&lost<=1&&H[0]>1.6*H0[0]&&H[0]<3.4*H0[0]){
+        const probe=scaled();
+        return similarity(pts,probe,H,6)>.70&&lettering(letters,probe,H)>.64&&
+          lettering(anchors,probe,H)>.68&&textDetail(probe,H)>.58;
+      }
       if(known.length<2||H[0]<H0[0]*1.3||H[0]>H0[0]*2.2)return false;
       const probe=scaled();
       return similarity(pts,probe,H)>.69&&lettering(letters,probe,H)>.52&&
@@ -573,7 +578,7 @@ function referenceTracker(ref,H0){
       // Do not let a shared header vouch for a different visible paragraph.
       (!site||lettering(site.band,frame,H)>.38||
        site.band.filter(([x,y])=>Number.isFinite(across(frame,H,x,y))).length<24);
-    const keep=H=>{if(!archived){last=H;lost=0;}return H;};
+    const keep=H=>{if(!archived){prior=lost>1?null:last;last=H;lost=0;}return H;};
     const known=[];
     let site;
     edges.quad.forEach((p,i)=>{
@@ -614,6 +619,13 @@ function referenceTracker(ref,H0){
         const constrained=consensus(rows,known,edges);
         if(valid(constrained))return constrained;
       }
+      if(target&&!known.length&&prior){
+        const matched=rows.filter(([x,y,u,v])=>dist(point(prediction,x,y),[u,v])<4);
+        if(matched.length>Math.max(9,rows.length*.6)){
+          const fixed=solveAffine(matched);
+          if(valid(fixed)&&lettering(letters,source,fixed)>.65&&textDetail(source,fixed)>.55)return fixed;
+        }
+      }
       const H=consensus(rows,known.length===4?[]:known);
       if(valid(H))return H;
       if(target){
@@ -649,6 +661,20 @@ function referenceTracker(ref,H0){
         return keep(edges.H);
       }
       return;
+    }
+    // Extrapolate the last two accepted poses to seed the next search.
+    // Always refit the original page landmarks and recheck actual lettering.
+    // Never use a prediction as evidence in itself.
+    if(!archived&&aim&&!known.length&&prior&&lost<=1&&Math.abs(last[0]-prior[0])>4){
+      const samples=[[.35,.35],[.65,.35],[.65,.65],[.35,.65]];
+      const pred=solve(samples.map(([x,y])=>{
+        const [u,v]=point(last,x,y),[a,b]=point(prior,x,y);
+        return [x,y,u+(u-a)*(lost+1),v+(v-b)*(lost+1)];
+      }));
+      if(isSane(pred)&&Math.abs(pred[0]-last[0])<last[0]*.30){
+        const H=fit(pred,true);
+        if(H)return keep(H);
+      }
     }
     const next=fit(last);
     if(next)return keep(next);

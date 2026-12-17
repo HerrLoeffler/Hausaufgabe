@@ -87,9 +87,9 @@ function element(tag,text){
 }
 
 import {gray,quality} from './page-mosaic.mjs';
-import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261217-14';
+import {borders,outline,createPage,paint,NX,NY,N,point,inverse} from './sheet-plane.mjs?v=20261217-15';
 
-const VERSION='Scan 14';
+const VERSION='Scan 15';
 // Collect numeric counters only. Never copy DOM text, device labels,
 // exception strings, timestamps, identifiers, coordinates or image data.
 const reasons=new Map([
@@ -213,6 +213,30 @@ function showTarget(ctx,H,target,w,h,small=false){
   ctx.strokeStyle='#733400';ctx.lineWidth=5;ctx.stroke();
   ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.restore();
 }
+// Compare the local scale of two optically verified views. This affects
+// instructions only. Neither motion nor a predicted pose can save pixels.
+export function zoomPass(prev,H,w,h){
+  const inv=inverse(prev);
+  if(!inv)return false;
+  const x=w/2,y=h/2;
+  const sample=(a,b)=>point(H,...point(inv,a,b));
+  const [u,v]=sample(x,y),[r,t]=sample(x+50,y),[l,b]=sample(x,y+50);
+  const sx=(r-u)/50,sy=(b-v)/50,k=(sx+sy)/2;
+  return k>.72&&k<1.42&&Math.abs(k-1)>.012&&Math.abs(sx-sy)<.08&&
+    Math.abs(t-v)<5&&Math.abs(l-u)<5&&Math.hypot(u-x,v-y)<12+Math.abs(k-1)*.43*w;
+}
+
+function viewport(ctx,H,w,h){
+  const inv=H&&inverse(H);
+  if(!inv)return;
+  const points=[[0,0],[w,0],[w,h],[0,h]].map(p=>point(inv,...p));
+  if(!points.flat().every(Number.isFinite))return;
+  ctx.save();ctx.beginPath();
+  points.forEach(([x,y],i)=>i?ctx.lineTo(x*NX,y*NY):ctx.moveTo(x*NX,y*NY));
+  ctx.closePath();ctx.strokeStyle='#10273a';ctx.lineWidth=5;ctx.stroke();
+  ctx.strokeStyle='#fff';ctx.lineWidth=2.5;ctx.stroke();ctx.restore();
+}
+
 export function guideScan(mosaic,H,w,h,fast,stillViews=0){
   if(fast)return 'Halt kurz still. Ich warte auf ein scharfes Bild.';
   if(mosaic.complete)return 'Alles grün. Tippe auf „Fertig“.';
@@ -265,9 +289,9 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     reviewRing.style.cssText='position:absolute;inset:0 auto auto 0;object-fit:contain;display:block;max-width:none;pointer-events:none';
     warning.dataset.scanWarning='';
     warning.hidden=true;
-    warning.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:5;box-shadow:inset 0 0 0 5px #ffdf23;border-radius:12px';
+    warning.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:5;border-radius:12px';
     const badge=element('b');
-    badge.style.cssText='position:absolute;top:8px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:96%;padding:5px 12px;border-radius:16px;background:#ffdf23;color:#182334;font:750 16px/1.3 system-ui;box-shadow:0 1px 5px #0005';
+    badge.style.cssText='position:absolute;top:8px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:96%;padding:5px 12px;border-radius:16px;background:#10273aed;color:white;font:650 14px/1.3 system-ui;box-shadow:0 1px 5px #0005';
     warning.setAttribute('aria-hidden','true');
     warning.append(badge);
     function warn(message=''){
@@ -279,7 +303,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     const tiny=map.getContext('2d'),mini=tiny.createImageData(NX,NY);
     const shot=element('canvas'),source=shot.getContext('2d',{willReadFrequently:true});
     const shown=overlay.getContext('2d');
-    map.style.cssText='flex:none;width:50px;height:71px;background:#10273a;border-radius:4px';
+    map.style.cssText='flex:none;width:50px;height:71px;outline:2px solid #ff8300;background:#10273a;border-radius:4px';
     map.setAttribute('aria-hidden','true');map.hidden=true;
     guide.append(map,hint);
     const top=element('div'),count=element('span'),note=element('small');
@@ -349,19 +373,41 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
     // Rotation is useful for guidance during an optical dropout. It does
     // not tell us which line or page is in view. No coordinates, motion
     // samples or permissions enter the page, diagnostics or persistence.
-    const motion=window.DeviceMotionEvent;
-    let enabled=false,listening=false,turnUntil=0;
+    const rates=window.DeviceMotionEvent;
+    const motion=rates||window.DeviceOrientationEvent;
+    const eventName=rates?'devicemotion':'deviceorientation';
+    let enabled=false,listening=false,turnUntil=0,previousAngle;
     const motionInfo=element('div');
+    // Relative orientation only. Euler components wrap and are not
+    // independent. Compare the Z-X'-Y'' rotation quaternions up to sign.
+    function attitude(a,b,g){
+      const half=Math.PI/360;
+      const A=Math.cos(a*half),B=Math.cos(b*half),G=Math.cos(g*half);
+      const x=Math.sin(b*half),y=Math.sin(g*half),z=Math.sin(a*half);
+      return [A*B*G-z*x*y,A*x*G-z*B*y,A*B*y+z*x*G,z*B*G+A*x*y];
+    }
     function turn(event){
-      const r=event.rotationRate;
-      if(!listening||!r||![r.alpha,r.beta,r.gamma].every(Number.isFinite))return;
-      if(Math.hypot(r.alpha,r.beta,r.gamma)>28)turnUntil=performance.now()+320;
+      if(!listening)return;
+      const r=rates?event.rotationRate:event;
+      if(!r||![r.alpha,r.beta,r.gamma].every(Number.isFinite)){previousAngle=null;return;}
+      const now=performance.now(),axes=[r.alpha,r.beta,r.gamma];
+      const q=rates?axes:attitude(...axes);
+      const prev=previousAngle,dt=now-prev?.time;
+      // Preserve a fast-turn cue, but require coherent motion across
+      // samples for smaller tilts. Do not integrate across a sensor gap.
+      if(rates&&Math.hypot(...axes)>36)turnUntil=now+260;
+      if(!prev||dt<=0||dt>200){previousAngle={q,time:now};return;}
+      if(dt<28)return;
+      const angle=rates?Math.hypot(...q.map((v,i)=>(prev.q[i]+v)*.5))*dt/1000:
+        360/Math.PI*Math.acos(Math.min(1,Math.abs(q.reduce((s,v,i)=>s+prev.q[i]*v,0))));
+      if(angle>=1.5&&angle>dt*.023&&angle<45)turnUntil=now+260;
+      if(angle>=1.5||dt>=90)previousAngle={q,time:now};
     }
     function motionActive(on){
-      turnUntil=0;
+      turnUntil=0;previousAngle=null;
       if(listening===on)return;
-      if(on)window.addEventListener('devicemotion',turn);
-      else window.removeEventListener('devicemotion',turn);
+      if(on)window.addEventListener(eventName,turn);
+      else window.removeEventListener(eventName,turn);
       listening=on;
     }
     function motionLabel(){
@@ -556,7 +602,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         let lastClock=NaN,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0,analysisErrors=0;
         let previousProbe,stallSince=0,changesAt=0,changed='',waiting=false,hintAt=0;
         let previousId,previousTime,fullCost=0,overruns=0,native=false,draining=false;
-        let warnUntil=0,awaitingSample=false,lastCue;
+        let previousPose,shakeSince=0,shakes=0,awaitingSample=false,lastCue;
         let lastAdvance=performance.now(),nextSeries=0,followUps=0;
         let nextPlay=lastAdvance+800,playing=false;
         async function recoverPlayback(now){
@@ -619,7 +665,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               if(!overlay.width||sourceWidth!==w||sourceHeight!==h){
                 if(!resume||sourceWidth!==w||sourceHeight!==h)clear();
                 lastAdvance=now;nextSeries=0;followUps=0;lastSample=-Infinity;
-                fullCost=0;overruns=0;native=false;stillViews=0;sameSpot=null;warnUntil=0;awaitingSample=false;
+                fullCost=0;overruns=0;native=false;stillViews=0;sameSpot=null;previousPose=null;shakes=0;awaitingSample=false;
                 resume=false;canFinish=false;
                 sourceWidth=w;sourceHeight=h;map.hidden=!mosaic;
                 probe.width=overlay.width=width;probe.height=overlay.height=height;
@@ -668,7 +714,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               let pose,fast=false,gain=false,sampled=false,briefGap=false,turning=false;
               let text='Zeig alle vier Ecken des Blatts.';
               if(!anchor&&!edges.H){
-                warn(edges.candidate?'◐ Kurz stillhalten':'');
+                warn();
                 cacheDetails(shot,im,details,now);
                 count.textContent=edges.candidate?'Rand gefunden':'Blatt gesucht';
                 text=edges.candidate?'Halte kurz still, bis die Schrift scharf ist.':
@@ -739,14 +785,17 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                   if(overruns>=3)native=true;
                   if(!overruns)native=false;
                 }
-                // A tracking-only callback cannot clear a blur warning.
-                // Hold the cue across short gaps without delaying analysis
-                // or counting elapsed time as a positive observation.
-                if(H&&fast){warnUntil=now+650;awaitingSample=true;}
+                // Reject motion at capture time. Give advice only for sustained
+                // disruption, independently of the stored per-cell colours.
+                const continuous=H&&previousPose&&now-lastLocated<=420;
+                const zoom=continuous&&zoomPass(previousPose,H,width,height);
+                if(H&&fast)awaitingSample=true;
                 else if(H&&sampled)awaitingSample=false;
+                if(!continuous||zoom||!fast||mosaic.complete)shakes=0;
+                else if(++shakes===1)shakeSince=now;
+                previousPose=H;
                 const checking=!mosaic.progress&&mosaic.uncertain.some(Boolean);
-                if(gain&&!awaitingSample)warnUntil=0;
-                const hold=!!H&&(awaitingSample||now<warnUntil);
+                const hold=shakes>=3&&now-shakeSince>=280;
                 // Keep the map and saved area while the lens moves. On
                 // a cropped page we may have writing without a proven pose.
                 // Never project the last circle onto an unregistered image.
@@ -757,9 +806,11 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 else lostAt??=now;
                 turning=!!searching&&now<turnUntil;
                 briefGap=!!searching&&!turning&&now-lastLocated<=420&&now-lostAt<300;
-                if(!briefGap)warn(turning?'◐ Kurz stillhalten':!H?(searching?'◐ Stelle gesucht':'◐ Blatt gesucht'):hold?'◐ Kurz stillhalten':checking?'◐ Ich prüfe …':'');
-                paint(pixels,mini,mosaic.mask,H,edges,true,mosaic.uncertain,!!hold);
+                if(mosaic.complete)warn();
+                else if(!briefGap)warn(turning?'◐ Kurz stillhalten':!H?(searching?'◐ Stelle gesucht':'◐ Blatt gesucht'):hold?'◐ Kurz stillhalten':checking?'◐ Ich prüfe …':'');
+                paint(pixels,mini,mosaic.mask,H,edges,true,mosaic.uncertain);
                 tiny.putImageData(mini,0,0);map.hidden=!mosaic.progress&&!checking;
+                if(mosaic.progress&&!mosaic.complete)viewport(tiny,H,width,height);
                 if(mosaic.progress&&mosaic.target)showTarget(tiny,[NX,0,0,0,NY,0,0,0,1],mosaic.target,NX,NY,true);
                 // The exact count stays in the diagnostics. Do not show a
                 // full progress bar while the output check has an open veto.
@@ -774,13 +825,13 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                   finishScan.style.background=mosaic.complete?'#65ecd0':'#eef5fc';
                   hintAt=0;
                 }
-                if(!canFinish&&mosaic.frames>=3&&mosaic.progress>0&&!details.length){
+                if(!canFinish&&(mosaic.frames>=3||mosaic.complete)&&mosaic.progress>0&&!details.length){
                   canFinish=true;actions.replaceChildren(finishScan,restart,exit);
                 }
                 // Only real, stationary, centred high-resolution observations
                 // count towards a change of guidance. They never add coverage.
                 const spot=mosaic.target;
-                if(!H||hold||gain||!spot||mosaic.complete||!(mosaic.targetDensity>=1.12)){
+                if(!H||fast||zoom||gain||!spot||mosaic.complete||!(mosaic.targetDensity>=1.12)){
                   stillViews=0;sameSpot=null;
                 }else if(sampled){
                   const [x,y]=point(H,...spot);
@@ -810,7 +861,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                   else if(tiltSpot&&!hold&&now<tiltUntil&&mosaic.targetDensity>=1&&
                       /^(So reicht|Bleib kurz|Geh langsam näher)/.test(text))
                     text='Kipp das Handy ein wenig. Dann halt still.';
-                  if(hold&&mosaic.complete)text='Dein Blatt ist schon gesichert.';
+                  if(fast&&!hold&&!mosaic.complete&&lastCue==='guide')briefGap=true;
                   // Only optical evidence changes the instruction. A
                   // slow join does not imply the lens is too close.
                   if(!hold&&mosaic.target&&mosaic.targetReason==='seam'&&
@@ -833,20 +884,26 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               // always uses this callback's pose, never a previous homography.
               if(pose){
                 shown.putImageData(pixels,0,0);
-                outline(shown,pose,mosaic.complete,!warning.hidden);
+                outline(shown,pose,mosaic.complete);
                 if(mosaic.progress&&mosaic.target)showTarget(shown,pose,mosaic.target,width,height);
                 shot.style.visibility=native?'hidden':'visible';
               }else{
                 showNative();
-                if(edges.H||edges.candidate){
+                if(!anchor&&(edges.H||edges.candidate)){
                   outline(shown,edges.H||edges.candidate);
                   if(!native)shot.style.visibility='visible';
-                }else if(showEdges(shown,edges,width,height)){
+                }else if(!mosaic?.complete&&showEdges(shown,edges,width,height)){
                   if(!native)shot.style.visibility='visible';
                   if(!anchor)text=edges.quad.some(Boolean)?'Ecke gefunden. Zeig das ganze Blatt.':'Rand gefunden. Zeig das ganze Blatt.';
                   else if(!turning&&!briefGap)text=edges.quad.some(Boolean)?
                     'Ecke gefunden. Zeig mehr Schrift.':'Rand gefunden. Zeig die Schrift daneben.';
                 }
+              }
+              if(mosaic?.complete&&canFinish){
+                briefGap=false;turning=false;
+                count.textContent='100 % gescannt';
+                text='Alles grün. Tippe auf „Fertig“.';
+                note.textContent='Dein Blatt ist gesichert.';
               }
               analysisErrors=0;delete live.dataset.scanError;
               lastPaint=performance.now();
