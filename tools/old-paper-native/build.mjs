@@ -28,7 +28,7 @@ entry=once(entry,"terminalNotice=false;sourceFile=inputs.paper", "terminalNotice
 entry=once(entry,'render();if(start.disabled)return;', 'render();if(start.disabled||!preflight.beforeSend(sourceFile,solutionFile))return;');
 entry=once(entry,'input={sourceFile,solutionFile,sourceRights:', 'input={sourceFile,solutionFile,paperSummary:preflight.summary(),sourceRights:');
 
-app="import {mountLayerEditor,attachOriginalPaper,mountOriginalView,originalAltText,isOriginalImage,mountImportRevision,eligiblePaperSource,prepareOwnedPaper,paperNoteText,answerFieldCount,bindPaperKey,answerPrompt,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
+app="import {bindReviewedPaperCriteria,preserveReviewedPaperCriteria,savePaperLayers,loadPaperLayers,forgetPaperLayers,mountLayerEditor,attachOriginalPaper,mountOriginalView,originalAltText,isOriginalImage,mountImportRevision,eligiblePaperSource,prepareOwnedPaper,paperNoteText,answerFieldCount,bindPaperKey,answerPrompt,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
 // Keep the legacy ownership, revision, consent and ordering checks for bulk
 // repair, but make its proposed answer fields match the individual action.
 app=once(app,' const list=candidates();if(!list.length)return;',` const list=candidates();if(!list.length)return;
@@ -113,6 +113,7 @@ app=once(app,'  const rebuild=(input,context)=>{',`  const ownedPaper={
         clean:q=>sanitizeQuestionForSave(q),scale:getQuizScale(quiz),makeId:()=>randomId('q'),
         validate:validateQuizQuestions,fieldCount:answerFieldCount,noteText:paperNoteText});
       await attachOriginalPaper(draft,paperFile,sourceHash,current,signal,answerFieldCount,undefined,undefined,elements);
+      await bindReviewedPaperCriteria(draft.questions);
       check();
       await fresh();
       check();
@@ -130,6 +131,7 @@ app=once(app,'  const rebuild=(input,context)=>{',`  const ownedPaper={
     await stageBillingAuthoring.route('test.create');
     if(!available())throw Error('Kontext geändert');
     const draft=asManualDraft(data,normalizeImportedPayload,validateQuizQuestions);
+    await bindReviewedPaperCriteria(draft.questions);
     if(!available())throw Error('Kontext geändert');
     const quizId=randomCode();
     disposeDigitizedPrivate(digitizedEditorSession);
@@ -310,6 +312,46 @@ app=once(app,'      const inp = document.createElement("input");\n      inp.type
       if(inp.tagName==="INPUT")inp.type="text";
       else inp.setAttribute("aria-label","Antwort");
       inp.name = q.id;`);
+// Only restore teacher-side layers after the live owner and server questions are known.
+app=once(app,'    state.loadedQuestionIds = new Set(state.questions.map((x) => x.id));\n    renderEditorState(q);',`    if(q.digitization?.version!==1 && !q.rightsHold && emmiTeacherHere() &&
+      state.questions.some(row=>row.type==='text'&&row.manualReview&&isOriginalImage(row))){
+      const epoch=authStateGeneration,rows=state.questions;
+      const active=()=>current()&&uid===state.user?.uid&&q.ownerId===uid&&authStateGeneration===epoch&&
+        state.currentQuiz===q&&state.questions===rows&&emmiTeacherHere();
+      const restored=await loadPaperLayers({uid,quizId:code,questions:rows,current:active});
+      if(!active())return;
+      if(restored.status==='unavailable')toast('Lokale Bearbeitungsebenen nicht verfügbar. Das gespeicherte Aufgabenbild bleibt erhalten.');
+    }
+    state.loadedQuestionIds = new Set(state.questions.map((x) => x.id));
+    renderEditorState(q);`);
+app=once(app,'  const saveAccount = state.user?.uid;',`  const saveAccount = state.user?.uid;
+  const paperRows=state.questions;
+  const paperEpoch=typeof emmiTeacherHere==='function'&&emmiTeacherHere()&&
+    paperRows.some(row=>row.type==='text'&&row.manualReview&&isOriginalImage(row))?authStateGeneration:null;`);
+app=once(app,'    if (draftRevision === revisionAtSave) markSaved();',`    let paperSaved=null;
+    if(paperEpoch!==null && draftRevision===revisionAtSave){
+      const samePaper=()=>saveAccount===state.user?.uid&&paperEpoch===authStateGeneration&&emmiTeacherHere()&&
+        state.currentQuiz?.ownerId===saveAccount&&state.currentQuiz.id===code&&state.questions===paperRows;
+      if(!samePaper())return false;
+      paperSaved=await savePaperLayers({uid:saveAccount,quizId:code,questions:paperRows,
+        current:()=>samePaper()&&draftRevision===revisionAtSave});
+      if(!samePaper())return false;
+    }
+    if (draftRevision === revisionAtSave) markSaved();`);
+app=once(app,'    if (showMessage) toast("Test gespeichert.");\n    return true;\n  } catch (err) {\n    console.error(err);\n    if (manualDraftId',`    if(paperSaved?.status==='unavailable')toast('Test auf dem Server gespeichert. Die Bearbeitungsebenen konnten auf diesem Gerät nicht gespeichert werden.','error');
+    else if(showMessage)toast(paperSaved?.status==='saved'?'Test gespeichert. Bearbeitungsebenen auf diesem Gerät gesichert.':'Test gespeichert.');
+    return true;
+  } catch (err) {
+    console.error(err);
+    if (manualDraftId`);
+app=once(app,'    await deleteDoc(doc(db, "quizzes", code));\n    if (admin) await writeAdminAudit("quiz_deleted_permanently",',`    await deleteDoc(doc(db, "quizzes", code));
+    if(q?.ownerId && q.ownerId===state.user?.uid && emmiTeacherHere()){
+      const uid=q.ownerId,epoch=authStateGeneration;
+      await forgetPaperLayers({uid,quizId:code,current:()=>uid===state.user?.uid&&epoch===authStateGeneration&&emmiTeacherHere()});
+    }
+    if (admin) await writeAdminAudit("quiz_deleted_permanently",`);
+app=once(app,'  return keepLoadedCriteria?legacyCriteriaSaveGuard.preserve(authored,q):authored;',`  if(keepLoadedCriteria)preserveReviewedPaperCriteria(authored,q);
+  return keepLoadedCriteria?legacyCriteriaSaveGuard.preserve(authored,q):authored;`);
 mkdirSync(out);
 buildSecure(secureDir,out);
 writeFileSync(join(out,'app.js'),app);
@@ -320,7 +362,7 @@ const parts=[
   localText('answer-fields.mjs'),
   localText('owned-template.mjs'),
   localText('original-crops.mjs'),
-  ...['pdf-elements.mjs','scan-elements.mjs','paper-parts.mjs','paper-flow.mjs','parts-editor.mjs','oskar-auto.mjs','layer-ui.mjs']
+  ...['pdf-elements.mjs','scan-elements.mjs','paper-parts.mjs','paper-flow.mjs','layer-store.mjs','table-recovery.mjs','parts-editor.mjs','oskar-auto.mjs','layer-ui.mjs']
     .map(name=>localText(name).replace(/^import .*$/gm,'')),
   localText('original-view.mjs'),
   localText('import-revision.mjs'),

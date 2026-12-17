@@ -141,3 +141,16 @@ export function currentLayerCard(q){
   const session=layerCards.get(q);
   return session?.stamp===layerStamp(q)?session:null;
 }
+
+// A teacher editing private grading guidance does not move the public image.
+// Keep the stricter in-flight edit guard unchanged.
+export function publicLayerCard(q){
+  const row=layerCards.get(q);
+  if(!row)return null;
+  const previous=JSON.parse(row.stamp);
+  previous[6]=q.acceptedAnswers;
+  return JSON.stringify(previous)===layerStamp(q)?row:null;
+}
+export function reviveLayerCard(q,session){
+  layerCards.set(q,{...session,stamp:layerStamp(q)});
+}

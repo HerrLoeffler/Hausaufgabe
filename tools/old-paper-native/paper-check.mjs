@@ -712,3 +712,71 @@ export async function attachOriginalPaper(draft,paper,source,current,signal,coun
   media.forEach((value,i)=>Object.assign(draft.questions[i],value));
   attachLayerCards(draft.questions,crops,sheet,elements);
 }
+
+// The two reviewed private packages and the original template with the expanded
+// fields. Pin the entire ordered assessment, including the private answer key.
+// A matching layout, number of points, file name or supplied metadata is never
+// sufficient. No reference answer, original document or question ID is bundled.
+const reviewedPaperKeys = new Set([
+  '1001e4301948e839eaa69c0366936302dedc461560ab05199322fbd8b95aa6cc',
+  '304d69efc97be8926a3a090fdc4999eec3ad01fd50ae4a495a428775f2847cd2',
+  '78c7fc5c0395a9e30851feb71dd79f4d174d23fa3b5891f8a2daaf4f594eee55'
+]);
+const reviewedPaperBindings = new WeakMap();
+function reviewedPaperKey(questions) {
+  return JSON.stringify(questions.map(q => [q.type,q.points,q.text,
+    q.type==='text' ? [q.manualReview,q.acceptedAnswers] :
+    q.type==='number' ? [q.numericAnswer,q.tolerance,q.unit] :
+    JSON.parse(q.visualTask).solution.cells.map(c=>[c.id,c.accepted])
+  ]));
+}
+function reviewedPaperShape(q) {
+  return JSON.stringify([q.type,q.points,q.text,q.manualReview,q.acceptedAnswers,
+    q.imageDataUrl||'',q.imageAlt||'',q.imageUrl||'',q.audioDataUrl||'',q.audioScript||'']);
+}
+function reviewedPaperText(q) {
+  return q.type==='text' && q.manualReview===true && !q.answerFormat && !q.scanMode &&
+    !q.digitizationVersion && !q.reviewCriteria && !q.reviewCriteriaContract &&
+    !q.essayRubric && !q.audioDataUrl && !q.audioScript && !q.imageUrl;
+}
+// The ten manual parts have 42 scoring steps. Four numeric parts and six
+// table cells stay with the native grader. Do not double count the equations.
+function reviewedPaperSteps(i) {
+  if(i<3)return [['Ausgangszeile',.5],['Zwischenzeile',.5],['Gesuchte Größe',1]];
+  if(i===3)return [['Beschriftung des großen Abschnitts',.5],['Beschriftung der Schraffur',.5]];
+  if(i===4)return [['Beschriftung der Klammer',.5],['Beschriftung des rechten Abschnitts',.5]];
+  if(i>=10 && i<14)return ['Gegeben','Gesucht','Ansatz','Durchführung','Ergebnis','Antwortsatz'].map(s=>[s,.5]);
+  if(i===14)return [['A · Ansatz',.5],['A · Endpreis',1],['B · Ansatz',.5],['B · Endpreis',1],['Vergleich und Antwortsatz',1]];
+  return [];
+}
+export async function bindReviewedPaperCriteria(questions) {
+  if(!Array.isArray(questions) || questions.length!==15 || questions.some(q=>!q?.id) ||
+    new Set(questions.map(q=>q.id)).size!==questions.length)return false;
+  questions.forEach(q=>reviewedPaperBindings.delete(q));
+  let key;
+  try { key=reviewedPaperKey(questions); } catch { return false; }
+  const digest=await sha(new Blob([key]));
+  if(!reviewedPaperKeys.has(digest) || key!==reviewedPaperKey(questions))return false;
+  const bindings=[];
+  for(const [i,q] of questions.entries()) {
+    const steps=reviewedPaperSteps(i);
+    if(!steps.length)continue;
+    if(!reviewedPaperText(q) || steps.reduce((sum,[,n])=>sum+n,0)!==q.points)return false;
+    const criteria=steps.map(([name,n])=>name+' · '+pointText(n)+(n===1?' Punkt':' Punkte'));
+    bindings.push([q,{id:q.id,shape:reviewedPaperShape(q),criteria}]);
+  }
+  for(const [q,binding] of bindings)reviewedPaperBindings.set(q,binding);
+  return true;
+}
+// Only called for the private question write. Nothing is added to the
+// editable question, public text, student paper or transferable draft.
+// An edit or a cloned object loses this binding. Persisted criteria after
+// re-opening remain subject to the existing owner-scoped legacy save guard.
+export function preserveReviewedPaperCriteria(authored,q) {
+  const binding=reviewedPaperBindings.get(q);
+  if(binding && q.id===binding.id && reviewedPaperText(q) && reviewedPaperText(authored) &&
+     binding.shape===reviewedPaperShape(q) && binding.shape===reviewedPaperShape(authored)) {
+    authored.reviewCriteria=binding.criteria.slice();
+  }
+  return authored;
+}

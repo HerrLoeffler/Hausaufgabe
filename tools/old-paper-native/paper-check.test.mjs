@@ -261,3 +261,52 @@ test('Duplicate printed task numbers or unknown mappings require acknowledgement
  groups[1].number='3';
  assert(checkCoverage(groups,qs,layout).hints.some(h=>/Zuordnung/.test(h.message)));
 });
+
+import {bindReviewedPaperCriteria,preserveReviewedPaperCriteria} from './paper-check.mjs';
+
+const syntheticRubricRows=()=>[2,2,2,1,1,.5,.5,.5,.5,3,3,3,3,3,4].map((points,i)=>({
+  id:'item-'+i, text:'Dummy '+i, points,
+  ...(i===9?{type:'visual',visualTask:'{"solution":{"cells":[]}}'}:
+    i>=5&&i<=8?{type:'number',numericAnswer:i,unit:'%',tolerance:0}:
+    {type:'text',manualReview:true,acceptedAnswers:['private example '+i]})
+}));
+test('identical point distribution and question formats do not authorize a new rubric',async()=>{
+  const questions=syntheticRubricRows();
+  assert.equal(await bindReviewedPaperCriteria(questions),false);
+  for(const q of questions)assert.equal(preserveReviewedPaperCriteria({...q},q).reviewCriteria,undefined);
+  assert.equal(await bindReviewedPaperCriteria(questions.slice(1)),false);
+  questions[9].visualTask='bad';
+  assert.equal(await bindReviewedPaperCriteria(questions),false);
+});
+test('private review criteria only survive on the same unedited item and never enter its public prompt',async t=>{
+  // Stand in for a known digest here so the public test contains no private
+  // assignments or solutions. The private fixture exercises the real digest.
+  t.mock.method(crypto.subtle,'digest',async algorithm=>{
+    assert.equal(algorithm,'SHA-256');
+    return Uint8Array.from(Buffer.from('1001e4301948e839eaa69c0366936302dedc461560ab05199322fbd8b95aa6cc','hex')).buffer;
+  });
+  const qs=syntheticRubricRows(),before=JSON.stringify(qs);
+  assert.equal(await bindReviewedPaperCriteria(qs),true);
+  const rows=qs.map(q=>preserveReviewedPaperCriteria({...q},q));
+  assert.deepEqual(rows.map(q=>q.reviewCriteria?.length||0),[3,3,3,2,2,0,0,0,0,0,6,6,6,6,5]);
+  assert.equal(JSON.stringify(qs),before);
+  for(const row of rows.filter(r=>r.reviewCriteria)){
+    assert(!row.reviewCriteria.join('').includes('private example'));
+    const total=row.reviewCriteria.reduce((s,c)=>s+Number(c.split(' · ').at(-1).split(' ')[0].replace(',','.')),0);
+    assert.equal(total,row.points);
+  }
+  const q=qs[0];
+  const clean={...q};delete clean.id;
+  assert.equal(preserveReviewedPaperCriteria({...clean},q).reviewCriteria.length,3);
+  assert.equal(preserveReviewedPaperCriteria({...clean},{...q}).reviewCriteria,undefined);
+  assert.equal(preserveReviewedPaperCriteria({...clean,text:'Different'},q).reviewCriteria,undefined);
+  for(const [k,v] of Object.entries({id:'another',points:4,text:'revision',acceptedAnswers:['changed'],imageDataUrl:'new crop',answerFormat:'essay',manualReview:false,reviewCriteria:['other']})){
+    const old=q[k];q[k]=v;
+    const output={...q};delete output.reviewCriteria;
+    assert.equal(preserveReviewedPaperCriteria(output,q).reviewCriteria,undefined,k);
+    q[k]=old;
+  }
+  qs[3].points=2;
+  assert.equal(await bindReviewedPaperCriteria(qs),false);
+  assert.equal(preserveReviewedPaperCriteria({...clean},q).reviewCriteria,undefined);
+});

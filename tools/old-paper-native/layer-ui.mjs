@@ -1,3 +1,4 @@
+import {recoverTable} from './table-recovery.mjs';
 import {recognizeLayers,currentLayerCard,restoreLayerCard,applyLayerChange,layeredDraft,layerPlan} from './paper-flow.mjs';
 import {originalCrops} from './original-crops.mjs';
 import {mountPartEditor} from './parts-editor.mjs';
@@ -124,7 +125,7 @@ export function mountPaperFlow({host,bridge,file,sheet,current,ideas,open,readSc
     const rows=layerPlan(crops,[]);
     const controls=layerNode(doc,'details');
     controls.append(layerNode(doc,'summary','Als bearbeitbare Aufgaben übernehmen'));
-    const notice=layerNode(doc,'p','Bitte die Punkte vergleichen. Diese Kopie erhält offene Antworten zur manuellen Korrektur. Das Lösungsblatt wird nicht übernommen.');
+    const notice=layerNode(doc,'p','Bitte die Punkte vergleichen. Nur sicher erkannte Tabellen werden automatisch bewertet. Offene Antworten bitte prüfen. Das Lösungsblatt wird nicht übernommen.');
     const list=layerNode(doc,'div',null,'gc-paper-scores');
     const boxes=rows.map((r,i)=>{
       const label=layerNode(doc,'label');
@@ -150,6 +151,12 @@ export function mountPaperFlow({host,bridge,file,sheet,current,ideas,open,readSc
       try{
         await open(async(makeId,valid)=>{
           const copy=await layeredDraft({sheet,crops,elements,points,makeId,signal,current:()=>valid()&&live()});
+          for(const row of rows){
+            if(row.mode!=='table'||(selected&&row===blocked))continue;
+            const table=await recoverTable(copy.questions[row.i]).catch(()=>null);
+            if(!live()||!valid())throw Error('Auswahl geändert');
+            if(table)copy.questions[row.i]=table;
+          }
           if(selected&&blocked){
             const row=copy.questions[blocked.i];
             // Use an explicit replacement, never append a second scored copy.
@@ -175,7 +182,7 @@ export function mountPaperFlow({host,bridge,file,sheet,current,ideas,open,readSc
     const checked=reviewed(crops);
     if(checked){
       boxes.forEach((field,i)=>{field.value=String(checked[i]);});
-      notice.textContent='29 Punkte aus dem geprüften Dateipaar. Die drei Punkte für Aufgabe 8 stammen aus der Lösung. Antworten werden in dieser Kopie manuell bewertet.';
+      notice.textContent='29 Punkte aus dem geprüften Dateipaar. Die drei Punkte für Aufgabe 8 stammen aus der Lösung. Bei geprüften Tabellen zählt jede richtige Zelle ½ Punkt. Offene Antworten bitte prüfen.';
       return;
     }
     let marks=[];
