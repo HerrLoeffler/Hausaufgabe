@@ -66,3 +66,19 @@ Dieser anschließende Receipt ändert nur STATE/Registry/TODO/diese Übergabe, k
 Zentrale gibt den bereits reaktivierten Fachagenten den finalen Main-SHA/PR dieses Receipts. Sie beginnen ihre Katalogänderung vom frischen tatsächlichen Main und erhalten alte Task-/Versuchs-/Budgethistorie; keine Quelle vom alten Setupbranch blind über Main kopieren. SourcePR188/189 bleiben als Herkunft erhalten; wegen aktiver Folgeaudits nicht blind geschlossen oder als GitHub-merged dargestellt. PR184 bleibt getrennt; gemeinsame Rollen-/Modelltexte hier übernommen, dessen Hook-/Skill-/Runtimeentwurf nicht.
 
 Genau nächster Schritt: beiden beauftragten Fachagenten über die Zentrale den final verifizierten Main-/PR-Stand samt obiger Schreibzuständigkeit zum Abholen bereitstellen; laufende Einzel-Audit-/Fix-Unteraufträge weiterführen. Kein eigener weiterer Gesamtaudit oder Deploy.31Kontrollen weiterhin nicht geprüft/9offen im ursprünglichen Katalogstand; echte Folgeergebnisse getrennt zu belegen. Product Release-Train/Production vollständig erhalten.
+
+
+## Schulablauf 2026-12-17
+
+GC-LAUNCH-CONTROLS-01, Planungsnachtrag durch Codex, Chat-Link unbekannt. Eigener Doku-Branch `docs/gc-launch-controls-schulablauf-20261217` auf main 4e09043cecda5003986c6db71d16b0b2f3447b30. Kein Zuständigkeitswechsel. Nur TODO und diese Übergabe. Auftrag: acht Screenshots zu Vibe Coding auswerten, nächste Qualitätsmaßnahmen vorschlagen. Kein Umsetzungs-, Merge- oder Deploymentauftrag.
+
+[Entwicklungsbericht 16.12.](https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/49736605347) aus PR #470 meldet 28 aktive Baustellen, 36 potenzielle Überschneidungen, 21 als kritisch veraltet markierte Branches. 9 der 36 Paare betreffen nur Koordinationsdateien, 10 nennen tools/build-staging.mjs. Unregistrierte PRs und gestapelte Zweige separat prüfen. Das ist eine Momentaufnahme, keine Liste belegter Fehler. Vor Integration aktuellen Stand erneut abrufen. Hauptzweig der bisherigen Kontrolldoku bereits integriert, im Bericht 332 Commits hinter main. Keine alte Kopie übernommen.
+
+### Vorgeschlagene Abnahme mit fiktiven Daten
+
+1. GC-WEB-REPAIR-20261007, Web/Assessment. [A/B-Diagnose](../docs/evidence/shared-browser-20261203/REPORT.md) wiederverwenden. Vor neuer Arbeit aktive Dateien und Version prüfen. A gibt ab, Empfangsantwort geht verloren. Kein Erfolgsstatus ohne Beleg, keine neue Person bei ungeklärtem Versuch. Wiederholung desselben Vorgangs ergibt eine Abgabe. Erst bei bestätigtem Abschluss und zulässiger weiterer Teilnahme expliziter Wechsel. B erhält einen leeren Versuch, alter Tab kann B nicht ändern und A bleibt der Lehrkraft erhalten. SEC06/07/11/14/17 und PRIV07/20. Kein Produktfix belegt.
+2. GC-PEDAGOGY-KB-01, #470. Scanner an realem iPhone und iPad mit drei fiktiven handschriftlichen Seiten, wiederholten Nahaufnahmen, Unterbrechung und Seitenwechsel prüfen. Übernommene Bereiche von aktueller Erkennung unterscheiden. PRIV07/08/13–15/17/20 und SEC16/17. Externe KI bleibt gemäß #472 geplant. Keine zusätzlichen Provideraufrufe.
+3. GC-EXTENDED-QUESTION-TYPES-01, #479. Original, Entwurf, Schüleransicht, Abgabe und Bewertung nach Feld-ID und Teilpunkten abgleichen. Kein Vorgriff auf Lösungen. SEC08/14/17, PRIV13–15. Telefon, Tastatur, Fokus und Kontrast für den vollständigen Ablauf dokumentieren.
+4. GC-BRAIN-01, #295. Vorschlag für die bestehende Übersicht: je Vorgang Quelle, ausgelieferte Komponenten, Gerätetest, letzte Bestätigung und nächster offener Schritt. Fehlende Zuordnung sichtbar halten. Keine zweite Statusdatenbank. Nur relevante Kontrollen auswählen, Besucherdaten nicht protokollieren.
+
+Nur Planung auf eigenem Branch. Keine Änderung der Release-Stufen, der CI-Konfiguration, von Regeln, Budget oder Versuchen. Keine App-Tests, keine Cloud- oder Production-Aktion. Nächster Schritt: Web/Assessment gleicht die vorhandenen A/B-Testbelege anhand der Quellprüfsummen mit dem konkreten aktuellen Kandidaten ab.

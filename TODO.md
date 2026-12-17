@@ -952,3 +952,6 @@ Production: f048ed1a, Hosting-only. Logo, Headline und Original-Crew bleiben bei
 - [x] Direkte0/0,5/1/1,5/Punkt-Dezimal-Eingabe bestätigt und wieder geladen. Neue echte Stage-Abgabe hält ursprüngliche Tierfrage trotz späterer fiktiver Editoränderung auf Farbe; Schülerergebnis zunächst vorläufig, nach ausdrücklicher Lehrkraftbestätigung2Punkte. Keine echten Schülerdaten/Noten geändert.
 - [ ] Enges Livepaket aus tatsächlichen Livequellen komponiert: nur3bestehende Funktionen/10Hostingpfade,213fremde Dateien und Konfiguration erhalten; je36komponierte Start-/Abgabetests grün. Unabhängiger finaler Paketreview PASS, keine offenen P0–P2; konkrete neue Productionfreigabe steht aus. Bisherige Livequelle6c094856 unverändert.
 - Historischer nicht rekonstruierbarer Aufgabenbezug bleibt offen; niemals als Leerabgabe/0 behandeln. Physische Geräte und universelle Modellqualität nicht behauptet. 4Lehrlaborfamilien bleiben ohne neuen Schülerhost. [Abnahme und Grenzen](docs/evidence/wilma-all-types-20261202/REPORT.md).
+
+
+- [ ] **GC-LAUNCH-CONTROLS-01 · 17.12.2026 · Vorschlag** — Gemeinsame Schulgeräte, Abgabebestätigung und Versionsnachweise priorisieren. Zuerst beim bestehenden Web-Team die A/B-Diagnose auf den aktuellen Kandidaten abgleichen. [Plan und Abnahme](workstreams/launch-controls-integration-20261010.md#schulablauf-2026-12-17). Keine neue Produktfreigabe.
