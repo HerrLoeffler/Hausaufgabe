@@ -675,7 +675,9 @@ function referenceTracker(ref,H0){
       return;
     }
     function follow(prediction){
-      if(!key||lost>1||archived||known.length||!aim)return;
+      // At moderate scales the original reference resolves fine strokes
+      // more precisely, especially in shadows. Do not accumulate drift.
+      if(!key||lost>1||archived||known.length||!aim||prediction[0]<1.86*H0[0])return;
       const back=inverse(key.H),warp=back&&mul(prediction,back);
       if(!warp||warp[0]/warp[8]>1.5||warp[0]/warp[8]<.7)return;
       const features=key.pts??=landmarks(key.frame,[0,0,im.width,im.height],13,17)
