@@ -22,3 +22,5 @@ Zentrale Prioritäten und Releasezustände stehen auf aktuellem main.
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · 17.12.2026 19:07 UTC. Emmi und Oskar direkt am Import auf Staging abnehmen. Tabelle 4 als echte Antwort mit drei Punkten noch offen, keine Freigabe.
 
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · 17.12.2026 19:21 UTC. [Originalausschnitte in GradeCrew](workstreams/old-paper-native-20261215.md) mit 54 Feldern lokal geprüft. Private Staging-Kopie mit 20 Antworten vorhanden. Sechs Dateien integrieren, echte Abgabe mit Wilma und Geräteabnahme offen.
+
+- [ ] GC-EXTENDED-QUESTION-TYPES-01 · 19:32 UTC · Original zuerst, bearbeitbare Scanbereiche und automatische Oskar-Alternativen im Import. PR 479, auf Branch in Arbeit.

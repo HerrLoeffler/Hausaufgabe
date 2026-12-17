@@ -1,6 +1,6 @@
 // Extract original, unannotated page rectangles. Only the public worksheet
 // importer assigns sourceSha256, task extents and field rectangles.
-export async function originalCrops(sheet) {
+export async function originalCrops(sheet,{flexible=false}={}) {
   const fail=()=>{throw Error('Das Originalblatt und die Antwortfelder passen nicht sicher zusammen.')};
   if(sheet?.version!==1 || !/^[a-f0-9]{64}$/.test(sheet.sourceSha256) || !Array.isArray(sheet.pages) || !sheet.pages.length)fail();
   const result=[];
@@ -8,7 +8,9 @@ export async function originalCrops(sheet) {
     if(!/^data:image\/png;base64,/.test(p.image)||!Array.isArray(p.tasks)||!Array.isArray(p.fields))fail();
     const page=new Image();page.src=p.image;await page.decode();
     if(page.naturalWidth!==p.width||page.naturalHeight!==p.height)fail();
-    for(const task of p.tasks){
+    const tasks=p.tasks.length||!flexible?p.tasks:[{x:0,y:0,w:p.width,h:p.height,task:'S'+p.page}];
+    if(tasks.length+result.length>100)fail();
+    for(const task of tasks){
       const f=p.fields.filter(row=>row.task===task.task);
       const u=p.width/1860, pad=Math.round(7*u);
       const left=task.x-pad,top=task.y-pad,right=task.x+task.w+pad,bottom=task.y+task.h+pad;
@@ -16,7 +18,7 @@ export async function originalCrops(sheet) {
       const cut=(suffix,x,y,endX,endY,rows,includesHeading=false)=>{
         const id=String(task.task)+suffix;
         const w=endX-x,h=endY-y;
-        if(!rows.length||w<=0||h<=0||x<0||y<0||endX>p.width||endY>p.height||result.some(item=>item.id===id))fail();
+        if((!rows.length&&!flexible)||w<=0||h<=0||x<0||y<0||endX>p.width||endY>p.height||result.some(item=>item.id===id))fail();
         const scale=Math.min(1,1400/Math.max(w,h));
         const width=Math.round(w*scale),height=Math.round(h*scale);
         const fields=rows.map(r=>{
@@ -35,8 +37,15 @@ export async function originalCrops(sheet) {
         }
         canvas.width=canvas.height=0;
         if(!imageDataUrl.startsWith('data:image/jpeg;base64,')||imageDataUrl.length>=375000)fail();
-        result.push({id,width,height,imageDataUrl,fields,includesHeading});
+        result.push({id,width,height,imageDataUrl,fields,includesHeading,page:p.page,
+          rect:{x,y,w,h},labels:rows.map(r=>r.role==='cell'?'Tabelle '+r.table+', Zeile '+r.row+', Spalte '+r.column:
+            r.role==='label'?'Beschriftung':r.role==='grid'?'Rechenweg':r.role==='writing'?'Text':'Antwort')});
       };
+      if(flexible){
+        // No guessed subtask boundaries. Every page without frames is retained.
+        cut('',Math.max(0,left),Math.max(0,top),Math.min(p.width,right),Math.min(p.height,bottom),f,true);
+        continue;
+      }
       // Repeated tables, paired charts and paired blanks are separate editor
       // questions. Keep only the pixels belonging to each original subpart.
       const tables=[...new Set(f.map(r=>r.table))];

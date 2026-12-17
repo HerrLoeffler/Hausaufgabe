@@ -55,7 +55,9 @@ export async function originalImageAlt(q,crop) {
 function originalControls(section,q) {
   if (q.type==='text') {
     const grid=section.querySelector('.gc-answer-fields');
-    return grid && !grid.hidden ? [...grid.querySelectorAll('textarea')] : [];
+    if(grid)return grid.hidden ? [] : [...grid.querySelectorAll('textarea')];
+    const simple=section.querySelector('textarea[name],input[type="text"][name]');
+    return simple ? [simple] : [];
   }
   if (q.type==='visual') return [
     ...section.querySelectorAll('.gc-visual input[data-table]'),
@@ -94,6 +96,18 @@ function originalRules(doc) {
 
 // Retain each native input, its events, visual controller, label and math toolbar.
 // Moving the top-level answer containers together keeps delegated handlers intact.
+export async function readOriginalCrop(q){
+  if(!isOriginalImage(q))return null;
+  const marker=originalDescription(q),data=originalImageSource(q);
+  const match=/^([0-9a-z.]+):([0-9a-f]{32})\]$/.exec(marker.slice(originalPrefix.length));
+  if(!match||marker.length>300)return null;
+  try{
+    const frame=originalGeometry(match[1].split('.').map(v=>parseInt(v,36)));
+    if(await originalProof(q,data,match[1])!==match[2])return null;
+    return {...frame,includesHeading:!!frame.heading,imageDataUrl:data};
+  }catch{return null;}
+}
+
 export async function mountOriginalView(section,q) {
   if (!section || !isOriginalImage(q)) return false;
   const doc=section.ownerDocument, win=doc.defaultView;
