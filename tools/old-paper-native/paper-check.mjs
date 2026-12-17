@@ -1,3 +1,4 @@
+import {verifiedPair} from './owned-template.mjs';
 import {answerFieldLabels,hasWorkingNote} from './answer-fields.mjs';
 // Reviewed packages remain private. Public code knows only their digests.
 // The digest is an allow-list for this optional route, not a permission grant.
@@ -83,6 +84,11 @@ export async function inspectFiles({paper, key, bundle, signal, progress, worksh
     result.solutionPages = sheet?.pages.length ?? null;
   }
   abort();
+  if(!bundle && answer){
+    const pair=await verifiedPair(source,answer,result.layout,result.solutionPages);
+    if(pair)Object.defineProperty(result,'pair',{value:pair});
+    abort();
+  }
   requireThat(!draft || result.layout?.points == null || result.layout.points === draft.totalPoints,
     'Die Gesamtpunktzahl stimmt nicht mit der geprüften Fassung überein.');
   return result;
@@ -329,7 +335,7 @@ function styles(doc) {
 }
 const plural=(count,one,many)=>count+' '+(count===1?one:many);
 
-export function createCheck({dialog,active,openDraft,refresh,done}) {
+export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
   const doc = dialog.ownerDocument;
   styles(doc);
   const files=dialog.querySelector('.oldTestFiles');
@@ -430,6 +436,36 @@ export function createCheck({dialog,active,openDraft,refresh,done}) {
       if(run===operation){operation=null;control.disabled=false;control.textContent='Original lokal ausprobieren';refresh()}
     }
   }
+  function offerTemplate(pair){
+    if(!pair || !owned)return;
+    const entries=owned.list(pair);
+    if(!entries.length)return;
+    const choose=el(doc,'select');
+    choose.setAttribute('aria-label','Eigener Test als Vorlage');
+    for(const entry of entries){
+      const option=el(doc,'option',entry.title);
+      option.value=entry.id;choose.append(option);
+    }
+    const progress=el(doc,'p','Beide PDFs erkannt. Wähle eine eigene Fassung. Aufgaben und Punktwerte werden beim Öffnen geprüft. Bilder und Lösungen kommen aus deinem Entwurf.');
+    const open=button(doc,'Neue Kopie mit Emmi bearbeiten',async()=>{
+      if(operation||room||!ready||!active()||!dialog.open||!open.isConnected)return;
+      const token=ready, id=choose.value,run=operation=new AbortController();
+      const current=()=>operation===run&&active()&&dialog.open&&ready===token&&token.result.pair===pair&&
+        choose.value===id&&paper.files[0]===token.paper&&key.files[0]===token.key&&!input.files[0];
+      try{
+        choose.disabled=open.disabled=true;
+        refresh();
+        progress.textContent='Eigene Vorlage und Antwortfelder werden abgeglichen …';
+        await owned.open(pair,id,current);
+        if(current())done();
+      }catch{
+        if(current())progress.textContent='Diese Kopie konnte nicht unverändert zugeordnet werden. Prüfe deinen Zugang oder wähle den ursprünglichen Entwurf.';
+      }finally{
+        if(operation===run){operation=null;choose.disabled=open.disabled=false;refresh();}
+      }
+    });
+    review.append(progress,choose,open,el(doc,'p','Kein neuer KI-Auftrag. Die freiwillige Nebenrechnung bleibt lokal. Vor dem Speichern die Lösungen prüfen.'));
+  }
   function present(result) {
     const {layout,draft,solutionPages}=result;
     if(layout) {
@@ -459,6 +495,7 @@ export function createCheck({dialog,active,openDraft,refresh,done}) {
         plural(draft.questionCount,'Editoraufgabe','Editoraufgaben')+' · '+pointText(draft.totalPoints)+' Punkte · eigener Notenschlüssel. Prüfe vor dem Speichern die Aufgaben und Musterlösungen.'));
       lead.textContent='Die Fassung passt zu beiden Originalen. Du kannst sie jetzt ohne KI im Editor öffnen.';
     } else {
+      offerTemplate(result.pair);
       review.append(el(doc,'p','Remy erstellt einen Entwurf. Vergleiche anschließend Aufgaben, Punkte und Lösungen mit dem Original.'));
       lead.textContent='Bisher wurde nichts hochgeladen. Der Auftrag an Remy kann KI-Kontingent verbrauchen.';
     }

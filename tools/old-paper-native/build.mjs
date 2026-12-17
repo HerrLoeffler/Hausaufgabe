@@ -18,8 +18,8 @@ function once(src,a,b) {
   return src.replace(a,()=>b);
 }
 entry="import {createCheck} from './paper-check.mjs';\n"+entry;
-entry=once(entry,'requestRebuild=null,openMyTests=', 'requestRebuild=null,openDraft=null,openMyTests=');
-entry=once(entry,' function issue(){',` const preflight=createCheck({dialog,active:live,openDraft,refresh:render,done:()=>close({restoreFocus:false})});
+entry=once(entry,'requestRebuild=null,openMyTests=', 'requestRebuild=null,openDraft=null,owned=null,openMyTests=');
+entry=once(entry,' function issue(){',` const preflight=createCheck({dialog,active:live,openDraft,owned,refresh:render,done:()=>close({restoreFocus:false})});
  function issue(){`);
 entry=once(entry,' status.textContent=busy?',` preflight.paint({busy,start,sourceFile,solutionFile});
  status.textContent=busy?`);
@@ -28,7 +28,7 @@ entry=once(entry,"terminalNotice=false;sourceFile=inputs.paper", "terminalNotice
 entry=once(entry,'render();if(start.disabled)return;', 'render();if(start.disabled||!preflight.beforeSend(sourceFile,solutionFile))return;');
 entry=once(entry,'input={sourceFile,solutionFile,sourceRights:', 'input={sourceFile,solutionFile,paperSummary:preflight.summary(),sourceRights:');
 
-app="import {bindPaperKey,answerPrompt,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
+app="import {mountImportRevision,eligiblePaperSource,prepareOwnedPaper,paperNoteText,answerFieldCount,bindPaperKey,answerPrompt,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
 // Keep the legacy ownership, revision, consent and ordering checks for bulk
 // repair, but make its proposed answer fields match the individual action.
 app=once(app,' const list=candidates();if(!list.length)return;',` const list=candidates();if(!list.length)return;
@@ -59,7 +59,46 @@ app=once(app,`   let pos=list[0].position;
    list.forEach((g,i)=>{g.position=pending[i].position-1});`,`   const pending=toAdd.map(fields=>({...fields,id:'local-'+crypto.randomUUID(),_digitizedNew:true,
      revision:0,options:[],richBlocks:[],digitizationVersion:1}));
    list.forEach((g,i)=>{g.position=plan[i].position});`);
-app=once(app,'  const rebuild=(input,context)=>{',`  async function openReviewedPaper(data,current){
+app=once(app,'  const rebuild=(input,context)=>{',`  const ownedPaper={
+    list(pair){
+      const actor=digitizationScope();
+      return state.quizzes.filter(q=>eligiblePaperSource(pair,q,actor?.uid)).map(q=>({id:q.id,title:q.title}));
+    },
+    async open(pair,id,current){
+      const actor=digitizationScope();
+      const source=state.quizzes.find(q=>q.id===id);
+      const check=()=>{
+        if(!actor?.uid||!current()||!eligiblePaperSource(pair,source,actor.uid)||auth.currentUser?.uid!==actor.uid||
+          digitizationScope()?.epoch!==actor.epoch||firebaseConfig.projectId!=='gradecrew-staging-2026'||
+          isSuspended()||currentViewId()!=='createView')throw Error('Kontext geändert');
+      };
+      check();
+      await stageBillingAuthoring.route('test.create');
+      check();
+      const fresh=async()=>{
+        const snap=await getDoc(doc(db,'quizzes',id));
+        check();
+        const value=snap.exists()?{...snap.data(),id}:null;
+        if(!eligiblePaperSource(pair,value,actor.uid)||snap.metadata?.fromCache||
+          snap.metadata?.hasPendingWrites||toMillis(value.updatedAt)!==toMillis(source.updatedAt))throw Error('Vorlage geändert');
+        return value;
+      };
+      const quiz=await fresh();
+      const qs=await getDocs(query(collection(db,'quizzes',id,'questions'),orderBy('position')));
+      check();
+      if(qs.metadata?.fromCache||qs.metadata?.hasPendingWrites)throw Error('Bitte die Verbindung prüfen');
+      const draft=await prepareOwnedPaper({pair,quiz,uid:actor.uid,questions:qs.docs.map(d=>d.data()),
+        clean:q=>sanitizeQuestionForSave(q),scale:getQuizScale(quiz),makeId:()=>randomId('q'),
+        validate:validateQuizQuestions,fieldCount:answerFieldCount,noteText:paperNoteText});
+      check();
+      await fresh();
+      check();
+      disposeDigitizedPrivate(digitizedEditorSession);digitizedEditorSession=null;
+      resumeManualDraft({...draft,quizId:randomCode(),ownerId:actor.uid});
+      toast('Neue Kopie geöffnet. Bitte vor dem Speichern die Antwortfelder und Musterlösungen prüfen.');
+    }
+  };
+  async function openReviewedPaper(data,current){
     const actor=digitizationScope();
     const available=()=>current() && actor?.uid && auth.currentUser?.uid===actor.uid &&
       digitizationScope()?.epoch===actor.epoch && firebaseConfig.projectId==='gradecrew-staging-2026' &&
@@ -82,7 +121,7 @@ app=once(app,'accepted:jobId=>{if(sheet)',`accepted:jobId=>{
         paperChecks.set(jobId,{...actor,...input.paperSummary});
       }
       if(sheet)`);
-app=once(app,'    requestRebuild:rebuild,openMyTests:', '    openDraft:openReviewedPaper,requestRebuild:rebuild,openMyTests:');
+app=once(app,'    requestRebuild:rebuild,openMyTests:', '    owned:ownedPaper,openDraft:openReviewedPaper,requestRebuild:rebuild,openMyTests:');
 app=once(app,'const digitizationSheets=new Map();','const digitizationSheets=new Map(),paperChecks=new Map();');
 app=once(app,'digitizationSheets.clear();','digitizationSheets.clear();paperChecks.clear();');
 app=once(app,'  if (wantsPublished && !await checkQuizAudioPublication(q)) {',`  if(wantsPublished && q.digitization?.version===1 && !q.published){
@@ -186,6 +225,25 @@ app=once(app,'const next = hasFrames(q) && !targetType ? pictureRevision(q,respo
   'const next = checkedPaperRevision(q,hasFrames(q) && !targetType ? pictureRevision(q,response.question,plan) : normalizeImportedQuestion(response.question, index, report),targetType);');
 app=once(app,'const next = hasFrames(sourceQuestion) ? pictureRevision(sourceQuestion,raw,plans[index]) : normalizeImportedQuestion(raw, index, report);',
   'const next = checkedPaperRevision(sourceQuestion,hasFrames(sourceQuestion) ? pictureRevision(sourceQuestion,raw,plans[index]) : normalizeImportedQuestion(raw, index, report));');
+app=once(app," const cards=[...$('questionList').querySelectorAll('.digitizedQuestion[data-id]')];",` const cards=[...$('questionList').querySelectorAll('.digitizedQuestion[data-id]')];
+ if(binding.privateStatus==='ready' && !digitizedLocked() && !guestTourRepo && !extendedPreview &&
+    location.hostname==='gradecrew-staging-2026.web.app' && firebaseConfig.projectId==='gradecrew-staging-2026'){
+   for(const card of cards){
+     const source=[...binding.groups,...state.questions].find(row=>row.id===card.dataset.id);
+     if(!source || source._digitizedNew)continue;
+     mountImportRevision(card,{
+       source,
+       current:()=>Boolean(binding===digitizedEditorSession && binding.privateScope?.() && binding.session.isCurrent() &&
+        state.currentQuiz?.ownerId===state.user?.uid && state.user?.uid===auth.currentUser?.uid &&
+        !$('editorView').classList.contains('hidden') && !isSuspended() &&
+        (state.questions.includes(source)||binding.groups.includes(source))),
+       locked:()=>digitizedLocked()||digitizedPrivateBusy()||digitizedPrivateDirty()||
+         binding.privateStatus!=='ready'||state.emmiRevisionRunning||state.aiVariantsRunning,
+       revision:()=>[binding.session.draftRevision,draftRevision],
+       regenerate:payload=>aiApi.regenerateQuestion(payload)
+     });
+   }
+ }`);
 mkdirSync(out);
 buildSecure(secureDir,out);
 writeFileSync(join(out,'app.js'),app);
@@ -194,7 +252,9 @@ writeFileSync(join(out,'old-test-digitization.mjs'),entry);
 const localText=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 const parts=[
   localText('answer-fields.mjs'),
-  localText('paper-check.mjs').replace(/^import .*answer-fields.mjs.*$/m,''),
+  localText('owned-template.mjs'),
+  localText('import-revision.mjs'),
+  localText('paper-check.mjs').replace(/^import .*(?:answer-fields|owned-template)\.mjs.*$/gm,''),
   localText('fields.mjs').replace(/^export /gm,''),
   localText('score-loader.js'),
   'const roomStyle='+JSON.stringify(localText('sheet-room.css'))+';',

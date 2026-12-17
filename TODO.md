@@ -16,3 +16,5 @@ Zentrale Prioritäten und Releasezustände stehen auf aktuellem main.
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · Lokaler Probelauf 54/52/29 mit privatem Raster geprüft, Vierdateien-Kandidat auf f2d5dd57529f4cb1. Betreiberabgleich, native Online-Felder, Wilma und Gerätetest offen.
 
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · 17.12.2026. Private Emmi-Kopie gespeichert und wieder geöffnet. Online weiterhin 20 Eingaben. Neuer Editor + Secure mit 53 Abgabewerten und einem lokalen Notizfeld im DOM geprüft. Zwei-PDF-Übernahme, selektives Staging mit sechs Hostingdateien, Einzel-/Gesamt-KI und echte Wilma-Abgabe offen. [Stand](workstreams/old-paper-native-20261215.md).
+
+- [ ] GC-EXTENDED-QUESTION-TYPES-01 · 17.12.2026 18:55 UTC. [Zwei-PDF-Abgleich und Emmi im Importeditor](workstreams/old-paper-native-20261215.md) lokal geprüft. Nur den Sechsdateien-Stand der PR 479 für die Staging-Abnahme verwenden. Danach echte Online-Abgabe inklusive Wilma unter bestehender Gesamtgrenze prüfen.

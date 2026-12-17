@@ -1,6 +1,7 @@
 // The labels are an editable last line of the public prompt. They survive
 // GradeCrew's regular text-question serializer and carry no grading metadata.
 const note = 'Nebenrechnung (freiwillig, wird nicht gespeichert oder abgegeben)';
+export const paperNoteText=note;
 const groups = new WeakMap();
 const lastLine = q => String(q?.text || '').trimEnd().split(/\r?\n/).pop().trim();
 const workingNote = q => q?.type === 'visual' && lastLine(q) === note;
