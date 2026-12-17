@@ -1,0 +1,4 @@
+# GC-EXTENDED-QUESTION-TYPES-01 · 17.12.2026
+Wunsch: schönere Aufgaben, weniger manuelle Nacharbeit. Nur Beratung.
+Staging /remy-labor/studio/#pendel im Desktopbrowser, Build nicht zugeordnet. Pendel 64 cm / 200 g am oberen Anschlag, Ziel 100 cm. Schulgarten 32 m Zaun, beide fragen eine Zahl ab. Kein Nachweis zu Schülerwirkung oder Generator.
+Idee EXP03 + VIS12: Messpaare direkt am Bild festhalten, Behauptung mit Gegenbeispiel prüfen. Erst gleiches Lernziel in zwei Darstellungen vergleichen, dann auf ein anderes Fach übertragen. Regeln prüfen Lösungen und Grenzen, visuelle Prüfung per Screenshots, Lehrerpräferenzen erst nach Bestätigung übernehmen. Nächster Schritt bei Beauftragung: Varianten mit Nutzern auf Verständlichkeit, Begründung und Nacharbeit prüfen. Kein Deploy.
