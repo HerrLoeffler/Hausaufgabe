@@ -1,3 +1,7 @@
+## Präzisierung am 17.12.2026 · GC-EXTENDED-QUESTION-TYPES-01 · OSKAR-0b9f576c
+
+Priorität hat die vollständige Anbindung aller Modelle. Privates lokales Labor artifacts/oskar-prozess-20261217, Branch feature/oskar-prozess-20261217 ab a45caad, Zwischenstände 412685a, c12e921, 8dbfb12. 77 Offlineprüfungen einschließlich Gegenbeispielen. Sieben Wege für Editor, Emmi, Zahlen, Kontext und Zusatzbild an/aus/entfernen. Reproduktion mit synthetischen Antworten zeigt eine Kopplung an den exakten Text. Bei freiem Kontext kann die Darstellung verschwinden. Vorläufige Warnung im lokalen Kandidaten. Kein neuer bezahlter Lauf. Keine Änderung an Staging oder Production. Browserstart lokal gesperrt. Offen bleiben Modellparameter getrennt von Schülertext, Anbindung der echten Prüfadapter mit Budgetreservierung, Bildschirmnachweise und Abgabeprüfung pro Fassung. Lokale Details in prozess/HANDOFF.md. Keine Fachfreigabe.
+
 # GC-EXTENDED-QUESTION-TYPES-01 · 17.12.2026
 Wunsch: schönere Aufgaben, weniger manuelle Nacharbeit. Nur Beratung.
 Staging /remy-labor/studio/#pendel im Desktopbrowser, Build nicht zugeordnet. Pendel 64 cm / 200 g am oberen Anschlag, Ziel 100 cm. Schulgarten 32 m Zaun, beide fragen eine Zahl ab. Kein Nachweis zu Schülerwirkung oder Generator.
