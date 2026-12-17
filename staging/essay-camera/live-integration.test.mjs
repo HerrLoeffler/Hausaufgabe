@@ -513,10 +513,14 @@ for(const dropout of [false,true])test(dropout?
 
 test('synchronise five moving exposures and hide all tint when registration is lost',async t=>{
   const f=setup('vfc');t.after(f.close);
-  await f.click('Aufsatz live scannen');
+  // This checks the synchronized path. The native fallback has its own
+  // 62/145 ms test and must not depend on concurrent test-runner load.
+  const {active,step}=controlledFrames(t);
+  await f.click('Aufsatz live scannen');await active();
   const stats=()=>document.querySelector('[data-scan-stats]');
   const measured=()=>Number(stats()?.textContent.match(/(\d+) geprüft/)?.[1]||0);
-  await wait(()=>measured()>=4);
+  for(let i=0;i<4;i++)step(250);
+  assert.ok(measured()>=4);
   const shot=document.querySelector('dialog canvas[data-scan-exposure]');
   const overlay=document.querySelector('dialog video + canvas');
   assert.equal(shot.width,1536);assert.equal(shot.height,2048);
@@ -526,7 +530,7 @@ test('synchronise five moving exposures and hide all tint when registration is l
   const pix=(ctx,x,y)=>ctx.getImageData(x,y,1,1).data;
   for(let i=1;i<=5;i++){
     const before=measured();f.move(i*28);
-    await wait(()=>measured()>before);
+    step(250);assert.ok(measured()>before);
     const top=176+i*28;
     // A one-frame lag of 28 pixels would tint the desk above this edge.
     assert.equal(shot.style.visibility,'visible');
@@ -535,10 +539,10 @@ test('synchronise five moving exposures and hide all tint when registration is l
     assert.ok(pix(tint,140,(top+14)/4)[3]>30);
     assert.equal(pix(tint,140,(top-14)/4)[3],0);
   }
-  f.move(3000);await wait(()=>shot.style.visibility==='hidden');
+  f.move(3000);step(250);assert.equal(shot.style.visibility,'hidden');
   assert.equal(document.querySelector('dialog span').textContent,'Blatt gesucht');
   assert.equal(tint.getImageData(0,0,overlay.width,overlay.height).data.some(Boolean),false);
-  f.move(0);await wait(()=>shot.style.visibility==='visible');
+  f.move(0);step(250);assert.equal(shot.style.visibility,'visible');
   assert.ok(pix(tint,140,110)[3]>30);
   assert.equal(f.stops(),0);assert.deepEqual(f.calls,['list']);
   await f.click('Abbrechen');await f.ready();
