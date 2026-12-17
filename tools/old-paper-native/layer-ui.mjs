@@ -3,7 +3,7 @@ import {recognizeLayers,currentLayerCard,restoreLayerCard,applyLayerChange,layer
 import {originalCrops} from './original-crops.mjs';
 import {mountPartEditor} from './parts-editor.mjs';
 import {isOriginalImage} from './original-view.mjs';
-import {proposeOskar} from './oskar-auto.mjs';
+import {proposeOskar,coversTableCells} from './oskar-auto.mjs';
 
 function layerNode(doc,tag,copy,cls){
   const n=doc.createElement(tag);if(copy)n.textContent=copy;if(cls)n.className=cls;return n;
@@ -44,7 +44,7 @@ export function mountLayerEditor(host,q,current,changed){
 
 // The neutral request, acknowledgement and answer template remain inside
 // this import. No file, exercise text or score is included in the laboratory call.
-export async function offerAutomaticModel({host,bridge,current,idea,accept}){
+export async function offerAutomaticModel({host,bridge,current,idea,accept,authorize=null,requiredCells=0}){
   if(!bridge?.oskar||!idea||!current())return;
   const doc=host.ownerDocument;
   const headline=layerNode(doc,'strong','Oskar · '+idea.title);
@@ -56,13 +56,17 @@ export async function offerAutomaticModel({host,bridge,current,idea,accept}){
     if(!usable())return;
     if(!result.confirm){status.textContent=result.message;return;}
     status.textContent=idea.wish+' '+result.message;
-    const run=layerButton(doc,'KI-Auftrag bestätigen',async()=>{
+    const start=async()=>{
       if(!usable()||run.disabled)return;
       run.disabled=true;status.textContent='Oskar entwickelt und prüft das alternative Format …';
       const answer=await result.confirm();
       if(!usable())return;
       run.remove();
       if(answer.status!=='ready'){status.textContent=answer.message;return;}
+      if(requiredCells>0&&!coversTableCells(answer.question,requiredCells)){
+        status.textContent='Der Vorschlag enthält keine passende Tabelle mit '+requiredCells+' Eingaben. Das Original bleibt erhalten.';
+        return;
+      }
       status.textContent='Modellvorschlag · '+answer.title+'. Die Beispielinhalte sind neu. Das Original bleibt in deiner Vorlage.';
       const use=layerButton(doc,'Als Variante einsetzen',()=>{
         if(!usable())return;
@@ -72,14 +76,17 @@ export async function offerAutomaticModel({host,bridge,current,idea,accept}){
         use.textContent=chosen?'Zum Original zurück':'Als Variante einsetzen';
       });
       host.append(layerNode(doc,'p',answer.question.text),use);
-    });
-    host.append(run);
+    };
+    const run=layerButton(doc,'KI-Auftrag bestätigen',start);
+    if(typeof authorize==='function'&&await authorize({limitMicros:result.limitMicros,wish:idea.wish})===true){
+      if(usable())await start();
+    }else if(usable())host.append(run);
   }catch{if(usable())status.textContent='Das Aufgabenlabor ist gerade nicht erreichbar. Die lokale Fassung bleibt verfügbar.';}
 }
 
 // Each import owns its controller. No File, page data or recognition result
 // enters the Remy request or the markup of an individual student question.
-export function mountPaperFlow({host,bridge,file,sheet,current,ideas,open,readScores,reviewed=()=>null,readLayers=recognizeLayers,cut=originalCrops}){
+export function mountPaperFlow({host,bridge,file,sheet,current,ideas,open,readScores,reviewed=()=>null,readLayers=recognizeLayers,cut=originalCrops,authorize=null}){
   const doc=host.ownerDocument,ctl=new AbortController(),signal=ctl.signal;
   const live=()=>!signal.aborted&&current()&&host.isConnected;
   const panel=layerNode(doc,'section',null,'gc-paper-flow');
@@ -173,7 +180,7 @@ export function mountPaperFlow({host,bridge,file,sheet,current,ideas,open,readSc
       const model=layerNode(doc,'section',null,'gc-paper-model');
       model.append(layerNode(doc,'p','Aufgabe '+(blocked.i+1)+' · Das Format lässt sich nicht vollständig zuordnen. Eine freie Antwort ist vorbereitet.'));
       panel.append(model);
-      void offerAutomaticModel({host:model,bridge,current:live,idea:ideas.find(v=>v.format===blocked.format),
+      void offerAutomaticModel({host:model,bridge,current:live,authorize,requiredCells:blocked.format==='table'?blocked.fields:0,idea:ideas.find(v=>v.format===blocked.format),
         accept:value=>{alternative=value;check.checked=false;notice.textContent=value?
           'Aufgabe '+(blocked.i+1)+' wird durch den neuen Modellvorschlag ersetzt. Die Punkte bleiben erhalten. Bitte die neue Lösung prüfen.':
           'Das Original wird mit offenen Antworten zur manuellen Korrektur übernommen.';}});

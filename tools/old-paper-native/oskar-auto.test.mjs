@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {proposeOskar} from './oskar-auto.mjs';
+import {proposeOskar,coversTableCells} from './oskar-auto.mjs';
 import {modelSuggestions} from './paper-check.mjs';
 
 const wishes=modelSuggestions({issues:['table','points','labels','steps','answer'].map(format=>({format})),hints:[]}).map(x=>x.wish);
@@ -121,4 +121,13 @@ test('no transfer with editor gaps, unsupported series, extra keys or account ch
   const f=fixture();
   const p=await proposeOskar({...f.opts,current:()=>live,convert:dto=>{live=false;return f.opts.convert(dto)}});
   assert.equal((await p.confirm()).status,'unavailable');
+});
+
+test('a visual alternative must cover each expected table cell exactly once',()=>{
+  const cells=Array.from({length:6},(_,i)=>({id:'c'+i,input:true}));
+  const q={type:'visual',visualTask:JSON.stringify({format:'table',spec:{rows:[cells]},solution:{cells}})};
+  assert(coversTableCells(q,6));
+  for(const n of [0,2,7,13,undefined])assert(!coversTableCells(q,n));
+  for(const broken of ['{}','bad',q.visualTask.replace('c0','c1'),q.visualTask.replace('table','balance')])
+    assert(!coversTableCells({...q,visualTask:broken},6));
 });

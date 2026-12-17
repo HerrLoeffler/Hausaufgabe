@@ -195,3 +195,53 @@ async function layerStoreOperation(ctx,mode){
 export const savePaperLayers=ctx=>layerStoreOperation(ctx,'put');
 export const loadPaperLayers=ctx=>layerStoreOperation(ctx,'get');
 export const forgetPaperLayers=ctx=>layerStoreOperation(ctx,'delete');
+
+// A second device only needs the current visible text and the rectangles in
+// the saved JPEG. Never send the Undo source, replacement files or history.
+// Scope the digest to the owner, quiz and final question, not the draft id.
+const paperPartsMax=64000;
+function paperLayoutVisible(row){
+  const {crop,parts,edits}=layerStoreShape(row);
+  const {width,height,fields,includesHeading}=crop;
+  return {width,height,fields,includesHeading,parts:parts.map(p=>{
+    if(p.kind==='image')return p;
+    const updated=edits.find(e=>e.kind===p.kind&&e.x===p.x&&e.y===p.y);
+    return updated?{...p,text:updated.text}:p;
+  })};
+}
+async function paperLayoutDigest(ctx,q,view){
+  const version=await layerStoreVersion(await layerStoreScope(ctx),q);
+  return layerStoreHash(['paperPartsV1',version,view]);
+}
+export async function savedPaperLayout(ctx,q){
+  if(!layerStoreLive(ctx)||!layerStoreEligible(q))return null;
+  const session=publicLayerCard(q);
+  if(!session)return null;
+  const view=paperLayoutVisible({...session,baseText:session.base.text});
+  const digest=await paperLayoutDigest(ctx,q,view);
+  const serialized=JSON.stringify({...view,digest});
+  layerStoreCheck(new TextEncoder().encode(serialized).length<=paperPartsMax);
+  layerStoreCheck(layerStoreLive(ctx)&&session===publicLayerCard(q));
+  return serialized;
+}
+export async function restoreSavedPaperLayout(ctx,q,raw){
+  try{
+    if(!layerStoreLive(ctx)||currentLayerCard(q)||!layerStoreEligible(q)||
+       typeof raw!=='string'||raw.length>paperPartsMax||new TextEncoder().encode(raw).length>paperPartsMax)return false;
+    const value=JSON.parse(raw);
+    const view=paperLayoutVisible({crop:{...value,imageDataUrl:q.imageDataUrl},parts:value.parts,edits:[],baseText:q.text});
+    const digest=await paperLayoutDigest(ctx,q,view);
+    if(JSON.stringify({...view,digest})!==raw)return false;
+    const {parts,...geometry}=view;
+    const crop={...geometry,imageDataUrl:q.imageDataUrl};
+    if(isOriginalImage(q)){
+      const frame=await readOriginalCrop(q);
+      if(!frame||frame.width!==crop.width||frame.height!==crop.height||
+        Boolean(frame.heading)!==crop.includesHeading||JSON.stringify(frame.fields)!==JSON.stringify(crop.fields))return false;
+    }else if(!/^Aufgabenblatt, Seite [0-9]+$/.test(q.imageAlt)||crop.fields.length>0&&crop.fields.length<=12)return false;
+    if(!layerStoreLive(ctx)||currentLayerCard(q)||digest!==await paperLayoutDigest(ctx,q,view)||
+      !layerStoreLive(ctx)||currentLayerCard(q))return false;
+    reviveLayerCard(q,{base:{...q},parts,crop,edits:[]});
+    return true;
+  }catch{return false;}
+}

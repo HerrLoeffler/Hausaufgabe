@@ -28,3 +28,5 @@ Zentrale Prioritäten und Releasezustände stehen auf aktuellem main.
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · 19:37 UTC · Original zuerst und Oskar im Import lokal geprüft. [Prüfstand und verbleibende Grenzen](docs/learning/OLD_PAPER_PLAN_20261217.md). Integration, Geräteabnahme, KI-Lauf und Wilma fehlen.
 
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · 19:53 UTC · [Testlauf und Import](workstreams/old-paper-native-20261215.md). Sechs Hostingdateien mit aktuellem Staging abgleichen. Reale Testabgabe bereits erfolgt, keine Doppelstarts. Wilma, privates Raster und Speicherwiederherstellung abschließen.
+
+- [ ] GC-EXTENDED-QUESTION-TYPES-01 · 20:01 UTC · [PR 479 und Abnahme](workstreams/old-paper-native-20261215.md). 20-Feld-Test abgeschlossen. Nur aktuellen 54-Feld-Stand durch Betreiber auf Staging ausliefern, anschließend Gerätewechsel und Wilma über alle offenen Antworten belegen. Bestehende Runde nicht wiederholen.

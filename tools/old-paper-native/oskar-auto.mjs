@@ -100,3 +100,16 @@ export async function proposeOskar({call,current,wish,convert,authorize}) {
     return {status:'pending',limitMicros,confirm,message:'Oskar erhält nur den allgemeinen Modellwunsch. Für den Auftrag sind höchstens '+price+' USD freigegeben. Jetzt starten?'};
   }catch{return unavailable}
 }
+
+// A two-input balance exercise cannot replace a table with six blanks.
+export function coversTableCells(question,count){
+  if(question?.type!=='visual'||!Number.isSafeInteger(count)||count<=0)return false;
+  try{
+    const task=JSON.parse(question.visualTask);
+    if(task.format!=='table'||!Array.isArray(task.spec.rows))return false;
+    const wanted=task.spec.rows.flat().filter(c=>c.input===true).map(c=>c.id);
+    const got=task.solution.cells.map(c=>c.id);
+    return wanted.length===count&&got.length===count&&new Set(wanted).size===count&&
+      wanted.every(id=>typeof id==='string'&&id&&got.includes(id));
+  }catch{return false;}
+}

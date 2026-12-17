@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {savePaperLayers,loadPaperLayers,forgetPaperLayers} from './layer-store.mjs';
+import {savedPaperLayout,restoreSavedPaperLayout,savePaperLayers,loadPaperLayers,forgetPaperLayers} from './layer-store.mjs';
 import {currentLayerCard,applyLayerChange,layeredDraft} from './paper-flow.mjs';
 
 // Tiny asynchronous IDB boundary double. Values cross the structured-clone
@@ -138,4 +138,37 @@ test('private grading changes survive only in server state, never in the layer c
   assert(card);assert.deepEqual(fresh.acceptedAnswers,['PRIVATE-KEY-UPDATED']);
   assert(await applyLayerChange(fresh,card,{imageDataUrl:'data:image/jpeg;base64,/9j/AAAA',edits:[{...card.parts[0],text:'Neu'}]},current));
   assert.deepEqual(fresh.acceptedAnswers,[]);
+});
+
+test('fresh device can edit the latest visible parts without receiving removed material',async()=>{
+  const {q,ctx,crop,items}=await fixture();
+  const edits=[{...items[0],text:'Neuer Titel'},{...items[1],imageDataUrl:'data:image/jpeg;base64,/9j/AA=='}];
+  assert(await applyLayerChange(q,currentLayerCard(q),{edits,imageDataUrl:'data:image/jpeg;base64,/9j/AAAA'},current));
+  q.acceptedAnswers=['private answer'];
+  const raw=await savedPaperLayout(ctx,q);
+  assert.match(raw,/Neuer Titel/);
+  assert.doesNotMatch(raw,/Originaltitel|teacher-login|quiz-id|first-card|imageDataUrl|base64|private|answer|solution|edits|acceptedAnswers/i);
+  const fresh=structuredClone(q);
+  assert(await restoreSavedPaperLayout(ctx,fresh,raw));
+  const card=currentLayerCard(fresh);
+  assert.equal(card.parts[0].text,'Neuer Titel');
+  assert.equal(card.parts[1].kind,'image');
+  assert.equal(card.crop.imageDataUrl,q.imageDataUrl);
+  assert.notEqual(card.crop.imageDataUrl,crop.imageDataUrl);
+  assert.deepEqual(card.edits,[]);
+  assert.equal(await savedPaperLayout(ctx,fresh),raw);
+  assert(await applyLayerChange(fresh,card,{edits:[{...items[0],text:'Dritter Titel'}],imageDataUrl:'data:image/jpeg;base64,/9j/AAAB'},current));
+  assert.deepEqual(fresh.acceptedAnswers,[]);
+});
+test('reject stale, modified, oversized or injected layouts and preserve local Undo',async()=>{
+  const {q,ctx}=await fixture(),raw=await savedPaperLayout(ctx,q);
+  const other=structuredClone(q);
+  for(const scope of [{uid:'someone'},{quizId:'other'},{current:()=>false}])
+    assert(!await restoreSavedPaperLayout({...ctx,...scope},other,raw));
+  for(const data of ['bad',raw.replace('Originaltitel','Neu'),raw.replace('"x":10','"x":20'),raw+' ',raw.repeat(1000),null])
+    assert(!await restoreSavedPaperLayout(ctx,other,data));
+  for(const change of [{id:'other'},{points:4},{text:'other'},{imageDataUrl:'data:image/jpeg;base64,/9j/AAAA'}])
+    assert(!await restoreSavedPaperLayout(ctx,{...other,...change},raw));
+  assert(!currentLayerCard(other));
+  assert(!await restoreSavedPaperLayout(ctx,q,raw));
 });

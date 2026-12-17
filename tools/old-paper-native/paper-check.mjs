@@ -362,7 +362,13 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
   review.setAttribute('aria-atomic','true');
   review.dataset.telemetryPrivate='';
   review.tabIndex=-1;
-  files.after(pack,review);
+  const autoOption=el(doc,'label','','paperLead');
+  const autoModel=el(doc,'input');
+  autoModel.type='checkbox';
+  autoModel.autocomplete='off';
+  autoOption.append(autoModel,doc.createTextNode(' Oskar bei Bedarf automatisch starten · einmal bis zu 2 USD. Nur der allgemeine Formatwunsch wird übertragen.'));
+  autoOption.hidden=true;
+  files.after(pack,autoOption,review);
   const paper=files.querySelector('[data-file=paper]'), key=files.querySelector('[data-file=solution]');
   const clearKey=button(doc,'Lösung entfernen',()=>clear(key));
   clearKey.classList.add('paperClear');
@@ -374,6 +380,7 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
   }
   let ready=null, operation=null, room=null, layers=null, sending=false;
   function reset(all=false) {
+    autoModel.checked=false;
     layers?.dispose();layers=null;
     room?.close(); room=null;
     operation?.abort();
@@ -391,6 +398,12 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
     if(!busy) start.textContent=operation?'Bitte warten …':!checked?'Dateien prüfen':ready.result.draft?'Im Editor öffnen':'Mit Remy digitalisieren';
     if(operation||room) start.disabled=true;
     const locked=busy || !!operation;
+    autoOption.hidden=!owned?.oskar||!owned?.layered||!pdf(sourceFile)||!!input.files[0]||checked;
+    autoModel.disabled=locked||autoOption.hidden;
+    if(!busy&&!operation&&!checked&&!autoOption.hidden&&autoModel.checked){
+      start.textContent='Dateien prüfen und Oskar bei Bedarf starten';
+      lead.textContent='Die Dateien bleiben zunächst hier. Nur wenn eine Aufgabe kein passendes Format hat, startet ein KI-Auftrag für eine Alternative.';
+    }
     input.disabled=clearKey.disabled=clearPack.disabled=locked;
     clearPack.hidden=!input.files[0];
     clearKey.hidden=!solutionFile;
@@ -404,6 +417,7 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
       lead.textContent=input.files[0]?'Erst die drei Dateien abgleichen, dann im Editor öffnen.':'Zuerst lokal prüfen. Erst ein zweiter Klick sendet deine Auswahl an Remy.';
     }
   }
+  autoModel.addEventListener('change',refresh);
   function show(message,kind='') {
     review.hidden=false;
     review.dataset.kind=kind;
@@ -511,6 +525,8 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
   }
   async function check(paperFile,keyFile) {
     const bundle=input.files[0]||null;
+    const autoRequested=!autoModel.disabled&&autoModel.checked&&!bundle&&pdf(paperFile);
+    autoModel.checked=false;
     const run=operation=new AbortController();
     const current=()=>run===operation && active() && !run.signal.aborted && dialog.open &&
       paper.files[0]===paperFile && (key.files[0]||null)===keyFile && (input.files[0]||null)===bundle;
@@ -541,7 +557,15 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
             try{await owned.layered(make,valid);if(valid())done();}
             finally{if(operation===load){operation=null;refresh();}}
           };
+          let allowed=autoRequested;
+          const authorize=({limitMicros})=>{
+            if(!allowed||!live()||!dialog.querySelector('[data-consent]').checked||
+              !Number.isSafeInteger(limitMicros)||limitMicros<=0||limitMicros>2000000)return false;
+            allowed=false;
+            return true;
+          };
           layers=mountPaperFlow({host:review,bridge:owned,file:paperFile,sheet:original,current:live,
+            authorize:autoRequested?authorize:null,
             ideas:modelIdeas,open,reviewed:crops=>reviewedLayerPoints(result.pair,crops),readScores:(...args)=>gcReadMarks(...args)});
         }
         review.focus();
@@ -720,7 +744,8 @@ export async function attachOriginalPaper(draft,paper,source,current,signal,coun
 const reviewedPaperKeys = new Set([
   '1001e4301948e839eaa69c0366936302dedc461560ab05199322fbd8b95aa6cc',
   '304d69efc97be8926a3a090fdc4999eec3ad01fd50ae4a495a428775f2847cd2',
-  '78c7fc5c0395a9e30851feb71dd79f4d174d23fa3b5891f8a2daaf4f594eee55'
+  'f9dc7771c14c9c433eff10b7637f75c9a1a9f33860c1bfd90de9ab34268f1411',
+  'f6346f9396a554d6e423b461d6d44dc51efe94fd23908564c7d05d672f9ffa89'
 ]);
 const reviewedPaperBindings = new WeakMap();
 function reviewedPaperKey(questions) {

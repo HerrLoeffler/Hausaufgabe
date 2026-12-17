@@ -28,7 +28,7 @@ entry=once(entry,"terminalNotice=false;sourceFile=inputs.paper", "terminalNotice
 entry=once(entry,'render();if(start.disabled)return;', 'render();if(start.disabled||!preflight.beforeSend(sourceFile,solutionFile))return;');
 entry=once(entry,'input={sourceFile,solutionFile,sourceRights:', 'input={sourceFile,solutionFile,paperSummary:preflight.summary(),sourceRights:');
 
-app="import {bindReviewedPaperCriteria,preserveReviewedPaperCriteria,savePaperLayers,loadPaperLayers,forgetPaperLayers,mountLayerEditor,attachOriginalPaper,mountOriginalView,originalAltText,isOriginalImage,mountImportRevision,eligiblePaperSource,prepareOwnedPaper,paperNoteText,answerFieldCount,bindPaperKey,answerPrompt,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
+app="import {savedPaperLayout,restoreSavedPaperLayout,bindReviewedPaperCriteria,preserveReviewedPaperCriteria,savePaperLayers,loadPaperLayers,forgetPaperLayers,mountLayerEditor,attachOriginalPaper,mountOriginalView,originalAltText,isOriginalImage,mountImportRevision,eligiblePaperSource,prepareOwnedPaper,paperNoteText,answerFieldCount,bindPaperKey,answerPrompt,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
 // Keep the legacy ownership, revision, consent and ordering checks for bulk
 // repair, but make its proposed answer fields match the individual action.
 app=once(app,' const list=candidates();if(!list.length)return;',` const list=candidates();if(!list.length)return;
@@ -312,22 +312,50 @@ app=once(app,'      const inp = document.createElement("input");\n      inp.type
       if(inp.tagName==="INPUT")inp.type="text";
       else inp.setAttribute("aria-label","Antwort");
       inp.name = q.id;`);
+app=once(app,'    state.questions = qs.docs.map((d) => {\n      const solutionAsset = solutionAssetByQuestion.get(d.id) || {};',`    const paperLayouts=new Map();
+    state.questions = qs.docs.map((d) => {
+      const solutionAsset = solutionAssetByQuestion.get(d.id) || {};`);
+app=once(app,'      if (q.digitization?.version !== 1) initializeTypeData(item, item.type || "single");',`      if(typeof item.paperPartsV1==='string' && item.id===d.id)paperLayouts.set(d.id,item.paperPartsV1);
+      delete item.paperPartsV1;
+      if (q.digitization?.version !== 1) initializeTypeData(item, item.type || "single");`);
 // Only restore teacher-side layers after the live owner and server questions are known.
 app=once(app,'    state.loadedQuestionIds = new Set(state.questions.map((x) => x.id));\n    renderEditorState(q);',`    if(q.digitization?.version!==1 && !q.rightsHold && emmiTeacherHere() &&
-      state.questions.some(row=>row.type==='text'&&row.manualReview&&isOriginalImage(row))){
+      state.questions.some(row=>row.type==='text'&&row.manualReview&&row.imageDataUrl&&(isOriginalImage(row)||/^Aufgabenblatt, Seite [0-9]+$/.test(row.imageAlt||'')))){
       const epoch=authStateGeneration,rows=state.questions;
       const active=()=>current()&&uid===state.user?.uid&&q.ownerId===uid&&authStateGeneration===epoch&&
         state.currentQuiz===q&&state.questions===rows&&emmiTeacherHere();
       const restored=await loadPaperLayers({uid,quizId:code,questions:rows,current:active});
       if(!active())return;
-      if(restored.status==='unavailable')toast('Lokale Bearbeitungsebenen nicht verfügbar. Das gespeicherte Aufgabenbild bleibt erhalten.');
+      for(const row of rows){
+        if(!active())return;
+        if(paperLayouts.has(row.id))await restoreSavedPaperLayout({uid,quizId:code,current:active},row,paperLayouts.get(row.id));
+      }
+      if(!active())return;
+      if(restored.status==='unavailable'&&!paperLayouts.size)toast('Lokale Bearbeitungsebenen nicht verfügbar. Das gespeicherte Aufgabenbild bleibt erhalten.');
     }
     state.loadedQuestionIds = new Set(state.questions.map((x) => x.id));
     renderEditorState(q);`);
 app=once(app,'  const saveAccount = state.user?.uid;',`  const saveAccount = state.user?.uid;
   const paperRows=state.questions;
   const paperEpoch=typeof emmiTeacherHere==='function'&&emmiTeacherHere()&&
-    paperRows.some(row=>row.type==='text'&&row.manualReview&&isOriginalImage(row))?authStateGeneration:null;`);
+    paperRows.some(row=>row.type==='text'&&row.manualReview&&row.imageDataUrl&&(isOriginalImage(row)||/^Aufgabenblatt, Seite [0-9]+$/.test(row.imageAlt||'')))?authStateGeneration:null;`);
+app=once(app,'    const currentIds = new Set();\n    const audioDrafts = [];',`    const paperLayouts=new Map();
+    const paperActive=()=>paperEpoch!==null&&saveAccount===state.user?.uid&&paperEpoch===authStateGeneration&&
+      emmiTeacherHere()&&state.currentQuiz?.ownerId===saveAccount&&state.currentQuiz.id===code&&state.questions===paperRows&&
+      draftRevision===revisionAtSave;
+    if(paperEpoch!==null){
+      for(const row of paperRows){
+        if(!paperActive())return false;
+        const raw=await savedPaperLayout({uid:saveAccount,quizId:code,current:paperActive},row);
+        if(raw)paperLayouts.set(row,raw);
+      }
+      if(!paperActive())return false;
+    }
+    const currentIds = new Set();
+    const audioDrafts = [];`);
+app=once(app,'        ...sanitizeQuestionForSave(q,true),\n        position: q.position,',`        ...sanitizeQuestionForSave(q,true),
+        ...(paperActive()&&paperLayouts.has(q)?{paperPartsV1:paperLayouts.get(q)}:{}),
+        position: q.position,`);
 app=once(app,'    if (draftRevision === revisionAtSave) markSaved();',`    let paperSaved=null;
     if(paperEpoch!==null && draftRevision===revisionAtSave){
       const samePaper=()=>saveAccount===state.user?.uid&&paperEpoch===authStateGeneration&&emmiTeacherHere()&&
@@ -338,8 +366,8 @@ app=once(app,'    if (draftRevision === revisionAtSave) markSaved();',`    let p
       if(!samePaper())return false;
     }
     if (draftRevision === revisionAtSave) markSaved();`);
-app=once(app,'    if (showMessage) toast("Test gespeichert.");\n    return true;\n  } catch (err) {\n    console.error(err);\n    if (manualDraftId',`    if(paperSaved?.status==='unavailable')toast('Test auf dem Server gespeichert. Die Bearbeitungsebenen konnten auf diesem Gerät nicht gespeichert werden.','error');
-    else if(showMessage)toast(paperSaved?.status==='saved'?'Test gespeichert. Bearbeitungsebenen auf diesem Gerät gesichert.':'Test gespeichert.');
+app=once(app,'    if (showMessage) toast("Test gespeichert.");\n    return true;\n  } catch (err) {\n    console.error(err);\n    if (manualDraftId',`    if(paperSaved?.status==='unavailable')toast('Test gespeichert. Lokale Rückgängig-Funktion beim nächsten Öffnen nicht verfügbar.','error');
+    else if(showMessage)toast(paperSaved?.status==='saved'?'Test und bearbeitbare Bereiche gespeichert.':'Test gespeichert.');
     return true;
   } catch (err) {
     console.error(err);
