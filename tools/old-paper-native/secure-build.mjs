@@ -16,6 +16,9 @@ export function buildSecure(secureDir, out) {
   }
   let student = source('secure-student.js');
   const changes = [
+    ['image.alt = question.image.alt ||', 'image.alt = originalAltText(question) ||'],
+    ['mountMathAnswerTools(section);\n  return section;',
+     'mountMathAnswerTools(section);\n  if (question.image?.src) void mountOriginalView(section,question);\n  return section;'],
     ['formatMathText(question.text || "Aufgabe")','formatMathText(answerPrompt(question) || "Aufgabe")'],
     ['if (question.type === "visual") mountVisualQuestion(section, question);',
      'if (question.type === "visual") { mountVisualQuestion(section, question); mountWorkingNote(section, question); }'],
@@ -32,7 +35,7 @@ export function buildSecure(secureDir, out) {
     assert.equal(student.split(needle).length,2,needle);
     student = student.replace(needle,patch);
   }
-  student = "import {answerPrompt, mountWorkingNote, mountAnswerFields, answerFieldsValue, answerFieldsComplete, restoreAnswerFields} from './paper-check.mjs';\n" + student;
+  student = "import {mountOriginalView, originalAltText, answerPrompt, mountWorkingNote, mountAnswerFields, answerFieldsValue, answerFieldsComplete, restoreAnswerFields} from './paper-check.mjs';\n" + student;
   let guard = source('secure-deadline-guard.js');
   const needle = '  const type = section?.dataset.type || "";';
   assert.equal(guard.split(needle).length,2);

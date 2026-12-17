@@ -1,3 +1,5 @@
+import {originalCrops} from './original-crops.mjs';
+import {originalImageAlt} from './original-view.mjs';
 import {verifiedPair} from './owned-template.mjs';
 import {answerFieldLabels,hasWorkingNote} from './answer-fields.mjs';
 // Reviewed packages remain private. Public code knows only their digests.
@@ -446,7 +448,7 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
       const option=el(doc,'option',entry.title);
       option.value=entry.id;choose.append(option);
     }
-    const progress=el(doc,'p','Beide PDFs erkannt. Wähle eine eigene Fassung. Aufgaben und Punktwerte werden beim Öffnen geprüft. Bilder und Lösungen kommen aus deinem Entwurf.');
+    const progress=el(doc,'p','Beide PDFs erkannt. Wähle eine eigene Fassung. Aufgaben und Punktwerte werden beim Öffnen geprüft. Beim Speichern übernimmt GradeCrew die Ausschnitte aus dem Aufgabenblatt und die Lösungen aus deiner Vorlage.');
     const open=button(doc,'Neue Kopie mit Emmi bearbeiten',async()=>{
       if(operation||room||!ready||!active()||!dialog.open||!open.isConnected)return;
       const token=ready, id=choose.value,run=operation=new AbortController();
@@ -456,7 +458,7 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
         choose.disabled=open.disabled=true;
         refresh();
         progress.textContent='Eigene Vorlage und Antwortfelder werden abgeglichen …';
-        await owned.open(pair,id,current);
+        await owned.open(pair,id,current,token.paper,token.result.source,run.signal);
         if(current())done();
       }catch{
         if(current())progress.textContent='Diese Kopie konnte nicht unverändert zugeordnet werden. Prüfe deinen Zugang oder wähle den ursprünglichen Entwurf.';
@@ -662,4 +664,27 @@ export function paintCoverage(node, report, {jump,add,split,layout}) {
     node.append(more);
   }
   if(add)modelHelp(node,report);
+}
+
+// Prepare the whole set before mutating the new, unsaved copy. The solution PDF
+// never reaches this function. Do not retain a partial layout after cancellation.
+export async function attachOriginalPaper(draft,paper,source,current,signal,count,worksheets=localWorksheets,cropper=originalCrops){
+  const check=()=>{signal?.throwIfAborted();if(!current())throw Error('Auswahl geändert');};
+  check();
+  const {importWorksheet}=await worksheets();
+  check();
+  const sheet=await importWorksheet(paper,{signal});
+  check();
+  if(!source || sheet.sourceSha256!==source)throw Error('Aufgabenblatt geändert');
+  const crops=await cropper(sheet);
+  check();
+  if(!crops.length || crops.length!==draft.questions.length)throw Error('Aufgaben fehlen');
+  const media=await Promise.all(crops.map(async(crop,i)=>{
+    const q=draft.questions[i];
+    if(!q.text.startsWith(crop.id+')') || crop.fields.length!==count([q]))throw Error('Antwortfelder prüfen');
+    const data=crop.imageDataUrl;
+    return {imageDataUrl:data,imageByteSize:atob(data.split(',')[1]).length,imageAlt:await originalImageAlt(q,crop)};
+  }));
+  check();
+  media.forEach((value,i)=>Object.assign(draft.questions[i],value));
 }

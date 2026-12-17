@@ -176,3 +176,45 @@ Zuerst die Eingaben und Bewertungsbeziehungen der Preisrechnungsprobe durchgäng
 ---
 
 **Arbeitsgrundlage** · [Aufgabenübergabe](https://github.com/HerrLoeffler/Hausaufgabe/blob/f4b19cf4ef4a482138e15b3ebc657c65ddf5fdfa/workstreams/old-paper-native-20261215.md) · [Prüfmodul](https://github.com/HerrLoeffler/Hausaufgabe/blob/f4b19cf4ef4a482138e15b3ebc657c65ddf5fdfa/tools/old-paper-native/paper-check.mjs) · lokaler Originalabgleich und Feldkoordinaten der Preisrechnungsprobe. Die beschriebenen Erweiterungen und Abnahmen sind geplant. Dieser Plan löst keine Veröffentlichung und keinen Modellauftrag aus.
+
+## Nachtrag am 17. Dezember · Original und GradeCrew zusammenführen
+
+### Weshalb sah der Entwurf so anders aus?
+
+Die bisherige Blattansicht zeichnet die PDF-Seiten und kennt die Lage der freien Felder. Der allgemeine Testeditor lädt Aufgaben aus einer anderen Datenstruktur. Der Neuaufbau kann Text neu formulieren, Bilder auf einzelne Grafiken reduzieren und mehrere freie Felder zu einer Antwort zusammenfassen. Die Zahl der erkannten Felder in der Blattansicht sagt deshalb wenig darüber aus, was am Ende bei der Klasse ankommt. Emmis reguläre Bearbeitung sitzt im Testeditor. Oskars Aufgabenlabor hat einen eigenen Einstieg. Der Sondereditor hat diese Funktionen bisher nicht vollständig angebunden.
+
+### Wie die Lehrkraft künftig arbeitet
+
+1. Aufgabenblatt und Lösung gemeinsam auswählen. GradeCrew prüft beide Dokumente, ihre Reihenfolge, die Seitenzahl und die Verteilung der Felder. Für dieses geprüfte Dateipaar lässt sich eine passende eigene Vorlage als neue private Kopie öffnen. Der Ausgangstest bleibt unangetastet.
+2. Im gewohnten Editor bleiben Aufgabentyp, Bild, Punkte, Lösungen und die Überarbeitung durch Emmi erreichbar. Oskar hilft über das Aufgabenlabor bei einem anderen Aufgabentyp. Eine Variante soll erst nach bewusster Übernahme in die Kopie gelangen. Die Ansicht darf keinen kostenpflichtigen Auftrag selbst auslösen.
+3. In der Vorschau stehen Text und Grafik im räumlichen Zusammenhang des Arbeitsblatts. Am Beispiel des Rucksacks bleibt das Preisschild rechts neben dem Arbeitsauftrag. Beim Wechsel zur Liste bleiben bereits getippte Werte erhalten.
+4. Vor der Freigabe prüfen Lehrkraft und Testlauf die fachliche Zuordnung. Wenn eine Änderung am Text, den Punkten oder der Tabelle den Abgleich ungültig macht, verschwindet das alte Faksimile in der Schüleransicht. Die bearbeitbaren Felder bleiben erhalten. Die automatische Neugestaltung eines geänderten Bildes ist ein gesonderter Arbeitsschritt.
+
+### Technische Umsetzung für die Preisrechnung
+
+Der Browser rendert erneut nur das Aufgabenblatt und vergleicht seine Prüfsumme mit der zuvor gewählten Datei. Er zerlegt die vier Seiten entlang der Aufgabengrenzen. Bei geteilten Aufgaben bleiben Überschrift und gemeinsame Anweisung lesbar. Die 15 Ausschnitte entstehen lokal. Keine Schülerdaten, Musterlösungen, PDF-Dateien oder privaten Bilder werden im öffentlichen Paket abgelegt. Das Speichern der privaten Kopie übernimmt die Aufgabenausschnitte. Der Korrekturschlüssel bleibt getrennt.
+
+Die Lage eines Eingabefeldes ergibt sich aus seiner linken oberen Ecke relativ zum Ausschnitt und seiner Breite und Höhe. Alle vier Größen werden durch die zugehörige Bilddimension geteilt. Das ermöglicht eine gemeinsame Skalierung. Der Abgleich prüft Teilnummer, Feldanzahl und Grenzen vor dem Einsetzen des gesamten Satzes. Eine Bildkennung bindet Geometrie, Bild, Fragetext, Punkte, Einheit und sichtbare Tabellenstruktur aneinander. Sie dient der Erkennung veralteter Darstellungen. Die Zugriffsprüfung erfolgt separat.
+
+Vorschau und Prüfungsmodus verwenden dieselben Eingabeelemente weiter. Das erhält Tastaturbedienung, Rechenhilfe, Wiederherstellung und Zeitabgabe. Auf schmalen Geräten öffnet zunächst die Liste mit einer Wahlmöglichkeit für das Original. Die vierseitige Seitenansicht bleibt zum Vergleich erhalten. Der Editor zerlegt die neun Aufgaben in 15 Karten, sodass Teilaufgaben einzeln bearbeitbar sind.
+
+| Aufgabe | Felder einschließlich Nebenrechnung | Punkte |
+| --- | ---: | ---: |
+| 1 | 18 | 6 |
+| 2 | 6 | 2 |
+| 3 | 4 | 2 |
+| 4 | 7 | 3 |
+| 5 | 4 | 3 |
+| 6 | 4 | 3 |
+| 7 | 4 | 3 |
+| 8 | 4 | 3 |
+| 9 | 3 | 4 |
+| Gesamt | 54 | 29 |
+
+Aufgabe 8 erhält drei Punkte laut Lösung. Auf dem Aufgabenblatt fehlt dort die Zahl. Aufgabe 4 enthält sechs bewertete Tabellenzellen und eine freiwillige lokale Nebenrechnung. Insgesamt fließen 53 Werte in die Abgabe ein. Die 52 Kriterien des getrennten Bewertungsrasters sind eine weitere Prüfebene.
+
+### Grenzen und Abnahme
+
+Der direkte Abgleich gilt für dieses geprüfte Dateipaar und die zuvor abgeglichene private Vorlage mit sieben Bildern. Die nachträglich manuell angepasste Anschauungskopie auf Staging ist dafür keine Ausgangsvorlage. Für weitere Blätter braucht es dieselbe Prüfung der Zuordnung, einschließlich abweichender Formate und unlesbarer Bereiche. Bei unklarer Zuordnung muss die Lehrkraft die Stelle am Original korrigieren können. Vorschläge von Remy oder Oskar bleiben überprüfbar.
+
+Vor der Abnahme auf Staging alle sechs Hosting-Dateien auf der aktuellen Version abgleichen, mit beiden PDFs neu beginnen, Darstellung auf Desktop und Tablet prüfen, alle 53 Werte abgeben und eine gezielt falsche Tabellenzelle durch Wilma und die Lehrkraft nachprüfen lassen. Erwartet werden 28,5 von 29 nur dann, wenn die offenen 24 Punkte vollständig bestätigt werden. Endnote und Freigabe bleiben bei der Lehrkraft.

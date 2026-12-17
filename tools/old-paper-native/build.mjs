@@ -28,7 +28,7 @@ entry=once(entry,"terminalNotice=false;sourceFile=inputs.paper", "terminalNotice
 entry=once(entry,'render();if(start.disabled)return;', 'render();if(start.disabled||!preflight.beforeSend(sourceFile,solutionFile))return;');
 entry=once(entry,'input={sourceFile,solutionFile,sourceRights:', 'input={sourceFile,solutionFile,paperSummary:preflight.summary(),sourceRights:');
 
-app="import {mountImportRevision,eligiblePaperSource,prepareOwnedPaper,paperNoteText,answerFieldCount,bindPaperKey,answerPrompt,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
+app="import {attachOriginalPaper,mountOriginalView,originalAltText,isOriginalImage,mountImportRevision,eligiblePaperSource,prepareOwnedPaper,paperNoteText,answerFieldCount,bindPaperKey,answerPrompt,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
 // Keep the legacy ownership, revision, consent and ordering checks for bulk
 // repair, but make its proposed answer fields match the individual action.
 app=once(app,' const list=candidates();if(!list.length)return;',` const list=candidates();if(!list.length)return;
@@ -64,7 +64,7 @@ app=once(app,'  const rebuild=(input,context)=>{',`  const ownedPaper={
       const actor=digitizationScope();
       return state.quizzes.filter(q=>eligiblePaperSource(pair,q,actor?.uid)).map(q=>({id:q.id,title:q.title}));
     },
-    async open(pair,id,current){
+    async open(pair,id,current,paperFile,sourceHash,signal){
       const actor=digitizationScope();
       const source=state.quizzes.find(q=>q.id===id);
       const check=()=>{
@@ -90,6 +90,7 @@ app=once(app,'  const rebuild=(input,context)=>{',`  const ownedPaper={
       const draft=await prepareOwnedPaper({pair,quiz,uid:actor.uid,questions:qs.docs.map(d=>d.data()),
         clean:q=>sanitizeQuestionForSave(q),scale:getQuizScale(quiz),makeId:()=>randomId('q'),
         validate:validateQuizQuestions,fieldCount:answerFieldCount,noteText:paperNoteText});
+      await attachOriginalPaper(draft,paperFile,sourceHash,current,signal,answerFieldCount);
       check();
       await fresh();
       check();
@@ -265,6 +266,15 @@ app=once(app," const cards=[...$('questionList').querySelectorAll('.digitizedQue
    const host=menu.parentElement;
    if(host?.id==='gcOriginalSheet')host.prepend(menu);
  }`);
+// Raw coordinates are storage-only. Keep them out of labels and Emmi prompts.
+app=once(app,'    qRoot.appendChild(section);','    qRoot.appendChild(section);\n    void mountOriginalView(section,q);');
+app=app.replace(/^  copy\.mediaIntent = .*$/m,line=>'  copy.mediaIntent = isOriginalImage(q) ? {kind:"none",prompt:"",altText:""} : '+line.split(' = ')[1]);
+app=once(app,'fixedImageAlt: String(question.imageAlt || "")','fixedImageAlt: originalAltText(question)');
+for(const anchor of ['escapeHtml(q.imageAlt || contentLabels.questionImage)','escapeHtml(q.imageAlt || "Abbildung zur Aufgabe")','escapeHtml(q.imageAlt || "")','img.alt = q.imageAlt ||']){
+  app=once(app,anchor,anchor.replace('q.imageAlt','originalAltText(q)'));
+}
+app=once(app,'    alt.querySelector("input").addEventListener("input",','    if(isOriginalImage(q)) alt.querySelector("input").readOnly=true;\n    alt.querySelector("input").addEventListener("input",');
+app=once(app,'    q.imageAlt = q.imageAlt || "";','    q.imageAlt = isOriginalImage(q) ? "" : q.imageAlt || "";');
 mkdirSync(out);
 buildSecure(secureDir,out);
 writeFileSync(join(out,'app.js'),app);
@@ -274,8 +284,10 @@ const localText=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 const parts=[
   localText('answer-fields.mjs'),
   localText('owned-template.mjs'),
+  localText('original-crops.mjs'),
+  localText('original-view.mjs'),
   localText('import-revision.mjs'),
-  localText('paper-check.mjs').replace(/^import .*(?:answer-fields|owned-template)\.mjs.*$/gm,''),
+  localText('paper-check.mjs').replace(/^import .*(?:answer-fields|owned-template|original-crops|original-view)\.mjs.*$/gm,''),
   localText('fields.mjs').replace(/^export /gm,''),
   localText('score-loader.js'),
   'const roomStyle='+JSON.stringify(localText('sheet-room.css'))+';',
