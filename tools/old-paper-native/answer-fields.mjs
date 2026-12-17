@@ -1,0 +1,319 @@
+// The labels are an editable last line of the public prompt. They survive
+// GradeCrew's regular text-question serializer and carry no grading metadata.
+const note = 'Nebenrechnung (freiwillig, wird nicht gespeichert oder abgegeben)';
+export const paperNoteText=note;
+const groups = new WeakMap();
+const lastLine = q => String(q?.text || '').trimEnd().split(/\r?\n/).pop().trim();
+const workingNote = q => q?.type === 'visual' && lastLine(q) === note;
+const textNote = q => q?.type==='text' && answerFieldLabels(q).at(-1)===note;
+export const hasWorkingNote = q => workingNote(q)||textNote(q);
+function submittedLabels(q){
+  const labels=answerFieldLabels(q);
+  return labels.at(-1)===note?labels.slice(0,-1):labels;
+}
+const fieldQuestion = q => q?.type === 'text' && q.answerFormat !== 'essay' &&
+  !q.scanMode && q.audioPresentation !== 'listening-only' && q.manualReview !== false;
+
+export function answerFieldLabels(q) {
+  if (!fieldQuestion(q)) return [];
+  const match = /^Antwortfelder:\s*(.+)$/u.exec(lastLine(q));
+  if (!match) return [];
+  const labels = match[1].split('·').map(label => label.trim());
+  if (labels.length < 2 || labels.length > 12 || new Set(labels).size !== labels.length ||
+      labels.some(label => !label || label.length > 80 || /[:\u0000-\u001f]/u.test(label))) return [];
+  return labels;
+}
+
+export function answerPrompt(q) {
+  const text = String(q?.text || '');
+  if (!workingNote(q) && !answerFieldLabels(q).length) return text;
+  return text.trimEnd().split(/\r?\n/).slice(0, -1).join('\n').trimEnd() || text;
+}
+
+// Keep same-type revisions editable when a rewriting service omits layout.
+// A changed list of valid labels is itself a deliberate layout replacement.
+export function preserveAnswerFields(sourceQuestion, nextQuestion) {
+  if (!sourceQuestion || !nextQuestion || sourceQuestion.type !== nextQuestion.type ||
+      !String(nextQuestion.text || '').trim()) return nextQuestion;
+  const text = nextQuestion.text.trimEnd();
+  const manual = {...nextQuestion, manualReview:true};
+  if (fieldQuestion(manual) && sourceQuestion.manualReview === true && answerFieldLabels(sourceQuestion).length) {
+    // The rewriting service can collapse all newlines to spaces.
+    const marker = text.lastIndexOf('Antwortfelder:');
+    const prompt = marker < 0 ? text : text.slice(0, marker).trimEnd();
+    if (!prompt) return nextQuestion;
+    const updated = marker < 0 ? '' : text.slice(marker);
+    const line = answerFieldLabels({...manual,text:updated}).length ? updated : lastLine(sourceQuestion);
+    return {...manual, text: prompt + '\n' + line};
+  }
+  if (workingNote(sourceQuestion)) {
+    let task;
+    try { task = JSON.parse(nextQuestion.visualTask); } catch { return nextQuestion; }
+    if (task?.format !== 'table') return nextQuestion;
+    const base = text.endsWith(note) ? text.slice(0, -note.length).trimEnd() : text;
+    if (!base) return nextQuestion;
+    const prompt = base + '\n' + note;
+    return {...nextQuestion, text: prompt, visualTask: JSON.stringify({...task, prompt})};
+  }
+  return nextQuestion;
+}
+
+// One human-readable answer per native text question. Indent continuation
+// lines so that even a pasted line starting with another label is reversible.
+function encode(labels, values) {
+  if (!values.some(value => value.trim())) return '';
+  return labels.map((label, i) => label + ': ' + values[i].replaceAll('\n', '\n ')).join('\n');
+}
+
+function decode(labels, answer) {
+  if (!answer) return labels.map(() => '');
+  const lines = answer.split(/\n(?! )/u);
+  if (lines.length !== labels.length || lines.some((line, i) => !line.startsWith(labels[i] + ': '))) return null;
+  return lines.map((line, i) => line.slice(labels[i].length + 2).replaceAll('\n ', '\n'));
+}
+
+export function answerFieldsComplete(q, value) {
+  const labels = submittedLabels(q);
+  if (!labels.length) return undefined;
+  const text = String(value ?? '');
+  const values = decode(labels, text);
+  return values ? values.every(value => !!value.trim()) : !!text.trim();
+}
+
+export function answerFieldsValue(section) {
+  const fields = groups.get(section);
+  if (!fields) return undefined;
+  if (fields.legacy) return fields.legacy.value;
+  return encode(fields.labels, fields.inputs.map(input => input.value));
+}
+
+function syncLimits(fields) {
+  const content = fields.inputs.map(input => input.value);
+  const used = content.reduce((n, value) => n + value.replaceAll('\n', '\n ').length, 0);
+  // One new character may be a line break and consume a second character.
+  const room = Math.max(0, Math.floor((fields.capacity - used) / 2));
+  for (const input of fields.inputs) input.maxLength = input.value.length + room;
+}
+
+export function restoreAnswerFields(section, value) {
+  const fields = groups.get(section);
+  if (!fields) return false;
+  const text = String(value ?? '');
+  const values = decode(fields.labels, text);
+  if (values) {
+    fields.legacy?.parentElement?.remove();
+    fields.legacy = null;
+    fields.grid.hidden = false;
+    fields.grid.style.display = 'grid';
+    fields.inputs.forEach((input, i) => { input.value = values[i]; });
+    syncLimits(fields);
+  } else {
+    // Older, unstructured drafts must remain intact and editable.
+    fields.grid.hidden = true;
+    fields.grid.style.display = 'none';
+    if (!fields.legacy) {
+      const row = section.ownerDocument.createElement('label');
+      row.textContent = 'Gespeicherte Antwort';
+      const input = section.ownerDocument.createElement('textarea');
+      input.rows = 6;
+      input.maxLength = fields.limit;
+      row.append(input);
+      fields.grid.after(row);
+      fields.legacy = input;
+    }
+    fields.legacy.value = text;
+  }
+  return true;
+}
+
+function renderBar(grid, rows, q, labels) {
+  // Attach a diagram only when both the visible givens and the labels agree.
+  if (labels.length !== 3 || labels[1] !== 'Rechter Teil' || labels[2] !== 'Gleichung in Worten') return;
+  const whole = labels[0] === 'Linker Teil' && q.text.includes('Der ganze Balken steht für den alten Preis.');
+  const left = labels[0] === 'Ganzer Balken' && q.text.includes('Der linke Teil steht für den alten Preis.');
+  if (!whole && !left) return;
+  grid.style.gridTemplateColumns = 'minmax(0, 3fr) minmax(0, 2fr)';
+  const given = grid.ownerDocument.createElement('strong');
+  given.textContent = 'alter Preis';
+  given.style.cssText = 'display:grid;place-items:center;min-height:44px;text-align:center;padding:6px;color:#21334d';
+  const [top, first, second] = whole ? [given, rows[0], rows[1]] : [rows[0], given, rows[1]];
+  top.style.gridColumn = rows[2].style.gridColumn = '1 / -1';
+  top.style.borderBottom = '2px solid currentColor';
+  top.style.paddingBottom = '6px';
+  first.style.background = whole ? '#e2f6ec' : '#fce8e7';
+  second.style.background = whole ? 'repeating-linear-gradient(130deg,#dff3ea 0 6px,#b0dfcb 6px 9px)' : '#ffd2ce';
+  for (const row of [first, second]) {
+    row.style.padding = '8px';
+    row.style.color = '#172d3a';
+  }
+  grid.replaceChildren(top, first, second, rows[2]);
+}
+
+export function mountAnswerFields(section, q) {
+  const labels = submittedLabels(q);
+  if (!labels.length) return false;
+  if (groups.has(section)) return true;
+  const doc = section.ownerDocument;
+  const grid = doc.createElement('div');
+  grid.className = 'gc-answer-fields';
+  grid.setAttribute('role', 'group');
+  grid.setAttribute('aria-label', 'Antwortfelder');
+  grid.style.cssText = 'display:grid;gap:12px 8px;grid-template-columns:minmax(0,1fr);margin:12px 0;min-width:0';
+  const pairs = labels.length % 2 === 0 && labels.every((label, i) =>
+    label === 'Zeile ' + (1 + Math.floor(i / 2)) + (i % 2 ? ' rechts' : ' links'));
+  if (pairs) grid.style.gridTemplateColumns = 'repeat(2,minmax(0,1fr))';
+  const rows = [], inputs = [];
+  for (const label of labels) {
+    const row = doc.createElement('label');
+    row.style.cssText = 'display:grid;gap:5px;min-width:0;align-content:start;overflow-wrap:anywhere;font-weight:600';
+    row.textContent = label;
+    const input = doc.createElement('textarea');
+    input.rows = pairs || /^(Linker Teil|Rechter Teil|Ganzer Balken)$/u.test(label) ? 1 :
+      /^Rechnung|^Rechenweg/u.test(label) ? 4 : 2;
+    input.style.cssText = 'display:block;width:100%;box-sizing:border-box;min-width:0;min-height:44px;resize:vertical;font:inherit;font-weight:400;margin:0';
+    input.autocomplete = 'off';
+    row.append(input);
+    grid.append(row);
+    rows.push(row);
+    inputs.push(input);
+  }
+  renderBar(grid, rows, q, labels);
+  const limit = Math.min(20000, Number(q.maxTextChars) || 20000);
+  const capacity = limit - labels.join('\n').length - 2 * labels.length;
+  if (capacity < labels.length) return false;
+  const fields = {grid, labels, inputs, limit, capacity};
+  syncLimits(fields);
+  grid.addEventListener('input', () => syncLimits(fields));
+  groups.set(section, fields);
+  section.append(grid);
+  if(textNote(q))mountWorkingNote(section,q);
+  return true;
+}
+
+// The visual response accepts only the native table cell IDs. A free note
+// must remain local, separate from the table and from the following question.
+export function mountWorkingNote(section, q) {
+  if (!hasWorkingNote(q)) return false;
+  if (section.querySelector('.gc-working-note')) return true;
+  const doc = section.ownerDocument;
+  const row = doc.createElement('label');
+  row.className = 'gc-working-note';
+  row.style.cssText = 'display:grid;gap:6px;margin:12px 0;min-width:0';
+  row.textContent = note;
+  const input = doc.createElement('textarea');
+  input.rows = 4;
+  input.autocomplete = 'off';
+  input.spellcheck = false;
+  input.style.cssText = 'width:100%;box-sizing:border-box;resize:vertical';
+  for (const kind of ['input', 'change']) input.addEventListener(kind, event => event.stopPropagation());
+  row.append(input);
+  section.append(row);
+  // The visual controller may mount after the section enters the document.
+  const Observer = doc.defaultView?.MutationObserver;
+  if (Observer) {
+    new Observer(() => {
+      const board = section.querySelector('.gc-visual');
+      if (board && board.nextSibling !== row) board.after(row);
+    }).observe(section, {childList:true});
+  }
+  return true;
+}
+
+// Do not let a routine rewording silently turn a structured answer into an
+// automatically graded string, a different exercise or an empty grading key.
+function tableSize(q) {
+  try {
+    const {format,spec,solution}=JSON.parse(q.visualTask);
+    if(format!=='table'||!Array.isArray(solution?.cells))return 0;
+    const count=spec.rows.flat().filter(c=>c.input===true).length;
+    return solution.cells.length===count ? count : 0;
+  } catch {return 0;}
+}
+export function checkedPaperRevision(source, next, targetType) {
+  const count = answerFieldLabels(source).length;
+  const table = workingNote(source);
+  if (!count && !table || targetType && targetType !== source.type) return next;
+  const repaired = preserveAnswerFields(source, next);
+  if (source.type !== repaired?.type || textNote(source)!==textNote(repaired) || (count && count!==answerFieldLabels(repaired).length) ||
+      (table && (!workingNote(repaired) || !tableSize(source) || tableSize(source)!==tableSize(repaired))) ||
+      (count && source.acceptedAnswers?.length && !repaired.acceptedAnswers?.some(x=>String(x).trim()))) {
+    throw Error('Emmis Vorschlag verliert Antwortfelder oder die Musterlösung. Die bisherige Aufgabe bleibt erhalten. Für einen Formatwechsel wähle den Typ direkt an der Aufgabe.');
+  }
+  return repaired;
+}
+
+export function bindPaperKey(host, q, label, manual, mark) {
+  if(!answerFieldLabels(q).length || q.manualReview!==true)return;
+  const doc=host.ownerDocument;
+  const title=doc.createElement('span');
+  title.textContent='Musterlösung und Bewertungshinweise · nur für die Lehrkraft';
+  const values=q.acceptedAnswers||[];
+  const items=values.length?values:[''];
+  label.replaceChildren(title);
+  items.forEach((value,i)=>{
+    const box=doc.createElement('textarea');
+    box.setAttribute('aria-label','Musterlösung und Bewertungshinweise '+(i+1));
+    box.rows=3;
+    box.value=value;
+    box.addEventListener('input',()=>{
+      q.acceptedAnswers=Array.from(label.querySelectorAll('textarea'),el=>el.value).filter(s=>s.trim());
+      mark();
+    });
+    label.append(box);
+  });
+  const control=manual.querySelector('input');
+  control.checked=true;
+  control.disabled=true;
+  control.title='Die Antwortfelder werden gemeinsam geprüft.';
+}
+export function mountFieldEditor(host, q, changed) {
+  if(q.type!=='text' || q.answerFormat==='essay' || q.audioPresentation==='listening-only' || q.scanMode) return;
+  const labels=answerFieldLabels({...q,manualReview:true});
+  const doc=host.ownerDocument;
+  const tools=doc.createElement('details');
+  const summary=doc.createElement('summary');
+  summary.textContent=labels.length ? labels.length+' Antwortfelder bearbeiten' : 'Mehrere Antwortfelder anlegen';
+  const hint=doc.createElement('p');
+  hint.textContent='Pro Zeile eine Bezeichnung. Die Klasse füllt jedes Feld einzeln aus. Alle Schritte werden zusammen als Freitext zur manuellen Prüfung abgegeben.';
+  const edit=doc.createElement('textarea');
+  edit.rows=Math.max(3,labels.length);
+  edit.setAttribute('aria-label','Beschriftungen der Antwortfelder');
+  edit.placeholder='Gegeben\nGesucht\nRechenweg\nAntwortsatz';
+  edit.value=labels.join('\n');
+  edit.style.width='100%';
+  const submit=doc.createElement('button');
+  submit.type='button';
+  submit.className='button secondary';
+  submit.textContent='Felder übernehmen';
+  const error=doc.createElement('p');
+  error.setAttribute('role','alert');
+  const source=q.text;
+  const save=remove=>{
+    if(source!==q.text && JSON.stringify(labels)!==JSON.stringify(answerFieldLabels({...q,manualReview:true}))){error.textContent='Die Feldliste wurde im Fragetext geändert. Bitte die Aufgabe erneut öffnen.';return;}
+    const plain=answerPrompt({...q,manualReview:true}).trimEnd();
+    const rows=edit.value.split('\n').map(s=>s.trim()).filter(Boolean);
+    const text=remove?plain:plain+'\nAntwortfelder: '+rows.join(' · ');
+    if(!plain.trim() || /^Antwortfelder:/mu.test(plain)){
+      error.textContent='Gib zuerst einen Aufgabentext ohne eigene Feldliste ein.';return;
+    }
+    if(!remove && (!rows.length || rows.length!==answerFieldLabels({...q,text,manualReview:true}).length)){
+      error.textContent='Bitte 2 bis 12 verschiedene Bezeichnungen mit je höchstens 80 Zeichen ohne Doppelpunkt und Mittelpunkt eingeben.';return;
+    }
+    if(text.length>2000){error.textContent='Bitte kürze die Aufgabe einschließlich Feldliste auf 2.000 Zeichen.';return;}
+    q.text=text;
+    q.manualReview=true;
+    changed();
+  };
+  submit.onclick=()=>save(false);
+  tools.append(summary,hint,edit,submit);
+  if(labels.length){
+    const remove=doc.createElement('button');
+    remove.type='button';
+    remove.className='button secondary';
+    remove.textContent='Ein gemeinsames Textfeld';
+    remove.onclick=()=>save(true);
+    tools.append(remove);
+  }
+  tools.append(error);
+  host.append(tools);
+}

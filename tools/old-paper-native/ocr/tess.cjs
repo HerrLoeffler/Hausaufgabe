@@ -1,0 +1,20 @@
+const fs=require("node:fs"), path=require("node:path")
+const root=path.resolve(process.argv[2])
+const create=require(root+"/core/tesseract-core-lstm.js")
+;(async()=>{
+let mod=await create({wasmBinary:fs.readFileSync(root+"/tesseract/dist/tesseract-core-lstm.wasm")})
+mod.FS.writeFile('deu.traineddata',fs.readFileSync(root+'/lang/deu.traineddata'))
+let api=new mod.TessBaseAPI()
+if(api.Init(null,'deu',1)!==0) throw Error('Tesseract init')
+api.SetPageSegMode(11)
+for(let file of process.argv.slice(3)){
+  mod.FS.writeFile('/input',fs.readFileSync(file))
+  if(api.SetImageFile(1,0)===1)throw Error('PNG')
+  api.SetSourceResolution(236)
+  if(api.Recognize(null)!==0)throw Error('OCR')
+  let text=api.GetTSVText(0)
+  fs.writeFileSync(file+'.tsv',text)
+  api.Clear()
+}
+api.End()
+})()
