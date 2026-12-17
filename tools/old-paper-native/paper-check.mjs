@@ -63,6 +63,15 @@ export async function inspectFiles({paper, key, bundle, signal, progress, worksh
         fields:sheet.pages.reduce((n,p)=>n+p.fields.length,0),
         points:positive(sheet.totalPoints) ? sheet.totalPoints : null
       };
+      // Keep question-level counts local. Neither serialize them in the request
+      // nor retain the document, bounding boxes, labels or answer keys.
+      const fields=sheet.pages.flatMap(p=>p.fields);
+      if(tasks.length && tasks.every((t,i)=>t.task===i+1) &&
+          fields.every(f=>Number.isSafeInteger(f.task)&&f.task>=1&&f.task<=tasks.length)){
+        const counts=Array(tasks.length).fill(0);
+        for(const f of fields)counts[f.task-1]++;
+        Object.defineProperty(result.layout,'fieldCounts',{value:Object.freeze(counts)});
+      }
     }
   }
   if (pdf(key)) {
@@ -102,33 +111,70 @@ export function asManualDraft(data, normalize, validate) {
   return {quiz,questions};
 }
 
-// A teacher explicitly chooses numeric cells and confirms equal point weights.
-// Blank columns/rows without context are ambiguous and cannot be expanded.
-export function numericCells(group) {
-  const tables=group?.richBlocks?.filter(b=>b.kind==='table')||[];
-  if(tables.length!==1 || !positive(group.displayedPoints))return [];
-  const [{columns,rows}]=tables;
-  if(!Array.isArray(columns)||!Array.isArray(rows)||!columns.length||!rows.length||
-     columns.some(c=>typeof c!=='string'||!c.trim()))return [];
-  const cells=[];
-  for(const [r,row] of rows.entries()){
-    if(!Array.isArray(row)||row.length!==columns.length||row.some(c=>typeof c!=='string')||!row.some(c=>c.trim()))return [];
-    row.forEach((value,i)=>{
-      if(!value.trim())cells.push({
-        row:r+1,column:i+1,
-        text:'Tabellenzeile '+(r+1)+' · Spalte '+(i+1)+' („'+columns[i].trim()+'“). Trage die fehlende Zahl ein.'
-      });
-    });
+const validId = id => typeof id==='string' && !!id.trim();
+const tableBlocks = g => Array.isArray(g?.richBlocks) ? g.richBlocks.filter(b=>b?.kind==='table') : [];
+
+// Detect structure without guessing which scoring rule applies. A completely
+// blank row needs explicit numeric confirmation, never a default assignment.
+function tableStructure(group,blankAllowed){
+  const blocks=tableBlocks(group);
+  if(!blocks.length || !validId(group.id))return null;
+  const fields=[],lines=[];
+  for(const [index,{columns,rows}] of blocks.entries()){
+    if(!Array.isArray(columns)||!Array.isArray(rows)||!columns.length||!rows.length||
+      Array.from(columns).some(c=>typeof c!=='string'||!c.trim()))return null;
+    const table=index+1;
+    for(const [r,row] of rows.entries()){
+      if(!Array.isArray(row)||row.length!==columns.length||row.some(c=>typeof c!=='string')||
+         (!blankAllowed && !row.some(c=>c.trim())))return null;
+      const ids=[];
+      for(const [i,value] of row.entries()){
+        if(typeof value!=='string')return null;
+        if(value.trim())continue;
+        if(fields.length>=100)return null;
+        const id=group.id+'-t'+table+'-r'+(r+1)+'-c'+(i+1);
+        ids.push(id);
+        const prefix=blocks.length>1?'Tabelle '+table+' · ':'';
+        fields.push({id,table,row:r+1,column:i+1,type:'number',
+          text:prefix+'Tabellenzeile '+(r+1)+' · Spalte '+(i+1)+' („'+columns[i].trim()+'“). Trage die fehlende Zahl ein.'});
+      }
+      if(ids.length)lines.push(ids);
+    }
   }
+  return fields.length?{fields,lines}:null;
+}
+
+// A separate rubric, never flattened to one independent score per cell.
+// The source must have been reviewed by the caller before passing both flags.
+export function confirmedTablePlan(group,confirmation){
+  if(confirmation?.numericConfirmed!==true || confirmation.weightsConfirmed!==true ||
+     !positive(group?.displayedPoints) || group.displayedPoints>100)return null;
+  const {mode,weights}=confirmation;
+  if(!['row','cell'].includes(mode)||!Array.isArray(weights))return null;
+  const parts=tableStructure(group,true);
+  if(!parts)return null;
+  const units=mode==='row'?parts.lines:parts.fields.map(f=>[f.id]);
+  if(units.length!==weights.length || !units.every((_,i)=>positive(weights[i])) ||
+     weights.reduce((sum,n)=>sum+n,0)!==group.displayedPoints)return null;
+  return {fields:parts.fields,criteria:units.map((fieldIds,i)=>({fieldIds,points:weights[i]}))};
+}
+
+// Preview only. The existing editor's single-action confirmation and bulk
+// checkbox are required before applying equal weights to a single table.
+export function numericCells(group) {
+  if(tableBlocks(group).length!==1 || !positive(group.displayedPoints))return [];
+  const cells=tableStructure(group,false)?.fields;
+  if(!cells || cells.length<2 || cells.length>40)return [];
   const points=group.displayedPoints/cells.length;
-  if(cells.length<2||cells.length>40||!positive(points)||points>100)return [];
-  return cells.map(c=>({...c,points}));
+  if(!positive(points)||points>100)return [];
+  return cells.map(({row,column,text})=>({row,column,text,points}));
 }
 
 // The host has already checked that these are consecutive, unanswered parents
 // at the end of the draft. Prepare the WHOLE change before touching any row.
 export function planGroupAnswers(groups, existingCount) {
   if (!groups.length || !Number.isSafeInteger(existingCount) || existingCount < 0) return null;
+  if(groups.some(g=>!validId(g?.id))||new Set(groups.map(g=>g.id)).size!==groups.length)return null;
   const plan=[];
   let next=1, total=0;
   for (const g of groups) {
@@ -161,7 +207,7 @@ export function answerFieldCount(questions) {
     try {task=JSON.parse(q.visualTask);} catch {return null;}
     const rows=task?.spec?.rows;
     if(task?.format!=='table'||!Array.isArray(rows)||!rows.length||
-       !rows.every(row=>Array.isArray(row)&&row.length&&row.every(c=>typeof c?.input==='boolean')))return null;
+       !rows.every(row=>Array.isArray(row)&&row.length&&row.length===rows[0].length&&row.every(c=>typeof c?.input==='boolean')))return null;
     const cells=rows.flat().filter(c=>c.input).length;
     if(!cells)return null;
     count+=cells;
@@ -179,6 +225,17 @@ export function checkCoverage(groups, questions, layout) {
   const issues = [], hints = [];
   let points = 0, filled = 0, known = true;
   const ids = new Set(groups.map(g=>g.id));
+  const allIds=new Set();
+  for(const row of [...groups,...questions]){
+    if(!validId(row.id)||allIds.has(row.id)){
+      issues.push({message:'Eine Zuordnung fehlt oder ist doppelt. Prüfe die Kennungen von Aufgaben und Antworten.'});
+      break;
+    }
+    allIds.add(row.id);
+  }
+  const fields=answerFieldCount(questions);
+  const perGroup=Array.isArray(layout?.fieldCounts) ? layout.fieldCounts : [];
+  const numbered=new Set();
   const actionable = q => typeof q.text === 'string' && q.text.trim() &&
     (['text','number','truefalse'].includes(q.type) || (['single','multi'].includes(q.type) &&
       q.options?.length >= 2 && q.options.every(o=>o.text?.trim())));
@@ -203,6 +260,17 @@ export function checkCoverage(groups, questions, layout) {
   for (const [i,g] of groups.entries()) {
     const rows = questions.filter(q=>q.parentId===g.id);
     const title = 'Aufgabe '+(g.number || i+1);
+    const number=Number(g.number);
+    const expected=Number.isSafeInteger(number)&&number>0?perGroup[number-1]:null;
+    if(perGroup.length && !Number.isSafeInteger(expected))
+      hints.push({id:g.id,format:'answer',message:title+' · Die Zuordnung zum Original ist unklar. Prüfe Nummer und Teilaufgaben.'});
+    if(Number.isSafeInteger(expected)){
+      if(numbered.has(number))hints.push({id:g.id,message:title+' ist mehrfach nummeriert. Vergleiche die Zuordnung mit dem Original.'});
+      numbered.add(number);
+      const actual=answerFieldCount(rows);
+      if(rows.length && expected>0 && actual!==expected)hints.push({id:g.id,format:'answer',
+        message:title+' · '+expected+' mögliche Eingaben im Original, '+(actual==null?'Anzahl im Test unklar':actual+' im Test')+'. Prüfe die Zuordnung.'});
+    }
     if(suppliedStep(g))hints.push({id:g.id,format:'steps',message:title+' enthält ausgefüllte Angaben zu „Gegeben“ oder „Gesucht“. Soll die Klasse diese selbst bestimmen?'});
     if(g.richBlocks?.some(b=>b.kind==='diagram'&&b.shapes?.some(s=>s.label?.trim())))
       hints.push({id:g.id,format:'labels',message:title+' zeigt Diagrammbeschriftungen. Prüfe, ob sie eine gesuchte Antwort vorwegnehmen.'});
@@ -217,7 +285,11 @@ export function checkCoverage(groups, questions, layout) {
       else if (rows.length && rows.every(q=>positive(q.points)) && sum !== g.displayedPoints)
         issues.push({id:g.id,format:'points',message:title+' hat '+pointText(sum)+' statt '+pointText(g.displayedPoints)+' Punkte.'});
     }
-    if (rows.some(q=>q.type==='text') && [g,...rows].some(r=>r.richBlocks?.some(b=>b.kind==='table')))
+    const hasTable=[g,...rows].some(r=>tableBlocks(r).length);
+    if(rows.length===1 && rows[0].type==='text' && (hasTable||expected>1) &&
+      rows[0].text?.trim()==='Trage deine Lösung und deinen Rechenweg zur Aufgabe oben ein.')
+      issues.push({id:rows[0].id,format:hasTable?'table':'answer',message:title+' enthält nur einen allgemeinen Platzhalter. Ergänze passende Eingaben oder beschreibe ausdrücklich, wie alle Teile in diesem Feld beantwortet werden.'});
+    if (rows.some(q=>q.type==='text') && hasTable)
       hints.push({id:g.id,format:'table',message:title+' enthält eine Tabelle. Prüfe, ob die freie Antwort für alle Einträge reicht.'});
   }
   if (layout?.points && known && layout.points !== points) issues.push({format:'points',message:'Die Vorlage hat '+pointText(layout.points)+' Punkte, der Entwurf '+pointText(points)+'.'});
@@ -227,7 +299,10 @@ export function checkCoverage(groups, questions, layout) {
   visible.sort((a,b)=>Number(!!b.missing)-Number(!!a.missing));
   // Layout heuristics alone are not proof that a task is missing.
   if (layout?.groups && layout.groups !== groups.length+questions.filter(q=>!q.parentId).length) hints.push({message:'Die vermutete Gruppenzahl im PDF weicht ab. Vergleiche die Nummerierung am Original.'});
-  return {issues:visible,hints,points:known?points:null,filled,groups:groups.length,answers:questions.length};
+  if(layout?.fields>0 && fields!==layout.fields)hints.push({format:'answer',
+    message:fields==null?'Die Anzahl der Eingaben ist für dieses Format unklar. Prüfe die Schülervorschau.':
+      fields+' Eingaben im Test und '+layout.fields+' mögliche Eingaben im Original. Prüfe, ob jede Teilaufgabe beantwortet werden kann.'});
+  return {issues:visible,hints,points:known?points:null,filled,groups:groups.length,answers:questions.length,fields};
 }
 
 const el = (doc, tag, text='', cls='') => {
@@ -284,8 +359,9 @@ export function createCheck({dialog,active,openDraft,refresh,done}) {
     field.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}));
     field.focus();
   }
-  let ready=null, operation=null;
+  let ready=null, operation=null, room=null;
   function reset(all=false) {
+    room?.close(); room=null;
     operation?.abort();
     operation=null;
     ready=null;
@@ -298,7 +374,7 @@ export function createCheck({dialog,active,openDraft,refresh,done}) {
   function paint({busy,start,sourceFile,solutionFile}) {
     const checked=!!ready && ready.paper===sourceFile && ready.key===solutionFile && ready.bundle===(input.files[0]||null);
     if(!busy) start.textContent=operation?'Bitte warten …':!checked?'Dateien prüfen':ready.result.draft?'Im Editor öffnen':'Mit Remy digitalisieren';
-    if(operation) start.disabled=true;
+    if(operation||room) start.disabled=true;
     const locked=busy || !!operation;
     input.disabled=clearKey.disabled=clearPack.disabled=locked;
     clearPack.hidden=!input.files[0];
@@ -318,12 +394,50 @@ export function createCheck({dialog,active,openDraft,refresh,done}) {
     review.dataset.kind=kind;
     review.replaceChildren(el(doc,'strong',message));
   }
+  // This preview starts from the actual files. It never mutates the online draft.
+  async function tryOriginal(control) {
+    if(operation || room || !ready || !active() || !dialog.open || !control.isConnected)return;
+    const token=ready;
+    const current=()=>active() && dialog.open && ready===token && paper.files[0]===token.paper &&
+      (key.files[0]||null)===token.key && (input.files[0]||null)===token.bundle;
+    if(!current())return;
+    const run=operation=new AbortController();
+    const signal=run.signal;
+    const showProgress=t=>{if(!signal.aborted&&current())control.textContent=t;};
+    control.disabled=true;
+    refresh();
+    try{
+      showProgress('Original wird gelesen …');
+      const {importWorksheet,importSolution}=await localWorksheets();
+      if(!current())return;
+      const sheet=await importWorksheet(token.paper,{signal});
+      if(!current()||sheet.sourceSha256!==token.result.source)return;
+      const solution=pdf(token.key)&&token.result.solutionPages?await importSolution(token.key,{signal}):null;
+      if(!current())return;
+      let marks=[];
+      try{
+        showProgress('Punkte werden gelesen …');
+        marks=await gcReadMarks(sheet,{signal,onProgress:({done,total})=>showProgress('Punkte · '+done+' von '+total)});
+      }catch{if(signal.aborted)return}
+      if(!current())return;
+      room=openSheetRoom({doc,sheet,solution,marks,css:roomStyle,active:current,
+        onExit:()=>{room=null;if(current()){refresh();control.focus()}}});
+    }catch{
+      if(current())lead.textContent='Probelauf nicht möglich. Prüfe die PDF und die erkannten Felder.';
+    }finally{
+      if(run===operation){operation=null;control.disabled=false;control.textContent='Original lokal ausprobieren';refresh()}
+    }
+  }
   function present(result) {
     const {layout,draft,solutionPages}=result;
     if(layout) {
       show('Probe · '+plural(layout.pages,'Seite','Seiten')+(layout.points?' · '+pointText(layout.points)+' Punkte':''));
       review.append(el(doc,'p',plural(layout.groups,'Aufgabenbereich','Aufgabenbereiche')+' und '+plural(layout.fields,'Feld','Felder')+' im Seitenlayout erkannt. Die Zahl der Antworten kann im Editor abweichen.'));
     } else show('Dateiauswahl geprüft · Keine lokale Layoutanalyse der Probe.');
+    if(layout?.fields>0 && layout.groups>0){
+      const startLocal=button(doc,'Original lokal ausprobieren',()=>tryOriginal(startLocal));
+      review.append(startLocal,el(doc,'p','Ohne KI · Die Testeingaben bleiben lokal und verändern den Online-Entwurf nicht.'));
+    }
     if(result.omitted){
       review.dataset.kind='warn';
       review.append(el(doc,'p','Die lokale Vorschau reicht für diese Dateien nicht aus ('+result.omitted.join(', ')+'). Du kannst sie an Remy senden. Prüfe danach, ob alle Seiten übernommen wurden.'));
@@ -374,7 +488,7 @@ export function createCheck({dialog,active,openDraft,refresh,done}) {
   }
   reset(true);
   return {paint,reset,beforeSend(paperFile,keyFile){
-    if(operation)return false;
+    if(operation||room)return false;
     if(ready && ready.paper===paperFile && ready.key===keyFile && !ready.bundle && !input.files[0])return true;
     void check(paperFile,keyFile);
     return false;
@@ -478,7 +592,7 @@ export function paintCoverage(node, report, {jump,add,split,layout}) {
   const text=[groups?filled+' von '+groups+' Hauptaufgaben mit Antwort':'',plural(answers,'Antwortaufgabe','Antwortaufgaben'),
     points==null?'Punkte noch offen':pointText(points)+' Punkte'].filter(Boolean).join(' · ');
   node.replaceChildren(el(doc,'strong',title),el(doc,'p',text));
-  if(layout) node.append(el(doc,'p',plural(layout.fields,'Feld','Felder')+' auf dem Originalblatt. Das sind keine zusätzlichen Antwortfelder im Test.'));
+  if(layout) node.append(el(doc,'p',(report.fields==null?'Eingabezahl im Test unklar':plural(report.fields,'Eingabefeld','Eingabefelder')+' im Test')+' · '+plural(layout.fields,'mögliches Feld','mögliche Felder')+' im Original.'));
   if(!issues.length) node.append(el(doc,'p','Vergleiche noch die Inhalte und privaten Lösungen mit der Vorlage.'));
   const addRow=(host,row)=>{
     const line=el(doc,'div','','paperIssue');
@@ -496,7 +610,7 @@ export function paintCoverage(node, report, {jump,add,split,layout}) {
     host.append(line);
   };
   if(issues.length)addRow(node,issues[0]);
-  if(hints.length)node.append(el(doc,'p','Vergleiche sichtbare Angaben und Beschriftungen mit der Vorlage. Sind gesuchte Antworten schon eingetragen?'));
+  if(hints.length)node.append(el(doc,'p','Vergleiche die Eingaben, Beschriftungen und sichtbaren Angaben mit dem Original.'));
   if(issues.length>1 || hints.length){
     const more=el(doc,'details');
     more.append(el(doc,'summary',[issues.length>1?plural(issues.length-1,'weiterer Prüfpunkt','weitere Prüfpunkte'):'',

@@ -1,0 +1,9 @@
+*
+!.gitignore
+!README.md
+!points.py
+!marks.mjs
+!extract.mjs
+!tess.cjs
+!render.swift
+!marks.test.mjs

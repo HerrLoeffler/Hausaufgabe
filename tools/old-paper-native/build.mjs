@@ -164,4 +164,14 @@ app=once(app,'  const expected=binding.session.draftRevision,snapshot=body(),sou
 mkdirSync(out);
 writeFileSync(join(out,'app.js'),app);
 writeFileSync(join(out,'old-test-digitization.mjs'),entry);
-for(const name of ['paper-check.mjs','paper-check.css']) copyFileSync(fileURLToPath(new URL(name,import.meta.url)),join(out,name));
+
+const localText=name=>readFileSync(new URL(name,import.meta.url),'utf8');
+const parts=[
+  localText('paper-check.mjs'),
+  localText('fields.mjs').replace(/^export /gm,''),
+  localText('score-loader.js'),
+  'const roomStyle='+JSON.stringify(localText('sheet-room.css'))+';',
+  localText('sheet-room.mjs').replace(/^import .*$/m,'').replace(/^export /gm,'')
+];
+writeFileSync(join(out,'paper-check.mjs'),parts.join('\n'));
+copyFileSync(fileURLToPath(new URL('paper-check.css',import.meta.url)),join(out,'paper-check.css'));

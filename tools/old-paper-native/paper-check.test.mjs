@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {planGroupAnswers,answerFieldCount,inspectFiles,asManualDraft,checkCoverage,modelSuggestions,numericCells,equalShare} from './paper-check.mjs';
+import {confirmedTablePlan,planGroupAnswers,answerFieldCount,inspectFiles,asManualDraft,checkCoverage,modelSuggestions,numericCells,equalShare} from './paper-check.mjs';
 
 const file=(name,text)=>new File([text],name);
 const paper=file('Übung.docx','Auftrag'),key=file('Antwort.docx','Quelle');
@@ -182,4 +182,82 @@ test('Filled-in instructions are flagged even on the parent and in its paragraph
  const q=question(5,g.id,3);
  assert.deepEqual(checkCoverage([g],[q]).hints.map(h=>h.format),['steps']);
  assert.deepEqual(checkCoverage([clean],[q]).hints,[]);
+});
+
+const emptyTables=()=>({...group(1,6),richBlocks:Array.from({length:3},()=>({
+  kind:'table',columns:['Prozentsatz','Preis'],rows:[['',''],['',''],['','']]
+}))});
+const confirmed=()=>({numericConfirmed:true,weightsConfirmed:true,mode:'row',weights:[.5,.5,1,.5,.5,1,.5,.5,1]});
+test('Three fully blank tables can have paired fields and unequal row points without individual scoring',()=>{
+ const g=emptyTables(),snapshot=structuredClone(g), plan=confirmedTablePlan(g,confirmed());
+ assert.equal(plan.fields.length,18);
+ assert.equal(plan.criteria.length,9);
+ assert.equal(new Set(plan.fields.map(f=>f.id)).size,18);
+ assert.equal(new Set(plan.fields.map(f=>f.text)).size,18);
+ assert(plan.fields.every(f=>f.type==='number'&&!('points'in f)));
+ assert.deepEqual(plan.criteria.map(c=>c.points),confirmed().weights);
+ assert(plan.criteria.every(c=>c.fieldIds.length===2));
+ assert.deepEqual(plan.criteria.flatMap(c=>c.fieldIds),plan.fields.map(f=>f.id));
+ assert.deepEqual(g,snapshot);
+ assert.deepEqual(numericCells(g),[]);
+ assert.equal(planGroupAnswers([{...g,position:1}],0),null);
+});
+test('Explicit numeric and scoring confirmation required even with exact totals',()=>{
+ const g=emptyTables();
+ assert.equal(confirmedTablePlan(g),null);
+ for(const invalid of [{numericConfirmed:false},{weightsConfirmed:false},{mode:'cell'},{mode:'unknown'},
+  {weights:[1]},{weights:[.5,.5,1,.5,.5,1,.5,.5,.5]},{weights:[.25,.75,1,.5,.5,1,.5,.5,1]}]){
+   assert.equal(confirmedTablePlan(g,{...confirmed(),...invalid}),null);
+ }
+ g.richBlocks[1].rows[2].pop();assert.equal(confirmedTablePlan(g,confirmed()),null);
+});
+test('Correctly preserve printed cells when individual weights have been confirmed',()=>{
+ const g=table();
+ const plan=confirmedTablePlan(g,{...confirmed(),mode:'cell',weights:Array(6).fill(.5)});
+ assert.equal(plan.fields.length,6);assert.deepEqual(plan.fields.map(f=>f.column),[3,4,3,4,3,4]);
+ assert(plan.criteria.every(c=>c.fieldIds.length===1 && c.points===.5));
+});
+test('Duplicate answer, duplicate parent and missing identifiers cannot pass',()=>{
+ const g=group(1,2),q=question(1,g.id,1);
+ for(const [groups,qs] of [[[g],[q,q]],[[g,g],[q,question(2,g.id,1)]],[[g],[{...q,id:'',points:2}]],
+   [[g],[{...q,id:g.id,points:2}]],[[g],[{...q,parentId:'missing',points:2}]]]){
+   assert(checkCoverage(groups,qs).issues.length);
+ }
+ assert.equal(planGroupAnswers([{...g,position:1},{...g,position:2}],0),null);
+});
+test('Equal total field and point counts do not hide a missing answer in another group',()=>{
+ const a=group(1,1),b=group(2,1);
+ const r=checkCoverage([a,b],[question(1,a.id,1),question(2,b.id,.5),question(3,b.id,.5)],
+ {fields:3,groups:2,points:2,fieldCounts:[2,1]});
+ assert.equal(r.points,2);assert.equal(r.fields,3);
+ assert.deepEqual(r.hints.map(h=>h.id),[a.id,b.id]);
+});
+test('A generic fallback is not a silent substitute for multiple table entries',()=>{
+ const g=table(),q={...question(1,g.id,3),text:'Trage deine Lösung und deinen Rechenweg zur Aufgabe oben ein.'};
+ assert(checkCoverage([g],[q]).issues.some(r=>r.format==='table'));
+ assert.equal(checkCoverage([g],[{...q,text:'Jede Zeile getrennt begründen.'}]).hints.length,1);
+});
+test('Unknown response counts stay unknown and irregular visual tables cannot be counted',()=>{
+ const visual=rows=>({type:'visual',visualTask:JSON.stringify({format:'table',spec:{rows}})});
+ assert.equal(answerFieldCount([visual([[{input:true}],[{input:true},{input:true}]])]),null);
+ const q={...question(1,null,1),type:'single',options:[{text:'A'},{text:'B'}]};
+ assert.equal(checkCoverage([],[q],{fields:2}).fields,null);
+ assert(checkCoverage([],[q],{fields:2}).hints.length);
+});
+test('Layout retains frozen counts in memory only, even when task labels contain private text',async()=>{
+ const source=(await inspectFiles({paper})).source;
+ const worksheets=async()=>({importWorksheet:async()=>({sourceSha256:source,
+    pages:[{tasks:[{task:1},{task:2}],fields:[{task:1,label:'private'},{task:2},{task:1}]}]})});
+ const {layout}=await inspectFiles({paper:file('Probe.pdf','Auftrag'),worksheets});
+ assert.deepEqual(layout.fieldCounts,[2,1]);
+ assert(Object.isFrozen(layout.fieldCounts));
+ assert.deepEqual(JSON.parse(JSON.stringify(layout)),{pages:1,groups:2,fields:3,points:null});
+});
+test('Duplicate printed task numbers or unknown mappings require acknowledgement',()=>{
+ const groups=[group(1,2),{...group(2,2),number:'1'}];
+ const qs=groups.map((g,i)=>question(i,g.id,2));
+ const layout={fields:2,groups:2,fieldCounts:[1,1]};
+ assert(checkCoverage(groups,qs,layout).hints.some(h=>/mehrfach/.test(h.message)));
+ groups[1].number='3';
+ assert(checkCoverage(groups,qs,layout).hints.some(h=>/Zuordnung/.test(h.message)));
 });

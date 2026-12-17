@@ -12,3 +12,5 @@ Zentrale Prioritäten und Releasezustände stehen auf aktuellem main.
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · [Importplan](docs/learning/OLD_PAPER_PLAN_20261217.md) vom 17.12.2026. Staging-Abgleich, verlustfreier Neuimport, 54 Feldzuordnungen, 52 Kriterien, 29 Punkte und echte Abgabe mit Wilma offen.
 
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · Erneuter Praxistest 17.12. Private PDF-Erkennung mit 54 getrennten Feldern lokal geprüft. Bedienung, Punkte, Staging und Wilma offen. [Übergabe](workstreams/old-paper-native-20261215.md).
+
+- [ ] GC-EXTENDED-QUESTION-TYPES-01 · Lokaler Probelauf 54/52/29 mit privatem Raster geprüft, Vierdateien-Kandidat auf f2d5dd57529f4cb1. Betreiberabgleich, native Online-Felder, Wilma und Gerätetest offen.
