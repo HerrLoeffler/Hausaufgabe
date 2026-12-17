@@ -6111,15 +6111,15 @@
       "id": "essay-live-camera-20261214",
       "task_id": "GC-PEDAGOGY-KB-01",
       "branch": "feat/essay-live-camera-20261214",
-      "stage": "ci_green",
+      "stage": "staging_deployed",
       "pull_request": 470,
-      "source_commit": "060fcf75c0ba18e6ca9fe71d6d4d46ea44c1acd4",
+      "source_commit": "4a0cb6987012ff1119f97e0a298e45e7b55425fd",
       "handoff": "staging/essay-camera/HANDOFF.md",
       "scope": "Scan 13, Querfalte, Schatten, Vorschau. 304/304 lokal. Kein Geräteabschluss.",
-      "ci": "50132206182 and 50132206231 success",
-      "staging": "Scan 12, cca422b7dcb44fb5 release 1797532821567000 verified 2026-12-17T18:41:04.929Z. 919 assets, 916 unchanged.",
+      "ci": "50132688565 and 50132688596 success",
+      "staging": "Scan 13, 0b409ef79e6b65f4 release 1797534707895000 verified 2026-12-17T19:12:32.085Z. 919 assets, 916 unchanged.",
       "production": "not_requested",
-      "next_action": "Scan 13 nach ausdrücklicher Freigabe auf Firebase Staging veröffentlichen. Auf iPhone und iPad mit gefaltetem Testblatt, wechselndem Licht und drei Versuchen prüfen."
+      "next_action": "Auf iPhone und iPad mit gefaltetem Testblatt, wechselndem Licht und drei Versuchen prüfen. Beim dritten Versuch nahe am Kreis bleiben, Kamerafluss und Vorschau kontrollieren."
     }
   ],
   "deployments": [
@@ -6716,6 +6716,22 @@
       "unchanged_files": 916,
       "device_test": "physical_ios_retest_pending",
       "evidence": "staging/essay-camera/HANDOFF.md · Scan 12. Explicitly authorised three Hosting files, all public imports and hashes verified. 275 local tests passed. No device approval, OCR or submission."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX",
+      "verified_commit": "4a0cb6987012ff1119f97e0a298e45e7b55425fd",
+      "version": "0b409ef79e6b65f4",
+      "release": "1797534707895000",
+      "previous_version": "cca422b7dcb44fb5",
+      "verified_files": 919,
+      "unchanged_files": 916,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Scan 13. Authorised three Hosting files, all public imports and hashes verified. 304 local tests passed. No device approval, OCR or submission."
     }
   ],
   "blockers": [
