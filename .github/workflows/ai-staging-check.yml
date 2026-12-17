@@ -77,7 +77,12 @@ jobs:
       - name: Wilma teacher review contracts
         run: node --experimental-vm-modules --test teacher-grading-summary.test.mjs teacher-results-summary.test.mjs teacher-review-write.test.mjs wilma-*.test.mjs tools/ui/wilma-inline.test.cjs
 
+      - name: Virtual classroom with synthetic submissions and validated exports
+        run: node tools/virtual-classroom/run.mjs
+
       - name: Shared-device handoff and school export contracts
+        env:
+          GC_WILMA_DECISION_REFERENCE: ${{ github.workspace }}/functions/lib/wilma/decision.mjs
         run: node --experimental-vm-modules --test secure-participant-handoff.test.mjs school-export-context.test.mjs tools/school-work-export.test.mjs tools/school-class-export.test.mjs tools/school-export-context-ui.test.mjs
 
       - name: Practice solution publication tests
@@ -266,12 +271,6 @@ jobs:
           node --check admin-account-actions.mjs
           node --check functions/admin-account-callables.js
           node --test tools/ui/admin-account-actions.test.cjs tools/ui/et-launcher-role.test.cjs
-
-      - name: Verify isolated release targets
-        run: node --test tools/environments.test.mjs tools/release-environments.test.mjs tools/deploy-release.test.mjs
-
-      - name: Verify live feedback connector without private accounts
-        run: node --test integrations/gradecrew-central/test/*.test.mjs
 
       - name: Verify isolated release targets
         run: node --test tools/environments.test.mjs tools/release-environments.test.mjs tools/deploy-release.test.mjs
