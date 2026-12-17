@@ -10,3 +10,5 @@ Zentrale Prioritäten und Releasezustände stehen auf aktuellem main.
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · Alte Probe digitalisieren. Privater Staging-Entwurf mit 29 P und 20 Eingaben erneut geprüft. PR 479 korrigiert auch die Sammelaktion für Tabellen. 21 Modultests lokal bestanden. Vier Webdateien, 54 getrennte Online-Felder und echte Testabgabe bleiben offen. [Übergabe](workstreams/old-paper-native-20261215.md).
 
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · [Importplan](docs/learning/OLD_PAPER_PLAN_20261217.md) vom 17.12.2026. Staging-Abgleich, verlustfreier Neuimport, 54 Feldzuordnungen, 52 Kriterien, 29 Punkte und echte Abgabe mit Wilma offen.
+
+- [ ] GC-EXTENDED-QUESTION-TYPES-01 · Erneuter Praxistest 17.12. Private PDF-Erkennung mit 54 getrennten Feldern lokal geprüft. Bedienung, Punkte, Staging und Wilma offen. [Übergabe](workstreams/old-paper-native-20261215.md).

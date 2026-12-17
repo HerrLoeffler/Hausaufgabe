@@ -10,7 +10,7 @@ function pinned(dir,file,digest) {
   if(createHash('sha256').update(b).digest('hex')!==digest) throw Error(file+' hat sich geändert. Bitte neu abgleichen.');
   return b.toString('utf8');
 }
-let app=pinned(appDir,'app.js','aed72e2b3a4c07833d89292c39cacf13f2e19a441d4691dc0c36d6839e81ec47');
+let app=pinned(appDir,'app.js','198445c96bf044fd8219a800f51a35ac32a4bc6095752bdd3565313e53567b19');
 let entry=pinned(uploadDir,'old-test-digitization.mjs','7b70cb31679fd788e63712c53ec2addbc84eadedf3ef7940bf034397dc57afda');
 function once(src,a,b) {
   if(src.split(a).length!==2)throw Error('Anker nicht eindeutig: '+a);
