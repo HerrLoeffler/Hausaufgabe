@@ -6111,15 +6111,15 @@
       "id": "essay-live-camera-20261214",
       "task_id": "GC-PEDAGOGY-KB-01",
       "branch": "feat/essay-live-camera-20261214",
-      "stage": "staging_deployed",
+      "stage": "ci_green",
       "pull_request": 470,
-      "source_commit": "2d20f2ae7760b3deafb6a19dafeacfdf0b8c390c",
+      "source_commit": "6a686577e43d58d16a4200def18343b8972d54e8",
       "handoff": "staging/essay-camera/HANDOFF.md",
-      "scope": "Scan 14, Farben bei hoher Last, Teilränder und Nahaufnahmen. 306/306 lokal. Kein Geräteabschluss.",
-      "ci": "50136856558 and 50136856740 success",
+      "scope": "Scan 15. Visuelle Zuordnung ohne Ecken, ruhige Hinweise, Kartenansicht und optionale Drehhilfe. 310/310 lokal. Kein Geräteabschluss.",
+      "ci": "50141689985 and 50141690021 success",
       "staging": "Scan 14, 2d1bde5857b96bfb release 1797535365566000 verified 2026-12-17T19:23:13.971Z. 919 assets, 916 unchanged.",
       "production": "not_requested",
-      "next_action": "Auf iPhone und iPad mit gefaltetem Testblatt und drei Versuchen prüfen. Bei 1 oder 2 Ecken auf die Farbflächen, die Erfassung des Kreises und die übernommene Schrift achten."
+      "next_action": "Freigabe für Scan 15 abwarten, dann aktive Version erneut prüfen und nur die drei Module auf Staging veröffentlichen. iPhone und iPad mit Drehhilfe an und aus, drei Versuchen, Blattwechsel und letzter unscharfer Zeile prüfen."
     }
   ],
   "deployments": [

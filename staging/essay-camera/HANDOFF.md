@@ -510,3 +510,7 @@ PR #470. Scan 14 auf Staging 2d1bde5857b96bfb unverändert. Bildschirmaufnahme 4
 ### GC-PEDAGOGY-KB-01 · 2026-12-17T19:44:22Z · Scan 15 – Abschluss erst bei drei geprüften Aufnahmen anbieten
 
 PR #470. Frühere Schaltfläche ließ in fünf Tests schon nach zwei Aufnahmen den Abschluss zu. Prüfung auf drei Aufnahmen wiederhergestellt, Fortschritt, Hinweis und Schaltfläche synchronisiert. Kein Absenken der Schärfeprüfung. Vorherigen Commit nicht veröffentlichen. Gesamtprüfung des korrigierten Standes läuft. Staging weiterhin Scan 14, kein Produktionsauftrag.
+
+### GC-PEDAGOGY-KB-01 · 2026-12-17T19:45:39Z · Scan 15 – Abschlussprüfung und Staging-Abgleich
+
+PR #470 · Quellstand 6a686577e43d58d16a4200def18343b8972d54e8. 310/310 lokal bestanden, beide GitHub-Prüfungen erfolgreich (50141689985, 50141690021). 55 Scannerdateien mit PR abgeglichen. In 40 simulierten Zoomfahrten ohne Ecken 835/985 zugeordnet (vorher 699), davon 24 mit über 5 px Fehler bei 384 × 512. 114 Fremdseiten- und 114 Leerbildkontrollen ohne Zuordnung. 80/80 späte Schärfefenster erfolgreich. 22/33 Aufsatzansichten komplett, 10 Fokus und 1 Licht offen. Kein Beleg für Gerätequalität oder garantierte 100 %. Scan 14 am 17.12.2026 um 19:45 UTC lesend bestätigt, 2d1bde5857b96bfb / 1797535365566000, 919 Dateien. Keine Übertragung an Firebase. Vor Veröffentlichung Freigabe für die drei Module und erneuter Abgleich erforderlich. Weiter mit drei Durchläufen auf iPhone/iPad mit Testschrift, Blattwechsel und schräger Nahfahrt. Keine Änderung an Produktion oder Budget.
