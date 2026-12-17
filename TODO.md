@@ -1,6 +1,6 @@
 # GradeCrew – gemeinsame To-do-Liste
 
-- [ ] **GC-PEDAGOGY-KB-01 · Aufsatz mit Kamera und Wilma**. Scan 13 auf Firebase Staging 0b409ef79e6b65f4 (PR #470), 304/304 lokal, 4/4 Falte, 12/12 Schatten und 80/80 späte Schärfe. Lange Nahfahrt 22/33. Drei Scanner-Module und Testlink geprüft, 916 weitere Dateien unverändert. iPhone und iPad offen. Offen bleiben Seitenwechsel, Abgleich der Abschriften und Wilma nach Lehrkraftanmeldung und Abgabe (19 Kriterien, 27 Punkte). [Übergabe](staging/essay-camera/HANDOFF.md).
+- [ ] **GC-PEDAGOGY-KB-01 · Aufsatz mit Kamera und Wilma**. Scan 14 auf Firebase Staging 2d1bde5857b96bfb (PR #470), 306/306 lokal, 12/12 erste Nahbilder mit einer oder zwei sichtbaren Ecken zugeordnet. Drei Scanner-Module und Testlink geprüft, 916 weitere Dateien unverändert. iPhone und iPad offen. Offen bleiben Seitenwechsel, Abgleich der Abschriften und Wilma nach Lehrkraftanmeldung und Abgabe (19 Kriterien, 27 Punkte). [Übergabe](staging/essay-camera/HANDOFF.md).
 
 - [x] **GC-PEDAGOGY-KB-01 · Automatische Wilma-Vorschläge Live und angenommen:** Quelle694/Hosting69a993a0, beide Origins215/215 Hashes,213 Dateien/Config und Tutorial ec7 erhalten; exakte CI40959952965 grün. Martin bestätigt Vorschläge ohne KI-Start; C1/2 per KI und D2/2 ohne API sind bestätigt gespeichert. Nur A/C haben Providerbelege: insgesamt2, konservativ2178MikroEUR, Reserve0. Neue Freitexte bleiben lehrerpflichtig. Weiterführende Qualitätstests und physische Geräteabnahme sind separat offen. [Beleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md).
 
