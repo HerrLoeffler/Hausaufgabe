@@ -1,6 +1,8 @@
+import {answerFieldLabels,hasWorkingNote} from './answer-fields.mjs';
 // Reviewed packages remain private. Public code knows only their digests.
 // The digest is an allow-list for this optional route, not a permission grant.
 const reviewed = new Set([
+  '475c4f44f92df109c62ac86a37a0249214f0e33aae3b0c99e4ec213287d4c615',
   'e90cfae8530e29918d61504f9582ca001ada6c8665d8ffb5acf57534cec3a1ba'
 ]);
 const pdf = file => !!file && /\.pdf$/i.test(file.name);
@@ -201,7 +203,7 @@ export function planGroupAnswers(groups, existingCount) {
 export function answerFieldCount(questions) {
   let count=0;
   for(const q of questions){
-    if(q.type==='number' || q.type==='text'){count++;continue;}
+    if(q.type==='number' || q.type==='text'){count+=answerFieldLabels(q).length||1;continue;}
     if(q.type!=='visual')return null;
     let task;
     try {task=JSON.parse(q.visualTask);} catch {return null;}
@@ -210,7 +212,7 @@ export function answerFieldCount(questions) {
        !rows.every(row=>Array.isArray(row)&&row.length&&row.length===rows[0].length&&row.every(c=>typeof c?.input==='boolean')))return null;
     const cells=rows.flat().filter(c=>c.input).length;
     if(!cells)return null;
-    count+=cells;
+    count+=cells+Number(hasWorkingNote(q));
   }
   return count;
 }
@@ -445,6 +447,9 @@ export function createCheck({dialog,active,openDraft,refresh,done}) {
     if(solutionPages) review.append(el(doc,'p','Lösung · '+plural(solutionPages,'Seite','Seiten')+' · nur für die Lehrkraft'));
     if(draft) {
       const count=answerFieldCount(draft.questions);
+      if(count!=null && draft.questions.some(hasWorkingNote)){
+        review.append(el(doc,'p',count+' Eingabefelder, davon eine freiwillige Nebenrechnung nur auf diesem Gerät. Sie wird nicht abgegeben. Die anderen Felder werden je Aufgabe zusammen übermittelt.'));
+      }
       if(layout && count!=null && layout.fields!==count){
         review.dataset.kind='warn';
         review.append(el(doc,'strong',plural(count,'Eingabefeld','Eingabefelder')+' im Test · '+plural(layout.fields,'Feld','Felder')+' im Original'),

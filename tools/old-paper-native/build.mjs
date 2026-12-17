@@ -1,10 +1,11 @@
-// Assemble exactly four hosting files from a verified staging snapshot. Does not publish.
+// Assemble scoped hosting files from a verified staging snapshot. Does not publish.
 import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
-const [appDir,uploadDir,out]=process.argv.slice(2);
-if(!out || [appDir,uploadDir].some(dir=>resolve(dir)===resolve(out))) throw Error('node build.mjs <appDir> <uploadDir> <freshOutputDir>');
+import {buildSecure} from './secure-build.mjs';
+const [appDir,uploadDir,out,secureDir=appDir]=process.argv.slice(2);
+if(!out || [appDir,uploadDir,secureDir].some(dir=>resolve(dir)===resolve(out))) throw Error('node build.mjs <appDir> <uploadDir> <freshOutputDir> [secureDir]');
 function pinned(dir,file,digest) {
   const b=readFileSync(join(dir,file));
   if(createHash('sha256').update(b).digest('hex')!==digest) throw Error(file+' hat sich geändert. Bitte neu abgleichen.');
@@ -27,7 +28,7 @@ entry=once(entry,"terminalNotice=false;sourceFile=inputs.paper", "terminalNotice
 entry=once(entry,'render();if(start.disabled)return;', 'render();if(start.disabled||!preflight.beforeSend(sourceFile,solutionFile))return;');
 entry=once(entry,'input={sourceFile,solutionFile,sourceRights:', 'input={sourceFile,solutionFile,paperSummary:preflight.summary(),sourceRights:');
 
-app="import {asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
+app="import {bindPaperKey,answerPrompt,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
 // Keep the legacy ownership, revision, consent and ordering checks for bulk
 // repair, but make its proposed answer fields match the individual action.
 app=once(app,' const list=candidates();if(!list.length)return;',` const list=candidates();if(!list.length)return;
@@ -161,13 +162,39 @@ app=once(app,'  if(quiz.published){showPublish(quiz.id);return true;}',`  if(qui
   if(advisories.length && !confirm('Es gibt '+advisories.length+' Hinweise zu den Aufgaben. Sind Beschriftungen und Angaben für die Klasse vorgesehen und alle Antworten möglich? Abbrechen, um die Hinweise zu prüfen.'))return false;`);
 app=once(app,'  const expected=binding.session.draftRevision,snapshot=body(),sourceSha256=quiz.digitization.sourceRevision;',`  if(paperCoverage(binding).report.issues.length || state.isDirty)throw Error('Der Entwurf wurde geändert. Prüfe die Antworten und Punkte erneut.');
   const expected=binding.session.draftRevision,snapshot=body(),sourceSha256=quiz.digitization.sourceRevision;`);
+// Same wire format for previews, reopened tests and teacher-edited questions.
+app=once(app,'formatMathText(q.text)}</h3>', 'formatMathText(answerPrompt(q))}</h3>');
+app=once(app,'      mountVisualQuestion(section, q);','      mountVisualQuestion(section, q);mountWorkingNote(section,q);');
+app=once(app,'    } else if (q.type === "text") {\n      const inp = document.createElement("input");',
+  '    } else if (q.type === "text" && !mountAnswerFields(section,q)) {\n      const inp = document.createElement("input");');
+app=once(app,'function studentAnswerIsComplete(q, given) {', `function studentAnswerIsComplete(q, given) {
+  const complete=answerFieldsComplete(q,given);
+  if(complete!==undefined)return complete;`);
+app=once(app,'  if (q.type === "visual") return collectVisualAnswer(section);', `  if (q.type === "visual") return collectVisualAnswer(section);
+  if (q.type === "text") {
+    const value=answerFieldsValue(section);
+    if(value!==undefined)return value;
+  }`);
+app=once(app,'    container.appendChild(manual);',`    container.appendChild(manual);
+    if(firebaseConfig.projectId==='gradecrew-staging-2026' && !guestTourRepo && !extendedPreview){
+      bindPaperKey(container,q,label,manual,markDirty);
+      if(!state.currentQuiz?.published || state.currentQuiz?.ended){
+        mountFieldEditor(container,q,()=>{markDirty();renderQuestions();});
+      }
+    }`);
+app=once(app,'const next = hasFrames(q) && !targetType ? pictureRevision(q,response.question,plan) : normalizeImportedQuestion(response.question, index, report);',
+  'const next = checkedPaperRevision(q,hasFrames(q) && !targetType ? pictureRevision(q,response.question,plan) : normalizeImportedQuestion(response.question, index, report),targetType);');
+app=once(app,'const next = hasFrames(sourceQuestion) ? pictureRevision(sourceQuestion,raw,plans[index]) : normalizeImportedQuestion(raw, index, report);',
+  'const next = checkedPaperRevision(sourceQuestion,hasFrames(sourceQuestion) ? pictureRevision(sourceQuestion,raw,plans[index]) : normalizeImportedQuestion(raw, index, report));');
 mkdirSync(out);
+buildSecure(secureDir,out);
 writeFileSync(join(out,'app.js'),app);
 writeFileSync(join(out,'old-test-digitization.mjs'),entry);
 
 const localText=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 const parts=[
-  localText('paper-check.mjs'),
+  localText('answer-fields.mjs'),
+  localText('paper-check.mjs').replace(/^import .*answer-fields.mjs.*$/m,''),
   localText('fields.mjs').replace(/^export /gm,''),
   localText('score-loader.js'),
   'const roomStyle='+JSON.stringify(localText('sheet-room.css'))+';',

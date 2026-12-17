@@ -4,16 +4,16 @@ Stand 17.12.2026 · Selektiver Hosting-Kandidat, lokal geprüft. Nur für gradec
 
 ## Montage
 
-Belegter Quellstand f2d5dd57529f4cb1 vom 17.12.2026 um 16:15 UTC. Das erste Eingabeverzeichnis enthält die unkomprimierte app.js und das zweite die unkomprimierte old-test-digitization.mjs. Sie können identisch sein. Vorher gegen die aktuelle Hostingkarte abgleichen. Auch die vorhandene unveränderte worksheet-import.mjs muss SHA-256 6ac502ef647ddf470be5459b8ebd21ea7ae9b49b1d64b84d36f021731798bb43 haben. Der Build prüft die beiden unmittelbar geänderten Ausgangsdateien und alle Anker. Bei einer Abweichung die Integration am neuen Stand prüfen.
+Belegter Quellstand cca422b7dcb44fb5 vom 17.12.2026 um 18:41 UTC. Der dritte Eingabeordner enthält secure-student.js und secure-deadline-guard.js. Das erste Eingabeverzeichnis enthält die unkomprimierte app.js und das zweite die unkomprimierte old-test-digitization.mjs. Sie können identisch sein. Vorher gegen die aktuelle Hostingkarte abgleichen. Auch die vorhandene unveränderte worksheet-import.mjs muss SHA-256 6ac502ef647ddf470be5459b8ebd21ea7ae9b49b1d64b84d36f021731798bb43 haben. Der Build prüft die beiden unmittelbar geänderten Ausgangsdateien und alle Anker. Bei einer Abweichung die Integration am neuen Stand prüfen.
 
 ```sh
-node --test paper-check.test.mjs
-node build.mjs <App-Verzeichnis> <Dialog-Verzeichnis> <neues-Zielverzeichnis>
-cd <neues-Zielverzeichnis>
+node --test *.test.mjs
+node build.mjs <App-Verzeichnis> <Dialog-Verzeichnis> <neues-Zielverzeichnis> <Secure-Verzeichnis>
+cd <neues-Zielverzeichnis> <Secure-Verzeichnis>
 shasum -a 256 -c <Lieferverzeichnis>/HOSTING.sha256
 ```
 
-Nur die vier erzeugten Dateien ins bestehende Staging-Root montieren. Bestehende Pfade und Konfiguration erhalten, parallele Änderungen vor Veröffentlichung neu abgleichen und anschließend die vier öffentlichen Bytes prüfen. Keine Testdaten, privaten Vorlagen, Dokumente, Tests oder Buildskripte ins Hosting übernehmen.
+Nur die sechs erzeugten Dateien ins bestehende Staging-Root montieren. Bestehende Pfade und Konfiguration erhalten, parallele Änderungen vor Veröffentlichung neu abgleichen und anschließend alle sechs öffentlichen Dateien prüfen. Keine Testdaten, privaten Vorlagen, Dokumente, Tests oder Buildskripte ins Hosting übernehmen.
 
 ## Verhalten und Abnahme
 
