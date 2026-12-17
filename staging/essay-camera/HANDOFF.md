@@ -506,3 +506,7 @@ GC-PEDAGOGY-KB-01, PR #470, geprüfter Commit 2d20f2ae7760b3deafb6a19dafeacfdf0b
 ### GC-PEDAGOGY-KB-01 · 2026-12-17T19:42:58Z · Scan 15 – Blatt beim Zoomen optisch verfolgen und Warnblitze vermeiden
 
 PR #470. Scan 14 auf Staging 2d1bde5857b96bfb unverändert. Bildschirmaufnahme 4:41 mit Ton geprüft, Ende 98 % trotz steigender Bildzahl. Prognose aus zwei optischen Positionen mit erneuter Prüfung der Schrift. Optionale Drehhilfe, kein Positionsnachweis. Karte mit sichtbarem Ausschnitt, keine vollflächige Bewegungswarnung, kein Suchhinweis auf fertigem Scan. 105/105 statt 72/105 ohne sichtbare Ecken in sechs synthetischen Zoomfahrten, 80/80 späte Schärfefenster, 22/33 Aufsatzansichten vollständig. Zweiter Gesamttest läuft nach Anpassung zweier veralteter Suchhinweis-Erwartungen. Keine Übertragung von Dokumenten, keine KI-Kosten oder Production. Staging nur bei Freigabe für Scan 15, iPhone noch offen.
+
+### GC-PEDAGOGY-KB-01 · 2026-12-17T19:44:22Z · Scan 15 – Abschluss erst bei drei geprüften Aufnahmen anbieten
+
+PR #470. Frühere Schaltfläche ließ in fünf Tests schon nach zwei Aufnahmen den Abschluss zu. Prüfung auf drei Aufnahmen wiederhergestellt, Fortschritt, Hinweis und Schaltfläche synchronisiert. Kein Absenken der Schärfeprüfung. Vorherigen Commit nicht veröffentlichen. Gesamtprüfung des korrigierten Standes läuft. Staging weiterhin Scan 14, kein Produktionsauftrag.

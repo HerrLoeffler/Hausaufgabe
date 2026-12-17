@@ -814,18 +814,19 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 if(mosaic.progress&&mosaic.target)showTarget(tiny,[NX,0,0,0,NY,0,0,0,1],mosaic.target,NX,NY,true);
                 // The exact count stays in the diagnostics. Do not show a
                 // full progress bar while the output check has an open veto.
-                const shownProgress=mosaic.complete?N:Math.min(mosaic.progress,Math.floor(.99*N));
+                const confirmed=mosaic.complete&&mosaic.frames>=3&&!details.length;
+                const shownProgress=confirmed?N:Math.min(mosaic.progress,Math.floor(.99*N));
                 if(bar.value!==shownProgress)bar.value=shownProgress;
-                const percent=Math.floor(100*mosaic.progress/N);
+                const percent=Math.floor(100*shownProgress/N);
                 count.textContent=(H||searching)?(mosaic.progress===N&&!mosaic.complete?'Schrift prüfen':
                   mosaic.progress?(percent||'< 1')+' % gescannt':'Blatt gefunden'):'Blatt gesucht';
-                const button=mosaic.complete?'Fertig':'Ansehen';
+                const button=confirmed?'Fertig':'Ansehen';
                 if(finishScan.textContent!==button){
                   finishScan.textContent=button;
                   finishScan.style.background=mosaic.complete?'#65ecd0':'#eef5fc';
                   hintAt=0;
                 }
-                if(!canFinish&&(mosaic.frames>=3||mosaic.complete)&&mosaic.progress>0&&!details.length){
+                if(!canFinish&&mosaic.frames>=3&&mosaic.progress>0&&!details.length){
                   canFinish=true;actions.replaceChildren(finishScan,restart,exit);
                 }
                 // Only real, stationary, centred high-resolution observations
@@ -899,7 +900,11 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                     'Ecke gefunden. Zeig mehr Schrift.':'Rand gefunden. Zeig die Schrift daneben.';
                 }
               }
-              if(mosaic?.complete&&canFinish){
+              if(mosaic?.complete&&!canFinish){
+                count.textContent='Schrift prüfen';
+                text='Ich prüfe das letzte Bild.';
+                note.textContent='Dein Scan bleibt erhalten.';
+              }else if(mosaic?.complete&&canFinish){
                 briefGap=false;turning=false;
                 count.textContent='100 % gescannt';
                 text='Alles grün. Tippe auf „Fertig“.';
