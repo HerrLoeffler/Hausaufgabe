@@ -244,6 +244,27 @@ app=once(app," const cards=[...$('questionList').querySelectorAll('.digitizedQue
      });
    }
  }`);
+const part=name=>readFileSync(new URL(name,import.meta.url),'utf8');
+app+="\n"+part('preview-editor.js')+"\n"+part('oskar.mjs').replace(/^export /gm,'');
+app=once(app,'    await loadStudentQuiz(studentCode);\n    return;\n  }',`    await loadStudentQuiz(studentCode);
+    return;
+  }
+  if(user && params.has('emmiEdit') && await openEmmiPreviewEditor(generation))return;`);
+app=once(app,'    if (q.ownerId !== state.user.uid) throw new Error("Kein Zugriff");',`    if (q.ownerId !== state.user.uid) throw new Error("Kein Zugriff");
+    if(new URLSearchParams(location.search).get('emmiEdit')===code && !emmiCanEdit(q))throw Error('Dieser Test ist aktuell nicht bearbeitbar.');`);
+for(const anchor of ['showOwnerWorksheet(root,quiz,questions);',"if(canSeeSheet)root.querySelector('.studentHead').append(originalPreviewLink(quiz.id,true));"]){
+ app=once(app,anchor,anchor+'\n  appendEmmiPreviewLink(root,quiz,ownerPreview);');
+}
+app=once(app,'function renderEditorState(q) {',`function renderEditorState(q) {
+  mountOskarLinks($('editorView').querySelector('.editorHeadCopy'),()=>emmiTeacherHere()&&q.ownerId===state.user.uid&&q.id===state.currentQuiz?.id&&!q.rightsHold);`);
+app=once(app," const cards=[...$('questionList').querySelectorAll('.digitizedQuestion[data-id]')];",` const cards=[...$('questionList').querySelectorAll('.digitizedQuestion[data-id]')];
+ const picker=document.querySelector('#gcOriginalSheet select[aria-label="Aufgabe für Emmi"]');
+ const menu=picker?.closest('details');
+ if(menu&&!menu.dataset.emmiShown){menu.dataset.emmiShown='1';menu.open=true;
+   const title=menu.querySelector('summary');if(title)title.textContent='Emmi · Aufgabentext bearbeiten';
+   const host=menu.parentElement;
+   if(host?.id==='gcOriginalSheet')host.prepend(menu);
+ }`);
 mkdirSync(out);
 buildSecure(secureDir,out);
 writeFileSync(join(out,'app.js'),app);
