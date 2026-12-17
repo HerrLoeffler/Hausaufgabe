@@ -700,6 +700,8 @@ GC-IOS-02: Teacher0.2.0(50), Run39783328084 auf60927e0 erfolgreich hochgeladen, 
 
 Domainabhängigkeitgradecrew.de: keineNativeURLumstellungausunverifiziertemKaufhinweis. VerifiziertenHTTPS-/Auth-Cutover-BelegdesDomainfachchatsabwarten, bisherigeLinks/Fallbacks undinterneProjekt-/PersistenzIDsbehalten. Pfad-/Bridge-/Keychainrisiken indenbeidenNativeübergabenvermerkt.
 
+- [ ] Idee vom 17.12.2026, keine Umsetzung beschlossen. [Gestaltung und automatische Vorauswahl im Labor](workstreams/GC-EXTENDED-QUESTION-TYPES-01-labor-20261217.md)
+
 ## GC-EXTENDED-QUESTION-TYPES-01 — gemeinsamer Aufgabenfundus, 22.10.2026
 
 | Task | Auftrag | Gesicherter Umfang / Grenze | Nächster Schritt |
