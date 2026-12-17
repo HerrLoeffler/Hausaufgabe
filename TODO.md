@@ -37,3 +37,5 @@ Schüler-Zentrierung auf Wunsch korrigiert: adfb3bed nur Preview; kurzer Hinweis
 - [ ] Engen lokalen Ordering-/Punktekandidaten nach synthetischen Browser-/Persistenztests und unabhängigem Review getrennt auf Testumgebung bereitstellen. Live unverändert; kein pauschaler Klassenlauf. [Kandidatenbericht](docs/evidence/wilma-ordering-points-20261126/REPORT.md).
 
 - [ ] GC-LAUNCH-CONTROLS-01 · 17.12.2026 · [Offline-Klassenlauf und technische Prüfung](workstreams/virtual-classroom-20261217.md), Gate E wiederverwenden. Keine Freigabe der Schulversion.
+
+- [x] GC-LAUNCH-CONTROLS-01 · Offline-Klassenlauf lokal bestanden. [Versionsgrenzen](tools/virtual-classroom/README.md). Offene Integration und Freigabe bleiben getrennt.

@@ -127,8 +127,30 @@ for(let i=0;i<30;i++){
 assert.equal(startIds.size,30);assert.equal(results().length,30);
 for(const s of submissions)assert.equal(JSON.stringify(f.docs.get(prefix+'submissions/'+s.attemptId)),JSON.stringify(s));
 const teachers=await checkTeachers({f,submissions});
+// A separate numeric benchmark for field mapping, not a reconstruction of any uploaded exam.
+async function fieldCheck(){
+  const test=fixture(),base='quizzes/'+test.quizId+'/', answers={};
+  for(let n=1;n<=54;n++){
+    const q='q'+n;
+    test.docs.set(base+'questions/'+q,{id:q,position:n,type:'number',text:'Feld '+n,
+      numericAnswer:n,points:n<=50?0.5:1});
+    answers[q]=String(n===37?0:n);
+  }
+  const open=device(test), initial=open();
+  const start=await initial.api.start(test.quizId,'Zusatzprobe');
+  const reload=open();
+  assert.equal((await reload.api.resume(test.quizId)).attemptId,start.attemptId);
+  const receipt=assertReceiptMatches(await reload.api.submit(test.quizId,answers),start.attemptId);
+  const saved=test.docs.get(base+'submissions/'+start.attemptId);
+  assert.deepEqual({...saved.answers},answers);
+  assert.equal(Object.keys(saved.grading).length,54);
+  assert.equal(saved.maxPoints,29);assert.equal(receipt.totalPoints,28.5);
+  assert.equal(saved.grading.q37.autoPoints,0);
+  return {felder:54,max:saved.maxPoints,punkte:receipt.totalPoints};
+}
+const zusatzprobe=await fieldCheck();
 const hashes=Object.fromEntries(['secure-assessment-client.js','secure-draft-persistence.js',
   'assessment-functions/lib/secure-lifecycle.js','assessment-functions/lib/assessment-core.js',
   'functions/lib/wilma/decision.mjs','school-class-export.mjs'].map(k=>[k,createHash('sha256').update(read(k)).digest('hex')]));
-console.log(JSON.stringify({modus:'offline',teilnahmen:startIds.size,abgaben:results().length,
+console.log(JSON.stringify({modus:'offline',zusatzprobe,teilnahmen:startIds.size,abgaben:results().length,
   szenarien:cases.length,lehrkraft:teachers,klasse:rows,quellen:hashes},null,2));

@@ -8,7 +8,7 @@ const file=process.argv[2]?resolve(process.argv[2]):fileURLToPath(new URL('../..
 const { sanitizeAnswersForStorage:save }=createRequire(import.meta.url)(file);
 const results=[];
 for(const length of [3999,4000,4001,6116,8000,20000,20001]){
-  const value='Ä\nß🌱'.repeat(length).slice(0,length-6)+' ENDE!';
+  const value='Ä\nß🌱'+'a'.repeat(length-11)+' ENDE!';
   try {
     const actual=save([{id:'q',type:'text'}],{q:value}).q;
     results.push({length,saved:actual.length,ok:length<=20000&&actual===value});

@@ -1,0 +1,211 @@
+{
+  "modus": "offline",
+  "zusatzprobe": {
+    "felder": 54,
+    "max": 29,
+    "punkte": 28.5
+  },
+  "teilnahmen": 30,
+  "abgaben": 30,
+  "szenarien": 10,
+  "lehrkraft": {
+    "lehrkraefte": 2,
+    "bestaetigungen": 60,
+    "wiederholungenOhneDoppelschreiben": 60,
+    "fremdeBewertungenAbgewiesen": 60,
+    "fremdeExporteAbgewiesen": 30,
+    "unbestaetigteExporteAbgewiesen": 30,
+    "klassenmappen": 1,
+    "geoeffnetePDFs": 30
+  },
+  "klasse": [
+    {
+      "nummer": 1,
+      "szenario": "Normaler Ablauf",
+      "punkte": 0,
+      "note": 6
+    },
+    {
+      "nummer": 2,
+      "szenario": "WLAN vor Versand getrennt",
+      "punkte": 3,
+      "note": 1
+    },
+    {
+      "nummer": 3,
+      "szenario": "Bestätigung verloren",
+      "punkte": 3,
+      "note": 1
+    },
+    {
+      "nummer": 4,
+      "szenario": "Doppelklick mit Transaktionswiederholung",
+      "punkte": 1,
+      "note": 5
+    },
+    {
+      "nummer": 5,
+      "szenario": "Tab schließen und Entwurf laden",
+      "punkte": 2,
+      "note": 3
+    },
+    {
+      "nummer": 6,
+      "szenario": "Personenwechsel und alter Tab",
+      "punkte": 3,
+      "note": 1
+    },
+    {
+      "nummer": 7,
+      "szenario": "Neue Person am selben Gerät",
+      "punkte": 1,
+      "note": 5
+    },
+    {
+      "nummer": 8,
+      "szenario": "Zeitlimit verlängert",
+      "punkte": 3,
+      "note": 1
+    },
+    {
+      "nummer": 9,
+      "szenario": "Automatische Abgabe",
+      "punkte": 2,
+      "note": 3
+    },
+    {
+      "nummer": 10,
+      "szenario": "Erneuter Einstieg nach Abgabe",
+      "punkte": 1,
+      "note": 5
+    },
+    {
+      "nummer": 11,
+      "szenario": "Normaler Ablauf",
+      "punkte": 3,
+      "note": 1
+    },
+    {
+      "nummer": 12,
+      "szenario": "WLAN vor Versand getrennt",
+      "punkte": 3,
+      "note": 1
+    },
+    {
+      "nummer": 13,
+      "szenario": "Bestätigung verloren",
+      "punkte": 0,
+      "note": 6
+    },
+    {
+      "nummer": 14,
+      "szenario": "Doppelklick mit Transaktionswiederholung",
+      "punkte": 3,
+      "note": 1
+    },
+    {
+      "nummer": 15,
+      "szenario": "Tab schließen und Entwurf laden",
+      "punkte": 3,
+      "note": 1
+    },
+    {
+      "nummer": 16,
+      "szenario": "Personenwechsel und alter Tab",
+      "punkte": 1,
+      "note": 5
+    },
+    {
+      "nummer": 17,
+      "szenario": "Neue Person am selben Gerät",
+      "punkte": 2,
+      "note": 3
+    },
+    {
+      "nummer": 18,
+      "szenario": "Zeitlimit verlängert",
+      "punkte": 3,
+      "note": 1
+    },
+    {
+      "nummer": 19,
+      "szenario": "Automatische Abgabe",
+      "punkte": 1,
+      "note": 5
+    },
+    {
+      "nummer": 20,
+      "szenario": "Erneuter Einstieg nach Abgabe",
+      "punkte": 3,
+      "note": 1
+    },
+    {
+      "nummer": 21,
+      "szenario": "Normaler Ablauf",
+      "punkte": 2,
+      "note": 3
+    },
+    {
+      "nummer": 22,
+      "szenario": "WLAN vor Versand getrennt",
+      "punkte": 1,
+      "note": 5
+    },
+    {
+      "nummer": 23,
+      "szenario": "Bestätigung verloren",
+      "punkte": 3,
+      "note": 1
+    },
+    {
+      "nummer": 24,
+      "szenario": "Doppelklick mit Transaktionswiederholung",
+      "punkte": 3,
+      "note": 1
+    },
+    {
+      "nummer": 25,
+      "szenario": "Tab schließen und Entwurf laden",
+      "punkte": 0,
+      "note": 6
+    },
+    {
+      "nummer": 26,
+      "szenario": "Personenwechsel und alter Tab",
+      "punkte": 3,
+      "note": 1
+    },
+    {
+      "nummer": 27,
+      "szenario": "Neue Person am selben Gerät",
+      "punkte": 3,
+      "note": 1
+    },
+    {
+      "nummer": 28,
+      "szenario": "Zeitlimit verlängert",
+      "punkte": 1,
+      "note": 5
+    },
+    {
+      "nummer": 29,
+      "szenario": "Automatische Abgabe",
+      "punkte": 2,
+      "note": 3
+    },
+    {
+      "nummer": 30,
+      "szenario": "Erneuter Einstieg nach Abgabe",
+      "punkte": 3,
+      "note": 1
+    }
+  ],
+  "quellen": {
+    "secure-assessment-client.js": "1a745a9bdc94c646d63c896c581c6986b4311c5f8e7349a8bd05da40514447a3",
+    "secure-draft-persistence.js": "2d6d137c2f089c489e4b9a28fc4ae6e4ce370b15ce15fac2c113ba6d3114a3a9",
+    "assessment-functions/lib/secure-lifecycle.js": "b786b6109c130189e04fe62237797828088daa86e7c6efe0425b97318b0a4084",
+    "assessment-functions/lib/assessment-core.js": "23a0fa124bf470d22222eaa4c7c3d21c8391638352b09ec8cbf01aa5aa582b14",
+    "functions/lib/wilma/decision.mjs": "9d9e3dba93fbb18c6ee64fe716a802e1496283df080222e50ef12e423d8cb3e2",
+    "school-class-export.mjs": "bcab04e6b5291b15c5502f4ce3fd57c3b9c408a6d7146dcb44c6c86aea125b0e"
+  }
+}
