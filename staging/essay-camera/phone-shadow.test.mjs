@@ -57,6 +57,12 @@ function make(z,blur,dx,k,aim,dim,mode,lift){
 // When a shadow lifts, the first clear view may hide a whole word
 // or a single letter precisely across the horizontal and vertical cuts.
 for(const [k,dim,mode,lift] of [
+  // Vary the viewing angle at fixed stronger shadow. Check the exported
+  // JPEG as well as negative controls with a missing character or blur.
+  [0,.52],[1,.52],[2,.52],[3,.52],[4,.52],[5,.52],
+  [0,.52,'letter'],[0,.52,'paper'],[0,.52,'covered'],[0,.52,'blur'],
+  [0,.56],[1,.56],[2,.56],[3,.56],[4,.56],[5,.56],
+  [0,.56,'letter'],[0,.56,'blur'],[1,.56,'letter'],[1,.56,'covered'],
   [0,.45,null,true],[0,.45,'paper',true],[0,.45,'letter',true],
   [2,.35],[0,.35],[2,.45],[1,.35],[5,.45],[0,.45,'paper'],[0,.45,'covered'],[0,.45,'blur'],[0,.71,'dark'],[0,.45,'letter']])
 test('table in phone shadow '+dim+' '+k+' '+(mode||'sharp')+(lift?' with improving light':''),async t=>{

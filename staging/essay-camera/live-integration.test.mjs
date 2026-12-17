@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {gray,quality} from './build-green/scan/page-mosaic.mjs';
 import {mountScan} from './build-green/scan/scan-ui.mjs';
-import {guideScan} from './build-green/scan/essay-camera.mjs?v=20261216-12';
+import {guideScan} from './build-green/scan/essay-camera.mjs?v=20261217-13';
 
 test('a cropped sheet does not trigger contradictory distance advice at 99%',()=>{
  const m={progress:15540,target:[.93,.77],reason:'focus',targetReason:'paper'};
@@ -12,7 +12,11 @@ test('a cropped sheet does not trigger contradictory distance advice at 99%',()=
  assert.match(guide(),/Bleib kurz/);
  m.targetReason='focus';m.targetDensity=1.6;
  assert.match(guide(),/ruhig/);
+ const retry=fast=>guideScan(m,[690,0,-353,0,981,-480,0,0,1],384,512,fast,5);
+ assert.match(retry(false),/Kipp/);
+ assert.doesNotMatch(retry(true),/Kipp/);
  m.targetDensity=.91;
+ assert.doesNotMatch(retry(false),/Kipp/);
  assert.match(guide(),/näher/);
  m.targetReason='detail';
  assert.match(guide(),/näher.*Kreis/);
@@ -166,14 +170,14 @@ for(const mode of ['pilot','delayed','cancel','deny','manual','wrong','error']){
   assert.deepEqual(calls.filter(c=>c!=='list'),['add','recognize','confirm']);
  });
 }
-test('Scan 12 diagnostics use only counters on request, stay available in review and clear on restart',async t=>{
+test('Scan 13 diagnostics use only counters on request, stay available in review and clear on restart',async t=>{
  const f=setup('split');t.after(f.close);
  const reports=[];
  Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>reports.push(text)}});
  await f.click('Aufsatz live scannen');
  await wait(()=>f.btn('Ansehen'));
  const dialog=document.querySelector('dialog'),info=dialog.querySelector('details');
- assert.match(dialog.querySelector('strong').textContent,/Scan 12/);
+ assert.match(dialog.querySelector('strong').textContent,/Scan 13/);
  assert.match(dialog.textContent,/○ Fehlt.*◐ Prüfen.*✓ Gesichert/);
  info.open=true;
  const secret='FAKE-SIGNATURE-42';
@@ -182,7 +186,7 @@ test('Scan 12 diagnostics use only counters on request, stay available in review
  assert.equal(reports.length,0);
  await f.click('Diagnose kopieren');
  await wait(()=>info.textContent.includes('Kopiert.'));
- assert.match(reports[0],/Scan 12/);
+ assert.match(reports[0],/Scan 13/);
  assert.match(reports[0],/Kamera 1536 × 2048 px/);
  assert.match(reports[0],/Ziel verbessert \d+ · Ergebnis geprüft \d+/);
  assert.match(reports[0],/Schrift offen [1-9]\d* · in Prüfung/);
@@ -202,9 +206,9 @@ test('Scan 12 diagnostics use only counters on request, stay available in review
  assert.deepEqual(f.calls,['list']);
 });
 
-test('slow full frames change to native playback, retain a map and recover the synchronised tint',async t=>{
+for(const load of [62,145])test('slow full frames retain map and recover tint '+load,async t=>{
  const f=setup('split');t.after(f.close);
- let now=1000,receive,index=0,cost=145;
+ let now=1000,receive,index=0,cost=load;
  t.mock.method(performance,'now',()=>now);
  const video=window.HTMLVideoElement.prototype,canvas=window.HTMLCanvasElement.prototype;
  video.requestVideoFrameCallback=fn=>{receive=fn;return 1;};
@@ -412,7 +416,7 @@ test('late strokes improve incomplete preview after resume without losing the fi
   await f.click('Ich kann alles lesen');
   assert.ok(f.btn('Speichern und lesen lassen'));
   assert.deepEqual(f.calls,['list']);
-  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 12'));
+  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 13'));
   assert.ok(f.btn('Weiter scannen'));
   const count=document.querySelector('progress').value;
   assert.ok(count>0&&count<15645);

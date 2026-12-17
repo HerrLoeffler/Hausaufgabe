@@ -250,3 +250,30 @@ for(const depth of [17,24,38])for(const ink of [0,1.8])test('bottom edge shadow 
   if(ink)assert.ok(page.pendingText>0&&history.every(v=>v<N));
   else assert.ok(page.complete,'a featureless shadow requested focus forever');
 });
+
+// The paper crease runs underneath a sharp heading and across otherwise
+// blank cells. A faint, defocused pencil dot still vetoes completion.
+function folded(x,strength=.32,dot=false){
+ const f=shot(x,0,0),g=f[2].getContext('2d')
+ g.resetTransform();g.translate(136+x,128)
+ g.fillStyle='rgba(75,75,75,'+strength+')';g.filter='blur(3px)';g.fillRect(0,142,W,12)
+ if(dot){g.fillStyle='#777';g.filter='blur(1.7px)';g.beginPath();g.arc(1040,146,3,0,2*Math.PI);g.fill()}
+ const probe=createCanvas(384,512).getContext('2d')
+ probe.drawImage(f[2],0,0,384,512)
+ f[0]=gray(probe.getImageData(0,0,384,512));f[1]=borders(f[0])
+ return f
+}
+for(const strength of [.18,.27,.32,.4])for(const dot of [false,true])
+test('persistent horizontal fold near bold type '+strength+', soft pencil '+dot, async()=>{
+  let page;
+  const photo=createCanvas(1,1);
+  for(const x of [0,4,-4,8,-8]){
+    const frame=folded(x,strength,dot);
+    page??=createPage(photo,frame[0],frame[1].H);
+    page.merge(...frame);
+  }
+  assert.equal(page.complete,!dot);
+  const a=await result(page,photo);
+  // A crease is not digitally erased from the photo.
+  assert.ok(a[148*W+1040]<a[175*W+1040]-12);
+});

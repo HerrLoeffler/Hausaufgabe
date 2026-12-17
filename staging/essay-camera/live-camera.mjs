@@ -87,9 +87,9 @@ function element(tag,text){
 }
 
 import {gray,quality} from './page-mosaic.mjs';
-import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261216-12';
+import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261217-13';
 
-const VERSION='Scan 12';
+const VERSION='Scan 13';
 // Collect numeric counters only. Never copy DOM text, device labels,
 // exception strings, timestamps, identifiers, coordinates or image data.
 const reasons=new Map([
@@ -208,7 +208,7 @@ function showTarget(ctx,H,target,w,h,small=false){
   ctx.strokeStyle='#733400';ctx.lineWidth=5;ctx.stroke();
   ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();ctx.restore();
 }
-export function guideScan(mosaic,H,w,h,fast){
+export function guideScan(mosaic,H,w,h,fast,stillViews=0){
   if(fast)return 'Halt kurz still. Ich warte auf ein scharfes Bild.';
   if(mosaic.complete)return 'Alles grün. Tippe auf „Fertig“.';
   const target=mosaic.progress&&mosaic.target;
@@ -216,6 +216,9 @@ export function guideScan(mosaic,H,w,h,fast){
     const [x,y]=point(H,...target);
     if(x<8||y<8||x>w-8||y>h-8)return 'Zeig mir die Stelle '+place(target)+'.';
   }
+  if(target&&stillViews>=5&&mosaic.targetDensity>=1.12&&
+      ['focus','detail','seam','paper'].includes(mosaic.targetReason))
+    return 'Kipp das Handy ein wenig. Dann halt still.';
   // Cropped corners are expected on a close pass. They tell us nothing
   // about the lens's minimum focus distance or the target's sharpness.
   switch(target?mosaic.targetReason:mosaic.reason){
@@ -541,6 +544,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         if(token!==serial)return;
         motionOptions.hidden=false;toggleMotion.disabled=false;
         if(enabled)motionActive(true);
+        let sameSpot,stillViews=0;
         let lastLocated=-Infinity,lastMessage='',lostAt;
         let lastClock=NaN,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0,analysisErrors=0;
         let previousProbe,stallSince=0,changesAt=0,changed='',waiting=false,hintAt=0;
@@ -608,7 +612,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               if(!overlay.width||sourceWidth!==w||sourceHeight!==h){
                 if(!resume||sourceWidth!==w||sourceHeight!==h)clear();
                 lastAdvance=now;nextSeries=0;followUps=0;lastSample=-Infinity;
-                fullCost=0;overruns=0;native=false;warnUntil=0;awaitingSample=false;
+                fullCost=0;overruns=0;native=false;stillViews=0;sameSpot=null;warnUntil=0;awaitingSample=false;
                 resume=false;canFinish=false;
                 sourceWidth=w;sourceHeight=h;map.hidden=!mosaic;
                 probe.width=overlay.width=width;probe.height=overlay.height=height;
@@ -622,7 +626,10 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               // Keep a single source exposure for both the tint and writing.
               // Under load use native playback + page map. In that mode a
               // tracking preview can skip the large canvas completely.
-              const interval=Math.min(360,Math.max(135,fullCost*2.5));
+              // Vary the interval a little under load to avoid synchronising with
+              // a periodic autofocus hunt. Keep at least one display slot free.
+              const interval=Math.min(360,Math.max(135,fullCost*2.5))+
+                (native&&mosaic?.frames%2?23:0);
               // Drain the at most four close-up candidates even if every
               // callback arrives after the next full-resolution deadline.
               const drain=!draining&&details.length&&mosaic?.frames>=2&&fullCost>=48;
@@ -685,6 +692,9 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 // Never queue a backlog or let elapsed time confirm anything.
                 const stalled=!mosaic.complete&&now-lastAdvance>=1050;
                 if(!stalled||due)followUps=0;
+                // Leave a presentation opportunity between expensive captures.
+                // Keep tracking the target, but never queue extra costly bursts.
+                if(native&&fullCost>50)followUps=0;
                 const trackingOnly=mosaic.frames>=2&&(!!drain||(!due&&!followUps));
                 const before=mosaic.audit?.targetFixed,covered=mosaic.count,frames=mosaic.frames;
                 const H=mosaic.merge(im,edges,shot,false,trackingOnly,now);
@@ -693,7 +703,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                   sampled=true;
                   lastSample=now;
                   if(followUps)followUps--;
-                  else if(stalled&&now>=nextSeries){
+                  else if(stalled&&now>=nextSeries&&(!native||fullCost<=50)){
                     followUps=2;nextSeries=now+820;
                   }
                 }
@@ -713,7 +723,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                   fullCost=fullCost?fullCost*.7+cost*.3:cost;
                   // Hysteresis prevents flicker near the time budget. A
                   // short burst is still allowed for focus after a stall.
-                  overruns=cost>115?Math.min(3,overruns+1):cost<72?Math.max(0,overruns-1):overruns;
+                  overruns=cost>50?Math.min(3,overruns+1):cost<32?Math.max(0,overruns-1):overruns;
                   if(overruns>=3)native=true;
                   if(!overruns)native=false;
                 }
@@ -755,6 +765,17 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 if(!canFinish&&mosaic.frames>=3&&mosaic.progress>0&&!details.length){
                   canFinish=true;actions.replaceChildren(finishScan,restart,exit);
                 }
+                // Only real, stationary, centred high-resolution observations
+                // count towards a change of guidance. They never add coverage.
+                const spot=mosaic.target;
+                if(!H||hold||gain||!spot||mosaic.complete||!(mosaic.targetDensity>=1.12)){
+                  stillViews=0;sameSpot=null;
+                }else if(sampled){
+                  const [x,y]=point(H,...spot);
+                  if(Math.abs(x/width-.5)>.27||Math.abs(y/height-.5)>.28)stillViews=0;
+                  else stillViews=sameSpot&&Math.hypot(spot[0]-sameSpot[0],spot[1]-sameSpot[1])<.015?stillViews+1:1;
+                  sameSpot=[...spot];
+                }
                 if(!H){
                   misses++;
                   text=searching?(edges.H?'Zeig die Stelle '+place(mosaic.target)+' mit ein paar Wörtern.':
@@ -768,7 +789,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                     mosaic.progress?'Dein Scan bleibt erhalten.':'Ich suche dein Blatt.';
                 }else{
                   misses=0;
-                  text=guideScan(mosaic,H,width,height,hold);
+                  text=guideScan(mosaic,H,width,height,hold,stalled?stillViews:0);
                   if(hold&&mosaic.complete)text='Dein Blatt ist schon gesichert.';
                   // Only optical evidence changes the instruction. A
                   // slow join does not imply the lens is too close.
@@ -791,7 +812,12 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               }
               if(native){
                 // Never place stale green pixels on top of a moving video.
-                if(shot.style.visibility!=='hidden')showNative();
+                showNative();
+                // Display a ring only with a fresh pose and a short tracking
+                // pass. No stale full-page tint on live camera playback.
+                if(pose&&!fast&&!sampled&&mosaic?.progress&&mosaic.target&&
+                    performance.now()-now<48&&warning.hidden)
+                  showTarget(shown,pose,mosaic.target,width,height);
               }else if(pose){
                 shown.putImageData(pixels,0,0);
                 outline(shown,pose,mosaic.complete,!warning.hidden);
