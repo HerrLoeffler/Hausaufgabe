@@ -55,7 +55,7 @@ export async function originalImageAlt(q,crop) {
 function originalControls(section,q) {
   if (q.type==='text') {
     const grid=section.querySelector('.gc-answer-fields');
-    if(grid)return grid.hidden ? [] : [...grid.querySelectorAll('textarea')];
+    if(grid)return grid.hidden ? [] : [...grid.querySelectorAll('textarea'),...section.querySelectorAll('.gc-working-note textarea')];
     const simple=section.querySelector('textarea[name],input[type="text"][name]');
     return simple ? [simple] : [];
   }
@@ -133,6 +133,7 @@ export async function mountOriginalView(section,q) {
         image.naturalWidth!==frame.width || image.naturalHeight!==frame.height) return false;
   } catch { return false; }
   originalRules(doc);
+  figure.hidden=false;
   const heading=section.querySelector('h2,h3');
   const bar=doc.createElement('div');bar.className='gc-original-switch';
   const toggle=doc.createElement('button');toggle.type='button';toggle.className='button secondary';
@@ -167,7 +168,7 @@ export async function mountOriginalView(section,q) {
       else anchor.remove();
     }
     heading?.classList.remove('gc-original-header');
-    figure.hidden=true;
+    figure.hidden=false;
     viewport.remove();
     active=null;
   }

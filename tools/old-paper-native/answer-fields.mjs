@@ -5,7 +5,12 @@ export const paperNoteText=note;
 const groups = new WeakMap();
 const lastLine = q => String(q?.text || '').trimEnd().split(/\r?\n/).pop().trim();
 const workingNote = q => q?.type === 'visual' && lastLine(q) === note;
-export const hasWorkingNote = workingNote;
+const textNote = q => q?.type==='text' && answerFieldLabels(q).at(-1)===note;
+export const hasWorkingNote = q => workingNote(q)||textNote(q);
+function submittedLabels(q){
+  const labels=answerFieldLabels(q);
+  return labels.at(-1)===note?labels.slice(0,-1):labels;
+}
 const fieldQuestion = q => q?.type === 'text' && q.answerFormat !== 'essay' &&
   !q.scanMode && q.audioPresentation !== 'listening-only' && q.manualReview !== false;
 
@@ -68,7 +73,7 @@ function decode(labels, answer) {
 }
 
 export function answerFieldsComplete(q, value) {
-  const labels = answerFieldLabels(q);
+  const labels = submittedLabels(q);
   if (!labels.length) return undefined;
   const text = String(value ?? '');
   const values = decode(labels, text);
@@ -145,7 +150,7 @@ function renderBar(grid, rows, q, labels) {
 }
 
 export function mountAnswerFields(section, q) {
-  const labels = answerFieldLabels(q);
+  const labels = submittedLabels(q);
   if (!labels.length) return false;
   if (groups.has(section)) return true;
   const doc = section.ownerDocument;
@@ -181,13 +186,14 @@ export function mountAnswerFields(section, q) {
   grid.addEventListener('input', () => syncLimits(fields));
   groups.set(section, fields);
   section.append(grid);
+  if(textNote(q))mountWorkingNote(section,q);
   return true;
 }
 
 // The visual response accepts only the native table cell IDs. A free note
 // must remain local, separate from the table and from the following question.
 export function mountWorkingNote(section, q) {
-  if (!workingNote(q)) return false;
+  if (!hasWorkingNote(q)) return false;
   if (section.querySelector('.gc-working-note')) return true;
   const doc = section.ownerDocument;
   const row = doc.createElement('label');
@@ -228,7 +234,7 @@ export function checkedPaperRevision(source, next, targetType) {
   const table = workingNote(source);
   if (!count && !table || targetType && targetType !== source.type) return next;
   const repaired = preserveAnswerFields(source, next);
-  if (source.type !== repaired?.type || (count && count!==answerFieldLabels(repaired).length) ||
+  if (source.type !== repaired?.type || textNote(source)!==textNote(repaired) || (count && count!==answerFieldLabels(repaired).length) ||
       (table && (!workingNote(repaired) || !tableSize(source) || tableSize(source)!==tableSize(repaired))) ||
       (count && source.acceptedAnswers?.length && !repaired.acceptedAnswers?.some(x=>String(x).trim()))) {
     throw Error('Emmis Vorschlag verliert Antwortfelder oder die Musterlösung. Die bisherige Aufgabe bleibt erhalten. Für einen Formatwechsel wähle den Typ direkt an der Aufgabe.');

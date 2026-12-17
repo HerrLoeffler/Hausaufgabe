@@ -42,7 +42,7 @@ function scanInk(data,width,height){
   return result.sort((a,b)=>a.y-b.y||a.x-b.x);
 }
 
-function scanLines(tsv,width){
+function scanLines(tsv,width,margin){
   const result=[];
   let line;
   for(const entry of tsv.slice(0,1000000).split(/\r?\n/)){
@@ -52,7 +52,7 @@ function scanLines(tsv,width){
     const token=c.slice(11).join(' ').trim();
     // Never paint over a printed item number. Do not join the right-hand
     // score box or text from a second column into the prompt.
-    if(!token || (x>width*.866&&token!=='€') || /^([0-9]{1,3}[.)]|[a-z]\))$/iu.test(token)){
+    if(!token || (x>width*margin&&!line) || /^([0-9]{1,3}[.)]|[a-z]\))$/iu.test(token)){
       line=null;continue;
     }
     const next={x,y,w,h,text:token,confidence};
@@ -73,11 +73,12 @@ function scanUnion(a,b){
 }
 export function identifyScanParts(p,rgba,tsv=''){
   const W=p.width,H=p.height;
-  if(!Number.isInteger(W)||!Number.isInteger(H)||W<100||H<100||W*H>6000000||rgba.length!==W*H*4)
+  if(!Number.isInteger(W)||!Number.isInteger(H)||W<48||H<48||W*H>6000000||rgba.length!==W*H*4)
     throw Error('Seitenmaße stimmen nicht.');
   const fields=p.fields||[],tasks=p.tasks?.length?p.tasks:[{x:0,y:0,w:W,h:H}];
   if(fields.length>1000||tasks.length>120)return [];
   const pad=Math.max(1,Math.round(W/900)),items=[];
+  const margin=tasks.length===1&&tasks[0].w===W ? .918 : .865;
   const inside=box=>tasks.some(t=>box.x>=t.x&&box.y>=t.y&&box.x+box.w<=t.x+t.w&&box.y+box.h<=t.y+t.h);
   function put(box,kind,text){
     const x=box.x-pad,y=box.y-pad,w=box.w+2*pad,h=box.h+2*pad;
@@ -85,7 +86,7 @@ export function identifyScanParts(p,rgba,tsv=''){
     if(items.length>=240||![x,y,w,h].every(Number.isInteger)||w<4||h<4||
       x<0||y<0||x+w>W||y+h>H||!inside(rect)||
       fields.some(f=>scanTouches(f,rect))||items.some(f=>scanTouches(f,rect)))return;
-    if(kind==='text'&&(x>W*.865||/^\s*(?:\d+[.)]|[a-z]\)|[_\/]+\s*\d)/iu.test(text)))return;
+    if(kind==='text'&&(x>W*margin||/^\s*(?:\d+[.)]|[a-z]\)|[_\/]+\s*\d)/iu.test(text)))return;
     items.push(kind==='text'?{kind,...rect,text}:{kind,...rect});
   }
   const ink=scanInk(rgba,W,H);
@@ -93,7 +94,7 @@ export function identifyScanParts(p,rgba,tsv=''){
     if(box.w>=.045*W&&box.h>=.04*W&&box.w<.65*W&&box.h<.52*H&&
       box.w/box.h>.25&&box.w/box.h<4)put(box,'image');
   }
-  for(const line of scanLines(tsv,W)){
+  for(const line of scanLines(tsv,W,margin)){
     if(line.h>=.006*W&&line.h<=.037*W&&line.w>W*.016)put(line,'text',line.text);
   }
   // Recover unrecognised lines locally, without inventing their contents.
@@ -116,7 +117,8 @@ export function identifyScanParts(p,rgba,tsv=''){
 
 export async function readScanElements(sheet,signal){
   scanAbort(signal);
-  if(!Array.isArray(sheet?.pages)||sheet.pages.length>8||!/^[a-f0-9]{64}$/.test(sheet.sourceSha256))
+  if(!Array.isArray(sheet?.pages)||sheet.pages.length>8||!sheet.pages.length||
+    typeof sheet.sourceSha256!=='string'||!/^[a-f0-9]{64}$/.test(sheet.sourceSha256))
     throw Error('Bitte das Aufgabenblatt prüfen.');
   const pages=[];
   let core,api,started=false;
@@ -135,7 +137,7 @@ export async function readScanElements(sheet,signal){
     for(const p of sheet.pages){
       scanAbort(signal);
       if(!/^data:image\/png;base64,/.test(p.image)||!Number.isInteger(p.width)||!Number.isInteger(p.height)||
-        p.width<100||p.height<100||p.width*p.height>6000000||p.image.length>72*1024*1024)
+        p.width<48||p.height<48||p.width*p.height>6000000||p.image.length>72*1024*1024)
         throw Error('Ungültiges Aufgabenbild.');
       const img=new Image();
       img.src=p.image;

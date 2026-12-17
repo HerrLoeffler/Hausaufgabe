@@ -218,3 +218,23 @@ Aufgabe 8 erhält drei Punkte laut Lösung. Auf dem Aufgabenblatt fehlt dort die
 Der direkte Abgleich gilt für dieses geprüfte Dateipaar und die zuvor abgeglichene private Vorlage mit sieben Bildern. Die nachträglich manuell angepasste Anschauungskopie auf Staging ist dafür keine Ausgangsvorlage. Für weitere Blätter braucht es dieselbe Prüfung der Zuordnung, einschließlich abweichender Formate und unlesbarer Bereiche. Bei unklarer Zuordnung muss die Lehrkraft die Stelle am Original korrigieren können. Vorschläge von Remy oder Oskar bleiben überprüfbar.
 
 Vor der Abnahme auf Staging alle sechs Hosting-Dateien auf der aktuellen Version abgleichen, mit beiden PDFs neu beginnen, Darstellung auf Desktop und Tablet prüfen, alle 53 Werte abgeben und eine gezielt falsche Tabellenzelle durch Wilma und die Lehrkraft nachprüfen lassen. Erwartet werden 28,5 von 29 nur dann, wenn die offenen 24 Punkte vollständig bestätigt werden. Endnote und Freigabe bleiben bei der Lehrkraft.
+
+## Original zuerst und automatische Formatprüfung
+
+Der neue Ablauf beginnt bei „Dateien prüfen“. Vier vollständige Seiten der Preisrechnung lassen sich direkt im Import durchblättern. Die Markierungen können jederzeit ausgeblendet werden. Die Lösung wird separat behandelt. Für den Wechsel in den normalen Editor ist keine zuvor gespeicherte Emmi-Kopie mehr erforderlich.
+
+1. GradeCrew übernimmt die Seitenbilder, erkennt vorhandene Aufgabenrahmen, Tabellen und Antwortfelder und zeigt diese über dem Original. Fehlt auf einer Seite jeder Rahmen, bleibt die ganze Seite als Vorlage erhalten. Die Lehrkraft muss auch bei erkannten Rahmen auf Material zwischen den Rahmen achten.
+2. PDF.js liest vorhandene Text- und Bildobjekte mit ihren Positionen. Bei Seiten ohne Einzelobjekte erkennt der Browser Text über die vorhandene deutsche OCR und trennt zusammenhängende Bildbereiche. Er darf unklare Schrift als Bereich ohne Abschrift erhalten. Unveränderte Stellen bleiben im Original sichtbar.
+3. Der Editor macht die erkannten Bereiche auswählbar. Auf der Preisrechnung sind beispielsweise das Produktbild, der Betrag und der Rabatt getrennt. Eine Änderung wird zuerst als Vorschau gezeigt. Feldgrenzen und geschützte Bereiche bleiben ausgespart. Ein zu langer Ersatztext wird abgewiesen. Die Lehrkraft kann Änderungen einzeln rückgängig machen. Eine inhaltliche Änderung entfernt den bisherigen Lösungsvorschlag der manuell bewerteten Aufgabe.
+4. Eine neue Kopie enthält den sichtbaren Ausschnitt, den Aufgabentext, die Punkte und die Eingabefelder. In dieser Sitzung bleibt die unbearbeitete Vorlage zum Zurücksetzen erhalten. Beim erneuten Öffnen können die Einzelbereiche aus dem gespeicherten Ausschnitt neu erkannt werden. Ein verlustfreies Versionsarchiv aller Bild- und Textobjekte über mehrere Sitzungen ist noch offen.
+5. Bei fehlenden Feldern oder mehr als zwölf nicht aufteilbaren Feldern pro Aufgabe entsteht automatisch ein offenes Antwortformat. Für die erste solche Aufgabe prüft GradeCrew direkt im Import, ob Oskar ein alternatives Modell entwickeln kann. Der Auftrag enthält einen festen Formatwunsch ohne PDF, Namen, Schülerantworten oder Lösungsschlüssel. Die Statusprüfung läuft automatisch. Für den kostenpflichtigen Lauf fordert der bestehende Dienst eine Bestätigung des konkreten Angebots. Die Auswahl im Labor bleibt erhalten. Der Vorschlag wird als neue Beispielaufgabe gekennzeichnet und ersetzt nur auf Wunsch die betroffene Aufgabe. Eine fachlich genaue KI-Rekonstruktion beliebiger Unikate ist damit noch nicht belegt.
+6. Ein unverändert passendes Aufgaben- und Lösungsblatt erhält nach Prüfung beider Dateiprüfsummen und der Geometrie die überprüften Punktwerte einschließlich Aufgabe 8. Andere Dateien erhalten erkennbare Punkte als Vorschläge zur Prüfung. Ohne sichere Zuordnung bleiben Punktfelder offen.
+
+### Abnahme der zwei Übernahmewege
+
+| Weg | Karten | Eingaben | Korrektur |
+| --- | ---: | ---: | --- |
+| Neue Kopie aus dem Aufgabenblatt | 11 | 53 Antworten und eine lokale Nebenrechnung | 29 Punkte manuell, Musterlösungen ergänzen |
+| Abgeglichene eigene Vorlage | 15 | 53 Antworten und eine lokale Nebenrechnung | 5 Punkte regelbasiert und 24 in Prüfung |
+
+Die Kartenanzahl ergibt sich aus der Aufteilung der neun Hauptaufgaben. Geprüft wurden lokale DOM-Tests, echte Rasterausschnitte und ein simulierter API-Ablauf. Der Produktivzugang, die echte Abgabe mit Wilma und die Browserdarstellung des neuen Codes sind damit nicht nachgewiesen.

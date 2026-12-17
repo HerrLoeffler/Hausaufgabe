@@ -41,7 +41,7 @@ export async function originalCrops(sheet,{flexible=false}={}) {
           rect:{x,y,w,h},labels:rows.map(r=>r.role==='cell'?'Tabelle '+r.table+', Zeile '+r.row+', Spalte '+r.column:
             r.role==='label'?'Beschriftung':r.role==='grid'?'Rechenweg':r.role==='writing'?'Text':'Antwort')});
       };
-      if(flexible){
+      if(flexible&&!(f.length===18&&new Set(f.map(r=>r.table)).size===3&&f.every(r=>r.role==='cell'))){
         // No guessed subtask boundaries. Every page without frames is retained.
         cut('',Math.max(0,left),Math.max(0,top),Math.min(p.width,right),Math.min(p.height,bottom),f,true);
         continue;

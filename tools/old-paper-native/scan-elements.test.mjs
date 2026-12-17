@@ -70,3 +70,10 @@ test('a cancelled import never initiates OCR',async()=>{
   c.abort();
   await assert.rejects(readScanElements({pages:[],sourceSha256:'a'.repeat(64)},c.signal),{name:'AbortError'});
 });
+
+test('compact subquestion crops remain eligible for recognition after reopening',async()=>{
+  const page={width:740,height:80,fields:[]};
+  const data=new Uint8ClampedArray(page.width*page.height*4).fill(255);
+  assert.equal(identifyScanParts(page,data,word(120,30,110,'31 %')).at(0).text,'31 %');
+  await assert.rejects(readScanElements({pages:[page],sourceSha256:'not-a-digest'}),/Aufgabenblatt/);
+});

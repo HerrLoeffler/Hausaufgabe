@@ -77,3 +77,14 @@ export async function prepareOwnedPaper({pair,quiz,uid,questions,scale,clean,val
     published:false,ended:false,shareEnabled:false,shuffleQuestions:false,shuffleAnswers:false
   }};
 }
+
+// Reviewed source AND answer digests, including the missing printed mark on
+// exercise 8. No points are inferred from a similar page layout alone.
+export function reviewedLayerPoints(pair,crops){
+  const spec=reviewedLayouts.get(pair);
+  if(!spec||crops.length!==11)return null;
+  const ids=['1a','1b','1c','2','3','4','5','6','7','8','9'];
+  const sizes=[6,6,6,...spec.counts.slice(1)];
+  if(crops.some((c,i)=>c.id!==ids[i]||c.fields.length!==sizes[i]))return null;
+  return [2,2,2,...spec.points.slice(1)];
+}

@@ -28,7 +28,7 @@ entry=once(entry,"terminalNotice=false;sourceFile=inputs.paper", "terminalNotice
 entry=once(entry,'render();if(start.disabled)return;', 'render();if(start.disabled||!preflight.beforeSend(sourceFile,solutionFile))return;');
 entry=once(entry,'input={sourceFile,solutionFile,sourceRights:', 'input={sourceFile,solutionFile,paperSummary:preflight.summary(),sourceRights:');
 
-app="import {attachOriginalPaper,mountOriginalView,originalAltText,isOriginalImage,mountImportRevision,eligiblePaperSource,prepareOwnedPaper,paperNoteText,answerFieldCount,bindPaperKey,answerPrompt,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
+app="import {mountLayerEditor,attachOriginalPaper,mountOriginalView,originalAltText,isOriginalImage,mountImportRevision,eligiblePaperSource,prepareOwnedPaper,paperNoteText,answerFieldCount,bindPaperKey,answerPrompt,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
 // Keep the legacy ownership, revision, consent and ordering checks for bulk
 // repair, but make its proposed answer fields match the individual action.
 app=once(app,' const list=candidates();if(!list.length)return;',` const list=candidates();if(!list.length)return;
@@ -64,7 +64,29 @@ app=once(app,'  const rebuild=(input,context)=>{',`  const ownedPaper={
       const actor=digitizationScope();
       return state.quizzes.filter(q=>eligiblePaperSource(pair,q,actor?.uid)).map(q=>({id:q.id,title:q.title}));
     },
-    async open(pair,id,current,paperFile,sourceHash,signal){
+    async oskar(payload){
+      if(!emmiTeacherHere()||currentViewId()!=='createView')throw Error('Zugang prüfen');
+      const service=httpsCallable(getFunctions(app,'europe-west1'),'remyMehrfeld30Review',{timeout:240000});
+      return (await service(payload)).data;
+    },
+    async convert(dto){
+      const {toEditor}=await import('./remy-labor/studio/oskar-kern.mjs');
+      return toEditor(dto);
+    },
+    async layered(make,current){
+      const actor=digitizationScope();
+      const valid=()=>current()&&!!actor?.uid&&emmiTeacherHere()&&actor.uid===state.user.uid&&
+        digitizationScope()?.epoch===actor.epoch&&currentViewId()==='createView';
+      if(!valid())throw Error('Zugang prüfen');
+      await stageBillingAuthoring.route('test.create');
+      if(!valid())throw Error('Zugang prüfen');
+      const draft=await make(()=>randomId('q'),valid);
+      if(!valid()||validateQuizQuestions(draft.questions,'de-DE'))throw Error('Aufgaben prüfen');
+      disposeDigitizedPrivate(digitizedEditorSession);digitizedEditorSession=null;
+      resumeManualDraft({...draft,quizId:randomCode(),ownerId:actor.uid});
+      toast('Private Kopie geöffnet. Bitte die Punkte und Musterlösungen prüfen.');
+    },
+    async open(pair,id,current,paperFile,sourceHash,signal,elements){
       const actor=digitizationScope();
       const source=state.quizzes.find(q=>q.id===id);
       const check=()=>{
@@ -90,7 +112,7 @@ app=once(app,'  const rebuild=(input,context)=>{',`  const ownedPaper={
       const draft=await prepareOwnedPaper({pair,quiz,uid:actor.uid,questions:qs.docs.map(d=>d.data()),
         clean:q=>sanitizeQuestionForSave(q),scale:getQuizScale(quiz),makeId:()=>randomId('q'),
         validate:validateQuizQuestions,fieldCount:answerFieldCount,noteText:paperNoteText});
-      await attachOriginalPaper(draft,paperFile,sourceHash,current,signal,answerFieldCount);
+      await attachOriginalPaper(draft,paperFile,sourceHash,current,signal,answerFieldCount,undefined,undefined,elements);
       check();
       await fresh();
       check();
@@ -275,6 +297,19 @@ for(const anchor of ['escapeHtml(q.imageAlt || contentLabels.questionImage)','es
 }
 app=once(app,'    alt.querySelector("input").addEventListener("input",','    if(isOriginalImage(q)) alt.querySelector("input").readOnly=true;\n    alt.querySelector("input").addEventListener("input",');
 app=once(app,'    q.imageAlt = q.imageAlt || "";','    q.imageAlt = isOriginalImage(q) ? "" : q.imageAlt || "";');
+app=once(app,'    container.appendChild(preview);\n\n    const alt = document.createElement("label");',`    container.appendChild(preview);
+    if(q.type==='text'&&q.manualReview&&q.imageDataUrl&&emmiTeacherHere()){
+      const actor=state.user.uid,epoch=authStateGeneration,quiz=state.currentQuiz;
+      const valid=()=>emmiTeacherHere()&&authStateGeneration===epoch&&state.user.uid===actor&&
+        state.currentQuiz===quiz&&quiz?.ownerId===actor&&!quiz.published&&!quiz.rightsHold&&state.questions.includes(q);
+      if(valid())mountLayerEditor(container,q,valid,()=>{markDirty();renderQuestions();toast('Änderung übernommen. Bitte die Musterlösung prüfen.');});
+    }
+
+    const alt = document.createElement("label");`);
+app=once(app,'      const inp = document.createElement("input");\n      inp.type = "text";\n      inp.name = q.id;',`      const inp = document.createElement(isOriginalImage(q)?"textarea":"input");
+      if(inp.tagName==="INPUT")inp.type="text";
+      else inp.setAttribute("aria-label","Antwort");
+      inp.name = q.id;`);
 mkdirSync(out);
 buildSecure(secureDir,out);
 writeFileSync(join(out,'app.js'),app);
@@ -285,11 +320,13 @@ const parts=[
   localText('answer-fields.mjs'),
   localText('owned-template.mjs'),
   localText('original-crops.mjs'),
+  ...['pdf-elements.mjs','scan-elements.mjs','paper-parts.mjs','paper-flow.mjs','parts-editor.mjs','oskar-auto.mjs','layer-ui.mjs']
+    .map(name=>localText(name).replace(/^import .*$/gm,'')),
   localText('original-view.mjs'),
   localText('import-revision.mjs'),
-  localText('paper-check.mjs').replace(/^import .*(?:answer-fields|owned-template|original-crops|original-view)\.mjs.*$/gm,''),
+  localText('paper-check.mjs').replace(/^import .*(?:answer-fields|owned-template|original-crops|original-view|paper-flow|layer-ui)\.mjs.*$/gm,''),
   localText('fields.mjs').replace(/^export /gm,''),
-  localText('score-loader.js'),
+  once(localText('score-loader.js'),'  return gcReadPoints;', '  return Object.assign(gcReadPoints,{load});'),
   'const roomStyle='+JSON.stringify(localText('sheet-room.css'))+';',
   localText('sheet-room.mjs').replace(/^import .*$/m,'').replace(/^export /gm,'')
 ];

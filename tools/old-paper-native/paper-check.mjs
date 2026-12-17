@@ -1,6 +1,8 @@
+import {mountPaperFlow} from './layer-ui.mjs';
+import {attachLayerCards} from './paper-flow.mjs';
 import {originalCrops} from './original-crops.mjs';
 import {originalImageAlt} from './original-view.mjs';
-import {verifiedPair} from './owned-template.mjs';
+import {reviewedLayerPoints,verifiedPair} from './owned-template.mjs';
 import {answerFieldLabels,hasWorkingNote} from './answer-fields.mjs';
 // Reviewed packages remain private. Public code knows only their digests.
 // The digest is an allow-list for this optional route, not a permission grant.
@@ -19,7 +21,7 @@ async function sha(file) {
 }
 const localWorksheets = () => import('./worksheet-import.mjs');
 
-export async function inspectFiles({paper, key, bundle, signal, progress, worksheets = localWorksheets}) {
+export async function inspectFiles({paper, key, bundle, signal, progress, onSheet, worksheets = localWorksheets}) {
   const abort = () => signal?.throwIfAborted();
   const max = 8 * 1024 * 1024;
   const sized = f => f?.size > 0 && f.size <= max;
@@ -61,6 +63,7 @@ export async function inspectFiles({paper, key, bundle, signal, progress, worksh
     abort();
     if(sheet) {
       requireThat(sheet.sourceSha256 === source, 'Das Original hat sich geändert. Bitte erneut auswählen.');
+      onSheet?.(sheet);
       const tasks = sheet.pages.flatMap(p=>p.tasks);
       result.layout = {
         pages:sheet.pages.length,
@@ -369,8 +372,9 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
     field.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}));
     field.focus();
   }
-  let ready=null, operation=null, room=null;
+  let ready=null, operation=null, room=null, layers=null, sending=false;
   function reset(all=false) {
+    layers?.dispose();layers=null;
     room?.close(); room=null;
     operation?.abort();
     operation=null;
@@ -382,6 +386,7 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
   }
   input.addEventListener('change',()=>{reset();dialog.querySelector('[data-consent]').checked=false;refresh();});
   function paint({busy,start,sourceFile,solutionFile}) {
+    sending=!!busy;
     const checked=!!ready && ready.paper===sourceFile && ready.key===solutionFile && ready.bundle===(input.files[0]||null);
     if(!busy) start.textContent=operation?'Bitte warten …':!checked?'Dateien prüfen':ready.result.draft?'Im Editor öffnen':'Mit Remy digitalisieren';
     if(operation||room) start.disabled=true;
@@ -458,7 +463,9 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
         choose.disabled=open.disabled=true;
         refresh();
         progress.textContent='Eigene Vorlage und Antwortfelder werden abgeglichen …';
-        await owned.open(pair,id,current,token.paper,token.result.source,run.signal);
+        const elements=layers?await layers.extracted:null;
+        if(!current())return;
+        await owned.open(pair,id,current,token.paper,token.result.source,run.signal,elements);
         if(current())done();
       }catch{
         if(current())progress.textContent='Diese Kopie konnte nicht unverändert zugeordnet werden. Prüfe deinen Zugang oder wähle den ursprünglichen Entwurf.';
@@ -517,10 +524,26 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
       } else {
         ready=null;
         progress('Dateien werden lokal geprüft …');
-        const result=await inspectFiles({paper:paperFile,key:keyFile,bundle,signal:run.signal,progress});
+        let original=null;
+        const result=await inspectFiles({paper:paperFile,key:keyFile,bundle,signal:run.signal,progress,onSheet:s=>{original=s;}});
         if(!current())return;
         ready={paper:paperFile,key:keyFile,bundle,result};
         present(result);
+        if(original&&!bundle&&owned?.layered){
+          const token=ready;
+          const live=()=>active()&&dialog.open&&ready===token&&paper.files[0]===paperFile&&
+            (key.files[0]||null)===keyFile&&!input.files[0]&&!sending;
+          const open=async make=>{
+            if(operation||!live()||!dialog.querySelector('[data-consent]').checked)throw Error('Auswahl prüfen');
+            const load=operation=new AbortController();
+            const valid=()=>live()&&operation===load&&!load.signal.aborted&&dialog.querySelector('[data-consent]').checked;
+            refresh();
+            try{await owned.layered(make,valid);if(valid())done();}
+            finally{if(operation===load){operation=null;refresh();}}
+          };
+          layers=mountPaperFlow({host:review,bridge:owned,file:paperFile,sheet:original,current:live,
+            ideas:modelIdeas,open,reviewed:crops=>reviewedLayerPoints(result.pair,crops),readScores:(...args)=>gcReadMarks(...args)});
+        }
         review.focus();
       }
     } catch (error) {
@@ -668,7 +691,7 @@ export function paintCoverage(node, report, {jump,add,split,layout}) {
 
 // Prepare the whole set before mutating the new, unsaved copy. The solution PDF
 // never reaches this function. Do not retain a partial layout after cancellation.
-export async function attachOriginalPaper(draft,paper,source,current,signal,count,worksheets=localWorksheets,cropper=originalCrops){
+export async function attachOriginalPaper(draft,paper,source,current,signal,count,worksheets=localWorksheets,cropper=originalCrops,elements=null){
   const check=()=>{signal?.throwIfAborted();if(!current())throw Error('Auswahl geändert');};
   check();
   const {importWorksheet}=await worksheets();
@@ -687,4 +710,5 @@ export async function attachOriginalPaper(draft,paper,source,current,signal,coun
   }));
   check();
   media.forEach((value,i)=>Object.assign(draft.questions[i],value));
+  attachLayerCards(draft.questions,crops,sheet,elements);
 }
