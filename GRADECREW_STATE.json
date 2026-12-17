@@ -6111,15 +6111,15 @@
       "id": "essay-live-camera-20261214",
       "task_id": "GC-PEDAGOGY-KB-01",
       "branch": "feat/essay-live-camera-20261214",
-      "stage": "ci_green",
+      "stage": "staging_deployed",
       "pull_request": 470,
-      "source_commit": "6a686577e43d58d16a4200def18343b8972d54e8",
+      "source_commit": "19ec152aeaa94234a0457e7af829ea944f1e5333",
       "handoff": "staging/essay-camera/HANDOFF.md",
-      "scope": "Scan 15. Visuelle Zuordnung ohne Ecken, ruhige Hinweise, Kartenansicht und optionale Drehhilfe. 310/310 lokal. Kein Geräteabschluss.",
-      "ci": "50141689985 and 50141690021 success",
-      "staging": "Scan 14, 2d1bde5857b96bfb release 1797535365566000 verified 2026-12-17T19:23:13.971Z. 919 assets, 916 unchanged.",
+      "scope": "Scan 15. Visuelle Verfolgung der Schrift bei verdeckten Rändern, optionale Drehhilfe, ruhige Farben und Karte. 310/310 lokal. Kein Geräteabschluss.",
+      "ci": "50141964463 and 50141964496 success",
+      "staging": "Scan 15, aced944eefe75804 release 1797536901694000 verified 2026-12-17T19:48:51.291Z. 919 assets, 916 unchanged.",
       "production": "not_requested",
-      "next_action": "Freigabe für Scan 15 abwarten, dann aktive Version erneut prüfen und nur die drei Module auf Staging veröffentlichen. iPhone und iPad mit Drehhilfe an und aus, drei Versuchen, Blattwechsel und letzter unscharfer Zeile prüfen."
+      "next_action": "iPhone und iPad mit Drehhilfe an und aus, drei Versuchen, Blattwechsel und letzter unscharfer Zeile beim Zoomen prüfen. Nur erfundene Texte. Ohne echte Geräteprüfung keine Freigabe für selbstständigen Einsatz."
     }
   ],
   "deployments": [
@@ -6748,6 +6748,22 @@
       "unchanged_files": 916,
       "device_test": "physical_ios_retest_pending",
       "evidence": "staging/essay-camera/HANDOFF.md · Scan 14. Authorised three Hosting files, all public imports and hashes verified. 306 local tests passed. No device approval, OCR or submission."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX",
+      "verified_commit": "19ec152aeaa94234a0457e7af829ea944f1e5333",
+      "version": "aced944eefe75804",
+      "release": "1797536901694000",
+      "previous_version": "2d1bde5857b96bfb",
+      "verified_files": 919,
+      "unchanged_files": 916,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Scan 15. Three authorised Hosting files, all public imports and hashes verified. 310 local tests passed. No device approval, OCR or submission."
     }
   ],
   "blockers": [

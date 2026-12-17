@@ -514,3 +514,11 @@ PR #470. Frühere Schaltfläche ließ in fünf Tests schon nach zwei Aufnahmen d
 ### GC-PEDAGOGY-KB-01 · 2026-12-17T19:45:39Z · Scan 15 – Abschlussprüfung und Staging-Abgleich
 
 PR #470 · Quellstand 6a686577e43d58d16a4200def18343b8972d54e8. 310/310 lokal bestanden, beide GitHub-Prüfungen erfolgreich (50141689985, 50141690021). 55 Scannerdateien mit PR abgeglichen. In 40 simulierten Zoomfahrten ohne Ecken 835/985 zugeordnet (vorher 699), davon 24 mit über 5 px Fehler bei 384 × 512. 114 Fremdseiten- und 114 Leerbildkontrollen ohne Zuordnung. 80/80 späte Schärfefenster erfolgreich. 22/33 Aufsatzansichten komplett, 10 Fokus und 1 Licht offen. Kein Beleg für Gerätequalität oder garantierte 100 %. Scan 14 am 17.12.2026 um 19:45 UTC lesend bestätigt, 2d1bde5857b96bfb / 1797535365566000, 919 Dateien. Keine Übertragung an Firebase. Vor Veröffentlichung Freigabe für die drei Module und erneuter Abgleich erforderlich. Weiter mit drei Durchläufen auf iPhone/iPad mit Testschrift, Blattwechsel und schräger Nahfahrt. Keine Änderung an Produktion oder Budget.
+
+### GC-PEDAGOGY-KB-01 · 2026-12-17T19:48:57Z · Scan 15 – Staging veröffentlicht und Testlink geprüft
+
+PR #470 · Freigabe für drei private Scannerdateien erteilt. Geprüfter Commit 19ec152aeaa94234a0457e7af829ea944f1e5333 (CI 50141964463 und 50141964496 grün) mit unverändertem Quellstand 6a686577e43d58d16a4200def18343b8972d54e8. Scan 15, aced944eefe75804 release 1797536901694000 verified 2026-12-17T19:48:51.291Z. 919 assets, 916 unchanged. Vorgänger 2d1bde5857b96bfb. Konfiguration unverändert. Öffentliche Modulprüfungen 5, alle sechs Aufrufe ab https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX um 2026-12-17T19:48:31.621Z mit HTTP 200 und Importfolge geprüft. 310/310 Tests, keine Produktionsänderung, keine Dokumente oder OCR, Budget unverändert. iPhone und iPad mit Drehhilfe an und aus, drei Versuchen, Blattwechsel und letzter unscharfer Zeile beim Zoomen prüfen. Nur erfundene Texte. Ohne echte Geräteprüfung keine Freigabe für selbstständigen Einsatz.
+
+- /scan/scan-ui.mjs SHA-256 aa18218afb686012422fea9d14c534ce9f0e0e19301a7b37c9b931b09b8fe09e
+- /scan/essay-camera.mjs SHA-256 a20a57e9d0f726081958eea47194d54c6649db0ee6f6d1c9fe3f9ce9447869c4
+- /scan/sheet-plane.mjs SHA-256 a5979eb95f2be8788977a5709926f43d8649201e1b36d0ed7ce75976ff3a328f
