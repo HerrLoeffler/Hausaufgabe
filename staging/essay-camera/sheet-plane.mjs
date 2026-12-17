@@ -535,7 +535,7 @@ function referenceTracker(ref,H0){
     }
     return n>=64?ab/Math.sqrt(aa*bb):0;
   }
-  let last=H0,prior,lost=0;
+  let last=H0,prior,lost=0,key;
   return function locate(im,edges,archived,allowRecovery,aim){
     if(im.width!==orig.width||im.height!==orig.height)return;
     const frame=soften(im);
@@ -544,7 +544,7 @@ function referenceTracker(ref,H0){
     // letter agreement, both bounding sides, and the same paper checks.
     // Reject a repeated grid at a *specific* pose. A noisy outer edge
     // must not prevent a subsequent match to the actual lettering.
-    let smoothed;
+    let smoothed,broad;
     // At 1.65x the probe samples roughly three times the area in the
     // close-up. Match spatial bandwidth only for registration. Never
     // modify the exposure used for focus checks or compositing.
@@ -561,7 +561,9 @@ function referenceTracker(ref,H0){
       (letters.length<10*anchors.length||letters.length<2*fineSamples().length||textDetail(frame,H)>.32);
     function scaledMatch(H){
       if(!known.length&&!archived&&aim&&prior&&lost<=1&&H[0]>1.6*H0[0]&&H[0]<3.4*H0[0]){
-        const probe=scaled();
+        // Match the bandwidth of the original low-resolution writing
+        // at high magnification. This is used only for identification.
+        const probe=H[0]>2.5*H0[0]?(broad??=soften(soften(scaled()))):scaled();
         return similarity(pts,probe,H,6)>.70&&lettering(letters,probe,H)>.64&&
           lettering(anchors,probe,H)>.68&&textDetail(probe,H)>.58;
       }
@@ -578,7 +580,17 @@ function referenceTracker(ref,H0){
       // Do not let a shared header vouch for a different visible paragraph.
       (!site||lettering(site.band,frame,H)>.38||
        site.band.filter(([x,y])=>Number.isFinite(across(frame,H,x,y))).length<24);
-    const keep=H=>{if(!archived){prior=lost>1?null:last;last=H;lost=0;}return H;};
+    const keep=H=>{
+      if(!archived){
+        // Keep one verified view for small-step optical matching. Never
+        // promote it to the independent reference for page identification.
+        if(aim&&H[0]>1.24*H0[0]){
+          if(!key||lost||H[0]/key.H[0]>1.19||H[0]/key.H[0]<.86)key={frame,H};
+        }else key=null;
+        prior=lost>1?null:last;last=H;lost=0;
+      }
+      return H;
+    };
     const known=[];
     let site;
     edges.quad.forEach((p,i)=>{
@@ -662,6 +674,48 @@ function referenceTracker(ref,H0){
       }
       return;
     }
+    function follow(prediction){
+      if(!key||lost>1||archived||known.length||!aim)return;
+      const back=inverse(key.H),warp=back&&mul(prediction,back);
+      if(!warp||warp[0]/warp[8]>1.5||warp[0]/warp[8]<.7)return;
+      const features=key.pts??=landmarks(key.frame,[0,0,im.width,im.height],13,17)
+        .filter(p=>point(back,p.x,p.y).every(x=>x>.04&&x<.96));
+      const rows=[];
+      for(const p of features){
+        const [u,v]=point(warp,p.x,p.y);
+        if(u<13||v<13||u>=im.width-13||v>=im.height-13)continue;
+        const q=match(frame,localAffine(warp,p.x,p.y),p);
+        if(q&&q.score>.80&&dist([u,v],[q.u,q.v])<12)rows.push([p.x,p.y,q.u,q.v]);
+      }
+      // Fit an incremental similarity. A full projective fit of sparse
+      // close-up strokes can distort the unseen edge of the page.
+      function incremental(samples){
+        let x=0,y=0,u=0,v=0;
+        for(const [a,b,c,d] of samples){x+=a;y+=b;u+=c;v+=d;}
+        const n=samples.length;x/=n;y/=n;u/=n;v/=n;
+        let dot=0,cross=0,den=0;
+        for(const [a,b,c,d] of samples){
+          dot+=(a-x)*(c-u)+(b-y)*(d-v);
+          cross+=(a-x)*(d-v)-(b-y)*(c-u);
+          den+=(a-x)**2+(b-y)**2;
+        }
+        if(den<n*36**2)return;
+        const a=dot/den,b=cross/den;
+        return [a,-b,u-a*x+b*y,b,a,v-a*y-b*x,0,0,1];
+      }
+      if(rows.length<9)return;
+      let samples=rows;
+      for(const tol of [3,1.35]){
+        const fit=incremental(samples);
+        if(!fit)return;
+        samples=rows.filter(([x,y,u,v])=>dist(point(fit,x,y),[u,v])<tol);
+        if(samples.length<Math.max(9,rows.length*.70))return;
+      }
+      const step=incremental(samples);
+      if(!step)return;
+      const H=mul(step,key.H);
+      if(valid(H)&&lettering(letters,broad||scaled(),H)>.62&&textDetail(broad||scaled(),H)>.54)return H;
+    }
     // Extrapolate the last two accepted poses to seed the next search.
     // Always refit the original page landmarks and recheck actual lettering.
     // Never use a prediction as evidence in itself.
@@ -672,11 +726,11 @@ function referenceTracker(ref,H0){
         return [x,y,u+(u-a)*(lost+1),v+(v-b)*(lost+1)];
       }));
       if(isSane(pred)&&Math.abs(pred[0]-last[0])<last[0]*.30){
-        const H=fit(pred,true);
+        const H=follow(pred)||fit(pred,true);
         if(H)return keep(H);
       }
     }
-    const next=fit(last);
+    const next=follow(last)||fit(last);
     if(next)return keep(next);
     // A circle is a search hint only. Use its neighbouring strokes and
     // the closest visible side to seed a fit before throttling the costly
@@ -2137,6 +2191,7 @@ export function createPage(photo,ref,H0){
     for(const b of blocks||[]){b.run=0;b.blank=0;b.edgeRun=0;}
   }
   function merge(im,edges,shot,archived=false,trackOnly=false,now){
+    let zoomOrigin,zoomLimit;
     const H=frames?locate(im,edges,archived,aim):H0;
     if(!archived)measured++;
     const run=archived?'earlyRun':'run';
@@ -2177,7 +2232,24 @@ export function createPage(photo,ref,H0){
           // On a slow phone a fast sweep can span the whole frame between
           // callbacks. Cap the allowed displacement in 512px probe space.
           // A stable return is still eligible immediately after a move.
-          moving=drift.sort((a,b)=>a-b)[1]>Math.min(24,.42*Math.max(20,dt));
+          const limit=Math.min(24,.42*Math.max(20,dt));
+          moving=drift.sort((a,b)=>a-b)[1]>limit;
+          // During an axial approach, distant points can leave the frame
+          // while the actual words barely move. Verify expansion around
+          // the optical centre, then veto motion per block, not per sheet.
+          if(moving&&target&&aim&&progress&&dt>=80){
+            const inv=inverse(prior.H),x=im.width/2,y=im.height/2;
+            if(inv){
+              const project=(u,v)=>point(H,...point(inv,u,v));
+              const [a,b]=project(x,y),[r,t]=project(x+80,y),[l,d]=project(x,y+80);
+              const sx=(r-a)/80,sy=(d-b)/80;
+              if(Math.hypot(a-x,b-y)<6&&sx>1.025&&sx<1.225&&
+                 Math.abs(sx-sy)<.036&&Math.abs(t-b)<3&&Math.abs(l-a)<3&&
+                 dist(point(H,...aim),point(prior.H,...aim))<=limit){
+                zoomOrigin=prior.H;zoomLimit=limit;moving=false;
+              }
+            }
+          }
         }
         prior={H,now};
       }
@@ -2218,6 +2290,11 @@ export function createPage(photo,ref,H0){
     for(const b of blocks){
       const {x,y,w,h}=b;
       b[run]??=0;
+      if(zoomOrigin&&[[x,y],[x+w,y],[x,y+h],[x+w,y+h]].some(([u,v])=>
+        !(dist(point(H,u/W,v/D),point(zoomOrigin,u/W,v/D))<=zoomLimit))){
+        b.run=b.blank=b.edgeRun=0;b.softSeq=-1;b.issue='steady';b.seen=false;b.soft=null;
+        continue;
+      }
       const seen=visible(raw.data,x,y,w,h);
       if(!archived){b.seen=!!seen;b.issue=seen?'steady':'outside';b.soft=null;}
       if(!seen){b[run]=0;if(!archived){b.blank=0;b.edgeRun=0;}continue;}

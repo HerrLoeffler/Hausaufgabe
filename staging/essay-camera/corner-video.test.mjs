@@ -312,3 +312,23 @@ test('approach with all corners gone refits the original letters and refuses a r
   t.diagnostic(count+'/'+total+' close-ups with no corners, max error '+worst.toFixed(2)+' px');
   assert.ok(total>=100&&count>=total*.97&&worst<3);
 });
+
+test('intermediate optical keyframe follows the lower paragraph without corners',t=>{
+  let count=0,total=0,worst=0;
+  for(const aim of [[.5,.5],[.47,.84]])for(const tilt of [0,.025]){
+    const ref=render(),locate=tracker(ref.im,ref.edges.H);
+    let last;
+    for(let z=1;z<3.25;z+=.088){
+      const opts={z,x:36-(z-1)*W*aim[0]/4,y:28-(z-1)*D*aim[1]/4,angle:(z-1)*tilt};
+      const view=render(opts),H=locate(view.im,view.edges,false,aim);
+      if(view.edges.quad.some(Boolean))continue;
+      total++;last=opts;
+      if(H){count++;worst=Math.max(worst,maxError(view,H));}
+    }
+    const other=render({...last,other:true}),blank={...ref.im,values:new Uint8Array(width*height).fill(222)};
+    assert.equal(locate(other.im,other.edges,false,aim),undefined);
+    assert.equal(locate(blank,borders(blank),false,aim),undefined);
+  }
+  t.diagnostic(count+'/'+total+' close-ups, max error '+worst.toFixed(2)+' px');
+  assert.ok(total>=90&&count>=total*.95&&worst<5);
+});
