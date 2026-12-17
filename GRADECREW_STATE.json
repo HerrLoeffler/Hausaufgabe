@@ -6111,15 +6111,15 @@
       "id": "essay-live-camera-20261214",
       "task_id": "GC-PEDAGOGY-KB-01",
       "branch": "feat/essay-live-camera-20261214",
-      "stage": "ci_green",
+      "stage": "staging_deployed",
       "pull_request": 470,
       "source_commit": "fbc2e86c4a78b6ca9ef38b98ae8898b4a5fe8632",
       "handoff": "staging/essay-camera/HANDOFF.md",
       "scope": "Scan 12, three Hosting assets. 275 local tests passed. No device approval.",
       "ci": "49735673257 and 49735673266 success",
-      "staging": "Scan 11 remains active 6b538bd7e3ec8f25. Scan 12 candidate f5bef956054e7024 CREATED, 3 EXPECTED on 2026-12-16T06:36:02Z. Upload blocked pending explicit approval. No release.",
+      "staging": "Scan 12, cca422b7dcb44fb5 release 1797532821567000 verified 2026-12-17T18:41:04.929Z. 919 assets, 916 unchanged.",
       "production": "not_requested",
-      "next_action": "Vor der Übertragung der drei Scanner-Module an Firebase Hosting ausdrückliche Freigabe prüfen, aktive und inaktive Version frisch abgleichen, nur nachweislich fehlende Dateien berücksichtigen. Nach Veröffentlichung iPhone und iPad mit erfundenem Inhalt prüfen."
+      "next_action": "Drei Durchläufe auf iPhone und iPad mit erfundenem Text und wechselndem Licht. Beim dritten Versuch Nahaufnahme, Vorschau und spätes Weiterscannen prüfen."
     }
   ],
   "deployments": [
@@ -6700,6 +6700,22 @@
       "unchanged_files": 908,
       "device_test": "physical_ios_retest_pending",
       "evidence": "staging/essay-camera/HANDOFF.md · Scan 11. 243/243 local tests. 24/24 simulated fixed lettering zoom sequences complete, previously 12/24. 62/63 sparse crops matched. 0/29 premature completions with persistent soft lines. Extended raster sweep 22/33 complete. Student entry, public imports, three hashes and unrelated files checked. No OCR or submission. Physical iOS retest pending."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/secure-student.html?test=PYACYUHX",
+      "verified_commit": "fbc2e86c4a78b6ca9ef38b98ae8898b4a5fe8632",
+      "version": "cca422b7dcb44fb5",
+      "release": "1797532821567000",
+      "previous_version": "f2d5dd57529f4cb1",
+      "verified_files": 919,
+      "unchanged_files": 916,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Scan 12. Explicitly authorised three Hosting files, all public imports and hashes verified. 275 local tests passed. No device approval, OCR or submission."
     }
   ],
   "blockers": [
