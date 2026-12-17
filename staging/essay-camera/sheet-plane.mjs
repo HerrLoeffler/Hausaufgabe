@@ -683,7 +683,11 @@ function referenceTracker(ref,H0){
       }
     }
     const globalSearch=archived||lost++%4===0;
-    if(!globalSearch&&!site)return;
+    // After a dropout a real corner and its two measured edge directions
+    // can seed a fresh close-up immediately. Only throttle the costly
+    // unconstrained whole-sheet search. A target never verifies a pose.
+    const localRetry=!archived&&aim&&known.length>0&&known.length<=2;
+    if(!globalSearch&&!site&&!localRetry)return;
     // A visible corner pins translation and both edge directions. Search
     // distance, then refine with matched ink rather than guessing a zoom.
     if(known.length){
@@ -728,7 +732,7 @@ function referenceTracker(ref,H0){
            (similarity(pts,frame,pred,5)>.70||similarity(pts,frame,pred,6)>.70)&&
            agreesWithPaper(frame,pred,edges.cut??135))return keep(pred);
       }
-      if(!globalSearch)return;
+      if(!globalSearch&&!localRetry)return;
       const subset=pts.filter((_,i)=>i%5===0);
       let best=0,pred;
       for(let z=.85;z<=3;z+=.025){
@@ -741,6 +745,7 @@ function referenceTracker(ref,H0){
         if(H)return keep(H);
       }
     }
+    if(!globalSearch)return;
     for(const {m} of locateAnywhere(bank,frame)){
       const H=fit(mul(m,H0));
       if(H)return keep(H);

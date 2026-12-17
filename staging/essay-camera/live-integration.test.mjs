@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {gray,quality} from './build-green/scan/page-mosaic.mjs';
 import {mountScan} from './build-green/scan/scan-ui.mjs';
-import {guideScan} from './build-green/scan/essay-camera.mjs?v=20261217-13';
+import {guideScan,showEdges} from './build-green/scan/essay-camera.mjs?v=20261217-14';
 
 test('a cropped sheet does not trigger contradictory distance advice at 99%',()=>{
  const m={progress:15540,target:[.93,.77],reason:'focus',targetReason:'paper'};
@@ -24,7 +24,7 @@ test('a cropped sheet does not trigger contradictory distance advice at 99%',()=
  assert.match(guide(),/Bleib kurz/);
  m.targetReason='seam';assert.match(guide(),/Schrift neben dem Kreis/);assert.doesNotMatch(guide(),/zurück|ganze Blatt/);
  assert.match(guideScan(m,[310,0,36,0,451,29,0,0,1],384,512,false),/gerade/);
- m.targetReason='overview';assert.match(guide(),/ganze Blatt/);
+ m.targetReason='overview';assert.match(guide(),/Rand neben dem Kreis/);
  m.progress=15645;m.complete=false;m.pendingText=1;m.targetReason='focus';
  assert.doesNotMatch(guide(),/Fertig/);
  m.targetReason='light';
@@ -170,14 +170,14 @@ for(const mode of ['pilot','delayed','cancel','deny','manual','wrong','error']){
   assert.deepEqual(calls.filter(c=>c!=='list'),['add','recognize','confirm']);
  });
 }
-test('Scan 13 diagnostics use only counters on request, stay available in review and clear on restart',async t=>{
+test('Scan 14 diagnostics use only counters on request, stay available in review and clear on restart',async t=>{
  const f=setup('split');t.after(f.close);
  const reports=[];
  Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>reports.push(text)}});
  await f.click('Aufsatz live scannen');
  await wait(()=>f.btn('Ansehen'));
  const dialog=document.querySelector('dialog'),info=dialog.querySelector('details');
- assert.match(dialog.querySelector('strong').textContent,/Scan 13/);
+ assert.match(dialog.querySelector('strong').textContent,/Scan 14/);
  assert.match(dialog.textContent,/○ Fehlt.*◐ Prüfen.*✓ Gesichert/);
  info.open=true;
  const secret='FAKE-SIGNATURE-42';
@@ -186,7 +186,7 @@ test('Scan 13 diagnostics use only counters on request, stay available in review
  assert.equal(reports.length,0);
  await f.click('Diagnose kopieren');
  await wait(()=>info.textContent.includes('Kopiert.'));
- assert.match(reports[0],/Scan 13/);
+ assert.match(reports[0],/Scan 14/);
  assert.match(reports[0],/Kamera 1536 × 2048 px/);
  assert.match(reports[0],/Ziel verbessert \d+ · Ergebnis geprüft \d+/);
  assert.match(reports[0],/Schrift offen [1-9]\d* · in Prüfung/);
@@ -233,11 +233,16 @@ for(const load of [62,145])test('slow full frames retain map and recover tint '+
  for(let i=0;i<5;i++)step();
  assert.equal(shot.style.visibility,'hidden');
  assert.ok(!map.hidden);
- assert.equal(f.bitmap(overlay).getContext('2d').getImageData(0,0,overlay.width,overlay.height).data.some(Boolean),false);
+ const tint=()=>f.bitmap(overlay).getContext('2d').getImageData(0,0,overlay.width,overlay.height).data;
+ const green=tint();
+ assert.ok(green.some((v,i)=>i%4===3&&v===90&&green[i-2]===224));
+ assert.equal(green[3],0,'no paint on desk');
  const before=document.querySelector('progress').value;
  f.move(144);step(60);
  const warning=document.querySelector('[data-scan-warning]');
  assert.ok(!warning.hidden&&warning.textContent.includes('stillhalten'));
+ const yellow=tint();
+ assert.ok(yellow.some((v,i)=>i%4===3&&v===126&&Math.abs(yellow[i-2]-222)<=2&&yellow[i-3]>250&&yellow[i-1]<5));
  assert.equal(shot.style.visibility,'hidden');
  assert.equal(document.querySelector('progress').value,before);
  f.expose('bottom');
@@ -416,7 +421,7 @@ test('late strokes improve incomplete preview after resume without losing the fi
   await f.click('Ich kann alles lesen');
   assert.ok(f.btn('Speichern und lesen lassen'));
   assert.deepEqual(f.calls,['list']);
-  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 13'));
+  assert.ok(document.querySelector('dialog summary').textContent.includes('Scan 14'));
   assert.ok(f.btn('Weiter scannen'));
   const count=document.querySelector('progress').value;
   assert.ok(count>0&&count<15645);
@@ -821,4 +826,17 @@ for(const grant of [true,false])test('optional rotation advice is local and cann
   assert.ok(f.btn('Fertig'));
   await f.click('Abbrechen');await f.ready();
   assert.equal(live,0);assert.deepEqual(f.calls,['list']);
+});
+
+test('one and two measured corners outline only visible edges',()=>{
+ const ctx=createCanvas(200,200).getContext('2d');
+ const alpha=(x,y)=>ctx.getImageData(x,y,1,1).data[3];
+ for(const right of [null,[0,175]]){
+   ctx.clearRect(0,0,200,200);
+   assert.ok(showEdges(ctx,{lines:[[0,30],right,null,[0,20]],quad:[[20,30],right&&[175,30],null,null]},200,200));
+   assert.ok(alpha(20,155)&&alpha(140,30));
+   assert.equal(!!alpha(175,160),!!right);
+   assert.equal(alpha(100,110),0);
+   assert.equal(alpha(20,10),0);
+ }
 });

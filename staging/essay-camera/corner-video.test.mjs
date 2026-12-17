@@ -270,3 +270,25 @@ test('a corner alone is insufficient when the words in the same layout differ',(
     assert.equal(locate(wrong.im,wrong.edges,false,aim),undefined);
   }
 });
+
+test('one or two returning corners can register the first close-up after a gap',t=>{
+  const ref=render(),blank={...ref.im,values:new Uint8Array(width*height).fill(222)};
+  let worst=0;
+  for(const bottom of [false,true])for(const z of [1.12,1.35,1.75,2.1,2.54,2.8]){
+    const opts={z,x:bottom?28:20,y:bottom?480-z*D/4:19,angle:bottom ? .018 : .041};
+    const v=render(opts),other=render({...opts,other:true}),aim=[.19,bottom ? .85 : .19];
+    const count=v.edges.quad.filter(Boolean).length;
+    assert.ok(count===1||count===2);
+    const locate=tracker(ref.im,ref.edges.H);
+    assert.equal(locate(blank,borders(blank),false,aim),undefined);
+    const H=locate(v.im,v.edges,false,aim);
+    assert.ok(H,'first cropped view missed at '+z);
+    worst=Math.max(worst,maxError(v,H));
+    assert.equal(locate(other.im,other.edges,false,aim),undefined);
+    const wrong=tracker(ref.im,ref.edges.H);
+    assert.equal(wrong(blank,borders(blank),false,aim),undefined);
+    assert.equal(wrong(other.im,other.edges,false,aim),undefined);
+  }
+  t.diagnostic('12 first views, maximum error '+worst.toFixed(2)+' px at 384 × 512');
+  assert.ok(worst<2.5);
+});

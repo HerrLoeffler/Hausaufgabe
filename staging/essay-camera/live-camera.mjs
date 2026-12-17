@@ -87,9 +87,9 @@ function element(tag,text){
 }
 
 import {gray,quality} from './page-mosaic.mjs';
-import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261217-13';
+import {borders,outline,createPage,paint,NX,NY,N,point} from './sheet-plane.mjs?v=20261217-14';
 
-const VERSION='Scan 13';
+const VERSION='Scan 14';
 // Collect numeric counters only. Never copy DOM text, device labels,
 // exception strings, timestamps, identifiers, coordinates or image data.
 const reasons=new Map([
@@ -186,17 +186,22 @@ async function continuousFocus(track){
 function place([u,v]){
   return ['oben links','oben','oben rechts','links','in der Mitte','rechts','unten links','unten','unten rechts'][Math.floor(v*3)*3+Math.floor(u*3)];
 }
-// Indicate just the measured corner before a page coordinate system
-// exists. Only show visible segments, never a guessed sheet or progress.
-function showCorner(ctx,edges,w,h){
-  const i=edges.quad.findIndex(p=>p&&p[0]>=0&&p[1]>=0&&p[0]<w&&p[1]<h);
-  if(i<0)return false;
-  const [x,y]=edges.quad[i],dx=i===0||i===3?34:-34,dy=i<2?34:-34;
-  const a=edges.lines[i<2?0:2][0],b=edges.lines[dx>0?3:1][0];
-  ctx.save();ctx.strokeStyle='#ff8300';ctx.lineWidth=4;ctx.lineJoin='round';
-  ctx.beginPath();ctx.moveTo(x+dx,y+dx*a);ctx.lineTo(x,y);ctx.lineTo(x+dy*b,y+dy);
-  ctx.stroke();ctx.restore();
-  return true;
+// A partial edge is useful guidance, never a registration or a vote.
+export function showEdges(ctx,edges,w,h){
+  let drawn=false;
+  ctx.save();ctx.strokeStyle='#ffae24';ctx.lineWidth=3.4;ctx.lineCap='round';
+  for(let i=0;i<4;i++){
+    const line=edges.lines[i];
+    if(!line)continue;
+    const horizontal=i%2===0;
+    const first=edges.quad[[0,1,3,0][i]],last=edges.quad[[1,2,2,3][i]];
+    const axis=horizontal?0:1;
+    const lo=Math.max(0,first?.[axis]??0),hi=Math.min(horizontal?w:h,last?.[axis]??Infinity);
+    if(!(hi-lo>=6))continue;
+    const at=q=>horizontal?[q,line[0]*q+line[1]]:[line[0]*q+line[1],q];
+    ctx.beginPath();ctx.moveTo(...at(lo));ctx.lineTo(...at(hi));ctx.stroke();drawn=true;
+  }
+  ctx.restore();return drawn;
 }
 // The ring points at one unfinished piece of writing before empty margins.
 // Its centre comes from the same projection as the green paper.
@@ -238,7 +243,9 @@ export function guideScan(mosaic,H,w,h,fast,stillViews=0){
       return full?'Geh langsam und gerade zum Kreis.':'Zeig die Schrift neben dem Kreis.';
     }
     case 'steady':return mosaic.confirming?'Noch kurz so. Ich prüfe ein zweites Bild.':'Halte kurz still.';
-    case 'overview':return 'Zeig das ganze Blatt und halte still.';
+    case 'overview':return target&&![[0,0],[1,0],[1,1],[0,1]].every(p=>{
+      const [x,y]=point(H,...p);return x>=0&&x<w&&y>=0&&y<h;
+    })?'Zeig den Rand neben dem Kreis.':'Zeig das ganze Blatt und halte still.';
     case 'paper':return 'Bleib kurz so. Ich prüfe den Rand.';
     case 'context':return 'Zeig den Kreis und ein paar Wörter.';
     case 'align':return target?'Halte den Kreis und etwas Schrift im Bild.':'Zeig das ganze Blatt.';
@@ -544,7 +551,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         if(token!==serial)return;
         motionOptions.hidden=false;toggleMotion.disabled=false;
         if(enabled)motionActive(true);
-        let sameSpot,stillViews=0;
+        let sameSpot,stillViews=0,tiltSpot,tiltUntil=0;
         let lastLocated=-Infinity,lastMessage='',lostAt;
         let lastClock=NaN,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0,analysisErrors=0;
         let previousProbe,stallSince=0,changesAt=0,changed='',waiting=false,hintAt=0;
@@ -634,7 +641,12 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               // callback arrives after the next full-resolution deadline.
               const drain=!draining&&details.length&&mosaic?.frames>=2&&fullCost>=48;
               draining=!!drain;
-              const due=!drain&&(!mosaic||mosaic.frames<2||now-lastSample>=interval);
+              // Catch a short in-focus window when approaching the last target.
+              // The preview still yields between full captures on slow devices.
+              const closePass=mosaic?.progress&&mosaic.target&&!mosaic.complete&&
+                (mosaic.targetDensity>=1.05||misses>0||awaitingSample);
+              const cadence=closePass?Math.min(interval,Math.max(92,fullCost+38)):interval;
+              const due=!drain&&(!mosaic||mosaic.frames<2||now-lastSample>=cadence);
               const directProbe=native&&!due&&!followUps&&misses<3;
               if(!directProbe)source.drawImage(video,0,0,shot.width,shot.height);
               ctx.drawImage(directProbe?video:shot,0,0,width,height);
@@ -746,7 +758,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 turning=!!searching&&now<turnUntil;
                 briefGap=!!searching&&!turning&&now-lastLocated<=420&&now-lostAt<300;
                 if(!briefGap)warn(turning?'◐ Kurz stillhalten':!H?(searching?'◐ Stelle gesucht':'◐ Blatt gesucht'):hold?'◐ Kurz stillhalten':checking?'◐ Ich prüfe …':'');
-                paint(pixels,mini,mosaic.mask,native?null:H,edges,!native,mosaic.uncertain,!!hold);
+                paint(pixels,mini,mosaic.mask,H,edges,true,mosaic.uncertain,!!hold);
                 tiny.putImageData(mini,0,0);map.hidden=!mosaic.progress&&!checking;
                 if(mosaic.progress&&mosaic.target)showTarget(tiny,[NX,0,0,0,NY,0,0,0,1],mosaic.target,NX,NY,true);
                 // The exact count stays in the diagnostics. Do not show a
@@ -789,7 +801,15 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                     mosaic.progress?'Dein Scan bleibt erhalten.':'Ich suche dein Blatt.';
                 }else{
                   misses=0;
+                  // Latch the tilt cue for the same target through a brief
+                  // registration gap. Avoid alternating tilt / hold / closer.
+                  if(gain||!spot||mosaic.complete||tiltSpot&&Math.hypot(spot[0]-tiltSpot[0],spot[1]-tiltSpot[1])>.025)
+                    tiltSpot=null;
                   text=guideScan(mosaic,H,width,height,hold,stalled?stillViews:0);
+                  if(text.startsWith('Kipp')){tiltSpot=[...spot];tiltUntil=now+2200;}
+                  else if(tiltSpot&&!hold&&now<tiltUntil&&mosaic.targetDensity>=1&&
+                      /^(So reicht|Bleib kurz|Geh langsam näher)/.test(text))
+                    text='Kipp das Handy ein wenig. Dann halt still.';
                   if(hold&&mosaic.complete)text='Dein Blatt ist schon gesichert.';
                   // Only optical evidence changes the instruction. A
                   // slow join does not imply the lens is too close.
@@ -801,8 +821,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                     else if(mosaic.targetDensity>=1.12)
                       text='Bleib kurz so. Ich prüfe die Zeile.';
                   }
-                  if(native&&mosaic.target&&!hold&&!mosaic.complete&&text.includes('Kreis'))
-                    text='Zeig mir '+place(mosaic.target)+' mit etwas Schrift.';
+
                   note.textContent=hold?(mosaic.progress?'Grün auf der Karte bleibt gespeichert.':'Ich warte auf ein ruhiges Bild.'):
                     changesAt&&now-changesAt<900?changed:
                     mosaic.complete?'Ich scanne weiter, bis du fertig bist.':
@@ -810,29 +829,23 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                     mosaic.progress?'Ich prüfe auch die Stellen neben dem Kreis.':'Ich prüfe die Schrift.';
                 }
               }
-              if(native){
-                // Never place stale green pixels on top of a moving video.
-                showNative();
-                // Display a ring only with a fresh pose and a short tracking
-                // pass. No stale full-page tint on live camera playback.
-                if(pose&&!fast&&!sampled&&mosaic?.progress&&mosaic.target&&
-                    performance.now()-now<48&&warning.hidden)
-                  showTarget(shown,pose,mosaic.target,width,height);
-              }else if(pose){
+              // The fast path skips only the large canvas. The colour layer
+              // always uses this callback's pose, never a previous homography.
+              if(pose){
                 shown.putImageData(pixels,0,0);
                 outline(shown,pose,mosaic.complete,!warning.hidden);
                 if(mosaic.progress&&mosaic.target)showTarget(shown,pose,mosaic.target,width,height);
-                shot.style.visibility='visible';
+                shot.style.visibility=native?'hidden':'visible';
               }else{
                 showNative();
-                // Draw only a freshly measured contour on a tracking gap.
-                // Never project saved colour from stale coordinates.
                 if(edges.H||edges.candidate){
                   outline(shown,edges.H||edges.candidate);
-                  shot.style.visibility='visible';
-                }else if(showCorner(shown,edges,width,height)){
-                  shot.style.visibility='visible';
-                  if(!anchor)text='Ecke gefunden. Zeig das ganze Blatt.';
+                  if(!native)shot.style.visibility='visible';
+                }else if(showEdges(shown,edges,width,height)){
+                  if(!native)shot.style.visibility='visible';
+                  if(!anchor)text=edges.quad.some(Boolean)?'Ecke gefunden. Zeig das ganze Blatt.':'Rand gefunden. Zeig das ganze Blatt.';
+                  else if(!turning&&!briefGap)text=edges.quad.some(Boolean)?
+                    'Ecke gefunden. Zeig mehr Schrift.':'Rand gefunden. Zeig die Schrift daneben.';
                 }
               }
               analysisErrors=0;delete live.dataset.scanError;

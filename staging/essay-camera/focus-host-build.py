@@ -19,9 +19,9 @@ MODULES = {'/scan/essay-camera.mjs': 'live-camera.mjs',
            '/scan/sheet-plane.mjs': 'sheet-plane.mjs'}
 ENTRY = '/scan/scan-ui.mjs'
 OLD = {
-    ENTRY: '7e727574ad4d849c31be9440b50a79b2c208e1d7e661125ef9d1ed6773b603ef',
-    '/scan/essay-camera.mjs': 'f9fb71d2bad6a1e24d30743c511564933b0d639f29ed3e8836dec56582adcdd5',
-    '/scan/sheet-plane.mjs': 'ab7076756c3dbca57acbdd4fab46b590569138f3845871d52cb19e4bb19828e8',
+    ENTRY: 'cd764bcd1354065ade42c547ddad044424345939156ede3f570d57a23ad98b92',
+    '/scan/essay-camera.mjs': '2d5375b0112493f408fe919dd142461223c66c67594401f90126227bd1b7b752',
+    '/scan/sheet-plane.mjs': '314bd91a059200dea85a01bfef4eb3850008b8b4c2e6363f3a326ade54a05547',
 }
 
 
@@ -68,8 +68,8 @@ def versioned_entry():
             data = gzip.decompress(data)
         if res.url != url or sha(data) != OLD[ENTRY]:
             raise ValueError('student entry changed')
-    data = data.replace(b"import('./essay-camera.mjs?v=20261216-12')", b"import('./essay-camera.mjs?v=20261217-13')")
-    if sha(data) != 'cd764bcd1354065ade42c547ddad044424345939156ede3f570d57a23ad98b92':
+    data = data.replace(b"import('./essay-camera.mjs?v=20261217-13')", b"import('./essay-camera.mjs?v=20261217-14')")
+    if sha(data) != '3717597e4ffa5bd3c1a2a413e53a37ab62f2c019c56ef10060b5e381f4ca3427':
         raise ValueError('unexpected student entry diff')
     return data
 
@@ -122,11 +122,11 @@ def build(commit, version, release, count, mapping):
     swap("    if mode=='release':", """    check(json.loads((folder/'intent').read_text())==
           dict(project=project,base=base,release=release,target=digest(target)), 'journal mismatch')
     if mode=='release':""")
-    swap('iPhone scan 61a6e88b · four files', 'Scan 13 ' + commit + ' · three files')
+    swap('iPhone scan 61a6e88b · four files', 'Scan 14 ' + commit + ' · three files')
     swap('833 files, 829 preserved, four', f'{count} files, {int(count)-3} preserved, three')
     swap('Four pinned files verified', 'Three pinned files verified')
     swap('    current(v,r);print(\'Verified\'', """    for k in ('/scan/essay-camera.mjs','/scan/sheet-plane.mjs'):
-        public(k+'?v=20261217-13',pinned[k])
+        public(k+'?v=20261217-14',pinned[k])
     current(v,r);print('Verified'""")
     start = source.index('        for path,h in ')
     end = source.index('        print(', start)
