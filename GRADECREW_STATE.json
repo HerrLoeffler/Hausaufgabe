@@ -4190,6 +4190,14 @@
     },
     {
       "id": "privacy-controls-integration-20261010",
+      "openai_europe": {
+        "branch": "feat/gc-openai-europe-20261226",
+        "stage": "branch_only",
+        "handoff": "tools/openai-europe/STATUS.md",
+        "sales": "2026-12-26 receipt confirmed, Europe, ZDR and image approval pending",
+        "staging": "not deployed",
+        "production": "unchanged"
+      },
       "task_id": "GC-LAUNCH-CONTROLS-01-PRIVACY",
       "branch": "fix/gc-privacy-controls-20261010",
       "stage": "branch_only",

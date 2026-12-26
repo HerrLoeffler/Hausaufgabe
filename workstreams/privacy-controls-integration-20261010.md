@@ -29,3 +29,9 @@ PR186@70f420498c26f26ad2920bc061cce78d9b0f75a2 entfernt Chat-Memoryeditor, Ziel 
 Aktuelle Stufe: **branch_only**, Admincheck vorhanden, FullCombinedCI fehlt. Registry/STATE ordnen den Workstream zu, keine Freigabe daraus ableiten.
 
 Genau nächster Schritt: Zentrale erhält diese begrenzte Gatevorlage und entscheidet/beauftragt den echten nächsten Integrationslauf; bis dahin keine Runtimeänderung, keinen Test-/Scan-/Deploy-Retry oder neue bezahlte Runde starten.
+
+## 26.12.2026 · GC-LAUNCH-CONTROLS-01-PRIVACY · OpenAI
+
+Fachchat OpenAI, direkter Auftrag von Martin. [Anfrage und Ablauf](../tools/openai-europe/STATUS.md). Eingang bestätigt, drei Entscheidungen offen. Dieser Zusatz ist unabhängig von PR191. Grundlage main 4e09043c, Abgleich #472 (externe KI bleibt vorgesehen, #471 überholt), #470 Scanner und #468/#475 KI-Varianten. Development Status 26.12. 00:52 UTC, 36 Überschneidungen, Web +1203/−777, Privacy +2/−119. PR-Abgleich separat per GitHub. Kein Übernehmen fremder Laufzeitstände. Gemeinsame Änderungen an TODO, Status und dieser Übergabe vor Integration abgleichen. Eigenständige Vorbereitung in tools/openai-europe, keine externe Modellanfrage, kein Budgetverbrauch, keine Änderung bestehender Auslieferungen. Modell geerbt, tatsächlicher Aufwand unbekannt.
+
+Zwischenstand im GitHub-Zweig 3c5bfc09. Lokaler Versuch mit getrenntem Client, 13 Transporttests und sechs versionsgebundenen SDK-Aufrufen bestanden. Freigabe und Projektbindung, Audio-Modell, globale Direktaufrufe und Bildausnahmen bleiben offen. Keine Schlüssel erzeugt. Nächster Schritt ist der Abgleich der Antwort von OpenAI mit den sechs Wegen, anschließend erst Konto und getrennte Umgebung einrichten. [Nachweise](../tools/openai-europe/STATUS.md).
