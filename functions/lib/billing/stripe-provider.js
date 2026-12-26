@@ -14,14 +14,15 @@ function id(value) {
   return value;
 }
 const idem = (...parts) => "gc_" + createHash("sha256").update(JSON.stringify(parts)).digest("hex");
-function returnAddress(value) {
+function returnAddress(value, privateTunnel) {
   let url;
   try { url = new URL(value); } catch { throw new TypeError("Ungültige Rücksprungadresse."); }
   if (!isBillingStageAddress(value)) throw new TypeError("Ungültige Rücksprungadresse.");
+  if (privateTunnel === true) return new URL("http://127.0.0.1:18552/workspace.html");
   url.pathname = "/workspace.html"; url.search = ""; url.hash = "";
   return url;
 }
-function createStripeProvider({ apiKey, Stripe = require("stripe") } = {}) {
+function createStripeProvider({ apiKey, privateTunnel = false, Stripe = require("stripe") } = {}) {
   if (typeof apiKey !== "string" || !/^(sk|rk)_test_[A-Za-z0-9]+$/.test(apiKey)) throw new TypeError("Stripe-Testschlüssel erforderlich.");
   const client = new Stripe(apiKey, { apiVersion: STRIPE_API_VERSION, maxNetworkRetries: 2, timeout: 20000 });
   async function guarded(work) {
@@ -83,8 +84,8 @@ function createStripeProvider({ apiKey, Stripe = require("stripe") } = {}) {
     const discount = discounts(input);
     const expiry = input.checkoutExpiresAtMs;
     if (expiry != null && (!Number.isSafeInteger(expiry) || expiry <= Date.now() || expiry > Date.now() + 24 * 3600000)) throw new TypeError("Ungültige Checkoutfrist.");
-    const success = returnAddress(input.returnUrl); success.searchParams.set("billing", "return");
-    const cancel = returnAddress(input.returnUrl); cancel.searchParams.set("billing", "cancel");
+    const success = returnAddress(input.returnUrl, privateTunnel); success.searchParams.set("billing", "return");
+    const cancel = returnAddress(input.returnUrl, privateTunnel); cancel.searchParams.set("billing", "cancel");
     return guarded(async () => {
       await checkPrice(input);
       const taxes=await checkedTaxRates(input);
@@ -131,7 +132,7 @@ function createStripeProvider({ apiKey, Stripe = require("stripe") } = {}) {
     });
   }
   async function createPortal({ customerId, returnUrl, configurationId }) {
-    id(customerId); id(configurationId); const address = returnAddress(returnUrl);
+    id(customerId); id(configurationId); const address = returnAddress(returnUrl, privateTunnel);
     address.searchParams.set("account", "invoices");
     if (!/^bpc_[A-Za-z0-9]+$/.test(configurationId)) throw new TypeError("Portal-Konfiguration fehlt.");
     return guarded(async () => {
