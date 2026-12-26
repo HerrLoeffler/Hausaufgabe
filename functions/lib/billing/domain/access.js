@@ -26,6 +26,10 @@ function inPeriod(value, at, unbounded = false) {
     && ((unbounded && value.endsAtMs === null)
       || (finiteTime(value.endsAtMs) && value.startsAtMs < value.endsAtMs && at < value.endsAtMs));
 }
+function schoolPeriodFunded(period) {
+  return period?.paymentStatus === "paid" || (period?.stageTestLicense === true
+    && period.paymentStatus === "not_required" && period.licenseSource === "manual_stage");
+}
 
 function evaluateAccess({ person, scope, at, account, grants = [], memberships = [], periods = [], seats = [] } = {}) {
   if (!finiteTime(at)) throw new TypeError("Explicit current time required");
@@ -43,7 +47,7 @@ function evaluateAccess({ person, scope, at, account, grants = [], memberships =
   if (scope.kind === "school") {
     const member = memberships.find(m => m.personId === person.id && m.schoolId === scope.id && m.status === "active" && ["teacher", "school_admin"].includes(m.role));
     if (!member) return { ...base, reasonCode: "school_membership_required" };
-    const period = periods.filter(p => p.schoolId === scope.id && p.paymentStatus === "paid" && inPeriod(p, at))
+    const period = periods.filter(p => p.schoolId === scope.id && schoolPeriodFunded(p) && inPeriod(p, at))
       .find(p => seats.some(s => s.schoolId === scope.id && s.personId === person.id && s.periodId === p.id && s.status === "active"));
     if (!person.emailVerified) return { ...base, featureCodes: READ, reasonCode: "email_verification_required" };
     if (!period) return { ...base, featureCodes: READ, reasonCode: "school_seat_required" };
@@ -80,4 +84,4 @@ function evaluateAccess({ person, scope, at, account, grants = [], memberships =
   };
 }
 
-module.exports = { evaluateAccess, trialForRegistration, TRIAL_DAYS, FREE_CREATIONS, DAY_MS };
+module.exports = { evaluateAccess, trialForRegistration, schoolPeriodFunded, TRIAL_DAYS, FREE_CREATIONS, DAY_MS };

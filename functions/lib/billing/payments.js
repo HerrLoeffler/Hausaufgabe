@@ -3,22 +3,39 @@ const { normalizeInvoice, mergePaidPeriods } = require("./domain/stripe-contract
 const { PERSONAL_PLANS, SCHOOL_ANNUAL_SEAT_MINOR } = require("./domain/catalog");
 const { SANDBOX_ACCOUNT } = require("./stripe-provider");
 const { URL } = require("node:url");
+const { isBillingStageAddress } = require("./stage-origins");
 const objectId = value => typeof value === "string" ? value : value?.id;
 const MAX_UNCERTAIN_AGE_MS = 20 * 3600000;
 function isPaymentReady(c) {
-    if (c?.enabled !== true || c.ready !== true || c.accountId !== SANDBOX_ACCOUNT || typeof c.portalConfigurationId !== "string" || !/^bpc_[A-Za-z0-9]+$/.test(c.portalConfigurationId) || typeof c.personalTestClockId !== "string" || !/^clock_[A-Za-z0-9]+$/.test(c.personalTestClockId) || !["personal-monthly", "personal-yearly", "school-yearly"].every(code => typeof c.prices?.[code] === "string" && /^price_[A-Za-z0-9]+$/.test(c.prices[code]))) return false;
-    try { const u = new URL(c.returnUrl); return u.protocol === "https:" && !u.username && !u.password && !u.port && /^gradecrew-staging-2026--billing-(product|plan-01)-[a-z0-9-]+\.web\.app$/.test(u.hostname); } catch { return false; }
+    if (c?.enabled !== true || c.ready !== true || c.accountId !== SANDBOX_ACCOUNT || typeof c.portalConfigurationId !== "string" || !/^bpc_[A-Za-z0-9]+$/.test(c.portalConfigurationId) || !["personal-monthly", "personal-yearly", "school-yearly"].every(code => typeof c.prices?.[code] === "string" && /^price_[A-Za-z0-9]+$/.test(c.prices[code]))) return false;
+    return isBillingStageAddress(c.returnUrl);
   }
-function createPaymentOperations({ store, now, caller, context, projectWrites, provider, fail, key, identifier, requestId, offers, amendments }) {
+function createPaymentOperations({ store, now, caller, context, projectWrites, provider, fail, key, identifier, requestId, offers, amendments, profiles }) {
   const orderPath = id => "billingV2Orders/" + identifier(id);
   const buyerPath = id => "billingV2Buyers/" + identifier(id);
   const lockPath = uid => "billingV2PurchaseLocks/" + identifier(uid);
+  // Only a terminal Stripe subscription can release its purchase lock. A
+  // cancellation scheduled for later or an unpaid renewal is not terminal.
+  function canRepurchase(order, ctx) {
+    if (!order?.subscriptionId || !["canceled", "incomplete_expired"].includes(order.subscriptionStatus)) return false;
+    if (order.kind !== "personal" || order.ownerId !== ctx.person.id || order.personId !== ctx.person.id) return false;
+    const grant = ctx.grants.find(g => g.source === "stripe" && g.orderId === order.id && g.subscriptionId === order.subscriptionId);
+    if (!grant) return order.state !== "paid";
+    return Array.isArray(grant.paidPeriods) && grant.paidPeriods.length > 0 &&
+      grant.paidPeriods.every(p => Number.isSafeInteger(p.endsAtMs) && p.endsAtMs <= now());
+  }
   async function describeState(tx, ctx, actor) {
     const buyer = await tx.get(buyerPath(key("personal", actor.uid))), lock = await tx.get(lockPath(actor.uid)), order = lock ? await tx.get(orderPath(lock.orderId)) : null;
     const invoices = await tx.find("billingV2Invoices", [["kind", "==", "personal"], ["ownerId", "==", actor.uid]], 51);
     return { ...(offers ? await offers.describeOffers(tx, ctx, actor) : {}), purchasingEnabled: isPaymentReady(ctx.config.payments) && ctx.person.emailVerified === true,
-      payments: { portalAvailable: !!buyer?.customerId && isPaymentReady(ctx.config.payments), hasSubscription: !!order?.subscriptionId,
-        invoices: invoices.slice(0, 50).map(i => ({ id: i.id, invoiceNumber: i.invoiceNumber || null, total: i.total, remaining: i.remaining, status: i.status })), hasMoreInvoices: invoices.length > 50 } };
+      payments: { portalAvailable: !!buyer?.customerId && isPaymentReady(ctx.config.payments),
+        hasSubscription: !!order?.subscriptionId && !canRepurchase(order, ctx),
+        subscriptionStatus: order?.subscriptionStatus || null, cancelAtMs: order?.cancelAtMs || null,
+        planCode: order?.subscriptionId ? order.planCode : null,
+        invoices: invoices.sort((a,b)=>(b.issuedAtMs || 0)-(a.issuedAtMs || 0)).slice(0, 50).map(i => ({
+          id: i.id, invoiceNumber: i.invoiceNumber || null, total: i.total, remaining: i.remaining, status: i.status,
+          issuedAtMs: i.issuedAtMs ?? null, taxMinor: i.taxMinor ?? null, hasDocument: i.status !== "draft"
+        })), hasMoreInvoices: invoices.length > 50 } };
   }
   function configuration(ctx) {
     const c = ctx.config.payments;
@@ -32,7 +49,7 @@ function createPaymentOperations({ store, now, caller, context, projectWrites, p
   function checkedUrl(value, kind) {
     let url;
     try { url = new URL(value); } catch { fail("failed-precondition", "Zahlungsadresse fehlt."); }
-    const host = { checkout: "checkout.stripe.com", invoice: "invoice.stripe.com", portal: "billing.stripe.com" }[kind];
+    const host = { checkout: "checkout.stripe.com", invoice: "invoice.stripe.com", pdf: "pay.stripe.com", portal: "billing.stripe.com" }[kind];
     if (url.protocol !== "https:" || url.hostname !== host || url.username || url.password || url.port) fail("failed-precondition", "Unstimmige Zahlungsadresse.");
     return url.href;
   }
@@ -51,6 +68,19 @@ function createPaymentOperations({ store, now, caller, context, projectWrites, p
       tx.patch(buyerPath(order.buyerKey), { customerId: customer.id });
     });
     return customer.id;
+  }
+  async function applyCustomerProfile(order,customerId){
+    if(!order.billingProfile)return;
+    if(!provider.updateCustomerProfile)fail("failed-precondition","Rechnungsdaten können gerade nicht sicher übertragen werden.");
+    // A customer's draft invoice copies mutable customer details on finalization.
+    // Serialize unfinished orders so another period cannot replace that profile.
+    await store.transaction(async tx=>{
+      const path="billingV2CustomerProfileLocks/"+order.buyerKey,lock=await tx.get(path);
+      const previous=lock&&lock.orderId!==order.id?await tx.get(orderPath(lock.orderId)):null;
+      if(lock&&lock.orderId!==order.id&&(!previous||!["checkout_ready","invoice_open","paid","expired","canceled","subscription_bound"].includes(previous.state)))fail("failed-precondition","Eine andere Rechnung dieses Empfängers wird noch abgeglichen.");
+      tx.put(path,{orderId:order.id,buyerKey:order.buyerKey,atMs:now()});
+    });
+    await provider.updateCustomerProfile({customerId,buyerKey:order.buyerKey,orderId:order.id,...order.billingProfile});
   }
   async function validateReplayQuote(tx, actor, data, order, allowMissing = false) {
     if (data.quoteId === order.quoteId || !data.quoteId && (allowMissing || !order.quoteId)) return;
@@ -83,19 +113,22 @@ function createPaymentOperations({ store, now, caller, context, projectWrites, p
       const lock = await tx.get(lockPath(actor.uid));
       const previous = lock ? await tx.get(orderPath(lock.orderId)) : null;
       if (lock && !previous) fail("failed-precondition", "Kaufvorgang bitte prüfen.");
-      if (previous && previous.state !== "expired") {
+      if (previous && previous.state !== "expired" && !canRepurchase(previous, ctx)) {
         await validateReplayQuote(tx, actor, data, previous);
         if (previous.planCode !== plan.code || ["subscription_bound", "paid", "canceled"].includes(previous.state)) fail("failed-precondition", "Es besteht bereits ein Abo oder Kaufvorgang. Bitte die Aboverwaltung verwenden.");
         return previous;
       }
       const id = key(actor.uid, "personal-order", rid), buyerKey = key("personal", actor.uid), buyer = await tx.get(buyerPath(buyerKey));
       const priceId = identifier(config.prices?.[plan.code]);
+      const billingSnapshot = profiles ? await profiles.snapshot(tx,ctx,"personal",actor.uid) : {};
       const offerUse = offers ? await offers.prepareQuoteUse(tx, actor, ctx, data, { kind: "personal", ownerId: actor.uid, planCode: plan.code, priceId, quantity: 1, unitAmount: plan.amountMinor }) : null;
-      const order = { id, kind: "personal", ownerId: actor.uid, buyerKey, personId: actor.uid, planCode: plan.code, priceId, unitAmount: plan.amountMinor, quantity: 1, interval: plan.interval,
+      const order = { id, kind: "personal", ownerId: actor.uid, buyerKey, personId: actor.uid, planCode: plan.code, priceId, unitAmount: plan.amountMinor, quantity: 1, interval: plan.interval, ...billingSnapshot,
         returnUrl: config.returnUrl, createdAtMs: now(), state: "creating", ...(offerUse ? { offer: offerUse.offer, quoteId: offerUse.quoteId || null, totalMinor: offerUse.totalMinor, ...(offerUse.reservationId ? { offerReservationId: offerUse.reservationId } : {}) } : {}),
         checkoutExpiresAtMs: Math.floor(now() / 1000) * 1000 + 35 * 60000 };
       ctx.saveAccount();
-      if (!buyer) tx.create(buyerPath(buyerKey), { kind: "personal", ownerId: actor.uid, createdAtMs: now(), customerId: null, testClockId: config.personalTestClockId });
+      // The old clock is advanced to a future month. Preserve the existing
+      // simulation, but always use real wall time for new sandbox buyers.
+      if (!buyer) tx.create(buyerPath(buyerKey), { kind: "personal", ownerId: actor.uid, createdAtMs: now(), customerId: null, testClockId: null });
       offerUse?.write(id); tx.create(orderPath(id), order); tx.put(lockPath(actor.uid), { orderId: id });
       return order;
     });
@@ -105,6 +138,7 @@ function createPaymentOperations({ store, now, caller, context, projectWrites, p
     }
     resumeWindow(prepared.createdAtMs);
     const customerId = await ensureCustomer(prepared);
+    await applyCustomerProfile(prepared,customerId);
     await store.transaction(async tx => {
       const order = await tx.get(orderPath(prepared.id));
       if (order.customerId && order.customerId !== customerId) fail("failed-precondition", "Käuferbindung widersprüchlich.");
@@ -170,6 +204,34 @@ function createPaymentOperations({ store, now, caller, context, projectWrites, p
     const result = await provider.createPortal(data);
     return { url: checkedUrl(result.url, "portal") };
   }
+  async function getPersonalInvoiceDocuments(request) {
+    const actor = await caller(request), invoiceId = identifier(request.data?.invoiceId);
+    async function binding(tx) {
+      const ctx = await context(tx, actor);
+      configuration(ctx);
+      const row = await tx.get("billingV2Invoices/" + invoiceId);
+      if (!row || row.kind !== "personal" || row.invoiceId !== invoiceId || row.ownerId !== actor.uid || row.status === "draft")
+        fail("not-found", "Rechnung nicht verfügbar.");
+      const order = await tx.get(orderPath(row.orderId)), buyer = await tx.get(buyerPath(key("personal",actor.uid)));
+      if (order?.kind !== "personal" || order.id !== row.orderId || order.ownerId !== actor.uid || order.personId !== actor.uid ||
+          !row.subscriptionId || row.subscriptionId !== order.subscriptionId || !row.customerId || order.customerId !== row.customerId ||
+          buyer?.ownerId !== actor.uid || buyer.kind !== "personal" || buyer.customerId !== row.customerId)
+        fail("failed-precondition", "Rechnung nicht eindeutig zugeordnet.");
+      return [row.orderId,row.customerId,row.subscriptionId,row.invoiceNumber,row.total,row.status];
+    }
+    const before = await store.transaction(binding);
+    const actual = checkedObject(await provider.retrieveInvoice(invoiceId)), parent = actual.parent?.subscription_details;
+    if (actual.id !== invoiceId || actual.object !== "invoice" || actual.currency !== "eur" ||
+        actual.parent?.type !== "subscription_details" || !parent || actual.status === "draft" ||
+        JSON.stringify([parent.metadata?.gc_order_id,objectId(actual.customer),objectId(parent.subscription),actual.number,actual.total,actual.status]) !== JSON.stringify(before))
+      fail("failed-precondition", "Rechnung wird abgeglichen. Bitte den Status aktualisieren.");
+    const links = { invoicePdfUrl:actual.invoice_pdf ? checkedUrl(actual.invoice_pdf,"pdf") : null,
+      hostedInvoiceUrl:actual.hosted_invoice_url ? checkedUrl(actual.hosted_invoice_url,"invoice") : null };
+    if (!links.invoicePdfUrl && !links.hostedInvoiceUrl) fail("not-found","Rechnungsdokument noch nicht verfügbar.");
+    if (JSON.stringify(await store.transaction(binding)) !== JSON.stringify(before))
+      fail("failed-precondition","Die Rechnung hat sich geändert. Bitte erneut abrufen.");
+    return links;
+  }
   async function schoolInvoice(request) {
     const actor = await caller(request), data = request.data || {}, schoolId = identifier(data.schoolId);
     requestId(data.requestId);
@@ -178,7 +240,10 @@ function createPaymentOperations({ store, now, caller, context, projectWrites, p
       const school = await tx.get("billingV2Schools/" + schoolId), member = await tx.get("billingV2Memberships/" + key(schoolId, actor.uid));
       if (!school || school.status !== "active") fail("not-found", "Schule nicht verfügbar.");
       if (ctx.person.role !== "admin" && !(member?.status === "active" && ["school_admin", "billing"].includes(member.role))) fail("permission-denied", "Nur für die Schulabrechnung.");
-      const periodId = identifier(school.currentPeriodId), period = await tx.get("billingV2Periods/" + periodId);
+      if (school.stageTestLicense === true) fail("failed-precondition", "Diese Schule nutzt eine kostenlose Stage-Freigabe; es wird keine Bestellung angelegt.");
+      const periodId = identifier(data.periodId || school.currentPeriodId);
+      if(![school.currentPeriodId,school.nextPeriodId].includes(periodId))fail("permission-denied","Fremder oder nicht bestätigter Schulzeitraum.");
+      const period = await tx.get("billingV2Periods/" + periodId);
       if (!period || period.schoolId !== schoolId || period.unitAmountMinor !== SCHOOL_ANNUAL_SEAT_MINOR || !Number.isInteger(period.quantity) || period.quantity < 1 || period.quantity > 500 || period.amountMinor !== period.quantity * SCHOOL_ANNUAL_SEAT_MINOR || period.currency !== "eur") fail("failed-precondition", "Schulzeitraum bitte prüfen.");
       const id = key("school-order", schoolId, periodId), previous = await tx.get(orderPath(id)), buyerKey = key("school", schoolId), buyer = await tx.get(buyerPath(buyerKey));
       if (previous) {
@@ -187,20 +252,28 @@ function createPaymentOperations({ store, now, caller, context, projectWrites, p
         return previous;
       }
       if (period.paymentStatus !== "open") fail("failed-precondition", "Schulzeitraum bereits abgeschlossen.");
+      if(!Number.isSafeInteger(period.endsAtMs)||period.endsAtMs<=now())fail("failed-precondition","Dieser Schulzeitraum ist bereits abgelaufen. Bitte den neuen Start vereinbaren.");
+      if((period.previousPeriodId||school.discountAgreement)&&!data.quoteId)fail("failed-precondition","Bitte zuerst die verbindliche Preisvorschau für diesen Schulzeitraum prüfen.");
       const priceId = identifier(config.prices?.["school-yearly"]);
+      const billingSnapshot = profiles ? await profiles.snapshot(tx,ctx,"school",schoolId) : {};
       const offerUse = offers ? await offers.prepareQuoteUse(tx, actor, ctx, data, { kind: "school", ownerId: schoolId, planCode: "school-yearly", priceId, quantity: period.quantity, unitAmount: SCHOOL_ANNUAL_SEAT_MINOR, periodId }) : null;
-      const order = { id, kind: "school", ownerId: schoolId, schoolId, periodId, buyerKey, priceId, planCode: "school-yearly", unitAmount: SCHOOL_ANNUAL_SEAT_MINOR,
+      const order = { id, kind: "school", ownerId: schoolId, schoolId, periodId, buyerKey, priceId, planCode: "school-yearly", unitAmount: SCHOOL_ANNUAL_SEAT_MINOR, ...billingSnapshot,
         offerReservationEndsAtMs: Math.floor(now() / 1000) * 1000 + 35 * 60000, quantity: period.quantity, startsAtMs: period.startsAtMs, endsAtMs: period.endsAtMs, createdAtMs: now(), state: "creating",
         ...(offerUse ? { offer: offerUse.offer, quoteId: offerUse.quoteId || null, totalMinor: offerUse.totalMinor, ...(offerUse.reservationId ? { offerReservationId: offerUse.reservationId } : {}) } : {}) };
       if (!buyer) tx.create(buyerPath(buyerKey), { kind: "school", ownerId: schoolId, createdAtMs: now(), customerId: null });
       offerUse?.write(id); tx.create(orderPath(id), order); tx.patch("billingV2Periods/" + periodId, { orderId: id, ...(offerUse ? { agreedAmountMinor: offerUse.totalMinor } : {}) });
       return order;
     });
-    if (prepared.invoiceId && prepared.invoiceUrl) return { orderId: prepared.id, invoiceId: prepared.invoiceId, url: prepared.invoiceUrl, replayed: true };
+    if (prepared.invoiceId && prepared.invoiceUrl) return saveInvoice({id:prepared.invoiceId},true);
     async function saveInvoice(invoice, replayed) {
-      const url = checkedUrl(invoice.hosted_invoice_url, "invoice");
+      const actual=checkedObject(await provider.retrieveInvoice(invoice.id));
+      const url = checkedUrl(actual.hosted_invoice_url, "invoice");
       await store.transaction(async tx => {
+        const ctx=await context(tx,actor),school=await tx.get("billingV2Schools/"+schoolId),member=await tx.get("billingV2Memberships/"+key(schoolId,actor.uid));
         const current = await tx.get(orderPath(prepared.id));
+        if(!school||school.status!=="active"||ctx.person.role!=="admin"&&!(member?.status==="active"&&["school_admin","billing"].includes(member.role)))fail("permission-denied","Keine aktuelle Berechtigung für die Schulabrechnung.");
+        normalizeInvoice(actual,{...current,orderId:current.id});
+        if(actual.status==='draft')fail("failed-precondition","Die Rechnung ist noch nicht finalisiert.");
         if (current.invoiceId && current.invoiceId !== invoice.id) fail("failed-precondition", "Rechnungsbindung widersprüchlich.");
         tx.patch(orderPath(prepared.id), { invoiceId: invoice.id, invoiceUrl: url, state: current.state === "creating" ? "invoice_open" : current.state });
         tx.patch("billingV2Periods/" + prepared.periodId, { invoiceId: invoice.id });
@@ -216,10 +289,12 @@ function createPaymentOperations({ store, now, caller, context, projectWrites, p
     }
     resumeWindow(prepared.createdAtMs);
     const customerId = await ensureCustomer(prepared);
+    await applyCustomerProfile(prepared,customerId);
     await store.transaction(async tx => { const current = await tx.get(orderPath(prepared.id)); if (current.customerId && current.customerId !== customerId) fail("failed-precondition", "Käuferbindung widersprüchlich."); tx.patch(orderPath(prepared.id), { customerId }); });
-    const freshOrder = await store.transaction(tx => tx.get(orderPath(prepared.id)));
+    let freshOrder = await store.transaction(tx => tx.get(orderPath(prepared.id)));
     const discount = offers ? await offers.materializeOrderOffer(freshOrder) : {};
-    const invoice = checkedObject(await provider.createSchoolInvoice({ ...prepared, ...discount, customerId, orderId: prepared.id,
+    freshOrder=await store.transaction(tx=>tx.get(orderPath(prepared.id)));
+    const invoice = checkedObject(await provider.createSchoolInvoice({ ...freshOrder, ...discount, customerId, orderId: prepared.id,
       onDraft: async invoiceId => {
         identifier(invoiceId);
         await store.transaction(async tx => {
@@ -246,6 +321,32 @@ function createPaymentOperations({ store, now, caller, context, projectWrites, p
     if (/^(charge\.refunded|charge\.dispute\.|refund\.)/.test(event.type)) {
       return store.transaction(async tx => { const seen = await tx.get(eventPath); if (seen) return sameEvent(seen);
         tx.create(eventPath, { ...receipt, state: "review" }); tx.create("billingV2Reviews/" + event.id, { type: event.type, objectId: objectIdValue, state: "open", createdAtMs: now() }); return { review: true }; });
+    }
+    if (["customer.subscription.updated", "customer.subscription.deleted"].includes(event.type)) {
+      const sub = checkedObject(await provider.retrieveSubscription(objectIdValue));
+      if (sub.id !== objectIdValue) fail("failed-precondition", "Abonnement nicht zugeordnet.");
+      if (!sub.metadata?.gc_order_id) return { unmanaged:true };
+      const orderId = identifier(sub.metadata.gc_order_id);
+      return store.transaction(async tx => {
+        const seen = await tx.get(eventPath), current = await tx.get(orderPath(orderId));
+        if (seen) return sameEvent(seen);
+        if (current?.kind !== "personal" || current.id !== orderId || (current.subscriptionId && current.subscriptionId !== sub.id))
+          fail("failed-precondition","Abonnementbindung widersprüchlich.");
+        validateSubscription(sub,current);
+        if (!["active","trialing","incomplete","incomplete_expired","past_due","unpaid","paused","canceled"].includes(sub.status))
+          fail("failed-precondition","Unbekannter Abostatus.");
+        const terminal = ["canceled","incomplete_expired"];
+        const cancelAt = sub.cancel_at || (sub.cancel_at_period_end ? sub.items.data[0].current_period_end : null);
+        // A late event must never reopen a closed subscription, rewrite a
+        // paid invoice, move a purchase lock or grant/revoke paid time.
+        if (!terminal.includes(current.subscriptionStatus) &&
+            (!current.subscriptionEventAt || (event.created || 0) >= current.subscriptionEventAt || terminal.includes(sub.status))) {
+          tx.patch(orderPath(orderId), {subscriptionId:sub.id, subscriptionStatus:sub.status,
+            subscriptionEventAt:event.created || 0, cancelAtMs:!terminal.includes(sub.status) && Number.isSafeInteger(cancelAt) ? cancelAt*1000 : null});
+        }
+        tx.create(eventPath,receipt);
+        return { processed:true };
+      });
     }
     if (event.type === "checkout.session.expired") {
       const session = checkedObject(await provider.retrieveCheckout(objectIdValue));
@@ -321,7 +422,7 @@ function createPaymentOperations({ store, now, caller, context, projectWrites, p
       settleOffer(); tx.create(eventPath, receipt); return { paid: normalized.paid, remaining: normalized.remaining };
     });
   }
-  return { checkout, portal, schoolInvoice, processStripeEvent, describeState };
+  return { checkout, portal, schoolInvoice, getPersonalInvoiceDocuments, processStripeEvent, describeState };
 }
 
 module.exports = { createPaymentOperations, isPaymentReady };

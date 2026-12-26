@@ -1,8 +1,9 @@
 "use strict";
 
 const { createHash, randomBytes } = require("node:crypto");
-const { evaluateAccess, trialForRegistration } = require("./domain/access");
+const { evaluateAccess, trialForRegistration, schoolPeriodFunded } = require("./domain/access");
 const { PERSONAL_PLANS } = require("./domain/catalog");
+const { effectiveSchoolPeriod } = require("./domain/school-period");
 
 class BillingError extends Error {
   constructor(code, message, details = {}) { super(message); this.code = code; this.details = details; }
@@ -21,6 +22,10 @@ const QUIZ_FIELDS = new Set(["title", "subject", "grade", "description", "conten
 function cleanQuiz(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) fail("invalid-argument", "Testdaten fehlen.");
   const quiz = Object.fromEntries(Object.entries(value).filter(([name, v]) => QUIZ_FIELDS.has(name) && v !== undefined));
+  if(value.tutorialVersion!==undefined||value.tutorialReady!==undefined){
+    if(value.tutorialVersion!=="gradecrew-live-tour-v8"||value.tutorialReady!==false)fail("invalid-argument","Ungültiger Tutorialentwurf.");
+    quiz.tutorialVersion="gradecrew-live-tour-v8";quiz.tutorialReady=false;
+  }
   if (typeof quiz.title !== "string" || !quiz.title.trim() || quiz.title.length > 200 || Buffer.byteLength(JSON.stringify(quiz)) > 150000) fail("invalid-argument", "Ungültige Testdaten.");
   return JSON.parse(JSON.stringify(quiz));
 }
@@ -67,7 +72,9 @@ function createBillingService({ store, now = Date.now, getIdentity, projectId, p
     identifier(scope.id);
     if (scope.kind === "personal" && scope.id !== actor.uid) fail("permission-denied", "Fremder Arbeitsbereich.");
     const config = await tx.get("appConfig/billingProduct");
-    if (config?.enabled !== true || !Array.isArray(config.allowedUids) || !config.allowedUids.includes(actor.uid)) fail("failed-precondition", "Dieses Konto ist noch nicht für den abgegrenzten Zahlungstest freigegeben.");
+    if(!config||typeof config.enabled!=="boolean"||!Array.isArray(config.allowedUids)||config.allowedUids.some(uid=>typeof uid!=="string"||!/^[A-Za-z0-9_-]{1,128}$/.test(uid)))fail("failed-precondition","Die Zahlungstest-Konfiguration muss geprüft werden.",{reasonCode:"billing_configuration_invalid"});
+    if(config.enabled!==true)fail("failed-precondition","Der Zahlungstest ist derzeit angehalten.",{reasonCode:"billing_disabled"});
+    if(!config.allowedUids.includes(actor.uid))fail("failed-precondition","Dieses Konto ist noch nicht für den abgegrenzten Zahlungstest freigegeben.",{reasonCode:"billing_not_enrolled"});
     const profile = await tx.get("users/" + actor.uid);
     const deletion = await tx.get("accountDeletions/" + actor.uid);
     if (!profile || (!includeInactive && (deletion || profile.accountDeletionId || profile.isTestAccountArchived || (profile.status && profile.status !== "active") || !["teacher", "admin"].includes(profile.role)))) fail("permission-denied", "Konto nicht aktiv.");
@@ -77,7 +84,7 @@ function createBillingService({ store, now = Date.now, getIdentity, projectId, p
     if (grants.length > 50) fail("failed-precondition", "Zu viele aktive Freigaben, bitte prüfen.");
     const person = { ...profile, id: actor.uid, emailVerified: actor.emailVerified,
       ...(deletion ? { accountDeletionId: "deleted" } : {}), ...(actor.disabled ? { status: "disabled" } : {}) };
-    const memberships = [], seats = [], periods = [];
+    const memberships = [], seats = [], periods = [],promotions=[];
     let candidates = await tx.find("billingV2Memberships", [["personId", "==", actor.uid], ["status", "==", "active"]], 21);
     for (const change of membershipChanges) { candidates = candidates.filter(item => item.schoolId !== change.schoolId); if (change.status === "active") candidates.push(change); }
     if (candidates.length > 20) fail("resource-exhausted", "Höchstens 20 aktive Schulzuordnungen sind im Testbetrieb möglich.");
@@ -87,10 +94,13 @@ function createBillingService({ store, now = Date.now, getIdentity, projectId, p
       if (school?.status !== "active") continue;
       memberships.push({ ...membership, id: key(schoolId, actor.uid) });
       if (school.currentPeriodId) {
-        const period = await tx.get("billingV2Periods/" + identifier(school.currentPeriodId));
+        const current = await tx.get("billingV2Periods/" + identifier(school.currentPeriodId));
+        const next = school.nextPeriodId ? await tx.get("billingV2Periods/" + identifier(school.nextPeriodId)) : null;
+        const effective=effectiveSchoolPeriod(school,current,next,now()),period=effective.period;
         if (period) {
-          periods.push({ ...period, id: school.currentPeriodId });
-          if (membership.seatAssigned === true) seats.push({ personId: actor.uid, schoolId, periodId: school.currentPeriodId, status: "active" });
+          periods.push({ ...period, id: effective.id, stageTestLicense: school.stageTestLicense === true });
+          if (membership.seatAssigned === true) seats.push({ personId: actor.uid, schoolId, periodId: effective.id, status: "active" });
+          if(effective.promote)promotions.push({schoolId,periodId:effective.id});
         }
       }
     }
@@ -98,7 +108,7 @@ function createBillingService({ store, now = Date.now, getIdentity, projectId, p
       .filter(item => item.access.tier === "school").sort((a,b) => b.access.validUntil - a.access.validUntil)[0]?.member;
     const canonicalScope = scope.kind === "school" ? { kind: "school", id: scope.id, membershipId: key(scope.id, actor.uid) } : { kind: "personal", id: actor.uid };
     return { person, scope: canonicalScope, account, grants, memberships, seats, periods, config,
-      saveAccount: changes => projectWrites(tx, actor.uid, { ...account, ...changes }, person, grants, schoolMember?.id || null) };
+      saveAccount: changes => {for(const item of promotions)tx.patch("billingV2Schools/"+item.schoolId,{currentPeriodId:item.periodId,nextPeriodId:null});projectWrites(tx, actor.uid, { ...account, ...changes }, person, grants, schoolMember?.id || null);} };
   }
   const decision = (ctx, at) => evaluateAccess({ ...ctx, at });
   function requireDecision(ctx, at, feature) {
@@ -114,7 +124,7 @@ function createBillingService({ store, now = Date.now, getIdentity, projectId, p
       const paymentState = await payments.describeState(tx, ctx, actor);
       const boundaries = [ctx.account.trialStartedAtMs, ctx.account.trialEndsAtMs,
         ...ctx.grants.flatMap(g => g.source === "stripe" && Array.isArray(g.paidPeriods) ? g.paidPeriods.flatMap(p => [p.startsAtMs, p.endsAtMs]) : [g.startsAtMs, g.endsAtMs]),
-        ...ctx.periods.flatMap(p => p.paymentStatus === "paid" ? [p.startsAtMs, p.endsAtMs] : [])].filter(t => Number.isSafeInteger(t) && t > at);
+        ...ctx.periods.flatMap(p => schoolPeriodFunded(p) ? [p.startsAtMs, p.endsAtMs] : [])].filter(t => Number.isSafeInteger(t) && t > at);
       ctx.saveAccount();
       return { ...access, enforced: true, policyVersion: "trial14-files5-v2", plans: PERSONAL_PLANS, nextAccessChangeAtMs: boundaries.length ? Math.min(...boundaries) : null, ...paymentState };
     });
@@ -298,11 +308,12 @@ function createBillingService({ store, now = Date.now, getIdentity, projectId, p
       return { revoked: true };
     });
   }
-  const schools = require("./schools").createSchoolOperations({ store, now, caller, context, admin, identity, fail, key, identifier, requestId });
+  const schools = require("./schools").createSchoolOperations({ store, now, caller, context, admin, identity, fail, key, identifier, requestId, provider });
+  const profiles = require("./billing-profiles").createBillingProfileOperations({store,now,caller,context,fail,key,identifier});
   const offers = require("./offers").createOfferOperations({ store, now, caller, context, admin, identity, provider, fail, key, identifier, requestId });
   const amendments = require("./offer-amendments").createOfferAmendmentOperations({ store, now, caller, context, admin, provider, fail, key, identifier, requestId });
-  const payments = require("./payments").createPaymentOperations({ store, now, caller, context, projectWrites, provider, fail, key, identifier, requestId, offers, amendments });
-  return { ...schools, ...offers.actions, previewExistingOffer: amendments.previewExistingOffer, applyExistingOffer: amendments.applyExistingOffer, ...payments, getAccess, inspectAccess, requireFeature, createQuiz, reserveGeneration, prepareGenerationReservation, prepareGenerationRelease, releaseGeneration, failGeneration, finalizeGeneration, grantPremium, revokePremium };
+  const payments = require("./payments").createPaymentOperations({ store, now, caller, context, projectWrites, provider, fail, key, identifier, requestId, offers, amendments, profiles });
+  return { ...schools, getBillingProfile:profiles.getBillingProfile, saveBillingProfile:profiles.saveBillingProfile, ...offers.actions, previewExistingOffer: amendments.previewExistingOffer, applyExistingOffer: amendments.applyExistingOffer, ...payments, getAccess, inspectAccess, requireFeature, createQuiz, reserveGeneration, prepareGenerationReservation, prepareGenerationRelease, releaseGeneration, failGeneration, finalizeGeneration, grantPremium, revokePremium };
 }
 
 module.exports = { createBillingService, BillingError, key, identifier, requestId };

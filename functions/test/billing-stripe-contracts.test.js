@@ -9,6 +9,25 @@ function invoice() {
     lines: { has_more: false, data: [{ id: "il_test", object: "line_item", livemode: false, invoice: "in_test", currency: "eur", quantity: 1, quantity_decimal: "1", pricing: { type: "price_details", price_details: { price: "price_month" } },
       parent: { type: "subscription_item_details", subscription_item_details: { subscription: "sub_test", proration: false } }, period: { start: 1795000000, end: 1797592000 } }] } };
 }
+test('configured inclusive VAT is recorded from the authoritative invoice and inconsistent or missing tax fails closed',()=>{
+ const value=invoice(),tax={amount:239,tax_behavior:'inclusive',type:'tax_rate_details',tax_rate_details:{tax_rate:'txr_DE19'},taxability_reason:'standard_rated'};Object.assign(value,{total_excluding_tax:1261,total_taxes:[tax]});
+ const result=normalizeInvoice(value,{...expected,taxRateId:'txr_DE19'});assert.equal(result.netMinor,1261);assert.equal(result.taxMinor,239);assert.deepEqual(result.taxRateIds,['txr_DE19']);
+ for(const change of [{total_excluding_tax:1500},{total_taxes:[]},{total_taxes:[{...tax,tax_behavior:'exclusive'}]},{total_taxes:[{...tax,tax_rate_details:{tax_rate:'txr_foreign'}}]}])assert.throws(()=>normalizeInvoice({...value,...change},{...expected,taxRateId:'txr_DE19'}));
+ assert.throws(()=>normalizeInvoice(invoice(),{...expected,taxRateId:'txr_DE19'}));
+});
+test('invoice issue and payment timestamps are recorded only when the provider actually supplies them',()=>{
+ const value=invoice();value.status_transitions={finalized_at:1795000000,paid_at:null};let result=normalizeInvoice(value,expected);assert.equal(result.issuedAtMs,1795000000000);assert.equal(result.paidAtMs,undefined);value.status_transitions.paid_at=1795000100;result=normalizeInvoice(value,expected);assert.equal(result.paidAtMs,1795000100000);
+});
+test('a finalized invoice must match the immutable recipient snapshot before its link can be returned',()=>{
+ const value=invoice(),profile={recipientName:'Beispielschule',email:'rechnung@example.invalid',address:{line1:'Testweg 1',line2:'',postalCode:'80331',city:'München',country:'DE'}};
+ Object.assign(value,{customer_name:profile.recipientName,customer_email:profile.email,customer_address:{line1:'Testweg 1',line2:null,postal_code:'80331',city:'München',country:'DE'}});const bound={...expected,billingProfile:{version:1,profile}};assert.equal(normalizeInvoice(value,bound).paid,true);
+ for(const change of [{customer_name:'Foreign'},{customer_email:'foreign@example.invalid'},{customer_address:{...value.customer_address,city:'Berlin'}}])assert.throws(()=>normalizeInvoice({...value,...change},bound));
+});
+test('inclusive VAT accepts legitimate zero-cent rounding but zero invoices never accept a foreign tax rate',()=>{
+ function discounted(total){const value=invoice(),start=value.lines.data[0].period.start*1000,amountOffMinor=1500-total,offer={id:'fixed_small',couponId:'coupon_fixed',discountType:'fixed',amountOffMinor,fixedBasis:'invoice',duration:'once',durationMonths:null,applicationStartMs:start};Object.assign(value,{total,amount_due:total,amount_paid:total,total_excluding_tax:total,total_taxes:[{amount:0,tax_behavior:'inclusive',type:'tax_rate_details',tax_rate_details:{tax_rate:'txr_DE19'}}]});value.discounts=[{id:'di_fixed',object:'discount',start:start/1000,end:null,source:{type:'coupon',coupon:{id:'coupon_fixed',object:'coupon',livemode:false,percent_off:null,amount_off:amountOffMinor,currency:'eur',duration:'once',metadata:{gc_offer_id:offer.id,gc_quantity:'1'}}}}];value.total_discount_amounts=[{amount:amountOffMinor,discount:'di_fixed'}];return{value,order:{...expected,offer,taxRateId:'txr_DE19'}};}
+ for(const total of [1,2,3]){const{value,order}=discounted(total);assert.equal(normalizeInvoice(value,order).taxMinor,0);}
+ const{value,order}=discounted(0);value.total_taxes=[];assert.equal(normalizeInvoice(value,order).paid,true);value.total_taxes=[{amount:0,tax_behavior:'inclusive',type:'tax_rate_details',tax_rate_details:{tax_rate:'txr_foreign'}}];assert.throws(()=>normalizeInvoice(value,order));
+});
 test("a bound paid subscription invoice returns a half-open service period in milliseconds", () => {
   const result = normalizeInvoice(invoice(), expected);
   assert.deepEqual(result, { invoiceId: "in_test", customerId: "cus_test", subscriptionId: "sub_test", orderId: "order_test", currency: "eur", total: 1500, paidAmount: 1500, remaining: 0, status: "paid", paid: true, period: { startsAtMs: 1795000000000, endsAtMs: 1797592000000 } });

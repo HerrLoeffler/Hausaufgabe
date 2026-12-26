@@ -82,6 +82,16 @@ test("another school and a departed member cannot borrow a paid seat", () => {
   const access = evaluateAccess(input({ scope: { kind: "school", id: "other" }, memberships: [{ personId: "teacher", schoolId: "school-a", status: "active", role: "teacher" }] }));
   assert.deepEqual(access.featureCodes, []);
 });
+test("an explicitly complimentary Stage school grants only its active assigned seats until its exclusive end",()=>{
+ const membership={personId:'teacher',schoolId:'stage',status:'active',role:'teacher'},seat={personId:'teacher',schoolId:'stage',periodId:'year',status:'active'};
+ const period={id:'year',schoolId:'stage',stageTestLicense:true,paymentStatus:'not_required',licenseSource:'manual_stage',startsAtMs:start,endsAtMs:start+365*day};
+ const good=input({scope:{kind:'school',id:'stage'},memberships:[membership],seats:[seat],periods:[period]});
+ assert.equal(evaluateAccess(good).tier,'school');
+ for(const patch of [{stageTestLicense:false},{licenseSource:'stripe'},{paymentStatus:'open'}])assert.equal(evaluateAccess({...good,periods:[{...period,...patch}]}).featureCodes.includes('test.create'),false);
+ assert.equal(evaluateAccess({...good,at:period.endsAtMs}).featureCodes.includes('test.create'),false);
+ assert.equal(evaluateAccess({...good,memberships:[{...membership,status:'left'}]}).featureCodes.includes('test.create'),false);
+ assert.equal(evaluateAccess({...good,memberships:[{...membership,role:'billing'}]}).featureCodes.includes('test.create'),false);
+});
 test("ending one grant preserves another source and never replenishes the trial", () => {
   const grants = [{ id: "revoked", source: "manual", scope, status: "revoked", startsAtMs: start, endsAtMs: null }, { id: "paid", source: "stripe", scope, status: "active", startsAtMs: start, endsAtMs: start + 40 * day }];
   const access = evaluateAccess(input({ at: start + 20 * day, account: { ...trial, createdCount: 5 }, grants }));
