@@ -88,7 +88,7 @@ function createSchoolJoinCodeOperations({store, now, caller, context, fail, key,
       const ctx = await context(tx, actor); verified(actor, ctx);
       const {school} = await currentCode(tx, codeId), id = school.id;
       const membership = await tx.get(memberPath(id, actor.uid)), receipt = await tx.get(receiptPath(id, actor.uid));
-      if (membership?.status === 'active') return {schoolId: id, alreadyMember: true, role: membership.role};
+      if (membership?.status === 'active') return {schoolId: id, alreadyMember: true, role: membership.role,...(school.canonicalSchoolId?{canonicalSchoolId:identifier(school.canonicalSchoolId)}:{})};
       if (membership || receipt) fail('failed-precondition', 'Deine frühere Schulzuordnung wurde beendet. Bitte die Schulverwaltung um erneute Zuordnung bitten.');
       const invitations = await pending(tx, school);
       await capacity(tx, actor.uid);
@@ -102,7 +102,7 @@ function createSchoolJoinCodeOperations({store, now, caller, context, fail, key,
       tx.create(memberPath(id, actor.uid), nextMember);
       tx.create(receiptPath(id, actor.uid), {schoolId: id, personId: actor.uid, codeId, redeemedAtMs: now()});
       tx.create('billingV2Audit/' + key('school_code_redeemed', id, actor.uid), {action: 'school_code_redeemed', schoolId: id, actorId: actor.uid, codeId, atMs: now()});
-      return {schoolId: id, alreadyMember: false, role: 'teacher'};
+      return {schoolId: id, alreadyMember: false, role: 'teacher',...(school.canonicalSchoolId?{canonicalSchoolId:identifier(school.canonicalSchoolId)}:{})};
     });
   }
   return {createSchoolJoinCode, revokeSchoolJoinCode, previewSchoolJoinCode, redeemSchoolJoinCode};

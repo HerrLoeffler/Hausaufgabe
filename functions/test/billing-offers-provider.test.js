@@ -202,7 +202,9 @@ test("a new amendment rejects unsupported subscription settings before migration
   }
 });
 test("school discount request reaches the real SDK invoice create before its draft is persisted and finalized", async () => {
-  const calls = []; let draft = false;
+  const calls = []; let draft = false,lineAdded=false,finalized=false;
+  const {schoolInvoiceFixture}=require("./school-invoice-fixture.cjs");
+  const input={orderId:"order_school",customerId:"cus_school",priceId:"price_school",unitAmount:5000,quantity:20,startsAtMs:1795000000000,endsAtMs:1826536000000,couponId:"coupon_school",offer:{id:"offer_school",couponId:"coupon_school",discountType:"percent",percentOff:20,fixedBasis:"invoice",duration:"once",applicationStartMs:1795000000000}};
   class SDK extends Stripe {
     constructor(key, options) { super(key, { ...options, httpClient: Stripe.createFetchHttpClient(async (url, init) => {
       const path = new globalThis.URL(url).pathname; const data = new globalThis.URLSearchParams(init.body);
@@ -211,14 +213,15 @@ test("school discount request reaches the real SDK invoice create before its dra
       if (path === "/v1/account") result = { id: SANDBOX_ACCOUNT };
       else if (path === "/v1/prices/price_school") result = { id: "price_school", livemode: false, active: true, currency: "eur", unit_amount: 5000, tax_behavior: "inclusive", recurring: null };
       else if (path === "/v1/invoices") { assert.equal(draft, false); result = { id: "in_school", livemode: false }; }
-      else if (path === "/v1/invoiceitems") { assert.equal(draft, true); result = { id: "ii_school", livemode: false }; }
-      else if (path === "/v1/invoices/in_school/finalize") { assert.equal(draft, true); result = { id: "in_school", livemode: false }; }
+      else if (path === "/v1/invoices/in_school") result=schoolInvoiceFixture(input,{status:finalized?"open":"draft",empty:!lineAdded});
+      else if (path === "/v1/invoiceitems") { assert.equal(draft, true);lineAdded=true; result = { id: "ii_school", livemode: false }; }
+      else if (path === "/v1/invoices/in_school/finalize") { assert.equal(draft, true); finalized=true;result=schoolInvoiceFixture(input); }
       else throw new Error("Unexpected school request");
       return new globalThis.Response(JSON.stringify(result), { status: 200, headers: { "content-type": "application/json" } });
     }) }); }
   }
   const provider = createStripeProvider({ apiKey: "sk_test_fixture", Stripe: SDK });
-  await provider.createSchoolInvoice({ orderId: "order_school", customerId: "cus_school", priceId: "price_school", unitAmount: 5000, quantity: 20, startsAtMs: 1795000000000, endsAtMs: 1826536000000, couponId: "coupon_school", onDraft: async invoiceId => { assert.equal(invoiceId, "in_school"); draft = true; } });
+  await provider.createSchoolInvoice({...input,onDraft:async invoiceId=>{assert.equal(invoiceId,"in_school");draft=true;}});
   const data = calls.find(c => c.path === "/v1/invoices").data;
   assert.equal(data.get("discounts[0][coupon]"), "coupon_school");
   assert.equal(data.get("auto_advance"), "false");

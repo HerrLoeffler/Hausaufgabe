@@ -29,3 +29,5 @@ Schüler-Zentrierung auf Wunsch korrigiert: adfb3bed nur Preview; kurzer Hinweis
 ## GC-WEB-REPAIR-20261007 — Admin-Smileys und Lernstatus, 06./07.11.2026
 
 - [x] Adminansicht auf gradecrew.de veröffentlicht: technische Fehler als Standard, Qualitätsfeedback/Lernsignale separat, Alle-Zugriff erhalten. Runtime6eee0a5d/CI42530563523 vollständig grün; Hostingee74030ea7f1b312, beide Origins215/215 geprüft und218Hostingpfade/Config bewahrt. Datumsanzeige korrigiert;17fokussierte/781Web-UI und355Functions geprüft.39echte Bewertungen vollständig gelesen;14persönlicheEinsatzprojektionen,einEinzelfall mitSignatur/Serverquittung und erfolgreichem technischenNutzungseintrag nachgeprüft.39gemeinsamePrüfungen weiterhin offen,keineautomatischeFachfreigabe/keinQualitätsgewinnbehauptet. KeinezusätzlicheProvideranfrage,keineBackend-/Rules-/Authänderung. PR413 gestapelt aufPR396,nichtnachmainmergen. [Übergabe](workstreams/feedback-gc39-release-20261013.md). LernplanPR399 und AnalyticsPR263 bleiben eigene Aufgaben.
+
+- [ ] GC-BILLING-PLAN-01 · [Private Stripe-Anbindung](docs/billing/2026-12-26-hetzner.md) lokal geprüft. Getrennte Zustellung, Testkauf und Freigabe offen.

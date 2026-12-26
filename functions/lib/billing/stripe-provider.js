@@ -2,6 +2,9 @@
 const { createHash } = require("node:crypto");
 const { URL } = require("node:url");
 const { createStripeOffersProvider } = require("./stripe-offers-provider");
+const { isBillingStageAddress } = require("./stage-origins");
+const { cleanBillingProfile } = require("./domain/billing-profile");
+const {normalizeInvoice,validateSchoolInvoiceDraft,verifyBillingRecipient}=require('./domain/stripe-contracts');
 const STRIPE_API_VERSION = "2026-10-28.endive";
 const SANDBOX_ACCOUNT = "acct_1UYUaw1l0zkqOtXr";
 const INTEGRATION_IDENTIFIER = "gradecrew_billing_pilot_vnqmkzpt";
@@ -11,14 +14,15 @@ function id(value) {
   return value;
 }
 const idem = (...parts) => "gc_" + createHash("sha256").update(JSON.stringify(parts)).digest("hex");
-function returnAddress(value) {
+function returnAddress(value, privateTunnel) {
   let url;
   try { url = new URL(value); } catch { throw new TypeError("Ungültige Rücksprungadresse."); }
-  if (url.protocol !== "https:" || url.username || url.password || url.port || !/^gradecrew-staging-2026--billing-(product|plan-01)-[a-z0-9-]+\.web\.app$/.test(url.hostname)) throw new TypeError("Ungültige Rücksprungadresse.");
+  if (!isBillingStageAddress(value)) throw new TypeError("Ungültige Rücksprungadresse.");
+  if (privateTunnel === true) return new URL("http://127.0.0.1:18552/workspace.html");
   url.pathname = "/workspace.html"; url.search = ""; url.hash = "";
   return url;
 }
-function createStripeProvider({ apiKey, Stripe = require("stripe") } = {}) {
+function createStripeProvider({ apiKey, privateTunnel = false, Stripe = require("stripe") } = {}) {
   if (typeof apiKey !== "string" || !/^(sk|rk)_test_[A-Za-z0-9]+$/.test(apiKey)) throw new TypeError("Stripe-Testschlüssel erforderlich.");
   const client = new Stripe(apiKey, { apiVersion: STRIPE_API_VERSION, maxNetworkRetries: 2, timeout: 20000 });
   async function guarded(work) {
@@ -51,6 +55,23 @@ function createStripeProvider({ apiKey, Stripe = require("stripe") } = {}) {
       return testObject(await client.customers.create({ metadata: { gc_buyer_key: buyerKey }, ...(testClockId ? { test_clock: testClockId } : {}) }, { idempotencyKey: idem("customer", buyerKey) }));
     });
   }
+  async function updateCustomerProfile({customerId,buyerKey,orderId,version,profile}){
+    id(customerId);id(buyerKey);id(orderId);if(!Number.isSafeInteger(version)||version<1)throw new TypeError("Ungültige Rechnungsprofilversion.");
+    const clean=cleanBillingProfile(profile);
+    return guarded(async()=>{
+      const customer=testObject(await client.customers.retrieve(customerId),customerId);
+      if(customer.deleted||customer.metadata?.gc_buyer_key!==buyerKey)throw new TypeError("Fremder Rechnungsempfänger.");
+      return testObject(await client.customers.update(customerId,{name:clean.recipientName,email:clean.email,preferred_locales:["de"],tax_exempt:"none",address:{line1:clean.address.line1,line2:clean.address.line2,postal_code:clean.address.postalCode,city:clean.address.city,country:"DE"}},
+        {idempotencyKey:idem("customer-profile",orderId,version,clean)}),customerId);
+    });
+  }
+  async function checkedTaxRates(input){
+    if(input.taxRateId==null)return{};id(input.taxRateId);
+    if(!/^txr_[A-Za-z0-9]+$/.test(input.taxRateId))throw new TypeError("Ungültige Steuerrate.");
+    const rate=testObject(await client.taxRates.retrieve(input.taxRateId),input.taxRateId);
+    if(rate.active!==true||rate.inclusive!==true||rate.percentage!==19||rate.country!=="DE"||rate.tax_type!=="vat")throw new TypeError("Deutsche inklusive Teststeuerrate erforderlich.");
+    return{default_tax_rates:[input.taxRateId]};
+  }
   function discounts(input) {
     if (input.couponId != null && input.promotionCodeId != null) throw new TypeError("Rabatte können nicht kombiniert werden.");
     if (input.couponId != null) return { discounts: [{ coupon: id(input.couponId) }] };
@@ -63,12 +84,13 @@ function createStripeProvider({ apiKey, Stripe = require("stripe") } = {}) {
     const discount = discounts(input);
     const expiry = input.checkoutExpiresAtMs;
     if (expiry != null && (!Number.isSafeInteger(expiry) || expiry <= Date.now() || expiry > Date.now() + 24 * 3600000)) throw new TypeError("Ungültige Checkoutfrist.");
-    const success = returnAddress(input.returnUrl); success.searchParams.set("billing", "return");
-    const cancel = returnAddress(input.returnUrl); cancel.searchParams.set("billing", "cancel");
+    const success = returnAddress(input.returnUrl, privateTunnel); success.searchParams.set("billing", "return");
+    const cancel = returnAddress(input.returnUrl, privateTunnel); cancel.searchParams.set("billing", "cancel");
     return guarded(async () => {
       await checkPrice(input);
-      return testObject(await client.checkout.sessions.create({ mode: "subscription", customer: customerId,
-        client_reference_id: orderId, metadata: { gc_order_id: orderId }, subscription_data: { metadata: { gc_order_id: orderId } },
+      const taxes=await checkedTaxRates(input);
+      return testObject(await client.checkout.sessions.create({ mode: "subscription", locale: "de", customer: customerId,
+        client_reference_id: orderId, metadata: { gc_order_id: orderId }, subscription_data: { metadata: { gc_order_id: orderId }, ...taxes },
         line_items: [{ price: priceId, quantity: 1 }], automatic_tax: { enabled: false },
         ...discount, ...(expiry == null ? {} : { expires_at: Math.floor(expiry / 1000) }),
         integration_identifier: INTEGRATION_IDENTIFIER, success_url: success.href, cancel_url: cancel.href
@@ -110,13 +132,13 @@ function createStripeProvider({ apiKey, Stripe = require("stripe") } = {}) {
     });
   }
   async function createPortal({ customerId, returnUrl, configurationId }) {
-    id(customerId); id(configurationId); const address = returnAddress(returnUrl);
+    id(customerId); id(configurationId); const address = returnAddress(returnUrl, privateTunnel);
     address.searchParams.set("account", "invoices");
     if (!/^bpc_[A-Za-z0-9]+$/.test(configurationId)) throw new TypeError("Portal-Konfiguration fehlt.");
     return guarded(async () => {
       const config = testObject(await client.billingPortal.configurations.retrieve(configurationId), configurationId);
       if (!config.active || !config.features?.invoice_history?.enabled || !config.features?.subscription_cancel?.enabled || config.features.subscription_cancel.mode !== "at_period_end" || config.features.subscription_update?.enabled !== false) throw new TypeError("Unstimmige Portal-Konfiguration.");
-      return client.billingPortal.sessions.create({ customer: customerId, configuration: configurationId, return_url: address.href });
+      return client.billingPortal.sessions.create({ customer: customerId, configuration: configurationId, locale: "de", return_url: address.href });
     });
   }
   async function createSchoolInvoice(input) {
@@ -125,8 +147,26 @@ function createStripeProvider({ apiKey, Stripe = require("stripe") } = {}) {
     if (!Number.isSafeInteger(input.startsAtMs) || !Number.isSafeInteger(input.endsAtMs) || input.startsAtMs < 0 || input.startsAtMs >= input.endsAtMs) throw new TypeError("Ungültiger Rechnungszeitraum.");
     return guarded(async () => {
       await checkPrice({ ...input, interval: null });
-      const invoice = testObject(await client.invoices.create({ customer: input.customerId, collection_method: "send_invoice", days_until_due: 14,
-        auto_advance: false, pending_invoice_items_behavior: "exclude", ...discount, automatic_tax: { enabled: false }, metadata: { gc_order_id: input.orderId },
+      const taxes=await checkedTaxRates(input);
+      let existing=null;
+      function ownInvoice(value){const invoice=testObject(value);if(invoice.customer!==input.customerId||invoice.metadata?.gc_order_id!==input.orderId)throw new TypeError("Fremder Rechnungsentwurf.");if(input.taxRateId&&(invoice.default_tax_rates?.length!==1||invoice.default_tax_rates[0]?.id!==input.taxRateId))throw new TypeError("Steuerbindung des Entwurfs widersprüchlich.");return invoice;}
+      if(input.invoiceId){id(input.invoiceId);existing=ownInvoice(await client.invoices.retrieve(input.invoiceId));}
+      else if(input.billingProfile){
+        if(!Number.isSafeInteger(input.createdAtMs)||input.createdAtMs<0)throw new TypeError("Bestellzeitpunkt fehlt.");
+        let startingAfter,complete=false;const matches=[];
+        for(let page=0;page<10;page++){
+          const listed=await client.invoices.list({customer:input.customerId,created:{gte:Math.floor(input.createdAtMs/1000)-1},limit:100,...(startingAfter?{starting_after:startingAfter}:{})});
+          for(const invoice of listed.data)if(invoice.metadata?.gc_order_id===input.orderId)matches.push(ownInvoice(invoice));
+          if(!listed.has_more){complete=true;break;}startingAfter=listed.data.at(-1)?.id;if(!startingAfter)throw new TypeError("Rechnungsabgleich unvollständig.");
+        }
+        if(!complete||matches.length>1)throw new TypeError("Rechnungsabgleich nicht eindeutig.");existing=matches[0]||null;
+      }
+      const expected={...input,kind:'school'};
+      if(existing){existing=ownInvoice(await retrieveInvoice(existing.id));if(existing.status!=='draft'){normalizeInvoice(existing,expected);return existing;}validateSchoolInvoiceDraft(existing,expected);}
+      // Never rotate an idempotency key after an uncertain/cached error. A
+      // matching draft is reused; an unresolved provider error stays reviewable.
+      const invoice = existing || testObject(await client.invoices.create({ customer: input.customerId, collection_method: "send_invoice", days_until_due: 14,
+        auto_advance: false, pending_invoice_items_behavior: "exclude", ...discount, ...taxes, automatic_tax: { enabled: false }, metadata: { gc_order_id: input.orderId },
         // Required by Stripe's bank-transfer invoice API; Checkout continues
         // to use dynamic payment methods. Finalizing does not send an email.
         payment_settings: { payment_method_types: ["customer_balance"], payment_method_options: { customer_balance: {
@@ -134,13 +174,19 @@ function createStripeProvider({ apiKey, Stripe = require("stripe") } = {}) {
         } } }
       }, { idempotencyKey: idem("school-invoice", input.orderId) }));
       if (input.onDraft) await input.onDraft(invoice.id);
-      testObject(await client.invoiceItems.create({ customer: input.customerId, invoice: invoice.id, pricing: { price: input.priceId }, quantity: input.quantity,
+      let actual=ownInvoice(await retrieveInvoice(invoice.id));
+      if(actual.status!=='draft'){normalizeInvoice(actual,expected);return actual;}
+      const draft=validateSchoolInvoiceDraft(actual,expected);
+      if(draft.empty)testObject(await client.invoiceItems.create({ customer: input.customerId, invoice: invoice.id, pricing: { price: input.priceId }, quantity: input.quantity,
         period: { start: Math.floor(input.startsAtMs / 1000), end: Math.floor(input.endsAtMs / 1000) }
       }, { idempotencyKey: idem("school-line", input.orderId) }));
-      return testObject(await client.invoices.finalizeInvoice(invoice.id, { auto_advance: false }, { idempotencyKey: idem("school-finalize", input.orderId) }), invoice.id);
+      actual=ownInvoice(await retrieveInvoice(invoice.id));if(validateSchoolInvoiceDraft(actual,expected).empty)throw new TypeError('Rechnungsposition fehlt.');
+      if(input.billingProfile){const customer=testObject(await client.customers.retrieve(input.customerId),input.customerId);if(customer.deleted||customer.metadata?.gc_buyer_key!==input.buyerKey||input.taxRateId&&customer.tax_exempt!=='none')throw new TypeError('Empfängerbindung vor Finalisierung widersprüchlich.');verifyBillingRecipient(customer,input.billingProfile);}
+      testObject(await client.invoices.finalizeInvoice(invoice.id, { auto_advance: false }, { idempotencyKey: idem("school-finalize", input.orderId) }),invoice.id);
+      const finalized=ownInvoice(await retrieveInvoice(invoice.id));normalizeInvoice(finalized,expected);return finalized;
     });
   }
-  return { createCustomer, createCheckout, retrieveInvoice, retrieveSubscription, retrieveCheckout, findCheckoutForOrder, createPortal, createSchoolInvoice,
+  return { createCustomer, updateCustomerProfile, createCheckout, retrieveInvoice, retrieveSubscription, retrieveCheckout, findCheckoutForOrder, createPortal, createSchoolInvoice,
     ...createStripeOffersProvider({ client, guarded, testObject, id, idem }) };
 }
 

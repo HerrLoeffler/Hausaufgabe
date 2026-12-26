@@ -1,10 +1,11 @@
 "use strict";
 const { onCall, HttpsError } = require("firebase-functions/v2/https");
+const { BILLING_STAGE_CORS } = require("./stage-origins");
 const { createPilotHandler } = require("./handlers");
 const { getRuntime, firebaseError } = require("./runtime");
 
 const billingPilot = onCall({ region: "europe-west1", timeoutSeconds: 60, memory: "256MiB", maxInstances: 1,
-  cors: /^https:\/\/gradecrew-staging-2026--billing-(?:product|plan-01)-[a-z0-9]+\.web\.app$/,
+  cors: BILLING_STAGE_CORS,
   enforceAppCheck: false
 }, async request => {
   try { return await createPilotHandler(getRuntime().service)(request); }

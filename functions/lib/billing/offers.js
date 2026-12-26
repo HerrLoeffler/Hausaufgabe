@@ -141,9 +141,12 @@ function createOfferOperations({ store, now, caller, context, admin, identity, p
     if (data.planCode === "school-yearly") {
       const schoolId = identifier(data.schoolId), school = await tx.get("billingV2Schools/" + schoolId), member = await tx.get("billingV2Memberships/" + key(schoolId, actor.uid));
       if (!school || school.status !== "active" || (ctx.person.role !== "admin" && !(member?.status === "active" && ["school_admin", "billing"].includes(member.role)))) fail("permission-denied", "Keine Berechtigung für die Schulabrechnung.");
-      const period = await tx.get("billingV2Periods/" + identifier(school.currentPeriodId));
+      const periodId=identifier(data.periodId||school.currentPeriodId);
+      if(![school.currentPeriodId,school.nextPeriodId].includes(periodId)||school.stageTestLicense===true)fail("permission-denied","Kein abrechenbarer bestätigter Schulzeitraum.");
+      const period = await tx.get("billingV2Periods/" + periodId);
+      if(period&&(!Number.isSafeInteger(period.endsAtMs)||period.endsAtMs<=now()))fail("failed-precondition","Dieser Schulzeitraum ist bereits abgelaufen. Bitte den neuen Start vereinbaren.");
       if (!period || period.schoolId !== schoolId || period.orderId || period.paymentStatus !== "open" || period.unitAmountMinor !== SCHOOL_ANNUAL_SEAT_MINOR || !Number.isInteger(period.quantity) || period.quantity < 1 || period.quantity > 500) fail("failed-precondition", "Diese Schulrechnung ist bereits gebunden oder muss geprüft werden.");
-      return { kind: "school", ownerId: schoolId, planCode: data.planCode, priceId: ctx.config.payments.prices[data.planCode], quantity: period.quantity, unitAmount: SCHOOL_ANNUAL_SEAT_MINOR, periodId: school.currentPeriodId, startsAtMs: period.startsAtMs };
+      return { kind: "school", ownerId: schoolId, planCode: data.planCode, priceId: ctx.config.payments.prices[data.planCode], quantity: period.quantity, unitAmount: SCHOOL_ANNUAL_SEAT_MINOR, periodId, startsAtMs: period.startsAtMs };
     }
     const plan = PERSONAL_PLANS.find(p => p.code === data.planCode); if (!plan) fail("invalid-argument", "Gültigen Tarif auswählen.");
     return { kind: "personal", ownerId: actor.uid, planCode: plan.code, priceId: ctx.config.payments.prices[plan.code], quantity: 1, unitAmount: plan.amountMinor };
@@ -217,12 +220,17 @@ function createOfferOperations({ store, now, caller, context, admin, identity, p
   async function prepareSettlement(tx, order, paid) {
     if (!paid) return () => {};
     const school = order.kind === "school" && order.offer ? await tx.get("billingV2Schools/" + order.schoolId) : null;
+    const previousAgreement=school?.discountAgreement;
+    const previousOrder=previousAgreement&&!order.offer.schoolAgreementId&&previousAgreement.sourceOrderId!==order.id&&!Number.isSafeInteger(previousAgreement.sourcePeriodStartsAtMs)?await tx.get("billingV2Orders/"+identifier(previousAgreement.sourceOrderId)):null;
+    const previousStart=previousAgreement?.sourcePeriodStartsAtMs??previousOrder?.startsAtMs;
     const preserveAgreement = () => {
       if (school && !order.offer.schoolAgreementId && school.discountAgreement?.sourceOrderId !== order.id) {
+        if(!Number.isSafeInteger(order.startsAtMs)||previousAgreement&&!Number.isSafeInteger(previousStart))fail("failed-precondition","Zeitfolge der Schulvereinbarung muss geprüft werden.");
+        if(previousAgreement&&previousStart>=order.startsAtMs)return;
         const { couponId: _coupon, promotionCodeId: _promo, ...agreementOffer } = order.offer;
         const applicationStartMs = order.offerAgreementStartMs;
         if (!Number.isSafeInteger(applicationStartMs)) fail("failed-precondition", "Beginn der Schulvereinbarung fehlt.");
-        tx.patch("billingV2Schools/" + order.schoolId, { discountAgreement: { id: key("school-agreement", order.id), sourceOrderId: order.id, offer: agreementOffer,
+        tx.patch("billingV2Schools/" + order.schoolId, { discountAgreement: { id: key("school-agreement", order.id), sourceOrderId: order.id,sourcePeriodId:order.periodId,sourcePeriodStartsAtMs:order.startsAtMs, offer: agreementOffer,
           applicationStartMs, endsAtMs: order.offer.duration === "forever" ? null : addMonths(applicationStartMs, order.offer.duration === "months" ? order.offer.durationMonths : 12) } });
       }
     };

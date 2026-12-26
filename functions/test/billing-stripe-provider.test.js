@@ -2,6 +2,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { createStripeProvider, STRIPE_API_VERSION, SANDBOX_ACCOUNT } = require("../lib/billing/stripe-provider");
+const {schoolInvoiceFixture}=require('./school-invoice-fixture.cjs');
 function fixture(account = "acct_1UYUaw1l0zkqOtXr") {
   const calls = [];
   class SDK {
@@ -20,6 +21,41 @@ test("pins the reviewed API and configures a private bounded SDK instance", () =
   assert.equal(SANDBOX_ACCOUNT, "acct_1UYUaw1l0zkqOtXr");
   assert.deepEqual(calls[0].options, { apiVersion: STRIPE_API_VERSION, maxNetworkRetries: 2, timeout: 20000 });
   for (const apiKey of ["sk_live_secret", "rk_live_secret", "", null]) assert.throws(() => createStripeProvider({ apiKey }));
+});
+test('recipient updates verify the existing sandbox buyer and use a stable immutable order profile',async()=>{
+ const{SDK,calls}=fixture();let buyer='buyer',mode=false;
+ class ProfileSDK extends SDK{customers={retrieve:async id=>({id,livemode:mode,metadata:{gc_buyer_key:buyer}}),update:async(id,data,options)=>{calls.push({op:'update',id,data,options});return{id,livemode:false};}};}
+ const provider=createStripeProvider({apiKey:'sk_test_fixture',Stripe:ProfileSDK}),input={customerId:'cus_test',buyerKey:'buyer',orderId:'order',version:2,profile:{recipientName:'Beispielschule',email:'rechnung@example.invalid',address:{line1:'Testweg 1',line2:'',postalCode:'80331',city:'München',country:'DE'}}};
+ await provider.updateCustomerProfile(input);await provider.updateCustomerProfile(input);const changes=calls.filter(c=>c.op==='update');assert.equal(changes[0].options.idempotencyKey,changes[1].options.idempotencyKey);assert.deepEqual(changes[0].data.preferred_locales,['de']);assert.equal(changes[0].data.address.postal_code,'80331');assert.equal(changes[0].data.name,'Beispielschule');buyer='foreign';await assert.rejects(provider.updateCustomerProfile(input));buyer='buyer';mode=true;await assert.rejects(provider.updateCustomerProfile(input));assert.equal(calls.filter(c=>c.op==='update').length,2);
+});
+test('the configured German inclusive tax rate is verified before checkout and preserves gross prices',async()=>{
+ const{SDK,calls}=fixture();let inclusive=true;
+ class TaxSDK extends SDK{taxRates={retrieve:async id=>({id,livemode:false,active:true,inclusive,percentage:19,country:'DE',tax_type:'vat'})};}
+ const provider=createStripeProvider({apiKey:'sk_test_fixture',Stripe:TaxSDK}),input={orderId:'order_tax',customerId:'cus_test',priceId:'price_month',unitAmount:1500,interval:'month',taxRateId:'txr_DE19',returnUrl:'https://gradecrew-staging-2026.web.app/'};
+ await provider.createCheckout(input);const checkout=calls.find(c=>c.op==='checkout');assert.equal(checkout.data.locale,"de");assert.deepEqual(checkout.data.subscription_data.default_tax_rates,['txr_DE19']);assert.deepEqual(checkout.data.line_items,[{price:'price_month',quantity:1}]);inclusive=false;await assert.rejects(provider.createCheckout({...input,orderId:'other'}));assert.equal(calls.filter(c=>c.op==='checkout').length,1);
+});
+test('a configured school invoice recovers its own existing draft before attempting another create',async()=>{
+ const{SDK,calls}=fixture();let lineAdded=false,finalized=false;
+ const profile={recipientName:'Beispielschule',email:'rechnung@example.invalid',address:{line1:'Testweg 1',line2:'',postalCode:'80331',city:'München',country:'DE'}},input={orderId:'school_recovery',customerId:'cus_test',buyerKey:'buyer',priceId:'price_school',unitAmount:5000,quantity:1,startsAtMs:1795000000000,endsAtMs:1826536000000,createdAtMs:1795000000000,taxRateId:'txr_DE19',billingProfile:{version:1,profile}};
+ const value=()=>schoolInvoiceFixture(input,{id:'in_recovered',status:finalized?'open':'draft',empty:!lineAdded});
+ class RecoverySDK extends SDK{
+  prices={retrieve:async()=>({id:'price_school',active:true,livemode:false,currency:'eur',unit_amount:5000,tax_behavior:'inclusive',recurring:null})};
+  taxRates={retrieve:async id=>({id,livemode:false,active:true,inclusive:true,percentage:19,country:'DE',tax_type:'vat'})};
+  customers={retrieve:async()=>({id:'cus_test',livemode:false,metadata:{gc_buyer_key:'buyer'},name:profile.recipientName,email:profile.email,tax_exempt:'none',address:{...profile.address,postal_code:profile.address.postalCode}})};
+  invoices={list:async()=>({has_more:false,data:[value()]}),retrieve:async()=>value(),create:async()=>{calls.push({op:'unexpected-create'});throw Error('must not create');},finalizeInvoice:async()=>{finalized=true;return value();}};
+  invoiceItems={create:async data=>{lineAdded=true;calls.push({op:'line',data});return{id:'ii_test',livemode:false};}};
+ }
+ const provider=createStripeProvider({apiKey:'sk_test_fixture',Stripe:RecoverySDK}),bound=[];
+ const result=await provider.createSchoolInvoice({...input,onDraft:async id=>bound.push(id)});
+ assert.equal(result.id,'in_recovered');assert.deepEqual(bound,['in_recovered']);assert.equal(calls.some(c=>c.op==='unexpected-create'),false);assert.equal(calls.find(c=>c.op==='line').data.invoice,'in_recovered');
+});
+test('recovered invoices reject extra draft lines before finalizing and reject a foreign finalized price',async()=>{
+ const input={orderId:'existing_order',invoiceId:'in_existing',customerId:'cus_test',priceId:'price_school',unitAmount:5000,quantity:1,startsAtMs:1795000000000,endsAtMs:1826536000000};
+ for(const mode of ['extra-draft','wrong-finalized']){const{SDK}=fixture();let finalized=0,lineWrites=0;class PoisonSDK extends SDK{
+  prices={retrieve:async()=>({id:'price_school',active:true,livemode:false,currency:'eur',unit_amount:5000,tax_behavior:'inclusive',recurring:null})};
+  invoices={retrieve:async()=>{const value=schoolInvoiceFixture(input,{id:'in_existing',status:mode==='extra-draft'?'draft':'open'});if(mode==='extra-draft')value.lines.data.push({...value.lines.data[0]});else value.lines.data[0].pricing.price_details.price='price_foreign';return value;},finalizeInvoice:async()=>{finalized++;return schoolInvoiceFixture(input,{id:'in_existing'});}};
+  invoiceItems={create:async()=>{lineWrites++;return{id:'ii_extra',livemode:false};}};
+ }const provider=createStripeProvider({apiKey:'sk_test_fixture',Stripe:PoisonSDK});await assert.rejects(provider.createSchoolInvoice(input));assert.equal(finalized,0);assert.equal(lineWrites,0);}
 });
 test("refuses provider writes when the existing key belongs to a different sandbox", async () => {
   const { provider, calls } = fixture("acct_foreign");
@@ -68,14 +104,15 @@ test("Stripe errors cannot expose secret values or raw provider messages", async
   await assert.rejects(provider.createCustomer({ buyerKey: "personal_teacher" }), error => error.message === "Zahlungsanbieter vorübergehend nicht verfügbar.");
 });
 test("school invoice creation isolates its line items, supports EU bank transfer and sends no email", async () => {
-  const { SDK, calls } = fixture();
+  const { SDK, calls } = fixture(); let lineAdded=false, finalized=false;
   class SchoolSDK extends SDK {
     prices = { retrieve: async () => ({ id: "price_school", active: true, livemode: false, currency: "eur", unit_amount: 5000, tax_behavior: "inclusive", recurring: null }) };
     invoices = {
       create: async (data, options) => { calls.push({ op: "invoice", data, options }); return { id: "in_school", livemode: false }; },
-      finalizeInvoice: async (id, data, options) => { calls.push({ op: "finalize", id, data, options }); return { id, livemode: false, hosted_invoice_url: "https://invoice.stripe.com/i/test" }; }
+      retrieve: async()=>schoolInvoiceFixture(input,{status:finalized?"open":"draft",empty:!lineAdded}),
+      finalizeInvoice: async (id, data, options) => { calls.push({ op: "finalize", id, data, options }); finalized=true;return schoolInvoiceFixture(input); }
     };
-    invoiceItems = { create: async (data, options) => { calls.push({ op: "line", data, options }); return { id: "ii_test", livemode: false }; } };
+    invoiceItems = { create: async (data, options) => { lineAdded=true;calls.push({ op: "line", data, options }); return { id: "ii_test", livemode: false }; } };
   }
   const provider = createStripeProvider({ apiKey: "sk_test_fixture", Stripe: SchoolSDK });
   const input = { orderId: "school_order", customerId: "cus_school", priceId: "price_school", unitAmount: 5000, quantity: 2, startsAtMs: 1795000000000, endsAtMs: 1826536000000 };

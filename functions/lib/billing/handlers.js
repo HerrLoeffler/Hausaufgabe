@@ -5,7 +5,9 @@ function createPilotHandler(service) {
   const actions = new Map([
     ["access", "getAccess"], ["inspectAccess", "inspectAccess"], ["createQuiz", "createQuiz"],
     ["grantPremium", "grantPremium"], ["revokePremium", "revokePremium"],
-    ...["createSchoolJoinCode", "revokeSchoolJoinCode", "previewSchoolJoinCode", "redeemSchoolJoinCode", "createSchool", "getSchool", "listSchools", "inviteSchoolMember", "previewSchoolInvitation", "acceptSchoolInvitation", "revokeSchoolInvitation", "removeSchoolMember", "assignSchoolMember"].map(name => [name, name])
+    ["getBillingProfile", "getBillingProfile"], ["saveBillingProfile", "saveBillingProfile"],
+    ["previewSchoolRenewal", "previewSchoolRenewal"], ["confirmSchoolRenewal", "confirmSchoolRenewal"],
+    ...["createSchoolJoinCode", "revokeSchoolJoinCode", "previewSchoolJoinCode", "redeemSchoolJoinCode", "createSchool", "getSchool", "getSchoolInvoices", "listSchools", "inviteSchoolMember", "previewSchoolInvitation", "acceptSchoolInvitation", "revokeSchoolInvitation", "removeSchoolMember", "assignSchoolMember"].map(name => [name, name])
   ]);
   return async request => {
     if (!request?.auth?.uid) throw new BillingError("unauthenticated", "Bitte anmelden.");
@@ -15,7 +17,7 @@ function createPilotHandler(service) {
   };
 }
 function createPaymentHandler(service) {
-  const actions = new Set(["checkout", "portal", "schoolInvoice", "publicOffers", "offerQuote", "offerTargets", "listOffers", "saveOffer", "publishOffer", "endOffer", "previewExistingOffer", "applyExistingOffer"]);
+  const actions = new Set(["checkout", "portal", "getPersonalInvoiceDocuments", "schoolInvoice", "getSchoolInvoiceDocuments", "publicOffers", "offerQuote", "offerTargets", "listOffers", "saveOffer", "publishOffer", "endOffer", "previewExistingOffer", "applyExistingOffer"]);
   return async request => {
     if (request?.data?.action === "publicOffers") return service.publicOffers(request);
     if (!request?.auth?.uid) throw new BillingError("unauthenticated", "Bitte anmelden.");

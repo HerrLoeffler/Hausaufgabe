@@ -3,8 +3,9 @@ const {randomBytes,timingSafeEqual}=require("node:crypto");
 const {annualSchoolPeriod}=require("./domain/contracts");
 const {SCHOOL_ANNUAL_SEAT_MINOR}=require("./domain/catalog");
 const {isPaymentReady}=require("./payments");
+const {effectiveSchoolPeriod}=require('./domain/school-period');
 
-function createSchoolOperations({store,now,caller,context,admin,identity,fail,key,identifier,requestId}) {
+function createSchoolOperations({store,now,caller,context,admin,identity,fail,key,identifier,requestId,provider}) {
   const schoolKey=id=>"billingV2Schools/"+identifier(id);
   const memberKey=(schoolId,personId)=>"billingV2Memberships/"+key(schoolId,personId);
   const audit=(tx,action,schoolId,actorId,reference,extra={})=>tx.create("billingV2Audit/"+key(action,schoolId,reference),{action,schoolId,actorId,atMs:now(),...extra});
@@ -56,7 +57,9 @@ function createSchoolOperations({store,now,caller,context,admin,identity,fail,ke
     const actor=await caller(request),id=identifier(request.data?.schoolId);
     return store.transaction(async tx=>{
       const access=await schoolContext(tx,actor,id),school=access.school;
-      const period=school.currentPeriodId?await tx.get("billingV2Periods/"+identifier(school.currentPeriodId)):null;
+      const currentPeriod=school.currentPeriodId?await tx.get("billingV2Periods/"+identifier(school.currentPeriodId)):null;
+      const nextPeriod=school.nextPeriodId?await tx.get("billingV2Periods/"+identifier(school.nextPeriodId)):null;
+      const effective=effectiveSchoolPeriod(school,currentPeriod,nextPeriod,now()),period=effective.period;
       const order=access.canBill&&period?.orderId?await tx.get("billingV2Orders/"+identifier(period.orderId)):null;
       const invoice=access.canBill&&period?.invoiceId?await tx.get("billingV2Invoices/"+identifier(period.invoiceId)):null;
       const members=access.canManage?await tx.find("billingV2Memberships",[["schoolId","==",id],["status","==","active"]],501):[];
@@ -64,8 +67,9 @@ function createSchoolOperations({store,now,caller,context,admin,identity,fail,ke
       const joinRecord=access.canManage&&school.activeJoinCodeId?await tx.get("billingV2SchoolJoinCodes/"+identifier(school.activeJoinCodeId)):null;
       const joinCode=joinRecord?{id:school.activeJoinCodeId,status:joinRecord.status==="active"&&joinRecord.expiresAtMs<=now()?"expired":joinRecord.status,expiresAtMs:joinRecord.expiresAtMs}:null;
       if(invitations){invitations.expire();tx.patch(schoolKey(id),{reservedSeats:invitations.reservedSeats});}
-      const publicPeriod=period?{startDate:period.startDate,endDateExclusive:period.endDateExclusive,startsAtMs:period.startsAtMs,endsAtMs:period.endsAtMs,paymentStatus:period.paymentStatus,...(access.canBill?{amountMinor:period.agreedAmountMinor??period.amountMinor,remainingMinor:invoice?.remaining??period.agreedAmountMinor??period.amountMinor,currency:period.currency,invoiceId:period.invoiceId,invoiceUrl:order?.kind==="school"&&order.schoolId===id?order.invoiceUrl||null:null}: {})}:null;
-      return{school:{id,name:school.name,seats:school.seats,usedSeats:school.usedSeats,reservedSeats:invitations?.reservedSeats??school.reservedSeats,renewalMode:school.renewalMode},period:publicPeriod,myRole:access.membership?.role||"platform_admin",canManage:access.canManage,canBill:access.canBill,paymentsEnabled:access.canBill&&isPaymentReady(access.ctx.config.payments),
+      if(effective.promote)tx.patch(schoolKey(id),{currentPeriodId:effective.id,nextPeriodId:null});
+      const publicPeriod=period?{startDate:period.startDate,endDateExclusive:period.endDateExclusive,startsAtMs:period.startsAtMs,endsAtMs:period.endsAtMs,paymentStatus:period.paymentStatus,...(access.canBill&&school.stageTestLicense!==true?{amountMinor:period.agreedAmountMinor??period.amountMinor,remainingMinor:invoice?.remaining??period.agreedAmountMinor??period.amountMinor,currency:period.currency,invoiceId:period.invoiceId,invoiceUrl:order?.kind==="school"&&order.schoolId===id?order.invoiceUrl||null:null}: {})}:null;
+      return{school:{id,name:school.name,...(school.stageTestLicense===true?{stageTestLicense:true}:{}),...(school.canonicalSchoolId?{canonicalSchoolId:identifier(school.canonicalSchoolId)}:{}),seats:school.seats,usedSeats:school.usedSeats,reservedSeats:invitations?.reservedSeats??school.reservedSeats,renewalMode:school.renewalMode},period:publicPeriod,myRole:access.membership?.role||"platform_admin",canManage:access.canManage,canBill:access.canBill,paymentsEnabled:access.canBill&&school.stageTestLicense!==true&&isPaymentReady(access.ctx.config.payments),
         ...(access.canManage?{joinCode,members:members.map(m=>({personId:m.personId,email:m.email,role:m.role,seatAssigned:m.seatAssigned})),invitations:invitations.valid.map(i=>({id:i.id,email:i.email,role:i.role,expiresAtMs:i.expiresAtMs}))}:{})};
     });
   }
@@ -118,7 +122,9 @@ function createSchoolOperations({store,now,caller,context,admin,identity,fail,ke
       if(invitation.status!=="pending"||invitation.expiresAtMs<=now())fail("failed-precondition","Einladung abgelaufen oder bereits verwendet.");
       const school=await tx.get(schoolKey(invitation.schoolId));
       if(!school||school.status!=="active")fail("failed-precondition","Schule nicht verfügbar.");
-      const period=await tx.get("billingV2Periods/"+identifier(school.currentPeriodId));
+      const currentPeriod=await tx.get("billingV2Periods/"+identifier(school.currentPeriodId));
+      const nextPeriod=school.nextPeriodId?await tx.get("billingV2Periods/"+identifier(school.nextPeriodId)):null;
+      const period=effectiveSchoolPeriod(school,currentPeriod,nextPeriod,now()).period;
       return{schoolId:school.id,schoolName:school.name,role:invitation.role,endsAtMs:period?.endsAtMs||null,paymentStatus:period?.paymentStatus||"open"};
     });
   }
@@ -128,7 +134,8 @@ function createSchoolOperations({store,now,caller,context,admin,identity,fail,ke
       await context(tx,actor);
       const invitation=await tx.get("billingV2Invitations/"+parsed.id);verifyInvitation(invitation,parsed,actor);
       const id=identifier(invitation.schoolId),school=await tx.get(schoolKey(id)),membership=await tx.get(memberKey(id,actor.uid));
-      if(invitation.status==="accepted"&&invitation.acceptedBy===actor.uid&&membership?.status==="active")return{schoolId:id,replayed:true};
+      const binding=school?.canonicalSchoolId?{canonicalSchoolId:identifier(school.canonicalSchoolId)}:{};
+      if(invitation.status==="accepted"&&invitation.acceptedBy===actor.uid&&membership?.status==="active")return{schoolId:id,...binding,replayed:true};
       if(invitation.status!=="pending"||invitation.expiresAtMs<=now()||!school||school.status!=="active")fail("failed-precondition","Einladung abgelaufen oder nicht verfügbar.");
       const invitations=await pending(tx,school),needsSeat=invitation.reservesSeat===true;
       const alreadyMember=membership?.status==="active";
@@ -142,7 +149,7 @@ function createSchoolOperations({store,now,caller,context,admin,identity,fail,ke
       if(!alreadyMember)tx.put(memberKey(id,actor.uid),nextMember);
       tx.patch("billingV2Invitations/"+parsed.id,{status:"accepted",acceptedBy:actor.uid,acceptedAtMs:now()});
       audit(tx,"school_joined",id,actor.uid,parsed.id);
-      return{schoolId:id,replayed:false,alreadyMember};
+      return{schoolId:id,...binding,replayed:false,alreadyMember};
     });
   }
   async function revokeSchoolInvitation(request) {
@@ -205,6 +212,8 @@ function createSchoolOperations({store,now,caller,context,admin,identity,fail,ke
     });
   }
   const joinCodes=require("./school-join-codes").createSchoolJoinCodeOperations({store,now,caller,context,fail,key,identifier,requestId,schoolContext,pending,capacity});
-  return{...joinCodes,createSchool,getSchool,listSchools,inviteSchoolMember,previewSchoolInvitation,acceptSchoolInvitation,revokeSchoolInvitation,removeSchoolMember,assignSchoolMember};
+  const invoices=require('./school-invoices').createSchoolInvoiceOperations({store,caller,schoolContext,identifier,fail,provider});
+  const renewals=require('./school-renewals').createSchoolRenewalOperations({store,now,caller,schoolContext,identifier,requestId,fail,key});
+  return{...renewals,...invoices,...joinCodes,createSchool,getSchool,listSchools,inviteSchoolMember,previewSchoolInvitation,acceptSchoolInvitation,revokeSchoolInvitation,removeSchoolMember,assignSchoolMember};
 }
 module.exports={createSchoolOperations};
