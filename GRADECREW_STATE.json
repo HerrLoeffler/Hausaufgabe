@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "observed_at": "2026-12-28T19:28:33.187Z",
+  "observed_at": "2026-12-28T19:43:46.774Z",
   "repository": "HerrLoeffler/Hausaufgabe",
   "registry_branch": "main",
   "description": "Zentrale, datierte Release- und Workstream-Sicht. Vor Änderungen Remote-Branches, CI und Deployments erneut prüfen.",
@@ -6123,7 +6123,7 @@
       "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
       "branch": "feature/local-staging-remy-probe-20261228",
       "stage": "staging_deployed",
-      "verification_scope": "90/90 Punktewerte und 35/35 Bilder in der Nachkontrolle, 209 lokale Tests und 42 Aufgaben in sechs Importen.",
+      "verification_scope": "Sieben beendete Runden und 14 Abgaben, 102/102 Werte nach Reload. 59 mit Wilma und 43 per Regel.",
       "staging": {
         "date": "2026-12-28",
         "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
@@ -6155,7 +6155,7 @@
       "handoff": "workstreams/remy-preisrechnung-20261228.md",
       "source_commit": "2924ad256cfecd9786515321cf8e520da1c32734",
       "runtime_merged_into_main": false,
-      "next_action": "Die zusätzliche Deutschprobe als Klassenkopie mit zwei Testkonten prüfen. Keine Production."
+      "next_action": "Gleichzeitiges Speichern und Vorschau absichern, Tabellen und Beschriftungen prüfen. Keine Production."
     }
   ],
   "deployments": [
@@ -7297,7 +7297,7 @@
       "source_commit": "2924ad256cfecd9786515321cf8e520da1c32734",
       "report": "workstreams/remy-preisrechnung-20261228.md",
       "hosting_version": "bff59c9b057af633",
-      "scope": "90/90 Punktewerte und 35/35 Bilder in der Nachkontrolle, 209 lokale Tests und 42 Aufgaben in sechs Importen.",
+      "scope": "Sieben beendete Runden und 14 Abgaben, 102/102 Werte nach Reload. 59 mit Wilma und 43 per Regel.",
       "verified_at": "2026-12-28T19:28:16.643Z",
       "production_changed": false
     }
