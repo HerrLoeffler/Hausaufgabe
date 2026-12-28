@@ -31,7 +31,7 @@ function checkTraffic(s) {
   need(s.name===run&&s.generation==='59'&&s.observedGeneration==='59'&&!s.reconciling&&s.etag&&
     s.terminalCondition?.state==='CONDITION_SUCCEEDED','Cloud Run weicht von Generation 59 ab oder ist noch beschäftigt.');
   need([old,trial].some(id=>s.latestReadyRevision===run+'/revisions/'+id)&&
-    s.latestCreatedRevision===run+'/revisions/'+anchor,'Aktive oder letzte Revision weicht ab.');
+    s.latestCreatedRevision===run+'/revisions/'+anchor&&s.template?.revision===anchor,'Aktive oder letzte Revision weicht ab.');
   for(const rows of [s.traffic,s.trafficStatuses]){
     need(rows?.length===2&&rows.every(x=>x.type==='TRAFFIC_TARGET_ALLOCATION_TYPE_REVISION')&&
       rows.some(x=>x.revision===old&&!x.tag&&x.percent===100)&&
@@ -74,12 +74,12 @@ async function inspect(clients) {
     need(qualify(now.name)===channel&&qualify(now.release?.version?.name)===version&&qualify(now.release?.name)===release,
       'Staging hat sich seit der letzten bestätigten Fassung bewegt.');
     const ops=await get(clients.cloud,loc+'/operations','operations(done),nextPageToken',
-      {filter:'metadata.target="'+fn+'" AND done=false',pageSize:1});
+      {filter:'done=false',pageSize:1});
     need(!ops.nextPageToken&&!ops.operations?.length,'Funktionsänderung noch offen.');
     const f=await get(clients.cloud,fn,'name,state,environment,updateTime,buildConfig(entryPoint,runtime,source(storageSource)),serviceConfig(service,timeoutSeconds,maxInstanceCount,minInstanceCount,revision,allTrafficOnLatestRevision)');
     checkFunction(f);
     const traffic='(type,revision,percent,tag)';
-    const s=await get(clients.run,run,'name,etag,generation,observedGeneration,reconciling,terminalCondition(state),latestReadyRevision,latestCreatedRevision,traffic'+traffic+',trafficStatuses'+traffic);
+    const s=await get(clients.run,run,'name,etag,generation,observedGeneration,reconciling,terminalCondition(state),latestReadyRevision,latestCreatedRevision,template(revision),traffic'+traffic+',trafficStatuses'+traffic);
     checkTraffic(s);
     await pages(site+'/versions','versions','name,status,createTime',row=>{
       const name=qualify(row.name);
@@ -122,4 +122,3 @@ if(require.main===module)main().catch(e=>{
     'Namensauflösung des Betreiberzugangs fehlgeschlagen.':'Keine bestätigte Betreiberverbindung oder Metadaten.';
   console.error(JSON.stringify({metadataMatches:false,reason,deployApproved:false}));process.exitCode=1;
 });
-

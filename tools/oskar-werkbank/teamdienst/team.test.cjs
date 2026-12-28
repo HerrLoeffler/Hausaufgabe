@@ -294,3 +294,37 @@ integration('Neu belegter zweiter Fehler bleibt nach der ersten Serie in der War
  assert.equal(sequence[12].nextTarget,null);
  assert.equal(calls.length,13*8);
 });
+
+integration('Vor dem Transfer ändern, neu benoten und zurücknehmen, ohne Runde oder Kosten zu verändern',async t=>{
+ const {round,api,docs,binding,calls}=fixture(t,{delay:true});
+ const first=await round();await round();const third=await round();
+ const receipts=structuredClone(docs.get(budgetPath));
+ for(const row of [first,third]){
+  const request=async(op,actions=[],version)=>{
+   const answer=await api('Experiment',{binding,id:row.id,probe:{op,seed:0,actions,...version!==undefined?{version}:{}}});
+   assert.equal(answer.id,row.id);assert.equal(answer.mode,op);
+   return answer.payload;
+  };
+  const draft=await request('edit');
+  assert.equal(draft.version,0);assert.equal(draft.canUndo,false);
+  const old=await request('open');
+  const dose=old.kind==='delay';
+  const actions=dose?[{op:'stop',value:220},{op:'forecast',value:250},{op:'transfer',value:300}]:
+   [{op:'experiment',x:2,y:1},{op:'exclude',model:1},{op:'predict',value:39}];
+  assert.equal((await request('score',actions,0)).points,3);
+  const change=dose?{version:0,wish:'Setze den Nachlauf auf 4 Schritte'}:
+   {version:0,recipe:{...draft.recipe,baseline:45}};
+  const changed=await request('save',[change]);
+  assert.equal(changed.version,1);assert.equal(changed.canUndo,true);
+  assert.ok((await request('save',[change])).error);
+  await assert.rejects(request('score',actions,0));
+  assert.ok((await request('score',actions,1)).points<3);
+  const original=await request('undo',[{version:1}]);
+  assert.deepEqual(original.recipe,draft.recipe);assert.equal(original.version,2);
+  assert.equal((await request('score',actions,2)).points,3);
+  const receipt=await api('Receipt',{id:row.id});
+  assert.deepEqual(receipt.ideas,row.ideas);
+ }
+ assert.equal(calls.length,24);
+ assert.deepEqual(docs.get(budgetPath),receipts);
+});

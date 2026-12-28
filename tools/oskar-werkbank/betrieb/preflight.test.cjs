@@ -15,7 +15,7 @@ const source=()=>read('GC-EXTENDED-QUESTION-TYPES-01-20261228/hosting8/after.jso
 function traffic(){
  const t=[{type,revision:old,percent:100},{type,revision:trial,tag:'gcai28'}];
  return {name:run,generation:'59',observedGeneration:'59',etag:'test',terminalCondition:{state:succeeded},
-    latestReadyRevision:run+'/revisions/'+trial,latestCreatedRevision:run+'/revisions/'+anchor,
+    latestReadyRevision:run+'/revisions/'+trial,latestCreatedRevision:run+'/revisions/'+anchor,template:{revision:anchor},
     traffic:t,trafficStatuses:[{...t[1],percent:0},{...t[0]}]};
 }
 function mocks(change=()=>{}){
@@ -26,11 +26,11 @@ function mocks(change=()=>{}){
  let calls=0;
  const mock={get:async(uri,params)=>{
   const q=params.queryParams;
-  assert.equal(params.retries,0);assert.ok(q.fields&&!/env|credentials|secret|account|template\b/i.test(q.fields.replace('environment','')));
+  assert.equal(params.retries,0);assert.ok(q.fields&&!/env|credentials|secret|account|template\b/i.test(q.fields.replace('environment','').replace('template(revision)','')));
   assert.equal(params.skipLog.resBody,true);assert.ok(uri.startsWith('projects/'+project+'/'));
   let v;
   if(uri===channel)v={name:channel,release:{name:channel+'/releases/1798490696972000',version:{name:data.name}}};
-  else if(uri===loc+'/operations')v={};
+  else if(uri===loc+'/operations'){assert.equal(q.filter,'done=false');v={}}
   else if(uri===loc+'/functions/'+entry)v={name:uri,state:'ACTIVE',environment:'GEN_2',updateTime:'2026-12-25T18:35:09.489293155Z',
     buildConfig:{entryPoint:entry,runtime:'nodejs22',source:{storageSource:{object:entry+'/function-source.zip',generation:'1798223640502300',bucket:'gcf-v2-sources-12345-europe-west1'}}},
     serviceConfig:{service:run,maxInstanceCount:2,timeoutSeconds:80,revision:anchor}};
@@ -50,7 +50,7 @@ function mocks(change=()=>{}){
 test('Die getaggte 0-Prozent-Revision bleibt zusätzlich zum normalen Traffic gebunden',()=>{
  const s=traffic();checkTraffic(s);
  for(const mutation of [
-  x=>x.traffic.pop(),x=>x.trafficStatuses[0].percent=1,x=>x.trafficStatuses[0].tag='fremd',
+  x=>x.traffic.pop(),x=>x.trafficStatuses[0].percent=1,x=>x.trafficStatuses[0].tag='fremd',x=>x.template.revision=old,
   x=>x.traffic[0].type='TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST',x=>x.reconciling=true,x=>x.generation='60']){
   const copy=structuredClone(s);mutation(copy);assert.throws(()=>checkTraffic(copy));
  }
@@ -74,4 +74,3 @@ test('Gegenbeispiele für konkurrierende Arbeit, fremde Änderungen und neue Die
    x=>{if(x.release)x.release.version.name+='x'}
  ])await assert.rejects(inspect(mocks(mutation)));
 });
-

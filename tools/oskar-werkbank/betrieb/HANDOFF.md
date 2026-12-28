@@ -7,7 +7,7 @@ Stand 28.12.2026. Nur der private Kandidat für den Teamdienst und die vorhanden
 - Dienst `remyMehrfeld30Review` in `gradecrew-staging-2026`, Region `europe-west1`. Das private Archiv von `00056-pof` hat 723 Dateien, darunter sechs außerhalb von `legacy/`. SHA-256 `f6bd02c2ee39699be0c634d5281baf2c236a8e657f4aec2d659387facfcb87c9`.
 - Die letzte vorliegende Betreiberquittung `tag-finish.json` belegt Generation 59 mit `00056-pof` als Standard. Die getrennte, getaggte Revision `gcai281` muss bei 0 Prozent weiter erreichbar bleiben. `gcprior281` und `gcguard281` sind stillgelegt. Die neueste erzeugte Revision ist deshalb keine zuverlässige Quelle des Standarddienstes.
 - `hosting8/after.json` belegt Hostingversion `716669b6909066a0` mit 929 Dateien. Die Montage liest für die gesamte Bedienkette nur Quellen mit jeweils passender komprimierter Prüfsumme. Sie ändert genau `/remy-labor/studio/modellteam.mjs` und `/remy-labor/studio/remy-reader.mjs`. Der Reader akzeptiert die zusätzliche Operation ausschließlich für die gebundene Mission V2.
-- Die Archivänderung beschränkt sich auf den Verteiler `legacy/tools/remy-mehrfeld30/hybrid/cloud.cjs` und eine feste Liste neuer Teamdateien. 722 ursprüngliche Dateien bleiben unverändert, auch die sechs äußeren Dateien und der bisherige Einmalauftrag.
+- Die Archivänderung beschränkt sich auf den Verteiler `legacy/tools/remy-mehrfeld30/hybrid/cloud.cjs` und acht neue Teamdateien. 722 ursprüngliche Dateien bleiben unverändert, auch die sechs äußeren Dateien und der bisherige Einmalauftrag. Der Bericht enthält die konkrete Auftragsbindung `missionBinding`. Der Test vergleicht sie mit dem Wert des montierten Dienstes. Jede Änderung am Auftrag, Fundus oder einem der gebundenen Module erfordert einen neuen Abgleich.
 
 ## Lokal nachprüfen
 
@@ -18,7 +18,7 @@ OSKAR_ARTIFACTS="$PWD/../../artifacts" node --test tools/oskar-werkbank/betrieb/
 JSDOM_PATH="$PWD/../../gradecrew-pocock-web-runtime/tools/ui/node_modules/jsdom" python3 -B tools/oskar-werkbank/betrieb/verify.py --artifacts ../../artifacts
 ```
 
-Die Prüfung montiert zweimal unabhängig, vergleicht Archiv und Webseiten und testet die verbundenen Module in einer simulierten Firebase- und DOM-Umgebung. Sie verwendet synthetische Nutzer, Betreiberzuordnungen und Rundenergebnisse. Die Prüfung umfasst verweigerte und abgelaufene Aufträge, Kontowechsel, Abbruch, eine einmal bestätigte Folge mit zwei Reparaturen sowie die Messung und Auswertung eines abgeschlossenen Testentwurfs über die echte Bewertungslogik. Sie trifft keine Aussage über den aktuell angemeldeten Menschen oder reale Kosten.
+Die Prüfung montiert zweimal unabhängig, vergleicht Archiv und Webseiten und testet die verbundenen Module in einer simulierten Firebase- und DOM-Umgebung. Sie verwendet synthetische Nutzer, Betreiberzuordnungen und Rundenergebnisse. Sie prüft den bestehenden Archivzugang, verweigerte und abgelaufene Aufträge, Kontowechsel, Abbruch, eine einmal bestätigte Folge mit zwei Reparaturen sowie das erneute Öffnen eines früheren Entwurfs. Die echte Teamansicht ruft über den Reader und den montierten Cloud-Verteiler die fachliche Prüfung des Messversuchs und der Füllung mit Nachlauf auf. Die Tests treffen keine Aussage über den aktuell angemeldeten Menschen oder reale Kosten.
 
 Bei Bedarf erzeugt der folgende Aufruf ein privates, neues Verzeichnis mit Dienstarchiv, zwei Website-Dateien, ihren komprimierten Fassungen und Prüfsummen. Kein Upload. Private Ausgaben bleiben außerhalb von Git.
 

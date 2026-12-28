@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 LAB = HERE.parent
 TEAM = LAB / "teamdienst"
 SERVICE = "remyMehrfeld30Review"
+MISSION = "OSKAR-0b9f576c-v2"
 ARCHIVE = Path("vidis-betrieb-20261225/remy-betrieb/auto-v3/service-c14a797e") / (SERVICE + ".private.zip")
 TAG = Path("vidis-betrieb-20261225/migration-supabase-ki/ai/receipts/staging/tag-finish.json")
 HOST = Path("GC-EXTENDED-QUESTION-TYPES-01-20261228/hosting8/after.json")
@@ -112,7 +113,8 @@ def baseline(root):
 def service(source, changes, additions):
     require(sha(source) == BASE, "Falsche Dienstbasis")
     require(set(changes) == {ENTRY}, "Genau ein vorhandener Dispatcher darf sich ändern")
-    allowed = {"auftrag-budget.cjs", "auftrag.json", "mission.cjs", "dublette.cjs", "versuch.cjs", "auftrag-dienst.cjs", "probe-service.cjs"}
+    allowed = {"auftrag-budget.cjs", "auftrag.json", "mission.cjs", "dublette.cjs",
+               "versuch.cjs", "auftrag-dienst.cjs", "probe-service.cjs", "nachlauf.cjs"}
     require(set(additions) == {DIR + x for x in allowed}, "Unerwartete Diensterweiterung")
     for name, body in {**changes, **additions}.items():
         require(isinstance(body, bytes) and body and len(body) < 400000, "Fehlende oder zu große Datei")
@@ -159,6 +161,16 @@ def extend_reader(source):
     return revised
 
 
+def mission_binding(additions):
+    command = json.loads(additions[DIR + "auftrag.json"])
+    versions = {k[len(DIR):]:sha(v) for k,v in additions.items() if k.endswith(".cjs")}
+    require(versions == command["version"], "Auftrag und Dienstmodule haben unterschiedliche Fassungen")
+    require(command["auftrag"].encode() == read(LAB / "auftrag-martin.md") and
+            command["brief"] == json.loads(read(LAB / "fundus/brief.json")), "Auftrag oder Fundus weicht ab")
+    payload = [MISSION, command["auftrag"], command["brief"], command["version"]]
+    return sha(json.dumps(payload, ensure_ascii=False, separators=(",",":")).encode())
+
+
 def build(root):
     host, pages, archive = baseline(root)
     patch = runpy.run_path(str(TEAM / "patch.py"))
@@ -167,6 +179,7 @@ def build(root):
     require(BUDGET not in additions, "Doppelte Budgetquelle")
     additions[BUDGET] = read(LAB / "auftrag-budget.cjs")
     candidate = service(archive, changes, additions)
+    binding = mission_binding(additions)
     primary = patch["web"](pages[PAGE])
     addon = runpy.run_path(str(LAB / "probe-web.py"))
     page = addon["complete"](primary)
@@ -186,6 +199,7 @@ def build(root):
         "status":"private_candidate", "release":False, "providerCalls":0, "liveCheck":False,
         "project":"gradecrew-staging-2026", "function":SERVICE, "revision":"00056-pof",
         "serviceBase":BASE, "serviceSha256":sha(candidate), "originalFilesPreserved":722, "outerPreserved":6,
+        "mission":MISSION, "missionBinding":binding,
         "candidateFiles":723 + len(additions), "changes":{n:sha(b) for n,b in {**changes,**additions}.items()},
         "hostingBase":host["name"], "untouchedHostingPaths":927,
         "hostingDelta":{k:{"source":sha(v), "gzip":sha(encoded[k])} for k,v in changed.items()},
@@ -217,4 +231,3 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     print(json.dumps(save(args.artifacts,args.out),indent=2))
-
