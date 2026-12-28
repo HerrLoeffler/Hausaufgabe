@@ -95,14 +95,30 @@ function english(m) {
   if (minute <= 30) return minutes[minute / 5] + ' past ' + hours[hour];
   return minutes[(60 - minute) / 5] + ' to ' + hours[(hour + 1) % 12];
 }
+// Staging 28.12.2026 · first two terms per checked matching variant, in source order.
+// Only the time expressions transfer. No gallery acceptance, sorting card or clock approval.
+// Arrival is the API phrase. The departure and duration are generated locally.
+const arrivals = [
+  'twenty-five past two', 'five to seven',
+  'ten past two', 'twenty to five',
+  'quarter past eight', 'twenty-five past ten',
+  'twenty past three', 'quarter to six',
+  'half past one', 'twenty-five past five',
+  'five to two', 'twenty past six',
+  'ten past seven', 'half past nine',
+  'quarter to three', 'twenty-five past eight',
+  'twenty past eleven', 'five past six',
+  'half past five', 'twenty to ten'
+];
 const uhr = {
   id: 'uhr', title: 'How long is the journey?', subject: 'Englisch', grade: 6,
   action: 'Englische Uhrzeiten an einer Zeigeruhr einstellen und die Fahrzeit bestimmen',
   transfer: 'Mathematik · Zeitabstände über den Stundenwechsel berechnen.',
   make(s) {
-    const start = 6 * 60 + (s * 35) % 330, duration = 65 + 5 * (s % 11);
-    const end = (start + duration) % 720;
-    const startText = english(start), endText = english(end);
+    const endText = arrivals[s], end = dialByText.get(endText);
+    if (end === undefined) throw Error('Zeitangabe fehlt in der geprüften Auswahl');
+    const duration = 65 + 5 * (s % 11), start = (end - duration + 720) % 720;
+    const startText = english(start);
     return {
       prompt: 'The train leaves at ' + startText + ' and arrives at ' + endText +
         '. Stelle die Ankunft auf der Uhr ein. Wie lange dauert die Fahrt? Sie dauert weniger als zwei Stunden. Du darfst alles in Minuten angeben.',
@@ -124,53 +140,68 @@ const dialByText = new Map(Array.from({length: 144}, (_, i) => [english(5 * i), 
 
 // Constrained synonym lists for a written laboratory exercise, not speech assessment.
 const scenes = [
-  ['bank', 'We sat on the bank.', 'The river flowed past our feet.', 'We stayed for ten minutes.', 'Ufer|Flussufer|Böschung|Uferböschung'],
-  ['bank', 'I visited the bank.', 'I needed to put money into my account.', 'My sister joined me.', 'Bank|Geldinstitut|Kreditinstitut|Bankfiliale|Geldhaus'],
-  ['coach', 'Our coach was late.', 'It had fifty seats and a luggage compartment.', 'It was a warm afternoon.', 'Reisebus|Bus|Fernbus|Omnibus'],
-  ['coach', 'We met our coach.', 'She trains our football team.', 'We met on Tuesday.', 'Trainerin|Fußballtrainerin|Coach|Trainer'],
-  ['flat', 'We rented a flat.', 'It has two bedrooms and a kitchen.', 'It was April.', 'Wohnung|Apartment|Appartement|Ferienwohnung'],
-  ['flat', 'The land was flat.', 'There were no hills or slopes.', 'We were in France.', 'flach|eben|platt|waagerecht'],
-  ['light', 'The bag was light.', 'It weighed only a few grams.', 'It was new.', 'leicht|sehr leicht|nicht schwer|federleicht'],
-  ['light', 'The light was gone.', 'We could not see anything in the dark.', 'We were all together.', 'Licht|Beleuchtung|Helligkeit'],
-  ['train', 'We caught the train.', 'We climbed into the last railway carriage.', 'We were in London.', 'Zug|Bahn|Eisenbahn'],
-  ['train', 'We train every day.', 'We practise football skills for a match.', 'We are on holiday.', 'trainieren|üben|wir trainieren|wir üben'],
-  ['book', 'We need to book early.', 'We want to reserve two hotel rooms.', 'We arrive in July.', 'buchen|reservieren|vorbestellen'],
-  ['book', 'I bought a book.', 'I read the first chapter on the bus.', 'It cost ten pounds.', 'Buch|Lesebuch|Band'],
-  ['right', 'Go right.', 'The entrance is opposite the left turn.', 'My cousin was there.', 'rechts|nach rechts|rechts abbiegen'],
-  ['right', 'Your answer was right.', 'You made no mistake.', 'We were in class.', 'richtig|korrekt|zutreffend|fehlerfrei'],
-  ['change', 'I got some change.', 'The cashier gave me two coins back.', 'We left at noon.', 'Wechselgeld|Rückgeld|Kleingeld|Restgeld'],
-  ['change', 'We must change here.', 'We need a different bus to get home.', 'It was Wednesday.', 'umsteigen|wechseln|den Bus wechseln|Bus wechseln'],
-  ['park', 'We can park here.', 'There is a free space for our car.', 'It is Saturday.', 'parken|einparken|das Auto abstellen|abstellen'],
-  ['park', 'I walked through the park.', 'I saw trees, lawns and a playground.', 'It was late.', 'Park|Grünanlage|Parkanlage|Stadtpark'],
-  ['match', 'We watched a match.', 'The final score was two nil.', 'We were in Scotland.', 'Spiel|Partie|Wettkampf|Match|Begegnung'],
-  ['match', 'I used a match.', 'I struck it to light a candle.', 'We were in Wales.', 'Streichholz|Zündholz']
+  ['r31', 'bank', 'We sat on the bank.', 'The river flowed past our feet.', 'We stayed for ten minutes.', 'Ufer|Flussufer|Böschung|Uferböschung'],
+  ['r83', 'bank', 'I visited the bank.', 'I needed to put money into my account.', 'My sister joined me.', 'Bank|Geldinstitut|Kreditinstitut|Bankfiliale|Geldhaus'],
+  ['r24', 'coach', 'Our coach was late.', 'It had fifty seats and a luggage compartment.', 'It was a warm afternoon.', 'Reisebus|Bus|Fernbus|Omnibus'],
+  ['r48', 'coach', 'We met our coach.', 'She trains our football team.', 'We met on Tuesday.', 'Trainerin|Fußballtrainerin|Coach|Trainer'],
+  ['r61', 'flat', 'We rented a flat.', 'It has two bedrooms and a kitchen.', 'It was April.', 'Wohnung|Apartment|Appartement|Ferienwohnung'],
+  ['r52', 'flat', 'The land was flat.', 'There were no hills or slopes.', 'We were in France.', 'flach|eben|platt|waagerecht'],
+  ['r72', 'light', 'The bag was light.', 'It weighed only a few grams.', 'It was new.', 'leicht|sehr leicht|nicht schwer|federleicht'],
+  ['r41', 'light', 'The light was gone.', 'We could not see anything in the dark.', 'We were all together.', 'Licht|Beleuchtung|Helligkeit'],
+  ['r32', 'train', 'We caught the train.', 'We climbed into the last railway carriage.', 'We were in London.', 'Zug|Bahn|Eisenbahn'],
+  ['r63', 'train', 'We train every day.', 'We practise football skills for a match.', 'We are on holiday.', 'trainieren|üben|wir trainieren|wir üben'],
+  ['r18', 'book', 'We need to book early.', 'We want to reserve two hotel rooms.', 'We arrive in July.', 'buchen|reservieren|vorbestellen'],
+  ['r29', 'book', 'I bought a book.', 'I read the first chapter on the bus.', 'It cost ten pounds.', 'Buch|Lesebuch|Band'],
+  ['r30', 'right', 'Go right.', 'Take the turning opposite the one on your left.', 'My cousin was there.', 'rechts|nach rechts|rechts abbiegen'],
+  ['r50', 'right', 'Your answer was right.', 'You made no mistake.', 'We were in class.', 'richtig|korrekt|zutreffend|fehlerfrei'],
+  ['r60', 'change', 'I got some change.', 'The cashier gave me two coins back.', 'We left at noon.', 'Wechselgeld|Rückgeld|Kleingeld|Restgeld'],
+  ['r66', 'change', 'We must change here.', 'We need a different bus to get home.', 'It was Wednesday.', 'umsteigen|wechseln|den Bus wechseln|Bus wechseln'],
+  ['r55', 'park', 'We can park here.', 'There is a free space for our car.', 'It is Saturday.', 'parken|einparken|das Auto abstellen|abstellen'],
+  ['r21', 'park', 'I walked through the park.', 'I saw trees, lawns and a playground.', 'It was late.', 'Park|Grünanlage|Parkanlage|Stadtpark'],
+  ['r25', 'match', 'We watched a match.', 'The final score was two nil.', 'We were in Scotland.', 'Spiel|Partie|Wettkampf|Match|Begegnung'],
+  ['r93', 'match', 'I used a match.', 'I struck it to light a candle.', 'We were in Wales.', 'Streichholz|Zündholz']
 ];
 function normalize(s) {
   return s.trim().normalize('NFC').toLowerCase().replace(/^((der|die|das|ein|eine|einen|einem|den|dem|zu) +)/, '')
     .replace(/[.!?]+$/, '').replace(/\s+/g,' ').replaceAll('ß','ss')
     .replaceAll('ä','ae').replaceAll('ö','oe').replaceAll('ü','ue');
 }
+const bySceneId = new Map(scenes.map(scene => [scene[0], scene]));
+function written(a) {
+  return shape(a, 'text', 'clue') && typeof a.text === 'string' && a.text.length <= 64
+    && (a.clue === null || integer(a.clue, 0, 1));
+}
+function known(scene, text) {
+  return scene[5].split('|').map(normalize).includes(normalize(text));
+}
 const reise = {
   id: 'reise', title: 'Ein Wort auf Reisen', subject: 'Englisch', grade: 7,
   action: 'Eine passende Übersetzung schreiben und mit einem zweiten Satz belegen',
   transfer: 'Deutsch · Mehrdeutige Wörter durch den Kontext unterscheiden. Schriftlich, ohne Sprachaufnahme.',
   make(s) {
-    const [word, target, key, filler, list] = scenes[s];
+    const [sceneId, word, target, key, filler, list] = scenes[s];
     const clue = s % 2, sentences = clue === 0 ? [key, filler] : [filler, key];
     const [first, second] = list.split('|');
     return {
       prompt: '„' + target + '“ Was bedeutet „' + word + '“ hier auf Deutsch? Schreibe ein passendes Wort oder eine kurze Wendung. Wähle den Satz, der die Bedeutung am besten belegt.',
-      data: {word, target, sentences},
+      data: {sceneId, word, target, sentences},
       solution: {text: first, clue}, alternative: {text: second, clue},
       wrong: {text: 'Regenbogen', clue: 1 - clue}, partial: {text: first, clue: 1 - clue}
     };
   },
-  gradeAnswer({target, sentences}, a) {
-    if (!shape(a, 'text', 'clue') || typeof a.text !== 'string' || a.text.length > 64
-      || (a.clue !== null && !integer(a.clue, 0, 1))) return 0;
-    const scene = scenes.find(row => row[1] === target);
-    if (!scene) return 0;
-    return bits(scene[4].split('|').map(normalize).includes(normalize(a.text)), sentences[a.clue] === scene[2]);
+  gradeAnswer({sceneId, sentences}, a) {
+    const scene = bySceneId.get(sceneId);
+    if (!scene || !written(a) || !Array.isArray(sentences)) return 0;
+    return bits(known(scene, a.text), sentences[a.clue] === scene[3]);
+  },
+  reviewReason({sceneId, target, word, sentences}, a) {
+    const scene = bySceneId.get(sceneId);
+    if (!scene || word !== scene[1] || target !== scene[2] || !Array.isArray(sentences)
+      || sentences.length !== 2 || !sentences.includes(scene[3]) || !sentences.includes(scene[4])) {
+      return 'Der Kontext wurde geändert. Bitte Übersetzung und Beleg neu prüfen.';
+    }
+    return written(a) && a.text.trim() && !known(scene, a.text)
+      ? 'Weitere Übersetzung möglich. Bitte die Bedeutung im Satzzusammenhang prüfen.' : '';
   }
 };
 
