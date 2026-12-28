@@ -1,4 +1,4 @@
-import {labels,daily,active,keys,pending,filtered,isoDay,esc,when} from './office-model.mjs'
+import {labels,daily,active,keys,pending,orderAttachment,filtered,isoDay,esc,when} from './office-model.mjs'
 import {icon} from './office-icons.mjs'
 import * as view from './office-view.mjs'
 
@@ -16,6 +16,18 @@ function setDraft(value){
 }
 const id=()=>crypto.randomUUID()
 const formValues=form=>Object.fromEntries(new FormData(form).entries())
+function orderDraft(form){
+ const values=formValues(form),link=form.querySelector('[data-attachment]')
+ if(link&&!link.checked)values.excluded=link.dataset.attachment
+ return values
+}
+function matchReference(form){
+ const slot=form.querySelector('.attach-slot')
+ if(!slot)return
+ const row=orderAttachment(form.elements.text.value,data.cases)
+ const prior=slot.querySelector('[data-attachment]')
+ if(row?.id!==prior?.dataset.attachment)slot.innerHTML=view.attachment(row)
+}
 const localForm=()=>$('#inhalt #order-form')
 function toast(message,error=false){
  const t=$('#toast')
@@ -83,7 +95,7 @@ function render(force=false){
   if($('#list-body'))$('#list-body').innerHTML=view.listBody(data,day,stage.route,stage.tab,stage.filter)
   return
  }
- const draft=localForm()?formValues(localForm()):readDraft()
+ const draft=localForm()?orderDraft(localForm()):readDraft()
  const oldScroll=window.scrollY
  main.innerHTML=view.page(data,day,stage.route,stage.tab,stage.filter,draft)
  painted=current
@@ -214,9 +226,25 @@ async function submit(form){
    const saved=readDraft()
    const spec=quick?{id:saved.requestId||id()}:formMeta
    const payload={id:spec.id,caseId:spec.caseId,parentId:spec.parentId,recordId:spec.recordId,...fields}
-   if(quick)setDraft({...fields,requestId:spec.id})
+   const link=form.querySelector('[data-attachment]:checked')
+   if(link&&!spec.caseId&&!spec.recordId&&!spec.parentId){
+    const row=orderAttachment(fields.text,data.cases)
+    if(!row||row.id!==link.dataset.attachment){matchReference(form);throw Error('Der Vorgang hat sich geändert. Bitte die Zuordnung prüfen.')}
+    if(row.id==='today')payload.includeToday=true
+    else payload.caseId=row.id
+   }
+   if(quick)setDraft({...orderDraft(form),requestId:spec.id})
    const result=await act('order',payload)
-   if(quick){form.reset();setDraft(null)}
+   if(quick){
+    const current=localForm()
+    if(current&&current.elements.text.value===fields.text){
+     for(const name of ['text','domain','expected','due'])current.elements[name].value=''
+     matchReference(current)
+     current.querySelector('.extras').hidden=true
+     current.querySelector('[data-action="extras"]').setAttribute('aria-expanded','false')
+    }
+    if(!readDraft().text||readDraft().requestId===spec.id)setDraft(null)
+   }
    await finish(result.id)
   }else if(mode==='record'){
    fields.pinned=!!fields.pinned
@@ -285,6 +313,7 @@ async function command(action,src={},trigger){
    'Schreibe einen kurzen, verständlichen Entwurf für … . Markiere Angaben, die ich noch bestätigen muss.'
   ]
   if(!field.value||rows.includes(field.value))field.value=rows[Number(src.index)]
+  field.dispatchEvent(new Event('input',{bubbles:true}))
   field.focus()
   const at=field.value.indexOf('…')
   if(at!==-1)field.setSelectionRange(at,at+1)
@@ -351,8 +380,9 @@ document.addEventListener('input',ev=>{
  const el=ev.target
  if(el.id==='find-input')return find()
  if(el.id==='list-query')return handleFilter()
+ if(el.name==='text'&&el.form?.dataset.form==='order')matchReference(el.form)
  if(el.form&&el.form===localForm()){
-  const draft=formValues(el.form);setDraft(draft.text||draft.expected||draft.due?draft:null)
+  const draft=orderDraft(el.form);setDraft(draft.text||draft.expected||draft.due?draft:null)
  }else if(formMeta?.type==='order'&&el.form?.dataset.form==='order')formMeta.id=id()
 })
 document.addEventListener('change',ev=>{

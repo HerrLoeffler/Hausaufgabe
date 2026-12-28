@@ -154,3 +154,47 @@ class OfficeTests(unittest.TestCase):
   self.assertIn('Papier besorgen',new.decode())
   self.assertFalse(json.loads(board).get('same'))
   self.assertTrue(json.loads(self.o.packet(json.loads(new)['version']))['same'])
+
+ def test_concrete_personal_check_preserves_source_but_avoids_generic_label(self):
+  raw='P1 bleibt: Ergebnisse nachprüfen. Martin prüft den Aufbau am Gerät; Ergebnisse fehlen.'
+  self.app.store.set_source('github',dict(lastSuccess=now(),data=dict(prs=[],commit='b'*40,files={'TODO.md':'## GC-APP-01 · Anmeldung\n- [ ] '+raw})))
+  self.o.refresh()
+  item=self.o.view()['backlog'][0]
+  self.assertEqual(item['title'],'Martin prüft den Aufbau am Gerät')
+  self.assertEqual(item['next'],item['title'])
+  self.assertEqual(self.o.detail(item['id'])['case']['links']['notes'][0]['body'],raw)
+  report=self.o.submit(dict(id=uid(),kind='briefing',text='Tag'))['report']
+  self.assertIn('Martin prüft den Aufbau am Gerät',report)
+  self.assertIn('noch zu bestätigen',report)
+  self.assertNotIn('Aufbau am Gerät',report.split('## Für Martin')[1].split('## ')[0])
+
+ def test_explicit_daily_context_is_bounded_and_excludes_other_notes_and_contacts(self):
+  for kind in ['note','contact','cost']:
+   self.o.record(dict(id=uid(),kind=kind,title='Ausgeschlossen',text='Privatinhalt',domain='web',revision=0,**({'amount':'9.90'} if kind=='cost' else {})))
+  self.o.record(dict(id=uid(),kind='task',title='Bewerbung klären',domain='strategy',revision=0))
+  plain=self.o.submit(dict(id=uid(),text='Prüfe die Darstellung',domain='web'))
+  self.assertNotIn('today',self.o.work_context(plain))
+  ctx=self.o.submit(dict(id=uid(),text='Was muss ich heute tun?',domain='web',includeToday=True))
+  bundle=self.o.work_context(ctx)['today']
+  self.assertIn('Bewerbung klären',str(bundle))
+  self.assertIn('#480',str(bundle))
+  self.assertNotIn('Privatinhalt',str(bundle))
+  self.assertNotIn('Ausgeschlossen',str(bundle))
+  self.assertLess(len(json.dumps(bundle,ensure_ascii=False)),9000)
+  with self.assertRaises(ValueError):self.o.submit(dict(id=uid(),text='Tag?',includeToday='ja'))
+  with self.assertRaises(ValueError):self.o.submit(dict(id=uid(),text='Tag?',caseId=self.find('GC-I18N-02')['id'],includeToday=True))
+
+ def test_briefing_lists_due_followups_and_excludes_finished_cases(self):
+  self.o.plan(dict(id=self.find('GC-I18N-02')['id'],revision=0,state='done'))
+  self.o.submit(dict(id=uid(),text='Ergebnis wieder ansehen',due='2020-05-04'))
+  day=self.o.submit(dict(id=uid(),kind='briefing',text='Tag'))['report']
+  self.assertIn('Wiedervorlage',day)
+  self.assertNotIn('40 Sprachen',day)
+  self.assertIn('#481',day)
+  self.assertIn('Entwurf',day)
+
+ def test_historical_confirmation_is_no_assignment_but_a_pending_check_is(self):
+  raw='## GC-APP-01 · Anmeldung\n- [ ] Martin bestätigt „Version da“. Installation gemeldet.\n- [ ] Martin beschreibt die Aufgabe und prüft das Lernziel; danach Touch prüfen.\n- [ ] Martin bestätigt „fertig“; Martin prüft einen anderen Weg.'
+  self.app.store.set_source('github',dict(lastSuccess=now(),data=dict(prs=[],commit='b'*40,files={'TODO.md':raw})))
+  self.o.refresh()
+  self.assertEqual(sorted(x['title'] for x in self.o.view()['backlog'] if x['personal']),['Martin beschreibt die Aufgabe und prüft das Lernziel','Martin prüft einen anderen Weg'])

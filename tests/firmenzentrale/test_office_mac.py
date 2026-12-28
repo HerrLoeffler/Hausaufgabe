@@ -25,4 +25,4 @@ class MacOfficeTests(unittest.TestCase):
  def test_version_bumped_while_identifier_unchanged(self):
   src=(ROOT/'tools/build_firmenzentrale_mac.py').read_text()
   self.assertIn("'CFBundleIdentifier':'de.gradecrew.central'",src)
-  self.assertIn("'CFBundleShortVersionString':'1.0.0'",src)
+  self.assertIn("'CFBundleShortVersionString':'1.0.1'",src)

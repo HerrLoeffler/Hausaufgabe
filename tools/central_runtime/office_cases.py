@@ -191,10 +191,17 @@ def open_checklist(data):
         seen.add(fingerprint)
         ref = 'TODO-'+fingerprint[:16]
         title = pretty(re.split(r'(?<=\.)\s+|:\s+',description,maxsplit=1)[0])
-        personal = bool(re.search(r'\bMartin (?:prüft|testet|soll|entscheidet|bestätigt|kontrolliert|klärt|nimmt|bewertet|wählt)\b|(?:Abnahme|Prüfung) durch Martin\b',description,re.I))
+        # A quoted acknowledgement is historical evidence, not today's assignment.
+        mention = re.search(r'\bMartin (?:prüft|testet|soll|entscheidet|bestätigt(?!\s*[„“"»])|kontrolliert|klärt|nimmt|bewertet|wählt|beschreibt(?=[^.;!?]{0,100}\bund prüft\b))\b|(?:Abnahme|Prüfung) durch Martin\b',description,re.I)
+        personal = bool(mention)
+        if mention:
+            clause = re.split(r'[;!?]|\.(?:\s|$)',description[mention.start():],maxsplit=1)[0].strip()
+            if len(clause)>14:
+                title = clause
+        subject = short(pretty(heading),130)
         note = dict(title=heading,body=description,at=stamp(observed),url=WEB+'/blob/'+str(data.get('commit','main'))+'/TODO.md#L'+str(n))
         yield dict(id=identifier(ref),ref=ref,title=short(title,160),domain=domain_for(heading+' '+description[:200]),
-                   at=stamp(observed),summary=short(description,320),next=short(description,600),state='review',
+                   at=stamp(observed),summary=short(description,320),next=short(title if personal else description,600),state='review',subject=subject,
                    due='',responsible='Martin' if personal else '',pinned=False,questions=[],numbers=[],draft=False,
                    issue=False,fingerprint=fingerprint,unlisted=False,issueCount=0,workIds=[],incident=None,
                    personal=personal,sourceKind='todo',links=dict(pulls=[],issues=[],work=[],registry=[],notes=[note]))

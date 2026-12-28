@@ -102,3 +102,13 @@ class OrderTests(unittest.TestCase):
   ctx=self.o.work_context(job)
   self.assertIn('interne Planung',str(ctx))
   self.assertNotIn('NUR WEB',str(ctx))
+
+ def test_explicit_daily_question_preserves_dispatch_snapshot_and_excludes_itself(self):
+  self.o.record(dict(id=uid(),kind='task',title='Aufbau intern prüfen',domain='web',revision=0))
+  job=self.o.submit(dict(id=uid(),text='Was muss ich heute tun?',includeToday=True,due='2026-01-01'))
+  self.app.ready=True;self.app.intake.tick()
+  order=self.o.detail(job['id'])['order']
+  request=self.app.store.get(order['workerRequestId'])
+  self.assertIn('Aufbau intern prüfen',str(request['context']['office']['today']))
+  self.assertNotIn('Was muss ich heute tun?',str(request['context']['office']['today']))
+  self.assertEqual(len(self.app.store.list()),1)

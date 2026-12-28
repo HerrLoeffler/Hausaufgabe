@@ -40,3 +40,37 @@ test('Scheduled review of a finished order and dormant questions are separate',(
  assert.ok(d.personal.some(x=>x.id==='m'))
  assert.deepEqual(d.oldQuestions.map(x=>x.id),['p','x'])
 })
+
+import {orderAttachment} from '../../docs/prototypes/firmenzentrale/office-model.mjs'
+import {composer} from '../../docs/prototypes/firmenzentrale/office-view.mjs'
+const topics=[{id:'one',ref:'GC-CHECK-01',numbers:[480,472],title:'Erlaubnis <prüfen>',state:'waiting'},
+ {id:'two',ref:'GC-CHECK-02',numbers:[481],title:'Betrieb',state:'open'},
+ {id:'three',ref:'GC-OLD-01',numbers:[190],unlisted:true,state:'archive'}]
+test('An explicit unique reference proposes a visible, removable link to the project',()=>{
+ for(const t of ['Prüfe #480.', 'Prüfe #480 und #472','PR 480 klären','Status zu GC-CHECK-01?','gc-check-01']){
+  assert.equal(orderAttachment(t,topics)?.id,'one',t)
+ }
+ for(const t of ['480 Stück', 'Prüfe #480 und #481','Unklar #480 und #490','Prüfe #190', 'Code #480a','GC-CHECK-010','GC-CHECK-01-BETA',''])assert.equal(orderAttachment(t,topics),null,t)
+ assert.equal(orderAttachment('#480',[...topics,{...topics[0],id:'dup'}]),null)
+ const html=composer({cases:topics,connected:true},{},true,{text:'Prüfe #480'})
+ assert.ok(html.includes('Erlaubnis &lt;prüfen&gt;'))
+ assert.ok(!html.includes('Erlaubnis <prüfen>'))
+ assert.ok(html.includes('data-attachment="one"'))
+ assert.ok(!composer({cases:topics},{title:'Zugeordnet'},false,{text:'Prüfe #480'}).includes('data-attachment="one"'))
+})
+test('A request for the day can include a bounded summary, other orders stay scoped',()=>{
+ for(const t of ['Was muss ich heute tun?', 'Meine Aufgaben für heute', 'Gib mir einen Tagesplan', 'Was steht heute an?'])assert.equal(orderAttachment(t,topics)?.id,'today')
+ assert.equal(orderAttachment('Schreibe mir einen Elternbrief.',topics),null)
+ assert.equal(orderAttachment('Was muss ich heute für #480 tun?',topics)?.id,'one')
+})
+
+test('Review near local midnight closes the reminder for that local date',()=>{
+ const at=new Date(2026,11,28,0,1)
+ const d=daily({orders:[{id:'early',state:'answered',due:'2026-12-28',reviewedAt:at.toISOString()}],records:[],cases:[]},now)
+ assert.equal(d.personal.length,0)
+})
+test('Disabling a matched reference persists while the draft is visible',()=>{
+ const html=composer({cases:topics,connected:true},{},true,{text:'#480 prüfen',excluded:'one'})
+ assert.ok(html.includes('data-attachment="one"'))
+ assert.ok(!html.includes('data-attachment="one" checked'))
+})

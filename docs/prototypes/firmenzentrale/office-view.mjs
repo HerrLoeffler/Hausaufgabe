@@ -1,4 +1,4 @@
-import {areaNames,keys,states,orderText,esc as e,when,full,clock,labels,daily,active,pending,started,isoDay,recent,link,filtered,renderReport} from './office-model.mjs'
+import {areaNames,keys,states,orderText,esc as e,when,full,clock,labels,daily,orderAttachment,active,pending,started,isoDay,recent,link,filtered,renderReport} from './office-model.mjs'
 import {icon as i} from './office-icons.mjs'
 export const join = rows=>rows.filter(Boolean).join('')
 export const attr=(name,value)=>value==null?'':` data-${name}="${e(value)}"`
@@ -47,7 +47,7 @@ export function item(x,mode='list'){
  const domain=x.domain||x.domainId
  const display=x.type==='order'?'talk':note?kindIcon(x):order?'auftraege':domain||'vorgaenge'
  const tiny=mode==='tiny',personal=mode==='personal',change=mode==='change'
- const sub=personal?x.reason:order?(x.question?.text||x.error||x.progress||x.resultPreview):note?x.text:x.summary
+ const sub=personal?(x.reason||x.subject):order?(x.question?.text||x.error||x.progress||x.resultPreview):note?x.text:x.summary
  const caption=order?[x.specialistLabel||areaNames[domain],when(x.at)]:note?[note,areaNames[domain],x.responsible,when(x.at)]:[areaNames[domain],sourceNumber(x)||x.responsible,when(x.at)]
  const badges=order?orderTag(x):note&&['decision','note','cost','contact'].includes(x.kind)&&x.state==='open'?'':x.unlisted?tag('Nicht mehr gelistet'):change&&x.state!=='waiting'?x.draft?tag('Entwurf'):'':stateTag(x)
  return `<button type="button" class="item ${mode}" data-action="detail"${idAttr(x)}>
@@ -57,6 +57,10 @@ export function item(x,mode='list'){
  ${!change?meta(caption):''}</span>
  <span class="row-end">${badges}${dueTag(x)}${!tiny?i('right',15):''}</span></button>`
 }
+export function attachment(row,excluded=''){
+ if(!row)return ''
+ return `<label class="tick bound"><input type="checkbox" data-attachment="${e(row.id)}"${excluded===row.id?'':' checked'}><span>${row.id==='today'?'Einbeziehen':'Mit Vorgang verknüpfen'} · <strong>${e(row.title)}</strong></span></label>`
+}
 export function composer(data,context={},quick=false,draft={}){
  const area=draft.domain??context.domain??''
  const linked=context.title?`<div class="bound">${i('vorgaenge',15)}${e(context.title)}</div>`:''
@@ -64,6 +68,7 @@ export function composer(data,context={},quick=false,draft={}){
  ${linked}
  <label for="${quick?'order-text':'modal-text'}" class="${quick?'sr':''}">Dein Auftrag</label>
  <textarea rows="${quick?2:5}" required id="${quick?'order-text':'modal-text'}" name="text" maxlength="8000" placeholder="${quick?'Was soll ich für dich erledigen?':'Was brauchst du?'}">${e(draft.text||'')}</textarea>
+ ${!linked?`<div class="attach-slot" aria-live="polite">${attachment(orderAttachment(draft.text,data.cases),draft.excluded)}</div>`:''}
  <div class="order-tools">
  <label class="picker">${i('bereiche',16)}<select name="domain" aria-label="Zuständiger Bereich">${options({'':'Automatisch zuordnen',...areaNames},area)}</select></label>
  ${button('extras','Details','plus','plain',' aria-expanded="'+Boolean(draft.expected||draft.due)+'" aria-controls="'+(quick?'extras':'modal-extras')+'"')}
@@ -85,7 +90,7 @@ function todayPage(data,d,draft){
  const tips=(data.backlog||[]).filter(x=>x.personal).length
  const summary=needs?needs===1?'Eine Sache braucht deine Aufmerksamkeit.':needs+' Dinge brauchen deine Aufmerksamkeit.':''
  const highlights=d.changed.length?d.changed.slice(0,5):data.cases.filter(x=>active(x)&&!x.unlisted).slice(0,4)
- const actions=d.personal.length?rows(d.personal.slice(0,4),'personal'):`<div class="clear"><span>${i('check',16)}</span><div><strong>Alles im Blick</strong><p>Keine fälligen Aufgaben oder Rückfragen.</p></div></div>`
+ const actions=d.personal.length?rows(d.personal.slice(0,4),'personal'):`<div class="clear"><span>${i('check',16)}</span><div><strong>Heute nichts fällig</strong><p>Keine offenen Rückfragen mit aktuellem Stand.</p></div></div>`
  const recentOrders=[...d.remaining,...d.results,...data.orders.filter(x=>x.state==='answered'&&!d.results.includes(x)&&recent(x.at))].slice(0,3)
  const heading=`<div class="day-head"><div><div class="kicker">${e(date)}</div><h1>Heute</h1>${summary?`<p class="hint">${e(summary)}</p>`:''}</div>
  ${button('briefing','Tagesbericht','report','outline')}</div>`
@@ -95,7 +100,7 @@ function todayPage(data,d,draft){
  ${card(d.changed.length?'Neue Änderungen':'Zuletzt geändert',rows(highlights,'change','Sobald Quellen vorliegen, stehen die Änderungen hier.'),go('vorgaenge','Alle Vorgänge'),'changes')}
  </div><div class="column narrow">
  ${!needs?card('Für dich',actions+button('new-task','Aufgabe hinzufügen','plus','plain add'),go('aufgaben','Aufgaben'),'focus-box'):''}
- ${tips?`<a href="#/aufgaben/hinweise" class="earlier">${i('time',19)}<span><strong>${tips} ältere Prüfhinweise</strong><small>Aus der Projektliste · Aktualität prüfen</small></span>${i('right',14)}</a>`:''}
+ ${tips?`<a href="#/aufgaben/hinweise" class="earlier">${i('time',19)}<span><strong>${tips} ${tips===1?'Prüfhinweis':'Prüfhinweise'} für dich</strong><small>Ältere Projektliste · Gültigkeit prüfen</small></span>${i('right',14)}</a>`:''}
  ${card('Aufträge',recentOrders.length?rows(recentOrders,'tiny'):`<p class="muted hint">Kein laufender Auftrag. Ältere Ergebnisse bleiben im Verlauf.</p>`,go('auftraege','Verlauf'),'side')}
  ${d.waiting.length?card('Warten auf Antwort',rows(d.waiting.slice(0,3),'tiny'),go('vorgaenge/waiting','Alle'),'side'):''}
  ${card('Aus den Projektchats',join(data.chats.filter(x=>!x.archived&&x.at&&recent(x.at)).slice(0,3).map(chatRow))||empty('Keine aktuelle Chatmeldung.'),go('gedaechtnis/chats','Alle'),'side')}
@@ -274,7 +279,7 @@ function caseDetail(data,x,hist){
  return `<div class="stack">
  <div class="buttons">${stateTag(x)}${x.draft?tag('Entwurf'):''}${dueTag(x)}${x.pinned?tag('Angeheftet','blue'):''}</div>
  ${x.unlisted?'<p class="problem">Dieser Vorgang steht nicht mehr auf der offenen Liste. Der letzte Stand bleibt erhalten.</p>':''}
- <div><h3>${x.sourceKind==='todo'?'Projektliste · Registerstand':'Stand vom'} ${e(full(x.at))}</h3><p class="lead">${e(x.summary)}</p>${meta([sourceNumber(x),x.ref.startsWith('WORK-')?'':x.ref,x.responsible&&'Zuständig · '+x.responsible])}</div>
+ <div><h3>${x.sourceKind==='todo'?'Projektliste · Registerstand':'Stand vom'} ${e(full(x.at))}</h3><p class="lead">${e(x.summary)}</p>${meta([sourceNumber(x),x.sourceKind==='todo'?x.subject:x.ref.startsWith('WORK-')?'':x.ref,x.responsible&&'Zuständig · '+x.responsible])}</div>
  <div class="callout"><h3>${x.revision?'Dein nächster Schritt':'Möglicher nächster Schritt'}</h3><p>${e(x.next||'Noch kein Schritt eingetragen.')}</p>
  ${button('plan','Plan bearbeiten','design','plain')}</div>
  ${join(x.questions.map((q,n)=>`<form class="callout warm" data-form="case-answer" data-index="${n}">
@@ -297,6 +302,7 @@ function orderDetail(data,x,proof,hist){
  const content=x.report||x.result||''
  return `<div class="stack"><div class="buttons">${orderTag(x)}${dueTag(x)}${meta([x.specialistLabel||areaNames[x.domainId],full(x.createdAt)])}</div>
  ${linked?item(linked,'tiny'):''}
+ ${x.includeToday?'<p class="muted hint">Der Tagesstand zum Auftragsstart wurde einbezogen.</p>':''}
  ${x.kind!=='briefing'?`<div><h3>Auftrag</h3><p class="preserve">${e(x.text)}</p>${x.expected?`<h4>Gewünschtes Ergebnis</h4><p>${e(x.expected)}</p>`:''}</div>`:''}
  ${join((x.clarifications||[]).map(r=>`<div class="proof"><strong>${e(r.question)}</strong><p>${e(r.answer)}</p></div>`))}
  ${x.state==='waiting_user'&&q?`<form data-form="answer" class="callout warm">${multiline('answer',q.text,'',4,true,4000)}<button class="btn primary" type="submit">Antwort senden</button></form>`:''}

@@ -97,7 +97,7 @@ final class CentralApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNav
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
     @objc func about() {
         let alert = NSAlert(); alert.messageText = "GradeCrew Zentrale"
-        alert.informativeText = "Deine Firmenzentrale auf diesem Mac.\n\n⌘1 öffnet Heute. Mit ⌘N erteilst du einen Auftrag, mit ⌘K durchsuchst du das Firmengedächtnis. Die Zentrale übernimmt Planung, Analysen, Texte und Berichte. Rückfragen und Ergebnisse findest du im selben Vorgang.\n\nDer lokale Dienst hält den Bestand auch bei geschlossenem Fenster aktuell. Er startet keine neuen Aufträge aus eingelesenen Quellen. Der Versand an Dritte und Produktfreigaben sind nicht enthalten.\n\nVersion 1.0 · Lokaler Datenbestand"
+        alert.informativeText = "Deine Firmenzentrale auf diesem Mac.\n\n⌘1 öffnet Heute. Mit ⌘N erteilst du einen Auftrag, mit ⌘K durchsuchst du das Firmengedächtnis. Die Zentrale übernimmt Planung, Analysen, Texte und Berichte. Rückfragen und Ergebnisse findest du im selben Vorgang.\n\nDer lokale Dienst hält den Bestand auch bei geschlossenem Fenster aktuell. Er startet keine neuen Aufträge aus eingelesenen Quellen. Der Versand an Dritte und Produktfreigaben sind nicht enthalten.\n\nVersion 1.0.1 · Lokaler Datenbestand"
         alert.runModal()
     }
     func message(_ text: String, retryable: Bool) {

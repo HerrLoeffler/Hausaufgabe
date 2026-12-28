@@ -27,7 +27,7 @@ export function daily(data,now=new Date()){
  for(const x of data.orders)if(pending(x)&&(!x.dismissed)){
   personal.push({...x,rank:x.state==='waiting_user'?0:1,reason:x.question?.text||x.error||'Auftrag prüfen',type:'order'})
  }
- for(const x of data.orders)if(x.due&&x.due<=today&&!pending(x)&&x.state!=='cancelled'&&(!x.reviewedAt||x.reviewedAt.slice(0,10)<x.due))personal.push({...x,rank:2,reason:'Wiedervorlage zum Auftrag',type:'order'})
+ for(const x of data.orders)if(x.due&&x.due<=today&&!pending(x)&&x.state!=='cancelled'&&(!x.reviewedAt||isoDay(dateOf(x.reviewedAt))<x.due))personal.push({...x,rank:2,reason:'Wiedervorlage zum Auftrag',type:'order'})
  for(const x of [...data.cases,...data.records]){
   if((x.questions||[]).some(q=>!recent(q.at,14,now)))oldQuestions.push(x)
   if(!active(x))continue
@@ -71,4 +71,22 @@ export function renderReport(input){
   if(/^[-*] /.test(s))return `<div class="point">${safe(s.slice(2))}</div>`
   return s?`<div>${safe(s)}</div>`:'<div class="break"></div>'
  }).join('')
+}
+
+// Suggest only a unique explicit reference. No intent model or external lookup.
+export function orderAttachment(text,cases=[]){
+ const raw=String(text||'')
+ const keys=raw.match(/(?:#\d+|\bPR\s+\d+|\bGC-[A-Z0-9]+(?:-[A-Z0-9]+)+)\b/gi)||[]
+ if(keys.length){
+  let match=null
+  for(const key of new Set(keys.map(k=>k.toUpperCase()))){
+   const rows=cases.filter(x=>!x.unlisted&&active(x)&&(key.startsWith('GC-')?x.ref===key:x.numbers?.includes(Number(key.match(/\d+/)[0]))))
+   if(rows.length!==1||match&&rows[0].id!==match.id)return null
+   match=rows[0]
+  }
+  return match
+ }
+ if(/(?:\bwas (?:muss|soll|habe) ich (?:heute|noch|zu tun)|\bmeine (?:offenen |heutigen )?aufgaben\b|\b(?:tagesplan|tagesbericht|tagesüberblick|tagesprioritäten)\b|\bwas steht (?:heute|noch) an\b)/i.test(raw))
+  return {id:'today',title:'Tagesstand mit Aufgaben, Rückfragen und aktuellen Vorgängen'}
+ return null
 }
