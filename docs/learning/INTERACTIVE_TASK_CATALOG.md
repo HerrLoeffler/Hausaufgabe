@@ -72,3 +72,12 @@ Die freigegebene Startseite ist als öffentliches, lokal bewertetes Showcase auf
 | VIS04 · Uhr und Zeitspanne | Englische Zeitangabe auf eine gekoppelte Uhr übertragen und Reisezeit angeben. | Eine Zeitfolge darf bei Reparatur nicht in eine Zuordnung wechseln. Bei uneindeutigem Tageswechsel keine automatische Sortierung. Übergang über zwölf mit Touch testen. |
 | VIS10 · Wort und Beleg, Pluralprobe | Wortbedeutung mit Kontext belegen oder finite Form markieren und Satz in den Plural setzen. | Seltene Übersetzungen benötigen Sichtung. Alternative Pluralformen berücksichtigen. Neue Sätze außerhalb des Prüfwörterbuchs fachlich prüfen. |
 | VIS03 und EXP05 · Zustandsänderungen | Temperaturverlauf, Kartentausch, zwei Gegenbeispiele und doppelte Schaltvorgänge. Zwischenergebnis oder Begründung und Endzustand getrennt prüfen. | Echte Wiederaufnahme und Teilpunkte nach Abgabe mit Wilma prüfen. |
+
+### Neue Gegenproben im privaten Aufgabenlabor am 28.12.2026
+
+Die frühere Zehnerreihe ist nach Martins Rückmeldung kein Nachweis für neue Mechaniken. Jede Änderung muss am besten vorhandenen Verfahren gemessen werden. Eine veränderte Geschichte oder Grafik genügt dafür nicht. Die folgenden Proben sind lokal geprüft und noch nicht für die Schülerlaufzeit freigegeben.
+
+| Denkhandlung | Beobachtbarer Unterschied | Offene Freigabeprüfung |
+|---|---|---|
+| Zwei konkurrierende Erklärungen experimentell trennen | Nur eine Stellgröße ändern. Bei gleicher Folgeantwort erhält die geeignete Messung mit begründetem Ausschluss 3/3, eine ungeeignete Messung nur 1/3 für die Prognose. | Unbekannte Fälle, Fachlogik, Verständlichkeit der Stellgrößen und Erstversuch mit unveränderbarem Beleg prüfen. |
+| Abschalten mit Nachlauf | Messung nach eigener Prognose einblenden. Stopp, tatsächlichen Endstand und neuen Stopp bei geändertem Nachlauf getrennt bewerten. Eine korrekte Prognose zählt auch nach einem falschen Stopp. Kein Zeitdruck. | Gleiche Leistung auf Touch und Tastatur, Einheiten, alternative Denkwege, Änderung über Emmi und echte Neubewertung mit Wilma prüfen. |

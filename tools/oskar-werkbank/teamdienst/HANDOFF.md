@@ -20,4 +20,3 @@ Bei Fehlern liegen Ursache, frühere Bearbeitung und gegebenenfalls fehlerhafte 
 - Weiterarbeit erfolgt im geöffneten Tab unter einer Bestätigung. Pausieren, unbestätigte Kosten, fehlende Projektbindung, unzureichende Deckung oder fehlende weitere Arbeitsziele stoppen die Kette. Bei einer offenen Buchung zuerst den vorhandenen Beleg abgleichen.
 - Zwei Werkzeugketten sind ausführbar. Ein Entwurf für einen fehlenden Adapter bleibt bis zur Umsetzung und Prüfung offen. Der Dienst übernimmt aus API-Antworten nur typisierte Daten und führt keinen gelieferten Programmtext aus.
 - Eine bestandene technische Probe ist keine fachliche Abnahme, kein Schülertest, keine Remy-Freigabe und kein Nachweis einer Benotung durch Wilma. Oberflächen-, Geräte- und Freigabeprüfungen müssen den tatsächlich bereitgestellten Stand bezeichnen. Die Neuheitsprüfung erkennt bekannte Grundformen und sprachliche Überschneidungen, aber keine beliebigen semantischen Dubletten.
-

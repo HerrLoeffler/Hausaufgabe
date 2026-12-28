@@ -1988,11 +1988,11 @@
       "branch": "feature/oskar-werkbank-20261228",
       "stage": "branch_only",
       "pull_request": 484,
-      "observed_head": "7d69745abf7ae056370a0e06a93bebc5472cfc98",
+      "observed_head": "712668b39f5d0d724e897bce81658f63bcdf7f6f",
       "handoff": "workstreams/GC-EXTENDED-QUESTION-TYPES-01-labor-20261228.md",
-      "scope": "Private Werkbank für OSKAR-0b9f576c. Zehn Modelle lokal. Nur drei vorbereitende API-Reihen im bestehenden Studio auf Staging. Keine Bereitstellung der Werkbank.",
-      "local_validation": "66 Tests mit 200 Varianten, regelbasierte Zweitlösungen, simuliertes DOM und private Dienstmontage mit synthetischen Konten.",
-      "next_action": "Aktive Werkstatt und Dienstrevision abgleichen, privaten Staging-Test mit Emmi, Geräten und Wilma durchführen und Fachurteile belegen."
+      "scope": "OSKAR-0b9f576c. Zehnerreihe als Neuheitsbeleg abgelehnt. V2 privat vorbereitet. 0,083788 USD aus drei Inhaltsreihen auf Staging. Kein neuer API-Teamstart oder Rollout.",
+      "local_validation": "118 lokale Tests ohne Auslassungen und elf simulierte Bedienwege. Zwei Werkzeuge mit Änderung, Neubewertung und Rücknahme auf Basis 00056-pof. Sieben weitere Werkzeugaufträge offen.",
+      "next_action": "Betreiberverbindung, aktive Dienst- und Hostingversion, Auftragsbindung und einmalige 30-EUR-Deckung abgleichen. Enges Staging-Paket prüfen. Echten Teamablauf, Geräte, Remy, Emmi und Abgabe mit Wilma belegen."
     },
     {
       "id": "launch-controls-20261010",
