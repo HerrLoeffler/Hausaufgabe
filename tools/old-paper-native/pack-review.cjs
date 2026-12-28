@@ -25,7 +25,7 @@ const source=[
   detector.replace("import(VENDOR + 'pdf.mjs')","import(offlinePDF)").replace("VENDOR + 'pdf.worker.min.mjs'","offlineWorker"),
   here('pdf-elements.mjs').replace("import(vendor+'pdf.mjs')","import(offlinePDF)").replace("vendor+'pdf.worker.min.mjs'","offlineWorker"),
   here('answer-fields.mjs').split('\n').find(line=>line.startsWith('export const paperFieldLimit =')),
-  ...['layout-repair','review-model','review-ui'].map(f=>here(f+'.mjs').replace(/^import .*$/gm,'')),
+  ...['photo-page','layout-repair','review-model','review-ui'].map(f=>here(f+'.mjs').replace(/^import .*$/gm,'')),
   here('review-offline.js')
 ].join('\n').replace(/^export /gm,'');
 if(/<\/script/i.test(source))throw Error('Unescaped script marker');

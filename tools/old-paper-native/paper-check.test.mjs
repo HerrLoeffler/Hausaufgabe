@@ -310,3 +310,8 @@ test('private review criteria only survive on the same unedited item and never e
   assert.equal(await bindReviewedPaperCriteria(qs),false);
   assert.equal(preserveReviewedPaperCriteria({...clean},q).reviewCriteria,undefined);
 });
+
+test('do not place an obvious solution file in the student sheet slot even when uploaded alone',async()=>{
+  for(const name of ['Lösungen.pdf','Test_Loesungsblatt.pdf','Musterlösung.jpg','Exam-answers.png'])
+    await assert.rejects(inspectFiles({paper:file(name,'dummy')}),/Lösungsblatt/);
+});

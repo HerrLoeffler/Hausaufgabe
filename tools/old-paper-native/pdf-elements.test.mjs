@@ -125,3 +125,11 @@ test('cancellation interrupts a pending operator request and discards results',a
   await assert.rejects(t.run(),{name:'AbortError'});
   assert.deepEqual(t.events,['open','cleanup','destroy']);
 });
+test('a filled, editable text widget is not flattened into a student worksheet',async()=>{
+  const {hasEnteredText}=await import('./pdf-elements.mjs');
+  const field={subtype:'Widget',fieldType:'Tx'};
+  assert(!hasEnteredText([{...field,fieldValue:'  '},{...field,readOnly:true,fieldValue:'Example'},
+    {...field,fieldType:'Btn',fieldValue:'Off'}]));
+  assert(hasEnteredText([{...field,fieldValue:'Private entry'}]));
+  assert(hasEnteredText([{...field,fieldValue:'0'}]));
+});

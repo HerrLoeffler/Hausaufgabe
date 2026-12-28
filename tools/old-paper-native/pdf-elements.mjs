@@ -100,6 +100,10 @@ function paperElementImages(list,ops,viewport,page,emit) {
 
 // Import geometry only from blank, editable PDF text boxes. Do not copy
 // widget names, actions, values, tooltips or default answers.
+export function hasEnteredText(annotations){
+  return annotations.some(a=>a?.subtype==='Widget'&&a.fieldType==='Tx'&&!a.readOnly&&!(a.fieldFlags&1)&&
+    (String(a.fieldValue??'').trim()||String(a.defaultFieldValue??'').trim()));
+}
 export function emptyTextWidgets(annotations,viewport,page){
   const boxes=[];
   for(const a of annotations.slice(0,500)){
@@ -151,6 +155,11 @@ export async function readPaperElements(file,sheet,signal,loadVendor=paperElemen
         paperElementCheck(target?.page===i+1 && target.width===Math.round(vp.width) &&
           target.height===Math.round(vp.height) && target.width>=400 && target.width<=1860 &&
           target.height>=400 && target.height<=2860 && vp.transform?.length===6 && vp.transform.every(Number.isFinite));
+        const annotations=page.getAnnotations?await wait(page.getAnnotations({intent:'display'})).catch(()=>[]):[];
+        check();
+        // Even when a filled field is skipped by the detector it can be
+        // visible in the rendered pixels. Discard this sheet before review.
+        if(hasEnteredText(annotations))return {pages:[],enteredText:true};
         const items=[];
         const emit=item=>{
           chars+=item.text?.length||0;
@@ -161,8 +170,6 @@ export async function readPaperElements(file,sheet,signal,loadVendor=paperElemen
         paperElementText(content,vp.transform,target,emit);
         const operators=await wait(page.getOperatorList({annotationMode:pdfjs.AnnotationMode.DISABLE}));check();
         paperElementImages(operators,pdfjs.OPS,vp.transform,target,emit);
-        const annotations=page.getAnnotations?await wait(page.getAnnotations({intent:'display'})).catch(()=>[]):[];
-        check();
         const widgets=emptyTextWidgets(annotations,vp.transform,target);
         const entry=widgets.length?{page:i+1,items,widgets}:{page:i+1,items};
         Object.defineProperty(entry,'printSize',{value:[base.width,base.height]});

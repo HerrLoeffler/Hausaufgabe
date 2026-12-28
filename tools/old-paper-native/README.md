@@ -1,5 +1,38 @@
 # GC-EXTENDED-QUESTION-TYPES-01 · Alte Probe digitalisieren
 
+## Original prüfen und übernehmen · 28.12.2026
+
+Der aktuelle Kandidat auf feature/gc-old-paper-review-20261228 ergänzt die Fassung vom 17.12. Die sechs Zieldateien und die strikte Prüfung der Eingaben in build.mjs bleiben bestehen. Die Abschnitte ab „Historischer Stand“ beschreiben den Vorgänger und die ergänzenden Wege. Die reguläre Übernahme im Original behält die Aufgabe mit ihren Bildern und bis zu 28 Feldern zusammen. Bei einer größeren Zahl ist die Aufgabe vor der Übernahme im Bild aufzuteilen. Die lokale Arbeitskopie ist separat nutzbar.
+
+1. Unter „Alte Probe digitalisieren“ das leere Aufgabenblatt wählen. Das Lösungsblatt ist eine eigene optionale Datei. Die lokale Originalansicht verarbeitet PDF mit bis zu acht Seiten oder ein JPG-, PNG- bzw. WebP-Bild. Ein Word-Dokument bei Bedarf vorher als PDF sichern. Es gelten die bisherigen Dateigrenzen. Der Fotoimport verarbeitet Einzelbilder bis 32 Megapixel, die kurze Seite muss mindestens 250 Pixel lang sein.
+2. Nach „Dateien prüfen“ über „Original prüfen und bearbeiten“ Seiten und Punkte kontrollieren. Die Vorschau liest keine Musterlösung in das Seitenbild ein. Felderkennung und die Trennung von Aufgaben sind Vorschläge. Handgeschriebene Einträge oder Antworten, die bereits in den Bildpunkten stehen, lassen sich dadurch nicht zuverlässig erkennen. Keine ausgefüllten Bögen verwenden. Erkennbare Lösungsdateinamen im Aufgabenslot und befüllte, bearbeitbare PDF-Textfelder werden abgefangen.
+3. Über „Felder“ die Positionen kontrollieren, ergänzen oder löschen. Am blauen Griff die Größe anpassen. Pfeiltasten verschieben, Umschalt mit Pfeiltaste ändert die Größe. „Aufgabe teilen“ lässt alle Felder erhalten und setzt die Punktwerte beider Teile zurück. Unter „Aufgaben anpassen“ lassen sich zwei Nachbaraufgaben oder die gesamte Seite zusammenfassen. „Original“ blendet alle Markierungen aus. „Ausprobieren“ hat eigene temporäre Eingaben.
+4. Vor „Im Editor öffnen“ die Prüfung bestätigen. Vor dem Veröffentlichen in der Schüleransicht Bilder, Texte, Punkte und die fachliche Bewertung prüfen. Die gedruckten Punktangaben sind weiterhin Teil des Bildes. Die Punkte im Editor bestimmen die Bewertung. Für Änderungen am Bild den Bereich „Text und Bilder im Original bearbeiten“ verwenden. Normale Textänderungen können die Bildbindung lösen. Nur ausdrücklich geänderte Punkte und Umbenennungen bei gleichbleibender Feldzahl werden nach erfolgreicher Prüfung des vorherigen Originals neu zugeordnet.
+5. Die Originalansicht ist eine frei wählbare Ergänzung zur Eingabe untereinander. Die gesicherten Antworten gehen weiter über native Eingaben und bestehende Verträge. Die optionale Nebenrechnung der überprüften Tabelle wird nicht abgegeben. Andere offene Texte benötigen eine manuelle Bewertung. Die Darstellung in GradeCrew nutzt komprimierte Ausschnitte. Komplexe Scans, schräg aufgenommene Fotos, Handschrift und fehlende Punkte am Original kontrollieren.
+
+### Lokale Arbeitskopie und Formular-PDF
+
+```sh
+node --test *.test.mjs ocr/*.test.mjs
+node pack-review.cjs "$WEB" "$PRIVATE/Alte-Proben-uebernehmen.html"
+```
+
+WEB enthält die geprüften Versionen von worksheet-import.mjs, PDF.js sowie pdf-lib 1.17.1 samt Lizenz unter wilma/assets/vendor. Die lokale Datei enthält die benötigten Bibliotheken und funktioniert auch mit file-URLs. Sie benötigt weder Firebase noch eine Modellanfrage. Nur die Lehrkraft verwendet die Arbeitskopie. Das Schülerblatt ist eine skriptfreie HTML-Datei zum Ausfüllen und Drucken. Die Formular-PDF enthält pro Seite das verlustfreie sichtbare Raster und leere, neu angelegte PDF-Textfelder. Positionen werden in die ursprüngliche Seitengeometrie übertragen, sofern diese verfügbar ist. Bei Bildern dient A4 als Begrenzung. Die Originaldatei mit ihren möglichen Metadaten oder Anhängen wird nicht eingebettet. Das Fenster der Testeingabe wird nie übernommen. Die gespeicherten Arbeitskopien und Ausgaben enthalten das Blatt und bleiben außerhalb des Repositories und des Hostings.
+
+### Bedienungstest
+
+Auf dem Mac die integrierten Browserwerkzeuge bevorzugen. Den separaten Test nur in einer freigegebenen Sitzung mit Grafikzugriff und passendem Playwright-Browser ausführen. In der macOS-Sandbox ist der Start gesperrt. Die Befehle verwenden playwright-core 1.62.1 und jeweils ein leeres Profil. Ausgabeordner müssen neu sein.
+
+```sh
+GC_CHROME_CHANNEL=chrome node review-browser.cjs "$PRIVATE/Alte-Proben-uebernehmen.html" "$PRIVATE/desktop"
+GC_ENGINE=webkit GC_WIDTH=820 node review-browser.cjs "$PRIVATE/Alte-Proben-uebernehmen.html" "$PRIVATE/tablet"
+GC_CHROME_CHANNEL=chrome GC_WIDTH=390 node review-browser.cjs "$PRIVATE/Alte-Proben-uebernehmen.html" "$PRIVATE/phone"
+```
+
+Das synthetische Bild benötigt weder Unterrichtsdaten noch eine Netzwerkverbindung. Geprüft werden das Ergänzen, Verschieben, Löschen, die Größenänderung, Überlappungen, Trennen, Verbinden, Rückgängig, Wiederholen, Zoom, die getrennten Exporte und das erneute Öffnen. Die separate Werkzeugfassung tools/gc-remy-tutorial-20261228 enthält zusätzlich die Tests der tatsächlichen Bedienfolge in der vorhandenen Oberfläche. Sie stellen die Anmeldung und Speicherzugriffe lokal nach. Sie sind kein Nachweis einer Bereitstellung.
+
+## Historischer Stand
+
 Stand 17.12.2026 · Selektiver Hosting-Kandidat, lokal geprüft. Nur für gradecrew-staging-2026. Keine Veröffentlichung, kein Auftrag an einen KI-Dienst und kein Zugriff auf laufende Prüfungen durch diese Lieferung.
 
 ## Montage

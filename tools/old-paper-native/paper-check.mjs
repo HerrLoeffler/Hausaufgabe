@@ -1,4 +1,5 @@
 import {repairSheet} from './layout-repair.mjs';
+import {isPagePhoto,readPagePhoto,resemblesSolution} from './photo-page.mjs';
 import {mountPaperFlow} from './layer-ui.mjs';
 import {attachLayerCards} from './paper-flow.mjs';
 import {originalCrops} from './original-crops.mjs';
@@ -21,6 +22,9 @@ async function sha(file) {
   return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,'0')).join('');
 }
 const localWorksheets = () => import('./worksheet-import.mjs');
+function originalReader(file,api){
+  return isPagePhoto(file)?(f,options)=>readPagePhoto(f,options,api.analyzeSheet):api.importWorksheet;
+}
 
 export async function inspectFiles({paper, key, bundle, signal, progress, onSheet, worksheets = localWorksheets}) {
   const abort = () => signal?.throwIfAborted();
@@ -36,6 +40,7 @@ export async function inspectFiles({paper, key, bundle, signal, progress, onShee
   requireThat(source !== answer, 'Du hast zweimal dieselbe Datei ausgewählt. Bitte ersetze die Lösung oder entferne sie.');
   requireThat(!/(?:^|[\W_])(?:l(?:ö|oe)sung(?:en)?|musterl(?:ö|oe)sung(?:en)?|solution(?:s)?)(?=$|[\W_])/iu.test(paper.name) || !key || !/(?:^|[\W_])(?:probe|test|aufgaben)(?=$|[\W_])/iu.test(key.name),
     'Probe und Lösung wirken vertauscht. Bitte die Dateiauswahl prüfen und gegebenenfalls eindeutig benennen.');
+  requireThat(!resemblesSolution(paper.name),'Diese Datei sieht wie ein Lösungsblatt aus. Wähle bitte das leere Aufgabenblatt.');
   let draft;
   if (bundle) {
     requireThat(key, 'Wähle auch die zugehörige Lösung. Die Fassung wird mit beiden Dateien abgeglichen.');
@@ -58,9 +63,8 @@ export async function inspectFiles({paper, key, bundle, signal, progress, onShee
     }
   }
   // Keep only counts. Do not retain, publish or log page images or key files.
-  if (pdf(paper)) {
-    const {importWorksheet} = await worksheets();
-    const raw = await render(importWorksheet,paper,'Probe');
+  if (pdf(paper)||isPagePhoto(paper)) {
+    const raw = await render(originalReader(paper,await worksheets()),paper,'Probe');
     const sheet=raw&&await repairSheet(paper,raw,signal);
     abort();
     if(sheet) {
@@ -442,9 +446,9 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
     refresh();
     try{
       showProgress('Original wird gelesen …');
-      const {importWorksheet,importSolution}=await localWorksheets();
+      const api=await localWorksheets(),{importSolution}=api;
       if(!current())return;
-      const sheet=await repairSheet(token.paper,await importWorksheet(token.paper,{signal}),signal);
+      const sheet=await repairSheet(token.paper,await originalReader(token.paper,api)(token.paper,{signal}),signal);
       if(!current()||sheet.sourceSha256!==token.result.source)return;
       const solution=pdf(token.key)&&token.result.solutionPages?await importSolution(token.key,{signal}):null;
       if(!current())return;

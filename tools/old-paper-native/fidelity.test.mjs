@@ -82,3 +82,56 @@ test('take only blank visible widget bounds, apply PDF rotation and strip all me
     [0,2,2,0,0,0],{width:620,height:840});
   assert.deepEqual(items,[{x:40,y:20,w:40,h:200,kind:'input'}]);
 });
+test('a scan does not lose tasks before and after the only frame or a related illustration',async()=>{
+  const {repairPage,layoutInside}=await load(),p=sheet().pages[0],src=paper();
+  p.tasks=[{task:1,x:40,y:280,w:540,h:230}];
+  src.bar(55,102,165,10);src.bar(443,140,80,68,[25,126,185]);src.bar(135,213,224);
+  src.bar(50,340,104,11);src.bar(121,400,223);
+  src.bar(49,585,109,11);src.bar(122,645,289);
+  const a=repairPage(p,src,{},3);
+  assert.deepEqual(a.tasks.map(t=>t.task),[4,5,6]);
+  assert.deepEqual(a.fields.map(f=>f.task),[4,5,6]);
+  assert(layoutInside({x:443,y:140,w:80,h:68},a.tasks[0]));
+  assert.equal(a.image,p.image);
+});
+test('recover separated answer groups on a scan without turning the identity row into answers',async()=>{
+  const {repairPage}=await load(),p=sheet().pages[0],src=paper();
+  src.bar(106,90,120);src.bar(400,90,137);
+  src.bar(40,160,103,10);src.bar(104,225,222);src.bar(104,265,222);
+  src.bar(40,350,137,10);src.bar(67,414,457);src.bar(67,452,457);
+  src.bar(40,585,142,10);src.bar(68,649,220);
+  const r=repairPage(p,src);
+  assert.deepEqual(r.fields.map(f=>f.task),[1,1,2,2,3]);
+  assert.equal(r.tasks[0].y,0);
+  assert.equal(r.tasks.at(-1).y+r.tasks.at(-1).h,p.height);
+});
+test('a small dropout in a dotted line must not make two separate controls',async()=>{
+  const {repairPage}=await load(),p=sheet().pages[0],src=paper();
+  src.bar(70,180,158,1,[60,61,60],4);
+  src.bar(236,180,155,1,[60,61,60],4);
+  const r=repairPage(p,src);
+  assert.equal(r.fields.length,1);assert(r.fields[0].w>312);
+});
+test('reject disguised non-images, abort promptly and recognize documented image types',async()=>{
+  const {identifyPhoto,isPagePhoto,readPagePhoto,resemblesSolution}=await import('./photo-page.mjs');
+  const bytes=s=>Uint8Array.from(s,c=>c.charCodeAt(0));
+  assert.equal(identifyPhoto(bytes('<svg version="1.1"/>')),null);
+  assert.equal(identifyPhoto(bytes('RIFF0000WEBPVP8X')),'image/webp');
+  assert.equal(identifyPhoto(bytes('\x89PNG\r\n\x1a\n0000')),'image/png');
+  assert.equal(identifyPhoto(bytes('\xff\xd8\xff000000000')),'image/jpeg');
+  assert(isPagePhoto({name:'Probe.JPEG'}));
+  assert(!isPagePhoto({name:'Bild.svg'}));
+  assert(!resemblesSolution('Arbeitsblatt_ohne_Lösungen.pdf'));
+  assert(resemblesSolution('Lo\u0308sungsblatt.jpg'));
+  const disguised=new File(['<svg version="1.1"/>'],'Probe.jpg',{type:'image/jpeg'});
+  await assert.rejects(readPagePhoto(disguised),/Einzelbild/);
+  await assert.rejects(readPagePhoto(disguised,{signal:AbortSignal.abort()}),{name:'AbortError'});
+});
+test('a short header with name, date and points above task frames stays outside the tasks',async()=>{
+  const {repairPage}=await load(),p=sheet().pages[0],src=paper();
+  p.tasks=[{x:36,y:165,w:548,h:275,task:1},{x:36,y:478,w:548,h:301,task:2}];
+  src.bar(494,91,70);src.bar(84,127,241);src.bar(385,127,102);
+  src.bar(104,266,222);src.bar(67,649,220);
+  const a=repairPage(p,src);
+  assert.deepEqual(a.tasks,p.tasks);assert.deepEqual(a.fields.map(f=>f.task),[1,2]);
+});

@@ -88,20 +88,22 @@ async function chooseFile(file){
   loading=true;picker.disabled=true;localId('back').disabled=true;
   const message=localId('progress');localId('error').textContent='';
   try{
-    if(!/\.pdf$/i.test(file.name))throw Error('Bitte ein PDF mit den Aufgaben auswählen.');
-    if(/(?:^|[\W_])(?:l(?:ö|oe)sung(?:en)?|musterl(?:ö|oe)sung(?:en)?|solutions?|answers?)(?=$|[\W_])/iu.test(file.name))
+    const photo=isPagePhoto(file);
+    if(!photo&&!/\.pdf$/i.test(file.name))throw Error('Bitte ein PDF oder Bild mit den Aufgaben auswählen.');
+    if(resemblesSolution(file.name))
       throw Error('Diese Datei sieht wie ein Lösungsblatt aus. Wähle bitte das Aufgabenblatt.');
-    message.textContent='PDF wird gelesen …';
+    message.textContent=photo?'Bild wird gelesen …':'PDF wird gelesen …';
     // A file URL has an opaque origin in WebKit. Load PDF.js in its
     // supported same-thread mode before it tries a second blob worker.
-    await import(offlineWorker);
-    const raw=await importWorksheet(file,{onProgress:({page,total})=>{message.textContent='Seite '+page+' von '+total+' …';}});
+    if(!photo)await import(offlineWorker);
+    const options={onProgress:({page,total})=>{message.textContent='Seite '+page+' von '+total+' …';}};
+    const raw=photo?await readPagePhoto(file,options,analyzeSheet):await importWorksheet(file,options);
     message.textContent='Felder und Bilder werden geprüft …';
     const sheet=await repairSheet(file,raw);
     localDisplay(sheet);
   }catch(error){
     localId('error').textContent=/^(Bitte |Die Datei |Die Seite|Das PDF|Dieses PDF|Diese Datei|Keine gültige|Ungewöhnliches|Zu viele|Ungültige|Die Seitenbilder)/.test(error.message)?
-      error.message:'Das Blatt konnte hier nicht geöffnet werden. Prüfe die PDF und öffne diese Arbeitskopie in einem aktuellen Browser.';
+      error.message:'Das Blatt konnte hier nicht geöffnet werden. Prüfe die Datei und öffne diese Arbeitskopie in einem aktuellen Browser.';
   }finally{loading=false;picker.disabled=localId('back').disabled=false;message.textContent='';picker.value='';}
 }
 picker.onchange=()=>chooseFile(picker.files[0]);

@@ -415,11 +415,11 @@ const parts=[
   localText('answer-fields.mjs'),
   localText('owned-template.mjs'),
   localText('original-crops.mjs'),
-  ...['pdf-elements.mjs','layout-repair.mjs','review-model.mjs','review-export.mjs','review-ui.mjs','scan-elements.mjs','paper-parts.mjs','paper-flow.mjs','layer-store.mjs','table-recovery.mjs','parts-editor.mjs','oskar-auto.mjs','layer-ui.mjs']
+  ...['pdf-elements.mjs','photo-page.mjs','layout-repair.mjs','review-model.mjs','review-export.mjs','review-ui.mjs','scan-elements.mjs','paper-parts.mjs','paper-flow.mjs','layer-store.mjs','table-recovery.mjs','parts-editor.mjs','oskar-auto.mjs','layer-ui.mjs']
     .map(name=>localText(name).replace(/^import .*$/gm,'')),
   localText('original-view.mjs').replace(/^import .*$/gm,''),
   localText('import-revision.mjs'),
-  localText('paper-check.mjs').replace(/^import .*(?:answer-fields|owned-template|original-crops|original-view|paper-flow|layer-ui|layout-repair)\.mjs.*$/gm,''),
+  localText('paper-check.mjs').replace(/^import .*(?:answer-fields|owned-template|original-crops|original-view|paper-flow|layer-ui|layout-repair|photo-page)\.mjs.*$/gm,''),
   localText('fields.mjs').replace(/^export /gm,''),
   once(localText('score-loader.js'),'  return gcReadPoints;', '  return Object.assign(gcReadPoints,{load});'),
   'const roomStyle='+JSON.stringify(localText('sheet-room.css'))+';',

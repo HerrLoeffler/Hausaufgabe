@@ -1,4 +1,4 @@
-import {layoutClash,layoutInside,layoutOrder} from './layout-repair.mjs';
+import {layoutClash,layoutInside,orderPaperFields} from './layout-repair.mjs';
 
 export const validPaperPoints=value=>Number.isFinite(value)&&value>=.5&&value<=100&&Number.isInteger(2*value);
 export function layoutPoint(page,rect,x,y){
@@ -22,7 +22,7 @@ export function createReview(sheet,initial=[]){
       const ids=new Map();
       for(const row of p.tasks){ids.set(row.task,++n);row.task=n;}
       p.fields.forEach(f=>{f.task=ids.get(f.task);});
-      p.fields.sort((a,b)=>a.task-b.task||layoutOrder(a,b));
+      orderPaperFields(p.fields);
       const count=new Map();
       for(const field of p.fields){
         const index=(count.get(field.task)||0)+1;

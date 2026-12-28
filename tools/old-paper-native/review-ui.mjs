@@ -28,7 +28,7 @@ export function mountReview(host,{sheet,scores=[],title='Original prüfen',commi
   const head=el('div','head'),total=el('div','total');
   const name=el('div','name'),headActions=el('div','head-actions');
   name.append(el('strong',null,title),total);
-  if(openFile)headActions.append(button('Andere PDF öffnen',openFile));
+  if(openFile)headActions.append(button('Andere Probe öffnen',openFile));
   if(finish)headActions.append(button('Zurück',finish));
   if(student)headActions.append(button('Drucken',()=>doc.defaultView.print()));
   head.append(name,headActions);
@@ -220,6 +220,7 @@ export function mountReview(host,{sheet,scores=[],title='Original prüfen',commi
         };
       }else{
         n.rows=1;n.maxLength=20000;n.autocomplete='off';n.value=answers.get(f.id)||'';
+        n.style.setProperty('--gcr-line-fit','max(5px,calc('+85*f.h/active.width+'cqw - 2px))');
         n.oninput=()=>answers.set(f.id,n.value);
       }
       paper.append(n);

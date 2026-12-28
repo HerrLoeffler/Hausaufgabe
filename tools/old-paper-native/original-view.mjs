@@ -105,7 +105,12 @@ function originalRules(doc) {
       margin:0!important;min-height:0!important;min-width:0!important;max-height:none!important;max-width:none!important;
       padding:0 min(.45cqw,5px)!important;border:1px solid #3264ad70!important;border-radius:3px!important;
       color:#133461!important;background:rgba(224,240,255,.5)!important;box-shadow:none!important;
-      font:500 clamp(7px,2.1cqw,16px)/1.12 system-ui,sans-serif!important;resize:none!important;overflow:auto!important
+      font:500 16px/1.06 system-ui,sans-serif!important;resize:none!important;overflow:auto!important
+    }
+    /* Fit small printed rows in the optional whole-image view only. Both
+       the normal stacked input and the enlarged original keep 16px type. */
+    html body .gc-original-window .gc-original-stage .gc-original-input{
+      font-size:min(16px,3.1cqw,var(--gc-line-fit,16px))!important;transition:none!important
     }
     .gc-original-stage .gc-original-input:focus{z-index:2!important;background:#fff!important;outline:2px solid #2357b7!important;outline-offset:0!important}
     .gc-original-header{position:absolute!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;overflow:hidden!important;white-space:nowrap!important}
@@ -235,8 +240,9 @@ export async function mountOriginalView(section,q) {
     const controls=inputs.map((input,i)=>{
       const f=frame.fields[i];
       const rect={left:f.x/frame.width,top:f.y/frame.height,width:f.w/frame.width,height:f.h/frame.height};
-      const saved=Object.keys(rect).map(key=>[key,input.style.getPropertyValue(key),input.style.getPropertyPriority(key)]);
+      const saved=[...Object.keys(rect),'--gc-line-fit'].map(key=>[key,input.style.getPropertyValue(key),input.style.getPropertyPriority(key)]);
       for (const [key,ratio] of Object.entries(rect)) input.style.setProperty(key,(100*ratio)+'%','important');
+      input.style.setProperty('--gc-line-fit','max(5px,calc('+85*f.h/frame.width+'cqw - 2px))');
       input.classList.add('gc-original-input');
       return [input,saved];
     });
