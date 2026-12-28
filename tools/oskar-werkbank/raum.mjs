@@ -5,21 +5,42 @@ const shape = (a, ...keys) => a !== null && typeof a === 'object' && !Array.isAr
 const bits = (first, second) => Number(Boolean(first)) + Number(Boolean(second));
 const point = p => '(' + p[0] + ' | ' + p[1] + ')';
 
+// Staging 28.12.2026 · forest coordinate source, not a release of the original gallery.
+// Keep increments on the server. A new task asks for two legs, not a single endpoint.
+// The mushroom habitat is classified as Pilzforschung here, never as a plant.
+const forest = [
+  [1,1,1,3,'Messpunkt zwischen jungen Buchen'],
+  [1,1,4,-1,'Beobachtung der Baumkronen'],
+  [2,2,-1,1,'Wasser im Waldbach'],
+  [2,1,1,3,'Pilzforschung'],
+  [1,2,2,2,'Spuren am Waldweg'],
+  [1,1,3,3,'Licht unter Bäumen'],
+  [1,2,3,-1,'Sammelstelle für Samen'],
+  [2,1,2,3,'Bodenproben'],
+  [2,2,1,2,'Insekten auf der Lichtung'],
+  [1,1,2,4,'Farne']
+];
+const notQuite = n => Math.abs(n) === 1 ? -n : n - Math.sign(n);
 const weg = {
   id: 'weg', title: 'Zwei Wege zum Ziel', subject: 'Mathematik', grade: 5,
   action: 'Eine Verschiebung in zwei rechtwinklige Teilwege zerlegen',
   transfer: 'Geografie · Einen Weg auf einer Karte in Ost-West- und Nord-Süd-Strecke zerlegen.',
   make(s) {
-    const start = [s % 2 ? 7 : 1, s % 4 < 2 ? 1 : 7];
-    const dx = (s % 2 ? -1 : 1) * (2 + Math.floor(s / 4));
-    const dy = (s % 4 < 2 ? 1 : -1) * (2 + (3 * s + 2) % 5);
-    const target = [start[0] + dx, start[1] + dy];
+    // Seed 0 originally matched the transferred fern route exactly. Keep that route at 19.
+    const [x,y,dx,dy,context] = s === 0 ? [2,1,5,4] : s < 10 ? [
+      s % 2 ? 7 : 1, s % 4 < 2 ? 1 : 7,
+      (s % 2 ? -1 : 1) * (2 + Math.floor(s / 4)),
+      (s % 4 < 2 ? 1 : -1) * (2 + (3 * s + 2) % 5)
+    ] : forest[s - 10];
+    const start = [x,y], target = [x + dx, y + dy];
+    if (!dx || !dy || ![...start,...target].every(v => integer(v,0,8))) throw RangeError('Ungültiger Kartenweg');
+    const intro = context ? 'Waldforschung · ' + context + '. ' : '';
     return {
-      prompt: 'Gehe von A ' + point(start) + ' nach B ' + point(target) +
+      prompt: intro + 'Gehe von A ' + point(start) + ' nach B ' + point(target) +
         '. Wische einmal waagrecht und einmal senkrecht. Du wählst die Reihenfolge. Du kannst auch die Pfeile nutzen.',
-      data: {start, target},
+      data: context ? {start, target, context} : {start, target},
       solution: [[dx, 0], [0, dy]], alternative: [[0, dy], [dx, 0]],
-      partial: [[dx, 0]], wrong: [[dx - Math.sign(dx), 0], [0, dy - Math.sign(dy)]]
+      partial: [[dx, 0]], wrong: [[notQuite(dx), 0], [0, notQuite(dy)]]
     };
   },
   gradeAnswer({start, target}, a) {

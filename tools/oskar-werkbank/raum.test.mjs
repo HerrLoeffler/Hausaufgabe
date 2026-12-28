@@ -171,3 +171,28 @@ test('Uhr · 20 Ausdrücke aus zehn API-Zuordnungen gegen unabhängig abgelesene
     assert.equal(uhr.gradeAnswer(data,{dial,h:0,m:m-5}),1);
   });
 });
+test('Wald · 10 unabhängige Zielorte, bisherige 10 Wege erhalten, keine doppelten Koordinaten',()=>{
+  const tasks=variants(weg);
+  const old = [[1,1,3,5],[7,1,5,3],[1,7,3,2],[7,7,5,4],[1,1,4,7],[7,1,4,5],[1,7,4,5],[7,7,4,2],[1,1,5,4],[7,1,3,7]];
+  const forest = [[1,1,2,4],[1,1,5,0],[2,2,1,3],[2,1,3,4],[1,2,3,4],[1,1,4,4],[1,2,4,1],[2,1,4,4],[2,2,3,4],[1,1,3,5]];
+  const views=new Set();
+  for(const [i,{data,solution,wrong,prompt}] of tasks.entries()){
+    const [x,y,X,Y]=i===0?[2,1,7,5]:[...old,...forest][i];
+    assert.deepEqual(data.start,[x,y]);
+    assert.deepEqual(data.target,[X,Y]);
+    assert.deepEqual(solution,[[X-x,0],[0,Y-y]]);
+    if(i<10)assert.deepEqual(data,{start:[x,y],target:[X,Y]});
+    else assert.ok(prompt.includes(data.context));
+    views.add([...data.start,...data.target].join(','));
+    assert.ok(wrong[0][0]!==0 && wrong[1][1]!==0);
+    assert.ok([x+wrong[0][0],y+wrong[1][1]].every(n=>n>=0 && n<=8));
+    assert.equal(weg.gradeAnswer(data,[solution[0],wrong[1]]),1);
+    assert.equal(weg.gradeAnswer(data,[wrong[0],solution[1]]),1);
+    assert.equal(weg.gradeAnswer(data,[solution[0],[0,9-y]]),0);
+    assert.equal(weg.gradeAnswer(data,[[0,Y-y],[-1-x,0]]),0);
+  }
+  assert.equal(views.size,20);
+  assert.equal(tasks[13].data.context,'Pilzforschung');
+  assert.equal(tasks[19].data.context,'Farne');
+  for(const previous of old)assert.ok(views.has(previous.join(',')));
+});
