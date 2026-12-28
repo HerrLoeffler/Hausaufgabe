@@ -196,3 +196,23 @@ test('neutral alternative for an identification task cannot preserve a legacy PD
   assert.equal(nativeEditorReady({id:'s',type:'text',text:'Was siehst du?',points:1,position:1,imageDataUrl:'data:image/png;base64,QQ==',imageAlt:'Abbildung zur Aufgabe'}),false);
   assert.equal(nativeEditorReady({id:'s',type:'text',text:'Was siehst du?',points:1,position:1,imageDataUrl:'data:image/png;base64,QQ==',imageAlt:'Zeichnung zur Aufgabe · Remy'}),true);
 });
+
+test('neutral saved drawing restores its choices on edit without storing the answer in image metadata',()=>{
+  const q={id:'a',text:'Fahrzeug?',type:'text',position:1,points:1,manualReview:true,
+    imageDataUrl:'data:image/png;base64,QQ==',imageAlt:'Zeichnung zur Aufgabe · Remy'};
+  const before=JSON.stringify(q);
+  const local=(doc,m,c)=>({imageDataUrl:m==='bike'&&c==='blue'?q.imageDataUrl:'data:image/png;base64,SA=='});
+  const restored=nativeFromSaved(q,{},local);
+  assert.deepEqual([restored.motif,restored.colour,restored.neutral,!!restored.keep],['bike','blue',true,false]);
+  assert.equal(JSON.stringify(q),before);
+  const changed=nativeFromSaved(q,{},()=>({imageDataUrl:'data:image/png;base64,SA=='}));
+  assert.equal(changed.keep.imageDataUrl,q.imageDataUrl);
+  const fallback=nativeFromSaved(q,{},()=>{throw Error('kein Canvas');});
+  assert.equal(fallback.keep.imageDataUrl,q.imageDataUrl);
+  assert.equal(nativeEditorReady({...q,imageAlt:'Foto'}),false);
+  assert.throws(()=>nativeFromSaved({...q,scanMode:'paper'}, {},local));
+});
+test('neutral drawing remains neutral when the question type changes',()=>{
+  const next=asNativeType({type:'text',text:'Welches Fahrzeug?',motif:'bike',colour:'plum',neutral:true},'multi');
+  assert.equal(next.motif,'bike');assert.equal(next.colour,'plum');assert.equal(next.neutral,true);
+});

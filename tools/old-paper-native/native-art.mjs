@@ -163,7 +163,21 @@ export function nativeIllustration(doc,motif,colour='teal',neutral=false){
     imageAlt:neutral?'Zeichnung zur Aufgabe · Remy':label+' · Remy-Zeichnung in '+tone};
 }
 
-export function nativeDrawingSource(q){
+export function nativeDrawingSource(q,doc=null,draw=nativeIllustration){
+  // Recognise only exact renderings of our own motifs on explicit edit. Do
+  // not put a private motif ID into the alt text or into the student's PNG.
+  // If the renderer has changed, preserve the picture until the teacher
+  // deliberately replaces it.
+  if(doc&&q.imageAlt==='Zeichnung zur Aufgabe · Remy'&&
+     typeof q.imageDataUrl==='string'&&q.imageDataUrl.length<=460000&&
+     /^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/u.test(q.imageDataUrl)){
+    try{
+      for(const [motif] of nativeArtList.slice(1))for(const [colour] of nativeColours){
+        if(draw(doc,motif,colour,true).imageDataUrl===q.imageDataUrl)return {motif,colour,neutral:true};
+      }
+    }catch{ /* Canvas unavailable. The original drawing remains selected. */ }
+    return null;
+  }
   for(const [motif,label] of nativeArtList.slice(1))for(const [colour,tone] of nativeColours){
     if(q.imageAlt===label+' · Remy-Zeichnung in '+tone)return {motif,colour};
   }

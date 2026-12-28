@@ -307,7 +307,7 @@ export function offerNativePaper({host,sheet,extracted,pair,key,worksheets,curre
 export function editNativeQuestion({q,card,current,commit},nextType){
   if(!current()||!nativeEditorReady(q))return false;
   const doc=card.ownerDocument,before=JSON.stringify(q);
-  const original=nativeFromSaved(q);
+  const original=nativeFromSaved(q,doc);
   const task=nextType?asNativeType(original,nextType):original;
   const live=()=>card.isConnected&&current()&&JSON.stringify(q)===before;
   nativeDialog({doc,model:{title:'',subject:'',grade:'',tasks:[task]},current:live,single:true,position:q.position,

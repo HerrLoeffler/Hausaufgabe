@@ -1,4 +1,4 @@
-import {groupWilmaTasks,createTaskSession} from './wilma-tasks.mjs';
+import {groupWilmaTasks,createTaskSession,verifiedTaskImages,teacherTaskRubric} from './wilma-tasks.mjs';
 
 // The class monitor is already bound to the assignment. Its QR code must
 // never send the class to the classic guest form or contain a personal code.
@@ -26,6 +26,7 @@ export function mountTeacherAssessment({doc,host,quiz,submissions,questions,isCu
     import('./wilma/wilma-answer-review.mjs'),import('./wilma/wilma-review-client.mjs'),
     import('./wilma/wilma-decision-client.mjs')])}){
   if(!host||!isCurrent())return ()=>{};
+  let displayImages=new Map();
   const attempts=submissions.filter(s=>s.teacherReviewSnapshotVersion===1&&s.teacherPaperVersion!==1);
   if(!attempts.length)return ()=>{};
   const make=(tag,cls,text)=>{
@@ -92,6 +93,8 @@ export function mountTeacherAssessment({doc,host,quiz,submissions,questions,isCu
       groups=groupWilmaTasks({submissions:loaded.submissions,questionSnapshot:original.questionSnapshot,reviewItem:view.reviewItem,parseGaps})
         .filter(group=>group.rows.some(row=>row.eligible()));
       if(!groups.length)throw Error('Für diese Abgaben ist nur die Einzelansicht verfügbar.');
+      displayImages=await verifiedTaskImages(groups,questions,valid);
+      if(!valid())return;
       index=Math.max(0,groups.findIndex(g=>g.rows.some(r=>r.item().requiresReview)));
       const review=reviewer.createWilmaReviewClient({request:data=>request({...data,action:'review'})});
       const decide=decisions.createWilmaDecisionClient({request,getUid:()=>valid()?quiz.ownerId:''});
@@ -131,10 +134,13 @@ export function mountTeacherAssessment({doc,host,quiz,submissions,questions,isCu
     const reference=q.type==='text'?q.acceptedAnswers?.join('\n'):correctDisplay(q,quiz.contentLocale);
     info.append(make('strong','','Musterlösung und Bewertung'),make('p','gctSolution',
       [criteria,reference].filter(Boolean).join('\n')||'Keine Musterlösung hinterlegt. Prüfe den Maßstab vor der Bewertung.'));
-    const media=source.reviewMediaContext(q);
+    const resolved=displayImages.get(g);
+    const media=source.reviewMediaContext(resolved?{...q,reviewResolvedImage:resolved}:q);
     if(media.displayImage){
       const fig=make('details','gctMedia'),img=make('img');
-      img.alt='Bild zur geprüften Aufgabe';img.src=media.displayImage;
+      img.alt='Bild zur geprüften Aufgabe';
+      img.onerror=()=>{img.removeAttribute('src');fig.replaceChildren(make('summary','','Aufgabenbild konnte nicht angezeigt werden.'));};
+      img.src=media.displayImage;
       fig.append(make('summary','','Aufgabenbild ansehen'),img);info.append(fig);
     }else if(media.missingReason||media.imageDisplayNotice)info.append(make('p','',media.missingReason||media.imageDisplayNotice));
     if(g.versions>1)info.append(make('p','gctWarning','Es gibt mehrere Fassungen. Die Auswahl enthält nur diese Version.'));
@@ -170,8 +176,8 @@ export function mountTeacherAssessment({doc,host,quiz,submissions,questions,isCu
     hint.oninput=()=>{drafts.set(g,hint.value);refresh();};
     pick.append(selection,all,none);
     form.append(prompt);
-    const rubric=[criteria,reference].filter(Boolean).join('\n').trim();
-    if(q.type==='text'&&rubric&&rubric.length<=1600){
+    const rubric=teacherTaskRubric(q,criteria,reference);
+    if(['text','gapfill'].includes(q.type)&&rubric&&rubric.length<=1600){
       const use=button('Bewertung aus der Aufgabe einsetzen',()=>{
         if(!valid()||busy||groups[index]!==g)return;
         const text=[hint.value.trim(),rubric].filter(Boolean).join('\n');

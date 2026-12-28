@@ -107,3 +107,40 @@ export function createTaskSession({groups,quizId,valid,review,decide,onSave}){
   }
   return {ask,save,undo:(g,r)=>save(g,r,null,true),canUndo:(g,r)=>last.get(r.submission.id)?.group===g};
 }
+
+// The assessment snapshot holds a digest of JSON.stringify(dataUrl), not a
+// second copy of the media. Resolve only for display. No external URL, network
+// request, replacement of the frozen question or alteration of its snapshot.
+export async function verifiedTaskImages(groups,questions,valid){
+  const found=new Map(),index=new Map(),checks=new Map();
+  if(!globalThis.crypto?.subtle||!valid())return found;
+  for(const current of questions||[]){
+    if(current?.id)index.set(current.id,index.has(current.id)?null:current);
+  }
+  for(const group of groups){
+    if(!valid())return new Map();
+    const q=group.question,key=q?.reviewMediaBinding?.imageDataUrl;
+    if(!q?.id||!key||!/^[a-f0-9]{64}$/u.test(key)||q.imageDataUrl||q.reviewResolvedImage)continue;
+    const value=index.get(q.id)?.imageDataUrl;
+    if(typeof value!=='string'||value.length>1400000||
+       !/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/]+={0,2}$/u.test(value))continue;
+    try{
+      if(!checks.has(q.id)){
+        const bytes=new TextEncoder().encode(JSON.stringify(value));
+        const digest=await globalThis.crypto.subtle.digest('SHA-256',bytes);
+        checks.set(q.id,Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join(''));
+      }
+      if(valid()&&index.get(q.id)?.imageDataUrl===value&&checks.get(q.id)===key)found.set(group,value);
+    }catch{ /* Keep the original warning if the browser cannot verify the image. */ }
+  }
+  return valid()?found:new Map();
+}
+export function teacherTaskRubric(q,criteria,answer){
+  const base=[criteria,answer].filter(s=>typeof s==='string'&&s.trim()).join('\n').trim();
+  if(!base||q.type!=='gapfill'||criteria)return base;
+  const count=(q.text?.match(/\[[^\[\]]+\]/gu)||[]).length;
+  const share=Number(q.points)/count;
+  if(!count||share<=0||!Number.isInteger(2*share))return base;
+  return base+'\nJede der '+count+' Lücken einzeln prüfen. Für jede richtige Lücke '+
+    String(share).replace('.',',')+(share===1?' Punkt.':' Punkte.')+' Abweichungen bitte an der jeweiligen Lücke erklären.';
+}

@@ -82,3 +82,41 @@ test('unverified or conflicting decisions may never update the table',async()=>{
  await assert.rejects(session.save(group,group.rows[0],'0'));assert.equal(group.rows[0].submission.wilmaDecisionRevision,undefined);
  await assert.rejects(session.save(group,fixture().rows[0],'0'));
 });
+
+import {createHash} from 'node:crypto';
+import {verifiedTaskImages,teacherTaskRubric} from './wilma-tasks.mjs';
+const sampleImage='data:image/png;base64,QUJD';
+const boundMedia=v=>({...question(),reviewMediaUnavailable:true,
+  reviewMediaBinding:{imageDataUrl:createHash('sha256').update(JSON.stringify(v)).digest('hex')}});
+test('image preview requires both the original task ID and the original media digest, never changing the submission',async()=>{
+ const q=boundMedia(sampleImage),newer={...question('edited'),imageDataUrl:sampleImage};
+ const queue=make([sub('a',[q]),sub('b',[{...q,text:'Other'}])]);
+ const before=JSON.stringify(q);
+ const found=await verifiedTaskImages(queue,[newer],()=>true);
+ assert.equal(found.get(queue[0]),sampleImage);
+ assert.equal(found.get(queue[1]),sampleImage);
+ assert.equal(JSON.stringify(q),before);
+ assert.equal(request(queue[0],['a']).expectedQuestion,snap(q));
+ for(const candidates of [[],[{...newer,id:'old'}],[newer,newer],[{...newer,imageDataUrl:sampleImage+'ZA=='}],
+  [{...newer,imageDataUrl:'https://example.invalid/i'}]]){
+  assert.equal((await verifiedTaskImages(queue,candidates,()=>true)).size,0);
+ }
+});
+test('binding alone never admits a URL or markup and late sessions receive no preview',async()=>{
+ for(const data of ['https://example.invalid/a','data:image/svg+xml;base64,QUJD','data:image/png;base64,ab*','data:image/png;base64,']){
+  const q=boundMedia(data),current=[{...q,imageDataUrl:data}];
+  assert.equal((await verifiedTaskImages([{question:q}],current,()=>true)).size,0);
+ }
+ let live=true;
+ const q=boundMedia(sampleImage),a=verifiedTaskImages([{question:q}],[{...q,imageDataUrl:sampleImage}],()=>live);
+ live=false;
+ assert.equal((await a).size,0);
+});
+test('private criteria for open gaps are always bound to the exact point count and answers',()=>{
+ const q={type:'gapfill',text:'[a] [b] [c]',points:1.5};
+ const hint=teacherTaskRubric(q,'','Lücke 1: a, Lücke 2: b, Lücke 3: c');
+ assert.match(hint,/0,5/);assert.match(hint,/Lücke 2: b/);
+ assert.equal(teacherTaskRubric({...q,points:2},'','x'),'x');
+ assert.equal(teacherTaskRubric({type:'text'},'Weg','Wert'),'Weg\nWert');
+ assert.equal(teacherTaskRubric({type:'gapfill',text:'[A] [B]',points:1},'',''),'');
+});

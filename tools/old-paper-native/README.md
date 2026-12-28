@@ -1,5 +1,13 @@
 # GC-EXTENDED-QUESTION-TYPES-01 · Alte Probe digitalisieren
 
+## Korrektur und Klassenzuweisung · 28.12.2026
+
+Der Aufgabenvergleich nutzt die Bildbindung der jeweiligen Abgabe. Er zeigt ein lokal vorhandenes Aufgabenbild nur bei unveränderter Bindung zur passenden Aufgabe. Fehlt es oder hat es sich geändert, bleibt der Hinweis auf die fehlende Abbildung. Der Bewertungsstand und die Anfrage an Wilma bleiben dabei unverändert. „Bewertung aus der Aufgabe einsetzen“ kann bei Lücken die gleichmäßige Verteilung in halben oder ganzen Punkten ergänzen. Den Hinweis kontrollieren und bei Bedarf anpassen.
+
+Beim erneuten Gestalten eines neutral beschrifteten Motivs sucht der Editor eine genaue Übereinstimmung mit den eigenen Zeichnungen. Falls das Gerät abweichend zeichnet, bleibt das vorhandene Bild bis zur bewussten Neuauswahl erhalten.
+
+Die optionale Ergänzung für den Klassenbereich mit `node build-class-assignment.mjs <web> <ausgabe>` nach `build.mjs` im selben frischen Ausgabeverzeichnis erstellen. Der Eingang ist auf den geprüften Staging-Stand festgelegt. Den Hash separat anhand von `CLASSROOM.sha256` prüfen. `HOSTING.sha256` enthält nur die sechs sonstigen Webdateien. Bei der Zuweisung bleibt der gewählte Test bzw. die gewählte Klasse fest. Das noch offene Feld ausdrücklich auswählen. Entwürfe und beendete Tests dürfen keinen anderen Test vorwählen.
+
 ## Als Remy-Aufgaben aufbauen · 28.12.2026
 
 Arbeitsstand auf feature/local-staging-remy-probe-20261228 für gradecrew-staging-2026. Nur der Eintrag in der Übergabe mit überprüfter Hosting-Version gilt als Bereitstellungsnachweis. Production bleibt gesperrt.

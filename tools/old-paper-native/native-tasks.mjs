@@ -36,11 +36,11 @@ export function nativeEditorReady(q){
   }
   return true;
 }
-export function nativeFromSaved(q){
+export function nativeFromSaved(q,doc=null,draw=nativeIllustration){
   mustNative(nativeEditorReady(q),'Diese Aufgabe hat ein eigenes Bearbeitungsformat.');
   const source=remySourceReady(q);
   const card={text:source?paperPrompt(q):answerPrompt(q),type:q.type,points:q.points,colour:'teal',
-    fields:[],keys:[],...nativeDrawingSource(q)};
+    fields:[],keys:[],...nativeDrawingSource(q,doc,draw)};
   if(source){
     card.motif=guessNativeArt(card.text);
     card.caution='Original ersetzen';
