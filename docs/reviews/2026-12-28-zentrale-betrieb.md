@@ -32,3 +32,14 @@ Ein Auftrag über Codex nutzt die vorhandene Anmeldung und kann Kontingent verbr
 ## Wenn GitHub eine Pause verlangt
 
 Die Angabe oben rechts führt zu **Quellen & Betrieb**. Dort stehen der letzte erfolgreiche Abruf und bei einer Begrenzung der früheste Neuversuch. Die Zentrale übernimmt die Wartezeit von GitHub. Eine manuelle Aktualisierung verkürzt sie nicht. Die lokalen Einträge und der Abgleich der Projektchats bleiben verfügbar. Maßgeblich sind [GitHubs Hinweise zu Pausen und sequenziellen Abrufen](https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api) und die [Grenzen öffentlicher Anfragen](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api).
+
+## Am 28. Dezember auf diesem Mac geprüft
+
+Version **1.0.1** liegt am bisherigen Ort in den Benutzerprogrammen. Eine Suche im Mac nach „GradeCrew Zentrale“ ergibt einen Programmeintrag. Der Dienst läuft nur unter der lokalen Adresse 127.0.0.1. Die zweite Sicherung vor der letzten Korrektur liegt neben der ersten unter `2026-12-28-v1.0.0`. Beim Vergleich mit beiden Sicherungen waren sämtliche früheren Wissenseinträge, Ereignisse und Aufträge unverändert vorhanden.
+
+- **Heute** zeigte um 15:28 Uhr 166 Vorgänge und 40 ältere Prüfhinweise. Neun davon beziehen sich auf Martin. Das sind mögliche Aufgaben, die du erst nach Prüfung übernimmst. Bei #480 steht eine Rückmeldung aus. Für #482 und #483 gibt es eine gemeinsame Akte.
+- **Firmengedächtnis** enthält die angeheftete Entscheidung „Eine Zentrale am Mac“ bei GC-BRAIN-01. Der erste Tagesbericht blieb nach dem erneuten Öffnen abrufbar.
+- **Quellen & Betrieb** bestätigte nach der GitHub-Pause um 15:20:43 Uhr den automatischen Neuversuch. Ohne Eingriff wurden um 15:27:52 Uhr die 105 Projektchats und um 15:27:57 Uhr 141 offene Änderungsvorschläge, 3 GitHub-Aufgaben und 50 Prüfläufe erfasst. Drei Versionsadressen waren erreichbar. Acht ältere Testadressen antworteten mit HTTP 404. Alte Nachweise belegen dort keine aktuelle Verfügbarkeit.
+- **Suche** fand bei zwölf verschiedenen Begriffen auf demselben Bestand von 11.111 Textabschnitten dieselben Treffer in derselben Reihenfolge. Der Median nach Aufbau des Index sank von 26,37 auf 0,11 Millisekunden. Der einmalige Aufbau dauerte rund 201 Millisekunden. Die Messung gilt für die lokale Textsuche. Modelllaufzeit, Netzwerk und Programmstart sind davon unabhängig.
+
+Die [Auswertung der Videos und ihrer Links](2026-12-28-zentrale-praxis.md) dokumentiert, woher die Ideen für die Tagesansicht, die Quellenbelege und die Aufträge stammen.
