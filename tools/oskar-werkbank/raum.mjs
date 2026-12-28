@@ -1,0 +1,183 @@
+// OSKAR-0b9f576c. Server only. The client receives prompt and data, never examples or rubrics.
+const integer = (x, lo, hi) => Number.isInteger(x) && x >= lo && x <= hi;
+const shape = (a, ...keys) => a !== null && typeof a === 'object' && !Array.isArray(a)
+  && Object.keys(a).length === keys.length && keys.every(k => Object.hasOwn(a, k));
+const bits = (first, second) => Number(Boolean(first)) + Number(Boolean(second));
+const point = p => '(' + p[0] + ' | ' + p[1] + ')';
+
+const weg = {
+  id: 'weg', title: 'Zwei Wege zum Ziel', subject: 'Mathematik', grade: 5,
+  action: 'Eine Verschiebung in zwei rechtwinklige Teilwege zerlegen',
+  transfer: 'Geografie · Einen Weg auf einer Karte in Ost-West- und Nord-Süd-Strecke zerlegen.',
+  make(s) {
+    const start = [s % 2 ? 7 : 1, s % 4 < 2 ? 1 : 7];
+    const dx = (s % 2 ? -1 : 1) * (2 + Math.floor(s / 4));
+    const dy = (s % 4 < 2 ? 1 : -1) * (2 + (3 * s + 2) % 5);
+    const target = [start[0] + dx, start[1] + dy];
+    return {
+      prompt: 'Gehe von A ' + point(start) + ' nach B ' + point(target) +
+        '. Wische einmal waagrecht und einmal senkrecht. Du wählst die Reihenfolge. Du kannst auch die Pfeile nutzen.',
+      data: {start, target},
+      solution: [[dx, 0], [0, dy]], alternative: [[0, dy], [dx, 0]],
+      partial: [[dx, 0]], wrong: [[dx - Math.sign(dx), 0], [0, dy - Math.sign(dy)]]
+    };
+  },
+  gradeAnswer({start, target}, a) {
+    if (!Array.isArray(a) || a.length < 1 || a.length > 2) return 0;
+    let [x, y] = start, seenX = false, seenY = false;
+    for (const step of a) {
+      if (!Array.isArray(step) || step.length !== 2) return 0;
+      const [dx, dy] = step;
+      if (!integer(dx, -8, 8) || !integer(dy, -8, 8) || Boolean(dx) === Boolean(dy)) return 0;
+      if (dx ? seenX : seenY) return 0;
+      if (dx) seenX = true;
+      else seenY = true;
+      x += dx; y += dy;
+      if (!integer(x, 0, 8) || !integer(y, 0, 8)) return 0;
+    }
+    return bits(seenX && x === target[0], seenY && y === target[1]);
+  }
+};
+
+const schnitt = {
+  id: 'schnitt', title: 'Zwei Schnitte, ein Anteil', subject: 'Mathematik', grade: 7,
+  action: 'Zwei Schnittkanten unabhängig verschieben und die gemeinsame Fläche abgleichen',
+  transfer: 'Werken · Zwei Stoffbahnen mit einer Vorgabe für die Gesamtfläche zuschneiden.',
+  make(s) {
+    const percent = 20 + 5 * (s % 10), larger = s < 10 ? 'A' : 'B';
+    const total = percent * 40 / 100;
+    const cut = (big, small) => larger === 'A' ? [big, small] : [small, big];
+    return {
+      prompt: 'Schneide von beiden Papierstreifen links ein Stück ab. Die beiden farbigen Stücke sollen zusammen ' +
+        percent + ' % der 40 Felder bedecken. Das Stück von ' + larger + ' soll größer sein. Lass bei jedem Streifen einen Rest.',
+      data: {percent, larger},
+      solution: cut(total / 2 + 1, total / 2 - 1),
+      alternative: cut(total / 2 + 2, total / 2 - 2),
+      wrong: cut(1, 2), partial: cut(total / 2, total / 2)
+    };
+  },
+  gradeAnswer({percent, larger}, a) {
+    if (!Array.isArray(a) || a.length !== 2 || !integer(a[0], 1, 19) || !integer(a[1], 1, 19)) return 0;
+    return bits((a[0] + a[1]) * 100 === 40 * percent, larger === 'A' ? a[0] > a[1] : a[1] > a[0]);
+  }
+};
+
+const bezug = {
+  id: 'bezug', title: 'Gleicher Anteil, andere Menge', subject: 'Mathematik', grade: 6,
+  action: 'Eine Quote als Bruch einstellen und auf eine neue Gruppengröße übertragen',
+  transfer: 'Biologie · Keimquoten in verschieden großen Saatproben vergleichen.',
+  make(s) {
+    const [num, den] = [[2, 5], [3, 4], [3, 8], [1, 3], [3, 5]][s % 5];
+    const size = 4 + Math.floor(s / 5), sample = den * size, riders = num * size;
+    const scale = 7 + (s % 4) + (size === 7 ? 1 : 0), group = den * scale;
+    return {
+      prompt: 'Von ' + sample + ' Kindern aus der ersten Gruppe fahren ' + riders +
+        ' mit dem Rad. Baue diesen Anteil als Bruch mit höchstens 16 Teilen nach. Wie viele von ' + group +
+        ' Kindern müssten in der zweiten Gruppe mit dem Rad fahren, damit der Anteil gleich ist?',
+      data: {sample, riders, group},
+      solution: {num, den, count: num * scale},
+      alternative: {num: num * 2, den: den * 2, count: num * scale},
+      wrong: {num: 1, den: 2, count: 0}, partial: {num, den, count: riders}
+    };
+  },
+  gradeAnswer({sample, riders, group}, a) {
+    if (!shape(a, 'num', 'den', 'count') || !integer(a.den, 1, 16) || !integer(a.num, 0, a.den)
+      || (a.count !== null && !integer(a.count, 0, group))) return 0;
+    return bits(a.num * sample === riders * a.den, a.count !== null && a.count * sample === riders * group);
+  }
+};
+
+const hours = ['twelve','one','two','three','four','five','six','seven','eight','nine','ten','eleven'];
+const minutes = ['', 'five', 'ten', 'quarter', 'twenty', 'twenty-five', 'half'];
+function english(m) {
+  const hour = Math.floor(m / 60) % 12, minute = m % 60;
+  if (!minute) return hours[hour] + " o’clock";
+  if (minute <= 30) return minutes[minute / 5] + ' past ' + hours[hour];
+  return minutes[(60 - minute) / 5] + ' to ' + hours[(hour + 1) % 12];
+}
+const uhr = {
+  id: 'uhr', title: 'How long is the journey?', subject: 'Englisch', grade: 6,
+  action: 'Englische Uhrzeiten an einer Zeigeruhr einstellen und die Fahrzeit bestimmen',
+  transfer: 'Mathematik · Zeitabstände über den Stundenwechsel berechnen.',
+  make(s) {
+    const start = 6 * 60 + (s * 35) % 330, duration = 65 + 5 * (s % 11);
+    const end = (start + duration) % 720;
+    const startText = english(start), endText = english(end);
+    return {
+      prompt: 'The train leaves at ' + startText + ' and arrives at ' + endText +
+        '. Stelle die Ankunft auf der Uhr ein. Wie lange dauert die Fahrt? Sie dauert weniger als zwei Stunden. Du darfst alles in Minuten angeben.',
+      data: {startText, endText},
+      solution: {dial: end, h: 1, m: duration - 60},
+      alternative: {dial: end, h: 0, m: duration},
+      wrong: {dial: start, h: 0, m: 0}, partial: {dial: end, h: 0, m: duration - 60}
+    };
+  },
+  gradeAnswer({startText, endText}, a) {
+    if (!shape(a, 'dial', 'h', 'm') || (a.dial !== null && (!integer(a.dial, 0, 719) || a.dial % 5))
+      || (a.h !== null && !integer(a.h, 0, 1)) || (a.m !== null && !integer(a.m, 0, 119))) return 0;
+    const start = dialByText.get(startText), end = dialByText.get(endText);
+    if (start === undefined || end === undefined) return 0;
+    return bits(a.dial === end, (a.h ?? 0) * 60 + (a.m ?? 0) === (end - start + 720) % 720);
+  }
+};
+const dialByText = new Map(Array.from({length: 144}, (_, i) => [english(5 * i), 5 * i]));
+
+// Constrained synonym lists for a written laboratory exercise, not speech assessment.
+const scenes = [
+  ['bank', 'We sat on the bank.', 'The river flowed past our feet.', 'We stayed for ten minutes.', 'Ufer|Flussufer|Böschung|Uferböschung'],
+  ['bank', 'I visited the bank.', 'I needed to put money into my account.', 'My sister joined me.', 'Bank|Geldinstitut|Kreditinstitut|Bankfiliale|Geldhaus'],
+  ['coach', 'Our coach was late.', 'It had fifty seats and a luggage compartment.', 'It was a warm afternoon.', 'Reisebus|Bus|Fernbus|Omnibus'],
+  ['coach', 'We met our coach.', 'She trains our football team.', 'We met on Tuesday.', 'Trainerin|Fußballtrainerin|Coach|Trainer'],
+  ['flat', 'We rented a flat.', 'It has two bedrooms and a kitchen.', 'It was April.', 'Wohnung|Apartment|Appartement|Ferienwohnung'],
+  ['flat', 'The land was flat.', 'There were no hills or slopes.', 'We were in France.', 'flach|eben|platt|waagerecht'],
+  ['light', 'The bag was light.', 'It weighed only a few grams.', 'It was new.', 'leicht|sehr leicht|nicht schwer|federleicht'],
+  ['light', 'The light was gone.', 'We could not see anything in the dark.', 'We were all together.', 'Licht|Beleuchtung|Helligkeit'],
+  ['train', 'We caught the train.', 'We climbed into the last railway carriage.', 'We were in London.', 'Zug|Bahn|Eisenbahn'],
+  ['train', 'We train every day.', 'We practise football skills for a match.', 'We are on holiday.', 'trainieren|üben|wir trainieren|wir üben'],
+  ['book', 'We need to book early.', 'We want to reserve two hotel rooms.', 'We arrive in July.', 'buchen|reservieren|vorbestellen'],
+  ['book', 'I bought a book.', 'I read the first chapter on the bus.', 'It cost ten pounds.', 'Buch|Lesebuch|Band'],
+  ['right', 'Go right.', 'The entrance is opposite the left turn.', 'My cousin was there.', 'rechts|nach rechts|rechts abbiegen'],
+  ['right', 'Your answer was right.', 'You made no mistake.', 'We were in class.', 'richtig|korrekt|zutreffend|fehlerfrei'],
+  ['change', 'I got some change.', 'The cashier gave me two coins back.', 'We left at noon.', 'Wechselgeld|Rückgeld|Kleingeld|Restgeld'],
+  ['change', 'We must change here.', 'We need a different bus to get home.', 'It was Wednesday.', 'umsteigen|wechseln|den Bus wechseln|Bus wechseln'],
+  ['park', 'We can park here.', 'There is a free space for our car.', 'It is Saturday.', 'parken|einparken|das Auto abstellen|abstellen'],
+  ['park', 'I walked through the park.', 'I saw trees, lawns and a playground.', 'It was late.', 'Park|Grünanlage|Parkanlage|Stadtpark'],
+  ['match', 'We watched a match.', 'The final score was two nil.', 'We were in Scotland.', 'Spiel|Partie|Wettkampf|Match|Begegnung'],
+  ['match', 'I used a match.', 'I struck it to light a candle.', 'We were in Wales.', 'Streichholz|Zündholz']
+];
+function normalize(s) {
+  return s.trim().normalize('NFC').toLowerCase().replace(/^((der|die|das|ein|eine|einen|einem|den|dem|zu) +)/, '')
+    .replace(/[.!?]+$/, '').replace(/\s+/g,' ').replaceAll('ß','ss')
+    .replaceAll('ä','ae').replaceAll('ö','oe').replaceAll('ü','ue');
+}
+const reise = {
+  id: 'reise', title: 'Ein Wort auf Reisen', subject: 'Englisch', grade: 7,
+  action: 'Eine passende Übersetzung schreiben und mit einem zweiten Satz belegen',
+  transfer: 'Deutsch · Mehrdeutige Wörter durch den Kontext unterscheiden. Schriftlich, ohne Sprachaufnahme.',
+  make(s) {
+    const [word, target, key, filler, list] = scenes[s];
+    const clue = s % 2, sentences = clue === 0 ? [key, filler] : [filler, key];
+    const [first, second] = list.split('|');
+    return {
+      prompt: '„' + target + '“ Was bedeutet „' + word + '“ hier auf Deutsch? Schreibe ein passendes Wort oder eine kurze Wendung. Wähle den Satz, der die Bedeutung am besten belegt.',
+      data: {word, target, sentences},
+      solution: {text: first, clue}, alternative: {text: second, clue},
+      wrong: {text: 'Regenbogen', clue: 1 - clue}, partial: {text: first, clue: 1 - clue}
+    };
+  },
+  gradeAnswer({target, sentences}, a) {
+    if (!shape(a, 'text', 'clue') || typeof a.text !== 'string' || a.text.length > 64
+      || (a.clue !== null && !integer(a.clue, 0, 1))) return 0;
+    const scene = scenes.find(row => row[1] === target);
+    if (!scene) return 0;
+    return bits(scene[4].split('|').map(normalize).includes(normalize(a.text)), sentences[a.clue] === scene[2]);
+  }
+};
+
+export const models = [weg, schnitt, bezug, uhr, reise].map(model => ({
+  ...model,
+  make(seed) {
+    if (!integer(seed, 0, 19)) throw RangeError('Variante 0 bis 19 wählen');
+    return model.make(seed);
+  }
+}));
