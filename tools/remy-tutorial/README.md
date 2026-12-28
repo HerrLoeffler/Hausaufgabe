@@ -24,3 +24,20 @@ WEB ist eine lokale Kopie der öffentlichen Testumgebung mit workspace.html und 
 - proof.json enthält die Browserfassung, die geprüften Aktionen und Prüfsummen der benutzten Ressourcen. timeline.json entsteht erst bei Erfolg. Die Regie verwendet echte Browserbilder an den Bedienpunkten. Ausschnitte, Mauszeiger, Zeittakt, Sprechertext und die Leiste mit fünf Schritten werden für die Anleitung ergänzt. Die Rohaufnahme eines Tabs ist kein Ersatz für die abgenommene Anleitung.
 
 Bei einer neuen Oberfläche Screenshots, Wortlaut, Reihenfolge und Bildausschnitte von Hand kontrollieren. Für andere Fälle müssen Aufgaben, erwartete Auftragseigenschaften, Zeittakt und Sprachaufnahme zusammenpassen. Keine Schülerdaten oder vertraulichen Lehrmaterialien als Filmbeispiele verwenden.
+
+## Alte Probe digitalisieren
+
+Der zweite Ablauf gehört zu GC-EXTENDED-QUESTION-TYPES-01. Er benötigt den lokalen Ausgabeordner des Importzweigs und das dafür freigegebene, leere Preisrechnungsbeispiel. Die beiden Quelldateien und die deutsche Aufnahme nach original.json bleiben privat. Nur für diese Übung ist der bekannte Dateiabgleich hinterlegt. In der Oberfläche werden neutrale Dateinamen verwendet.
+
+```sh
+GC_RAW=1 node tools/remy-tutorial/capture-original.cjs "$WEB" "$BUILD" "$TAKE" "$SHEET" "$KEY"
+GC_ENGINE=webkit GC_CHECK=1 GC_ASSESSMENT_CORE="$CORE" GC_STUDENT_WIDTH=820 node tools/remy-tutorial/capture-original.cjs "$WEB" "$BUILD" "$CHECK" "$SHEET" "$KEY"
+node tools/remy-tutorial/render.cjs "$TAKE" "$WEB" "$WAV" "$OUT" proof
+node tools/remy-tutorial/render.cjs "$TAKE" "$WEB" "$WAV" "$OUT"
+```
+
+Der Bildschirmtest erwartet das geprüfte Paar SHEET und KEY. Das Werkzeug speichert keine Kopie des Lösungsschlüssels. In der Vorschau muss die ursprüngliche Zuordnung von neun Aufgaben, 29 Punkten und 54 Feldern vorliegen. Das absichtlich versetzte Feld wird mit Maus und Griff korrigiert und mit dem Ausgangszustand verglichen. Vor dem Speichern wird die kontrollierte Geometrie wiederhergestellt. Der Arbeitsstand enthält keine Probeantwort. Der zugehörige Film dauert 64,5 Sekunden.
+
+Der Einstieg der Testumgebung ist an ihren Hostnamen gebunden. Die Aufzeichnung nutzt in einem leeren Kontext diese Adresse. Jede Anfrage wird vorab abgefangen und aus dem lokalen Verzeichnis oder der Testdatenquelle beantwortet, alle übrigen werden abgewiesen. Service Worker sind deaktiviert. Chrome läuft bei diesem Test zusätzlich im Offlinemodus. WebKit würde in diesem Modus auch die lokal abgefangene Navigation verweigern. Keine Anmeldung, Serververbindung, Modellabfrage oder Veröffentlichung.
+
+Bei Angabe des lokalen kompilierten assessment-core.js als CORE startet nach der Vorschau zusätzlich der getrennte Schülerzugang. Die Breite ist standardmäßig 390 Pixel. Die echte Vertragsbildung, Eingabebereinigung und Auswertung laufen innerhalb des Tests. Die Funktionen für Start, Wiederaufnahme und Abgabe antworten aus dem Arbeitsspeicher. Geprüft werden die Maße jedes sichtbaren Feldes, der Wechsel der Darstellungsart, die Wiederherstellung von 53 Eingaben und das Fehlen der freiwilligen Nebenrechnung sowie privater Lösungen. Ohne CORE enthält der Nachweis keine Schülerabnahme. Die Testdateien sind ausschließlich für lokale Entwicklungszweige vorgesehen.

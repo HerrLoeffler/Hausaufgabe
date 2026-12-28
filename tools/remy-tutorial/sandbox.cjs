@@ -3,7 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
-const ORIGIN = 'http://127.0.0.1:35901';
+const LOOPBACK = 'http://127.0.0.1:35901';
 const types = {js:'application/javascript',mjs:'application/javascript',html:'text/html',css:'text/css',
   json:'application/json',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',svg:'image/svg+xml',
   webp:'image/webp',ico:'image/x-icon',woff2:'font/woff2',woff:'font/woff',wasm:'application/wasm',traineddata:'application/octet-stream'};
@@ -13,12 +13,15 @@ function localFile(dir,name) {
   const file=path.join(root,name);
   if(fs.existsSync(file)&&fs.realpathSync(file).startsWith(root+path.sep)&&fs.statSync(file).isFile()) return file;
 }
-async function sandbox({playwright,assets,build,engine='chromium',screen={width:1366,height:768},scale=1,touch=false,debug=false,extra={},recordVideo}){
+async function sandbox({playwright,assets,build,engine='chromium',screen={width:1366,height:768},scale=1,touch=false,debug=false,extra={},recordVideo,stageFixture=false}){
+  // The old-paper entry point is only present under the staging hostname.
+  // Fulfil every request locally. WebKit in offline emulation rejects even intercepted document navigations.
+  const ORIGIN=stageFixture?'https://gradecrew-staging-2026.web.app':LOOPBACK;
   assert(assets && fs.existsSync(path.join(assets,'workspace.html')), 'Provide a local snapshot of the workspace.');
   const browser=await playwright[engine].launch({headless:true, ...(engine==='chromium'?{channel:process.env.GC_CHROME_CHANNEL||undefined,args:['--disable-background-networking']}: {})});
   try {
     const context=await browser.newContext({locale:'de-DE',timezoneId:'Europe/Berlin',viewport:screen,hasTouch:touch,
-      deviceScaleFactor:scale,serviceWorkers:'block',recordVideo,reducedMotion:'reduce'});
+      deviceScaleFactor:scale,offline:stageFixture&&engine==='chromium',serviceWorkers:'block',recordVideo,reducedMotion:'reduce'});
     const blocked=[], missing=new Set(), errors=[], used=new Map();
     await context.routeWebSocket('**/*',ws=>{blocked.push('WebSocket');ws.close();});
     await context.route('**/*',async route=>{

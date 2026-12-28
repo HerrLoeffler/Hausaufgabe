@@ -162,7 +162,7 @@ async function capture({assets,build,out,playwright,engine='chromium',raw=false,
     throw e;
   }finally{await t.context.close();await t.close();}
 }
-module.exports={capture};
+module.exports={capture,position,waitPaint};
 if(require.main===module){
   const [assets,out,build]=process.argv.slice(2);
   capture({assets,out,build,playwright:require('playwright-core'),engine:process.env.GC_ENGINE||'chromium',

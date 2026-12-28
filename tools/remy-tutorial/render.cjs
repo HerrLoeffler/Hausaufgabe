@@ -7,12 +7,22 @@ const {once}=require('node:events');
 const fs=require('node:fs');
 const path=require('node:path');
 const assert=require('node:assert/strict');
-const script=require('./story.json');
+
 const [shots,assets,voice,target,mode]=process.argv.slice(2);
 const data=JSON.parse(fs.readFileSync(path.join(shots,'timeline.json')));
-assert(data.report.preview && data.report.actualRequestChecked && !data.report.published && !data.report.errors.length);
+const second=data.report.original===true;
+const guide=second?require('./original-scenes.cjs'):null;
+const script=second?require('./original.json'):require('./story.json');
+const heading=second?'Alte Probe digitalisieren':'Mit Remy eine Probe erstellen';
+const disclosure=second?'Lokaler Test mit Beispielkonto':'Demo mit simulierter KI-Antwort';
+assert(data.report.preview && !data.report.published && !data.report.errors.length);
+if(second){
+  assert(data.report.simulation&&data.report.blank&&data.report.corrected);
+  assert.deepEqual(data.report.counts,[18,6,4,7,4,4,4,4,3]);
+  assert.deepEqual(data.report.scores,[6,2,2,3,3,3,3,3,4]);
+}else assert(data.report.actualRequestChecked);
 assert.deepEqual(data.screen,{width:1440,height:960});
-const W=1920,H=1080,FPS=30,end=54;
+const W=1920,H=1080,FPS=30,end=second?64.5:54;
 const canvas=createCanvas(W,H),c=canvas.getContext('2d');
 const card={x:56,y:116,w:1808,h:804};
 const navy='#122349',blue='#2756CB',light='#ECF3FF',muted='#465D7B',white='#FFFFFF';
@@ -46,7 +56,7 @@ function gradient(){
   const g=c.createLinearGradient(0,0,W,H);g.addColorStop(0,'#F9FCFF');g.addColorStop(.64,'#ECF3FF');g.addColorStop(1,'#E0EBFF');
   c.fillStyle=g;c.fillRect(0,0,W,H);
 }
-let remy,home;
+let remy,home,result;
 function brand(x,y,scale){
   c.save();c.translate(x,y);c.scale(scale,scale);
   c.globalCompositeOperation='multiply';
@@ -60,6 +70,23 @@ function title(t){
   circle(1486,539,450,'#D6E4FF');
   circle(1486,539,399,'#BDD5FF');
   circle(1486,539,428,null,white,2);
+  if(second){
+    brand(121,98,1.2);
+    const shift=12*(1-mix(t,0,.54));
+    label('Alte Probe',116,436+shift,137,750,blue);
+    label('digitalisieren',116,588+shift,126,750);
+    rect(123,754,70,6,3,blue);
+    label('Preisrechnung   /   Klasse 7',216,758,40,600,muted);
+    label('Lokaler Bedienungstest mit Beispielkonto',124,994,27,550,muted);
+    const r=data.marks.result;
+    c.save();c.translate(1427,532);c.rotate(-.05+.028*mix(t,.1,4));
+    const w=812,h=w*r.height/r.width;
+    shadow(35,14,'rgba(24,47,94,.22)');rect(-w/2-24,-h/2-24,w+48,h+48,25,white);
+    shadow(0,0,'transparent');
+    c.drawImage(result,r.x*2,r.y*2,r.width*2,r.height*2,-w/2,-h/2,w,h);
+    c.restore();
+    return;
+  }
   const a=mix(t,0,.49);
   brand(121,98,1.2);
   ink(.65+.35*a,()=>{
@@ -74,7 +101,7 @@ function title(t){
   c.drawImage(remy,1095,107,w,w*remy.height/remy.width);
   ink(.88,()=>label('Bedienungstest mit simulierter KI-Antwort',124,995,27,550,muted));
 }
-const steps=[
+const steps=guide?.steps||[
   [3.65,1,'Remy öffnen','Klicke in „Meine Tests“ auf „Mit Remy erstellen“.'],
   [8.52,2,'Probe festlegen','Wähle Mathematik und Klasse 7.'],
   [13.63,2,'Probe festlegen','Gib als Thema „Rabatt beim Einkaufen“ ein.'],
@@ -90,7 +117,7 @@ const steps=[
   [50.62,5,'Probe prüfen','Die Probe bleibt bis zur Veröffentlichung privat.']
 ];
 // A track for each actual scroll or view change, in CSS pixels. x, y, width.
-const track=[
+const track=guide?.track||[
   [0,0,0,1440],[4.32,0,0,1440],[5.6,15,85,852],[7.54,15,85,852],
   [7.56,0,82,1072],[8.95,0,111,1014],[9.39,0,280,950],
   [9.4,0,84,875],[10.49,10,180,773],[13.46,10,180,773],
@@ -127,7 +154,8 @@ function point(a){
 }
 function highlight(a,t,cam){
   const dt=t-a.time;
-  if(dt<-.86 || dt>.53)return;
+  if(dt<-.86 || dt>.53||a.until)return;
+  if(second&&dt>.12)return;
   const r=a.rect;
   const x=(r.x-cam.x)*cam.scale,y=(r.y-cam.y)*cam.scale,w=r.w*cam.scale,h=r.h*cam.scale;
   const alpha=mix(dt,-.86,-.39)*(1-mix(dt,.02,.45));
@@ -141,28 +169,32 @@ function pointer(t,cam){
   if(!active)return;
   const dt=t-active.time;
   const p=point(active);
+  if(active.until&&dt>=0){
+    const u=Math.min(1,dt/(active.until-active.time));
+    p.x+=u*active.dx;p.y+=u*active.dy;
+  }
   const start=p.x>840?-96:88;
   const u=1-mix(dt,-.98,-.10);
   const x=(p.x-cam.x)*cam.scale+u*start;
   const y=(p.y-cam.y)*cam.scale+100*u-19*Math.sin(Math.PI*u);
   const viewChange=['open','generate','edit','preview'].includes(active.key);
-  const hold=viewChange ? .14 : .43;
+  const hold=active.until?active.until-active.time+.15:(second||viewChange) ? .14 : .43;
   if(dt>hold)return;
   ink(mix(dt,-.98,-.70)*(1-mix(dt,hold*.55,hold)),()=>{
     const tap=mix(dt,-.13,0)*(1-mix(dt,0,.13));
     circle(x,y,24,'#FFD26680');
-    if(dt>=0)circle(x,y,23+55*mix(dt,0,.45),null,'#F49A19',4);
+    if(dt>=0)circle(x,y,23+(active.until?10:55)*mix(dt,0,.45),null,'#F49A19',4);
     drawPointer(x,y,tap);
   });
 }
 function compose(t,img){
   gradient();
-  const [,step,heading,tip]=steps.findLast(([at])=>at<=t)||steps[0];
+  const [,step,chapter,tip]=steps.findLast(([at])=>at<=t)||steps[0];
   brand(53,26,.88);
   rect(330,37,2,36,1,'#B6C7E4');
-  label('Mit Remy eine Probe erstellen',368,55,33,600);
+  label(heading,368,55,33,600);
   circle(1473,54,7,blue);
-  label('Demo mit simulierter KI-Antwort',1494,55,24,550,muted);
+  label(disclosure,1494,55,24,550,muted);
   c.save();shadow(37,13,'rgba(20,50,99,.13)');rect(card.x,card.y,card.w,card.h,29,white);c.restore();
   const cam=camera(t);
   c.save();rect(card.x,card.y,card.w,card.h,29);c.clip();c.translate(card.x,card.y);
@@ -174,10 +206,10 @@ function compose(t,img){
   rect(card.x,card.y,card.w,card.h,29,null,'#C6D5EE',1.8);
   circle(89,991,33,blue);
   label(String(step),89,992,34,760,white,'center');
-  label(heading,145,992,35,740);
+  label(chapter,145,992,35,740);
   rect(511,969,2,44,1,'#B4C4E1');
   label(tip,551,993,37,550,navy);
-  const chapterTimes=[3.65,8.52,22.65,32.76,43.04,end];
+  const chapterTimes=guide?.chapterTimes||[3.65,8.52,22.65,32.76,43.04,end];
   for(let i=0;i<5;i++){
     const x=56+i*364, len=352;
     rect(x,1050,len,6,3,'#C3D2F0');
@@ -198,12 +230,13 @@ async function frame(t){
 }
 function time(t){return new Date(t*1000).toISOString().slice(11,23);}
 async function main(){
-  remy=await loadImage(path.join(assets,'assets/gradecrew/remy-test-creation-typewriter.png'));
+  if(second)result=await loadImage(path.join(shots,'result.png'));
+  else remy=await loadImage(path.join(assets,'assets/gradecrew/remy-test-creation-typewriter.png'));
   home=await loadImage(path.join(shots,'home.png'));
   const vtt=target+'.vtt';
   fs.writeFileSync(vtt,'WEBVTT\n\n'+script.map(([a,b,text])=>time(a)+' --> '+time(b)+'\n'+text+'\n').join('\n'));
   if(mode==='proof'){
-    for(const t of [2,4.7,7.27,8.31,10.32,13.43,16.98,21.04,25.58,31.9,33.88,36.55,39.6,41.92,44.33,46.54,47.87,50.06,52.4]){
+    for(const t of guide?.proof||[2,4.7,7.27,8.31,10.32,13.43,16.98,21.04,25.58,31.9,33.88,36.55,39.6,41.92,44.33,46.54,47.87,50.06,52.4]){
       await frame(t);
       fs.writeFileSync(target+'-'+t+'.png',canvas.toBuffer('image/png'));
     }
@@ -215,7 +248,7 @@ async function main(){
     '-crf','16','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',
     '-vf','scale=out_color_matrix=bt709','-c:a','aac','-af','loudnorm=I=-16:LRA=9:TP=-1.5','-b:a','192k','-ar','48000',
     '-c:s','mov_text','-metadata:s:s:0','language=deu','-metadata:s:a:0','language=deu',
-    '-metadata','title=Mit Remy eine Probe erstellen','-metadata','comment=GradeCrew • Automatischer Bedienungstest mit Beispieldaten und simulierter KI-Antwort',
+    '-metadata','title='+heading,'-metadata','comment=GradeCrew • Automatischer Bedienungstest • '+disclosure,
     '-movflags','+faststart',target+'.mp4'],{stdio:['pipe','ignore','inherit']});
   const done=once(ff,'close');
   try{

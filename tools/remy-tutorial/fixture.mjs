@@ -1,5 +1,5 @@
 // Synthetic teacher & prepared answer. Only served inside the recording context.
-if (location.origin!=='http://127.0.0.1:35901') throw Error('Nur im lokalen Bedienungstest.');
+if (typeof window.__demoStore!=='function'||!['http://127.0.0.1:35901','https://gradecrew-staging-2026.web.app'].includes(location.origin)) throw Error('Nur im lokalen Bedienungstest.');
 const teacher={uid:'demo-teacher',displayName:'Lehrkraft Demo',email:'demo@example.invalid',emailVerified:true,getIdToken:async()=>'demo'};
 const created=Date.now()-35000;
 const dbData={['users/'+teacher.uid]:{displayName:teacher.displayName,role:'teacher',crewTourCompletedAt:created,
@@ -62,7 +62,16 @@ function prepare(request){
 }
 export const httpsCallable=(_,name)=>async request=>{
   log.push({name,action:request?.action});
+  if(typeof window.__paperApi==='function'&&['getAssessmentInfo','startAssessmentAttempt','resumeAssessmentAttempt','submitAssessmentAttempt'].includes(name))
+    return {data:await window.__paperApi(name,request)};
   if(name==='billingPilot'&&request?.action==='access')return {data:{enforced:true,featureCodes:['test.edit','test.create','test.ai'],status:'active'}};
+  if(name==='billingPilot'&&request?.action==='createQuiz'){
+    if(request.kind!=='manual'||!request.quiz||request.quiz.published||request.questions)no();
+    const code='TSTP2DE8';
+    if(dbData['quizzes/'+code])no();
+    await setDoc({path:'quizzes/'+code},{...request.quiz,ownerId:teacher.uid,accessCode:code,createdAt:Date.now(),updatedAt:Date.now()});
+    return {data:{code}};
+  }
   if(name==='startAiTestJob'){
     window.__demoRequest=request;
     return prepare(request);
