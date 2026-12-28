@@ -8,7 +8,8 @@ export function addEditorSave(app,once){
   quiz:state.currentQuiz,dirty:state.isDirty
 }));
 async function saveCurrentQuiz(showMessage = true) {
-  if(guestTourRepo||state.currentQuiz?.digitization?.version===1||firebaseConfig.projectId!=='gradecrew-staging-2026')
+  if(guestTourRepo||extendedPreview||state.currentQuiz?.digitization?.version===1||
+    firebaseConfig.projectId!=='gradecrew-staging-2026'||location.origin!=='https://gradecrew-staging-2026.web.app')
     return writeCurrentQuiz(showMessage);
   return saveEditorOnce(scope=>writeCurrentQuiz(showMessage,scope));
 }

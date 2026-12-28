@@ -184,9 +184,9 @@ function styleStudentTable(section,q){
         .gcLearnerTable .answer-table:is(.manyColumns,.veryWide) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
         .gcLearnerTable .answer-table:is(.manyColumns,.veryWide) tbody{display:grid;gap:12px}
         .gcLearnerTable .answer-table:is(.manyColumns,.veryWide) tr{display:grid;min-width:0;border:1px solid #d5e1f1;border-radius:10px;background:white}
-        .gcLearnerTable .answer-table:is(.manyColumns,.veryWide) td[data-col]{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:6px;border:0;padding:9px}
+        .gcLearnerTable .answer-table:is(.manyColumns,.veryWide) td[data-col]{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);align-items:center;gap:6px;border:0;padding:8px}
         .gcLearnerTable .answer-table:is(.manyColumns,.veryWide) td+td[data-col]{border-top:1px solid #d5e1f1}
-        .gcLearnerTable td[data-col]::before{content:attr(data-col);font-weight:650;color:#335477}
+        .gcLearnerTable td[data-col]::before{content:attr(data-col);font-weight:650;color:#335477;hyphens:auto;font-size:14px}
       }
       @container (min-width:601px) and (max-width:780px){
         .gcLearnerTable .answer-table.veryWide :is(th,td){padding:6px}

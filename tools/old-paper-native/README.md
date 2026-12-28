@@ -1,5 +1,11 @@
 # GC-EXTENDED-QUESTION-TYPES-01 · Alte Probe digitalisieren
 
+## Tabellen kontrollieren und Speichern · 28.12.2026
+
+Die Klasse sieht den öffentlichen Tabellentitel über den Eingaben. In der Lehreransicht „Aufgaben prüfen“ zeigt jede abgegebene Text- oder Zahlentabelle an, wie viele Zellen zum privaten Lösungsschlüssel passen. Aufklappen, um Zeile, Spalte, Eingabe und erwartete Antwort zu vergleichen. Die Markierung beruht auf der Regelprüfung. Die Lehrkraft entscheidet über die Punkte. „Bewertung aus der Aufgabe einsetzen“ schlägt bei passender Gesamtpunktzahl eine gleichmäßige Aufteilung in halben oder ganzen Punkten vor. Eigene Teilpunkte und Ausnahmen bitte im Korrekturhinweis ergänzen.
+
+In der Staging-Arbeitsfläche warten gleichzeitiges Speichern und Öffnen einer Vorschau auf dieselbe Speicherbestätigung. Bei weiteren Eingaben währenddessen den aktualisierten Entwurf noch einmal speichern. Die Vorschau bleibt in diesem Fall geschlossen. Die separate lokale Führung und die vorhandene Digitalisierung mit eigener Versionsverwaltung behalten ihre Speicherwege.
+
 ## Andere Druckformen und einzelne Felder · 28.12.2026
 
 Auswahlantworten können nebeneinander oder untereinander stehen. Der Import erwartet leere Kästchen oder eine durchgehende Buchstabenfolge mit einer passenden Arbeitsanweisung. Eine Reihe benannter Schreiblinien, etwa „Korrektur“ und „Begründung“, wird zu einzelnen Feldern derselben Antwort. Die Pfeile verschieben ganze Antworten einschließlich der Markierung oder einzelne Felder mit dem Merkmal „Freiwillig“. Kontrolliere nach einer Änderung der Reihenfolge auch den Wortlaut der Musterlösung.

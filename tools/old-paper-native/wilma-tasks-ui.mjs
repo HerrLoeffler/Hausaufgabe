@@ -222,7 +222,7 @@ export function mountTeacherAssessment({doc,host,quiz,submissions,questions,isCu
           const tr=make('tr',c.matches?'':'gctChanged'),th=make('th','','Z. '+c.row+' · '+c.title);
           th.scope='row';
           const value=make('td','',c.actual||'Leer');
-          value.append(make('small','',c.matches?'Stimmt':'Abweichung'));
+          value.append(make('small','',c.matches?'Stimmt':'Weicht ab'));
           tr.append(th,value,make('td','',c.expected));body.append(tr);
         }
         grid.append(thead,body);compare.append(grid);answer.append(compare);

@@ -122,7 +122,7 @@ dialog.rnDialog[open] select[aria-label]{-webkit-appearance:none;appearance:none
   .rnStudent .rnWide tr:not(:first-of-type){display:grid;border:1px solid #d5e1f1;border-radius:9px}
   .rnStudent .rnWide td[data-title]{display:grid;align-items:center;gap:6px;grid-template-columns:1fr 1fr;border:0;overflow-wrap:anywhere}
   .rnStudent .rnWide td[data-title]+td{border-top:1px solid #d5e1f1}
-  .rnStudent .rnWide td[data-title]::before{content:attr(data-title);font-weight:650;color:#335477}
+  .rnStudent .rnWide td[data-title]::before{content:attr(data-title);font-weight:650;color:#335477;hyphens:auto}
 }
 .rnStudent th,.rnStudent td{overflow-wrap:normal;word-break:normal;hyphens:auto}
 .rnDialog .rnNavText strong{font-size:13px}
