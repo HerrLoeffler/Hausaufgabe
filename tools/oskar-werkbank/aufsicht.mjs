@@ -48,14 +48,14 @@ function checkAnswer(model, data, answer, expected, label, issue) {
   }
 }
 
-export function inspect(model) {
+export function inspect(model, solve) {
   const {id,title,subject,grade,action,transfer} = model;
   const digest = createHash('sha256').update(JSON.stringify([
-    id,title,subject,grade,action,transfer,String(model.make),String(model.gradeAnswer)
+    id,title,subject,grade,action,transfer,String(model.make),String(model.gradeAnswer),String(model.reviewReason),typeof solve==="function"
   ]));
   const issues = [];
   const seen = new Set();
-  let passed = 0;
+  let passed = 0, solved = 0;
   for (let seed = 0; seed < total; seed++) {
     const reasons = new Set();
     const issue = reason => reasons.add(reason);
@@ -86,6 +86,14 @@ export function inspect(model) {
       for (const blank of [null,undefined,'','  ',{},[],blankForm(variant.solution)]) {
         checkAnswer(model,data,blank,0,'Leere Eingabe',issue);
       }
+      if(typeof solve==='function'){
+        step='Gegenprobe nur aus sichtbarem Material';
+        const chosen=solve({id,prompt,data:structuredClone(data)});
+        const accepted=chosen!=null && !model.reviewReason?.(data,chosen) &&
+          model.gradeAnswer(structuredClone(data),structuredClone(chosen))===2;
+        if(!accepted)issue('Gegenprobe abweichend. Auftrag, Lösung und Alternativen nachprüfen.');
+        else solved++;
+      }
       // A repeated answer after other attempts must not inherit their score.
       checkAnswer(model,data,variant.solution,2,'Wiederholte Musterlösung',issue);
     } catch {
@@ -95,17 +103,17 @@ export function inspect(model) {
     else for (const reason of reasons) issues.push({seed,reason});
   }
   const signature = digest.update(JSON.stringify(issues)).digest('hex');
-  return {id,passed,total,issues,signature};
+  return {id,passed,total,issues,signature,...(typeof solve==="function"?{solved}:{})};
 }
 
-export function monitor(models, previous = []) {
+export function monitor(models, previous = [], solve) {
   const ids = new Set();
   const reports = models.map(model => {
     if (typeof model?.id !== 'string' || !model.id.trim() || ids.has(model.id)) {
       throw new Error('Jedes Modell benötigt eine eindeutige Kennung.');
     }
     ids.add(model.id);
-    return inspect(model);
+    return inspect(model,solve);
   });
   const actions = reports.map(({id,issues}) => {
     if (!issues.length) {

@@ -196,3 +196,35 @@ test('Wald · 10 unabhängige Zielorte, bisherige 10 Wege erhalten, keine doppel
   assert.equal(tasks[19].data.context,'Farne');
   for(const previous of old)assert.ok(views.has(previous.join(',')));
 });
+
+test('Reise · der Beleg passt zum Kontext und die Nummer verrät seine Position nicht',()=>{
+  const clues = ['river','account','seats','football team','bedrooms','hills','grams','dark','railway',
+    'football skills','reserve','chapter','left','mistake','coins','different bus','our car','trees','score','candle'];
+  const firstByParity=[0,0];
+  for(const [seed,word] of clues.entries()){
+    const {data}=reise.make(seed);
+    const clue=data.sentences.findIndex(text=>text.includes(word));
+    assert.notEqual(clue,-1);
+    assert.equal(reise.gradeAnswer(data,{text:'',clue}),1);
+    assert.equal(reise.gradeAnswer(data,{text:'',clue:1-clue}),0);
+    if(clue===0) firstByParity[seed%2]++;
+  }
+  assert.deepEqual(firstByParity,[5,5]);
+});
+
+test('Zahleneingaben · ungültige zweite Eingabe von echter Teilantwort unterscheiden',async()=>{
+  const {execute}=await import('./kern.mjs');
+  for(const [id,partial,invalid] of [
+    ['uhr',{dial:145,h:null,m:null},[{h:2,m:0},{h:2,m:-55},{m:120},{m:1.5},{h:'1'},{extra:1}]],
+    ['bezug',{num:2,den:5,count:null},[{count:36},{count:-1},{count:1.5},{count:'14'},{extra:1}]]
+  ]){
+    const {revision}=execute({op:'open',id,seed:0});
+    const score=answer=>execute({op:'score',id,seed:0,revision,answer});
+    assert.equal(score(partial).points,1);
+    for(const bad of invalid){
+      const reply=score({...partial,...bad});
+      assert.equal(reply.points,null);
+      assert.match(reply.manual,/Eingabe/);
+    }
+  }
+});

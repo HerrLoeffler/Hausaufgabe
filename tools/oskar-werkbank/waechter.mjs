@@ -6,11 +6,11 @@ import {createHash, randomUUID} from 'node:crypto';
 import {parseArgs, isDeepStrictEqual} from 'node:util';
 
 const base = import.meta.dirname;
-const tracked = ['aufsicht.mjs','probe.mjs','raum.mjs','probe-ui.mjs','raum-ui.mjs'];
+const tracked = ['ziel.mjs','blind-probe.mjs','blind-raum.mjs','app.mjs','kern.mjs','aufsicht.mjs','probe.mjs','raum.mjs','probe-ui.mjs','raum-ui.mjs'];
 const digest = value => createHash('sha256').update(value).digest('hex');
 const hash = data => digest(JSON.stringify(data));
 const mode = {mode:0o600, flag:'wx', flush:true};
-const scope = 'Lokale Modellprüfung und Zuordnung der Bedienmodule. Keine Browser-, KI- oder Fachfreigabe.';
+const scope = 'Lokale Modellprüfung, regelbasierte Zweitlösungen und Zuordnung der Bedienmodule. Keine Browser-, KI- oder Fachfreigabe.';
 
 function revision() {
   const sources = {};
@@ -44,7 +44,7 @@ async function worker() {
   const reply = result => fs.writeFileSync(3,JSON.stringify(result));
   let phase = 'aufsicht.mjs';
   try {
-    const {inspect,monitor} = await import('./aufsicht.mjs');
+    const {review} = await import('./ziel.mjs');
     const models = [];
     for (const group of ['probe','raum']) {
       phase = group + '.mjs';
@@ -58,8 +58,8 @@ async function worker() {
     }
     phase = 'Variantenprüfung';
     const past = JSON.parse(fs.readFileSync(0,'utf8'));
-    const snapshot = models.map(inspect);
-    const result = monitor(models,distinctHistory(snapshot,past));
+    const snapshot = review(models).reports;
+    const result = review(models,distinctHistory(snapshot,past));
     if (!isDeepStrictEqual(snapshot,result.reports)) {
       return reply({error:'Prüfdaten sind bei wiederholter Auswertung nicht stabil.'});
     }

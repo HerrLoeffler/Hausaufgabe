@@ -20,7 +20,7 @@ STUDIO_GZ = "48bbece07b267d42df1df6489786b06c3610f1954c58da52413ed693b559faaf"
 STUDIO = "/remy-labor/studio/"
 PAGE = STUDIO + "oskar-werkstatt.mjs"
 WEB = ("index.html", "app.mjs", "styles.css", "raum-ui.mjs", "probe-ui.mjs")
-SERVER = ("kern.mjs", "aufsicht.mjs", "raum.mjs", "probe.mjs")
+SERVER = ("ziel.mjs", "blind-probe.mjs", "blind-raum.mjs", "kern.mjs", "aufsicht.mjs", "raum.mjs", "probe.mjs")
 PREFIX = "tools/remy-mehrfeld30/"
 ENTRY = PREFIX + "server.cjs"
 ROUTE = """  if(data.action==='oskarWerkbank')return require('./werkbank/author.cjs')(

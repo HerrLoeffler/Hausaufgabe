@@ -1,7 +1,7 @@
 // Private authoring preview only. Never accept model code, data, rubrics, or point values from the client.
 import {models as space} from './raum.mjs';
 import {models as proof} from './probe.mjs';
-import {monitor} from './aufsicht.mjs';
+import {review as monitor} from './ziel.mjs';
 const catalog = [...space,...proof];
 const byId = new Map(catalog.map(m=>[m.id,m]));
 let cached;

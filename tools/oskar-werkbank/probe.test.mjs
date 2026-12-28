@@ -158,3 +158,18 @@ test('Watt · zehn Sätze aus der Staging-Reihe verwenden eigene serverseitige B
   }
   assert.equal(examples[18].data.words.join(' '),'Das Mädchen hat eine Muschel in den Eimer gelegt');
 });
+
+test('Pluralprobe · alternative Formen gelten nur beim zugehörigen Subjekt und passendem Verb',()=>{
+  for (const [seed,subject,other,form] of [
+    [16,'die Jungs','die Jungen','haben'],
+    [19,'die Delphine','die Delfine','sind']
+  ]) {
+    const {data}=de.make(seed);
+    for(const word of [subject,other,subject.toUpperCase()]) {
+      assert.equal(de.gradeAnswer(data,{pick:2,subject:word,form}),2);
+      assert.equal(de.gradeAnswer(data,{pick:2,subject:word,form:'hat'}),1);
+    }
+    assert.equal(de.gradeAnswer(de.make(10).data,{pick:2,subject,form:'haben'}),1);
+    assert.ok(!JSON.stringify(data).includes(subject.split(' ')[1]));
+  }
+});

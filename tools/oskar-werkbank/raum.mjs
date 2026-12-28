@@ -83,6 +83,10 @@ const schnitt = {
   }
 };
 
+function validRatio({group}, a) {
+  return shape(a, 'num', 'den', 'count') && integer(a.den, 1, 16) && integer(a.num, 0, a.den)
+    && (a.count === null || integer(a.count, 0, group));
+}
 const bezug = {
   id: 'bezug', title: 'Gleicher Anteil, andere Menge', subject: 'Mathematik', grade: 6,
   action: 'Eine Quote als Bruch einstellen und auf eine neue Gruppengröße übertragen',
@@ -101,9 +105,12 @@ const bezug = {
       wrong: {num: 1, den: 2, count: 0}, partial: {num, den, count: riders}
     };
   },
-  gradeAnswer({sample, riders, group}, a) {
-    if (!shape(a, 'num', 'den', 'count') || !integer(a.den, 1, 16) || !integer(a.num, 0, a.den)
-      || (a.count !== null && !integer(a.count, 0, group))) return 0;
+  reviewReason(data, a) {
+    return validRatio(data, a) ? '' : 'Eingabe ungültig. Prüfe den Bruch und die Kinderzahl (0 bis ' + data.group + ').';
+  },
+  gradeAnswer(data, a) {
+    if (!validRatio(data, a)) return 0;
+    const {sample, riders, group} = data;
     return bits(a.num * sample === riders * a.den, a.count !== null && a.count * sample === riders * group);
   }
 };
@@ -131,6 +138,10 @@ const arrivals = [
   'twenty past eleven', 'five past six',
   'half past five', 'twenty to ten'
 ];
+function validTime(a) {
+  return shape(a, 'dial', 'h', 'm') && (a.dial === null || (integer(a.dial, 0, 719) && a.dial % 5 === 0))
+    && (a.h === null || integer(a.h, 0, 1)) && (a.m === null || integer(a.m, 0, 119));
+}
 const uhr = {
   id: 'uhr', title: 'How long is the journey?', subject: 'Englisch', grade: 6,
   action: 'Englische Uhrzeiten an einer Zeigeruhr einstellen und die Fahrzeit bestimmen',
@@ -149,9 +160,11 @@ const uhr = {
       wrong: {dial: start, h: 0, m: 0}, partial: {dial: end, h: 0, m: duration - 60}
     };
   },
+  reviewReason(data, a) {
+    return validTime(a) ? '' : 'Eingabe ungültig. Prüfe die Uhr, die Stunden (0 oder 1) und die Minuten (0 bis 119).';
+  },
   gradeAnswer({startText, endText}, a) {
-    if (!shape(a, 'dial', 'h', 'm') || (a.dial !== null && (!integer(a.dial, 0, 719) || a.dial % 5))
-      || (a.h !== null && !integer(a.h, 0, 1)) || (a.m !== null && !integer(a.m, 0, 119))) return 0;
+    if (!validTime(a)) return 0;
     const start = dialByText.get(startText), end = dialByText.get(endText);
     if (start === undefined || end === undefined) return 0;
     return bits(a.dial === end, (a.h ?? 0) * 60 + (a.m ?? 0) === (end - start + 720) % 720);
@@ -195,13 +208,15 @@ function written(a) {
 function known(scene, text) {
   return scene[5].split('|').map(normalize).includes(normalize(text));
 }
+// Both cue positions occur five times for odd and five times for even variant numbers.
+const cuePositions = [0,1,1,0,1,1,0,0,0,1, 0,1,0,0,1,0,1,1,1,0];
 const reise = {
   id: 'reise', title: 'Ein Wort auf Reisen', subject: 'Englisch', grade: 7,
   action: 'Eine passende Übersetzung schreiben und mit einem zweiten Satz belegen',
   transfer: 'Deutsch · Mehrdeutige Wörter durch den Kontext unterscheiden. Schriftlich, ohne Sprachaufnahme.',
   make(s) {
     const [sceneId, word, target, key, filler, list] = scenes[s];
-    const clue = s % 2, sentences = clue === 0 ? [key, filler] : [filler, key];
+    const clue = cuePositions[s], sentences = clue === 0 ? [key, filler] : [filler, key];
     const [first, second] = list.split('|');
     return {
       prompt: '„' + target + '“ Was bedeutet „' + word + '“ hier auf Deutsch? Schreibe ein passendes Wort oder eine kurze Wendung. Wähle den Satz, der die Bedeutung am besten belegt.',

@@ -158,6 +158,8 @@ async function report(){
  const status=add(body,'p','Technische Prüfung …');status.id='reportStatus';
  const table=add(body,'div');
  add(body,'p','Die Prüfung umfasst nur die Originalvarianten mit Beispielantworten, Teilpunkten, leeren Eingaben und erneutem Laden der Daten. Eigene Entwürfe sind ausgenommen. Keine Unterrichtsfreigabe.','small');
+ add(body,'h3','Was vor der Freigabe fehlt');
+ add(body,'p','Für alle zehn Modelle stehen der unabhängige Fachcheck, Änderungen mit Emmi, der Gerätetest und eine echte Abgabe mit Wilma aus. Eine Vormerkung für Remy ist deine Empfehlung.');
  add(body,'h3','Testify · 28. Dezember 2026');
  add(body,'p','Die drei Online-Reihen lieferten Ausgangsmaterial. Die erweiterten Bedienwege werden hier separat erprobt.');
  for(const [name,count] of [['Meer · Verbformen','10/10'],['England · Zeitangaben','10/10'],['Wald · Koordinaten','9/10']]){
@@ -170,6 +172,8 @@ async function report(){
   const c=await call({op:'check'});
   const n=c.reports.reduce((s,r)=>s+r.passed,0);
   status.textContent=(offline?'Beim Erstellen der Datei geprüft · ':'')+n+' von '+c.reports.length*20+' Varianten technisch bestanden';
+  const count=c.reports.reduce((n,r)=>n+(r.solved||0),0);
+  add(table,'p',count+' regelbasierte Zweitlösungen stimmen mit der Bewertung überein. Die Prüfprogramme erhalten nur die sichtbaren Angaben. Die fachliche Prüfung durch eine weitere Person steht aus.','small');
   for(const [i,m] of models.entries()){
     const r=c.reports.find(x=>x.id===m.id),row=add(table,'div','','check-row');
     add(row,'span',names[i]);add(row,'strong',r.passed+' / '+r.total);

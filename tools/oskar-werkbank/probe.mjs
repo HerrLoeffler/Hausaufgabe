@@ -29,16 +29,16 @@ const pairs = [
   ['watt-04', 'Der Fischer hat am Hafen ein Netz repariert', 'Der Fischer', 'Die Fischer', 'hat', 'haben'],
   ['watt-05', 'Das Boot hat in der Bucht leise geschaukelt', 'Das Boot', 'Die Boote', 'hat', 'haben'],
   ['watt-06', 'Die Robbe ist auf einen Felsen geklettert', 'Die Robbe', 'Die Robben', 'ist', 'sind'],
-  ['watt-07', 'Der Junge hat am Meer eine Sandburg gebaut', 'Der Junge', 'Die Jungen', 'hat', 'haben'],
+  ['watt-07', 'Der Junge hat am Meer eine Sandburg gebaut', 'Der Junge', 'Die Jungen', 'hat', 'haben', 'Die Jungs'],
   ['watt-08', 'Das Segelboot ist am Horizont verschwunden', 'Das Segelboot', 'Die Segelboote', 'ist', 'sind'],
   ['watt-09', 'Das Mädchen hat eine Muschel in den Eimer gelegt', 'Das Mädchen', 'Die Mädchen', 'hat', 'haben'],
-  ['watt-10', 'Der Delfin ist neben dem Schiff aufgetaucht', 'Der Delfin', 'Die Delfine', 'ist', 'sind']
-].map(([exampleId,sentence,noun,subject,verb,form]) => {
+  ['watt-10', 'Der Delfin ist neben dem Schiff aufgetaucht', 'Der Delfin', 'Die Delfine', 'ist', 'sind', 'Die Delphine']
+].map(([exampleId,sentence,noun,subject,verb,form,other]) => {
   const tokens = sentence.split(' ');
   const start = tokens.findIndex((w,j) => w+' '+tokens[j+1] === noun);
   const pick = tokens.indexOf(verb);
   if (start < 0 || pick < 0 || tokens.lastIndexOf(verb) !== pick) throw Error('Satzpaar prüfen: '+exampleId);
-  return Object.freeze({exampleId,sentence,noun,subject,verb,form,start,pick});
+  return Object.freeze({exampleId,sentence,noun,subject,verb,form,other,start,pick});
 });
 const examples = new Map(pairs.map(p=>[p.exampleId,p]));
 if (examples.size !== pairs.length) throw Error('Doppelte Satzkennung');
@@ -48,12 +48,12 @@ const plural = {
   action:'Die finite Verbform vorhersagen und den Satz selbst in den Plural setzen.',
   transfer:'In Englisch den Wechsel zwischen is und are im eigenen Satz prüfen.',
   make(i) {
-    const {exampleId,sentence,noun,subject,verb,form,start,pick} = pairs[i];
+    const {exampleId,sentence,noun,subject,verb,form,other,start,pick} = pairs[i];
     const words = sentence.split(' ');
     const solution = {pick,subject,form};
     return {
       prompt:'Tippe das finite Verb an. Setze dann das markierte Subjekt und das Verb in den Plural.',
-      data:{exampleId,words,start}, solution, alternative:{pick,subject:subject.toUpperCase(),form:form.toUpperCase()},
+      data:{exampleId,words,start}, solution, alternative:{pick,subject:other ?? subject.toUpperCase(),form:form.toUpperCase()},
       partial:{pick,subject:noun,form:verb}, wrong:{pick:words.length-1,subject:noun,form:verb}
     };
   },
@@ -62,7 +62,8 @@ const plural = {
     const pair = examples.get(data?.exampleId);
     if (!pair || !own(a,['pick','subject','form']) || !integer(a.pick,0,pair.sentence.split(' ').length-1) ||
         a.pick === pair.start || a.pick === pair.start+1 || !short(a.subject) || !short(a.form)) return 0;
-    return points(a.pick === pair.pick, normal(a.subject) === normal(pair.subject) && normal(a.form) === normal(pair.form));
+    const nounMatches = [pair.subject,pair.other].some(word=>word && normal(a.subject) === normal(word));
+    return points(a.pick === pair.pick, nounMatches && normal(a.form) === normal(pair.form));
   }
 };
 

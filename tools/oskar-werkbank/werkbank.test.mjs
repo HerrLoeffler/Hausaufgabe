@@ -104,3 +104,23 @@ domtest('Beschluss und Änderung laden, Bewertung veralteter Musterlösung verhi
  second('edit').click();[...doc.querySelectorAll('#body button')].find(x=>x.textContent==='Original laden').click();
  assert.notEqual(second('prompt').textContent,'Eigene Fassung');assert.equal(second('choices').lastChild.getAttribute('aria-pressed'),'false');
 });
+
+test('Zweitlösungen erhalten kein Muster, abweichende Wertung erzeugt einen gezielten Reparaturauftrag',async()=>{
+ const {monitor}=await import('./aufsicht.mjs');
+ const {review}=await import('./ziel.mjs');
+ const current=review([...space,...proof]);
+ assert.ok(current.reports.every(x=>x.solved===20));
+ const model=space.find(x=>x.id==='schnitt');
+ const issue=monitor([model],[],input=>{
+  assert.deepEqual(Object.keys(input).sort(),['data','id','prompt']);
+  const {percent,larger}=input.data;
+  if(percent===20&&larger==='A')return [7,5];
+  const half=percent/5;
+  return larger==='A'?[half+1,half-1]:[half-1,half+1];
+ });
+ assert.equal(issue.reports[0].solved,19);
+ assert.equal(issue.reports[0].passed,19);
+ assert.equal(issue.actions[0].kind,'repair');
+ assert.deepEqual(issue.actions[0].seeds,[0]);
+ assert.match(issue.actions[0].reason,/Gegenprobe/);
+});
