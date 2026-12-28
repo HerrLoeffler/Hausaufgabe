@@ -30,3 +30,5 @@ Zentrale Prioritäten und Releasezustände stehen auf aktuellem main.
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · 19:53 UTC · [Testlauf und Import](workstreams/old-paper-native-20261215.md). Sechs Hostingdateien mit aktuellem Staging abgleichen. Reale Testabgabe bereits erfolgt, keine Doppelstarts. Wilma, privates Raster und Speicherwiederherstellung abschließen.
 
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · 20:01 UTC · [PR 479 und Abnahme](workstreams/old-paper-native-20261215.md). 20-Feld-Test abgeschlossen. Nur aktuellen 54-Feld-Stand durch Betreiber auf Staging ausliefern, anschließend Gerätewechsel und Wilma über alle offenen Antworten belegen. Bestehende Runde nicht wiederholen.
+
+- [ ] GC-PLUGINS-01 · [Remy-Bedienungstest und Erklärfilm](workstreams/remy-tutorial-20261228.md), Werkzeugzweig tools/gc-remy-tutorial-20261228. Code fd249c54 auf GitHub gesichert, identischer Dateibaum in Chrome und WebKit geprüft, 54-Sekunden-MP4 lokal geliefert. Getrennte Freigabe des Lernmaterials offen.
