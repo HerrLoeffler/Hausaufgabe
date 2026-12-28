@@ -1,6 +1,12 @@
 # GradeCrew Firmenzentrale
 
-Die Übersicht öffnet die aktuell dokumentierten Vorhaben. Über „Prüfen“ siehst du die Meldung. „Gesehen“ quittiert nur den erfassten Vorfall. Neue Fehler bleiben sichtbar. „Plan bearbeiten“ hält Zuständigkeit, Termin, Priorität und nächsten Schritt fest. Der Balken zählt Planschritte. Eine Freigabe erfordert einen eigenen Nachweis.
+Die Firmenübersicht im Stil der Bildungsbibliothek bündelt 24 Vorhaben in elf Bereichen. In dieser Ausgabe wurden drei der sieben Prüfmeldungen vom 14.12.2026 mit bestehenden Vorgängen verknüpft und vier neue Vorgänge angelegt. Der GitHub-Auszug und die Prüfmeldungen stammen vom 14.12., das Projektregister vom 02.12.2026. Einzelne Fragen sind älter. Die Prüfung mit fiktiven Testpersonen deckt nur die beschriebenen Abläufe ab. Die Übersicht ist kein Live-Monitor.
+
+Wähle „Blockiert“ und öffne „Freigabe der Startseite“. Grund, nächster Schritt, Verantwortung, Nachweise und Verlauf gehören zur selben Akte. Unter „Bereiche“ führt der Bereichsname zu seinen Vorhaben. Suche und Filter wirken zusammen. „Testbar“ erfordert einen aktuellen Testweg, den du direkt im Vorgang unter „Prüfnachweise“ aufklappen kannst. Nach 14 Tagen wird ein Testbeleg historisch. Eine bekannte alte Blockade bleibt als „Zuletzt blockiert“ zu prüfen.
+
+Unter „Anfragen“ lassen sich E-Mail, Telefon, Formular und Sonstiges manuell erfassen. Bitte nur fiktive Angaben verwenden. Wähle die Priorität und gib den zuständigen Bereich und den nächsten Schritt an. In der Anfrage selbst kannst du „Wartet auf Antwort“ oder „Erledigt“ mit Begründung speichern und sie wieder öffnen. Die Zahl am Reiter zählt nur unerledigte, manuell erfasste Anfragen. Es gibt keinen Postfachabruf und keinen Versand.
+
+Unter „Weitere Ansichten“ findest du Betrieb, Veröffentlichungen, Kosten, Änderungen, Verlauf, Datenquellen und die bisherigen Werkzeuge. „Gesehen“ quittiert nur den erfassten Vorfall. Neue Fehler bleiben sichtbar. „Plan bearbeiten“ hält Zuständigkeit, Termin, Priorität und nächsten Schritt fest. Der Balken zählt Planschritte. Eine Freigabe erfordert einen eigenen Nachweis.
 
 „Tests & Import“ unter Arbeitsplatz führt zu den bisherigen Testabläufen und dem Statusimport. „Vollständige Akte öffnen“ führt zum bisherigen Vorgang mit Detailverlauf, Kosten und Tests. „Lagebericht“ erstellt lokal einen datierten Bericht. Der Versand bleibt dir überlassen.
 
@@ -21,18 +27,17 @@ und demselben Verlauf in allen Ansichten.
 
 ## Startweg auf dem Mac
 
-1. ZIP `GradeCrew-Mac.zip` in einen eigenen Ordner entpacken.
+1. ZIP `GradeCrew-Firmenzentrale-Mac.zip` in einen eigenen Ordner entpacken.
 2. In diesem Ordner `tools/start_firmenzentrale_preview.command` doppelklicken.
-3. `http://127.0.0.1:8916/#/heute` öffnen. Das Terminal offen lassen.
+3. `http://127.0.0.1:8922/#/heute` öffnen. Das Terminal offen lassen.
 
-Alternativ im entpackten Ordner: `python3 tools/serve_firmenzentrale.py --offline-preview --port 8916`.
 Python ab 3.9 genügt; keine Paketinstallation. Beenden mit Ctrl+C im zugehörigen Terminal.
 Wenn die Vorschau bereits läuft, direkt die Adresse öffnen. Bei belegtem Port wird kein anderer Prozess beendet.
 Die früheren Vorschauen auf8894/8895/8897/8898/8899 und die installierte Mac-App auf8796 bleiben getrennt. Es wird kein vorhandener Datenbestand migriert.
 
 ## Optionale Kostenakte am selben Vorgang
 
-Die Vorschau verwendet Port 8916. Frühere Vorschauen bleiben unberührt;
+Die Vorschau verwendet Port 8922. Frühere Vorschauen bleiben unberührt;
 keine Daten werden von dort übernommen. Der sichere exklusive Starter bleibt erhalten.
 
 1. Einen Vorgang öffnen und „Kostenrahmen und Istkosten (optional)“ aufklappen.

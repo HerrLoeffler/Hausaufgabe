@@ -49,6 +49,14 @@ class LocalCases:
         if domain not in self.ops.domains:raise ValueError('Unbekannter Bereich.')
         steps=checklist(payload.get('steps',[]))
         fingerprint = digest([values,domain,steps] if steps or domain!='central' else values)
+        inquiry = payload.get('inquiry')
+        priority = payload.get('priority', 2 if inquiry else 9)
+        if inquiry is not None and inquiry not in ('mail','phone','form','other'):
+            raise ValueError('Unbekannter Eingangskanal.')
+        if type(priority) is not int or priority not in (1, 2, 3, 9):
+            raise ValueError('Ungültige Priorität.')
+        if inquiry or priority != 9:
+            fingerprint = digest([fingerprint, inquiry, priority])
         with self.ops.lock, self.ops.store.lock, self.ops.store.db:
             row = self.ops.store.db.execute('SELECT value FROM work_items WHERE id=?', (ident,)).fetchone()
             if row:
@@ -58,13 +66,15 @@ class LocalCases:
                 return value
             stamp = self.ops.clock()
             value = dict(id=ident, key=ident, externalTaskId=None, title=values['title'], scope=values['scope'],
-                         next=values['next'], domainId=domain, desk={'steps':steps}, topicId='local', priority=9, revision=1,
+                         next=values['next'], domainId=domain, desk={'steps':steps}, topicId='local', priority=priority, revision=1,
                          ownerId='local-preview', ownerConversationId=None, localOnly=True, delivery='local',
                          environment='local', gap='', createdAt=stamp, updatedAt=stamp,
                          source={'kind': 'local_entry', 'at': stamp, 'label': 'Eigener lokaler Vorgang'},
                          localFingerprint=fingerprint,
                          daily={'responsible': values['responsible'], 'version': values['version'],
                                 'state': 'open', 'cost': {'status': 'unknown'}, 'tests': []})
+            if inquiry:
+                value['desk']['inquiry']={'channel':inquiry,'state':'open','at':stamp}
             self.ops.store.db.execute('INSERT INTO work_items VALUES(?,?)', (ident, encode(value)))
             self.ops.store._event('work/' + ident, 'local_case_created', {'title': value['title'], 'kind': 'local_entry'})
             return value

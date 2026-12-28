@@ -1,7 +1,12 @@
+import {createList,deskTabs,listPages,evidenceList} from './desk-list.mjs';
+import {channels,inquiryStates,ranks,indexRows,selection} from './desk-index.mjs';
 import {overview,stages,areaNames,stamp,report,dayKey,brief,stageBrief,canStageBrief} from './desk-model.mjs';
 import {amountText} from './cost-model.mjs';
 
 const paths={
+ mail:'M3 5h18v14H3zM3 6l9 7 9-7',filter:'M3 6h18M6 12h12M9 18h6',
+ block:'M4 4l16 16M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0',
+ more:'M5 11h1v1H5zM12 11h1v1h-1zM19 11h1v1h-1z',
  logo:'M4 3h7v7H4zM14 3h6v4h-6zM4 13h7v8H4zM14 10h6v11h-6z',
  home:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  ask:'M21 11a9 9 0 0 1-12 9l-6 1 1-6a9 9 0 1 1 17-4M9 10a3 3 0 1 1 4.5 2.6Q12 13 12 14m0 3h.01',
@@ -42,7 +47,7 @@ function mark(r){
  return `<span class="gc-mark ${color}">${ico(icon,20)}</span>`;
 }
 const statusText={success:'Bestanden',failure:'Fehlgeschlagen',cancelled:'Abgebrochen',in_progress:'Läuft',pending:'Wartet',queued:'Eingereiht',waiting:'Wartet',skipped:'Übersprungen',action_required:'Eingriff nötig',timed_out:'Zeit abgelaufen'};
-const labels={overview:'Übersicht',needs:'Entscheidungen',projects:'Vorhaben',areas:'Bereiche',ops:'Betrieb',release:'Releases',cost:'Kosten',changes:'Änderungen',journal:'Verlauf',sources:'Datenquellen'};
+const labels={...listPages,ops:'Betrieb',release:'Releases',cost:'Kosten',changes:'Änderungen',journal:'Verlauf',sources:'Datenquellen'};
 function progress(r){
  if(!r.steps.length)return tag(...r.status);
  return `<span class="gc-progress"><span class="gc-bars" aria-hidden="true">${r.steps.map(s=>`<i class="${s.done?'filled':''}"></i>`).join('')}</span><span aria-label="${r.doneSteps} von ${r.steps.length} Planschritten">${r.doneSteps} / ${r.steps.length}</span></span>`;
@@ -60,10 +65,6 @@ function signal(s){
  <h2>${esc(s.title)}</h2><p>${esc(s.text)}</p></div><div class="gc-actions">${s.row?btn('detail','Prüfen','', 'dark',s.row.id):external('actions/runs/'+g.id,'Prüflauf')}${s.row&&!s.seen?btn('seen','Gesehen','check','text',s.key):''}</div></article>`;
 }
 function header(title,link=''){return `<header class="gc-head"><h2>${esc(title)}</h2>${link}</header>`;}
-function question(r){
- return `<button class="gc-q" data-act="detail" data-id="${esc(r.id)}"><span class="gc-line"><span>${esc(areaNames[r.domain])}</span>${tag(r.overdue?'critical':'muted',r.overdue?'Überfällig':(r.questionStale?'Stand prüfen · ':'')+stamp(r.question?.at||r.at))}</span>
- <strong>${esc(r.question?.text||r.next)}</strong><span class="gc-go">${r.question?'Antwort festhalten':'Vorgang prüfen'} ${ico('arrow',15)}</span></button>`;
-}
 function stageSummary(feed){
  const entries=Object.entries(stages).map(([k,t])=>[k,t,feed.streams.filter(s=>s[2]===k).length]);
  const other=feed.streams.length-entries.reduce((n,x)=>n+x[2],0);
@@ -80,51 +81,24 @@ function timeline(b,n=Infinity){
  `<button class="gc-event" data-act="detail" data-id="${esc(r.id)}"><small>${stamp(e.at,true)}</small><strong>${esc(r.title)}</strong><span>${esc(eventText(e))}</span>${ico('right')}</button>`).join('')||empty('Sobald du Entscheidungen oder Schritte speicherst, erscheinen sie hier.');
 }
 function eventText(e){
- const action={answer:'Entscheidung',question:'Rückfrage',raise:'Als kritisch gemeldet',resolve:'Meldung geklärt',seen:'Gesehen',plan:'Plan geändert',add:'Schritt ergänzt',step:e.done?'Schritt erledigt':'Schritt geöffnet',note:'Notiz',created:'Angelegt'};
+ const action={inquiry:'Anfrage · '+inquiryStates[e.state],answer:'Entscheidung',question:'Rückfrage',raise:'Als kritisch gemeldet',resolve:'Meldung geklärt',seen:'Gesehen',plan:'Plan geändert',add:'Schritt ergänzt',step:e.done?'Schritt erledigt':'Schritt geöffnet',note:'Notiz',created:'Angelegt'};
  return [action[e.action],e.message||e.label||e.next,e.reason].filter(Boolean).join(' · ');
 }
 function workRows(rows){
  return rows.map(t=>`<a class="gc-job" href="${t.route}"><div><strong>${esc(t.title)}</strong><small>${stamp(t.at,true)}</small></div>${tag(t.needs?'hold':'blue',t.status)}${ico('right',15)}</a>`).join('');
 }
-function home(b,portable){
- const attention=b.signals,focus=b.rows.filter(r=>!attention.some(s=>s.row===r)&&!r.finishedPlan&&!r.done);
- const left=focus.filter(r=>r.alert||r.working||r.overdue||r.steps.length||r.ready);
- const items=[...new Set([...left,...focus])].slice(0,5);
- const g=b.groups.filter(g=>g.failed),waiting=b.requests.filter(t=>t.needs),open=b.issues.length+waiting.length;
- return `${attention.slice(0,2).map(signal).join('')}${attention.length>2?go('ops','Alle '+attention.length+' Meldungen ansehen'):''}
- ${b.requests.length&&!portable?`<section class="gc-panel gc-jobs">${header('Aktuelle Aufträge',go('ops','Alle '+b.requests.length))}${workRows(b.requests.slice(0,2))}</section>`:''}
- <div class="gc-cols"><div class="gc-stack"><section class="gc-panel">
- ${header('Vorhaben im Fokus',go('projects','Alle '+b.rows.length))}
- <div class="gc-list">${items.map(i=>row(i)).join('')||empty('Kein offenes Vorhaben in diesem Bestand.')}</div>
- <div class="gc-guide">${ico('info',15)} Die Balken zählen erledigte Planschritte. Die Freigabe wird separat geprüft.</div></section>
- <section class="gc-panel">${header('Stand der Veröffentlichungen',go('release','Register'))}
- <div class="gc-pad"><small>${b.feed.streams.length} Einträge im Projektregister vom ${stamp(b.feed.registerDate)}</small>${stageSummary(b.feed)}</div></section>
- </div><aside class="gc-stack"><section class="gc-panel">
- ${header('Bei dir',go('needs',open+' offen'))}${waiting.length?go('needs',waiting.length+' Aufträge prüfen'):''}${b.issues.slice(0,2).map(question).join('')||(!waiting.length?empty('Keine Entscheidung oder überfällige Aufgabe im erfassten Stand.'):'')}
- </section><section class="gc-panel">${header('Betrieb',go('ops','Details'))}
- <div class="gc-meter">${[['ops','run','Aktive Prüfläufe',b.active.length],['ops','warn','Fehlgeschlagene Prüfungen',g.length],['changes','git','Offene Änderungen',b.feed.prs.length+(b.feed.limited?'+':'')]].map(([url,k,t,v])=>`<a href="#/heute/${url}">${ico(k)}<span>${t}</span><b>${v}</b>${ico('right',14)}</a>`).join('')}</div>
- <div class="gc-guide">${ico('clock',15)} GitHub-Auszug vom ${stamp(b.feed.runTime||b.feed.seenAt,true)}</div></section></aside>
- </div>`;
+function rowsSummary(b){
+ const imported=b.index.filter(r=>r.imported);
+ const latest=imported.map(r=>r.importStatus.at).filter(Boolean).sort((a,b)=>Date.parse(b)-Date.parse(a))[0];
+ return b.rows.length+' Vorhaben. '+(latest?imported.length+' mit Prüfmeldung, zuletzt vom '+stamp(latest,true)+'.':'');
 }
-
 function pages(page,sub,b,client){
- const {feed,rows,signals,issues,groups}=b;
+ const {feed,signals,groups}=b;
  const panel=body=>`<section class="gc-panel">${body}</section>`;
  const search=(label,filter='')=>`<div class="gc-filter"><label>${ico('search')}<input type="search" aria-label="${esc(label)}" placeholder="${esc(label)}" id="gc-filter"></label>${filter}</div>`;
  const filter=(items,selected)=>`<select id="gc-select" aria-label="Filtern">${items.map(([v,t])=>option(v,t,v===selected)).join('')}</select>`;
  const group=(title,body)=>panel(header(title)+body);
- if(page==='projects'){
-  const filters=[['all','Alle Vorhaben'],['working','In Arbeit'],['blocked','Blockiert'],['ready','Testbar'],['overdue','Überfällig'],['done','Lokal geprüft'],['finishedPlan','Plan erledigt'],['stale','Stand prüfen'],...Object.entries(areaNames)];
-  const chosen=filters.some(([v])=>v===sub)?sub:'all';
-  return search('Titel, Team oder nächster Schritt',filter(filters,chosen))+panel(rows.filter(r=>chosen==='all'||r.domain===chosen||r[chosen]).map(r=>row(r,true)).join('')||empty('Keine passenden Vorhaben.'))+
-   (client.portable?'':!client.state.preview?.enabled?'<a class="gc-go" href="#/arbeit/auftraege">Auftragsakten öffnen</a>':'<a class="gc-go" href="#/arbeit/tagesliste">Testabläufe, Sortierung und Statusimport öffnen</a>');
- }
- if(page==='needs')return (b.requests.some(r=>r.needs)?group('Aufträge zur Klärung',workRows(b.requests.filter(r=>r.needs))):'')+issues.map(r=>panel(question(r))).join('')||empty('Keine offenen Rückfragen oder überfälligen Aufgaben.');
- if(page==='areas')return `<div class="gc-areas">${Object.entries(areaNames).map(([k,name])=>{
-   const list=rows.filter(r=>r.domain===k);
-   return panel(header(name,ico(areaIcon[k],20))+`<div class="gc-pad">${list.length?`<a href="#/heute/projects/${k}">${list.length} Vorhaben ${ico('right',14)}</a><p>${esc(list[0].next)}</p>`:`<p>Kein Vorhaben erfasst.</p>`}
-   ${btn('create','Vorhaben anlegen','plus','text',k)}${client.portable?'':`<a class="gc-go" href="#/arbeit/bereich/${k}">Bereichsakte</a>`}</div>`);
-  }).join('')}</div>`;
+ if(Object.hasOwn(listPages,page))return '<div class="gc-index"></div>';
  if(page==='ops')return signals.map(signal).join('')+(b.requests.length?group('Aktuelle Aufträge',workRows(b.requests)):'')+group('Prüfläufe',`<p class="gc-pad">Letzter Lauf je Ablauf und Zweig aus ${feed.runs.length} Meldungen vom ${stamp(feed.runTime||feed.seenAt,true)}. Hier siehst du technische Prüfungen. Die Erreichbarkeit von gradecrew.de wird hier nicht überwacht.</p>`+runs(groups))+
   (client.portable?'':'<a class="gc-go" href="#/arbeit/releases">Hosting und technische Nachweise öffnen</a>');
  if(page==='release'){
@@ -137,12 +111,15 @@ function pages(page,sub,b,client){
  if(page==='cost')return group('Kostenrahmen je Vorhaben',b.costs.map(({row,entry,stateLabel,providerLabel,incurredMinor,afterReservationMinor,currency})=>`<button class="gc-event" data-act="detail" data-id="${esc(row.id)}"><span>${esc(providerLabel)}</span><strong>${esc(row.title)}</strong><span>${esc(stateLabel)}<small>Belegt ${esc(amountText(incurredMinor,currency))} · Rest ${esc(amountText(afterReservationMinor,currency))}</small></span>${ico('right')}</button>`).join('')||empty('Für diese Vorhaben sind keine aktuellen Belege erfasst. Unbekannte Beträge bleiben offen.'))+
  group('Interner Verbrauch',`<div class="gc-pad"><strong>Wilma · 0,071595 €</strong><p>Vier abgerechnete Anfragen aus dem Staging-Protokoll vom 09.12.2026. Der Betrag ist eine interne Berechnung. Es liegt hier keine Anbieterrechnung vor.</p>${external('pull/462','Herkunft prüfen')}</div>`)+`<p>${client.portable?'Die Datei enthält keine privaten Kostenakten. Die Pflege ist in der lokalen Mac-Vorschau pro Vorgang möglich.':'Die lokale Kostenakte trennt Belege und Reservierungen. Sie löst keine Zahlung aus.'}</p>`;
  if(page==='journal')return group('Deine letzten Änderungen',timeline(b));
- if(page==='sources')return group('Projektquellen',`<div class="gc-pad"><h3>GitHub</h3><p>Änderungen und Prüfläufe vom ${stamp(feed.seenAt,true)}. Die letzten ${feed.runs.length} Prüfläufe werden nach Ablauf und Zweig gruppiert.</p>
+ if(page==='sources')return group('Projektquellen',`<div class="gc-pad"><h3>Arbeitsstand</h3>
+ <p>${rowsSummary(b)} Öffne ein Vorhaben, um den Umfang der einzelnen Prüfung zu sehen. Vorhaben ohne aktuellen Beleg tragen den Hinweis „Stand prüfen“.</p>
+ <p>Die Reihenfolge priorisiert kritische Meldungen, verstrichene Fristen und Blockaden. Danach folgen Rückfragen und die eingestellte Priorität. Ein Testweg ist keine Freigabe.</p>
+ <h3>GitHub</h3><p>Änderungen und Prüfläufe vom ${stamp(feed.seenAt,true)}. Die letzten ${feed.runs.length} Prüfläufe werden nach Ablauf und Zweig gruppiert.</p>
  ${client.portable?`<p>Beim Abgleich liest die Datei öffentliche GitHub-Daten von HerrLoeffler/Hausaufgabe. Es werden keine Arbeitsnotizen übertragen. Mit der Automatik prüft die sichtbare Ansicht alle fünf Minuten bis zum Schließen oder Neuladen. Bei Ausfall bleibt der letzte Stand sichtbar.</p><div class="gc-line">${btn('sync','Jetzt abgleichen','sync','primary')}${btn('auto',client.auto?'Automatik ausschalten':'Automatik einschalten','clock')}</div>`:`<a href="#/verbindungen" class="gc-go">Verbindungen und Quellen öffnen</a>`}
  <h3>Fachstand</h3><p>Das Projektregister vom ${stamp(feed.registerDate)} und die datierten Vorgänge sind eigene Quellen. Eine grüne technische Prüfung ändert beides nicht.</p>${external('blob/'+feed.sha+'/GRADECREW_STATE.json','Register')}<h3>Speicher</h3>
  <p>${client.portable?'Deine Änderungen bleiben in diesem Browserprofil unter dem aktuellen Dateipfad. Vor dem Verschieben oder Löschen von Browserdaten den Stand sichern. Die Mac-App und diese Datei gleichen private Einträge nicht automatisch ab.':'Diese Ansicht nutzt den lokalen Vorgangsspeicher der Zentrale.'} Keine Passwörter oder Schülerdaten eintragen.</p>
  ${client.portable?btn('backup','Sicherung herunterladen','download')+btn('restore','Sicherung einlesen','file'):''}</div>`);
- return home(b,client.portable);
+ return '';
 }
 
 const field=(label,key,value='',type='text',required=true,max=160)=>`<label class="gc-field">${esc(label)}${type==='area'?`<textarea rows="3" name="${key}" maxlength="${max}" ${required?'required':''}>${esc(value)}</textarea>`:`<input type="${type}" name="${key}" value="${esc(value)}" maxlength="${max}" ${required?'required':''}>`}</label>`;
@@ -151,13 +128,19 @@ const reason=()=>field('Begründung oder Nachweis','reason','','area',true,800);
 const select=(key,label,options,v)=>`<label class="gc-field">${label}<select name="${key}">${options.map(([k,t])=>option(k,t,v===k)).join('')}</select></label>`;
 const save=(title='Speichern')=>`<div class="gc-submit"><button class="gc-btn primary" type="submit">${title}</button>${btn('cancel','Zurück')}</div>`;
 function detail(r,b,client){
- const d=r.t.desk||{},alerts=b.signals.filter(s=>s.row===r);
- return `<div class="gc-line">${tag(...r.status)}<span>${esc(areaNames[r.domain])}</span></div>
- <p>${esc(r.t.scope)}</p>
+ const d=r.t.desk||{},alerts=b.signals.filter(s=>s.row?.id===r.id);
+ return `<div class="gc-line">${tag(...r.badge)}<span>${esc(areaNames[r.domain])}</span></div>
+ ${r.t.source?.kind==='selected_status_file'?'':`<p>${esc(r.t.scope)}</p>`}
+ ${r.inquiry?`<section class="gc-note ask"><small>Manuell erfasst · ${esc(channels[r.inquiry.channel])} · ${stamp(r.inquiry.at)}</small>
+ <h3>${esc(inquiryStates[r.inquiry.state])}</h3><p>${esc(r.inquiry.reason)}</p>${btn('inquiry-state','Anfragestatus ändern','pen','text')}</section>`:''}
+ ${r.stalled&&!alerts.length?`<div class="gc-note hold"><b>Was fehlt?</b><p>${esc(r.need)}</p></div>`:''}
  ${alerts.map(s=>`<div class="gc-note ${s.level}"><strong>${esc(s.kind)}</strong><p>${esc(s.text)}</p>${s.g?external('actions/runs/'+s.g.id,'Prüflauf ansehen'):''} ${s.seen?tag('muted','Gesehen'):btn('seen','Gesehen','check','text',s.key)} ${s.key.startsWith('manual:')?btn('resolve','Klärung dokumentieren'):''}</div>`).join('')}
- ${r.question?`<section class="gc-note ask"><small>Rückfrage vom ${stamp(r.question.at)}</small><h3>${esc(r.question.text)}</h3><p>${esc(r.question.why)}</p>${btn('answer','Antwort festhalten','ask','primary')}</section>`:''}
- <div class="gc-next"><small>Als Nächstes</small><h3>${esc(r.next)}</h3><p>${esc(r.owner)}${r.due?' · bis '+stamp(r.due):''}</p><div class="gc-line gc-wrap">${btn('plan','Plan bearbeiten','pen','text')}${btn('brief','Auftrag vorbereiten','file','text')}</div></div>
- ${r.gap?`<p class="gc-context">${esc(r.gap)}</p>`:''}
+ ${r.question?`<section class="gc-note ask"><small>Rückfrage vom ${stamp(r.question.at||r.at)}${r.questionStale?' · Stand prüfen':''}</small><h3>${esc(r.question.text)}</h3><p>${esc(r.question.why)}</p>${btn('answer','Antwort festhalten','ask','primary')}</section>`:''}
+ <div class="gc-next"><small>${r.closed?'Ergebnis':'Als Nächstes'}</small><h3>${esc(r.displayNext)}</h3><p>${esc(r.owner)} · ${esc(ranks[r.t.priority]||"Später")}${r.due?' · bis '+stamp(r.due):''}</p><div class="gc-line gc-wrap">${btn('plan','Plan bearbeiten','pen','text')}${btn('brief','Auftrag vorbereiten','file','text')}</div></div>
+ ${r.displayNext!==r.next?`<p class="gc-context">Hinterlegter Schritt · ${esc(r.next)}</p>`:''}
+ ${r.sourceNext&&r.displayNext!==r.sourceNext?`<p class="gc-context">Aus der Prüfung · ${esc(r.sourceNext)}</p>`:''}
+ ${evidenceList(r,{esc,tag})}
+ ${r.gap&&r.gap!==r.need?`<p class="gc-context">${esc(r.gap)}</p>`:''}
  <div class="gc-line spread"><h3>Arbeitsschritte</h3>${r.steps.length?progress(r):''}</div>
  ${r.steps.map((s,i)=>`<button type="button" class="gc-step" data-act="step" data-id="${i}" ${s.source==='project'?'disabled':''}><span class="gc-box ${s.done?'on':''}">${s.done?ico('check',15):''}</span><span>${esc(s.label)}${s.reason?`<small>${esc(s.reason)}</small>`:''}</span><small>${s.source==='project'?'Quelle':s.done?'Lokal':'Offen'}</small></button>`).join('')}
  ${btn('add','Schritt ergänzen','plus','text')}
@@ -167,8 +150,13 @@ function detail(r,b,client){
  ${d.history?.length?`<h3>Verlauf</h3>${d.history.slice().reverse().map(e=>`<p class="gc-hist"><small>${stamp(e.at,true)}</small>${esc(eventText(e))}</p>`).join('')}`:''}`;
 }
 function formFor(action,r,id){
- if(action==='create')return ['Neues Vorhaben',field('Titel','title')+select('domainId','Bereich',Object.entries(areaNames),id||'web')+field('Verantwortlich','responsible')+field('Ziel','scope','','area',true,2000)+field('Nächster Schritt','next','','text',true,400)+field('Arbeitsschritte (optional, eine Zeile je Schritt)','steps','','area',false,2400)+save('Vorhaben anlegen')];
- if(action==='plan')return ['Plan bearbeiten',field('Verantwortlich für den nächsten Schritt','responsible',r.owner)+field('Nächster Schritt','next',r.next,'area',true,2000)+field('Fällig am (optional)','due',r.due||'','date',false)+select('priority','Priorität',[[1,'Hoch'],[2,'Normal'],[3,'Später'],...(r.t.priority>3?[[r.t.priority,'Bisherige Priorität']]:[])],r.t.priority)+'<small>Die Planung ändert keine Chatberechtigung und löst keinen Versand aus.</small>'+save()];
+ if(action==='inquiry-new')return ['Anfrage erfassen',field('Betreff','title')+
+  select('inquiry','Eingangskanal',Object.entries(channels),'mail')+field('Kurze Zusammenfassung','scope','','area',true,2000)+
+  select('domainId','Bereich',Object.entries(areaNames),'customers')+select('priority','Priorität',Object.entries(ranks),'2')+
+  field('Verantwortlich','responsible')+field('Nächster Schritt','next','','text',true,400)+save('Anfrage speichern')];
+ if(action==='inquiry-state')return ['Anfragestatus ändern',select('state','Neuer Stand',Object.entries(inquiryStates).filter(([k])=>k!==r.inquiry.state),'')+field('Grund oder Ergebnis','message','','area',true,800)+save('Stand speichern')];
+ if(action==='create')return ['Neues Vorhaben',field('Titel','title')+select('domainId','Bereich',Object.entries(areaNames),id||'web')+select('priority','Priorität',Object.entries(ranks),'2')+field('Verantwortlich','responsible')+field('Ziel','scope','','area',true,2000)+field('Nächster Schritt','next','','text',true,400)+field('Arbeitsschritte (optional, eine Zeile je Schritt)','steps','','area',false,2400)+save('Vorhaben anlegen')];
+ if(action==='plan')return ['Plan bearbeiten',field('Verantwortlich für den nächsten Schritt','responsible',r.owner)+field('Nächster Schritt','next',r.next,'area',true,2000)+field('Fällig am (optional)','due',r.due||'','date',false)+select('priority','Priorität',[[1,'Hoch'],[2,'Normal'],[3,'Später'],...(r.t.priority>3?[[r.t.priority,'Später (bisherige Reihenfolge)']]:[])],r.t.priority)+'<small>Die Planung ändert keine Chatberechtigung und löst keinen Versand aus.</small>'+save()];
  if(action==='answer')return ['Antwort festhalten',`<p>${esc(r.question.text)}</p>`+message('Deine Entscheidung')+reason()+save('Entscheidung speichern')];
  if(action==='step')return [r.steps[id].done?'Schritt wieder öffnen':'Schritt abschließen',`<p>${esc(r.steps[id].label)}</p><small>Dieser Eintrag ändert den Arbeitsplan. Die technische Freigabe bleibt separat.</small>`+reason()+save('Im Plan speichern')];
  const info={note:['Notiz ergänzen','Was hat sich geändert?'],question:['Rückfrage vormerken','Was brauchst du für die Entscheidung?'],raise:['Kritisch melden','Was ist passiert und welches Eingreifen ist nötig?'],resolve:['Meldung klären','Wie wurde der Vorfall geklärt?']};
@@ -181,8 +169,10 @@ export function download(name,content,type='text/plain'){
 }
 export function mountDesk(parent,client,brand,section='',sub=''){
  const page=Object.hasOwn(labels,section)?section:'overview';
- const root=document.createElement('div');root.className='gc-desk';
- root.innerHTML=`<aside class="gc-nav" id="gc-nav"></aside><div class="gc-space"><header class="gc-top"></header><main class="gc-body"></main></div>
+ const listing=Object.hasOwn(listPages,page);
+ const init=listing?createList(page,sub,{esc,ico,btn,option,tag,mark,empty,workRows}):null;
+ const root=document.createElement('div');root.className='gc-desk gc-library';
+ root.innerHTML=`<div class="gc-space"><header class="gc-mast"></header><main class="gc-body"></main></div><aside class="gc-nav" id="gc-nav" aria-label="Weitere Ansichten"></aside>
  <dialog class="gc-dialog" aria-labelledby="gc-dtitle"></dialog><div class="gc-toast" role="status" aria-live="polite"></div><button class="gc-shade" aria-label="Menü schließen" data-act="menu"></button>`;
  parent.replaceChildren(root);
  const q=s=>root.querySelector(s),modal=q('dialog'),body=q('.gc-body');
@@ -192,26 +182,40 @@ export function mountDesk(parent,client,brand,section='',sub=''){
   if(!state?.operations){body.textContent=err||'Projektstand wird geladen …';return;}
   const token=JSON.stringify([state.operations.items.map(i=>[i.id,i.revision,i.assessment?.state,i.observation?.lastMessage?.id]),state.requests?.map(r=>[r.id,r.status,r.updatedAt]),state.intake?.items?.map(r=>[r.id,r.state,r.updatedAt]),state.sources?.sources?.github?.lastSuccess,state.sources?.sources?.github?.error,state.publicFeed?.seenAt,state.connected,state.evidence?.capturedAt,err,client.auto,client.busy,dayKey()]);
   if(signature===token)return;signature=token;b=overview(state);
+  b.index=selection(indexRows(b));
   const title=labels[page],bad=b.signals.filter(s=>!s.seen).length;
   document.title=(b.signals.some(s=>!s.seen&&s.level==='critical')?'Eingriff nötig · ':bad?'('+bad+') ':'')+title+' · GradeCrew';
   const nav=(key,k,count=0)=>`<a href="#/heute/${key}" ${key===page?'aria-current="page"':''}>${ico(k)}${labels[key]}${count?`<b>${count}</b>`:''}</a>`;
   const more=client.portable?'':`<div class="gc-navset"><small>Arbeitsplatz</small>${!state.preview?.enabled?`<a href="#/arbeit/tagesliste">${ico('plus')}An die Zentrale</a>`:''}<a href="#/eingang">${ico('ask')}Eingang</a><a href="#/arbeit/chats">${ico('team')}Fachchats</a>${state.preview?.enabled?`<a href="#/arbeit/tagesliste">${ico('list')}Tests & Import</a>`:`<a href="#/arbeit/auftraege">${ico('list')}Auftragsakten</a>`}<a href="#/arbeit/landkarte">${ico('grid')}Firmennetz</a><a href="#/wissen">${ico('book')}Wissen</a></div>`;
-  q('.gc-nav').innerHTML=`<a class="gc-brand" href="#/heute"><img src="${esc(brand)}" alt=""><span>GradeCrew<small>Firmenzentrale</small></span></a>
-  <div class="gc-navset">${nav('overview','home')}${nav('needs','ask',b.issues.length+b.requests.filter(r=>r.needs).length)}${nav('projects','list')}${nav('areas','grid')}</div>
-  <div class="gc-navset"><small>Kontrolle</small>${nav('ops','run',bad)}${nav('release','cloud')}${nav('changes','git')}${nav('cost','cost')}${nav('journal','clock')}</div>${more}
-  <div class="gc-navset gc-bottom">${nav('sources','sync')}<div class="gc-user"><b>ML</b><span>Martin<small>Geschäftsführung</small></span></div></div>`;
-  q('.gc-top').innerHTML=`<button class="gc-mobile gc-btn" data-act="menu" aria-label="Menü" aria-controls="gc-nav">${ico('menu')}</button>
-   <button class="gc-search" data-act="search" aria-label="Suchen">${ico('search',17)}<span>Durchsuchen</span><kbd>⌘ K</kbd></button>
-   <div class="gc-line">${btn('sync',client.busy?'Prüfe …':client.portable?'GitHub abgleichen':'Aktualisieren','sync','text gc-sync')}
-   <a class="gc-bell" aria-label="Betrieb, ${bad} neue Meldungen" href="#/heute/ops">${ico('bell',20)}${bad?'<i></i>':''}</a>
-   ${btn('create','Neues Vorhaben','plus','primary')}</div>`;
+  q('.gc-nav').innerHTML=`<div class="gc-navset"><div class="gc-line spread"><b>Weitere Ansichten</b>${btn('menu','Schließen','close','text')}</div>
+  ${nav('ops','run',bad)}${nav('release','cloud')}${nav('changes','git')}${nav('cost','cost')}${nav('journal','clock')}${nav('sources','sync')}</div>${more}
+  <div class="gc-navset">${btn('report','Lagebericht','file','text')}${btn('sync',client.busy?'Prüfe …':client.portable?'GitHub abgleichen':'Aktualisieren','sync','text')}</div>`;
   const prev=q('#gc-filter')?.value;
+  const numbers={areas:Object.keys(areaNames).length,blocked:b.index.filter(r=>r.stalled).length,
+    needs:b.index.filter(r=>r.ask).length+b.requests.filter(t=>t.needs).length,tests:b.index.filter(r=>r.ready).length,
+    inquiries:b.index.filter(r=>r.inquiry&&!r.closed).length};
+  const symbols={overview:'home',areas:'grid',blocked:'warn',needs:'ask',tests:'check',inquiries:'mail'};
+  const tabs=Object.entries(deskTabs).map(([k,t])=>`<a href="#/heute/${k}" ${(page==='projects'?'overview':page)===k?'aria-current="page"':''}>${ico(symbols[k],17)}${t}${k==='overview'||k==='areas'||k==='inquiries'&&!numbers[k]?'':`<b>${numbers[k]}</b>`}</a>`).join('');
   const mode=client.portable?client.auto?'GitHub alle 5 Min.':'Lokale Datei':state.preview?.enabled?'Lokale Vorschau':state.connected?'Desktop verbunden':'Desktop getrennt';
-  body.innerHTML=`<div class="gc-title"><div><h1>${esc(title)}</h1><p>${esc(mode)} · GitHub-Stand ${stamp(b.feed.seenAt,true)}${Date.now()-Date.parse(b.feed.seenAt)>86400000?' · Stand prüfen':''}</p></div>${btn('report','Lagebericht','file')}</div>
-   ${err||b.feed.issue?`<div role="alert" class="gc-note hold">${esc(err||'GitHub-Abgleich fehlgeschlagen. Letzter bekannter Stand wird angezeigt.')}</div>`:''}
-   ${page!=='overview'&&page!=='ops'&&bad?`<a class="gc-runtime" href="#/heute/ops">${ico('warn')} ${bad} ${bad===1?'neue Meldung':'neue Meldungen'} ansehen ${ico('right')}</a>`:''}
+  const date=stamp(b.feed.seenAt,true);
+  const old=Date.now()-Date.parse(b.feed.seenAt)>14*86400000;
+  q('.gc-mast').innerHTML=`<div class="gc-wrap-head"><div class="gc-logo-line">
+   <a class="gc-brand" href="#/heute"><img src="${esc(brand)}" alt="">GradeCrew</a>
+   <div class="gc-stamp"><a href="#/heute/sources">${esc(mode)} · GitHub-Stand ${date}${old?' · Stand prüfen':''}</a></div>
+   <button class="gc-top-icon" data-act="search" aria-label="Überall suchen">${ico('search',19)}</button>
+   <a class="gc-top-icon gc-notices" aria-label="Betrieb, ${bad} ${bad===1?'neue Meldung':'neue Meldungen'}" href="#/heute/ops">${ico('bell',20)}${bad?'<i></i>':''}</a>
+   <button class="gc-more" data-act="menu" aria-label="Weitere Ansichten" aria-controls="gc-nav" aria-expanded="false">${ico('menu',18)}<span>Weitere Ansichten</span></button>
+  </div><div class="gc-main-line"><div><h1>${listing?'Firmenzentrale':esc(title)}</h1>
+   <p>${b.rows.length} Vorhaben <span>·</span> ${numbers.areas} Bereiche <span>·</span> ${numbers.blocked} blockiert</p></div>
+   <div class="gc-head-actions">${btn('report','Lagebericht','file','report-btn')}${btn('create','Neues Vorhaben','plus','new-btn')}</div></div></div>`;
+  body.innerHTML=`<nav class="gc-sections" aria-label="Firmenzentrale">${tabs}</nav>
+   ${err||b.feed.issue?`<div role="alert" class="gc-note hold">${esc(err||'GitHub-Abgleich nicht möglich. Letzter bekannter Stand wird angezeigt.')}</div>`:''}
+   ${page!=='ops'&&b.signals.some(s=>!s.row||s.level==='critical')?`<a class="gc-runtime" href="#/heute/ops">${ico('warn')} Betriebsmeldungen prüfen ${ico('right')}</a>`:''}
    ${pages(page,sub,b,client)}
    <footer>${go('sources','Quellen & Speicher','info')}<span>${state.preview?.enabled||client.portable?'Lokal gespeichert · kein Chatversand':'Freigaben erfolgen getrennt'}</span></footer>`;
+  if(init)init(body,b,client.portable);
+  q('.new-btn')?.setAttribute('aria-label','Neues Vorhaben');
+  if(root.classList.contains('menu-open'))toggleMenu(true);
   if(q('#gc-filter')&&prev){q('#gc-filter').value=prev;filterList(prev);}
   if(modal.open&&current&&!pending&&current.t.revision!==b.rows.find(r=>r.id===current.id)?.t.revision)q('.gc-error').textContent='Der Stand wurde geändert. Vorgang vor dem Speichern erneut öffnen.';
  };
@@ -222,7 +226,7 @@ export function mountDesk(parent,client,brand,section='',sub=''){
   if(!modal.open)modal.showModal();
   modal.scrollTop=0;modal.querySelector('input,textarea')?.focus();
  }
- function openItem(id){current=b.rows.find(r=>r.id===id);if(current)show(current.title,detail(current,b,client));}
+ function openItem(id){current=b.index.find(r=>r.id===id);if(current)show(current.title,detail(current,b,client));}
  function filterList(term){
   let count=0;for(const e of body.querySelectorAll('.gc-row,.gc-run,.gc-fold')){
    e.hidden=!e.textContent.toLocaleLowerCase('de').includes(term.toLocaleLowerCase('de'));if(!e.hidden)count++;
@@ -237,14 +241,30 @@ export function mountDesk(parent,client,brand,section='',sub=''){
   q('.gc-results').innerHTML=work.map(r=>row(r)).join('')+prs.map(([id,t])=>`<p>${external('pull/'+Number(id),'#'+id+' · '+t)}</p>`).join('')||empty('Keine Treffer.');
  }
  const search=()=>{current=null;show('In GradeCrew suchen','<input id="gc-find" class="gc-input" aria-label="Suche" placeholder="Vorhaben, Team, Änderung …" type="search"><div class="gc-results"></div>');find();};
+ function toggleMenu(open){
+  root.classList.toggle('menu-open',open);
+  q('.gc-space').inert=open;
+  q('.gc-mast [data-act="menu"]').setAttribute('aria-expanded',String(open));
+  q(open?'.gc-nav [data-act="menu"]':'.gc-mast [data-act="menu"]')?.focus({preventScroll:true});
+ }
  const keyDown=e=>{
-  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!modal.open){e.preventDefault();e.stopImmediatePropagation();search();}
-  if(e.key==='Escape')root.classList.remove('menu-open');
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!modal.open){if(root.classList.contains('menu-open'))toggleMenu(false);e.preventDefault();e.stopImmediatePropagation();search();}
+  if(e.key==='Escape'&&root.classList.contains('menu-open'))toggleMenu(false);
+  if(e.key==='Tab'&&root.classList.contains('menu-open')){
+   const elements=q('.gc-nav').querySelectorAll('a,button');
+   if(document.activeElement===(e.shiftKey?elements[0]:elements[elements.length-1])){
+    e.preventDefault();elements[e.shiftKey?elements.length-1:0].focus();
+   }
+  }
  };
  document.addEventListener('keydown',keyDown,true);
  root.oninput=e=>{if(e.target.id==='gc-filter')filterList(e.target.value);if(e.target.id==='gc-find')find(e.target.value);};
  root.onchange=e=>{if(e.target.id==='gc-select')location.hash='/heute/'+page+'/'+e.target.value;};
- modal.onclose=()=>{current=null;lastFocus?.focus?.({preventScroll:true});};
+ modal.onclose=()=>{
+  const id=current?.id;current=null;
+  const target=lastFocus?.isConnected?lastFocus:[...body.querySelectorAll('[data-act="detail"]')].find(x=>x.dataset.id===id)||q('.gc-query input')||q('.gc-brand');
+  target?.focus({preventScroll:true});
+ };
  const post=async(path,data,callback)=>{
   if(pending)return;
   pending=true;const submit=modal.querySelector('[type=submit]');if(submit)submit.disabled=true;
@@ -257,14 +277,15 @@ export function mountDesk(parent,client,brand,section='',sub=''){
  root.onclick=async e=>{
   const button=e.target.closest('[data-act]');if(!button||pending||!b)return;
   const {act:a,id}=button.dataset;
-  if(a==='menu'){root.classList.toggle('menu-open');return;}
+  if(a==='menu'){toggleMenu(!root.classList.contains('menu-open'));return;}
+  if(root.classList.contains('menu-open'))toggleMenu(false);
   if(a==='close'){modal.close();return;}
   if(a==='cancel'){if(current)openItem(current.id);else modal.close();return;}
   if(a==='search'){search();return;}
   if(a==='detail'){openItem(id);return;}
   if(a==='brief'&&current){
    show('Auftrag vorbereiten',`<p>Text prüfen und bei Bedarf anpassen. Es wurde nichts versendet.</p>
-    <label class="gc-field">Arbeitsauftrag<textarea id="gc-brief" rows="14" maxlength="12000">${esc(brief(current))}</textarea></label>
+    <label class="gc-field">Arbeitsauftrag<textarea id="gc-brief" rows="14" maxlength="12000">${esc(brief({...current,next:current.displayNext}))}</textarea></label>
     <div class="gc-submit">${btn('copy-brief','Kopieren','file','primary')}${btn('download-brief','Herunterladen','download')}
     ${canStageBrief(current.t,client.portable||client.state.preview?.enabled)?btn('stage-brief','Entwurf in Akte öffnen','arrow'):''}${btn('cancel','Zurück')}</div>
     <small role="status" id="gc-copy-state"></small>`);return;
@@ -284,7 +305,7 @@ export function mountDesk(parent,client,brand,section='',sub=''){
    return;
   }
   if(a==='report'){
-   current=null;show('Lagebericht',`<p>Aus dem aktuell angezeigten Stand erstellt. Private Notizen vor der Weitergabe prüfen.</p>${btn('download','Bericht herunterladen','download','primary')}<pre>${esc(report(b))}</pre>`);return;
+   current=null;show('Lagebericht',`<p>Überblick über alle Vorhaben, unabhängig von den Filtern. Private Notizen vor der Weitergabe prüfen.</p>${btn('download','Bericht herunterladen','download','primary')}<pre>${esc(report({...b,rows:b.index}))}</pre>`);return;
   }
   if(a==='download'){download('GradeCrew-Lagebericht-'+dayKey()+'.md',q('.gc-dialog pre').textContent,'text/markdown');return;}
   if(a==='sync'||a==='auto'){
@@ -306,22 +327,22 @@ export function mountDesk(parent,client,brand,section='',sub=''){
    const signal=b.signals.find(s=>s.key===id);if(!signal?.row)return;
    const r=signal.row;await post('/api/desk',{id:r.id,revision:r.t.revision,action:'seen',key:id},()=>{if(modal.open)openItem(r.id);});return;
   }
-  if(a==='create')current=null;
-  if(!['create','step','add','answer','plan','raise','question','resolve','note'].includes(a))return;
+  const creating=a==='create'||a==='inquiry-new';if(creating)current=null;
+  if(!['create','inquiry-state','inquiry-new','step','add','answer','plan','raise','question','resolve','note'].includes(a))return;
   const [title,fields]=formFor(a,current,id);
-  const newId=a==='create'?crypto.randomUUID():null;
-  show(title,`<form>${fields}</form>`);
+  const newId=creating?crypto.randomUUID():null;
+  show(title,`<form>${client.portable||client.state.preview?.enabled?'<p class="gc-local-only">Nur fiktive Angaben. Keine Namen, Adressen oder Originalnachrichten. Kein Versand.</p>':''}${fields}</form>`);
   q('.gc-dialog form').onsubmit=async ev=>{
    ev.preventDefault();const p=Object.fromEntries(new FormData(ev.target));
-   if(a==='create'){
-    p.steps=p.steps.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+   if(creating){
+    p.priority=Number(p.priority);p.steps=(p.steps||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
     return post('/api/desk/new',{...p,id:newId,version:'Plan 1'},v=>openItem(v.id));
    }
    if(a==='step'){p.index=Number(id);p.done=!current.steps[id].done;}
    if(a==='plan')p.priority=Number(p.priority);
    if(a==='answer')p.source=current.question.source;
    const task=current.t;
-   await post('/api/desk',{...p,id:task.id,revision:task.revision,action:a},()=>openItem(task.id));
+   await post('/api/desk',{...p,id:task.id,revision:task.revision,action:a==='inquiry-state'?'inquiry':a},()=>openItem(task.id));
   };
  };
  return ()=>{clearTimeout(timer);document.removeEventListener('keydown',keyDown,true);off();root.remove();};

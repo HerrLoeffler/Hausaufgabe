@@ -39,6 +39,7 @@ export function indicator(row){
  if(row.question)return ['ask','Rückfrage'];
  if(row.blocked)return ['hold','Blockiert'];
  if(row.paused)return ['hold','Pausiert'];
+ if(row.t.desk?.inquiry)return [row.t.desk.inquiry.state==='closed'?'good':'blue',({open:'Offen',waiting:'Wartet auf Antwort',closed:'Erledigt'})[row.t.desk.inquiry.state]];
  if(row.done)return ['good','Lokal geprüft'];
  if(row.ready)return ['good','Testbar'];
  if(row.working)return ['blue','In Arbeit'];
@@ -85,8 +86,8 @@ export function overview(state,now=Date.now()){
  const cases=dayBoard(state.operations?.items||[],state.evidence,now).items;
  const rows=cases.map(i=>{
   const t=i.task,d=t.desk||{},steps=d.steps||[],doneSteps=steps.filter(s=>s.done).length;
-  const owner=t.daily?.responsible||d.responsible||i.importStatus.responsible||(!t.assignmentReviewRequired&&t.observation?.title?.replace(/^GC · /,''))||'Noch zu klären';
-  const at=i.evidenceAt||t.source?.at||i.at, stale=!Number.isFinite(Date.parse(at))||now-Date.parse(at)>14*86400000;
+  const owner=t.daily?.responsible||d.responsible||i.importStatus.responsible||(!t.assignmentReviewRequired&&t.ownerId!=='local-preview'&&t.observation?.title?.replace(/^GC · /,''))||'Noch zu klären';
+  const at=i.evidenceAt||t.source?.at||i.at, stale=!Number.isFinite(Date.parse(at))||now<Date.parse(at)||now-Date.parse(at)>14*86400000;
   const question=openQuestion(t),costs=costOverview(t).current,over=costs.find(c=>['overrun','reservation_overrun'].includes(c.state));
   const signals=[];
   if(d.incident)signals.push({key:'manual:'+Date.parse(d.incident.at)+':'+t.id,title:t.title,text:d.incident.message,at:d.incident.at,level:'critical',kind:'Manuell gemeldet'});
@@ -95,10 +96,10 @@ export function overview(state,now=Date.now()){
   }
   if(over)signals.push({key:'cost:'+Date.parse(over.entry.updatedAt||t.updatedAt)+':'+t.id,title:t.title,text:over.providerLabel+' · '+over.stateLabel,at:over.entry.asOf,level:'critical',kind:'Kostenrahmen'});
   const paused=t.review?.state==='paused';
-  const blocked=Boolean((d.sourceBlocker&&!d.steps?.[d.sourceBlocker.step]?.done)||i.failure||i.importStatus.blocked||t.daily?.state==='blocked'||t.assessment?.state==='blocked'||t.delivery==='unknown'||(!stale&&t.assignmentReviewRequired&&i.pinned?.hasBlocker));
+  const blocked=Boolean((d.sourceBlocker&&!d.steps?.[d.sourceBlocker.step]?.done)||i.failure||i.importStatus.blocked||t.daily?.state==='blocked'||t.assessment?.state==='blocked'||t.delivery==='unknown'||(t.assignmentReviewRequired&&i.pinned?.blocker));
   const finishedPlan=steps.length>0&&steps.length===doneSteps;
   const row={...i,t,domain:t.domainId,owner,at,stale,question,signals,steps,doneSteps,finishedPlan,costs,paused,blocked,
-   title:t.title,ready:!blocked&&!paused&&i.testable,alert:signals.length>0,overdue:!!(d.due&&d.due<today&&!finishedPlan&&!i.done),
+   title:t.title,ready:!blocked&&!paused&&!stale&&!signals.length&&i.testable,alert:signals.length>0,overdue:!!(d.due&&d.due<today&&(d.inquiry?d.inquiry.state!=='closed':!finishedPlan&&!i.done)),
    next:i.next||i.importStatus.next||'Nächsten Schritt festlegen',due:d.due,
    updated:d.history?.at(-1)?.at||t.daily?.updatedAt||t.review?.question?.at||at};
   return row;
@@ -131,7 +132,7 @@ export function overview(state,now=Date.now()){
 export function report(board,now=Date.now()){
  const {signals,rows,issues,feed,groups}=board;
  const list=(items,render)=>items.length?items.map(r=>'- '+render(r)).join('\n'):'Im erfassten Stand keine Einträge.';
- const task=r=>r.title+' · '+r.status[1]+(r.steps.length?' · '+r.doneSteps+'/'+r.steps.length+' Planschritte':'')+'\n  '+r.owner+' → '+r.next+(r.due?' (bis '+r.due+')':'')+'\n  Stand '+stamp(r.at)+(r.t.source?.pr?' · https://github.com/HerrLoeffler/Hausaufgabe/pull/'+r.t.source.pr:'');
+ const task=r=>r.title+' · '+(r.badge||r.status)[1]+(r.steps.length?' · '+r.doneSteps+'/'+r.steps.length+' Planschritte':'')+'\n  '+r.owner+' → '+(r.displayNext||r.next)+(r.due?' (bis '+r.due+')':'')+'\n  Stand '+stamp(r.at)+(r.t.source?.pr?' · https://github.com/HerrLoeffler/Hausaufgabe/pull/'+r.t.source.pr:'');
  return ['# GradeCrew · Lagebericht vom '+stamp(new Date(now).toISOString()),'GitHub-Stand '+stamp(feed.seenAt,true)+' · Register '+stamp(feed.registerDate)+' · kein Nachweis der Verfügbarkeit von gradecrew.de.',
  '## Eingriffe',list(signals,s=>s.title+' · '+s.text+(s.g?'\n  https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/'+s.g.id:'')),
  '## Bei Martin',list(issues,r=>r.title+' · '+(r.question?.text||r.next)),

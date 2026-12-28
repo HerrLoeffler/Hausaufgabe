@@ -1,0 +1,584 @@
+{
+  "schemaVersion": 1,
+  "sourceId": "gradecrew-web-qa",
+  "sourceLabel": "GradeCrew · Unabhängige Funktionsprüfungen mit fiktiven Testpersonen",
+  "capturedAt": "2026-12-14T15:06:09.406Z",
+  "fictional": false,
+  "records": [
+    {
+      "key": "homepage-auth",
+      "caseId": "e51d90b9-9d88-57b5-bf0d-9a3458a67efc",
+      "title": "Startseite · Rollenwahl und Vorschau auf der Testseite",
+      "domainId": "design",
+      "work": {
+        "state": "done",
+        "at": "2026-12-14T11:32:09Z",
+        "summary": "Öffentlicher Einstieg auf der Testseite im schmalen Browser geprüft. Kein Formular wurde abgeschickt. Die Anmeldung selbst, weitere Geräte und die öffentliche Hauptseite liegen außerhalb dieser Prüfung."
+      },
+      "next": "Nach Änderungen am Einstieg die Rollenwege und die Tastaturbedienung auf der neuen Version erneut prüfen.",
+      "environments": [
+        {
+          "kind": "test",
+          "target": "gradecrew-staging-2026",
+          "version": "c3f731b844bb1c7f",
+          "observedAt": "2026-12-14T11:32:09Z",
+          "stages": [
+            {
+              "stage": "test_deployed",
+              "status": "passed",
+              "at": "2026-12-14T11:24:32.232Z",
+              "evidence": {
+                "reference": "GC-DESIGN-05 · Freigabe 1797247472232000",
+                "summary": "Startseite, Steuerung und Gestaltung des Einstiegs stimmen mit der bereitgestellten Fassung überein.",
+                "steps": "Fassung der Testseite mit der Freigabe abgleichen."
+              }
+            },
+            {
+              "stage": "test_tried",
+              "status": "passed",
+              "at": "2026-12-14T11:32:09Z",
+              "evidence": {
+                "reference": "GC-WEB-REPAIR-20261007 · QA 56dee37",
+                "summary": "Alle drei Rollenwege führten zum passenden sichtbaren Formular. Die Tastaturvorschau erhielt beim Schließen Eingaben und Fokus. Die englische Ansicht wurde stichprobenartig geprüft.",
+                "steps": "Schülerzugang, Anmeldung und Registrierung öffnen. Die Vorschau per Tastatur wechseln, ausfüllen, auswerten und schließen."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "test-overview",
+      "caseId": "3c6c4c0e-ab43-5e50-80cc-bb3e961f39d6",
+      "title": "Testübersicht · Abgebrochene Erstellung und Rückkehr zur Liste",
+      "domainId": "web",
+      "work": {
+        "state": "working",
+        "at": "2026-12-14T11:53:46Z",
+        "summary": "Die Übersicht ist auf der Testseite bereitgestellt. Öffentlich wurden der Einstieg und die sechs geladenen Dateien geprüft. Der Weg der Lehrkraft wurde ausschließlich lokal mit fiktiven Daten und genau diesen Dateien geprüft."
+      },
+      "next": "Die Karten mit einem berechtigten Testprofil direkt auf der Testseite prüfen. Die Ursache einer gescheiterten Aufgabenerkennung separat untersuchen.",
+      "environments": [
+        {
+          "kind": "local",
+          "target": "testkarten-ohne-labor",
+          "version": "ac9fa4dd auf c3f731b844bb1c7f",
+          "observedAt": "2026-12-14T11:50:02Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T11:50:02Z",
+              "evidence": {
+                "reference": "GC-TEST-CARDS-20261018 · QA 9db65a1",
+                "summary": "Beide Karten sperrten leere Nachbauten und zeigten denselben Fehlerverweis. Beide Wege führten zu einem vorhandenen Teilentwurf. Beim regulären Bearbeiten blieben die Punkte erhalten. Neuladen löste keine doppelte Erstellung aus. Ein fehlender Entwurf führte in die Liste zurück.",
+                "steps": "Mit fiktiven Daten Abbruch und Rückmeldeverlust prüfen, einen Teilentwurf aus beiden Ansichten öffnen und einen nicht mehr verfügbaren Entwurf neu laden."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "test",
+          "target": "gradecrew-staging-2026",
+          "version": "abe29da32672393f",
+          "observedAt": "2026-12-14T11:52:49.601Z",
+          "stages": [
+            {
+              "stage": "test_deployed",
+              "status": "passed",
+              "at": "2026-12-14T11:51:35.841Z",
+              "evidence": {
+                "reference": "GC-TEST-CARDS-20261018 · Freigabe 1797249095841000",
+                "summary": "Die sechs Dateien der Testübersicht wurden auf der Testseite ausgeliefert. Der Laboreinstieg ist in dieser Lieferung nicht enthalten."
+              }
+            },
+            {
+              "stage": "test_tried",
+              "status": "passed",
+              "at": "2026-12-14T11:52:49.601Z",
+              "evidence": {
+                "reference": "GC-TEST-CARDS-20261018 · QA eb8cd22 · nur öffentlicher Einstieg",
+                "summary": "Der öffentliche Einstieg öffnete sich fehlerfrei. Alle sechs Antwortdateien stimmten mit der geprüften Fassung überein. Es erfolgte keine Anmeldung. Die persönliche Testliste war nicht Gegenstand der Onlineprüfung.",
+                "steps": "Mit leerem Browserprofil den öffentlichen Arbeitsbereich aufrufen und die geladenen Dateien vergleichen."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "local",
+          "target": "testkarten-teilentwurf",
+          "version": "abe29da32672393f · lokal mit fiktiver Testliste",
+          "observedAt": "2026-12-14T11:53:46Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T11:53:46Z",
+              "evidence": {
+                "reference": "GC-TEST-CARDS-20261018 · QA eb8cd22 · Lehrkraftweg lokal",
+                "summary": "Beide Karten öffneten denselben bearbeitbaren Teilentwurf. Nach dem Wechsel in einen nicht mehr verfügbaren Stand führte Neuladen zurück zur Liste. Es wurde keine neue Erstellung ausgelöst.",
+                "steps": "Die sechs geprüften Dateien lokal mit fiktiven Daten ausführen. Den Teilentwurf aus beiden Ansichten öffnen und bei fehlendem Entwurf neu laden."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "gc-classroom-01.klassenliste",
+      "title": "Klassenliste · Import für eine ausgewählte Klasse",
+      "domainId": "classroom",
+      "work": {
+        "state": "working",
+        "at": "2026-12-14T13:41:31.007Z",
+        "summary": "Die Lehrkraftliste wurde lokal an einer erfundenen Klasse geprüft. Auf der Testseite sind zwei aktualisierte Lesemodule ausgeliefert. Ein Import als Lehrkraft und eine echte Schulverwaltungsanbindung sind weiterhin unbelegt."
+      },
+      "next": "Nach der Bereitstellung die Vorschau als Lehrkraft mit genau einer berechtigten Zielklasse in der Anwendung prüfen.",
+      "environments": [
+        {
+          "kind": "local",
+          "target": "klassenliste",
+          "version": "2bd192c0 auf dc4d18e1",
+          "observedAt": "2026-12-14T10:21:07Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T10:21:07Z",
+              "evidence": {
+                "reference": "GC-CLASSROOM-01 · QA 9d2bc7e",
+                "summary": "Der Import erforderte eine zulässige Zielklasse. Vorhandene Zuordnungen blieben erhalten. Ein verlorenes Antwortsignal führte bei der Wiederholung zu keiner doppelten Anlage.",
+                "steps": "Beim Öffnen und nach Filterwechsel die Klasse prüfen. Einen unterbrochenen Vorgang mit denselben fiktiven Einträgen fortsetzen."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "test",
+          "target": "gradecrew-staging-2026-lesemodule",
+          "version": "a127d66c91d01d0d",
+          "observedAt": "2026-12-14T13:41:31.007Z",
+          "stages": [
+            {
+              "stage": "test_deployed",
+              "status": "passed",
+              "at": "2026-12-14T13:39:35.169Z",
+              "evidence": {
+                "reference": "GC-CLASSROOM-01 · fa19da9",
+                "summary": "Beim normalen Öffnen wurden die beiden geprüften Lesemodule ausgeliefert. Es wurde keine Liste hochgeladen.",
+                "steps": "Die geladenen Dateien mit den beiden freigegebenen Fassungen vergleichen."
+              }
+            },
+            {
+              "stage": "test_tried",
+              "status": "unknown"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "gc-classroom-01.schuljahr",
+      "title": "Schulverwaltung · Wechsel ins nächste Schuljahr",
+      "domainId": "classroom",
+      "work": {
+        "state": "working",
+        "at": "2026-12-14T11:36:07Z",
+        "summary": "Jahr, Herkunft und Kennungen wurden im lokalen Browser mit fiktiven Daten geprüft. Der Weg der Schulverwaltung und die klassenbezogene Kurzliste der Lehrkraft blieben getrennt."
+      },
+      "next": "Die zur Oberfläche gehörende Fassung des Jahresplaners mit dem Klassendienst zusammenstellen und die Vorschau auf der Testseite prüfen.",
+      "environments": [
+        {
+          "kind": "local",
+          "target": "schuljahr",
+          "version": "9e8e9821 auf 2bd192c0 · Planer 39a09797",
+          "observedAt": "2026-12-14T11:36:07Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T11:36:07Z",
+              "evidence": {
+                "reference": "GC-CLASSROOM-01 · QA e96d51a",
+                "summary": "Gleiche Namen wurden getrennt behandelt. Ausgelassene Personen und frühere Zuordnungen blieben erhalten. Nach verlorener Rückmeldung und erneutem Öffnen gab es keine Dubletten.",
+                "steps": "Herkunft und Kennung wählen, fiktive Jahresübernahme nach verlorener Rückmeldung wiederholen und die geöffnete Vorschau mit dem Ausgangsbestand vergleichen."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "gc-pedagogy-kb-01.scan-korrektur",
+      "title": "Papierarbeiten · Seitenfolge, Entwurf und Freigabe",
+      "domainId": "learning",
+      "work": {
+        "state": "working",
+        "at": "2026-12-14T14:18:14Z",
+        "summary": "Fiktive Abschriften blieben bei einem Konflikt erhalten. Eine fremde Änderung konnte nach Vergleich bewusst als Entwurf übernommen und erst nach Bestätigung abgegeben werden."
+      },
+      "next": "Den regulären Weg von der Freigabe über die Übernahme bis zur Prüfung des Originals auf der Testseite mit fiktiven Daten nachweisen.",
+      "environments": [
+        {
+          "kind": "local",
+          "target": "scan-korrektur",
+          "version": "31779e0f auf d81e53f8",
+          "observedAt": "2026-12-14T11:37:54Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T11:37:54Z",
+              "evidence": {
+                "reference": "GC-PEDAGOGY-KB-01 · GC-CLASSROOM-01 · QA c8d871d",
+                "summary": "Beim Entfernen einer zweiten Datei blieben Änderungen und Leerseitenmarkierung der ersten Datei erhalten. Die Sperre einer unvollständigen Arbeit wurde abgelehnt. Ein Widerruf verhinderte eine neue Abgabe und ließ ältere Abschlüsse unverändert.",
+                "steps": "Teilweise erfasste zweite Datei entfernen. Unbestätigte, gesperrte und bereits abgeschlossene Fälle getrennt durchgehen."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "local",
+          "target": "lehrkraft-papier",
+          "version": "ef59347c · bestätigte Papierfassung",
+          "observedAt": "2026-12-14T13:30:36Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T13:30:36Z",
+              "evidence": {
+                "reference": "GC-PEDAGOGY-KB-01 · a8648ac",
+                "summary": "Geänderte Abschriften blieben erhalten. Ein neuer Stand aus einer zweiten Ansicht wurde erst nach eigener Prüfung übernommen.",
+                "steps": "Die Papierarbeit in zwei Ansichten ändern und die spätere Bestätigung in der ersten Ansicht nachprüfen."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "local",
+          "target": "scan-abgabe",
+          "version": "15a6e14e · Schüleransicht d79d6918",
+          "observedAt": "2026-12-14T13:40:06Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T13:40:06Z",
+              "evidence": {
+                "reference": "GC-PEDAGOGY-KB-01 · GC-CLASSROOM-01 · a8214c1",
+                "summary": "In normaler und zugewiesener Arbeit führten alte Bestätigungen zu keinem Eintrag. Nur die bewusst übermittelte aktuelle Fassung wurde angenommen. Ein zweiter Klassenversuch blieb gesperrt. Bei offenem Scan und Zeitablauf wurde keine automatische Abgabe ausgelöst.",
+                "steps": "Die bestätigte Abschrift vor dem Eintreffen einer früheren Abgabe ändern. Die alte und anschließend die aktuelle Fassung getrennt prüfen."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "local",
+          "target": "scan-vergleich",
+          "version": "06b4eb49 · 412246ab",
+          "observedAt": "2026-12-14T14:18:14Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T14:18:14Z",
+              "evidence": {
+                "reference": "GC-PEDAGOGY-KB-01 · 0d256ad",
+                "summary": "Ein neuerer Text blieb beim Abbrechen und beim erneuten Wechsel geschützt. Ein Konflikt mit einer getippten Antwort enthielt keine unbelegte Scanbehauptung.",
+                "steps": "Eine zweite Ansicht ändern, die Stände vergleichen, zunächst abbrechen und dann den aktuellen Stand bewusst übernehmen."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "gc-pedagogy-kb-01.druckschrift",
+      "title": "Lokale Texthilfe · Druckschrift und PDF-Text",
+      "domainId": "learning",
+      "work": {
+        "state": "working",
+        "at": "2026-12-14T11:47:25Z",
+        "summary": "Zahlen und Verneinung blieben in der Zweitseitenprobe erhalten. Die drei später behobenen Probleme beim Bearbeiten eines Vorschlags wurden gesondert im Papierdialog nachgeprüft. Handschrift und allgemeine Erkennungsqualität sind offen."
+      },
+      "next": "Den geprüften Papierdialog in der gemeinsamen Oberfläche testen. Beim Verlassen auch außerhalb des Dialogs auf ungesicherte Änderungen hinweisen.",
+      "environments": [
+        {
+          "kind": "local",
+          "target": "scan-leseweg",
+          "version": "d69025a2 auf 31779e0f",
+          "observedAt": "2026-12-14T11:43:01Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T11:43:01Z",
+              "evidence": {
+                "reference": "GC-PEDAGOGY-KB-01 · QA b69b292 · Lesen",
+                "summary": "Im lokalen Browser stimmten Druckschrift und PDF-Text mit den jeweils zugehörigen Originalseiten überein. Eigene Eingaben blieben beim Lesen erhalten. Erst der ausdrückliche Bestätigungsschritt speicherte die Abschrift. Der manuelle Weg blieb nutzbar.",
+                "steps": "Zwei erfundene Seiten mit den vorhandenen lokalen Lesemodulen abgleichen, einen Vorschlag bearbeiten und die gespeicherte Seitenfolge prüfen."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "local",
+          "target": "scan-vergleich",
+          "version": "c7872fb9 auf d69025a2",
+          "observedAt": "2026-12-14T11:47:25Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T11:47:25Z",
+              "evidence": {
+                "reference": "GC-PEDAGOGY-KB-01 · QA bb313ee",
+                "summary": "Der Seitenwechsel fragt nach. Bleiben erhält die Korrektur. Das Weiterreichen an die Bewertung wird auch dann verhindert, wenn ein neuer Vorschlag erst während der Prüfung geändert wurde. Eine neue Leermarkierung verlangt einen erneuten Vergleich.",
+                "steps": "Im Lehrkraftdialog eine Korrektur vornehmen, bleiben oder bewusst verwerfen. Nachträglich eine Leerseite markieren und einen älteren Abruf während einer weiteren Änderung anhalten."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "evidence-lab-20261214",
+      "caseId": "e25ae460-5198-5222-b3a0-188196c6463d",
+      "title": "Aufgabenlabor · Bedienung, Formatentscheidung und Modellprüfung",
+      "domainId": "learning",
+      "work": {
+        "state": "working",
+        "at": "2026-12-14T15:06:09.406Z",
+        "summary": "Vier Reihen auf Staging als Gast geprüft. Bei den fiktiven Abrufen blieben Eingaben derselben Aufgabenfassung erhalten. Die Entwicklungsfassung kann die einzige Korrektur bei einer richtigen Formatabsage verbrauchen."
+      },
+      "next": "Korrekturen an einen belegten Fehler der aktuellen Aufgabenfassung binden. Mit einem berechtigten Konto anschließend die gespeicherten Reihen prüfen. Neue Modellurteile bleiben offen.",
+      "environments": [
+        {
+          "kind": "local",
+          "target": "labor-bedienung",
+          "version": "236cdaea · lokale Bedienprobe",
+          "observedAt": "2026-12-14T11:14:40Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T11:14:40Z",
+              "evidence": {
+                "reference": "GC-EXTENDED-QUESTION-TYPES-01 · QA dd240c3 · Bedienung",
+                "summary": "Wiederaufnahme nach verlorener Antwort, zwischenzeitliche Eingabe und Wechsel der Testperson funktionierten. Nach einer Änderung blieben veraltete Ergebnisse ausgeblendet. Die Berechtigung war simuliert.",
+                "steps": "Im lokalen Versuch Rückmeldungen verzögern, neu laden, eine Eingabe ändern und zur Übersicht zurückkehren."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "local",
+          "target": "labor-formatwahl",
+          "version": "04b95b5c auf R9",
+          "observedAt": "2026-12-14T11:39:36Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T11:39:36Z",
+              "evidence": {
+                "reference": "GC-EXTENDED-QUESTION-TYPES-01 · Unabhängige UI-Prüfung 376dcaed",
+                "summary": "Die früher fehlende Formatbegründung ist sichtbar. Eine fachlich passende Absage erscheint als Hinweis, ohne nutzbare Punkteprüfung. Die Modellausgaben waren simuliert.",
+                "steps": "Eine korrekte Formatabsage in der Detailansicht öffnen und Erklärungen getrennt prüfen."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "local",
+          "target": "labor-zahlen",
+          "version": "R10 · 74f4dc15",
+          "observedAt": "2026-12-14T11:39:12Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T11:39:12Z",
+              "evidence": {
+                "reference": "GC-EXTENDED-QUESTION-TYPES-01 · Unabhängige R10-Prüfung 910fda53",
+                "summary": "Gleichwertige Schreibweisen wurden erkannt. Abweichende und unvollständige Zahlenbedingungen blieben gesperrt. Untersucht wurde die Auswertungslogik mit fiktiven Daten.",
+                "steps": "Zahlen- und Satzzeichengrenzen an unveränderten Prüffällen abgleichen."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "local",
+          "target": "labor-herkunft",
+          "version": "6dd2f9ed auf 04b95b5c",
+          "observedAt": "2026-12-14T11:44:29Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T11:44:29Z",
+              "evidence": {
+                "reference": "GC-EXTENDED-QUESTION-TYPES-01 · Unabhängiger Textnachtrag 1be810bd",
+                "summary": "Die Oberfläche unterscheidet vorbekannte, unabhängig ausgewählte und ungeklärte Herkunft. Fehlende Angaben führen zu keiner unbelegten Zuordnung.",
+                "steps": "Aussage zur Herkunft bei vorhandenem und fehlendem Plan sowie vor und nach Wechsel der Testperson prüfen."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "local",
+          "target": "labor-uebung-00027",
+          "version": "70673fed · 00027-ney",
+          "observedAt": "2026-12-14T12:29:43Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T12:29:43Z",
+              "evidence": {
+                "reference": "GC-EXTENDED-QUESTION-TYPES-01 · QA fd0ab2e",
+                "summary": "Die Originalfunktion las fiktive Beispiele erst auf Knopfdruck. Änderungen entwerteten die Punkte. Die Prüfung hinterließ keine Noten.",
+                "steps": "Als fiktive Lehrkraft eine Serie öffnen, eine Probeantwort prüfen und die Eingabe ändern."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "local",
+          "target": "labor-serien",
+          "version": "0e4c228b und 9254817f · 00027-ney",
+          "observedAt": "2026-12-14T13:37:31Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T13:37:31Z",
+              "evidence": {
+                "reference": "GC-EXTENDED-QUESTION-TYPES-01 · aa207da und df031f1",
+                "summary": "Fiktive Serien mit 60, 8 und 30 Fällen wurden lokal geprüft. Eine Auswahl ohne Antworten erhält keine Wertung. Eine alte Antwort entsperrt einen neueren Abruf nicht.",
+                "steps": "Zwischen Serien wechseln. Eine frühere Antwort verspätet eintreffen lassen. Eine fehlerhafte Aufgabe auf Darstellungsprobleme prüfen."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "local",
+          "target": "labor-rechenprobe",
+          "version": "3ebb028c · frühere Aufgaben",
+          "observedAt": "2026-12-14T14:18:14Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T14:18:14Z",
+              "evidence": {
+                "reference": "GC-EXTENDED-QUESTION-TYPES-01 · 243b4a3 und ecdc484",
+                "summary": "In fiktiven Fällen blieb ein einzelnes Zahlenpaar mehrdeutig. Nach einer Änderung verschwand die alte Wertung. Im Auswahlmenü wechselten die Anfangsbuchstaben nacheinander alle drei Serien.",
+                "steps": "Probeantwort prüfen, ändern und die Rücknahme der Punkte beobachten. Im Menü einzeln F, E und D drücken."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "test",
+          "target": "gradecrew-staging-2026-pfeiltasten",
+          "version": "c6b497c4521e6294",
+          "observedAt": "2026-12-14T14:14:08.824Z",
+          "stages": [
+            {
+              "stage": "test_tried",
+              "status": "failed",
+              "at": "2026-12-14T14:14:08.824Z",
+              "evidence": {
+                "reference": "GC-EXTENDED-QUESTION-TYPES-01 · ecdc484 · Pfeiltasten",
+                "summary": "Das geschlossene Menü blieb bei Dreisatz. Ein unverändertes Vergleichsfeld verhielt sich lokal ebenso. Ein spezieller Laborfehler ist nicht belegt.",
+                "steps": "Bei 390 Pixel Breite das Auswahlfeld fokussieren und die Pfeiltasten verwenden."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "local",
+          "target": "labor-serienwechsel",
+          "version": "407618c9",
+          "observedAt": "2026-12-14T14:58:28Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "passed",
+              "at": "2026-12-14T14:58:28Z",
+              "evidence": {
+                "reference": "GC-EXTENDED-QUESTION-TYPES-01 · aa6482c",
+                "summary": "Zwei mobile Browser, fiktive Konten und Aufgaben. Wechsel ohne automatischen Abruf, Rückkehr mit passender Fassung und Ablehnung bei fehlendem Zugang.",
+                "steps": "Eine Probeantwort ändern. Serie wechseln und zurückkehren. Erst beim Abruf erscheint die passende Fassung wieder."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "local",
+          "target": "labor-korrektur",
+          "version": "a982536f · 57c7e321",
+          "observedAt": "2026-12-14T15:05:08Z",
+          "stages": [
+            {
+              "stage": "local_checked",
+              "status": "failed",
+              "at": "2026-12-14T15:05:08Z",
+              "evidence": {
+                "reference": "GC-EXTENDED-QUESTION-TYPES-01 · 7473afe",
+                "summary": "Eine korrekte Formatablehnung konnte die einzige Korrektur für einen fehlerhaften Fall verbrauchen. Nur am lokalen Entwicklungsstand mit fiktiven Daten geprüft.",
+                "steps": "Berechtigung zur Korrektur bei geändertem Stand und bei korrekter Formatabsage abweisen."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "test",
+          "target": "gradecrew-staging-2026",
+          "version": "de056cbde64b658d",
+          "observedAt": "2026-12-14T15:06:09.406Z",
+          "stages": [
+            {
+              "stage": "test_deployed",
+              "status": "passed",
+              "at": "2026-12-14T15:04:12.925Z",
+              "evidence": {
+                "reference": "GC-EXTENDED-QUESTION-TYPES-01 · Freigabe 1797260652925000",
+                "summary": "Vier Labordateien stimmen öffentlich mit der geprüften Fassung überein.",
+                "steps": "Aufgabenlabor öffnen und das Auswahlmenü ansehen."
+              }
+            },
+            {
+              "stage": "test_tried",
+              "status": "passed",
+              "at": "2026-12-14T15:06:09.406Z",
+              "evidence": {
+                "reference": "GC-EXTENDED-QUESTION-TYPES-01 · Gastprobe de056cbde64b658d",
+                "summary": "Vier Reihen auswählbar. Als Gast bleibt der Abruf gesperrt. Archivhinweis und Tastaturrückweg sind geprüft. Keine Aussage zu echtem Modellbetrieb.",
+                "steps": "Ohne Anmeldung eine Reihe wählen, den Archivhinweis öffnen und über Meine Tests zurückkehren."
+              }
+            }
+          ]
+        },
+        {
+          "kind": "test",
+          "target": "labor-modellbetrieb",
+          "version": "Stand für echte Modellläufe noch unbelegt",
+          "observedAt": "2026-12-14T13:41:31.007Z",
+          "stages": [
+            {
+              "stage": "test_deployed",
+              "status": "unknown"
+            },
+            {
+              "stage": "test_tried",
+              "status": "unknown"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

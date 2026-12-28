@@ -32,6 +32,14 @@ def change(ops, data):
             if item.get('daily') is not None:
                 item['daily']['responsible']=person
             record.update(responsible=person,due=due,next=item['next'],priority=priority)
+        elif action=='inquiry':
+            request=desk.get('inquiry')
+            state=data.get('state')
+            if not request or state not in ('open','waiting','closed') or state==request.get('state'):
+                raise ValueError('Anderen Bearbeitungsstand für die Anfrage wählen.')
+            message=text(data,'message',limit=800)
+            request.update(state=state,reason=message,updatedAt=stamp)
+            record.update(state=state,message=message)
         elif action=='step':
             idx=data.get('index')
             if type(idx) is not int or not 0<=idx<len(desk.get('steps',[])) or type(data.get('done')) is not bool:

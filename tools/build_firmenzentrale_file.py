@@ -1,10 +1,12 @@
 """Build the portable view from the same modules and an allowlisted, dated seed."""
-import argparse, base64, hashlib, json, re, sys, uuid
+import tempfile
+from central_runtime.desk_seed import build_project_cases
+import argparse, base64, hashlib, json, re
 from pathlib import Path
 from central_runtime.evidence import load_evidence
 ROOT=Path(__file__).resolve().parents[1]
 APP=ROOT/'docs/prototypes/firmenzentrale'
-MODULES=['cost-model','status-model','evidence-model','day-model','desk-snapshot','desk-model','desk-view','desk-file']
+MODULES=['cost-model','status-model','evidence-model','day-model','desk-snapshot','desk-model','desk-index','desk-list','desk-view','desk-file']
 
 def contents(name):
     return json.loads((APP/name).read_text(encoding='utf-8'))
@@ -13,9 +15,11 @@ def seed():
     records=contents('operations.json')
     owners={r['id']:r['title'] for r in records['owners']}
     items=[]
-    for t in records['items']+contents('desk-cases.json'):
-        item={k:t[k] for k in ('title','key','priority','scope','gap','next','domainId','assignmentReviewRequired','externalTaskId','desk') if k in t}
-        item.update(id=str(uuid.uuid5(uuid.NAMESPACE_URL,'gradecrew-work:'+t['key'])),revision=1,delivery='local',localOnly=True)
+    with tempfile.TemporaryDirectory() as temp:
+        cases=build_project_cases(ROOT,Path(temp)/'isolated')
+    for t in cases:
+        item={k:t[k] for k in ('title','key','priority','scope','gap','next','domainId','assignmentReviewRequired','externalTaskId','desk','statusImports') if k in t}
+        item.update(id=t['id'],revision=1,delivery='local',localOnly=True)
         item['source']={k:t['source'][k] for k in ('pr','run','at','kind','sha') if k in t['source']}
         if t.get('decision'):
             item['decision']={k:t['decision'][k] for k in ('question','why','state') if k in t['decision']}
@@ -41,7 +45,7 @@ def build(out):
     data=json.dumps(seed(),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
     script="(()=>{'use strict';const modules={};\n"+''.join(map(module,MODULES))+"modules['desk-file'].startFile("+data+','+json.dumps(icon)+");})();"
     if '</script' in script.lower():raise ValueError('Unsafe script end')
-    css=(APP/'desk.css').read_text(encoding='utf-8')
+    css=(APP/'desk.css').read_text(encoding='utf-8')+'\n'+(APP/'desk-index.css').read_text(encoding='utf-8')
     hash_for=lambda s:base64.b64encode(hashlib.sha256(s.encode('utf-8')).digest()).decode()
     policy=f"default-src 'none'; script-src 'sha256-{hash_for(script)}'; style-src 'sha256-{hash_for(css)}'; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'"
     page=f'''<!doctype html>

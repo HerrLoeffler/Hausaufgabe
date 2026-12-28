@@ -18,6 +18,12 @@ export function localChange(items,path,p,now=new Date().toISOString()){
   verifySteps(p.steps);insist(Object.hasOwn(areaNames,p.domainId));
   const entry={id:p.id,key:p.id,domainId:p.domainId,title:text(p.title,160),scope:text(p.scope),next:text(p.next,400),priority:2,localOnly:true,
    revision:1,source:{kind:'local_entry',at:now},desk:{responsible:text(p.responsible,160),steps:p.steps.map(label=>({label,done:false})),history:[{action:'created',at:now}]}};
+  insist(p.priority===undefined||[1,2,3].includes(p.priority));
+  entry.priority=p.priority??2;
+  if(p.inquiry!==undefined){
+   insist(['mail','phone','form','other'].includes(p.inquiry));
+   entry.desk.inquiry={channel:p.inquiry,state:'open',at:now};
+  }
   items.push(entry);return entry;
  }
  insist(path==='/api/desk'&&t&&t.revision===p.revision,'Dieser Vorgang hat sich geändert. Bitte neu öffnen.');
@@ -26,6 +32,11 @@ export function localChange(items,path,p,now=new Date().toISOString()){
  case 'plan':
   insist(Number.isInteger(p.priority)&&p.priority>0&&p.priority<=99&&(!p.due||/^\d{4}-\d\d-\d\d$/.test(p.due)));
   d.responsible=e.responsible=text(p.responsible,160);d.due=e.due=p.due;t.priority=e.priority=p.priority;t.next=e.next=text(p.next);break;
+ case 'inquiry':{
+  insist(d.inquiry&&['open','waiting','closed'].includes(p.state)&&p.state!==d.inquiry.state);
+  e.state=p.state;e.message=text(p.message,800);
+  Object.assign(d.inquiry,{state:p.state,reason:e.message,updatedAt:now});break;
+ }
  case 'step':{
   insist(Number.isInteger(p.index));const s=d.steps?.[p.index];insist(s&&s.source!=='project'&&typeof p.done==='boolean'&&p.done!==s.done);
   Object.assign(s,{reason:text(p.reason,800),done:p.done,source:'local',at:now});Object.assign(e,s);break;
