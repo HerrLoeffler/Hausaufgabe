@@ -17,7 +17,7 @@ export async function recognizeLayers(file,sheet,signal,read=readPaperElements,s
   let embedded;
   try{embedded=embeddedForSheet(sheet)??await read(file,sheet,signal);}catch{signal?.throwIfAborted();}
   const byPage=new Map((embedded?.pages||[]).map(p=>[p.page,p]));
-  const missing=sheet.pages.filter(p=>!byPage.get(p.page)?.items?.length);
+  const missing=sheet.pages.filter(p=>!byPage.get(p.page)?.items?.some(item=>item.kind==='text'&&item.text?.trim()));
   if(missing.length){
     try{
       const result=await scan({...sheet,pages:missing},signal);

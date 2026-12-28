@@ -95,7 +95,7 @@ export function answerFieldsComplete(q, value) {
   if (!labels.length) return undefined;
   const text = String(value ?? '');
   const values = decode(labels, text);
-  return values ? values.every(value => !!value.trim()) : !!text.trim();
+  return values ? values.some(value=>!!value.trim())&&values.every((value,i)=>!!value.trim()||/\(freiwillig\)$/iu.test(labels[i])) : !!text.trim();
 }
 
 export function answerFieldsValue(section) {
@@ -145,6 +145,23 @@ export function restoreAnswerFields(section, value) {
 }
 
 function renderBar(grid, rows, q, labels) {
+  if(labels.join('|')==='a) Linker Teil|a) Rechter Teil|a) Gleichung (freiwillig)|b) Ganzer Balken|b) Rechter Teil|b) Gleichung (freiwillig)'&&
+    /preissenkung/iu.test(q.text)&&/preiserhöhung/iu.test(q.text)){
+    const parts=['Preissenkung','Preiserhöhung'].map((name,i)=>{
+      const section=grid.ownerDocument.createElement('div'),heading=grid.ownerDocument.createElement('strong');
+      section.style.cssText='display:grid;min-width:0;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start';
+      renderBar(section,rows.slice(3*i,3*i+3),
+        {text:i?'Der linke Teil steht für den alten Preis.':'Der ganze Balken steht für den alten Preis.'},
+        [i?'Ganzer Balken':'Linker Teil','Rechter Teil','Gleichung in Worten']);
+      section.style.gridTemplateColumns='minmax(0,1.35fr) minmax(0,1fr)';
+      heading.textContent=(i?'b) ':'a) ')+name;
+      heading.style.gridColumn='1 / -1';section.prepend(heading);
+      return section;
+    });
+    grid.style.gridTemplateColumns='repeat(auto-fit,minmax(min(100%,310px),1fr))';
+    grid.style.gap='22px';
+    grid.replaceChildren(...parts);return;
+  }
   // Attach a diagram only when both the visible givens and the labels agree.
   if (labels.length !== 3 || labels[1] !== 'Rechter Teil' || labels[2] !== 'Gleichung in Worten') return;
   const whole = labels[0] === 'Linker Teil' && q.text.includes('Der ganze Balken steht für den alten Preis.');
@@ -179,14 +196,16 @@ export function mountAnswerFields(section, q) {
   grid.style.cssText = 'display:grid;gap:12px 8px;grid-template-columns:minmax(0,1fr);margin:12px 0;min-width:0';
   const pairs = labels.length % 2 === 0 && labels.every((label, i) =>
     label === 'Zeile ' + (1 + Math.floor(i / 2)) + (i % 2 ? ' rechts' : ' links'));
-  if (pairs) grid.style.gridTemplateColumns = 'repeat(2,minmax(0,1fr))';
+  const triple=labels.length===18&&labels.every((label,i)=>
+    label==='abc'[Math.floor(i/6)]+') Zeile '+(1+Math.floor(i%6/2))+(i%2?' rechts':' links'));
+  if (pairs||triple) grid.style.gridTemplateColumns = 'repeat(2,minmax(0,1fr))';
   const rows = [], inputs = [], shown=paperDisplayLabels(q);
   for (const label of labels) {
     const row = doc.createElement('label');
     row.style.cssText = 'display:grid;gap:5px;min-width:0;align-content:start;overflow-wrap:anywhere;font-weight:600';
     row.textContent = shown[inputs.length];
     const input = doc.createElement('textarea');
-    input.rows = pairs || /^(Linker Teil|Rechter Teil|Ganzer Balken)$/u.test(label) ? 1 :
+    input.rows = pairs || triple || /^(Linker Teil|Rechter Teil|Ganzer Balken)$/u.test(label) ? 1 :
       /^(?:\d+\. )?(?:Rechnung|Rechenweg)/u.test(label) ? 4 : 2;
     input.style.cssText = 'display:block;width:100%;box-sizing:border-box;min-width:0;min-height:44px;resize:vertical;font:inherit;font-weight:400;margin:0';
     input.autocomplete = 'off';
@@ -194,6 +213,15 @@ export function mountAnswerFields(section, q) {
     grid.append(row);
     rows.push(row);
     inputs.push(input);
+  }
+  if(triple){
+    const tasks=answerPrompt(q).split('\n').filter(t=>/^[abc]\) /u.test(t));
+    for(let i=0;i<3;i++){
+      const label=doc.createElement('strong');
+      label.style.cssText='grid-column:1/-1;padding-top:8px;overflow-wrap:anywhere';
+      label.textContent=tasks.length===3&&tasks[i].startsWith('abc'[i]+') ')?tasks[i]:'Teilaufgabe '+'abc'[i]+')';
+      rows[6*i].before(label);
+    }
   }
   renderBar(grid, rows, q, labels);
   const limit = Math.min(20000, Number(q.maxTextChars) || 20000);

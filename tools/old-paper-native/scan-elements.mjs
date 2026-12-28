@@ -115,7 +115,24 @@ export function identifyScanParts(p,rgba,tsv=''){
   return items.sort((a,b)=>a.y-b.y||a.x-b.x);
 }
 
+// Transcripts belong to the teacher's local reading only. A transcript must
+// never become serializable as a worksheet, public question or upload.
+const scannedTranscripts=new WeakMap();
+export const readPrintedWords=page=>scannedTranscripts.get(page);
 export async function readScanElements(sheet,signal){
+  return printScan(sheet,signal,(p,data,tsv)=>{
+    const entry={page:p.page,items:identifyScanParts(p,data,tsv)};
+    if(tsv)scannedTranscripts.set(entry,tsv);
+    return entry;
+  });
+}
+
+// Independent decoder for the private answer document. Never feed an answer
+// sheet into task detection, image cropping or a layout session.
+export async function readKeyTranscripts(sheet,signal){
+  return printScan(sheet,signal,(p,_,tsv)=>({page:p.page,tsv}));
+}
+async function printScan(sheet,signal,collect){
   scanAbort(signal);
   if(!Array.isArray(sheet?.pages)||sheet.pages.length>8||!sheet.pages.length||
     typeof sheet.sourceSha256!=='string'||!/^[a-f0-9]{64}$/.test(sheet.sourceSha256))
@@ -168,7 +185,7 @@ export async function readScanElements(sheet,signal){
         }
         await scanNextFrame();
         scanAbort(signal);
-        pages.push({page:p.page,items:identifyScanParts(p,data,tsv)});
+        pages.push(collect(p,data,tsv));
       }finally{canvas.width=0;canvas.height=0;}
     }
     scanAbort(signal);

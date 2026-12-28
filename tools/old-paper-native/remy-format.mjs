@@ -68,7 +68,13 @@ function paperNumber(raw,label) {
 }
 export function remyQuestion(q,edit) {
   if(!remySourceReady(q))throw Error('Öffne eine unveränderte Originalaufgabe im eigenen Entwurf.');
-  const type=edit.type,media=edit.media??'original';
+  return buildRemyAnswer(q,{...edit,media:edit.media??'original'});
+}
+
+// Shared native question contract. Rebuilding always starts from the three
+// public structural properties and never merges previous grading keys.
+export function buildRemyAnswer(q,edit){
+  const type=edit.type,media=edit.media??'none';
   if(!remyPaperTypes.some(([name])=>name===type))throw Error('Bitte ein Antwortformat wählen.');
   const text=cleanPaperText(edit.text,2000,'Bitte einen Arbeitsauftrag ohne die bisherige Feldliste eintragen.');
   const next={id:q.id,position:q.position,points:q.points,type,text};
