@@ -22,7 +22,7 @@ const samples={
  delay:{station:'Wasserstation',unit:'ml',step:10,lag:3,boost:2}
 };
 const review=route=>({state:'verify',solved:true,release:false,technical:{passed:20,total:20},recipe:samples[route]});
-async function status(allowed,override={},experiment=null,completed=null,route='experiment'){
+async function status(allowed,override={},experiment=null,completed=null,route='experiment',drafts=new Map()){
  const docs={
   ['users/'+uid]:{role:'teacher',status:'active'},
   ['remyMehrfeld30Access/'+uid]:{ownerId:uid,enabled:true},
@@ -34,7 +34,16 @@ async function status(allowed,override={},experiment=null,completed=null,route='
    id:completed,index:8,mission,missionBinding:binding,status:'done',reserved:0,inFlight:false,
    result:{developer:{route,recipe:samples[route]}},ideas:[{review:review(route)}]
  };
- const tx={get:async ref=>({exists:!!docs[ref.path],data:()=>docs[ref.path]})};
+ const personal='remyMehrfeld30Reviewers/'+uid+'/oskarDiscovery/auftrag-0b9f576c-v2/rounds/'+completed+'/drafts/personal';
+ const tx={
+  get:async ref=>({exists:!!docs[ref.path]||drafts.has(ref.path),data:()=>structuredClone(docs[ref.path]||drafts.get(ref.path))}),
+  set:(ref,value)=>{
+   assert.equal(ref.path,personal);assert.equal(value.release,false);
+   assert.equal(value.version,(drafts.get(ref.path)?.version||0)+1);
+   assert.equal(value.technical.passed,20);assert.equal(value.technical.total,20);
+   drafts.set(ref.path,structuredClone(value));
+  }
+ };
  const db={projectId:project,doc,runTransaction:fn=>fn(tx)};
  const owner=doc('remyMehrfeld30Reviewers/'+uid);
  return service({db,uid,owner})(experiment?JSON.parse(JSON.stringify(experiment)):{op:'oskarDiscoverStatus',mission});
@@ -46,7 +55,7 @@ async function probe({connected=true,labOnly=false,expired=false,allowed=true,sw
  const window=new JSDOM('<div id="slot"></div>',{url:'https://'+project+'.web.app/remy-labor/studio/#team'}).window;
  try{
   const log=[],slot=window.document.querySelector('#slot');
-  const saved=webcrypto.randomUUID();
+  const saved=webcrypto.randomUUID(),drafts=new Map();
   let prompts=0,steps=0,previous=null;
   const auth={currentUser:connected?{uid:'fixture-teacher'}:null};
   const context=vm.createContext({
@@ -64,7 +73,7 @@ async function probe({connected=true,labOnly=false,expired=false,allowed=true,sw
    const idle={id:null,status:'idle',enabled:true,inFlight:false,limitMicros:2000000,spentMicros:0,reservedMicros:0,
      roles:Array.from({length:8},(_,i)=>({label:'Rolle '+i,status:'waiting'})),history:[],ideas:[],stepToken:'1'.repeat(64)};
    if(p.op==='oskarDiscoverExperiment'){
-    assert.equal(p.mission,mission);return status(allowed,{},p,reopen?saved:previous,route);
+    assert.equal(p.mission,mission);return status(allowed,{},p,reopen?saved:previous,route,drafts);
    }
    if(!p.mission){
     if(!legacy)return denied();assert.equal(p.op,'oskarDiscoverStatus');return idle;
@@ -138,18 +147,52 @@ async function probe({connected=true,labOnly=false,expired=false,allowed=true,sw
    const play=key=>field(key).click();
    const enter=(node,value)=>{node.value=String(value);node.dispatchEvent(new window.Event('input'))};
    detail.open=true;detail.dispatchEvent(new window.Event('toggle'));await settle();
-   if(route==='delay'){
-    assert.match(detail.textContent,/Wasserstation/);
-    enter(field('stop'),220);enter(field('forecast'),250);play('measure');await settle();
-    assert.match(detail.textContent,/250/);enter(field('transfer'),300);
-   }else{
-    assert.match(detail.textContent,/Zulauf/);
-    play('x2');play('measure');await settle();
-    assert.deepEqual([...detail.querySelectorAll('.ox-observation b')].map(e=>Number(e.textContent)),[43,42,43]);
-    play('exclude1');enter(detail.querySelector('input'),39);
+   const delay=route==='delay';
+   async function solve(version){
+    const changed=version===1;
+    assert.ok(detail.textContent.includes('Lehrkraft · Fassung '+version));
+    if(delay){
+     assert.match(detail.textContent,/Wasserstation/);
+     enter(field('stop'),changed?210:220);enter(field('forecast'),250);play('measure');await settle();
+     assert.match(detail.textContent,/250/);enter(field('transfer'),changed?280:300);
+    }else{
+     assert.match(detail.textContent,/Zulauf/);
+     play('x2');play('measure');await settle();
+     const numbers=[...detail.querySelectorAll('.ox-observation b')].map(e=>Number(e.textContent));
+     assert.deepEqual(numbers,changed?[53,52,53]:[43,42,43]);
+     play('exclude1');enter(detail.querySelector('input'),changed?49:39);
+    }
+    play('score');await settle();assert.match(detail.textContent,/3 von 3 Punkten/);
+    assert.equal(log.at(-1).probe.version,version);
    }
-   play('score');await settle();assert.match(detail.textContent,/3 von 3 Punkten/);
+   await solve(0);
    assert.deepEqual(log.filter(x=>x.op==='oskarDiscoverExperiment').map(x=>x.probe.op),['open','measure','score']);
+   const original=log.at(-1);
+   assert.equal(drafts.size,0);
+   play('edit');await settle();
+   if(reopen){
+    const input=detail.querySelector('input[data-field="baseline"]');
+    assert.equal(input.value,'40');enter(input,50);play('save');
+   }else{
+    play('wishMode');enter(field('wish'),delay?'Erhöhe den Nachlauf':'Setze den Startwert auf 50');play('applyWish');
+   }
+   await settle();
+   const latest=()=>drafts.values().next().value;
+   assert.equal(drafts.size,1);assert.equal(latest().version,1);assert.equal(latest().history.length,1);
+   assert.deepEqual(latest().base,samples[route]);
+   assert.deepEqual(latest().recipe,{...samples[route],...delay?{lag:4}:{baseline:50}});
+   assert.ok(!JSON.stringify(latest()).includes('wish'));
+   await assert.rejects(info.team('oskarDiscoverExperiment',original));
+   const regraded=await info.team('oskarDiscoverExperiment',{...original,probe:{...original.probe,version:1}});
+   assert.equal(regraded.payload.points,delay?0:2);
+   await solve(1);
+   const revision=log.at(-1);
+   play('edit');await settle();play('undo');await settle();
+   assert.equal(latest().version,2);assert.equal(latest().history.length,0);
+   assert.deepEqual(latest().recipe,samples[route]);
+   for(const stale of [original,revision])await assert.rejects(info.team('oskarDiscoverExperiment',stale));
+   await solve(2);
+   assert.equal(drafts.size,1);assert.equal(prompts,1);
    const request={mission,binding,id:reopen?saved:previous,probe:{op:'open',seed:0,actions:[]}};
    for(const invalid of [{binding:'f'.repeat(64)},{id:webcrypto.randomUUID()}])
     await assert.rejects(info.team('oskarDiscoverExperiment',{...request,...invalid}));
@@ -168,5 +211,5 @@ async function probe({connected=true,labOnly=false,expired=false,allowed=true,sw
     {rateMicros:1240000},{rateMicros:null},{prior:0}])await assert.rejects(status(true,mismatch));
  for(const mode of [{connected:false},{labOnly:true},{expired:true},{allowed:false},{switched:true},{grantMismatch:true},{},
    {approve:true},{legacy:false,approve:true},{approve:true,route:'delay'},{approve:true,reopen:true}])await probe(mode);
- console.log('Elf synthetische SDK-/DOM-Wege einschließlich Laborzugang, Kontowechsel, Abbruch, Reparaturfolge, Archiv und zwei serverseitig bewerteten Proben bestanden.');
-})().catch(err=>{console.error(err.name,String(err.message).slice(0,200));process.exitCode=1});
+ console.log('Elf synthetische SDK-/DOM-Wege einschließlich Laborzugang, Kontowechsel, Abbruch, Reparaturfolge, Archiv und zwei serverseitig bewerteten Proben in Fassungen 0, 1 und 2 bestanden.');
+})().catch(err=>{console.error(err.name,String(err.message).slice(0,200),err.stack?.match(/check-ui\.cjs:\d+:\d+/)?.[0]);process.exitCode=1});

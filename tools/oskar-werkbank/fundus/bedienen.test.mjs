@@ -202,3 +202,101 @@ testUI('Nachlauf. Randwerte in Gramm, Dreifachnachlauf, kein Überspringen und k
   p.get('transfer').dispatchEvent(new p.w.KeyboardEvent('keydown',{key:'Enter'}));await settle();
   assert.equal(p.status(),'2 von 3 Punkten');
 });
+
+function editor(route,calls){
+  const adapter=route==='delay'?dispenser:server;
+  const history=[];
+  let recipe=route==='delay'?water:fixture,version=0;
+  const snapshot=()=>({version,route,recipe,canUndo:history.length>0});
+  return async request=>{
+    calls.push(request);
+    const {op,seed,actions:[change]}=request;
+    if(op==='open')return {...adapter.make(recipe,seed),version};
+    if(op==='edit')return snapshot();
+    if(op==='measure'||op==='score')return {...adapter.run(recipe,seed,request.actions),version};
+    if(change.version!==version)return {error:'Die Aufgabe wurde inzwischen geändert.'};
+    if(op==='save'){
+      if(change.wish&&change.wish!=='Erhöhe den Nachlauf')return {error:'Wunsch nicht erkannt.'};
+      history.push(recipe);
+      recipe=change.recipe||{...recipe,lag:recipe.lag+1};
+    }else if(op==='undo')recipe=history.pop();
+    version++;
+    return snapshot();
+  };
+}
+testUI('Lehrkraft. Erst nach Öffnen laden, unverändert schließen, Fassung sichern und Probe neu starten',async t=>{
+  const p=page(t), calls=[];
+  await mountExperiment(p.root,api([]));
+  assert.equal(p.get('edit'),null);
+  await mountExperiment(p.root,editor('experiment',calls));
+  assert.deepEqual(calls,[{op:'open',seed:0,actions:[]}]);
+  assert.equal(p.get('save'),null);
+  p.click('next');await settle();
+  p.click('x3');p.click('edit');await settle();
+  assert.deepEqual(calls.at(-1),{op:'edit',seed:1,actions:[]});
+  assert.equal(p.get('undo'),null);
+  assert.ok(p.get('measure').closest('[hidden]'));
+  const field=k=>p.root.querySelector('[data-field='+k+']');
+  assert.equal(p.root.querySelectorAll('[data-field]').length,8);
+  field('baseline').value='65';
+  p.click('cancelEdit');
+  assert.equal(p.get('measure').disabled,false);
+  p.click('edit');await settle();
+  assert.equal(field('baseline').value,'40');
+  field('baseline').value='91';p.click('save');
+  assert.equal(calls.at(-1).op,'edit');
+  field('baseline').value='65';field('y').value='Rücklauf';field('xA').value='4';
+  p.click('save');p.click('save');await settle();
+  assert.deepEqual(calls.slice(-2),[
+    {op:'save',seed:1,actions:[{version:0,recipe:{...fixture,baseline:65,y:'Rücklauf',xA:4}}]},
+    {op:'open',seed:1,actions:[],version:1}
+  ]);
+  assert.match(p.root.textContent,/Liter · 65/);
+  assert.ok(p.get('measure').disabled);
+  p.click('x3');p.click('measure');await settle();
+  assert.equal(calls.at(-1).version,1);
+  p.click('exclude0');p.input('63');p.click('score');await settle();
+  assert.equal(calls.at(-1).op,'score');assert.equal(calls.at(-1).version,1);
+  const score=p.status();p.click('edit');await settle();p.click('cancelEdit');
+  assert.match(score,/von 3 Punkten/);assert.equal(p.status(),score);
+  p.click('edit');await settle();p.click('undo');await settle();
+  assert.deepEqual(calls.slice(-2),[{op:'undo',seed:1,actions:[{version:1}]},{op:'open',seed:1,actions:[],version:2}]);
+  assert.match(p.root.textContent,/Liter · 40/);
+  assert.ok(p.get('measure').disabled);
+});
+testUI('Nachlauf. Regelbefehl und direkte Mengenänderung sind getrennt. Fehler behalten den Entwurf.',async t=>{
+  const p=page(t),calls=[];
+  await mountExperiment(p.root,editor('delay',calls));
+  p.click('edit');await settle();
+  p.click('wishMode');p.get('wish').value='Mach irgendwas';p.click('applyWish');await settle();
+  assert.match(p.status(),/nicht erkannt/);
+  assert.equal(p.get('wish').value,'Mach irgendwas');
+  p.click('example2');p.click('applyWish');await settle();
+  assert.deepEqual(calls.at(-2),{op:'save',seed:0,actions:[{version:0,wish:'Erhöhe den Nachlauf'}]});
+  assert.equal(calls.at(-1).version,1);
+  p.click('edit');await settle();
+  const recipe={station:'Portionierer',unit:'g',step:5,lag:4,boost:3};
+  for(const [key,value] of Object.entries(recipe)){
+    const field=p.root.querySelector('[data-field='+key+']');
+    field.value=String(value);field.dispatchEvent(new p.w.Event('change',{bubbles:true}));
+  }
+  assert.match(p.root.textContent,/zuerst 20 g, dann 60 g/);
+  p.click('save');await settle();
+  assert.deepEqual(calls.at(-2),{op:'save',seed:0,actions:[{version:1,recipe}]});
+  assert.match(p.root.textContent,/Portionierer/);
+  assert.equal(p.get('stop').value,'');
+});
+testUI('Unklare Speicherantwort. Nicht erneut senden, letzten Stand frisch abrufen',async t=>{
+  const p=page(t),calls=[];
+  const service=editor('delay',calls);
+  await mountExperiment(p.root,async request=>{
+    const reply=await service(request);
+    if(request.op==='save')throw Error('intern');
+    return reply;
+  });
+  p.click('edit');await settle();p.click('save');await settle();
+  assert.ok(p.get('save').disabled);assert.doesNotMatch(p.root.textContent,/intern/);
+  p.click('reloadEdit');await settle();
+  assert.deepEqual(calls.at(-1),{op:'open',seed:0,actions:[]});
+  assert.match(p.root.textContent,/Fassung 1/);
+});

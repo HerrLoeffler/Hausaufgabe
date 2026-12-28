@@ -20,6 +20,8 @@ JSDOM_PATH="$PWD/../../gradecrew-pocock-web-runtime/tools/ui/node_modules/jsdom"
 
 Die Prüfung montiert zweimal unabhängig, vergleicht Archiv und Webseiten und testet die verbundenen Module in einer simulierten Firebase- und DOM-Umgebung. Sie verwendet synthetische Nutzer, Betreiberzuordnungen und Rundenergebnisse. Sie prüft den bestehenden Archivzugang, verweigerte und abgelaufene Aufträge, Kontowechsel, Abbruch, eine einmal bestätigte Folge mit zwei Reparaturen sowie das erneute Öffnen eines früheren Entwurfs. Die echte Teamansicht ruft über den Reader und den montierten Cloud-Verteiler die fachliche Prüfung des Messversuchs und der Füllung mit Nachlauf auf. Die Tests treffen keine Aussage über den aktuell angemeldeten Menschen oder reale Kosten.
 
+Die Lehrkraft bearbeitet den früheren Messversuch im Zahlenfeld und zwei weitere Entwürfe mit den unterstützten Änderungswünschen. Bei einem Startwert von 50 statt 40 steigt die richtige Vorhersage von 39 auf 49. Vier statt drei Nachlaufschritte verlangen einen Stopp bei 210 statt 220 ml, beim zweiten Versuch bei 280 statt 300 ml. Die Prüfung erwartet für richtig angepasste Antworten je drei Punkte. Eine alte Antwort würde unter der neuen Fassung beim Messversuch zwei und beim Nachlauf null Punkte erhalten. Der Dienst weist veraltete Anfragen ab. Bei der Rücknahme erhalten die ursprünglichen Werte Fassung 2. Die Tests erlauben ausschließlich Schreibzugriffe auf den persönlichen Entwurf der gewählten Runde und prüfen, dass die Freigabe ausbleibt.
+
 Bei Bedarf erzeugt der folgende Aufruf ein privates, neues Verzeichnis mit Dienstarchiv, zwei Website-Dateien, ihren komprimierten Fassungen und Prüfsummen. Kein Upload. Private Ausgaben bleiben außerhalb von Git.
 
 ```sh

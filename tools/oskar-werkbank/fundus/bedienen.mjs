@@ -4,6 +4,13 @@
 // Vorhersagen verbindlich an die Abgabe binden. Hier ist erneutes Messen erlaubt.
 const styles = `
 .oxlab{--ink:#172a48;--sub:#43586e;--line:#cbd9df;--sea:#00695a;--cloud:#f2f6fa;--indigo:#3856a0;color:var(--ink);font:400 16px/1.45 system-ui,sans-serif;max-width:740px;margin:12px auto;padding:clamp(10px,3vw,24px);background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 20px #142b4508;overflow-wrap:anywhere;box-sizing:border-box}
+.oxlab [hidden]{display:none!important}
+.oxlab .ox-teacher{display:grid;gap:12px;padding-bottom:15px;margin-bottom:16px;border-bottom:1px solid var(--line)}
+.oxlab .ox-teacher .ox-panel{gap:14px}
+.oxlab .ox-teacher .ox-label{font-size:14px}
+.oxlab .ox-teacher button{font-size:14px}
+.oxlab .ox-teacher .ox-label :is(input,select){min-width:0;width:100%;text-align:left;font-size:16px;font-weight:450}
+.oxlab .ox-teacher button[data-lab=edit]{color:var(--sea);border-color:var(--sea)}
 .oxlab *{min-width:0;box-sizing:border-box}
 .oxlab h2,.oxlab h3,.oxlab p{margin:0;color:inherit;font:inherit;letter-spacing:normal}
 .oxlab h2{font-size:clamp(20px,4vw,25px);font-weight:770;line-height:1.2}
@@ -124,10 +131,11 @@ export async function mountExperiment(root, api){
   const next=button(nav,'›',()=>open((seed+1)%20),'next');
   next.setAttribute('aria-label','Nächste Variante');
   select.addEventListener('change',()=>{if(!busy&&alive())open(Number(select.value))});
+  const teacher=group(box,'ox-teacher');teacher.hidden=true;
   const body=group(box,'ox-body');
   const status=add(box,'div','','ox-status');
   status.setAttribute('role','status');status.setAttribute('aria-live','polite');
-  let task=null,seed=0,busy=false,version=0;
+  let task=null,seed=0,busy=false,version=0,revision=null;
   function say(message='',scored=false){
     status.textContent=message;
     if(scored)status.dataset.scored='true';else delete status.dataset.scored;
@@ -143,27 +151,152 @@ export async function mountExperiment(root, api){
   async function request(op,actions,accept){
     const stamp=++version;
     lock(true);
-    say(({open:'Variante wird geladen …',measure:'Messung läuft …',score:'Antwort wird geprüft …'})[op]);
+    say(({edit:'Aufgabe wird geladen …',save:'Änderung wird geprüft …',undo:'Änderung wird zurückgenommen …',open:'Variante wird geladen …',measure:'Messung läuft …',score:'Antwort wird geprüft …'})[op]);
     try{
-      const data=await api({op,seed,actions});
+      const payload={op,seed,actions};
+      if(revision!==null&&['open','measure','score'].includes(op))payload.version=revision;
+      const data=await api(payload);
       if(!alive()||stamp!==version)return;
-      lock(false);say();accept(data);
+      lock(false);say();
+      if(['edit','save','undo'].includes(op)&&typeof data?.error==='string'){
+        say(data.error.slice(0,240)||'Die Änderung wurde nicht übernommen.');return;
+      }
+      if(['measure','score'].includes(op)&&Number.isSafeInteger(data?.version)&&data.version!==revision)throw Error();
+      accept(data);
     }catch{
       if(!alive()||stamp!==version)return;
       lock(false);
       if(op==='open'){
-        body.replaceChildren();
+        revision=null;body.replaceChildren();
         button(body,'Erneut laden',()=>open(seed),'reload');
         say('Diese Variante konnte nicht geladen werden. Versuche es erneut oder wähle eine andere.');
+      }else if(['edit','save','undo'].includes(op)){
+        say('Stand nicht bestätigt. Lade die Aufgabe erneut, bevor du Änderungen übernimmst.');
+        teacher.querySelectorAll('button').forEach(b=>{b.disabled=true});
+        button(teacher,'Stand neu laden',()=>{revision=null;open(seed)},'reloadEdit');
       }else say(op==='measure'?'Die Messung ist noch offen. Du kannst sie erneut anfordern.':'Die Prüfung ist noch offen. Deine Eingaben bleiben erhalten.');
     }
   }
-  async function open(id){
+  function teacherView(){
+    teacher.replaceChildren();
+    teacher.hidden=revision===null;
+    nav.hidden=false;body.hidden=false;
+    if(teacher.hidden)return;
+    const bar=group(teacher,'ox-row');
+    note(bar,'Lehrkraft · Fassung '+revision);
+    const toggle=button(bar,'Aufgabe ändern',()=>{
+      const previous=status.textContent,scored=status.dataset.scored==='true';
+      request('edit',[],data=>{
+        checkEdit(data);
+        editForm(data,()=>say(previous,scored));
+      });
+    },'edit');
+    toggle.setAttribute('aria-expanded','false');
+    add(teacher,'div','Schülerprobe · ohne Benotung','ox-note');
+  }
+  function checkEdit(data){
+    if(!Number.isSafeInteger(data?.version)||data.version<0||!data.recipe||
+      data.route!==(task.kind==='delay'?'delay':'experiment')||typeof data.canUndo!=='boolean')throw Error();
+  }
+  function editForm(data,restoreStatus){
+    teacher.replaceChildren();
+    body.hidden=true;nav.hidden=true;
+    const form=group(teacher,'ox-panel');
+    const header=group(form,'ox-row');
+    const heading=add(header,'h3','Aufgabe ändern');
+    button(header,'Schließen',()=>{
+      if(data.version!==revision){revision=data.version;open(seed);return}
+      teacherView();restoreStatus();teacher.querySelector('button').focus();
+    },'cancelEdit');
+    note(form,'Lehrkraft · Fassung '+data.version+'. Die Übernahme startet die Probe ohne bisherige Antworten neu.');
+    const tabs=group(form,'ox-pair');
+    const direct=button(tabs,'Werte ändern',()=>switchTo(false),'directMode');
+    const shortcut=button(tabs,'Änderungswunsch',()=>switchTo(true),'wishMode');
+    const manual=group(form,'ox-body'),command=group(form,'ox-body');
+    function switchTo(wish){
+      direct.setAttribute('aria-pressed',String(!wish));shortcut.setAttribute('aria-pressed',String(wish));
+      manual.hidden=wish;command.hidden=!wish;say();
+    }
+    const fields=[];
+    function addField(parent,key,caption,options,min,max){
+      const wrap=add(parent,'label',caption,'ox-label');
+      const el=add(wrap,options?'select':'input');el.dataset.field=key;
+      if(options){
+        for(const value of options)add(el,'option',String(value)).value=String(value);
+      }else if(min!=null){
+        el.type='number';el.min=String(min);el.max=String(max);el.step='1';
+      }else{
+        el.type='text';el.maxLength=key==='station'?30:35;
+      }
+      el.value=String(data.recipe[key]);el.required=true;el.autocomplete='off';
+      fields.push([key,el,typeof data.recipe[key]==='number']);
+      return el;
+    }
+    const delay=data.route==='delay';
+    if(delay){
+      addField(manual,'station','Name des Spenders');
+      const row=group(manual,'ox-pair');
+      addField(row,'unit','Einheit',['ml','g']);
+      const step=addField(row,'step','Menge pro Schritt',[5,10,20]);
+      const row2=group(manual,'ox-pair');
+      const lag=addField(row2,'lag','Nachlauf in Schritten',[2,3,4]);
+      const boost=addField(row2,'boost','Faktor im zweiten Versuch',[2,3]);
+      const explanation=note(manual,'');
+      function preview(){
+        const amount=Number(step.value)*Number(lag.value);
+        explanation.textContent='Zusätzliche Menge nach dem Stopp · zuerst '+amount+' '+row.querySelector('select').value+
+          ', dann '+amount*Number(boost.value)+' '+row.querySelector('select').value+'.';
+      }
+      manual.addEventListener('change',preview);preview();
+    }else{
+      const names=group(manual,'ox-pair');
+      addField(names,'x','Erster Regler');addField(names,'y','Zweiter Regler');
+      const row=group(manual,'ox-pair');
+      addField(row,'measure','Messgröße mit Einheit');addField(row,'baseline','Startwert (30 bis 90)',null,30,90);
+      note(manual,'Änderung pro Stufe von −4 bis +4. Bei einem Regler müssen A und B verschieden sein. Beim anderen müssen beide dieselbe Wirkung ungleich null haben.');
+      for(const [k,name] of [['x','Erster Regler'],['y','Zweiter Regler']]){
+        const line=group(manual,'ox-pair');
+        for(const model of ['A','B'])addField(line,k+model,name+' · Modell '+model,null,-4,4);
+      }
+    }
+    function commit(op,changes){
+      request(op,[{version:data.version,...changes}],answer=>{
+        checkEdit(answer);
+        revision=answer.version;
+        open(seed,(op==='undo'?'Änderung zurückgenommen.':'Änderung übernommen.')+' Fassung '+revision+' ist geöffnet.');
+      });
+    }
+    button(manual,'Prüfen und übernehmen',()=>{
+      const recipe={};
+      for(const [key,field,numeric] of fields){
+        if(!field.value.trim()||!field.validity.valid){
+          say('Prüfe den markierten Wert. Deine Änderungen wurden noch nicht übernommen.');field.focus();field.reportValidity();return;
+        }
+        recipe[key]=numeric?Number(field.value):field.value.trim();
+      }
+      commit('save',{recipe});
+    },'save','ox-main');
+    note(command,'Feste Regeln ohne KI. Wähle einen der Vorschläge oder gib einen passenden Befehl ein.');
+    const wishes=group(command,'ox-flex');
+    const wish=add(add(command,'label','Änderungswunsch','ox-label'),'input');
+    wish.dataset.lab='wish';wish.type='text';wish.maxLength=90;wish.autocomplete='off';
+    const examples=['Mach es einfacher','Andere Zahlen',delay?'Erhöhe den Nachlauf':'Setze den Startwert auf 50'];
+    examples.forEach((value,i)=>button(wishes,value,()=>{wish.value=value;wish.focus();say()},'example'+i));
+    button(command,'Wunsch prüfen und übernehmen',()=>{
+      if(!wish.value.trim()){say('Gib zuerst einen Wunsch ein.');wish.focus();return}
+      commit('save',{wish:wish.value.trim()});
+    },'applyWish','ox-main');
+    if(data.canUndo)button(form,'Letzte Änderung zurücknehmen',()=>commit('undo',{}),'undo');
+    switchTo(false);focus(heading);
+  }
+  async function open(id,notice=''){
     if(!inRange(id,0,19))return;
-    seed=id;select.value=String(id);task=null;body.replaceChildren();
+    seed=id;select.value=String(id);task=null;body.replaceChildren();teacher.hidden=true;teacher.replaceChildren();body.hidden=false;nav.hidden=false;
     await request('open',[],data=>{
       if(!(data?.kind==='delay'?delayView(data):viewable(data)))throw Error();
-      task=data;setup();
+      if(revision!==null&&data.version!==revision)throw Error();
+      revision=Number.isSafeInteger(data.version)&&data.version>=0?data.version:null;
+      task=data;setup();teacherView();if(notice)say(notice,true);
     });
   }
   function setup(){
