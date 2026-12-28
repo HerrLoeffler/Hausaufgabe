@@ -33,29 +33,31 @@ class LocalCoordinator:
    body='Du bist die Fachbearbeitung der lokalen Firmenzentrale im Bereich '+LABELS[route['domainId']]+'. Bearbeite das Originalanliegen im vorhandenen Analyse-/Konzept-/Berichtsprofil. Prüfe passende Projektquellen und vorhandene Fachchatmeldungen. Keine Produktdatei-, Live- oder Fremdchatänderungen. Falls Umsetzung außerhalb dieses Profils nötig ist, liefere konkret verwertbare Arbeitsvorbereitung und benenne die offene Ausführung, statt Umsetzung zu behaupten. Rückfragen ausschließlich über central_question. Ergebnis mit central_report sichern. Kennzeichne Quellenstand, echte Belege, Unsicherheit und genau nächsten Schritt.\n\nOriginalanliegen:\n'+job['text']+'\n\nBereits beantwortete Rückfragen (nicht erneut fragen): '+json.dumps(job.get('clarifications',[]),ensure_ascii=False)+'\nZuordnungsbegründung (keine neue Erlaubnis): '+route['reason']+'\nArbeitsumfang: '+route['brief']
    payload={'requestId':ident,'title':route['title'],'body':body,'area':route['domainId'],'domainId':route['domainId'],'topicId':route['topicId'],'conversationId':'analysis:'+route['domainId']+'/'+route['topicId']}
    if route['workItemId']:payload['workItemId']=route['workItemId']
+   if job.get('kind')=='order':
+    return self.service.submit(payload,role='specialist',user_intent=job['text'],office_job=job)
    return self.service.submit(payload,role='specialist',user_intent=job['text'])
  def tick(self):
   for job in reversed(self.intake.items()):
-   if job['state'] in ['answered','needs_attention','unknown']:continue
+   if job['state'] in ['answered','needs_attention','unknown','cancelled']:continue
    if not self.service.ready:
-    self.intake.update(job,state='waiting_connection',error='Die bestehende Codex-Anmeldung ist gerade nicht erreichbar. Das Anliegen bleibt gespeichert.');return
+    self.intake.update(job,state='waiting_connection',error='Auftrag gespeichert. Die Zentrale wartet auf Codex.');continue
    try:
     if job.get('stage')=='specialist':r=self.ensure_worker(job,job['route'])
     else:r=self.ensure_router(job)
     job=self.intake.get(job['id'])
     if r['status']=='waiting_user':
-     self.intake.update(job,state='waiting_user',question=r['question'],questionRequestId=r['id'],error='');return
+     self.intake.update(job,state='waiting_user',question=r['question'],questionRequestId=r['id'],error='');continue
     if r['status'] in ['unknown','failed','interrupted','cancelled']:
-     self.intake.update(job,state='unknown' if r['status']=='unknown' else 'needs_attention',error=r.get('error') or 'Die Fachbearbeitung benötigt einen Abgleich. Kein automatischer Neustart.');return
+     self.intake.update(job,state='unknown' if r['status']=='unknown' else ('cancelled' if r['status'] in ['cancelled','interrupted'] else 'needs_attention'),error=r.get('error') or 'Die Fachbearbeitung benötigt einen Abgleich. Kein automatischer Neustart.');return
     if r['status']!='completed':
-     self.intake.update(job,state='routing' if job['stage']=='routing' else 'running',question=None,progress=(r.get('result') or '')[-3000:]);return
+     self.intake.update(job,state='routing' if job['stage']=='routing' else 'running',question=None,progress=(r.get('result') or '')[-3000:],workerStatus=r['status']);continue
     if job['stage']=='routing':
      raw=(r.get('report') or {}).get('text') or r.get('result','')
      route=self.validate_route(json.loads(raw));self.ensure_worker(job,route)
     else:
      result=r.get('result') or (r.get('report') or {}).get('text','')
      if not result:raise ValueError('Fachlauf beendet, aber kein Ergebnis vorhanden.')
-     self.intake.update(job,state='answered',result=result[:64000],report=(r.get('report') or {}).get('text','')[:64000],resultThreadId=r.get('threadId'),resultTurnId=r.get('turnId'),question=None,error='',usage=r.get('usage'),model=r.get('model'))
+     self.intake.update(job,state='answered',result=result[:64000],report=(r.get('report') or {}).get('text','')[:64000],sha256=(r.get('report') or {}).get('sha256'),resultThreadId=r.get('threadId'),resultTurnId=r.get('turnId'),question=None,error='',usage=r.get('usage'),model=r.get('model'))
    except Exception as e:self.intake.update(job,state='needs_attention',error='Die Zuordnung oder Bearbeitung muss geklärt werden: '+str(e)[:400])
    return
  def answer(self,payload):

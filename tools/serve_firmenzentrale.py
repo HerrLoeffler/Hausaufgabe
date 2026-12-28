@@ -1,7 +1,7 @@
 """Local company workspace with a bounded Codex chat broker. Never a deploy tool."""
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit, unquote
+from urllib.parse import urlsplit, unquote, parse_qs
 import argparse, fcntl, json, secrets
 from central_runtime.service import Service
 from central_runtime.desk import change as desk_change
@@ -38,6 +38,14 @@ class Handler(SimpleHTTPRequestHandler):
   path=urlsplit(self.path).path
   if path=='/api/desktop-health':return self.json(identity(self.server.service.store.root))
   if path=='/api/session':return self.json({'token':self.server.token})
+  if path=='/api/office' or path.startswith('/api/office/'):
+   if getattr(self.server,'offline_preview',False):return self.json({'error':'Nur in der Mac-Zentrale verfügbar.'},409)
+   if not secrets.compare_digest(self.headers.get('X-Central-Token',''),self.server.token):return self.json({'error':'Zentrale neu verbinden.'},403)
+   office=self.server.service.office
+   try:
+    if path=='/api/office':return self.json(office.view(parse_qs(urlsplit(self.path).query).get('v',[None])[0]))
+    return self.json(office.detail(path[len('/api/office/'):]))
+   except (ValueError,KeyError,TypeError) as e:return self.json({'error':str(e)},404)
   if path.startswith('/api/work-items/'):
    try:return self.json(self.server.service.operations.detail(path.rsplit('/',1)[-1]))
    except ValueError:return self.json({'error':'Auftrag nicht gefunden'},404)
@@ -54,7 +62,23 @@ class Handler(SimpleHTTPRequestHandler):
    if not isinstance(data,dict):raise ValueError('Objekt erwartet')
    if getattr(self.server,'offline_preview',False) and path not in ['/api/desk','/api/desk/new','/api/intake','/api/work-items/review','/api/work-items/change','/api/work-items/decision','/api/local-cases','/api/local-cases/update','/api/local-cases/test','/api/status-import/preview','/api/status-import/apply','/api/status-import/resolve','/api/cost-accounts']:
     return self.json({'error':'Isolierte Vorschau: nur lokale Notizen und Vormerken. Kein Chat-/Providerstart oder Quellenabruf.'},409)
-   if path=='/api/desk':return self.json(desk_change(service.operations,data))
+   if path.startswith('/api/office/'):
+    office=service.office
+    actions={'record':office.record,'seen':office.seen,'plan':office.plan,'order':office.submit,
+             'cancel':office.cancel,'reconcile':office.reconcile,'search':office.search}
+    action=path[len('/api/office/'):]
+    if action=='refresh':
+     if not service.ready and not service.connecting.locked():
+      import threading
+      threading.Thread(target=service.connect,daemon=True).start()
+     service.operations.refresh();service.releases.refresh()
+     return self.json({'started':service.sources.refresh()},202)
+    if action in actions:return self.json(actions[action](data))
+    return self.json({'error':'Unbekannte Aktion'},404)
+   if path=='/api/desk':
+    result=desk_change(service.operations,data)
+    if not getattr(self.server,'offline_preview',False):service.office.refresh()
+    return self.json(result)
    if path=='/api/desk/new':return self.json(LocalCases(service.operations).create(data),201)
    if path=='/api/cost-accounts':
     if not getattr(self.server,'offline_preview',False):return self.json({'error':'Kostenvermerke nur in der getrennten Offline-Vorschau.'},409)
@@ -75,7 +99,10 @@ class Handler(SimpleHTTPRequestHandler):
    if path=='/api/intake/answer':return self.json(service.intake.router.answer(data))
    if path=='/api/work-items':return self.json(service.operations.create(data),201)
    if path=='/api/work-items/change':return self.json(service.operations.change(data))
-   if path=='/api/work-items/decision':return self.json(service.operations.decide(data))
+   if path=='/api/work-items/decision':
+    result=service.operations.decide(data)
+    if not getattr(self.server,'offline_preview',False):service.office.refresh()
+    return self.json(result)
    if path=='/api/work-items/review':return self.json(service.operations.record_review(data))
    if path=='/api/work-items/progress':return self.json(service.operations.progress(data))
    if path=='/api/work-items/prepare':return self.json(service.operations.prepare_handoff(data))
@@ -97,6 +124,7 @@ class Handler(SimpleHTTPRequestHandler):
   except Exception:return self.json({'error':'Dienstfehler. Auftrag im Eingang prüfen; nicht mit neuer Kennung wiederholen.'},503)
  def translate_path(self,path):
   path=unquote(urlsplit(path).path)
+  if path in ('/','/index.html') and getattr(self.server,'offline_preview',True) is False:path='/office.html'
   if path.startswith('/assets/gradecrew/') or path.startswith('/shared/gradecrew-design/'):
    candidate=ROOT/path.lstrip('/');allowed=ROOT/('assets/gradecrew' if path.startswith('/assets/') else 'shared/gradecrew-design')
   else:candidate=APP/(path.lstrip('/') or 'index.html');allowed=APP
@@ -107,7 +135,7 @@ class Handler(SimpleHTTPRequestHandler):
   mime=super().guess_type(path)
   return mime+'; charset=utf-8' if mime.startswith('text/') or mime in ['application/json','application/javascript'] else mime
  def end_headers(self):
-  self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");super().end_headers()
+  self.send_header('Referrer-Policy','no-referrer');self.send_header('Cache-Control','no-store');self.send_header('X-Content-Type-Options','nosniff');self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");super().end_headers()
  def log_message(self,*args):pass
 
 if __name__=='__main__':

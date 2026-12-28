@@ -17,6 +17,10 @@ def choose_model(brief):
  text=brief.get('context',{}).get('userIntent') or brief['title']+' '+brief['body']
  return 'gpt-6.1-sol' if len(text)>2000 or re.search(r'standpunkt null|architektur|sicherheit|datenschutz|bereichsübergreifend|gesamtplan|gesamte firma',text,re.I) else 'gpt-6-luna'
 
+def choose_effort(brief):
+ text=brief.get('context',{}).get('userIntent') or brief.get('title','')+' '+brief.get('body','')
+ return 'high' if choose_model(brief)=='gpt-6.1-sol' and re.search(r'architektur|sicherheit|engine-diagnose|schwierige konflikte',text,re.I) else 'medium'
+
 TERMINAL={'completed','failed','interrupted','unknown','cancelled'}
 def tool(name, description, properties, required):
  return {'type':'function','name':name,'description':description,'inputSchema':{'type':'object','properties':properties,'required':required,'additionalProperties':False}}
@@ -59,7 +63,7 @@ class Service:
    if not self.stop.is_set():self.sources.refresh()
  def state(self):
   return {'evidence':load_evidence(self.root),'preview':{'enabled':bool(getattr(self,'preview',False))},'connected':self.ready and self.rpc is not None and self.rpc.process.poll() is None,'error':self.error,'version':self.version,'profile':'Analyse, Konzepte und Berichte. Produktcode, externe Nachrichten und Liveänderungen sind nicht freigegeben.','models':[{'id':m.get('id'),'model':m.get('model')} for m in self.models],'requests':[{k:v for k,v in r.items() if k!='context'} for r in self.store.list()],'sources':self.sources.public(),'releases':self.releases.public(),'operations':self.operations.public(),'intake':{'items':self.intake.items(),'connected':self.ready,'mode':'own-specialists','profile':'Analyse, Konzepte und quellengebundene Berichte. Produktänderungen und Livefreigaben sind nicht enthalten.'}}
- def submit(self,payload,role=None,user_intent=None):
+ def submit(self,payload,role=None,user_intent=None,office_job=None):
   # Existing ID can always be recovered, including while disconnected.
   try:
    existing=self.store.get(payload.get('requestId'));return self.store.create(payload,existing['context'])
@@ -71,6 +75,11 @@ class Service:
    blocked=[r for r in self.store.list() if r.get('conversationId')==payload['conversationId'] and r['status']=='unknown']
    if blocked:raise ValueError('Den vorherigen unklaren Vorgang zuerst abgleichen; kein neuer Start im selben Verlauf.')
   context=self.sources.context(payload.get('title',''),payload.get('area',''))
+  if office_job:
+   context['office']=self.office.work_context(office_job)
+   # Do not send unrelated historical chat excerpts to a direct order.
+   context.pop('chatEvidence',None)
+   context.pop('openPRs',None)
   if role:context['executionRole']=role
   if user_intent:context['userIntent']=user_intent
   if payload.get('workItemId'):
@@ -101,17 +110,21 @@ class Service:
    with self.lock:
     if self.active:
      r=self.store.get(self.active)
-     if r['status'] in TERMINAL:self.active=None
+     if r['status'] in TERMINAL or r['status']=='waiting_user':self.active=None
     if not self.active:
      with self.store.lock:
       queued=self.store.db.execute("SELECT id FROM requests WHERE json_extract(value,'$.status')='queued' ORDER BY rowid LIMIT 1").fetchone()
      if queued:self.active=queued[0];threading.Thread(target=self.start_request,args=(self.active,),daemon=True).start()
  def start_request(self,ident):
-  r=self.store.update(ident,status='starting',attempts=self.store.get(ident)['attempts']+1,error='')
+  with self.lock:
+   current=self.store.get(ident)
+   if current['status']!='queued' or current['attempts']!=0:return
+   r=self.store.update(ident,status='starting',attempts=current['attempts']+1,error='')
   try:
    requested=choose_model(r);model=next((m.get('model') or m.get('id') for m in self.models if (m.get('model') or m.get('id'))==requested),None)
    if not model:raise RuntimeError('Das vorgesehene Modell '+requested+' ist nicht verfügbar; kein automatischer Modellwechsel.')
-   self.store.event(ident,'model_selection',{'requested':requested,'effort':'medium','reason':'bereichsübergreifende/umfangreiche Analyse' if requested=='gpt-6.1-sol' else 'begrenzter Routineauftrag'})
+   effort=choose_effort(r)
+   self.store.event(ident,'model_selection',{'requested':requested,'effort':effort,'reason':'bereichsübergreifende/umfangreiche Analyse' if requested=='gpt-6.1-sol' else 'begrenzter Routineauftrag'})
    cwd=self.store.root/'work'/ident;cwd.mkdir(parents=True,exist_ok=True)
    self.store.event(ident,'thread_intent',{'briefHash':r['briefHash']})
    prior=next((p for p in self.store.list() if p['id']!=ident and r.get('conversationId') and p.get('conversationId')==r['conversationId'] and p.get('context',{}).get('executionRole')==r.get('context',{}).get('executionRole') and p['status']=='completed' and p.get('threadId')),None)
@@ -119,14 +132,18 @@ class Service:
     result=self.rpc.call('thread/resume',{'threadId':prior['threadId'],'model':model,'sandbox':'read-only','approvalPolicy':'untrusted','environments':[]})
    else:
     result=self.rpc.call('thread/start',{'cwd':str(cwd),'model':model,'sandbox':'read-only','approvalPolicy':'untrusted','environments':[],'dynamicTools':TOOLS,'baseInstructions':INSTRUCTIONS,'config':{'features.shell_tool':False,'features.apps':False,'features.plugins':False,'features.multi_agent':False,'mcp_servers':{},'web_search':'disabled','project_doc_max_bytes':0},'allowProviderModelFallback':False})
-   tid=result['thread']['id'];self.store.update(ident,threadId=tid,model=result.get('model',model),effort='medium')
-   if not prior:self.rpc.call('thread/name/set',{'threadId':tid,'name':'GC Auftrag · '+r['title'][:100]})
+   tid=result['thread']['id'];self.store.update(ident,threadId=tid,model=result.get('model',model),effort=effort)
+   if not prior:
+    try:self.rpc.call('thread/name/set',{'threadId':tid,'name':'GC Auftrag · '+r['title'][:100]})
+    except Exception:self.store.event(ident,'name_unavailable',{})
    self.store.event(ident,'turn_intent',{'briefHash':r['briefHash']})
-   result=self.rpc.call('turn/start',{'threadId':tid,'model':model,'effort':'medium','input':[{'type':'text','text':f"Auftrag {ident}\nBereich: {r['area']}\nTitel: {r['title']}\n\n{r['body']}\n\nArbeite im festgelegten Analyse-/Berichtsprofil. Live bleibt unverändert."}],'clientUserMessageId':ident},timeout=60)
+   result=self.rpc.call('turn/start',{'threadId':tid,'model':model,'effort':effort,'input':[{'type':'text','text':f"Auftrag {ident}\nBereich: {r['area']}\nTitel: {r['title']}\n\n{r['body']}\n\nArbeite im festgelegten Analyse-/Berichtsprofil. Live bleibt unverändert."}],'clientUserMessageId':ident},timeout=60)
    current=self.store.get(ident)
    self.store.update(ident,turnId=result['turn']['id'],status=current['status'] if current['status']!='starting' else 'running')
   except Exception as e:
-   current=self.store.get(ident);ambiguous=any(x['kind'] in ['thread_intent','turn_intent'] for x in self.store.events(ident))
+   current=self.store.get(ident)
+   if current['status'] in TERMINAL:return
+   ambiguous=any(x['kind']=='turn_intent' for x in self.store.events(ident))
    self.store.update(ident,status='unknown' if ambiguous else 'failed',error=str(e)[:700])
  def find(self,params):
   candidates=[r for r in self.store.list() if r['threadId']==params.get('threadId') and r['threadId']]
@@ -203,13 +220,15 @@ class Service:
    try:self.rpc.respond(rid,self.output(answer));self.store.update(ident,status='running',question=None)
    except Exception as e:self.store.update(ident,status='unknown',error=str(e));raise ValueError('Antwortstatus unklar; nicht erneut senden')
  def cancel(self,ident):
-  r=self.store.get(ident)
-  if r['status']=='queued':self.store.update(ident,status='cancelled');return
+  with self.lock:
+   r=self.store.get(ident)
+   if r['status']=='queued':self.store.update(ident,status='cancelled');return
   if not r['threadId'] or not r['turnId']:raise ValueError('Startstatus unklar; Abbruch kann noch nicht zugeordnet werden')
   if r['status'] in TERMINAL:raise ValueError('Auftrag bereits beendet oder abzugleichen')
   self.store.event(ident,'interrupt_intent',{});self.rpc.call('turn/interrupt',{'threadId':r['threadId'],'turnId':r['turnId']})
- def reconcile(self):
+ def reconcile(self,only=None):
   for r in self.store.list():
+   if only and r['id']!=only:continue
    if r['status'] not in ['starting','running','waiting_user','unknown']:continue
    if not r['threadId'] or not r['turnId']:
     self.store.update(r['id'],status='unknown',error='Startfenster ohne eindeutigen Turnbeleg. Kein automatischer Neustart.');continue
