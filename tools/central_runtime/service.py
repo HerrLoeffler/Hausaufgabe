@@ -10,6 +10,7 @@ from .desktop_host import DesktopHost
 from .intake import Intake
 from .intake_routing import LocalCoordinator
 from .evidence import load_evidence
+from .office import Office
 
 def choose_model(brief):
  if brief.get('context',{}).get('executionRole')=='coordination':return 'gpt-6-luna'
@@ -32,6 +33,7 @@ class Service:
   self.intake=Intake(self.store,host=self.desktop_host)
   self.intake.router=LocalCoordinator(self.intake,self)
   self.binary=binary;self.connecting=threading.Lock()
+  self.office=Office(self);self.sources.on_change=self.office.refresh
   if start:
    self.releases.start()
    threading.Thread(target=self.sources.warm,daemon=True).start()
