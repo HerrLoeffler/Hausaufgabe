@@ -60,3 +60,15 @@ Bestehende ID fortführen; Lernziel/Zielgruppe, eigene Aufgabenidee, Interaktion
 ## GradeCrew-Homepage: kuratierte Beispiele und Erstellungsweise —25Oct2026
 
 Die freigegebene Startseite ist als öffentliches, lokal bewertetes Showcase auf gradecrew.de veröffentlicht (GC-DESIGN-05, f8274f06,Hosting-only). [Arbeitsweise und Grenzen](HOMEPAGE_QUESTION_CREATION.md), [zehn maschinenlesbare Baupläne](homepage-task-blueprints.v1.json), [Nachweise](../../workstreams/homepage-release-20261025.md). VIS08,MOD01,VIS02,VIS04,EXP05 undVIS07-Variante sind zugeordnet; Standardmarkierung/Gruppe/Reihenfolge nutzen vorhandene Typen. Das ist keine Zulassung zum pädagogischen Laufzeitpool und kein Nachweis, dass Remy alle Demo-Widgets produktiv erzeugt. Das getrennt belegte echte KI-Labor PR296 für die nächste Anbindung wiederverwenden.
+
+## OSKAR-0b9f576c · 28.12.2026 · Private Erprobung
+
+[PR 484](https://github.com/HerrLoeffler/Hausaufgabe/pull/484) · [Prüfstand und Grenzen](../../workstreams/GC-EXTENDED-QUESTION-TYPES-01-labor-20261228.md). Eigene Bedienmodule und synthetisches Material, 20 lokale Varianten pro Modell. Keine Übernahme in die Schülerlaufzeit.
+
+| Methode | Leistung und Bewertung | Beobachtete Grenze und nächster Test |
+|---|---|---|
+| VIS08 · zwei Teilwege | Klasse 5. Verschiebung in zwei Achsen zerlegen, je ein Punkt pro richtiger Strecke in beliebiger Reihenfolge. | Wald als geografischer Kontext. Finger und Pfeiltasten auf dem Tablet vergleichen. |
+| VIS05 · Schneiden und Grundwert | Klasse 6–7. Zwei variable Schnitte für eine Gesamtfläche oder Bruch und absolute Anzahl für zwei Gruppen. | Die 8.820 zulässigen Schnittpaare wurden geprüft. Bei freier Textänderung die alte Lösung aussetzen. Als Nächstes Zahlen mit Emmi ändern und die Punktelogik neu prüfen. |
+| VIS04 · Uhr und Zeitspanne | Englische Zeitangabe auf eine gekoppelte Uhr übertragen und Reisezeit angeben. | Eine Zeitfolge darf bei Reparatur nicht in eine Zuordnung wechseln. Bei uneindeutigem Tageswechsel keine automatische Sortierung. Übergang über zwölf mit Touch testen. |
+| VIS10 · Wort und Beleg, Pluralprobe | Wortbedeutung mit Kontext belegen oder finite Form markieren und Satz in den Plural setzen. | Seltene Übersetzungen benötigen Sichtung. Alternative Pluralformen berücksichtigen. Neue Sätze außerhalb des Prüfwörterbuchs fachlich prüfen. |
+| VIS03 und EXP05 · Zustandsänderungen | Temperaturverlauf, Kartentausch, zwei Gegenbeispiele und doppelte Schaltvorgänge. Zwischenergebnis oder Begründung und Endzustand getrennt prüfen. | Echte Wiederaufnahme und Teilpunkte nach Abgabe mit Wilma prüfen. |

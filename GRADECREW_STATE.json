@@ -1983,6 +1983,18 @@
   },
   "workstreams": [
     {
+      "id": "oskar-werkbank-20261228",
+      "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
+      "branch": "feature/oskar-werkbank-20261228",
+      "stage": "branch_only",
+      "pull_request": 484,
+      "observed_head": "7d69745abf7ae056370a0e06a93bebc5472cfc98",
+      "handoff": "workstreams/GC-EXTENDED-QUESTION-TYPES-01-labor-20261228.md",
+      "scope": "Private Werkbank für OSKAR-0b9f576c. Zehn Modelle lokal. Nur drei vorbereitende API-Reihen im bestehenden Studio auf Staging. Keine Bereitstellung der Werkbank.",
+      "local_validation": "66 Tests mit 200 Varianten, regelbasierte Zweitlösungen, simuliertes DOM und private Dienstmontage mit synthetischen Konten.",
+      "next_action": "Aktive Werkstatt und Dienstrevision abgleichen, privaten Staging-Test mit Emmi, Geräten und Wilma durchführen und Fachurteile belegen."
+    },
+    {
       "id": "launch-controls-20261010",
       "task_id": "GC-LAUNCH-CONTROLS-01",
       "branch": "docs/gc-launch-controls-integration-20261010",
