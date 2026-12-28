@@ -12,7 +12,7 @@ function fixture(){
   ['users/'+uid,{role:'teacher',status:'active'}],
   ['remyMehrfeld30Access/'+uid,{ownerId:uid,enabled:true}],
   ['aiRouting/remy-labor-autopilot-v1',{version:1,uid,status:'complete',phase:'end'}],
-  [order,{uid,mission,project,binding,active:true,limitEur:30000000,maxUsd:24000000,prior:83788,
+  [order,{uid,mission,project,binding,active:true,limitEur:30000000,maxUsd:24000000,rateMicros:1250000,prior:83788,
    from:Date.now()-1e4,until:Date.now()+36e5}]
  ]);
  let writes=0;
@@ -66,4 +66,16 @@ test('Gesamtgrenze einschließlich Vorverbrauch und maximaler Folgekosten, auch 
  await assert.rejects(reserve({...next(),binding:'a'.repeat(64)}),/vollständige/);
  values.get(path).spent=0;
  await assert.rejects(access({...next(),binding:'a'.repeat(64)}),/unklar/);
+});
+test('Auftragsbezogene Euro-Obergrenze ohne pauschale Dollargrenze und ohne Wechsel im laufenden Auftrag',async()=>{
+ const {values,next,writes}=fixture(),doc=values.get(order);
+ for(const rateMicros of [0,null,undefined,NaN,1.2,-4,1200000]){
+  values.set(order,{...doc,rateMicros});await assert.rejects(reserve(next()));
+ }
+ assert.equal(writes(),0);
+ const rateMicros=1025437,maxUsd=Math.floor(30e12/rateMicros);
+ values.set(order,{...doc,rateMicros,maxUsd});
+ assert.equal((await reserve(next())).free,maxUsd-83788-2000000);
+ assert.ok(maxUsd*rateMicros<=30e12&&(maxUsd+1)*rateMicros>30e12);
+ values.set(order,doc);await assert.rejects(access(next()),/Umrechnung/);
 });

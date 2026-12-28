@@ -42,6 +42,21 @@ const styles = `
 .oxlab .ox-label input{width:100%;text-align:left;cursor:text}
 .oxlab .ox-status:not(:empty){font-size:15px;background:#fff2d6;color:#633f00;padding:12px;margin-top:12px;border-radius:12px}
 .oxlab .ox-status[data-scored]:not(:empty){background:#e8f6f1;color:#07534a;font-size:19px;font-weight:750}
+.oxlab .ox-fill{display:grid;grid-template-columns:minmax(80px,145px) minmax(0,1fr);align-items:center;gap:14px}
+.oxlab .ox-scale-view{display:block;width:100%;max-width:145px;margin:auto;height:auto}
+.oxlab .ox-controller{display:grid;gap:9px}
+.oxlab .ox-controller h3{line-height:1.28}
+.oxlab .ox-range{display:block;min-width:0;width:100%;accent-color:var(--sea);min-height:44px;padding:0;border:0;background:transparent;appearance:auto}
+.oxlab .ox-number{display:grid;grid-template-columns:44px minmax(60px,1fr) 44px;gap:6px;max-width:320px}
+.oxlab .ox-number button{font-size:21px;padding:5px}
+.oxlab .ox-number input{width:100%;padding:5px;font-weight:700;appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
+.oxlab .ox-number input::-webkit-inner-spin-button,.oxlab .ox-number input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.oxlab .ox-report{display:grid;gap:6px}
+.oxlab .ox-report .ox-row{font-size:15px}
+.oxlab .ox-report .ox-row b{font-size:17px;font-variant-numeric:tabular-nums}
+.oxlab .ox-container{container-type:inline-size}
+@container(max-width:325px){.oxlab .ox-fill{gap:7px;grid-template-columns:90px minmax(0,1fr)}.oxlab .ox-number{gap:2px}}
+@container(max-width:252px){.oxlab .ox-fill{grid-template-columns:1fr}.oxlab .ox-scale-view{max-width:110px}}
 @media(max-width:410px){.oxlab{padding:10px}.oxlab .ox-panel{padding:10px 8px}.oxlab .ox-header{gap:6px}.oxlab .ox-row{gap:5px}.oxlab .ox-scale{gap:4px}.oxlab .ox-flex{gap:5px}.oxlab .ox-flex button{padding:7px}}
 `;
 
@@ -49,6 +64,13 @@ const inRange=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max;
 const label=s=>typeof s==='string'&&s.trim()&&s.length<=60;
 const signed=n=>n>0?'+'+n:String(n).replace('-','−');
 const axes=['x','y'];
+function delayView(t){
+  if(t?.kind!=='delay'||!label(t.station)||!label(t.unit)||!inRange(t.step,1,10000)||!inRange(t.boost,2,10)||
+    !Array.isArray(t.range)||t.range.length!==2||t.range[0]!==0||t.range[1]!==40)return false;
+  const quantity=(n,limit)=>inRange(n,0,limit*t.step)&&n%t.step===0;
+  return quantity(t.calibration?.stop,40)&&quantity(t.calibration?.end,44)&&t.calibration.end>t.calibration.stop&&
+    quantity(t.goal,44)&&quantity(t.secondGoal,80);
+}
 function viewable(t){
   return t&&label(t.measure)&&Array.isArray(t.range)&&t.range.length===2&&t.range[0]===0&&t.range[1]===4&&
     inRange(t.start?.value,30,90)&&Array.isArray(t.models)&&t.models.length===2&&axes.every(k=>
@@ -140,12 +162,14 @@ export async function mountExperiment(root, api){
     if(!inRange(id,0,19))return;
     seed=id;select.value=String(id);task=null;body.replaceChildren();
     await request('open',[],data=>{
-      if(!viewable(data))throw Error();
+      if(!(data?.kind==='delay'?delayView(data):viewable(data)))throw Error();
       task=data;setup();
     });
   }
   function setup(){
     body.replaceChildren();say();
+    box.setAttribute('aria-label',task.kind==='delay'?'Abschaltpunkt und Nachlauf':'Zwei Modelle im Versuch');
+    if(task.kind==='delay')return delay();
     add(body,'h2','Welches Modell passt?');
     add(body,'p','Verändere einen Regler so, dass die beiden Modelle unterschiedliche Werte vorhersagen. Miss dann einmal.');
     const start=group(body,'ox-base');
@@ -187,6 +211,135 @@ export async function mountExperiment(root, api){
       });
     },'measure','ox-main');
     choose('x',task.start.x);
+  }
+  function amount(n){return n+' '+task.unit}
+  // The graph shows the selected stop and the supplied goal only. No forecast or answer is inferred.
+  function vessel(host,goal){
+    function draw(tag,attrs,parent,text=''){
+      const el=doc.createElementNS('http://www.w3.org/2000/svg',tag);
+      for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));
+      el.textContent=text;parent.appendChild(el);return el;
+    }
+    const svg=draw('svg',{viewBox:'0 0 146 218',class:'ox-scale-view',role:'img'},host);
+    const top=Math.max(44,Math.ceil(goal/task.step));
+    const level=n=>196-176*n/(top*task.step);
+    draw('rect',{x:49,y:13,width:80,height:184,rx:9,fill:'#ecf5f6'},svg);
+    const fill=draw('rect',{x:50,y:196,width:78,height:0,fill:'#93dfcf'},svg);
+    draw('path',{d:'M43 12h6v177q0 8 8 8h64q8 0 8-8V12h6',fill:'none',stroke:'#30546b','stroke-width':2.5,'stroke-linecap':'round'},svg);
+    for(let i=0;i<=top;i++){
+      const y=level(i*task.step),big=i%10===0;
+      draw('line',{x1:49,x2:big?62:54,y1:y,y2:y,stroke:'#365d71','stroke-width':big?1.7:0.9},svg);
+      if(big)draw('text',{x:42,y:y+4,'text-anchor':'end',fill:'#254153','font-size':String(i*task.step).length>4?10:13},svg,String(i*task.step));
+    }
+    const y=level(goal);
+    draw('path',{d:'M49 '+y+'H134',stroke:'#3856a0','stroke-width':3,'stroke-dasharray':'5 3'},svg);
+    draw('path',{d:'M131 '+y+'l10 -6v12z',fill:'#3856a0'},svg);
+    const marker=draw('path',{stroke:'#00695a','stroke-width':3.5,'stroke-linecap':'round'},svg);
+    return n=>{
+      const at=n===null?196:level(n);
+      fill.setAttribute('y',String(at));fill.setAttribute('height',String(196-at));
+      marker.setAttribute('d',n===null?'':'M63 '+at+'H119');
+      svg.setAttribute('aria-label','Ziel '+amount(goal)+(n===null?' · Stopp offen':' · Stopp bei '+amount(n)));
+    };
+  }
+  function quantity(host,key,title,limit,changed,plot){
+    const row=group(host,'ox-controller');
+    add(row,'h3',title+' in '+task.unit);
+    const controls=group(row,'ox-number'),cap=limit*task.step;
+    let current=null;
+    const less=button(controls,'−',()=>move(-1),key+'Minus');
+    const field=add(controls,'input');field.type='number';field.inputMode='numeric';
+    field.dataset.lab=key;field.setAttribute('aria-label',title+' in '+task.unit);
+    field.min='0';field.max=String(cap);field.step=String(task.step);field.placeholder='?';field.autocomplete='off';
+    const more=button(controls,'+',()=>move(1),key+'Plus');
+    less.setAttribute('aria-label',title+' um '+amount(task.step)+' verringern');
+    more.setAttribute('aria-label',title+' um '+amount(task.step)+' erhöhen');
+    const slider=plot?add(row,'input','','ox-range'):null;
+    function set(n){
+      current=n;
+      field.value=n===null?'':String(n);
+      refresh();
+    }
+    function move(delta){set(Math.max(0,Math.min(cap,(current??0)+delta*task.step)))}
+    function refresh(){
+      const v=field.valueAsNumber;
+      current=inRange(v,0,cap)&&v%task.step===0?v:null;
+      const invalid=field.validity.badInput||Boolean(field.value&&current===null);
+      field.setAttribute('aria-invalid',String(invalid));
+      less.disabled=current===0;more.disabled=current===cap;
+      if(slider){
+        slider.value=String(current??0);slider.setAttribute('aria-valuetext',current===null?'Noch offen':amount(current));
+        plot(current);
+      }
+      changed();
+      if(invalid)say('Wähle eine Menge von 0 bis '+amount(cap)+' in Schritten von '+amount(task.step)+'.');
+    }
+    field.addEventListener('input',refresh);
+    if(slider){
+      slider.type='range';slider.min='0';slider.max=String(cap);slider.step=String(task.step);slider.value='0';
+      slider.setAttribute('aria-label',title+' · Schieberegler');slider.setAttribute('aria-valuetext','Noch offen');
+      slider.addEventListener('input',()=>set(Number(slider.value)));plot(null);
+    }
+    note(row,'0 bis '+amount(cap)+' · Schritte von '+amount(task.step));
+    return {get value(){return current},clear:()=>set(null),field};
+  }
+  function dosing(parent,target){
+    const pane=group(parent,'ox-container'),wrap=group(pane,'ox-fill');
+    const plot=vessel(wrap,target);
+    const settings=group(wrap,'ox-controller');
+    add(settings,'strong','Ziel · '+amount(target),'ox-important');
+    note(settings,'Die gestrichelte Linie zeigt dein Ziel.');
+    return {plot,settings};
+  }
+  function delay(){
+    add(body,'h2',task.station);
+    const c=task.calibration,base=group(body,'ox-base');
+    add(base,'span','Probelauf');
+    add(base,'strong','Stopp bei '+amount(c.stop)+' → am Ende '+amount(c.end));
+    add(body,'p','Nach dem Stopp kommt immer dieselbe Menge dazu. Bei welchem Stand musst du stoppen, damit du am Ende genau '+amount(task.goal)+' erreichst?');
+    const {plot,settings}=dosing(body,task.goal);
+    const stop=quantity(settings,'stop','Dein Stopp',40,()=>{
+      if(forecast.value!==null){forecast.clear();say('Du hast den Stopp verändert. Trage deine neue Vorhersage ein.')}
+      else update();
+    },plot);
+    const section=group(body,'ox-part');
+    add(section,'p','Wie viel ist nach deinem Stopp am Ende im Behälter?');
+    const forecast=quantity(section,'forecast','Deine Vorhersage',44,update);
+    const measure=button(body,'Versuch starten',()=>{
+      const actions=[{op:'stop',value:stop.value},{op:'forecast',value:forecast.value}];
+      request('measure',actions,data=>{
+        if(!inRange(data?.reading,0,44*task.step)||data.reading%task.step!==0)throw Error();
+        transfer(actions,data.reading);
+      });
+    },'measure','ox-main');
+    function update(){measure.disabled=stop.value===null||forecast.value===null;say()}
+    update();
+  }
+  function transfer(actions,reading){
+    body.replaceChildren();
+    const h=add(body,'h2',task.station+' · Ergebnis');
+    const report=group(body,'ox-panel ox-report');
+    for(const [name,value] of [['Dein Stopp',actions[0].value],['Deine Vorhersage',actions[1].value],['Gemessen',reading]]){
+      const row=group(report,'ox-row');add(row,'span',name);add(row,'b',amount(value));
+    }
+    const base=group(body,'ox-base');
+    add(base,'strong','Neue Einstellung');
+    const ratio=task.boost===2?'doppelt':task.boost===3?'dreimal':task.boost+'-mal';
+    add(base,'p','Nach dem Stopp kommt jetzt '+ratio+' so viel dazu wie vorher. Nur diese zusätzliche Menge ändert sich.');
+    add(body,'p','Wann stoppst du, damit am Ende genau '+amount(task.secondGoal)+' im Behälter sind?');
+    const {plot,settings}=dosing(body,task.secondGoal);
+    const cutoff=quantity(settings,'transfer','Neuer Stopp',40,()=>{say();send.disabled=cutoff.value===null},plot);
+    const send=button(body,'Antwort prüfen',()=>{
+      request('score',[...actions,{op:'transfer',value:cutoff.value}],data=>{
+        if(data?.complete!==true||!inRange(data?.points,0,3))throw Error();
+        for(const el of body.querySelectorAll('button,input'))el.disabled=true;
+        send.remove();say(data.points+' von 3 Punkten',true);
+        button(body,'Neu versuchen',()=>{setup();focus(body.querySelector('h2'))},'restart','ox-main').focus();
+      });
+    },'score','ox-main');
+    send.disabled=true;
+    cutoff.field.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send.click()}});
+    focus(h);
   }
   function compare(action,reading){
     body.replaceChildren();

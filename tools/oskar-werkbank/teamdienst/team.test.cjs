@@ -37,6 +37,10 @@ function service(createInvoke){
 }
 function student(v){
  if(!v)return null;
+ if(v.kind==='delay'){
+  const remaining=v.calibration.end-v.calibration.stop;
+  return {stop:v.goal-remaining,end:v.goal,secondStop:v.secondGoal-v.boost*remaining};
+ }
  const axis=v.models[0].x===v.models[1].x?'y':'x';
  const a={x:v.start.x,y:v.start.y,[axis]:v.start[axis]+1};
  function caseFor(i){
@@ -66,20 +70,52 @@ function fixture(t,flags={}){
   }
   if(role==='oskar')assert.equal(Object.keys(readRound().result).length,7);
   if(role==='pupil'){
-   assert.deepEqual(Object.keys(data),['visible']);assert.doesNotMatch(JSON.stringify(data),/truth|solution|correct|answer|vorgabe|probe|seed/i);
+   assert.deepEqual(Object.keys(data),['visible']);assert.doesNotMatch(JSON.stringify(data),/"(?:truth|solution|correct|answer|vorgabe|probe|seed)":/i);
   }
-  const gap=role==='developer'&&!['experiment','edit'].includes(data.base.id);
-  const recipe=gap?null:{...sample,baseline:data.base?.id==='edit'?48:40};
-  if(recipe&&(flags.broken||flags.repair&&runs===1))recipe.xA=recipe.xB;
+  if(flags.delayRepair&&runs===4&&role==='developer'){
+   assert.equal(data.repair.problem.code,'interpretation');
+   assert.equal(data.repair.counterexample.visible.kind,'delay');
+   assert.notDeepEqual(data.repair.counterexample.trial,student(data.repair.counterexample.visible));
+   assert.equal(data.repair.recipe.lag,3);
+  }
+  const dose=role==='developer'&&data.base.id==='delay'&&flags.delay;
+  const gap=role==='developer'&&!dose&&!['experiment','edit'].includes(data.base.id);
+  const recipe=gap?null:dose?{station:'Wasserspender',unit:'ml',step:10,lag:3,boost:2}:{...sample,baseline:data.base?.id==='edit'?48:40};
+  if(recipe&&(flags.broken||flags.repair&&runs===1||flags.followup&&runs<3))recipe.xA=recipe.xB;
   const raw={title:'Verborgener Antrieb',action:'Eine Pumpe umstellen',change:'Ein neuer Messwert widerlegt die Vermutung',
    evidence:'Begründete Prognose',mistake:'Beide zugleich geändert',transfer:'Wege',withoutTool:'Der Beleg fehlt.',
    goal:'Eine Vermutung widerlegen.',nearest:'Tabellen',missing:'Der Ausschluss.',antiPattern:'Raten',nextTest:'Falscher Eingriff',
-   route:gap?'gap':'experiment',recipe,teacherEdit:'Neuer Startwert',acceptance:'Die Prognose wechselt mit.',
+   route:gap?'gap':dose?'delay':'experiment',recipe,teacherEdit:'Neuer Startwert',acceptance:'Die Prognose wechselt mit.',
    detail:'Kontrolliert eingreifen',verdict:'test',novelty:'new',validity:'Gut',alternative:'Rückweg',exploit:'Erraten',
    owner:'developer',next:'Neu bewerten',trial:student(data.visible)};
+  if(role==='pupil'&&!data.visible)raw.verdict='review';
+  if(flags.followup&&runs===3&&role==='pupil')raw.trial.first.forecast++;
+  if(flags.followup&&runs===12&&role==='developer'){
+   assert.equal(data.series,2);assert.equal(data.repair.problem.code,'interpretation');
+   assert.equal(data.repair.counts.model,2);
+  }
+  if(flags.delayRepair&&runs===3&&role==='pupil'){
+   assert.equal(data.visible.kind,'delay');raw.trial.secondStop=0;
+  }
+  if(dose){
+   const properties=input.schema.properties;
+   assert.deepEqual(properties.route.enum,['delay','gap']);
+   assert.ok(properties.recipe.anyOf[0].required.includes('station'));
+  }
   if(role==='inventor'){
    raw.action+=' '+(flags.repeatedTicket&&['delay','trace'].includes(data.base.id)?'Verzögerung':data.base.id);
    raw.evidence+=' '+(flags.repeatedTicket&&['delay','trace'].includes(data.base.id)?'Verzögerung':data.base.id);
+  }
+  if(flags.followup&&role==='inventor'&&!['experiment','edit'].includes(data.base.id)){
+   raw.action='Eingriff ins Netz '+data.base.id;
+   raw.evidence='Wirkung unter Last '+data.base.id;
+   raw.change='Der gewählte Pfad verändert den Folgeknoten';
+  }
+  if(flags.delay&&role==='inventor'&&data.base.id==='delay'){
+   raw.title='Die zweite Füllung';
+   raw.action='Den Stopp vor dem Ziel auslösen';
+   raw.change='Der gemessene Endstand bestimmt die zweite Stoppmenge';
+   raw.evidence='Zwei auf das Ziel abgestimmte Stoppmengen und eine Endvorhersage';
   }
   const answer=Object.fromEntries(input.schema.required.map(x=>[x,raw[x]]));
   return {model:'gpt-6.3-astra',sessionId,turnId:randomUUID(),output:flags.malformed?'{}':JSON.stringify(answer),
@@ -90,7 +126,7 @@ function fixture(t,flags={}){
   ['users/'+uid]:{role:'teacher',status:'active'},
   ['remyMehrfeld30Access/'+uid]:{enabled:true,ownerId:uid},
   'aiRouting/remy-labor-autopilot-v1':{version:1,uid,active:true,enabled:true,status:'complete',phase:'end'},
-  [license]:{uid,active:true,mission,binding,project:staging,limitEur:30000000,maxUsd:24000000,prior:83788,from:when-1000,until:when+3600000},
+  [license]:{uid,active:true,mission,binding,project:staging,limitEur:30000000,maxUsd:24000000,rateMicros:1250000,prior:83788,from:when-1000,until:when+3600000},
   [legacy]:{uid,active:false,roundId:'old'},
   [master]:{pending:null,spent:0}
  }));
@@ -206,4 +242,55 @@ integration('Abgelaufener Auftrag und belegter Rest unter zwei USD sperren vor e
  assert.equal(status.enabled,false);assert.ok(status.orderBudget.free<2000000);
  docs.get(license).until=Date.now()-1;await assert.rejects(api('Status'));
  assert.equal(calls.length,8);
+});
+
+integration('Zweiter Werkzeugvertrag mit Nachlauf trennt Prognose und zweite Einstellung',async t=>{
+ const {round,api,binding,calls}=fixture(t,{delay:true});
+ await round();await round();
+ const third=await round();
+ assert.equal(third.ideas[0].id,'delay');assert.equal(third.ideas[0].review.state,'verify');
+ assert.equal(third.ideas[0].review.technical.passed,20);
+ const send=(op,actions=[])=>api('Experiment',{binding,id:third.id,probe:{op,seed:0,actions}});
+ const {payload}=await send('open');
+ const pick=student(payload);
+ assert.equal(payload.kind,'delay');
+ const actions=[{op:'stop',value:pick.stop},{op:'forecast',value:pick.end},{op:'transfer',value:pick.secondStop}];
+ assert.equal((await send('measure',actions.slice(0,2))).payload.reading,payload.goal);
+ assert.equal((await send('score',actions)).payload.points,3);
+ assert.equal(calls.length,24);
+});
+
+integration('Nachlauf bekommt den fehlerhaften Transfer wieder vorgelegt und wird erneut blind gelöst',async t=>{
+ const {round,calls}=fixture(t,{delay:true,delayRepair:true});
+ await round();await round();
+ const third=await round(),fourth=await round();
+ assert.equal(third.ideas[0].review.problem.code,'interpretation');
+ assert.equal(third.ideas[0].review.state,'repair');
+ assert.equal(third.nextTarget.id,'delay');
+ assert.equal(fourth.previous,third.id);
+ assert.equal(fourth.ideas[0].id,'delay');
+ assert.equal(fourth.ideas[0].review.state,'verify');
+ assert.equal(fourth.ideas[0].review.solved,true);
+ assert.equal(fourth.nextTarget.id,'trace');
+ assert.equal(calls.length,32);
+});
+
+integration('Neu belegter zweiter Fehler bleibt nach der ersten Serie in der Warteschlange',async t=>{
+ const {round,calls}=fixture(t,{followup:true});
+ const sequence=[];
+ while(sequence.length<17){
+  const row=await round();sequence.push(row);
+  if(!row.nextTarget)break;
+ }
+ assert.equal(sequence[2].ideas[0].review.state,'followup');
+ assert.equal(sequence[2].ideas[0].review.problem.code,'interpretation');
+ assert.equal(sequence[3].ideas[0].id,'delay');
+ assert.equal(sequence[10].ideas[0].id,'transfer');
+ assert.equal(sequence[11].ideas[0].id,'experiment');
+ assert.equal(sequence[11].ideas[0].review.origin,sequence[2].id);
+ assert.equal(sequence[11].ideas[0].review.series,2);
+ assert.equal(sequence[11].ideas[0].review.state,'verify');
+ assert.equal(sequence[12].ideas[0].id,'edit');
+ assert.equal(sequence[12].nextTarget,null);
+ assert.equal(calls.length,13*8);
 });

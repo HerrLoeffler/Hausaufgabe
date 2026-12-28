@@ -6,7 +6,14 @@ const project='gradecrew-staging-2026',mission='OSKAR-0b9f576c-v2';
 const path='aiRouting/oskar-budget-0b9f576c';
 const prior=[33474,32291,18023].reduce((a,b)=>a+b,0); // USD micros on 28 Dec, no re-debit
 const limitEur=30_000_000,round=2_000_000;
-const maxUsd=Math.floor(limitEur*4/5); // €1.25 per USD safety envelope, not a quoted exchange rate.
+// An operator-supplied upper bound includes all conversion charges for the order.
+// No browser rate, speculative spot conversion or weekly reset.
+function ceiling(rateMicros){
+ guard(money(rateMicros)&&rateMicros>0,'Bestätigte Euro-Obergrenze je USD fehlt.');
+ const cap=Math.floor(limitEur*1_000_000/rateMicros);
+ guard(cap>=prior&&Number.isSafeInteger(cap)&&cap*rateMicros<=limitEur*1_000_000);
+ return cap;
+}
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const hex=/^[a-f0-9]{64}$/;
 const money=x=>Number.isSafeInteger(x)&&x>=0;
@@ -22,6 +29,7 @@ function stamp(q){
  return {owner:digest(project,q.uid),job:digest(q.id),claim:digest(project,mission,q.uid,q.binding,q.id,q.lock,q.amount)};
 }
 function accounting(s,owner){
+ const maxUsd=ceiling(s?.rateMicros);
  guard(s?.version===1&&s.owner===owner&&s.prior===prior&&s.maxUsd===maxUsd&&s.limitEur===limitEur&&
    Array.isArray(s.receipts)&&s.receipts.length<=300&&money(s.spent));
  const seen=new Set();let sum=0;
@@ -51,18 +59,21 @@ async function access(q){
    actor?.uid===uid&&actor.version===1&&actor.active!==false&&actor.enabled!==false&&actor.status==='complete'&&
    actor.phase==='end'&&actor.workshopEnabled!==false,'Das persönliche Laborprojekt fehlt oder ist gesperrt.');
  guard(order?.uid===uid&&order.active===true&&order.mission===mission&&order.binding===binding&&
-   order.project===project&&order.limitEur===limitEur&&order.maxUsd===maxUsd&&order.prior===prior&&
+   order.project===project&&order.limitEur===limitEur&&order.maxUsd===ceiling(order.rateMicros)&&order.prior===prior&&
    money(order.from)&&money(order.until)&&order.from<=now&&now<order.until&&order.until-order.from<=86400000&&
    order.until<=Date.UTC(2027,0,14),'Kein aktiver Betreiberauftrag für diese Laborfassung.');
  const owner=digest(project,uid);
- return accounting(current===undefined?{version:1,owner,prior,maxUsd,limitEur,spent:0,pending:null,receipts:[]}:current,owner);
+ const {maxUsd,rateMicros}=order;
+ guard(current===undefined||current?.rateMicros===rateMicros,'Umrechnung stimmt nicht mit der gespeicherten Abrechnung überein.');
+ return accounting(current===undefined?{version:1,owner,prior,maxUsd,rateMicros,limitEur,spent:0,pending:null,receipts:[]}:current,owner);
 }
 async function reserve(q){
  const {db,tx,binding}=q,{owner,job,claim}=stamp(q);
  const ref=db.doc(path);
- await access(q);
+ const {maxUsd}=await access(q);
+ const {rateMicros}=(await tx.get(db.doc('aiRouting/oskar-mission-0b9f576c'))).data();
  const snap=await tx.get(ref);
- const s=snap.exists?snap.data():{version:1,owner,prior,maxUsd,limitEur,spent:0,pending:null,receipts:[]};
+ const s=snap.exists?snap.data():{version:1,owner,prior,maxUsd,rateMicros,limitEur,spent:0,pending:null,receipts:[]};
  const info=accounting(s,owner);
  guard(!s.pending,'Offene Vormerkung. Nur laufenden Auftrag abgleichen.');
  guard(!s.receipts.some(r=>r.job===job),'Auftrag bereits abgerechnet.');

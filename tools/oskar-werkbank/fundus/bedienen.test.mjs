@@ -129,3 +129,76 @@ testUI('Keine Feldinjektion, kein ungeprüftes Urteil und keine Ausnahmeinhalte 
   assert.match(status(),/noch offen/);assert.equal(root.querySelector('input').value,'39');
   click('score');await settle();assert.equal(status(),'3 von 3 Punkten');
 });
+
+import dispenser from '../nachlauf.cjs';
+const water={station:'Wasserspender',unit:'ml',step:10,lag:3,boost:2};
+function dosing(log,recipe=water){
+  return async request=>{
+    const {op,seed,actions}=request;
+    log.push(request);
+    if(op==='open'){assert.deepEqual(actions,[]);return dispenser.make(recipe,seed)}
+    const {complete,points,reading}=dispenser.run(recipe,seed,actions);
+    if(op==='measure'){assert.equal(actions.length,2);return {reading}}
+    assert.equal(op,'score');assert.equal(actions.length,3);return {complete,points};
+  };
+}
+function enter(p,key,n){
+  const field=p.get(key);
+  field.value=String(n);
+  field.dispatchEvent(new p.w.Event('input'));
+}
+testUI('Nachlauf. 20 Fälle mit echter Mengenübergabe und Abgabe erst nach Messung',async t=>{
+  const p=page(t), calls=[];
+  await mountExperiment(p.root,dosing(calls));
+  for(let seed=0;seed<20;seed++){
+    const {calibration,goal,secondGoal,boost}=dispenser.make(water,seed);
+    const lag=calibration.end-calibration.stop;
+    assert.ok(p.get('measure').disabled);
+    assert.ok(!p.get('transfer'));
+    assert.equal(p.root.querySelectorAll('svg').length,1);
+    enter(p,'stop',goal-lag);assert.ok(p.get('measure').disabled);
+    assert.match(p.root.querySelector('svg').getAttribute('aria-label'),new RegExp('Stopp bei '+(goal-lag)+' ml'));
+    enter(p,'forecast',goal);assert.equal(calls.at(-1).op,'open');
+    p.click('measure');await settle();
+    assert.deepEqual(calls.at(-1),{op:'measure',seed,actions:[{op:'stop',value:goal-lag},{op:'forecast',value:goal}]});
+    assert.ok(p.get('score').disabled);
+    assert.equal(p.root.querySelector('.ox-report .ox-row:last-child b').textContent,goal+' ml');
+    enter(p,'transfer',secondGoal-boost*lag);
+    p.click('score');await settle();
+    assert.equal(calls.at(-1).actions[2].value,secondGoal-boost*lag);
+    assert.equal(p.status(),'3 von 3 Punkten');
+    p.click('next');await settle();
+  }
+  assert.equal(calls.filter(r=>r.op==='measure').length,20);
+  assert.equal(calls.filter(r=>r.op==='score').length,20);
+});
+testUI('Nachlauf. Fehler in der Bedienung und korrekte Prognose getrennt werten. Keine Anzeige vor Festlegung.',async t=>{
+  const p=page(t), calls=[];
+  await mountExperiment(p.root,dosing(calls));
+  enter(p,'stop',220);enter(p,'forecast',250);
+  p.click('stopPlus');assert.ok(p.get('measure').disabled);
+  assert.equal(p.get('forecast').value,'');
+  const scale=p.root.querySelector('input[type=range]');
+  scale.value='250';scale.dispatchEvent(new p.w.Event('input'));
+  assert.equal(p.get('stop').value,'250');
+  assert.equal(calls.length,1);
+  assert.ok(!p.root.querySelector('.ox-report'));
+  enter(p,'forecast',280);p.click('measure');await settle();
+  enter(p,'transfer',300);p.click('score');await settle();
+  assert.equal(p.status(),'2 von 3 Punkten');
+  p.click('restart');assert.equal(p.get('stop').value,'');assert.equal(p.get('forecast').value,'');
+});
+testUI('Nachlauf. Randwerte in Gramm, Dreifachnachlauf, kein Überspringen und kein stilles Runden',async t=>{
+  const p=page(t),calls=[];
+  await mountExperiment(p.root,dosing(calls,{station:'Dosierer',step:5,unit:'g',boost:3,lag:4}));
+  for(const n of [-5,1,199,201,205]){enter(p,'stop',n);assert.ok(p.get('measure').disabled)}
+  enter(p,'stop',200);assert.ok(p.get('stopPlus').disabled);
+  for(const n of [-5,1,219,221,225]){enter(p,'forecast',n);assert.ok(p.get('measure').disabled)}
+  enter(p,'forecast',220);p.click('measure');await settle();
+  assert.match(p.root.textContent,/dreimal/);
+  assert.match(p.root.querySelector('.ox-report').textContent,/220 g/);
+  enter(p,'transfer',111);assert.ok(p.get('score').disabled);
+  enter(p,'transfer',120);
+  p.get('transfer').dispatchEvent(new p.w.KeyboardEvent('keydown',{key:'Enter'}));await settle();
+  assert.equal(p.status(),'2 von 3 Punkten');
+});

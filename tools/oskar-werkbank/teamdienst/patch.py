@@ -100,14 +100,16 @@ const budget=require('./auftrag-budget.cjs');""")
   return require('./probe-service.cjs').probe({tx,rounds,d,mission,binding});
  });
  const ref=rounds.doc(d.id);""")
-    require("permit"  not in code and 'license' not in code and "book.reserveTeam" in code and "book.apply" in code)
+    code=replace(code,'parsed=parse(role,response.output)','parsed=parse(role,response.output,r)')
+    require("permit"   not in code and 'license' not in code and "book.reserveTeam" in code and "book.apply" in code)
     return code.encode()
 
 def additions(archive_bytes):
     dienst=derive(archive_bytes)
     files={'mission.cjs':(HERE/'mission.cjs').read_bytes(),'versuch.cjs':(HERE/'versuch.cjs').read_bytes(),
            'dublette.cjs':(LAB/'fundus'/'dublette.cjs').read_bytes(),'auftrag-dienst.cjs':dienst,
-           'probe-service.cjs':(LAB/'probe-service.cjs').read_bytes()}
+           'probe-service.cjs':(LAB/'probe-service.cjs').read_bytes(),
+           'nachlauf.cjs':(LAB/'nachlauf.cjs').read_bytes()}
     auftrag=(LAB/'auftrag-martin.md').read_text(encoding='utf8')
     brief=json.loads((LAB/'fundus'/'brief.json').read_text(encoding='utf8'))
     require(3000<=len(auftrag)<=12000 and set(brief)=={'bekannt','werkzeuge','pruefauftrag'})
@@ -127,13 +129,14 @@ def web(source_bytes):
                  """  const r=await api('oskarDiscover'+op,building?{...args,mission}:args);
   if(building&&op==='Experiment')return r;
   if(building&&(r.mission!==mission||!/^[a-f0-9]{64}$/.test(r.missionBinding)))throw Error();""")
+    code=replace(code,"  issue=err?.code===","  if(building){issue='Entwicklungsauftrag oder Verbindung nicht bestätigt. Bitte die persönliche Projektfreigabe der Lehrkraft und den Stand prüfen. Keine automatische Wiederholung.';return}\n  issue=err?.code===")
     code=replace(code,"  if(op==='back')return onBack();","""  if(op==='mode'&&!reading){building=!building;return void load()}
   if(op==='back')return onBack();""")
     code=replace(code,'  const tip=paused?',"""  const modeButton=running||archive||active?'':action('mode',building?'Zur Ideenrunde':'Entwicklungsauftrag öffnen');
   if(building&&canStart)main=action('start',s.status==='idle'?'Mit acht Rollen entwickeln':'Entwicklung fortsetzen','primary');
   const tip=paused?""")
     code=replace(code,'''  root.innerHTML=\x60<div class="mg-team-action">''',"""  root.innerHTML=\x60<div class="actions">\x24{modeButton}</div>
-  \x24{building?'<p>Entwicklungsauftrag · Acht Rollen arbeiten im geöffneten Tab an den verbleibenden Prüfungen. Nach zwei erfolglosen Reparaturen wechselt das Team zum nächsten Schritt.</p>':''}
+  \x24{building?'<p>Entwicklungsauftrag · Acht Rollen arbeiten im geöffneten Tab an den verbleibenden Prüfungen. Nach zwei erfolglosen Reparaturen wechselt das Team zum nächsten Schritt. Ein dabei neu belegter Fehler geht in eine zweite Serie.</p>':''}
   \x24{building&&s.nextTarget?'<p><b>Nächste Prüfung</b> '+e(s.nextTarget.goal)+'</p>':''}
   \x24{building&&s.orderBudget?'<p>Für neue Runden verfügbar · '+e(usd(s.orderBudget.free))+'</p>':''}
   <div class="mg-team-action">""")
@@ -145,7 +148,15 @@ def web(source_bytes):
     code=replace(code,"  if(start?(!['idle','done','failed']", "  if(building&&start&&(!row.nextTarget||row.orderBudget?.held!==0||!(row.orderBudget.free>=2000000)))return;\n  if(start?(!['idle','done','failed']")
     code=replace(code,"<h3>\x24{e(x.title)}</h3>", """<h3>\x24{e(x.title)}</h3>
   \x24{building&&x.review?'<p>'+e(x.goal)+'</p><p>'+e(String(x.review.technical.passed))+' von 20 technischen Varianten · Gegenprobe '+(x.review.solved?'bestanden':'offen')+'</p><p>'+e(x.review.problem?.message||x.gap)+'</p>':''}""")
-    code=replace(code,"  if(start&&!confirm('Oskars Team einmal beauftragen?", """  if(building&&!confirm('Entwicklungsauftrag mit acht KI-Rollen starten oder fortsetzen? Alle offenen Schritte und je bis zu zwei Reparaturen im geöffneten Tab. Bis zu 2 USD pro Runde innerhalb des gemeinsamen Einmalbudgets von 30 EUR einschließlich Vorverbrauch. Bei unklaren Kosten wird angehalten.'))return;
+    code=replace(code,'<p>\x24{e(x.action)}</p>', '''\x24{building&&x.review?.ticket?'<details><summary>Offener Entwicklungsauftrag</summary>'+[
+   ['Benötigt',x.review.ticket.required],['Ausgangslage',x.review.ticket.initial],['Eingabe',x.review.ticket.input],
+   ['Wirkung',x.review.ticket.transition],['Erwartet',x.review.ticket.expected],['Gegenprobe',x.review.ticket.negative],
+   ['Änderung',x.review.ticket.edit],['Abnahme',x.review.ticket.check]
+  ].map(([label,value])=>'<p><b>'+e(label)+'</b> '+e(value)+'</p>').join('')+'</details>':''}
+  \x24{building&&x.review?.state==='followup'?'<p>Neuer Fehler für die zweite Serie vorgemerkt.</p>':''}
+  \x24{building&&x.review?.series===2?'<p>Zweite Serie · Nachprüfung</p>':''}
+  <p>\x24{e(x.action)}</p>''')
+    code=replace(code,"  if(start&&!confirm('Oskars Team einmal beauftragen?", """  if(building&&!confirm('Entwicklungsauftrag mit acht KI-Rollen starten oder fortsetzen? Alle offenen Schritte und je bis zu zwei Reparaturen im geöffneten Tab. Neu aufgetretene Fehler werden in einer zweiten Serie geprüft. Bis zu 2 USD pro Runde innerhalb des gemeinsamen Einmalbudgets von 30 EUR einschließlich Vorverbrauch. Bei unklaren Kosten wird angehalten.'))return;
   if(start&&!building&&!confirm('Oskars Team einmal beauftragen?""")
     code=replace(code,'  const id=start?crypto.randomUUID():row.id,seen=new Set();','  let id=start?crypto.randomUUID():row.id,seen=new Set(),rounds=1;')
     code=replace(code,"    const r=await request(start?'Start':'Step',{id,stepToken:token,...start?{confirm:true}:{}});",
@@ -153,12 +164,12 @@ def web(source_bytes):
      ...building?{binding:row.missionBinding,...start?{predecessor:row.id}:{}}:{}});""")
     code=replace(code,'    row=r;start=false;draw();',"""    row=r;start=false;draw();
     if(building&&row.status==='done'&&row.nextTarget&&row.enabled&&row.orderBudget?.held===0&&row.orderBudget.free>=2000000&&
-       !row.inFlight&&row.reservedMicros===0&&row.limitMicros===2000000&&!paused&&rounds<30){
+       !row.inFlight&&row.reservedMicros===0&&row.limitMicros===2000000&&!paused&&rounds<40){
       id=crypto.randomUUID();rounds++;start=true;
       await new Promise(resolve=>setTimeout(resolve,950));
       continue;
     }""")
-    code=replace(code,'   }while(!away&&!paused&&seen.size<80)','   }while(!away&&!paused&&seen.size<(building?2400:80))')
+    code=replace(code,'   }while(!away&&!paused&&seen.size<80)','   }while(!away&&!paused&&seen.size<(building?3200:80))')
     code=replace(code,"+action('back','Modelle ansehen')+","+action('mode',building?'Zur Ideenrunde':'Entwicklungsauftrag öffnen')+action('back','Modelle ansehen')+")
     code=replace(code,' }\n async function request(op,args={}){',"""  if(building&&!running&&row?.ideas?.[0]?.review?.state==='verify'&&row.ideas[0].review.recipe&&
     row.ideas[0].review.solved&&row.ideas[0].review.technical?.passed===20&&typeof showExperiment==='function')showExperiment(root,row,request);
