@@ -38,6 +38,7 @@ def changes(archive_bytes):
     return require('./oskar-team/auftrag-dienst.cjs').handle(d,{db,owner,uid,ledger:L,secret});
    }
 """+x)
+    code=replace(code,"  if(['oskarDiscoverStatus',", "  if((op==='oskarDiscoverExperiment'&&d.mission==='OSKAR-0b9f576c-v2')||['oskarDiscoverStatus',")
     return {cloud:code.encode()}
 
 def derive(archive):
@@ -47,28 +48,29 @@ def derive(archive):
     code=between(code,'const binding=createHash','const {TEAM_ROUND_MICROS','')
     code=replace(code,"const {roles,labels,build,task,parse,conclusions,signature,hash}=require('./round.cjs');",
                  """const {build}=require('./round.cjs');
-const {roles,labels,task,parse,conclusions,signature,hash,binding,mission,next}=require('./mission.cjs');
+const {roles,labels,task,parse,conclusions,signature,hash,binding,mission,prepare,advance,select}=require('./mission.cjs');
 const budget=require('./auftrag-budget.cjs');""")
     code=replace(code,"const board=owner.collection('oskarDiscovery').doc('v1'),rounds=board.collection('rounds');",
                  """check(d.mission===mission);
  const board=owner.collection('oskarDiscovery').doc('auftrag-0b9f576c-v2'),rounds=board.collection('rounds');
  const previous=owner.collection('oskarDiscovery').doc('v1');""")
     code=between(code,' const license=db.doc',' const state=async tx',""" const access=async tx=>{
-  await budget.access({db,tx,uid,mission,binding});
+  return budget.access({db,tx,uid,mission,binding});
  };
 """)
     code=replace(code,"hash([uid,'discovery-v1'])","hash([uid,mission,binding])")
-    code=between(code,'  const permit=await access(tx),','  const r=id?',"""  await access(tx);
+    code=between(code,'  const permit=await access(tx),','  const r=id?',"""  const orderBudget=await access(tx);
   const b=await state(tx),id=op==='Receipt'?d.id:b.id;
 """)
     code=replace(code,"  if(permit&&r)check(r.once===permit.stamp);","  if(r)check(r.mission===mission);")
     code=between(code,'  const why=permit&&',"stale?'Antwort","""  const why=r&&r.missionBinding!==binding?'Auftragsfassung geändert. Bestehende Sitzung abgleichen.':
    r?.status==='failed'?'Sitzungsfehler prüfen. Keine automatische Wiederholung.':
-   r?.ideas?.[0]?.review?.stop?'Zwei Reparaturen ohne Fortschritt. Ursache gesondert untersuchen.':
-   r?.ideas?.[0]?.review?.state==='verify'?'Technische Probe abgeschlossen. Weitere Abnahme offen.':
+   r?.status!=='running'&&orderBudget.held?'Auftragsvormerkung noch offen. Keine Wiederholung.':
+   r?.status!=='running'&&orderBudget.free<limit?'Das Auftragsbudget deckt keine weitere vollständige Runde.':
+   !select(b)?'Alle aktuellen Entwicklungsschritte geprüft. Offene Codeaufträge und reale Abnahmen separat belegen.':
    """)
     code=replace(code,'history:permit?b.history.filter(x=>x.id===id):b.history,',
-                 'history:b.history,mission,missionBinding:binding,previous:r?.predecessor??null,orderBudget:r?.orderBudget??null,')
+                 'history:b.history,mission,missionBinding:binding,previous:r?.predecessor??null,orderBudget,nextTarget:select(b),finished:b.finished??[],')
     code=between(code,'  const permit=await access(tx);','  let r=(await tx.get(ref)).data();',"""  await access(tx);
   const b=await state(tx);if(b.stepToken!==d.stepToken)return;
   check(enabled()&&d.binding===binding);
@@ -77,18 +79,13 @@ const budget=require('./auftrag-budget.cjs');""")
    const predecessor=b.id?(await tx.get(rounds.doc(b.id))).data():null;
    check(!b.id||(predecessor?.status==='done'&&predecessor.id===b.id&&!predecessor.inFlight&&
     predecessor.reserved===0&&predecessor.mission===mission&&predecessor.missionBinding===binding&&
-    predecessor.ideas?.[0]?.review?.state==='repair'&&b.prior[0]?.predecessor===b.id));
+    select(b)&&b.prior[0]?.predecessor===b.id));
    const previousBoard=(await tx.get(previous)).data();
    const legacy=previousBoard?.id?(await tx.get(previous.collection('rounds').doc(previousBoard.id))).data():null;
    check(!previousBoard?.id||legacy&&legacy.id===previousBoard.id&&!legacy.inFlight&&legacy.reserved===0);
    const book=await ledger.open(tx,db),why=await reason(tx,book);""")
     code=replace(code,'   b.id=d.id;b.history=',"""   r.mission=mission;r.missionBinding=binding;r.predecessor=b.id;r.openedAt=Date.now();
-   r.probe=b.prior[0]?.probe??randomInt(20);
-   r.base=[b.prior[0]?.base??{id:'experiment',source:'Auswahl eines Kontrollpaares',subject:'fachübergreifend',
-    goal:'Eigene Messung als Beleg zum Ausschluss einer Erklärung verwenden und den verbleibenden Ansatz auf eine neue Lage übertragen.'}];
-   r.seen=(legacy?.ideas??[]).slice(-10).map(({action,change,evidence})=>({action,change,evidence}));
-   r.signatures=(previousBoard?.signatures??[]).slice(-1000);
-   if(b.prior[0]?.problem?.code==='duplicate')r.seen.push(...(b.seen??[]).slice(-10));
+   prepare(r,b,legacy,previousBoard,randomInt(20));
    r.orderBudget=await budget.reserve({db,tx,uid,id:r.id,lock:r.lock,amount:limit,mission:r.mission,binding:r.missionBinding});
    b.id=d.id;b.history=""")
     code=between(code,'   if(permit){','   book.reserveTeam','')
@@ -97,20 +94,26 @@ const budget=require('./auftrag-budget.cjs');""")
     code=replace(code,'    book.apply({index:',"""    v.orderBudget=await budget.settle({db,tx,uid,id:v.id,lock:v.lock,amount:limit,spent:v.spent,mission:v.mission,binding:v.missionBinding});
     book.apply({index:""")
     code=replace(code,"     b.prior=v.ideas.map(x=>({action:x.action,change:x.change,verdict:x.verdict}));",
-                 """     b.prior=next(v,v.base);
-     b.seen=[...(b.seen??[]),...v.ideas.map(({action,change,evidence})=>({action,change,evidence}))].slice(-20);""")
-    require("permit" not in code and 'license' not in code and "book.reserveTeam" in code and "book.apply" in code)
+                 "     advance(b,v);")
+    code=replace(code," const ref=rounds.doc(d.id);",""" if(op==='Experiment')return db.runTransaction(async tx=>{
+  await access(tx);
+  return require('./probe-service.cjs').probe({tx,rounds,d,mission,binding});
+ });
+ const ref=rounds.doc(d.id);""")
+    require("permit"  not in code and 'license' not in code and "book.reserveTeam" in code and "book.apply" in code)
     return code.encode()
 
 def additions(archive_bytes):
     dienst=derive(archive_bytes)
     files={'mission.cjs':(HERE/'mission.cjs').read_bytes(),'versuch.cjs':(HERE/'versuch.cjs').read_bytes(),
-           'dublette.cjs':(LAB/'fundus'/'dublette.cjs').read_bytes(),'auftrag-dienst.cjs':dienst}
+           'dublette.cjs':(LAB/'fundus'/'dublette.cjs').read_bytes(),'auftrag-dienst.cjs':dienst,
+           'probe-service.cjs':(LAB/'probe-service.cjs').read_bytes()}
     auftrag=(LAB/'auftrag-martin.md').read_text(encoding='utf8')
     brief=json.loads((LAB/'fundus'/'brief.json').read_text(encoding='utf8'))
     require(3000<=len(auftrag)<=12000 and set(brief)=={'bekannt','werkzeuge','pruefauftrag'})
     require(len(json.dumps(brief,ensure_ascii=False))<3000)
     payload={'auftrag':auftrag,'brief':brief,'version':{k:digest(v) for k,v in files.items()}}
+    payload['version']['auftrag-budget.cjs']=digest((LAB/'auftrag-budget.cjs').read_bytes())
     files['auftrag.json']=json.dumps(payload,ensure_ascii=False,separators=(',',':'),sort_keys=True).encode()
     return {TEAM+k:v for k,v in files.items()}
 
@@ -122,30 +125,43 @@ def web(source_bytes):
  let building=false;""")
     code=replace(code,"  const r=await api('oskarDiscover'+op,args);",
                  """  const r=await api('oskarDiscover'+op,building?{...args,mission}:args);
+  if(building&&op==='Experiment')return r;
   if(building&&(r.mission!==mission||!/^[a-f0-9]{64}$/.test(r.missionBinding)))throw Error();""")
     code=replace(code,"  if(op==='back')return onBack();","""  if(op==='mode'&&!reading){building=!building;return void load()}
   if(op==='back')return onBack();""")
     code=replace(code,'  const tip=paused?',"""  const modeButton=running||archive||active?'':action('mode',building?'Zur Ideenrunde':'Entwicklungsauftrag öffnen');
-  if(building&&canStart)main=action('start',s.status==='idle'?'Mit acht Rollen entwickeln':'Befund überarbeiten','primary');
+  if(building&&canStart)main=action('start',s.status==='idle'?'Mit acht Rollen entwickeln':'Entwicklung fortsetzen','primary');
   const tip=paused?""")
     code=replace(code,'''  root.innerHTML=\x60<div class="mg-team-action">''',"""  root.innerHTML=\x60<div class="actions">\x24{modeButton}</div>
-  \x24{building?'<p>Entwicklungsauftrag · Acht Rollen bauen und prüfen einen Versuch. Im geöffneten Tab folgen bis zu zwei gezielte Reparaturen. Nur für die private Erprobung.</p>':''}
+  \x24{building?'<p>Entwicklungsauftrag · Acht Rollen arbeiten im geöffneten Tab an den verbleibenden Prüfungen. Nach zwei erfolglosen Reparaturen wechselt das Team zum nächsten Schritt.</p>':''}
+  \x24{building&&s.nextTarget?'<p><b>Nächste Prüfung</b> '+e(s.nextTarget.goal)+'</p>':''}
+  \x24{building&&s.orderBudget?'<p>Für neue Runden verfügbar · '+e(usd(s.orderBudget.free))+'</p>':''}
   <div class="mg-team-action">""")
+    code=replace(code,"  const tip=paused?","""  const example=building&&!running&&!archive?s.finished?.find(x=>x.status==='verify'&&x.round!==s.id):null;
+  const tip=paused?""")
+    code=replace(code,"<div class=\"actions\">\x24{modeButton}</div>","""<div class="actions">\x24{modeButton}\x24{example?action('example','Geprüften Versuch öffnen'):''}</div>""")
+    code=replace(code,"  if(op==='receipt'","""  if(op==='example'&&building){const sample=row.finished?.find(x=>x.status==='verify'&&x.round!==row.id);if(sample&&validId(sample.round))return void load(sample.round)}
+  if(op==='receipt'""")
+    code=replace(code,"  if(start?(!['idle','done','failed']", "  if(building&&start&&(!row.nextTarget||row.orderBudget?.held!==0||!(row.orderBudget.free>=2000000)))return;\n  if(start?(!['idle','done','failed']")
     code=replace(code,"<h3>\x24{e(x.title)}</h3>", """<h3>\x24{e(x.title)}</h3>
   \x24{building&&x.review?'<p>'+e(x.goal)+'</p><p>'+e(String(x.review.technical.passed))+' von 20 technischen Varianten · Gegenprobe '+(x.review.solved?'bestanden':'offen')+'</p><p>'+e(x.review.problem?.message||x.gap)+'</p>':''}""")
-    code=replace(code,"  if(start&&!confirm('Oskars Team einmal beauftragen?", """  if(building&&start&&!confirm('Entwicklungsauftrag mit acht KI-Rollen beginnen? Bis zu drei Durchgänge einschließlich zweier Reparaturen, je höchstens 2 USD. Nur innerhalb des verbleibenden gemeinsamen Einmalbudgets von 30 EUR.'))return;
+    code=replace(code,"  if(start&&!confirm('Oskars Team einmal beauftragen?", """  if(building&&!confirm('Entwicklungsauftrag mit acht KI-Rollen starten oder fortsetzen? Alle offenen Schritte und je bis zu zwei Reparaturen im geöffneten Tab. Bis zu 2 USD pro Runde innerhalb des gemeinsamen Einmalbudgets von 30 EUR einschließlich Vorverbrauch. Bei unklaren Kosten wird angehalten.'))return;
   if(start&&!building&&!confirm('Oskars Team einmal beauftragen?""")
     code=replace(code,'  const id=start?crypto.randomUUID():row.id,seen=new Set();','  let id=start?crypto.randomUUID():row.id,seen=new Set(),rounds=1;')
     code=replace(code,"    const r=await request(start?'Start':'Step',{id,stepToken:token,...start?{confirm:true}:{}});",
                  """    const r=await request(start?'Start':'Step',{id,stepToken:token,...start?{confirm:true}:{},
      ...building?{binding:row.missionBinding,...start?{predecessor:row.id}:{}}:{}});""")
     code=replace(code,'    row=r;start=false;draw();',"""    row=r;start=false;draw();
-    if(building&&row.status==='done'&&row.ideas[0]?.review?.state==='repair'&&row.enabled&&
-       !row.inFlight&&row.reservedMicros===0&&row.limitMicros===2000000&&!paused&&rounds<3){
+    if(building&&row.status==='done'&&row.nextTarget&&row.enabled&&row.orderBudget?.held===0&&row.orderBudget.free>=2000000&&
+       !row.inFlight&&row.reservedMicros===0&&row.limitMicros===2000000&&!paused&&rounds<30){
       id=crypto.randomUUID();rounds++;start=true;
       await new Promise(resolve=>setTimeout(resolve,950));
       continue;
     }""")
-    code=replace(code,'   }while(!away&&!paused&&seen.size<80)','   }while(!away&&!paused&&seen.size<(building?240:80))')
+    code=replace(code,'   }while(!away&&!paused&&seen.size<80)','   }while(!away&&!paused&&seen.size<(building?2400:80))')
     code=replace(code,"+action('back','Modelle ansehen')+","+action('mode',building?'Zur Ideenrunde':'Entwicklungsauftrag öffnen')+action('back','Modelle ansehen')+")
+    code=replace(code,' }\n async function request(op,args={}){',"""  if(building&&!running&&row?.ideas?.[0]?.review?.state==='verify'&&row.ideas[0].review.recipe&&
+    row.ideas[0].review.solved&&row.ideas[0].review.technical?.passed===20&&typeof showExperiment==='function')showExperiment(root,row,request);
+ }
+ async function request(op,args={}){""")
     return code.encode()

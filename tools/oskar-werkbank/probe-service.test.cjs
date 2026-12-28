@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'oskar-probe-'));
 after(()=>fs.rmSync(dir,{recursive:true,force:true}));
-for(const f of ['probe-service.cjs','teamdienst/versuch.cjs']){
+for(const f of ['probe-service.cjs','teamdienst/versuch.cjs','nachlauf.cjs']){
  fs.copyFileSync(path.join(__dirname,f),path.join(dir,path.basename(f)));
 }
 const {probe}=require(path.join(dir,'probe-service.cjs'));
@@ -41,4 +41,20 @@ test('Wechsel, offene Reservierung, ungelöste Variante, unerlaubte Felder und f
  for(const p of [{seed:20},{seed:'2'},{op:'run'},{answer:1},{points:3},{recipe},
   {op:'score',actions:[]},{op:'measure',actions:[{op:'experiment',x:2,y:2}]}])
    await assert.rejects(probe(context({...start,...p})));
+});
+test('Nachlauf setzt eine Vorhersage voraus und trennt beide Werkzeuge strikt',async()=>{
+ const row=current();
+ const recipe={station:'Wasserspender',unit:'ml',step:10,lag:3,boost:2};
+ row.result.developer={route:'delay',recipe};row.ideas[0].review.recipe=structuredClone(recipe);
+ const call=(op,...actions)=>probe(context({...start,op,actions},row)).then(x=>x.payload);
+ const stop={op:'stop',value:220},forecast={op:'forecast',value:250},transfer={op:'transfer',value:300};
+ assert.equal((await call('open')).kind,'delay');
+ await assert.rejects(call('measure',stop));
+ await assert.rejects(call('measure',stop,transfer));
+ await assert.rejects(call('measure',{op:'experiment',x:2,y:3}));
+ assert.deepEqual(await call('measure',stop,forecast),{reading:250});
+ assert.deepEqual(await call('score',stop,forecast,transfer),{complete:true,points:3});
+ assert.deepEqual(await call('score',{...stop,value:250},forecast,transfer),{complete:true,points:1});
+ row.result.developer.recipe.boost=3;
+ await assert.rejects(call('open'));
 });
