@@ -95,7 +95,7 @@ function todayPage(data,d,draft){
  ${card(d.changed.length?'Neue Änderungen':'Zuletzt geändert',rows(highlights,'change','Sobald Quellen vorliegen, stehen die Änderungen hier.'),go('vorgaenge','Alle Vorgänge'),'changes')}
  </div><div class="column narrow">
  ${!needs?card('Für dich',actions+button('new-task','Aufgabe hinzufügen','plus','plain add'),go('aufgaben','Aufgaben'),'focus-box'):''}
- ${tips?`<a href="#/aufgaben/hinweise" class="earlier">${i('time',19)}<span><strong>${tips} frühere Prüfaufträge</strong><small>Aus der Projektliste · Aktualität prüfen</small></span>${i('right',14)}</a>`:''}
+ ${tips?`<a href="#/aufgaben/hinweise" class="earlier">${i('time',19)}<span><strong>${tips} ältere Prüfhinweise</strong><small>Aus der Projektliste · Aktualität prüfen</small></span>${i('right',14)}</a>`:''}
  ${card('Aufträge',recentOrders.length?rows(recentOrders,'tiny'):`<p class="muted hint">Kein laufender Auftrag. Ältere Ergebnisse bleiben im Verlauf.</p>`,go('auftraege','Verlauf'),'side')}
  ${d.waiting.length?card('Warten auf Antwort',rows(d.waiting.slice(0,3),'tiny'),go('vorgaenge/waiting','Alle'),'side'):''}
  ${card('Aus den Projektchats',join(data.chats.filter(x=>!x.archived&&x.at&&recent(x.at)).slice(0,3).map(chatRow))||empty('Keine aktuelle Chatmeldung.'),go('gedaechtnis/chats','Alle'),'side')}
@@ -191,6 +191,7 @@ function sourcePage(data){
  const detail=(title,desc,at,problem='',busy=false)=>`<div class="system-row"><span><strong>${e(title)}</strong><small>${e(desc)}</small>${problem?`<span class="problem">${e(problem)}</span>`:''}</span><small>${busy?'Wird abgerufen …':e(at)}</small></div>`
  const list=detail('Aufträge über Codex',data.connected?'Analysen, Konzepte und Berichte. Rückfragen kommen hier an.':'Aufträge können vorgemerkt werden.',data.connected?'Verbunden':'Nicht verbunden',data.connectionError)+
   detail('GitHub · HerrLoeffler/Hausaufgabe',`${s.github.count??0} offene Pull Requests · ${s.github.issues??0} Issues · ${s.github.runs??0} Prüfläufe`,full(s.github.lastSuccess),[s.github.error,s.github.runError,s.github.issueError].filter(Boolean).join(' · '),s.github.busy)+
+  detail('Bestehende Fachchats','Neue Aufträge laufen im eigenen Fachverlauf. Vorhandene Projektchats dienen als Quellen.',data.desktopConnected?'Desktop verbunden':'Nur lesend')+
   detail('Codex-Projektchats',`${s.codex.count??0} Verläufe · ${s.codex.messages??0} Nachrichten in Gesprächszusammenfassungen`,full(s.codex.lastSuccess),s.codex.error||(s.codex.errors?`${s.codex.errors} Verläufe konnten nicht aktualisiert werden.`:''),s.codex.busy)+
   detail('Gespeicherter ChatGPT-Import','Datierter Bestand auf diesem Mac. Kein laufender Cloudabruf.',full(s.cloud.lastSuccess),s.cloud.error)+
   detail('Weitere Dienste','Postfach, Kalender und Zahlungskonten sind nicht verbunden.','Kein Zugriff')

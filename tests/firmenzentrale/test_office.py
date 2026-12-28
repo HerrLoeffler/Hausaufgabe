@@ -145,3 +145,12 @@ class OfficeTests(unittest.TestCase):
    found.extend(r['key'] for r in self.o.detail(x['id'])['case']['links']['notes'] if r.get('key'))
   self.assertEqual(len(set(found)),7)
   self.assertEqual(len(found),7)
+
+ def test_serialized_snapshot_reused_when_unchanged_and_rebuilt_on_mutation(self):
+  board=self.o.packet()
+  self.assertIs(board,self.o.packet())
+  self.o.record(dict(id=uid(),kind='task',title='Papier besorgen',domain='strategy',revision=0))
+  new=self.o.packet()
+  self.assertIn('Papier besorgen',new.decode())
+  self.assertFalse(json.loads(board).get('same'))
+  self.assertTrue(json.loads(self.o.packet(json.loads(new)['version']))['same'])

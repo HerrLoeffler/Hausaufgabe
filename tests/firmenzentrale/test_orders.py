@@ -72,3 +72,33 @@ class OrderTests(unittest.TestCase):
   self.assertEqual(self.o.detail(self.data['id'])['order']['question']['callId'],'q')
   self.assertIn('workerRequestId',self.o.detail(second['id'])['order'])
   with self.assertRaises(ValueError):self.app.intake.router.answer(dict(id=self.data['id'],questionId='unbekannt',answer='Ja'))
+
+ def test_acknowledgement_is_local_and_never_resumes_work(self):
+  self.o.submit(self.data)
+  self.app.intake.update(self.app.intake.get(self.data['id']),state='unknown',attempts=1)
+  self.o.acknowledge({'id':self.data['id']})
+  job=self.o.detail(self.data['id'])['order']
+  self.assertTrue(job['dismissed'])
+  self.assertEqual(job['state'],'unknown')
+  self.assertEqual(job['attempts'],1)
+  self.assertFalse(self.app.store.list())
+ def test_existing_unknown_requires_confirmation_before_same_intent_again(self):
+  self.o.submit(self.data)
+  self.app.intake.update(self.app.intake.get(self.data['id']),state='unknown',attempts=1)
+  with self.assertRaises(ValueError):self.o.submit(dict(self.data,id=uid()))
+  self.assertEqual(len(self.app.intake.items()),1)
+ def test_recorded_decision_from_work_reaches_bound_context_and_preserves_history(self):
+  work=next(x for x in self.app.operations.items() if x.get('decision'))
+  self.app.operations.decide(dict(id=work['id'],revision=work['revision'],answer='Auf dem iPad erst nach Freigabe prüfen'))
+  self.o.refresh()
+  case=next(x for x in self.o.view()['cases'] if work['id'] in x['workIds'])
+  job=self.o.submit(dict(self.data,caseId=case['id']))
+  self.assertIn('Auf dem iPad erst nach Freigabe prüfen',str(self.o.work_context(job)))
+ def test_current_approval_and_unrelated_areas_remain_distinct(self):
+  a=dict(id=uid(),kind='decision',domain='strategy',title='Vertrag',text='interne Planung',revision=0)
+  self.o.record(a)
+  self.o.record(dict(a,id=uid(),domain='web',text='NUR WEB'))
+  job=self.o.submit(dict(id=uid(),domain='strategy',text='Erstelle eine Übersicht.'))
+  ctx=self.o.work_context(job)
+  self.assertIn('interne Planung',str(ctx))
+  self.assertNotIn('NUR WEB',str(ctx))

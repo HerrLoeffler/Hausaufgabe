@@ -64,6 +64,7 @@ class Store:
    if before!=self.db.total_changes:
     self._epoch=getattr(self,'_epoch',0)+1
     if getattr(self,'_index',None) and revision in self._index.key:self._index=None
+    if getattr(self,'_older_index',None) and revision in self._older_index.key:self._older_index=None
  def warm_knowledge(self,revisions):
   from .knowledge import snapshot
   return snapshot(self,revisions,replace=True)

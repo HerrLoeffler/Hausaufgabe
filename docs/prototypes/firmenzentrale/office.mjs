@@ -256,7 +256,7 @@ async function command(action,src={},trigger){
  if(action==='order')return orderDialog(src)
  if(action==='prepare'){
   const c=content.case
-  return orderDialog({text:`Prüfe den aktuellen Stand zu „${c.title}“ anhand der verknüpften Quellen. Was ist belegt, was fehlt noch und welcher Schritt liegt bei mir? Berücksichtige „${c.next}“. Erstelle eine kurze Checkliste mit Zuständigkeiten und Prüfkriterien. Keine externen Aktionen.`})
+  return orderDialog({text:`Prüfe den aktuellen Stand zu „${c.title}“ anhand der verknüpften Quellen. Was ist belegt, was fehlt noch und welcher Schritt liegt bei mir? Behandle Aussagen der Projektakte als unbestätigte Quellen. Erstelle eine kurze Checkliste mit Zuständigkeiten und Prüfkriterien. Keine externen Aktionen.`})
  }
  if(action==='ack'){await act('acknowledge',{id:openId});return finish(openId)}
  if(action==='more'){

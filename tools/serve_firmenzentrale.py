@@ -32,7 +32,7 @@ class Handler(SimpleHTTPRequestHandler):
   if write and (origin!='http://'+expected or not secrets.compare_digest(self.headers.get('X-Central-Token',''),self.server.token)):return False
   return True
  def json(self,data,status=200):
-  body=json.dumps(data,ensure_ascii=False).encode();self.send_response(status);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
+  body=data if isinstance(data,bytes) else json.dumps(data,ensure_ascii=False).encode();self.send_response(status);self.send_header('Content-Type','application/json; charset=utf-8');self.send_header('Content-Length',str(len(body)));self.end_headers();self.wfile.write(body)
  def do_GET(self):
   if not self.allowed():return self.json({'error':'Zugriff nur aus der lokalen Firmenzentrale'},403)
   path=urlsplit(self.path).path
@@ -43,7 +43,7 @@ class Handler(SimpleHTTPRequestHandler):
    if not secrets.compare_digest(self.headers.get('X-Central-Token',''),self.server.token):return self.json({'error':'Zentrale neu verbinden.'},403)
    office=self.server.service.office
    try:
-    if path=='/api/office':return self.json(office.view(parse_qs(urlsplit(self.path).query).get('v',[None])[0]))
+    if path=='/api/office':return self.json(office.packet(parse_qs(urlsplit(self.path).query).get('v',[None])[0]))
     return self.json(office.detail(path[len('/api/office/'):]))
    except (ValueError,KeyError,TypeError) as e:return self.json({'error':str(e)},404)
   if path.startswith('/api/work-items/'):

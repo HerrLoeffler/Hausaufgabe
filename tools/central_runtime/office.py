@@ -60,6 +60,8 @@ class Office:
         self.store = s = service.store
         self.nonce = uuid.uuid4().hex[:12]
         self.cache = None
+        self.packet_key = None
+        self.packet_data = None
         self.error = ''
         self.refs = []
         self.prior = prior_notes(service.root)
@@ -293,6 +295,16 @@ class Office:
                               releases=releases,originalAt=(self.store.source('office_original') or {}).get('at'))
             return self.cache
 
+    def packet(self,version=None):
+        with self.store.lock:
+            view = self.view(version)
+            if view.get('same'):
+                return b'{"same":true}'
+            if self.packet_key!=view['version']:
+                self.packet_data = json.dumps(view,ensure_ascii=False,separators=(',',':')).encode('utf-8')
+                self.packet_key = view['version']
+            return self.packet_data
+
     def detail(self,ident):
         require_id(ident)
         with self.store.lock:
@@ -409,6 +421,11 @@ class Office:
                     domain = 'strategy'
             if domain not in LABELS:
                 raise ValueError('Bereich fehlt.')
+            if kind=='order':
+                for earlier in self.service.intake.items():
+                    same=(earlier.get('caseId')==case_id and earlier['text'].strip()==message and earlier.get('domainId')==domain)
+                    if same and earlier['state'] not in ('answered','cancelled','needs_attention'):
+                        raise ValueError('Dieser Auftrag ist bereits im Verlauf. Den vorhandenen Stand prüfen, bevor du ihn erneut startest.')
             if kind=='order' and self.store.db.execute("SELECT COUNT(*) FROM central_intake WHERE json_extract(value,'$.state') NOT IN ('answered','cancelled','unknown','needs_attention')").fetchone()[0]>=20:
                 raise ValueError('Bitte zuerst die offenen Aufträge klären.')
             # New independent runs never inherit an unrelated conversation with the same label.
@@ -445,6 +462,11 @@ class Office:
                     body=row.get('body','')[:1400]) for row in (case['links']['pulls']+case['links']['issues'])[:4]]
                 result['registry'] = case['links']['registry'][:2]
                 result['notes'] = case['links']['notes'][:3]
+                result['answers'] = []
+                for item in case['links']['work']:
+                    for q in (item.get('decision') or {},(item.get('review') or {}).get('question') or {}):
+                        if q.get('state')=='answered' and q.get('answer'):
+                            result['answers'].append(dict(question=q.get('question') or q.get('text'),answer=q['answer'][:2000],at=q.get('answeredAt')))
             if job.get('parentId'):
                 parent = self.order(job['parentId'])
                 result['previous'] = dict(text=parent['text'][:1500],answer=(parent.get('report') or parent.get('result',''))[:4500])

@@ -76,6 +76,9 @@ def snapshot(store, revisions, replace=False):
         current = getattr(store, '_index', None)
         if current and current.key == key:
             return current
+        previous = getattr(store,'_older_index',None)
+        if previous and previous.key == key and not replace:
+            return previous
         with store.lock:
             epoch = getattr(store, '_epoch', 0)
             rows = []
@@ -85,6 +88,9 @@ def snapshot(store, revisions, replace=False):
                 rows.extend(store.db.execute(sql, batch))
         index = KnowledgeIndex(rows, key)
         with store.lock:
-            if (replace or current is None) and epoch == getattr(store, '_epoch', 0):
-                store._index = index
+            if epoch == getattr(store, '_epoch', 0):
+                if replace or current is None:
+                    store._index = index
+                else:
+                    store._older_index = index
         return index
