@@ -172,3 +172,63 @@ test('reject stale, modified, oversized or injected layouts and preserve local U
   assert(!currentLayerCard(other));
   assert(!await restoreSavedPaperLayout(ctx,q,raw));
 });
+
+import {rememberPaperAdjustment,reconcilePaperAdjustment,publicLayerCard} from './paper-flow.mjs';
+import {readOriginalCrop} from './original-view.mjs';
+
+test('explicit point and field name edits keep the original and the private editable parts on reopen',async()=>{
+  const {ctx,q,crop}=await fixture();
+  const marker=q.imageAlt;
+  rememberPaperAdjustment(q);
+  q.points=1;
+  rememberPaperAdjustment(q);
+  q.points=2.5;
+  rememberPaperAdjustment(q);
+  q.text=q.text.replace(/Antwortfelder: .+$/u,'Antwortfelder: Weg · Ergebnis');
+  assert.equal(await readOriginalCrop(q),null);
+  assert(await reconcilePaperAdjustment(q,current));
+  assert.notEqual(q.imageAlt,marker);
+  assert.deepEqual((await readOriginalCrop(q)).fields,crop.fields);
+  assert(currentLayerCard(q));
+  const raw=await savedPaperLayout(ctx,q);
+  const reopened=structuredClone(q);
+  assert(await restoreSavedPaperLayout(ctx,reopened,raw));
+  assert.equal(currentLayerCard(reopened).base.points,2.5);
+  assert.equal(currentLayerCard(reopened).base.text,q.text);
+});
+test('undo after score change restores the prior pixels and keeps the new score',async()=>{
+  const {q,items,crop}=await fixture();
+  const edits=[{...items[0],text:'Korrigierte Aufgabe'}];
+  assert(await applyLayerChange(q,currentLayerCard(q),{edits,imageDataUrl:'data:image/jpeg;base64,/9j/AAAA'},current));
+  rememberPaperAdjustment(q);q.points=5;
+  assert(await reconcilePaperAdjustment(q,current));
+  assert.equal((await readOriginalCrop(q)).imageDataUrl,q.imageDataUrl);
+  assert(await applyLayerChange(q,currentLayerCard(q),{edits:[]},current));
+  assert.equal(q.points,5);
+  assert.equal((await readOriginalCrop(q)).imageDataUrl,crop.imageDataUrl);
+});
+test('new private grading guidance stays private after a score update',async()=>{
+  const {q,ctx}=await fixture();
+  rememberPaperAdjustment(q);q.points=4;q.acceptedAnswers=['private answer'];
+  assert(await reconcilePaperAdjustment(q,current));
+  assert(publicLayerCard(q));
+  assert.doesNotMatch(await savedPaperLayout(ctx,q),/private answer/);
+});
+test('never bless stale, changed, unbound, concurrent or relabelled-to-fewer originals',async()=>{
+  for(const kind of ['stale','replace','body','unbound','abort','count','id','race']){
+    const {q}=await fixture();
+    if(kind==='stale')q.points=9;
+    if(kind!=='unbound')rememberPaperAdjustment(q);
+    const alt=q.imageAlt;
+    q.points=5;
+    if(kind==='replace')q.imageDataUrl='data:image/jpeg;base64,/9j/AAAA';
+    if(kind==='body')q.text='Neue Aufgabe\nAntwortfelder: A · B';
+    if(kind==='count')q.text=q.text.split('\nAntwortfelder:')[0];
+    if(kind==='id')q.id='another-card';
+    const ok=reconcilePaperAdjustment(q,()=>kind!=='abort');
+    if(kind==='race')q.points=7;
+    assert.equal(await ok,false,kind);
+    assert.equal(q.imageAlt,alt,kind);
+    assert.equal(await readOriginalCrop(q),null,kind);
+  }
+});

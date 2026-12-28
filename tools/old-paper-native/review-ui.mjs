@@ -58,6 +58,8 @@ export function mountReview(host,{sheet,scores=[],title='Original prüfen',commi
   const whole=button('Ganze Seite als Aufgabe',()=>mutate(()=>model.whole(index),'Die gesamte Seite ist eine Aufgabe. Punkte bitte prüfen.'));
   const reset=button('Erkennung wiederherstellen',()=>mutate(()=>model.reset(),'Ursprüngliche Felder und Punkte wiederhergestellt.'));
   more.append(mergeList,whole,reset);
+  const keys=el('details','keys');
+  keys.append(el('summary',null,'Tastaturbefehle'),el('div','hint','Wähle ein Feld mit Tab. Pfeiltasten verschieben es, mit Umschalt änderst du die Größe. Halte Alt für einzelne Bildpunkte. Entf löscht das Feld, Esc beendet das Werkzeug.'));
   const actions=el('div','row');actions.append(add,split);
   changeTools.append(undo,redo);tools.append(actions,selected,changeTools,more);
   const status=el('div','status');status.setAttribute('role','status');status.hidden=true;
@@ -69,7 +71,7 @@ export function mountReview(host,{sheet,scores=[],title='Original prüfen',commi
   if(saveCopy)footer.append(button('Arbeitskopie sichern',()=>saveCopy(model.read(),model.scores()),'primary'));
   if(saveStudent)footer.append(button('Schülerblatt speichern',()=>saveStudent(model.read(),model.scores())));
   const clear=button('Eingaben leeren',()=>{answers.clear();paint();message('Alle Testeingaben wurden geleert.');});
-  panel.append(summary,tools,instruction,clear,scoreboard);
+  panel.append(summary,tools,instruction,clear,scoreboard,keys);
   if(notice)panel.append(el('div','notice',notice));
   side.append(panel,status,footer);
   viewport.tabIndex=0;viewport.setAttribute('aria-label','Originalblatt');
@@ -90,8 +92,7 @@ export function mountReview(host,{sheet,scores=[],title='Original prüfen',commi
   }
   function size(){
     const available=Math.max(200,viewport.clientWidth-2*parseFloat(doc.defaultView.getComputedStyle(viewport).paddingLeft||'0'));
-    const min=mode==='try'?Math.max(480,...active.fields.map(f=>Math.min(1400,24*active.width/f.h))):0;
-    paper.style.width=Math.round(Math.max(min,Math.min(990,available))*Number(zoom.value))+'px';
+    paper.style.width=Math.floor(Math.min(990,available)*Number(zoom.value))+'px';
     paper.style.aspectRatio=active.width+' / '+active.height;
   }
   const resize=doc.defaultView.ResizeObserver?new doc.defaultView.ResizeObserver(size):null;
@@ -175,7 +176,7 @@ export function mountReview(host,{sheet,scores=[],title='Original prüfen',commi
     paper.replaceChildren(img);
     for(const [key,b] of modeButtons)b.setAttribute('aria-pressed',String(mode===key));
     for(const [key,b] of [['place',add],['cut',split]])b.setAttribute('aria-pressed',String(tool===key));
-    tools.hidden=mode!=='edit';clear.hidden=mode!=='try';scoreboard.hidden=mode!=='edit';
+    tools.hidden=keys.hidden=mode!=='edit';clear.hidden=mode!=='try';scoreboard.hidden=mode!=='edit';
     summary.textContent=mode==='edit'?'Antwortfelder':mode==='try'?'Schüleransicht':'Vorlage';
     instruction.textContent=msg[tool||mode];
     if(mode==='edit')for(const t of active.tasks){

@@ -267,7 +267,7 @@ export function bindPaperKey(host, q, label, manual, mark) {
   control.disabled=true;
   control.title='Die Antwortfelder werden gemeinsam geprüft.';
 }
-export function mountFieldEditor(host, q, changed) {
+export function mountFieldEditor(host, q, changed, beforeEdit=()=>{}) {
   if(q.type!=='text' || q.answerFormat==='essay' || q.audioPresentation==='listening-only' || q.scanMode) return;
   const labels=answerFieldLabels({...q,manualReview:true});
   const doc=host.ownerDocument;
@@ -301,6 +301,7 @@ export function mountFieldEditor(host, q, changed) {
       error.textContent='Bitte 2 bis '+paperFieldLimit+' verschiedene Bezeichnungen mit je höchstens 80 Zeichen ohne Doppelpunkt und Mittelpunkt eingeben.';return;
     }
     if(text.length>2000){error.textContent='Bitte kürze die Aufgabe einschließlich Feldliste auf 2.000 Zeichen.';return;}
+    beforeEdit(q);
     q.text=text;
     q.manualReview=true;
     changed();

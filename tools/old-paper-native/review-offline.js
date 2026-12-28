@@ -28,7 +28,10 @@ function saveLearner(sheet){
   const style=doc.createElement('style');style.textContent=learnerStyle;doc.head.append(style);
   const title=doc.createElement('header');
   title.textContent='Aufgabenblatt · Trage deine Antworten in die blauen Felder ein. Es gibt keine Online-Abgabe. Drucke deine Antworten vor dem Schließen oder sichere sie über „Drucken“ als PDF.';
-  doc.body.append(title);
+  const opt=doc.createElement('input'),label=doc.createElement('label');
+  opt.id='zoom';opt.type='checkbox';opt.autocomplete='off';
+  label.htmlFor='zoom';label.textContent='Aufgaben vergrößern';
+  doc.body.append(title,opt,label);
   for(const p of sheet.pages){
     const frame=doc.createElement('section'),img=doc.createElement('img');
     frame.setAttribute('aria-label','Seite '+p.page);img.alt='Aufgabenblatt, Seite '+p.page;
@@ -46,7 +49,29 @@ function saveLearner(sheet){
   }
   localDownload('Probe-Schuelerblatt.html','<!doctype html>\n'+doc.documentElement.outerHTML);
 }
-const learnerStyle='*{box-sizing:border-box}body{margin:0;padding:16px;background:#edf3fa;color:#142942;font:16px/1.45 Arial,sans-serif}header,section{margin:0 auto 20px;width:min(1024px,100%);min-width:660px}section{isolation:isolate;position:relative;container-type:inline-size;background:white;box-shadow:0 2px 10px #1839601c}img{width:100%;height:auto;display:block}section>div{position:absolute;overflow:auto;line-height:1.15;padding:.12em .25em;background:#d9ecff88;outline:1px solid #3466bc80;overflow-wrap:anywhere;white-space:pre-wrap}section>div:focus{z-index:2;outline:2px solid #2357c8;background:white}@page{size:auto;margin:8mm}@media print{body{padding:0;background:white}header{display:none}section{min-width:0;width:100%;box-shadow:none;margin:0 auto;break-inside:avoid;break-after:page}section:last-child{break-after:auto}section>div,section>div:focus{outline:none;background:none;overflow:hidden}}';
+const learnerStyle=`
+*{box-sizing:border-box}
+body{margin:0;padding:16px;background:#edf3fa;color:#142942;font:16px/1.45 Arial,sans-serif}
+header,section{margin:0 auto 20px;width:min(1024px,100%)}
+section{isolation:isolate;position:relative;container-type:inline-size;background:white;box-shadow:0 2px 10px #1839601c}
+img{width:100%;height:auto;display:block}
+#zoom,label{display:none}
+section>div{position:absolute;overflow:auto;line-height:1.15;padding:.12em .25em;background:#d9ecff88;outline:1px solid #3466bc80;overflow-wrap:anywhere;white-space:pre-wrap}
+section>div:focus{z-index:2;outline:2px solid #2357c8;background:white}
+@media screen and (max-width:980px){
+  body{padding:10px}
+  header{font-size:14px;margin-bottom:0}
+  #zoom{display:inline-block;width:20px;height:20px;vertical-align:middle;accent-color:#2857cb}
+  #zoom:checked~section{width:max(900px,160vw)}
+  label{display:inline-flex;align-items:center;min-height:48px;vertical-align:middle;padding-inline:8px;cursor:pointer;font-weight:bold}
+}
+@page{size:auto;margin:8mm}
+@media print{
+  body{padding:0;background:white}header{display:none}
+  section{width:100%;box-shadow:none;margin:0 auto;break-inside:avoid;break-after:page}
+  section:last-child{break-after:auto}
+  section>div,section>div:focus{outline:none;background:none;overflow:hidden}
+}`;
 function localDisplay(sheet,scores=[]){
   mounted?.dispose();
   stageStart.hidden=true;stageEditor.hidden=false;

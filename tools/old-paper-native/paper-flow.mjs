@@ -2,8 +2,8 @@ import {embeddedForSheet} from './layout-repair.mjs';
 import {readPaperElements} from './pdf-elements.mjs';
 import {readScanElements} from './scan-elements.mjs';
 import {mapPaperParts} from './paper-parts.mjs';
-import {originalImageAlt,readOriginalCrop} from './original-view.mjs';
-import {answerFieldLabels,paperNoteText,paperFieldLimit} from './answer-fields.mjs';
+import {originalImageAlt,readOriginalCrop,isOriginalImage} from './original-view.mjs';
+import {answerFieldLabels,answerPrompt,hasWorkingNote,paperNoteText,paperFieldLimit} from './answer-fields.mjs';
 
 // The matching solution, file handles and page images are never put on a
 // question. The editable source for one card lives only as long as that card.
@@ -149,7 +149,9 @@ export function currentLayerCard(q){
 // A teacher editing private grading guidance does not move the public image.
 // Keep the stricter in-flight edit guard unchanged.
 export function publicLayerCard(q){
-  const row=layerCards.get(q);
+  return matchingPublicCard(layerCards.get(q),q);
+}
+function matchingPublicCard(row,q){
   if(!row)return null;
   const previous=JSON.parse(row.stamp);
   previous[6]=q.acceptedAnswers;
@@ -157,4 +159,46 @@ export function publicLayerCard(q){
 }
 export function reviveLayerCard(q,session){
   layerCards.set(q,{...session,stamp:layerStamp(q)});
+}
+
+// Only the two explicit teacher controls can start a non-geometric edit.
+// Validate the old digest against the current image and table before binding
+// the new score or labels. A copied, replaced or stale image is never signed.
+const paperAdjustments=new WeakMap();
+export function rememberPaperAdjustment(q){
+  if(!isOriginalImage(q)||paperAdjustments.get(q)?.marker===q.imageAlt)return;
+  paperAdjustments.set(q,{marker:q.imageAlt,id:q.id,text:q.text,points:q.points});
+}
+export async function reconcilePaperAdjustment(q,current){
+  const record=paperAdjustments.get(q);
+  if(!record||record.marker!==q.imageAlt||record.id!==q.id||!current()||
+    !Number.isFinite(q.points)||q.points<.5||q.points>100)return false;
+  const prior={...q,text:record.text,points:record.points};
+  const rename=q.text!==prior.text;
+  const labels=answerFieldLabels(q);
+  if(rename&&(!labels.length||answerPrompt(q)!==answerPrompt(prior)||
+     labels.length!==answerFieldLabels(prior).length||hasWorkingNote(q)!==hasWorkingNote(prior)))return false;
+  const stamp=layerStamp(q);
+  const unchanged=()=>current()&&q.id===record.id&&stamp===layerStamp(q)&&record===paperAdjustments.get(q);
+  const crop=await readOriginalCrop(prior);
+  if(!crop||!unchanged()||(rename&&labels.length!==crop.fields.length))return false;
+  const marker=await originalImageAlt(q,crop);
+  if(!unchanged())return false;
+  const session=matchingPublicCard(layerCards.get(q),prior);
+  let base;
+  if(session){
+    base={...session.base,points:q.points};
+    if(rename)base.text=answerPrompt(base)+'\nAntwortfelder: '+labels.join(' · ');
+    if(base.text.length>2000)return false;
+    base.imageAlt=await originalImageAlt(base,session.crop);
+    if(!unchanged()||matchingPublicCard(layerCards.get(q),prior)!==session)return false;
+  }
+  q.imageAlt=marker;
+  paperAdjustments.delete(q);
+  if(session){
+    const privateAnswers=JSON.parse(session.stamp)[6];
+    session.base=base;
+    session.stamp=layerStamp({...q,acceptedAnswers:privateAnswers});
+  }
+  return true;
 }

@@ -27,7 +27,7 @@ entry=once(entry,"terminalNotice=false;sourceFile=inputs.paper", "terminalNotice
 entry=once(entry,'render();if(start.disabled)return;', 'render();if(start.disabled||!preflight.beforeSend(sourceFile,solutionFile))return;');
 entry=once(entry,'input={sourceFile,solutionFile,sourceRights:', 'input={sourceFile,solutionFile,paperSummary:preflight.summary(),sourceRights:');
 
-app="import {savedPaperLayout,restoreSavedPaperLayout,bindReviewedPaperCriteria,preserveReviewedPaperCriteria,savePaperLayers,loadPaperLayers,forgetPaperLayers,mountLayerEditor,attachOriginalPaper,mountOriginalView,originalAltText,isOriginalImage,mountImportRevision,eligiblePaperSource,prepareOwnedPaper,paperNoteText,answerFieldCount,bindPaperKey,answerPrompt,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
+app="import {rememberPaperAdjustment,reconcilePaperAdjustment,readOriginalCrop,savedPaperLayout,restoreSavedPaperLayout,bindReviewedPaperCriteria,preserveReviewedPaperCriteria,savePaperLayers,loadPaperLayers,forgetPaperLayers,mountLayerEditor,attachOriginalPaper,mountOriginalView,originalAltText,isOriginalImage,mountImportRevision,eligiblePaperSource,prepareOwnedPaper,paperNoteText,answerFieldCount,bindPaperKey,answerPrompt,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
 // Keep the legacy ownership, revision, consent and ordering checks for bulk
 // repair, but make its proposed answer fields match the individual action.
 app=once(app,' const list=candidates();if(!list.length)return;',` const list=candidates();if(!list.length)return;
@@ -242,7 +242,7 @@ app=once(app,'    container.appendChild(manual);',`    container.appendChild(man
     if(firebaseConfig.projectId==='gradecrew-staging-2026' && !guestTourRepo && !extendedPreview){
       bindPaperKey(container,q,label,manual,markDirty);
       if(!state.currentQuiz?.published || state.currentQuiz?.ended){
-        mountFieldEditor(container,q,()=>{markDirty();renderQuestions();});
+        mountFieldEditor(container,q,()=>{markDirty();renderQuestions();},rememberPaperAdjustment);
       }
     }`);
 app=once(app,'const next = hasFrames(q) && !targetType ? pictureRevision(q,response.question,plan) : normalizeImportedQuestion(response.question, index, report);',
@@ -289,6 +289,32 @@ app=once(app," const cards=[...$('questionList').querySelectorAll('.digitizedQue
    const host=menu.parentElement;
    if(host?.id==='gcOriginalSheet')host.prepend(menu);
  }`);
+// A teacher may adjust points repeatedly before saving. Keep the first
+// verified score, then validate the exact old geometry before any write.
+for(const event of ['input','change']){
+  const anchor='    points.addEventListener("'+event+'", (e) => {';
+  app=once(app,anchor,anchor+'\n      rememberPaperAdjustment(q);');
+}
+app=once(app,'  const error = validateQuiz() || (firebaseConfig.projectId',`  if(state.questions.some(isOriginalImage)){
+    const rows=state.questions,quiz=state.currentQuiz,actor=state.user?.uid,epoch=authStateGeneration,rev=draftRevision;
+    const current=()=>rows===state.questions&&quiz===state.currentQuiz&&actor===state.user?.uid&&
+      epoch===authStateGeneration&&draftRevision===rev;
+    const stale=[];
+    for(const [i,row] of rows.entries()){
+      if(!isOriginalImage(row))continue;
+      if(!current())return false;
+      if(!await reconcilePaperAdjustment(row,current)&&!await readOriginalCrop(row))stale.push(i);
+    }
+    if(!current())return false;
+    if(stale.length){
+      const ids=stale.map(i=>i+1).join(', ');
+      if(!confirm('Geänderte Aufgaben ('+ids+'). Die bisherigen Antwortfelder passen möglicherweise nicht mehr zum Original. Soll das Bild als normale Abbildung mit separater Eingabe gespeichert werden? Mit Abbrechen kannst du die Änderungen zuvor prüfen.'))return false;
+      if(!current())return false;
+      for(const i of stale)rows[i].imageAlt='Abbildung zur Aufgabe';
+      markDirty();
+    }
+  }
+  const error = validateQuiz() || (firebaseConfig.projectId`);
 // Raw coordinates are storage-only. Keep them out of labels and Emmi prompts.
 app=once(app,'    qRoot.appendChild(section);','    qRoot.appendChild(section);\n    void mountOriginalView(section,q);');
 app=app.replace(/^  copy\.mediaIntent = .*$/m,line=>'  copy.mediaIntent = isOriginalImage(q) ? {kind:"none",prompt:"",altText:""} : '+line.split(' = ')[1]);

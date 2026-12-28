@@ -89,10 +89,13 @@ function originalRules(doc) {
   if (doc.querySelector('style[data-gc-original-sheet]')) return;
   const style=doc.createElement('style'); style.dataset.gcOriginalSheet='';
   style.textContent=`
-    .gc-original-window{max-width:100%;min-width:0;overflow:auto;overscroll-behavior-inline:contain;padding:2px}
+    .gc-original-window{width:100%;box-sizing:border-box;max-width:100%;min-width:0;contain:inline-size;overflow:auto;overscroll-behavior-inline:contain;padding:2px}
+    :is(.secureQuestion,.studentQuestion):has(.gc-original-switch){min-width:0;max-width:100%;box-sizing:border-box}
+    .gc-original-zoom{min-height:44px;margin-block:0 6px;white-space:normal;cursor:pointer}
+    .gc-original-zoom[hidden]{display:none!important}
     /* The hidden text of display:contents labels can still create an
        anonymous line box. Bind percentages to the image, never this line. */
-    .gc-original-stage{position:relative;display:block;width:100%;min-height:0!important;margin-inline:auto;isolation:isolate;line-height:0!important;font-size:0!important;contain:size}
+    .gc-original-stage{position:relative;display:block;width:100%;min-height:0!important;margin-inline:auto;isolation:isolate;line-height:0!important;font-size:0!important;contain:size;container-type:inline-size}
     .gc-original-stage>figure{position:absolute!important;inset:0!important;height:100%!important;display:block!important;line-height:0!important;margin:0!important;border:none!important;padding:0!important;width:100%!important;max-width:none!important;max-height:none!important}
     .gc-original-stage>figure img{display:block!important;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:contain!important;margin:0!important;border:none!important;padding:0!important;border-radius:0!important}
     .gc-original-stage .gc-original-path{display:contents!important;font-size:0!important;line-height:0!important;visibility:hidden!important}
@@ -100,9 +103,9 @@ function originalRules(doc) {
     .gc-original-stage .gc-original-input{
       display:block!important;visibility:visible!important;position:absolute!important;z-index:1!important;box-sizing:border-box!important;
       margin:0!important;min-height:0!important;min-width:0!important;max-height:none!important;max-width:none!important;
-      padding:1px 5px!important;border:1px solid #3264ad70!important;border-radius:3px!important;
+      padding:0 min(.45cqw,5px)!important;border:1px solid #3264ad70!important;border-radius:3px!important;
       color:#133461!important;background:rgba(224,240,255,.5)!important;box-shadow:none!important;
-      font:500 16px/1.2 system-ui,sans-serif!important;resize:none!important;overflow:auto!important
+      font:500 clamp(7px,2.1cqw,16px)/1.12 system-ui,sans-serif!important;resize:none!important;overflow:auto!important
     }
     .gc-original-stage .gc-original-input:focus{z-index:2!important;background:#fff!important;outline:2px solid #2357b7!important;outline-offset:0!important}
     .gc-original-header{position:absolute!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;overflow:hidden!important;white-space:nowrap!important}
@@ -168,10 +171,23 @@ export async function mountOriginalView(section,q) {
   const stage=doc.createElement('div');stage.className='gc-original-stage';
   stage.style.aspectRatio=frame.width+' / '+frame.height;
   viewport.append(stage);
-  const minWidth=Math.ceil(Math.max(420,...frame.fields.map(f=>24*frame.width/f.h)));
-  stage.style.minWidth=minWidth+'px';
-  stage.style.maxWidth=Math.max(minWidth, Math.min(1150,frame.width))+'px';
-  let choice=null,active=null;
+  const minWidth=Math.min(1600,Math.ceil(Math.max(420,...frame.fields.map(f=>24*frame.width/f.h))));
+  const natural=Math.max(minWidth,Math.min(1150,frame.width));
+  const zoom=doc.createElement('button');zoom.type='button';zoom.className='button secondary gc-original-zoom';
+  let choice=null,active=null,expanded=false;
+  function fit(){
+    const available=viewport.clientWidth-4;
+    const target=Math.min(1800,Math.max(minWidth,Math.round(available*1.65)));
+    if(zoom.hidden!==(available>=natural))zoom.hidden=available>=natural;
+    if(zoom.hidden)expanded=false;
+    const label=expanded?'Ganze Aufgabe anzeigen':'Aufgabe vergrößern';
+    if(zoom.textContent!==label)zoom.textContent=label;
+    zoom.setAttribute('aria-pressed',String(expanded));
+    stage.style.minWidth=expanded?target+'px':'0px';
+    stage.style.maxWidth=(expanded?Math.max(target,natural):natural)+'px';
+    if(!expanded&&viewport.scrollLeft)viewport.scrollLeft=0;
+  }
+  zoom.addEventListener('click',()=>{expanded=!expanded;fit();});
   function revert() {
     if (!active) return;
     for (const [input,attrs] of active.controls) {
@@ -189,7 +205,7 @@ export async function mountOriginalView(section,q) {
     }
     heading?.classList.remove('gc-original-header');
     figure.hidden=false;
-    viewport.remove();
+    viewport.remove();zoom.remove();expanded=false;
     active=null;
   }
   function draw() {
@@ -201,7 +217,7 @@ export async function mountOriginalView(section,q) {
     const caption=show?'Eingabefelder untereinander':'Im Original bearbeiten';
     if(toggle.textContent!==caption)toggle.textContent=caption;
     if (!show) {revert();return;}
-    if (active && inputs.every((input,i)=>active.controls[i][0]===input)) return;
+    if (active && inputs.every((input,i)=>active.controls[i][0]===input)) {fit();return;}
     revert();
     const paths=new Set(), roots=new Set([figure]);
     for (const input of inputs) {
@@ -227,9 +243,10 @@ export async function mountOriginalView(section,q) {
     for (const node of paths) node.classList.add('gc-original-path');
     if (frame.heading) heading?.classList.add('gc-original-header');
     active={anchors,paths,controls};
-    bar.after(viewport);
+    bar.after(zoom,viewport);
     stage.append(...roots);
     figure.hidden=false;
+    fit();
   }
   toggle.addEventListener('click',()=>{choice=!active;draw();});
   const resize=win.ResizeObserver ? new win.ResizeObserver(draw) : null;
