@@ -1,0 +1,43 @@
+name: GradeCrew public UI delta checks
+on:
+  push:
+    branches: [ci/gc-web-ui-delta]
+    paths:
+      - qa/web-ui-delta/**
+      - .github/workflows/web-ui-delta.yml
+permissions:
+  contents: read
+concurrency:
+  group: gc-web-ui-delta-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  delta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Install existing pinned DOM dependency without package scripts
+        run: npm ci --prefix tools/ui --ignore-scripts --no-audit --no-fund
+      - name: Check exact public module syntax
+        run: |
+          node --check qa/web-ui-delta/raw/klarblau-workspace.mjs
+          node --check qa/web-ui-delta/raw/homepage/app.js
+          node --check qa/web-ui-delta/raw/generated/public-entry-shell.js
+      - name: Verify the exact public snapshots and original control contracts
+        run: node --test qa/web-ui-delta/delta.test.cjs
+      - name: Record tested public source only
+        run: |
+          node -e 'require("fs").writeFileSync("qa/web-ui-delta/result.json",JSON.stringify({commit:process.env.GITHUB_SHA,scope:"public UI snapshot and synthetic DOM tests only",status:"passed"})+"\n")'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: public-ui-delta-evidence
+          path: qa/web-ui-delta/result.json
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,175 @@
+/* GC-DESIGN-05. Load AFTER existing workspace/visual-enhancement styles.
+   No auth/student/classroom selectors. No hiding forms, options or warnings. */
+:is(#dashboardView,#createView,#aiView,#editorView,#publishView,#resultsView) {
+  --kb-ink:#18253e; --kb-muted:#55657c; --kb-line:#dce4ef;
+  --kb-blue:#285ac9; color:var(--kb-ink); font-variant-numeric:tabular-nums;
+}
+:is(#dashboardView,#createView,#aiView,#editorView,#publishView,#resultsView) h1 {
+  font-size:clamp(1.7rem,2.4vw,2.3rem); line-height:1.18; letter-spacing:-.03em;
+}
+:is(#dashboardView,#createView,#aiView,#editorView,#publishView,#resultsView) .card {
+  border:1px solid var(--kb-line); border-radius:14px; background:#fff;
+  box-shadow:0 2px 6px #18253e06;
+}
+:is(#dashboardView,#createView,#aiView,#editorView,#publishView,#resultsView) :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  box-sizing:border-box; max-width:100%; min-width:0; border-radius:9px;
+  border-color:var(--kb-line); color:var(--kb-ink); font:inherit;
+}
+:is(#dashboardView,#createView,#aiView,#editorView,#publishView,#resultsView) :is(button,input:not([type=checkbox]):not([type=radio]),select,summary) {
+  min-height:44px;
+}
+:is(#dashboardView,#createView,#aiView,#editorView,#publishView,#resultsView) :focus-visible {
+  outline:3px solid #285ac9; outline-offset:3px;
+}
+:is(#dashboardView,#createView,#aiView,#editorView,#publishView,#resultsView) .button.primary {
+  background:#285ac9; border-color:#285ac9; color:white; border-radius:10px;
+}
+#dashboardView .pageHead { gap:16px; align-items:start; padding:20px; border:1px solid var(--kb-line); border-radius:14px; background:#fff; }
+#dashboardView .pageHead h1 { margin-block:0 8px; }
+#dashboardView .pageHead p { color:var(--kb-muted); margin-block:0 12px; }
+#dashboardView .dashboardOverview { gap:8px; flex-wrap:wrap; }
+#dashboardView .dashboardMetric { padding:8px 12px; border:1px solid var(--kb-line); border-radius:9px; background:#f7f9fc; }
+#dashboardView .dashboardPrimaryActions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+#dashboardView #newQuizBtn { width:auto; min-width:150px; min-height:48px; padding:10px 18px; font-size:1rem; }
+#dashboardView #newQuizBtn img { width:28px; height:32px; object-fit:contain; }
+#dashboardView .dashboardToolbar { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr); gap:14px; padding:16px; }
+#dashboardView .dashboardToolbar label { min-width:0; }
+#dashboardView .dashboardToolbar :is(input,select) { width:100%; }
+#createView .createChoiceGrid { display:flex; flex-direction:column; gap:12px; }
+#createView .createChoiceGrid > * { order:0; min-width:0; }
+#createView #createAiBtn { order:-10; display:flex; align-items:center; gap:18px; padding:24px; min-height:132px; border:1px solid #b6c9ee; border-radius:14px; background:#f2f6ff; box-shadow:none; }
+#createView #createAiBtn .choiceIcon { width:76px; height:76px; flex:0 0 76px; background:transparent; }
+#createView #createAiBtn .choiceIcon img { width:76px; height:76px; object-fit:contain; }
+#createView .choiceText { min-width:0; }
+#createView .choiceText strong { display:block; font-size:1.15rem; color:var(--kb-ink); }
+#createView .choiceText small { display:block; margin-top:6px; color:var(--kb-muted); line-height:1.5; }
+#createView .gradecrewAiBadge { position:static; flex:0 0 auto; border:0; border-radius:6px; background:#e2ebff; color:#244f9d; padding:5px 9px; font-size:.8rem; }
+#createView .gcCreateSecondaryLabel { order:-5; margin:4px 0; color:var(--kb-muted); font-weight:600; }
+#createView :is(.importChoiceCard,#createManualBtn) { order:0; padding:18px; border:1px solid var(--kb-line); border-radius:12px; background:white; box-shadow:none; }
+#createView #createManualBtn { order:100; }
+#createView .templateImportForm { min-width:0; }
+#aiView .aiPageHeadContent { align-items:center; gap:18px; }
+#aiView .aiPageRemyHero { width:76px; height:78px; object-fit:contain; }
+#aiView .aiCreationPanel { padding:20px; }
+#aiView .aiSectionTitle { gap:10px; }
+#aiView textarea { min-height:100px; resize:vertical; line-height:1.5; }
+#aiView #generateAiTestBtn { min-height:48px; }
+#editorView .pageHead { gap:16px; align-items:center; }
+#editorView .pageHead .actions { flex-wrap:wrap; gap:8px; }
+@media (max-width:760px) {
+  #dashboardView .pageHead { flex-wrap:wrap; padding:16px; }
+  #dashboardView .dashboardActions { width:100%; margin:0; }
+  #dashboardView .dashboardToolbar { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; }
+  #dashboardView .searchField { grid-column:1/-1; }
+  #createView #createAiBtn { flex-wrap:wrap; gap:12px; padding:18px; }
+  #createView #createAiBtn .choiceText { flex:1 1 150px; }
+  #createView #createAiBtn .choiceIcon,#createView #createAiBtn .choiceIcon img { width:56px; height:56px; flex-basis:56px; }
+  #createView .templateImportForm { display:flex; flex-wrap:wrap; gap:10px; }
+  #createView .templateImportForm input { flex:1 1 180px; }
+  #aiView .aiCreationPanel { padding:16px; }
+  #aiView .aiPageRemyHero { width:56px; height:58px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  :is(#dashboardView,#createView,#aiView,#editorView,#publishView,#resultsView) * { scroll-behavior:auto; transition:none; animation:none; }
+}
+/* Match the installed dashboard's more specific presentation rules. */
+#dashboardView.gcWorkspace .pageHead {background:#fff;border-color:#dce4ef;box-shadow:none;padding:20px;}
+#dashboardView.gcWorkspace .dashboardToolbar.card {background:#fff;border-color:#dce4ef;border-radius:14px;gap:14px;padding:16px;}
+#dashboardView.gcWorkspace #newQuizBtn {width:auto;min-width:150px;min-height:48px;box-shadow:none;}
+#dashboardView.gcWorkspace .dashboardMetric {border:1px solid #dce4ef;background:#f7f9fc;box-shadow:none;}
+@media(max-width:760px){
+ #dashboardView.gcWorkspace .dashboardToolbar.card {grid-template-columns:minmax(0,1fr) minmax(0,1fr);}
+ #dashboardView.gcWorkspace .dashboardToolbar.card .searchField {grid-column:1/-1;}
+}
+/* Decorative dashboard copy yields space to the title, action and existing filters. */
+#dashboardView .pageHead .eyebrow,
+#dashboardView .pageHead > div:first-child > p {display:none;}
+#dashboardView .pageHead {padding:16px;}
+#dashboardView .pageHead h1 {margin-block:0 12px;}
+#dashboardView .dashboardOverview {margin-top:0;}
+
+/* GC-DESIGN-05 stage02. The navigation uses existing controls only. */
+body.kbDesk {background:#f5f7fb;color:#18253e;}
+#kbDeskRail {box-sizing:border-box;background:#fff;border-right:1px solid #dce4ef;padding:24px 18px;}
+#kbDeskRail[hidden]{display:none!important;}
+#kbDeskRail nav {display:flex;flex-direction:column;gap:8px;}
+#kbDeskRail button {min-height:44px;text-align:left;border:0;border-radius:9px;padding:12px 14px;background:transparent;color:#40536f;font:inherit;cursor:pointer;}
+#kbDeskRail button:hover {background:#f1f5fb;}
+#kbDeskRail button[aria-current=page] {background:#eaf0ff;color:#244f9d;font-weight:650;}
+#kbDeskRail button:focus-visible {outline:3px solid #285ac9;outline-offset:2px;}
+#kbDeskRail .brand {padding:0;background:transparent;color:#18253e;}
+#kbDeskRail .brandMark {width:40px;height:40px;background:transparent;border:0;box-shadow:none;}
+#kbDeskRail .brandMark img {width:40px;height:40px;object-fit:contain;}
+#kbDeskRail .kbDeskLogo {margin-bottom:40px;}
+body.kbDesk #createView {max-width:1120px;margin:0 auto;}
+body.kbDesk #createView #createAiBtn {position:relative;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px;min-height:260px;padding:34px;background:linear-gradient(110deg,#fff,#edf3ff);overflow:visible;}
+body.kbDesk #createView #createAiBtn .choiceText {grid-column:1;grid-row:2;align-self:start;max-width:35rem;}
+body.kbDesk #createView #createAiBtn .choiceText strong {font-size:clamp(23px,2.4vw,32px);line-height:1.2;letter-spacing:-.03em;}
+body.kbDesk #createView #createAiBtn .choiceText small {font-size:15px;line-height:1.6;margin-block:12px 20px;}
+body.kbDesk #createView #createAiBtn .choiceIcon {grid-column:2;grid-row:1/4;align-self:center;justify-self:center;width:180px;height:180px;background:transparent;}
+body.kbDesk #createView #createAiBtn .choiceIcon img {width:180px;height:180px;object-fit:contain;}
+body.kbDesk #createView #createAiBtn .gradecrewAiBadge {grid-column:1;grid-row:1;justify-self:start;align-self:end;color:#244f9d;background:transparent;padding:0;}
+body.kbDesk #createView #createAiBtn .choiceArrow {grid-column:1;grid-row:3;justify-self:start;display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:12px 20px;border-radius:9px;background:#285ac9;color:#fff;font-size:16px;}
+body.kbDesk #createView #createAiBtn .choiceArrow::before {content:'Mit Remy starten';}
+html[lang^=en] body.kbDesk #createView #createAiBtn .choiceArrow::before {content:'Start with Remy';}
+@media(min-width:1000px){
+ body.kbDesk {padding-left:246px;}
+ body.kbDesk #kbDeskRail {position:fixed;inset:0 auto 0 0;width:246px;z-index:20;overflow-y:auto;}
+ body.kbDesk > .topbar {min-height:76px;justify-content:flex-end;}
+ body.kbDesk > .shell {width:100%;max-width:1500px;padding:28px 36px;box-sizing:border-box;}
+}
+@media(max-width:999px){
+ #kbDeskRail {padding:10px 16px;border-right:0;border-bottom:1px solid #dce4ef;}
+ #kbDeskRail .kbDeskLogo {display:none;}
+ #kbDeskRail nav {flex-direction:row;flex-wrap:wrap;gap:6px;}
+ #kbDeskRail button {font-size:14px;padding:10px 12px;}
+ body.kbDesk #createView #createAiBtn {grid-template-columns:minmax(0,1fr) 108px;min-height:230px;padding:22px;gap:10px;}
+ body.kbDesk #createView #createAiBtn .choiceIcon,body.kbDesk #createView #createAiBtn .choiceIcon img {width:108px;height:130px;}
+}
+@media(max-width:420px){
+ body.kbDesk #createView #createAiBtn {grid-template-columns:minmax(0,1fr) 78px;padding:18px;}
+ body.kbDesk #createView #createAiBtn .choiceIcon,body.kbDesk #createView #createAiBtn .choiceIcon img {width:78px;height:110px;}
+ body.kbDesk #createView #createAiBtn .choiceText strong {font-size:23px;}
+ body.kbDesk #createView #createAiBtn .choiceText small {font-size:14px;}
+ body.kbDesk #createView #createAiBtn .choiceArrow {grid-column:1/-1;}
+}
+
+body.kbDesk #createView #createAiBtn .choiceArrow {position:static;transform:none;margin:0;}
+
+body.kbDesk #dashboardView .quizCard {min-width:0;}
+body.kbDesk #dashboardView .primaryQuizActions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0;}
+body.kbDesk #dashboardView .primaryQuizActions .button {min-width:0;width:100%;padding:10px 8px;white-space:normal;overflow-wrap:anywhere;}
+body.kbDesk #dashboardView .dashboardPublishControl {position:relative;}
+body.kbDesk #dashboardView .dashboardPublishToggle {inset:0;width:100%!important;height:100%;min-height:0;margin:0;}
+body.kbDesk #dashboardView .dashboardPublishControl:focus-within {outline:3px solid #285ac9;outline-offset:3px;}
+@media(max-width:420px){
+ body.kbDesk #createView .createPageHead .eyebrow {display:none;}
+ body.kbDesk #createView .createPageHead h1 {font-size:28px;line-height:1.2;}
+ body.kbDesk #createView .createPageHead {margin-bottom:20px;}
+}
+
+@media(max-width:600px){
+ body.kbDesk #dashboardView .dashboardToolbar {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+ body.kbDesk #dashboardView .dashboardToolbar .searchField {grid-column:1/-1;}
+ body.kbDesk #dashboardView .dashboardToolbar label {min-width:0;}
+ body.kbDesk #dashboardView .dashboardToolbar select {width:100%;min-width:0;font-size:14px;}
+}
+
+/* Narrow-form follow-up. Values and counters retain readable type sizes. */
+body.kbDesk #dashboardView .dashboardOverview {display:flex;flex-wrap:wrap;gap:8px;}
+body.kbDesk #dashboardView .dashboardMetric {display:inline-flex;flex:0 1 auto;flex-wrap:wrap;align-items:center;gap:6px;max-width:100%;padding:10px 12px;min-width:0;white-space:normal;overflow-wrap:anywhere;}
+body.kbDesk #dashboardView .dashboardMetric strong {position:static;transform:none;margin:0;flex:0 0 auto;min-width:2ch;}
+.kbFieldHint {display:block;max-width:100%;margin-top:7px;line-height:1.5;color:#55657c;overflow-wrap:anywhere;font-size:.875rem;}
+.kbSortValue {display:none;}
+#kbDeskRail .kbSettingsHost {margin-top:8px;}
+#kbDeskRail .kbSettingsHost button {width:100%;}
+body.kbDesk #createView .templateImportForm {display:flex;flex-wrap:wrap;gap:10px;}
+body.kbDesk #createView .templateImportForm .kbFieldHint {flex-basis:100%;order:2;}
+body.kbDesk #createView .templateImportForm input {width:100%;min-width:0;flex:1 1 200px;}
+@media(max-width:600px){
+ body.kbDesk #dashboardView .dashboardToolbar {grid-template-columns:minmax(0,1fr);}
+ body.kbDesk #dashboardView .dashboardToolbar label {grid-column:1;}
+ body.kbDesk #dashboardView .dashboardToolbar select {font-size:1rem;}
+ .kbSortValue {display:block;margin-top:6px;color:#55657c;line-height:1.5;overflow-wrap:anywhere;}
+ body.kbDesk #createView .templateImportForm input {flex-basis:100%;font-size:1rem;}
+}

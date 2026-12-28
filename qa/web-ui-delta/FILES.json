@@ -1,0 +1,16 @@
+{
+  "files": {
+    "before/generated/public-entry-shell.js": "6b21e1a3f047e5985c67a85e69a55d5533d0cfa98a06d3b29b12c0eb17ea060a",
+    "before/homepage/app.js": "8dc4b6e63eeb708d984b84e703d303ed542f4fe6f1a564cb5e639752109b5dc9",
+    "before/index.html": "9f3c13bc47844e83b319247eb673ed27cd422e527793bb425473bff9af6a14c9",
+    "before/shared/public-entry-shell.css": "2b2104b78d8b158287f2b1876baed2d181b3155cff9cadc4e65dc6b9a5949530",
+    "before/workspace.html": "8ff0e9b1f2f8780e8de54eec30b0dca77e31168066f7a28ceca5fd6c009acd70",
+    "raw/generated/public-entry-shell.js": "1aa00055ab0894dfc32265a7e527c3e08445581bfba712a3e095c05ae0957191",
+    "raw/homepage/app.js": "96478fd81e0be95c49a460328ca13b0750d495d06530f45cf87da68db6980fb6",
+    "raw/index.html": "cd74fd457836be477cb8970f152141032b0f7192be23d855d5258a5eb3d92b15",
+    "raw/klarblau-workspace.css": "cdd510b3bc910fa60ac173e11d8461f955772f59d4079be7ff64d93b1b39d4d4",
+    "raw/klarblau-workspace.mjs": "ef56c2f1fbb0df71f5915621a3fa28c8324b72b9f5ec5832816474d5c86dd4f5",
+    "raw/shared/public-entry-shell.css": "cf492ee099df4bc12a5c605a2d9d9d5eb7f171ddb57a9ddd1d3ad13aa84155d8",
+    "raw/workspace.html": "0c9a2396baac3cfa04f81f1b83a7432448e69db5f509fde933e079c9da88c02e"
+  }
+}
