@@ -98,3 +98,50 @@ class OfficeTests(unittest.TestCase):
   self.app.store.index_messages('not-shared','t','Nicht gebunden',[('1','VerborgenerAusdruck')])
   self.assertFalse(self.o.search({'query':'VerborgenerAusdruck'})['sources'])
   with self.assertRaises(ValueError):self.o.search({'query':'x'*301})
+
+ def test_exact_issue_lookup_and_prioritize_matching_note_over_accidental_substring(self):
+  self.o.record(dict(id=uid(),kind='decision',domain='strategy',title='Testakte Eiche',text='Arbeitsregel',revision=0))
+  self.rows.append(pr(124,'GC-TEST-01','Bereiche untersuchen','Es wurden 480 Ergebnisse gefunden.'))
+  self.publish()
+  self.assertEqual([x['ref'] for x in self.o.search(dict(query='#480'))['cases']],['GC-LAUNCH-CONTROLS-01-PRIVACY'])
+  self.assertEqual(self.o.search(dict(query='Eiche'))['best']['title'],'Testakte Eiche')
+ def test_project_cases_keep_identity_when_original_source_already_identifies_pr(self):
+  prior=[r for r in self.o.view()['cases'] if 'Didacta' in r['title']][0]
+  self.rows.append(pr(459,'Didacta','Bewerbung'))
+  self.publish()
+  result=[r for r in self.o.view()['cases'] if 'Didacta' in r['title']]
+  self.assertEqual([r['id'] for r in result],[prior['id']])
+ def test_personal_due_date_and_decision_are_recorded_in_plan_and_history(self):
+  c=self.find('GC-I18N-02')
+  self.o.plan(dict(id=c['id'],revision=0,due='2026-12-29',state='focus',responsible='Martin'))
+  self.o.record(dict(id=uid(),caseId=c['id'],kind='decision',title='Sprache',text='Noch keine Freigabe',domain='web',revision=0))
+  day=self.o.submit(dict(id=uid(),kind='briefing',text='Tag'))
+  self.assertIn('Noch keine Freigabe',day['report'])
+  self.assertIn('Martin · 2026-12-29',day['report'])
+
+ def test_unchecked_todo_items_are_advisory_and_stable_across_line_moves(self):
+  def publish(prefix):
+   text=prefix+'## GC-APP-01 · Anmeldung\n- [ ] Martin prüft den Anmeldeweg.\n- [x] Fertige Sache\n- [ ] Test prüfen. Martin hat berichtet.\n'
+   self.app.store.set_source('github',dict(lastSuccess=now(),data=dict(prs=[],commit='b'*40,files={'TODO.md':text})))
+   self.o.refresh()
+  publish('');view=self.o.view()
+  self.assertEqual(len(view['backlog']),2)
+  item=next(x for x in view['backlog'] if x['personal'])
+  self.assertEqual(item['state'],'review')
+  self.assertNotIn(item['id'],[r['id'] for r in view['cases']])
+  publish('# Notizen\n')
+  same=next(x for x in self.o.view()['backlog'] if x['personal'])
+  self.assertEqual(same['id'],item['id'])
+  self.assertTrue(self.o.detail(item['id'])['case']['links']['notes'][0]['url'].endswith('TODO.md#L3'))
+  self.o.plan(dict(id=item['id'],revision=0,state='focus'))
+  view=self.o.view()
+  self.assertEqual(len(view['backlog']),1)
+  self.assertEqual(next(x for x in view['cases'] if x['id']==item['id'])['state'],'focus')
+  self.assertFalse(self.app.intake.items())
+ def test_previous_seven_public_notes_are_dated_evidence_without_duplication(self):
+  rows=self.o.view()['cases']
+  found=[]
+  for x in rows:
+   found.extend(r['key'] for r in self.o.detail(x['id'])['case']['links']['notes'] if r.get('key'))
+  self.assertEqual(len(set(found)),7)
+  self.assertEqual(len(found),7)

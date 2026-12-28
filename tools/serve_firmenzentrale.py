@@ -65,7 +65,7 @@ class Handler(SimpleHTTPRequestHandler):
    if path.startswith('/api/office/'):
     office=service.office
     actions={'record':office.record,'seen':office.seen,'plan':office.plan,'order':office.submit,
-             'cancel':office.cancel,'reconcile':office.reconcile,'search':office.search}
+             'acknowledge':office.acknowledge,'cancel':office.cancel,'reconcile':office.reconcile,'search':office.search}
     action=path[len('/api/office/'):]
     if action=='refresh':
      if not service.ready and not service.connecting.locked():

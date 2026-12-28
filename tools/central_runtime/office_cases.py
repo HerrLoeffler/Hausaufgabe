@@ -51,7 +51,7 @@ def pretty(title):
 
 def extract(rows):
     sentences = []
-    for row in rows[:3]:
+    for row in rows[:1]:
         for raw in re.split(r'(?<=[.!?])\s+|\n+',row.get('body') or ''):
             line = clean(raw).lstrip('- ·')
             if 12 <= len(line) and line not in sentences:
@@ -65,15 +65,15 @@ def extract(rows):
     if waiting and len(facts)>1:
         facts.reverse()
     if not facts and sentences:
-        facts = sentences[:2]
+        facts = [s for s in sentences if not re.match(r'^GC-|^(Stand|Auftrag und Versuche|Prüfstand)\s',s)][:2] or sentences[:1]
     summary = short(' '.join(facts),310)
     step = pick(r'^(?:vor (?:der |einer )?(?:integration|freigabe|aktivierung|übernahme)|als nächstes|nächster schritt|offen ist|zu prüfen|noch zu prüfen)')
     if waiting:
         step = 'Rückmeldung abwarten. Bei Eingang den Beleg ergänzen.'
     return summary,short(step,220),waiting
 
-def observed_projects(data, work, owners):
-    groups = defaultdict(lambda:dict(pulls=[],issues=[],work=[],registry=[]))
+def observed_projects(data, work, owners, notes=()):
+    groups = defaultdict(lambda:dict(pulls=[],issues=[],work=[],registry=[],notes=[]))
     by_number = {}
     checks = defaultdict(list)
     for run in data.get('runs',[]):
@@ -109,10 +109,15 @@ def observed_projects(data, work, owners):
              next=row.get('next_action'),url=url))
     for entry in work:
         source = entry.get('source') or {}
-        ref = by_number.get(source.get('pr')) or entry.get('externalTaskId') or ('WORK-'+entry['key'])
+        ref = by_number.get(source.get('pr')) or entry.get('externalTaskId') or ('PR-'+str(source['pr']) if source.get('pr') else 'WORK-'+entry['key'])
         groups[ref]['work'].append(entry)
+    bound = {w['id']:ref for ref,group in groups.items() for w in group['work']}
+    for note in notes:
+        ref = bound.get(note.get('caseId')) or key(note['key'].split('.')[0],'NOTE-'+note['key'])
+        groups[ref]['notes'].append(note)
     for ref,group in groups.items():
         yield build_case(ref,group,owners)
+    yield from open_checklist(data)
 
 def build_case(ref,group,owners):
     rows = sorted(group['pulls']+group['issues'],key=lambda x:(x.get('updatedAt','')[:10],int(x['number'])),reverse=True)
@@ -121,13 +126,16 @@ def build_case(ref,group,owners):
     item = works[0] if works else {}
     reg = group['registry'][0] if group['registry'] else {}
     desk = item.get('desk',{})
-    title = pretty(active.get('title') or item.get('title') or reg.get('title') or ref)
-    domain = item.get('domainId') or domain_for(ref+' '+title)
+    last = max(group['notes'],key=lambda x:x['at'],default={})
+    title = pretty(active.get('title') or item.get('title') or last.get('title') or reg.get('title') or ref)
+    domain = item.get('domainId') or last.get('domain') or domain_for(ref+' '+title)
     if domain not in LABELS:
         domain = 'operations'
     summary,step,waiting = extract(rows)
     at = max([stamp(row.get('updatedAt')) for row in rows] +
              [stamp(w.get('source',{}).get('at')) for w in works] + [reg.get('at','') if not rows else ''])
+    if last and last['at']>=at:
+        at,summary,step = last['at'],last['body'],last['next']
     if not summary:
         summary = item.get('gap') or item.get('scope') or reg.get('next') or 'Quellen auf aktuellen Stand prüfen.'
     if not step:
@@ -153,6 +161,7 @@ def build_case(ref,group,owners):
     proof = [[row['number'],row.get('head'),row.get('draft'),row.get('updatedAt'),row.get('body')] for row in rows]
     proof.extend([[r['id'],r['revision']] for r in works])
     proof.append(group['registry'])
+    proof.extend(group['notes'])
     return dict(id=identifier(ref),ref=ref,title=short(title,180),domain=domain,at=at,
                 summary=short(clean(summary),310),next=short(clean(step),220),state=base,
                 due=desk.get('due') or '',responsible=person,pinned=False,questions=questions,
@@ -160,3 +169,48 @@ def build_case(ref,group,owners):
                 issue=bool(group['issues']),fingerprint=digest(proof),unlisted=False,
                 issueCount=len(group['issues']),workIds=[x['id'] for x in works],
                 incident=(desk.get('incident') or {}).get('message'),links=group)
+
+def open_checklist(data):
+    """Treat the repo checklist as evidence, never as new personal instructions."""
+    files = data.get('files',{})
+    heading = 'Projektliste'
+    observed = json.loads(files.get('GRADECREW_STATE.json','{}')).get('observed_at','')
+    seen = set()
+    for n,line in enumerate(files.get('TODO.md','').splitlines(),1):
+        if line.startswith('#'):
+            heading = clean(line)[:180]
+        match = re.match(r'\s*[-*]\s+\[ \]\s+(.+)',line)
+        if not match:
+            continue
+        description = clean(match[1])[:4500]
+        if not description:
+            continue
+        fingerprint = digest([heading,description])
+        if fingerprint in seen:
+            continue
+        seen.add(fingerprint)
+        ref = 'TODO-'+fingerprint[:16]
+        title = pretty(re.split(r'(?<=\.)\s+|:\s+',description,maxsplit=1)[0])
+        personal = bool(re.search(r'\bMartin (?:prüft|testet|soll|entscheidet|bestätigt|kontrolliert|klärt|nimmt|bewertet|wählt)\b|(?:Abnahme|Prüfung) durch Martin\b',description,re.I))
+        note = dict(title=heading,body=description,at=stamp(observed),url=WEB+'/blob/'+str(data.get('commit','main'))+'/TODO.md#L'+str(n))
+        yield dict(id=identifier(ref),ref=ref,title=short(title,160),domain=domain_for(heading+' '+description[:200]),
+                   at=stamp(observed),summary=short(description,320),next=short(description,600),state='review',
+                   due='',responsible='Martin' if personal else '',pinned=False,questions=[],numbers=[],draft=False,
+                   issue=False,fingerprint=fingerprint,unlisted=False,issueCount=0,workIds=[],incident=None,
+                   personal=personal,sourceKind='todo',links=dict(pulls=[],issues=[],work=[],registry=[],notes=[note]))
+
+def prior_notes(root):
+    """Signed-off input file only. No copying of changes from development databases."""
+    from hashlib import sha256
+    from .desk_seed import STATUS_DIGEST
+    path = root/'docs/prototypes/firmenzentrale/snapshots/GradeCrew-Status-20261214.json'
+    if not path.is_file():
+        return []
+    raw = path.read_bytes()
+    if sha256(raw).hexdigest()!=STATUS_DIGEST:
+        return []
+    data = json.loads(raw)
+    if data.get('fictional') is not False:
+        return []
+    return [dict(key=r['key'],title=r['title'],caseId=r.get('caseId'),domain=r['domainId'],
+                 at=r['work']['at'],body=r['work']['summary'],next=r['next'],url='') for r in data['records']]

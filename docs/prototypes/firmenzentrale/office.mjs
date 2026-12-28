@@ -5,7 +5,7 @@ import * as view from './office-view.mjs'
 const $=s=>document.querySelector(s)
 const panel=$('#panel'),finder=$('#finder'),main=$('#inhalt')
 const stage={route:'heute',tab:'',filter:{q:'',domain:''}}
-let data,day,token,painted='',refreshSeq=0,detailSeq=0,findSeq=0
+let queuedCommand='',data,day,token,painted='',refreshSeq=0,detailSeq=0,findSeq=0
 let openId='',content=null,formMeta=null,historyIds=[],poll,toastTimer,findTimer,clockKey=''
 const storageKey='gradecrew.office.composer.v1'
 function readDraft(){
@@ -69,6 +69,7 @@ function nowKey(){return isoDay(new Date())}
 function render(force=false){
  if(!data)return
  day=daily(data)
+ window.webkit?.messageHandlers?.workCount?.postMessage(day.personal.length+day.results.length)
  $('#nav').innerHTML=view.nav(data,stage.route,day)
  $('#pins').innerHTML=view.pins(data)
  $('#account').innerHTML=`<span class="avatar">ML</span><span>Martin<small>Geschäftsführung</small></span>`
@@ -123,7 +124,7 @@ function modal(title,body,sub='',back=false,kind='form'){
  panel.className=kind
  if(!panel.open)panel.showModal()
  panel.querySelector('.modal-content').scrollTop=0
- const field=panel.querySelector('textarea#order-text, input[name="title"], textarea[name="answer"]')
+ const field=panel.querySelector('textarea#modal-text, input[name="title"], textarea[name="answer"]')
  if(kind==='form'&&field)field.focus()
  else panel.querySelector('[data-action="close"]')?.focus({preventScroll:true})
 }
@@ -162,7 +163,7 @@ function recordDialog(src={},editing=false){
  const fromOrder=content?.order
  const chat=content?.chat
  const notes=fromOrder?.report||fromOrder?.result||chat?.excerpts?.[0]?.text||''
- const row=editing?content.record:{kind:src.kind||'note',title:fromOrder?.title||chat?.title||'',text:notes.slice(0,16000),domain:src.domain||parent.domain||parent.domainId||'strategy',source:chat?.title||''}
+ const row=editing?content.record:{kind:src.kind||'note',title:fromOrder?.title||chat?.title||(src.kind==='task'&&content?.case?.title)||'',text:(src.kind==='task'&&content?.case?.next||notes).slice(0,16000),domain:src.domain||parent.domain||parent.domainId||'strategy',source:chat?.title||''}
  formMeta={type:'record',id:editing?row.id:id(),caseId:editing?row.caseId:content?.case?.id||parent.caseId,orderId:editing?row.orderId:fromOrder?.id,revision:row.revision||0,kind:row.kind}
  modal(editing?'Eintrag bearbeiten':view.noteTitle(row.kind),view.recordForm(row,editing?'':parent.title),'Firmengedächtnis',!!openId)
 }
@@ -253,6 +254,16 @@ async function command(action,src={},trigger){
  if(action==='find')return search()
  if(action==='detail')return showDetail(src.id)
  if(action==='order')return orderDialog(src)
+ if(action==='prepare'){
+  const c=content.case
+  return orderDialog({text:`Prüfe den aktuellen Stand zu „${c.title}“ anhand der verknüpften Quellen. Was ist belegt, was fehlt noch und welcher Schritt liegt bei mir? Berücksichtige „${c.next}“. Erstelle eine kurze Checkliste mit Zuständigkeiten und Prüfkriterien. Keine externen Aktionen.`})
+ }
+ if(action==='ack'){await act('acknowledge',{id:openId});return finish(openId)}
+ if(action==='more'){
+  stage.filter.limit=(stage.filter.limit||20)+30
+  $('#list-body').innerHTML=view.listBody(data,day,stage.route,stage.tab,stage.filter)
+  return
+ }
  if(action==='new-task')return recordDialog({...src,kind:'task'})
  if(action==='record')return recordDialog(src)
  if(action==='edit')return recordDialog(src,true)
@@ -261,7 +272,7 @@ async function command(action,src={},trigger){
   return modal('Plan bearbeiten',view.planForm(content.case),content.case.title,true)
  }
  if(action==='extras'){
-  const box=trigger.closest('form').querySelector('#extras')
+  const box=trigger.closest('form').querySelector('.extras')
   box.hidden=!box.hidden;trigger.setAttribute('aria-expanded',String(!box.hidden))
   if(!box.hidden)box.querySelector('input').focus()
   return
@@ -290,7 +301,7 @@ async function command(action,src={},trigger){
   return finish(r.id)
  }
  if(action==='mark-all'){
-  const rows=filtered(day.changed,stage.filter.q,stage.filter.domain)
+  const rows=filtered(day.changed,stage.filter.q,stage.filter.domain).slice(0,stage.filter.limit||20)
   await act('seen',{items:rows.map(x=>({id:x.id,fingerprint:x.fingerprint}))})
   return sync(true)
  }
@@ -364,10 +375,10 @@ document.addEventListener('keydown',ev=>{
  }
 })
 function nativeAction(action){
- if(!data)return
+ if(!data){queuedCommand=action;return}
  if(panel.open){if(formMeta)return;closePanel()}
  if(finder.open)finder.close()
- if(action==='today'){location.hash='/heute';return}
+ if(action==='today'){location.hash='/heute';window.scrollTo(0,0);return}
  command(action).catch(alertUser)
 }
 window.gradeCrewAction=nativeAction
@@ -383,5 +394,6 @@ async function init(){
   const logo=$('#logo');logo.src='/'+brand.root+'/'+brand.brand.icon;logo.hidden=false
  }).catch(()=>{})
  await sync();schedule()
+ if(queuedCommand)nativeAction(queuedCommand)
 }
 init()

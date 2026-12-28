@@ -34,3 +34,9 @@ test('Dates without time are treated as calendar dates on the Mac',()=>{
  assert.equal(when('2026-12-27',now),'Gestern')
  assert.equal(when(null,now),'Datum offen')
 })
+
+test('Scheduled review of a finished order and dormant questions are separate',()=>{
+ const d=daily({...data,orders:[{id:'m',state:'answered',due:'2026-12-27',unread:true,updatedAt:'2026-12-26'}]},now)
+ assert.ok(d.personal.some(x=>x.id==='m'))
+ assert.deepEqual(d.oldQuestions.map(x=>x.id),['p','x'])
+})

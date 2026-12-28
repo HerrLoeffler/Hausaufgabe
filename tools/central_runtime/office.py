@@ -9,7 +9,7 @@ import re
 import uuid
 from .store import now, encode, digest
 from .sources import INTERVAL
-from .office_cases import observed_projects, stamp, short, domain_for
+from .office_cases import observed_projects, stamp, short, domain_for, prior_notes
 from .intake_routing import LABELS
 from .github_feed import WEB
 
@@ -62,6 +62,7 @@ class Office:
         self.cache = None
         self.error = ''
         self.refs = []
+        self.prior = prior_notes(service.root)
         with s.lock,s.db:
             s.db.executescript('''
             CREATE TABLE IF NOT EXISTS office_topics(id TEXT PRIMARY KEY, value TEXT NOT NULL);
@@ -85,7 +86,7 @@ class Office:
             ops = self.service.operations
             prior = {row['id']:row for row in self.all_values('office_topics')}
             try:
-                fresh = list(observed_projects(data,ops.items(),ops.owners))
+                fresh = list(observed_projects(data,ops.items(),ops.owners,self.prior))
             except (TypeError,ValueError,KeyError,AttributeError):
                 self.error = 'Vorgänge konnten nicht vollständig zugeordnet werden. Letzter gesicherter Stand bleibt erhalten.'
                 return
@@ -217,7 +218,7 @@ class Office:
 
     def order_row(self,item):
         row = subset(item,('id','domainId','state','createdAt','updatedAt','specialistLabel','legacy',
-                          'progress','error','question','caseId','parentId','expected','due','kind','workerStatus'))
+                          'progress','error','question','caseId','parentId','expected','due','kind','workerStatus','reviewedAt','dismissed','recordId'))
         row.update(title=item.get('title') or short(item['text'].splitlines()[0],120),
                    fingerprint=digest([item['id'],item['updatedAt'],item['state']]),
                    resultPreview=short((item.get('report') or item.get('result') or '').strip(),260))
@@ -242,12 +243,16 @@ class Office:
                 return self.cache
             seen = dict(self.store.db.execute('SELECT id,fingerprint FROM office_seen'))
             cases = []
+            backlog = []
             plans = {p['id']:p for p in self.all_values('office_plans')}
             for row in self.all_values('office_topics'):
                 row.pop('links')
                 row.update(unread=seen.get(row['id'])!=row['fingerprint'],revision=0)
                 row.update(plans.get(row['id'],{}))
-                cases.append(row)
+                if row['state']=='review':
+                    backlog.append(row)
+                else:
+                    cases.append(row)
             orders = [self.order_row(item) for item in self.orders()]
             for item in orders:
                 item['unread'] = seen.get(item['id'])!=item['fingerprint']
@@ -282,6 +287,7 @@ class Office:
                               connected=connected,connectionError=service.error,refreshing=service.sources.busy,
                               connecting=service.connecting.locked(),desktopConnected=flags[-1],error=self.error,
                               sources=sources,cases=sorted(cases,key=lambda x:x['at'],reverse=True),
+                              backlog=sorted(backlog,key=lambda x:not x['personal']),
                               records=sorted(records,key=lambda x:x['at'],reverse=True),orders=orders,
                               chats=sorted(chats,key=lambda x:x['at'],reverse=True),runs=runs,
                               releases=releases,originalAt=(self.store.source('office_original') or {}).get('at'))
@@ -313,6 +319,8 @@ class Office:
                     evidence = subset(request,('id','threadId','turnId','status','model','attempts','createdAt','updatedAt'))
                     evidence['report'] = subset(request.get('report') or {},('sha256','savedAt'))
                     evidence['sources'] = subset(request.get('context',{}),('sourceCommit','capturedAt'))
+                    bound=request.get('context',{}).get('office') or {}
+                    evidence['memory']=[subset(entry,('title','at','revision','id')) for entry in bound.get('memory',[])]
                     evidence['queries'] = [x['data'] for x in self.store.events(binding) if x['kind']=='knowledge_query'][-8:]
                 return dict(order=job,evidence=evidence,history=self.store.events('intake/'+ident)[-20:])
             for name in ('codex','cloud'):
@@ -324,7 +332,10 @@ class Office:
     def search(self,data):
         query = text(data.get('query'),200,True)
         terms = query.casefold().split()
+        exact = re.fullmatch(r'#(\d+)',query)
         def matches(row):
+            if exact:
+                return int(exact[1]) in row.get('numbers',[]) or bool(re.search(r'(?<!\w)'+re.escape(query)+r'\b',' '.join(row.get(k,'') or '' for k in ('title','text','report','result','source'))))
             target = ' '.join(str(row.get(k,'') or '') for k in ('title','ref','summary','numbers','responsible',
                     'text','next','result','report','domain','source','caseId','kind','id','expected')).casefold().replace('#','')
             return all(term.lstrip('#') in target for term in terms)
@@ -336,8 +347,20 @@ class Office:
             records = [r for r in self.all_values('office_records') if matches(r)]
             orders = [self.order_row(r) for r in self.orders() if matches(r)]
             names = [c for c in current['chats'] if matches(c)]
-            cases = [c for c in current['cases'] if matches(c)]
+            cases = [c for c in current['cases']+current['backlog'] if matches(c)]
+        def rank(row):
+            title = row.get('title','').casefold()
+            needle = query.casefold()
+            return (int(bool(exact and int(exact[1]) in row.get('numbers',[]))),int(needle==title or needle==row.get('ref','').casefold()),
+                    int(bool(re.search(r'\b'+re.escape(needle)+r'\b',title))),int(needle in title),
+                    int(row.get('state') not in ('archive','done')),row.get('at',''))
+        for rows in (records,orders,cases,names):
+            rows.sort(key=rank,reverse=True)
+        choices = records[:1]+cases[:1]+orders[:1]+names[:1]
+        best = max(choices,key=rank) if choices else None
         hits = self.store.search_knowledge(query,refs,12)
+        if exact:
+            hits = [h for h in hits if re.search(re.escape(query)+r'\b',h['title']+' '+h['excerpt'])]
         for hit in hits:
             if hit['threadId']=='github':
                 match = re.match(r'^(PR|Issue)(\d+)$',hit['itemId'])
@@ -345,7 +368,7 @@ class Office:
                     hit['url'] = WEB+('/pull/' if match[1]=='PR' else '/issues/')+match[2]
                 elif re.fullmatch('github:[a-f0-9]{40}',hit['revision']):
                     hit['url'] = WEB+'/blob/'+hit['revision'][7:]+'/'+hit['title']
-        return dict(records=records[:24],orders=orders[:24],cases=cases[:24],chats=names[:12],sources=hits)
+        return dict(best=best,records=records[:24],orders=orders[:24],cases=cases[:24],chats=names[:12],sources=hits)
 
     def submit(self,data):
         """One client key and one specialist request, even after a lost HTTP response."""
@@ -421,6 +444,7 @@ class Office:
                 result['evidence'] = [dict(subset(row,('number','title','head','updatedAt','url','draft')),
                     body=row.get('body','')[:1400]) for row in (case['links']['pulls']+case['links']['issues'])[:4]]
                 result['registry'] = case['links']['registry'][:2]
+                result['notes'] = case['links']['notes'][:3]
             if job.get('parentId'):
                 parent = self.order(job['parentId'])
                 result['previous'] = dict(text=parent['text'][:1500],answer=(parent.get('report') or parent.get('result',''))[:4500])
@@ -435,6 +459,16 @@ class Office:
                     allowed.append(dict(subset(entry,('kind','title','revision','at','id')),text=entry['text'][:1500]))
             result['memory'] = sorted(allowed,key=lambda x:(x['id']==job.get('recordId'),x['at']),reverse=True)[:8]
             return result
+
+    def acknowledge(self,data):
+        ident=require_id(data.get('id'))
+        with self.store.lock:
+            job=self.service.intake.get(ident)
+            if job['state'] in ('unknown','needs_attention'):
+                return self.service.intake.update(job,dismissed=True)
+            if not job.get('due') or job['due']>date.today().isoformat():
+                raise ValueError('Keine Wiedervorlage fällig.')
+            return self.service.intake.update(job,reviewedAt=now())
 
     def cancel(self,data):
         ident = require_id(data.get('id'))

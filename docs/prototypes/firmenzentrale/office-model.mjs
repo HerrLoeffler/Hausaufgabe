@@ -1,6 +1,6 @@
 export const esc = value => String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch])
 export const keys = {task:'Aufgabe',note:'Notiz',decision:'Entscheidung',goal:'Ziel',contact:'Kontakt',cost:'Kostenbeleg'}
-export const states = {focus:'Für mich',open:'Offen',waiting:'Wartet',done:'Erledigt',archive:'Archiv'}
+export const states = {review:'Prüfen',focus:'Für mich',open:'Offen',waiting:'Wartet',done:'Erledigt',archive:'Archiv'}
 export const receipts = {waiting_user:'Rückfrage',answered:'Fertig',saved:'Gespeichert',waiting_connection:'Wartet auf Codex',routing:'In Zuordnung',running:'In Arbeit',needs_attention:'Prüfen',unknown:'Start unklar',cancelled:'Gestoppt',queued:'In der Warteschlange',starting:'Wird gestartet'}
 export const orderText = row => receipts[row.state==='running' && row.workerStatus ? row.workerStatus : row.state] || 'Stand offen'
 export const areaNames={web:'Web & Tests',classroom:'Schulen & Klassen',native:'Apps & Secure',games:'Lernspiele',learning:'Pädagogik',design:'Design',customers:'Kunden',strategy:'Firma & Finanzen',governance:'Recht & Datenschutz',operations:'Technik & Betrieb',central:'Firmenzentrale'}
@@ -23,23 +23,25 @@ export const active=x=>!['done','archive'].includes(x.state)
 export const started=x=>['saved','waiting_connection','routing','running'].includes(x.state)
 export const pending=x=>['waiting_user','unknown','needs_attention'].includes(x.state)
 export function daily(data,now=new Date()){
- const today=isoDay(now),personal=[],waiting=[],changed=[]
+ const today=isoDay(now),personal=[],waiting=[],changed=[],oldQuestions=[]
  for(const x of data.orders)if(pending(x)&&(!x.dismissed)){
   personal.push({...x,rank:x.state==='waiting_user'?0:1,reason:x.question?.text||x.error||'Auftrag prüfen',type:'order'})
  }
+ for(const x of data.orders)if(x.due&&x.due<=today&&!pending(x)&&x.state!=='cancelled'&&(!x.reviewedAt||x.reviewedAt.slice(0,10)<x.due))personal.push({...x,rank:2,reason:'Wiedervorlage zum Auftrag',type:'order'})
  for(const x of [...data.cases,...data.records]){
+  if((x.questions||[]).some(q=>!recent(q.at,14,now)))oldQuestions.push(x)
   if(!active(x))continue
   const q=(x.questions||[]).find(q=>recent(q.at,14,now))
   const due=x.due&&x.due<=today
   if(x.state==='waiting')waiting.push(x)
-  if(x.unread&&recent(x.at,14,now)&&!x.unlisted)changed.push(x)
+  if(x.unread&&recent(x.at,14,now)&&!x.unlisted&&x.sourceKind!=='todo')changed.push(x)
   if(x.incident||q||due||x.state==='focus'){
    personal.push({...x,type:x.kind?'record':'case',rank:x.incident?0:q?1:due?2:3,
     reason:x.incident||q?.text||x.next||x.text||x.summary||'Aufgabe ansehen'})
   }
  }
  personal.sort((a,b)=>a.rank-b.rank||(a.due||'9999').localeCompare(b.due||'9999'))
- return {personal,waiting,changed,remaining:data.orders.filter(started),
+ return {personal,waiting,changed,oldQuestions,remaining:data.orders.filter(started),
   results:data.orders.filter(x=>x.state==='answered'&&x.unread&&recent(x.updatedAt,14,now))}
 }
 export function filtered(rows,q='',domain=''){
@@ -47,6 +49,7 @@ export function filtered(rows,q='',domain=''){
  return rows.filter(x=>{
   if(domain&&domain!==(x.domain||x.domainId))return false
   if(!terms.length)return true
+  if(/^#\d+$/.test(q.trim()))return x.numbers?.includes(Number(q.trim().slice(1)))||false
   const raw=[x.title,x.ref,x.text,x.next,x.summary,x.responsible,x.resultPreview,x.numbers?.join(' '),areaNames[x.domain||x.domainId],keys[x.kind]].filter(Boolean).join(' ').toLocaleLowerCase('de')
   return terms.every(t=>raw.includes(t))
  })

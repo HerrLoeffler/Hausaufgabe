@@ -1,7 +1,7 @@
 import AppKit
 import WebKit
 
-final class CentralApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate {
+final class CentralApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavigationDelegate, WKUIDelegate, WKDownloadDelegate, WKScriptMessageHandler {
     var window: NSWindow!
     var web: WKWebView!
     var status: NSTextField!
@@ -10,15 +10,18 @@ final class CentralApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNav
     var origin: URL?
     var starting = false
     var downloads: [WKDownload] = []
+    var statusItem: NSStatusItem?
+    var pendingAction: String?
+    var trayTitle: NSMenuItem?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.regular)
-        NSApp.appearance = NSAppearance(named: .darkAqua)
+        NSApp.appearance = NSAppearance(named: .aqua)
         makeMenus()
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1280, height: 820), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
         window.title = "GradeCrew Zentrale"
-        window.minSize = NSSize(width: 900, height: 620)
-        window.backgroundColor = NSColor(srgbRed: 0.035, green: 0.06, blue: 0.11, alpha: 1)
+        window.minSize = NSSize(width: 760, height: 560)
+        window.backgroundColor = .white
         window.isReleasedWhenClosed = false
         window.delegate = self
         window.center()
@@ -26,6 +29,7 @@ final class CentralApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNav
         let root = NSView(); window.contentView = root
         let config = WKWebViewConfiguration()
         config.websiteDataStore = .default()
+        config.userContentController.add(self, name: "workCount")
         web = WKWebView(frame: .zero, configuration: config)
         web.navigationDelegate = self; web.uiDelegate = self
         web.underPageBackgroundColor = window.backgroundColor
@@ -53,13 +57,36 @@ final class CentralApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNav
         app.addItem(.separator())
         app.addItem(withTitle: "GradeCrew Zentrale ausblenden", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         app.addItem(withTitle: "GradeCrew Zentrale beenden", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let work = group("Zentrale")
+        work.addItem(withTitle: "Heute", action: #selector(today), keyEquivalent: "1")
+        work.addItem(withTitle: "Auftrag erteilen …", action: #selector(compose), keyEquivalent: "n")
+        work.addItem(withTitle: "Firmengedächtnis durchsuchen …", action: #selector(search), keyEquivalent: "k")
+        work.addItem(withTitle: "Quellen aktualisieren", action: #selector(refreshSources), keyEquivalent: "")
         let edit = group("Bearbeiten")
         for (title, selector, key) in [("Widerrufen", "undo:", "z"), ("Ausschneiden", "cut:", "x"), ("Kopieren", "copy:", "c"), ("Einsetzen", "paste:", "v"), ("Alles auswählen", "selectAll:", "a")] {
             edit.addItem(withTitle: title, action: Selector(selector), keyEquivalent: key)
         }
         let view = group("Ansicht")
         view.addItem(withTitle: "Neu laden", action: #selector(reload), keyEquivalent: "r")
-        view.addItem(withTitle: "Im Browser öffnen", action: #selector(openBrowser), keyEquivalent: "")
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        if let button = statusItem?.button {
+            button.image = NSImage(systemSymbolName: "tray.full", accessibilityDescription: "GradeCrew Zentrale")
+            button.toolTip = "GradeCrew Zentrale"
+            button.imagePosition = .imageLeading
+        }
+        let menu = NSMenu()
+        trayTitle = menu.addItem(withTitle: "GradeCrew Zentrale", action: #selector(showWindow), keyEquivalent: "")
+        menu.addItem(.separator())
+        menu.addItem(withTitle: "Heute öffnen", action: #selector(today), keyEquivalent: "")
+        menu.addItem(withTitle: "Auftrag erteilen …", action: #selector(compose), keyEquivalent: "")
+        menu.addItem(withTitle: "Firmengedächtnis durchsuchen …", action: #selector(search), keyEquivalent: "")
+        menu.addItem(withTitle: "Quellen aktualisieren", action: #selector(refreshSources), keyEquivalent: "")
+        menu.addItem(.separator())
+        menu.addItem(withTitle: "Zentrale beenden", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "")
+        for item in menu.items where !item.isSeparatorItem && item.action != #selector(NSApplication.terminate(_:)) {
+            item.target = self
+        }
+        statusItem?.menu = menu
         let windows = group("Fenster")
         windows.addItem(withTitle: "Zentrale öffnen", action: #selector(showWindow), keyEquivalent: "0")
         windows.addItem(withTitle: "Minimieren", action: #selector(NSWindow.miniaturize(_:)), keyEquivalent: "m")
@@ -70,7 +97,7 @@ final class CentralApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNav
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { false }
     @objc func about() {
         let alert = NSAlert(); alert.messageText = "GradeCrew Zentrale"
-        alert.informativeText = "Deine Firmenzentrale auf diesem Mac.\n\nDu schreibst dein Anliegen in der Zentrale. Eigene Fachverläufe bearbeiten Analysen, Konzepte und Berichte; Rückfragen und Ergebnisse kommen hier zurück. Produktänderungen und Livefreigaben sind nicht enthalten.\n\nAufträge bleiben im lokalen Datenbestand. Der Dienst arbeitet nach dem Schließen des Fensters weiter und verwendet deine bestehende Codex-Anmeldung.\n\nLokale Version 0.3 · Live bleibt unverändert."
+        alert.informativeText = "Deine Firmenzentrale auf diesem Mac.\n\n⌘1 öffnet Heute. Mit ⌘N erteilst du einen Auftrag, mit ⌘K durchsuchst du das Firmengedächtnis. Die Zentrale übernimmt Planung, Analysen, Texte und Berichte. Rückfragen und Ergebnisse findest du im selben Vorgang.\n\nDer lokale Dienst hält den Bestand auch bei geschlossenem Fenster aktuell. Er startet keine neuen Aufträge aus eingelesenen Quellen. Der Versand an Dritte und Produktfreigaben sind nicht enthalten.\n\nVersion 1.0 · Lokaler Datenbestand"
         alert.runModal()
     }
     func message(_ text: String, retryable: Bool) {
@@ -106,9 +133,39 @@ final class CentralApp: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNav
         }
     }
     @objc func reload() { if origin == nil { start() } else { web.reload() } }
-    @objc func openBrowser() { if let url = web.url ?? origin { NSWorkspace.shared.open(url) } }
+    @objc func today() { openAction("today") }
+    @objc func compose() { openAction("order") }
+    @objc func search() { openAction("find") }
+    @objc func refreshSources() { openAction("refresh") }
+
+    func openAction(_ action: String) {
+        guard ["today", "order", "find", "refresh"].contains(action) else { return }
+        showWindow()
+        guard let base = origin, let current = web.url,
+              destination(current, origin: base, userLink: false) == .local, !web.isLoading else {
+            pendingAction = action
+            if !starting && !web.isLoading { start() }
+            return
+        }
+        web.evaluateJavaScript("window.gradeCrewAction && window.gradeCrewAction('\(action)')", completionHandler: nil)
+    }
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.name == "workCount", message.frameInfo.isMainFrame,
+              let base = origin, let current = message.frameInfo.request.url,
+              destination(current, origin: base, userLink: false) == .local,
+              let count = message.body as? Int, (0...99999).contains(count) else { return }
+        let label = count == 0 ? "" : String(count)
+        NSApp.dockTile.badgeLabel = label
+        statusItem?.button?.title = label.isEmpty ? "" : " \(label)"
+        trayTitle?.title = count == 0 ? "GradeCrew Zentrale" : "GradeCrew · \(count) für dich"
+    }
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         stack.isHidden = true; web.isHidden = false; window.makeFirstResponder(web)
+        if let action = pendingAction {
+            pendingAction = nil
+            DispatchQueue.main.async { self.openAction(action) }
+        }
     }
     func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
         if (error as NSError).code != NSURLErrorCancelled { message("Die Zentrale ist gerade nicht erreichbar. Erneut versuchen verbindet sie wieder mit ihrem Datenbestand.", retryable: true) }

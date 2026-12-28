@@ -34,7 +34,7 @@ export function topbar(data,route){
  const warning=Boolean(data.error||g.error||c.error||!data.connected||g.runError||g.issueError||c.errors||
       (!data.refreshing&&(!g.lastSuccess||!c.lastSuccess||[g,c].some(x=>Date.now()-Date.parse(x.lastSuccess)>data.interval*2000))))
  const status=data.refreshing?'Aktualisiere …':warning?'Quellen prüfen':'Abgeglichen um '+clock([g.lastSuccess,c.lastSuccess].filter(Boolean).sort()[0])
- return `<div class="bar-brand">${tool('menu','Menü','menu')}<span>${e(labels[route])}</span></div>
+ return `<div class="bar-brand">${tool('menu','Menü','menu')}<span>${route==='heute'?'Guten Tag, Martin':e(labels[route])}</span></div>
  <div class="bar-search">${button('find','Suchen','search','plain')}</div>
  <div class="bar-right"><a href="#/quellen" class="sync ${warning?'warn':''}"><span class="light"></span>${e(status)}</a>
  ${tool('refresh','Jetzt aktualisieren','refresh',data.refreshing?' disabled':'')}
@@ -42,7 +42,7 @@ export function topbar(data,route){
 }
 const sourceNumber=x=>x.numbers?.length?x.numbers.slice(0,3).map(n=>'#'+n).join(', ')+(x.numbers.length>3?' +'+(x.numbers.length-3):''):''
 export function item(x,mode='list'){
- const order=x.updatedAt&&x.createdAt&&(x.domainId!==undefined||x.state==='saved'||x.resultPreview!==undefined)
+ const order=x.resultPreview!==undefined||x.type==='order'
  const note=!order&&keys[x.kind]
  const domain=x.domain||x.domainId
  const display=x.type==='order'?'talk':note?kindIcon(x):order?'auftraege':domain||'vorgaenge'
@@ -60,16 +60,16 @@ export function item(x,mode='list'){
 export function composer(data,context={},quick=false,draft={}){
  const area=draft.domain??context.domain??''
  const linked=context.title?`<div class="bound">${i('vorgaenge',15)}${e(context.title)}</div>`:''
- return `<form id="order-form" class="composer ${quick?'quick':'large'}" data-form="order" autocomplete="off">
+ return `<form id="${quick?'order-form':'modal-order'}" class="composer ${quick?'quick':'large'}" data-form="order" autocomplete="off">
  ${linked}
- <label for="order-text" class="${quick?'sr':''}">Dein Auftrag</label>
- <textarea rows="${quick?2:5}" required id="order-text" name="text" maxlength="8000" placeholder="${quick?'Was soll ich für dich erledigen?':'Was brauchst du?'}">${e(draft.text||'')}</textarea>
+ <label for="${quick?'order-text':'modal-text'}" class="${quick?'sr':''}">Dein Auftrag</label>
+ <textarea rows="${quick?2:5}" required id="${quick?'order-text':'modal-text'}" name="text" maxlength="8000" placeholder="${quick?'Was soll ich für dich erledigen?':'Was brauchst du?'}">${e(draft.text||'')}</textarea>
  <div class="order-tools">
  <label class="picker">${i('bereiche',16)}<select name="domain" aria-label="Zuständiger Bereich">${options({'':'Automatisch zuordnen',...areaNames},area)}</select></label>
- ${button('extras','Details','plus','plain',' aria-expanded="'+Boolean(draft.expected||draft.due)+'" aria-controls="extras"')}
+ ${button('extras','Details','plus','plain',' aria-expanded="'+Boolean(draft.expected||draft.due)+'" aria-controls="'+(quick?'extras':'modal-extras')+'"')}
  <button type="submit" class="btn primary submit">${data.connected?'Auftrag erteilen':'Auftrag vormerken'}${i('arrow',17)}</button>
  </div>
- <div id="extras" class="pair" ${draft.expected||draft.due?'':'hidden'}>
+ <div id="${quick?'extras':'modal-extras'}" class="pair extras" ${draft.expected||draft.due?'':'hidden'}>
  <label>Gewünschtes Ergebnis<input name="expected" maxlength="800" value="${e(draft.expected||'')}" placeholder="z. B. drei Optionen mit Empfehlung"></label>
  <label>Wiedervorlage<input name="due" type="date" value="${e(draft.due||'')}"></label></div>
  <div class="compose-info">${data.connected?'Über Codex · Analysen, Texte und Berichte. Kein Versand an Dritte.':'Gespeicherte Aufträge starten, sobald Codex wieder verbunden ist.'}</div>
@@ -82,18 +82,20 @@ export function chatRow(x){
 function todayPage(data,d,draft){
  const date=new Intl.DateTimeFormat('de-DE',{weekday:'long',day:'numeric',month:'long'}).format(new Date())
  const needs=d.personal.length
- const summary=needs===0?'Keine aktuellen Aufgaben für dich.':needs===1?'Eine Sache braucht deine Aufmerksamkeit.':needs+' Dinge brauchen deine Aufmerksamkeit.'
+ const tips=(data.backlog||[]).filter(x=>x.personal).length
+ const summary=needs?needs===1?'Eine Sache braucht deine Aufmerksamkeit.':needs+' Dinge brauchen deine Aufmerksamkeit.':''
  const highlights=d.changed.length?d.changed.slice(0,5):data.cases.filter(x=>active(x)&&!x.unlisted).slice(0,4)
  const actions=d.personal.length?rows(d.personal.slice(0,4),'personal'):`<div class="clear"><span>${i('check',16)}</span><div><strong>Alles im Blick</strong><p>Keine fälligen Aufgaben oder Rückfragen.</p></div></div>`
  const recentOrders=[...d.remaining,...d.results,...data.orders.filter(x=>x.state==='answered'&&!d.results.includes(x)&&recent(x.at))].slice(0,3)
- const heading=`<div class="day-head"><div><div class="kicker">${e(date)}</div><h1>Heute</h1></div>
+ const heading=`<div class="day-head"><div><div class="kicker">${e(date)}</div><h1>Heute</h1>${summary?`<p class="hint">${e(summary)}</p>`:''}</div>
  ${button('briefing','Tagesbericht','report','outline')}</div>`
  return heading+`<div class="day-grid"><div class="column wide">
  ${composer(data,{},true,draft)}
  ${needs?card('Für dich · '+needs,actions,go('aufgaben','Alle Aufgaben')):''}
- ${card(d.changed.length?'Neu seit dem letzten Blick':'Zuletzt geändert',rows(highlights,'change','Sobald Quellen vorliegen, stehen die Änderungen hier.'),go('vorgaenge','Alle Vorgänge'),'changes')}
+ ${card(d.changed.length?'Neue Änderungen':'Zuletzt geändert',rows(highlights,'change','Sobald Quellen vorliegen, stehen die Änderungen hier.'),go('vorgaenge','Alle Vorgänge'),'changes')}
  </div><div class="column narrow">
  ${!needs?card('Für dich',actions+button('new-task','Aufgabe hinzufügen','plus','plain add'),go('aufgaben','Aufgaben'),'focus-box'):''}
+ ${tips?`<a href="#/aufgaben/hinweise" class="earlier">${i('time',19)}<span><strong>${tips} frühere Prüfaufträge</strong><small>Aus der Projektliste · Aktualität prüfen</small></span>${i('right',14)}</a>`:''}
  ${card('Aufträge',recentOrders.length?rows(recentOrders,'tiny'):`<p class="muted hint">Kein laufender Auftrag. Ältere Ergebnisse bleiben im Verlauf.</p>`,go('auftraege','Verlauf'),'side')}
  ${d.waiting.length?card('Warten auf Antwort',rows(d.waiting.slice(0,3),'tiny'),go('vorgaenge/waiting','Alle'),'side'):''}
  ${card('Aus den Projektchats',join(data.chats.filter(x=>!x.archived&&x.at&&recent(x.at)).slice(0,3).map(chatRow))||empty('Keine aktuelle Chatmeldung.'),go('gedaechtnis/chats','Alle'),'side')}
@@ -101,9 +103,9 @@ function todayPage(data,d,draft){
 }
 
 function filters(route,groups,tab,filter,withArea=true){
- const choices=groups.map(([k,label,list])=>`<a href="#/${route}/${k}"${tab===k?' aria-current="page"':''}>${e(label)} <span>${list.length}</span></a>`)
+ const choices=groups.map(([k,label,list])=>`<a href="#/${route}/${k}"${tab===k?' aria-current="page"':''}>${e(label)} ${k==='wissen'?'':`<span>${list.length}</span>`}</a>`)
  return `<nav class="tabs" aria-label="Ansicht filtern">${join(choices)}</nav>
- <div class="tools"><label class="inline-search">${i('search',17)}<input type="search" aria-label="Liste filtern" id="list-query" value="${e(filter.q)}" placeholder="Liste filtern …"></label>
+ <div class="tools" ${tab==='wissen'?'hidden':''}><label class="inline-search">${i('search',17)}<input type="search" aria-label="Liste filtern" id="list-query" value="${e(filter.q)}" placeholder="Liste filtern …"></label>
  ${withArea?`<select aria-label="Bereich filtern" id="list-domain">${options({'':'Alle Bereiche',...areaNames},filter.domain)}</select>`:''}</div>`
 }
 const dated=rows=>[...rows].sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'))
@@ -112,28 +114,44 @@ export function collection(data,d,route){
  if(route==='aufgaben'){
   const own=[...rec.filter(x=>['task','goal'].includes(x.kind)),...cases.filter(x=>x.revision||x.pinned)]
   return [['jetzt','Heute',d.personal],['alle','Alle offenen',dated(own.filter(active))],
-    ['waiting','Warten',d.waiting],['done','Erledigt',own.filter(x=>x.state==='done'||x.state==='archive')]]
+    ['waiting','Warten',d.waiting],['hinweise','Zur Prüfung',(data.backlog||[]).filter(x=>x.personal)],['frueher','Frühere Rückfragen',d.oldQuestions],['done','Erledigt',own.filter(x=>x.state==='done'||x.state==='archive')]]
  }
  if(route==='auftraege')return [['alle','Alle',jobs],['aktiv','In Arbeit',d.remaining],['fragen','Rückfragen & Klärung',jobs.filter(pending)],['fertig','Fertig',jobs.filter(x=>x.state==='answered')]]
  if(route==='gedaechtnis'){
   const memory=rec.filter(x=>active(x)&&x.kind!=='task')
-  return [['alle','Einträge',memory],['decision','Entscheidungen',memory.filter(x=>x.kind==='decision')],['goal','Ziele',memory.filter(x=>x.kind==='goal')],
+  return [['wissen','Überblick',[...memory,...cases.filter(active)]],['alle','Einträge',memory],['decision','Entscheidungen',memory.filter(x=>x.kind==='decision')],['goal','Ziele',memory.filter(x=>x.kind==='goal')],
     ['berichte','Berichte',jobs.filter(x=>x.state==='answered')],['chats','Projektchats',data.chats],['archiv','Archiv',rec.filter(x=>!active(x)&&x.kind!=='task')]]
  }
- return [['alle','Offen',cases.filter(active)],['neu','Neu',d.changed],['waiting','Warten',cases.filter(x=>x.state==='waiting')],
-  ['alt','Älter als 14 Tage',cases.filter(x=>active(x)&&!recent(x.at))],['archiv','Erledigt & Archiv',cases.filter(x=>!active(x))]]
+ return [['aktuell','Aktuell',cases.filter(x=>active(x)&&(recent(x.at,30)||x.pinned||x.revision))],['alle','Alle offenen',cases.filter(active)],['neu','Neu',d.changed],['liste','Projektliste',data.backlog||[]],['waiting','Warten',cases.filter(x=>x.state==='waiting')],
+  ['alt','Ältere',cases.filter(x=>active(x)&&!recent(x.at,30))],['archiv','Erledigt & Archiv',cases.filter(x=>!active(x))]]
 }
 export function listBody(data,d,route,tab,filter){
  const groups=collection(data,d,route)
  const chosen=groups.find(g=>g[0]===tab)||groups[0]
  const list=filtered(chosen[2],filter.q,chosen[0]==='chats'?'':filter.domain)
  let html=''
+ if(chosen[0]==='wissen'&&!filter.q&&!filter.domain){
+  const personal=data.records.filter(r=>r.kind!=='task'&&active(r))
+  const known=data.cases.filter(x=>active(x)&&x.numbers?.length)
+  const count=data.sources.codex.count||0
+  return `<div class="column">
+   ${personal.length?card('Zuletzt festgehalten',rows(personal.slice(0,4),'tiny'),go('gedaechtnis/alle','Alle Einträge')):''}
+   ${card('Wissen aus den Vorgängen',rows(known.slice(0,5),'change','Noch kein Projektstand abgerufen.'),go('vorgaenge/alle','Alle Vorgänge'))}
+   ${card('Jüngste Projektchats',join(data.chats.slice(0,4).map(chatRow))||empty('Noch keine Projektchats abgerufen.'),go('gedaechtnis/chats',count+' Verläufe'))}
+   ${card('Gespeicherte Ergebnisse',rows(data.orders.filter(x=>x.state==='answered').slice(0,4),'tiny','Der erste Bericht erscheint hier.'),go('gedaechtnis/berichte','Alle Berichte'))}
+   </div>`
+ }
+ if(['hinweise','liste'].includes(chosen[0]))html='<p class="hint muted">Offene Punkte aus der gemeinsamen Projektliste. Die Belege können älter sein. „Für mich“ übernimmt einen Punkt für heute. „Erledigt“ gilt nur auf diesem Mac.</p>'
+ if(chosen[0]==='frueher')html='<p class="hint muted">Diese Fragen stammen aus früheren Arbeitsständen. Prüfe vor dem Antworten, ob sie noch relevant sind.</p>'
  if(route==='vorgaenge'&&chosen[0]==='neu'&&list.length)
   html=`<div class="stack-end">${button('mark-all','Alle angezeigten als gelesen markieren','check','plain')}</div>`
  if(!list.length)return empty(filter.q||filter.domain?'Kein Treffer für diese Auswahl.':'Hier ist gerade nichts offen.')
- if(chosen[0]==='chats')return `<div class="rows">${join(list.map(chatRow))}</div>`
- return html+rows(list,route==='aufgaben'?'personal':'list')
+ const count=filter.limit||20,visible=list.slice(0,count)
+ const more=list.length>count?viewMore(list.length-count):''
+ if(chosen[0]==='chats')return `<div class="rows">${join(visible.map(chatRow))}</div>`+more
+ return html+rows(visible,route==='aufgaben'?'personal':'list')+more
 }
+const viewMore=n=>`<div class="load-more">${button('more','Weitere anzeigen · '+n+' verbleibend','plus','outline')}</div>`
 function collectionPage(data,d,route,tab,filter){
  const groups=collection(data,d,route)
  const chosen=groups.find(g=>g[0]===tab)||groups[0]
@@ -207,7 +225,7 @@ export function recordForm(x={},linked=''){
  return `<form class="stack" id="record-form" data-form="record" autocomplete="off">
  ${linked?`<div class="bound">${i('vorgaenge',15)}${e(linked)}</div>`:''}
  <div class="pair">${fixed?'':select('kind','Art',options,kind)}${select('domain','Bereich',areaNames,x.domain||'strategy')}
- ${fixed?select('state','Stand',states,x.state||'focus'):''}</div>
+ ${fixed?select('state','Stand',Object.fromEntries(Object.entries(states).filter(([id])=>id!=='review')),x.state||'focus'):''}</div>
  ${input('title','Titel',x.title,'Kurz und eindeutig',180,true)}
  ${multiline('text',kind==='task'?'Nächster Schritt oder Notizen':'Inhalt',x.text,kind==='task'?3:6)}
  <div class="pair" id="cost-fields" ${kind==='cost'?'':'hidden'}>${input('amount','Betrag',x.amount,'0,00',16)}${select('currency','Währung',{EUR:'Euro',USD:'US-Dollar'},x.currency||'EUR')}</div>
@@ -217,7 +235,7 @@ export function recordForm(x={},linked=''){
  ${save('Speichern')}</form>`
 }
 export function planForm(x){
- return `<form class="stack" data-form="plan"><div class="pair">${select('state','Stand',states,x.state)}${select('domain','Bereich',areaNames,x.domain)}</div>
+ return `<form class="stack" data-form="plan"><div class="pair">${select('state','Stand',Object.fromEntries(Object.entries(states).filter(([id])=>id!=='review')),x.state==='review'?'focus':x.state)}${select('domain','Bereich',areaNames,x.domain)}</div>
  ${multiline('next','Nächster Schritt',x.next,4,false,2000)}
  <div class="pair">${input('responsible','Verantwortlich',x.responsible,'Name oder Bereich',120)}${dueInput(x)}</div>
  ${pinned(x)}<p class="hint muted">Deine Planung bleibt bei neuen Meldungen erhalten. Eine Änderung hier wirkt nur auf diese Akte.</p>${save('Plan speichern')}</form>`
@@ -255,23 +273,24 @@ function caseDetail(data,x,hist){
  return `<div class="stack">
  <div class="buttons">${stateTag(x)}${x.draft?tag('Entwurf'):''}${dueTag(x)}${x.pinned?tag('Angeheftet','blue'):''}</div>
  ${x.unlisted?'<p class="problem">Dieser Vorgang steht nicht mehr auf der offenen Liste. Der letzte Stand bleibt erhalten.</p>':''}
- <div><h3>Stand vom ${e(full(x.at))}</h3><p class="lead">${e(x.summary)}</p>${meta([sourceNumber(x),x.ref.startsWith('WORK-')?'':x.ref,x.responsible&&'Zuständig · '+x.responsible])}</div>
+ <div><h3>${x.sourceKind==='todo'?'Projektliste · Registerstand':'Stand vom'} ${e(full(x.at))}</h3><p class="lead">${e(x.summary)}</p>${meta([sourceNumber(x),x.ref.startsWith('WORK-')?'':x.ref,x.responsible&&'Zuständig · '+x.responsible])}</div>
  <div class="callout"><h3>${x.revision?'Dein nächster Schritt':'Möglicher nächster Schritt'}</h3><p>${e(x.next||'Noch kein Schritt eingetragen.')}</p>
  ${button('plan','Plan bearbeiten','design','plain')}</div>
  ${join(x.questions.map((q,n)=>`<form class="callout warm" data-form="case-answer" data-index="${n}">
  <h3>${recent(q.at)?'Rückfrage':'Ältere Rückfrage'} · ${e(full(q.at))}</h3>${multiline('answer',q.text,'',2,true,2000)}
  <button class="btn outline" type="submit">Antwort lokal festhalten</button></form>`))}
  <div class="buttons">${button('order','Auftrag erteilen','plus','primary')}${button('record','Entscheidung','decision','outline',attr('kind','decision'))}${button('record','Notiz','report','outline')}</div>
+ <div class="buttons">${button('prepare','Prüfauftrag vorbereiten','aufgaben','outline')}${button('new-task','Aufgabe daraus machen','plus','outline')}</div>
  ${quickStates(x)}
  ${jobs.length?card('Aufträge',rows(jobs,'tiny')):''}
  ${related.length?card('Aus dem Firmengedächtnis',rows(related,'tiny')):''}
- <div class="details-group"><h3>Quellen & Nachweise</h3>${join(sources.pulls.map(r=>evidence(r,'PR')))}${join(sources.issues.map(r=>evidence(r,'Aufgabe')))}${join(sources.registry.map(r=>evidence(r,'Register')))}${join(sources.work.map(workPart))}
+ <div class="details-group"><h3>Quellen & Nachweise</h3>${join(sources.pulls.map(r=>evidence(r,'PR')))}${join(sources.issues.map(r=>evidence(r,'Aufgabe')))}${join(sources.registry.map(r=>evidence(r,'Register')))}${join((sources.notes||[]).map(r=>evidence(r,r.key?'Arbeitsstand':'Projektliste')))}${join(sources.work.map(workPart))}
  ${historyList(hist)}</div>
  ${button('briefing','Vorgangsbericht erstellen','report','outline')}</div>`
 }
 function orderDetail(data,x,proof,hist){
  const q=x.question,done=x.state==='answered'
- const linked=data.cases.find(c=>c.id===x.caseId)
+ const linked=[...data.cases,...data.backlog].find(c=>c.id===x.caseId)
  const tasks=data.records.filter(r=>r.orderId===x.id)
  const related=data.orders.filter(r=>r.id===x.parentId||r.parentId===x.id)
  const content=x.report||x.result||''
@@ -281,6 +300,8 @@ function orderDetail(data,x,proof,hist){
  ${join((x.clarifications||[]).map(r=>`<div class="proof"><strong>${e(r.question)}</strong><p>${e(r.answer)}</p></div>`))}
  ${x.state==='waiting_user'&&q?`<form data-form="answer" class="callout warm">${multiline('answer',q.text,'',4,true,4000)}<button class="btn primary" type="submit">Antwort senden</button></form>`:''}
  ${x.error?`<p class="problem">${e(x.error)}</p>`:''}
+ ${x.due&&x.due<=today()&&!x.reviewedAt&&!pending(x)?button('ack','Wiedervorlage erledigt','check','outline'):''}
+ ${['unknown','needs_attention'].includes(x.state)&&!x.dismissed&&!x.legacy?button('ack','Aus Heute ausblenden','check','outline'):''}
  ${x.state==='unknown'?button('reconcile','Bestehenden Lauf prüfen','refresh','outline'):''}
  ${started(x)||x.state==='waiting_user'?`<div class="proof"><p>${e(x.progress||'Der Status wird hier aktualisiert.')}</p>${button('cancel-job','Auftrag stoppen','','danger')}</div>`:''}
  ${done?`<div class="buttons">${button('order','Folgeauftrag','plus','primary')}${button('download','Bericht sichern','download','outline')}${button('record','Merken','gedaechtnis','outline')}</div>
@@ -292,6 +313,7 @@ function orderDetail(data,x,proof,hist){
  <p>Auftrag · ${e(x.id)}</p>${proof?.turnId?`<p>Lauf · ${e(proof.turnId)}</p>`:''}
  ${meta([proof?.model,proof?.attempts?proof.attempts+' Startversuch(e)':'',proof?.sources?.sourceCommit?.slice(0,8)])}
  ${x.sha256||proof?.report?.sha256?`<p>SHA-256 · ${e(x.sha256||proof.report.sha256)}</p>`:''}
+ ${join((proof?.memory||[]).map(m=>`<p>Verwendet · ${e(m.title)} · Stand ${e(m.revision)}</p>`))}
  ${join((proof?.queries||[]).map(q=>`<p>Suche „${e(q.query)}“ · ${e(q.matches)} Treffer</p>`))}</div></details>${historyList(hist)}</div></div>`
 }
 export function detail(data,result){
@@ -301,7 +323,7 @@ export function detail(data,result){
  if(c)return [c.title,`<div class="stack">${meta([full(c.updatedAt?typeof c.updatedAt==='number'?new Date(c.updatedAt*1000).toISOString():c.updatedAt:c.checkedAt),c.messages+' Nachrichten'])}
   ${join((c.excerpts||[]).map(x=>`<article class="prose">${renderReport(x.text)}</article>`))||empty('Keine Schlussantwort gespeichert.')}
   ${link('codex://threads/'+c.id,'Originalchat öffnen')}${button('record','Als Notiz festhalten','report','outline')}</div>`,'Projektchat · letzte Auszüge']
- const related=[...data.cases,...data.orders].filter(x=>x.id===r.caseId||x.id===r.orderId)
+ const related=[...data.cases,...data.backlog,...data.orders].filter(x=>x.id===r.caseId||x.id===r.orderId)
  return [r.title,`<div class="stack"><div class="buttons">${stateTag(r)}${dueTag(r)}${meta([r.responsible,full(r.at)])}</div>
  ${r.amount?`<div class="amount">${e(r.amount)} ${e(r.currency)}</div>`:''}
  <article class="prose">${renderReport(r.text)}</article>${r.source?`<p class="muted">Quelle · ${e(r.source)}</p>`:''}
@@ -312,8 +334,10 @@ export function detail(data,result){
 }
 
 export function searchBody(res,historical){
- const {cases,orders,records,chats,sources}=res
+ const {sources,best}=res
  const parts=[]
+ const [cases,orders,records,chats]=[res.cases,res.orders,res.records,res.chats].map(values=>values.filter(x=>x.id!==best?.id))
+ if(best)parts.push(card('Bester Treffer',best.indexed!==undefined?chatRow(best):item(best,'tiny')))
  if(cases.length)parts.push(card('Vorgänge',rows(cases,'tiny')))
  if(records.length)parts.push(card('Einträge',rows(records,'tiny')))
  if(orders.length)parts.push(card('Aufträge',rows(orders,'tiny')))

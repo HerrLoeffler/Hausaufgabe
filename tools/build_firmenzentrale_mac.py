@@ -31,14 +31,14 @@ def build(output,python_prefix,data_dir,codex):
   if not license_file.is_file():raise ValueError('Python license missing')
   config={'dataDirectory':str(data_dir.resolve()),'codex':str(codex),'port':8796}
   (res/'application.json').write_text(json.dumps(config,indent=2)+'\n');os.chmod(res/'application.json',0o600)
-  plist={'CFBundleName':'GradeCrew Zentrale','CFBundleDisplayName':'GradeCrew Zentrale','CFBundleIdentifier':'de.gradecrew.central','CFBundleExecutable':'GradeCrewCentral','CFBundlePackageType':'APPL','CFBundleShortVersionString':'0.3.0','CFBundleVersion':'3','CFBundleIconFile':'AppIcon','LSMinimumSystemVersion':'13.0','NSHighResolutionCapable':True,'NSPrincipalClass':'NSApplication','NSAppTransportSecurity':{'NSAllowsLocalNetworking':True}}
+  plist={'CFBundleName':'GradeCrew Zentrale','CFBundleDisplayName':'GradeCrew Zentrale','CFBundleIdentifier':'de.gradecrew.central','CFBundleExecutable':'GradeCrewCentral','CFBundlePackageType':'APPL','CFBundleShortVersionString':'1.0.0','CFBundleVersion':'4','CFBundleIconFile':'AppIcon','LSMinimumSystemVersion':'13.0','NSHighResolutionCapable':True,'NSPrincipalClass':'NSApplication','NSAppTransportSecurity':{'NSAllowsLocalNetworking':True}}
   (contents/'Info.plist').write_bytes(plistlib.dumps(plist))
   cache=Path(tmp)/'module-cache';cache.mkdir()
   common=['xcrun','swiftc','-module-cache-path',str(cache),'-target','arm64-apple-macosx13.0']
   subprocess.run(common+['-O',str(ROOT/'tools/macos/NavigationPolicy.swift'),str(ROOT/'tools/macos/GradeCrewCentral.swift'),'-o',str(bin_dir/'GradeCrewCentral')],check=True)
   iconset=Path(tmp)/'AppIcon.iconset';iconset.mkdir()
   subprocess.run(common+[str(ROOT/'tools/macos/MakeIcon.swift'),'-o',str(Path(tmp)/'make-icon')],check=True)
-  subprocess.run([str(Path(tmp)/'make-icon'),str(ROOT/'assets/gradecrew/brand-icon-v1.svg'),str(iconset)],check=True)
+  subprocess.run([str(Path(tmp)/'make-icon'),str(ROOT/'assets/gradecrew'/json.loads((ROOT/'shared/gradecrew-design/assets.json').read_text())['brand']['icon']),str(iconset)],check=True)
   subprocess.run(['iconutil','-c','icns',str(iconset),'-o',str(res/'AppIcon.icns')],check=True)
   manifest={str(p.relative_to(workspace)):hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(workspace.rglob('*')) if p.is_file()}
   (res/'build-manifest.json').write_text(json.dumps({'files':manifest,'platform':'macOS arm64','distribution':'local ad-hoc build'},indent=2)+'\n')
