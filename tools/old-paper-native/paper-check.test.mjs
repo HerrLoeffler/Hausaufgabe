@@ -315,3 +315,18 @@ test('do not place an obvious solution file in the student sheet slot even when 
   for(const name of ['Lösungen.pdf','Test_Loesungsblatt.pdf','Musterlösung.jpg','Exam-answers.png'])
     await assert.rejects(inspectFiles({paper:file(name,'dummy')}),/Lösungsblatt/);
 });
+test('a blocked file reads as a local, recoverable error and can be aborted',async()=>{
+ const noAccess={name:'Schule.pdf',size:1024,arrayBuffer(){throw new DOMException('private input path','NotReadableError');}};
+ await assert.rejects(inspectFiles({paper:noAccess}),e=>/Probe.*öffnen|Probe.*lesen/.test(e.message)&&!e.message.includes('private input path'));
+ const ctl=new AbortController(),pending={...noAccess,arrayBuffer(){return new Promise(()=>{});}};
+ const didNotRead=inspectFiles({paper:pending,signal:ctl.signal});ctl.abort();
+ await assert.rejects(didNotRead,{name:'AbortError'});
+});
+test('a stalled paper read times out without rendering or starting a remote job',{timeout:1000},async t=>{
+ t.mock.timers.enable({apis:['setTimeout']});
+ const progress=[];
+ let rendered=false;
+ const stuck=inspectFiles({paper:{name:'Beispiel.pdf',size:24,arrayBuffer:()=>new Promise(()=>{})},progress:s=>progress.push(s),worksheets:()=>{rendered=true;}});
+ t.mock.timers.tick(15001);
+ await assert.rejects(stuck,/lokale Kopie/i);assert.ok(progress[0].includes('Probe'));assert.equal(rendered,false);
+});

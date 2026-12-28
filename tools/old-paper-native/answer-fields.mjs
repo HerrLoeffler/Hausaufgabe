@@ -31,6 +31,23 @@ export function answerPrompt(q) {
   return text.trimEnd().split(/\r?\n/).slice(0, -1).join('\n').trimEnd() || text;
 }
 
+// Keep the serialized labels as the keys for restoring a previously started
+// attempt. Only disambiguate generic, numbered fields on imported originals.
+export function paperDisplayLabels(q) {
+  const raw=answerFieldLabels(q);
+  if(!/^(?:Originalaufgabe \[GC1:|Aufgabenblatt, Seite \d+$)/u.test(q.image?.alt||q.imageAlt||''))return raw;
+  const lines=answerPrompt(q).split(/\r?\n/u).map(s=>s.trim());
+  if(raw.length===4&&raw.join('|')==='1. Antwort|2. Antwort|3. Rechenweg|4. Antwort' &&
+    lines.filter(s=>/^(Gegeben|Gesucht|Antwort):$/u.test(s)).join(' ')==='Gegeben: Gesucht: Antwort:')
+    return ['1. Gegeben','2. Gesucht',raw[2],raw[3]];
+  if(raw.length===3&&raw.join('|')==='1. Rechenweg|2. Rechenweg|3. Antwort'){
+    const ab=lines.filter(s=>/^[\p{L}-]+ [AB]$/u.test(s));
+    if(ab.length===2&&ab[0].endsWith(' A')&&ab[1]===ab[0].slice(0,-1)+'B')
+      return ['1. Rechenweg A','2. Rechenweg B',raw[2]];
+  }
+  return raw;
+}
+
 // Keep same-type revisions editable when a rewriting service omits layout.
 // A changed list of valid labels is itself a deliberate layout replacement.
 export function preserveAnswerFields(sourceQuestion, nextQuestion) {
@@ -163,14 +180,14 @@ export function mountAnswerFields(section, q) {
   const pairs = labels.length % 2 === 0 && labels.every((label, i) =>
     label === 'Zeile ' + (1 + Math.floor(i / 2)) + (i % 2 ? ' rechts' : ' links'));
   if (pairs) grid.style.gridTemplateColumns = 'repeat(2,minmax(0,1fr))';
-  const rows = [], inputs = [];
+  const rows = [], inputs = [], shown=paperDisplayLabels(q);
   for (const label of labels) {
     const row = doc.createElement('label');
     row.style.cssText = 'display:grid;gap:5px;min-width:0;align-content:start;overflow-wrap:anywhere;font-weight:600';
-    row.textContent = label;
+    row.textContent = shown[inputs.length];
     const input = doc.createElement('textarea');
     input.rows = pairs || /^(Linker Teil|Rechter Teil|Ganzer Balken)$/u.test(label) ? 1 :
-      /^Rechnung|^Rechenweg/u.test(label) ? 4 : 2;
+      /^(?:\d+\. )?(?:Rechnung|Rechenweg)/u.test(label) ? 4 : 2;
     input.style.cssText = 'display:block;width:100%;box-sizing:border-box;min-width:0;min-height:44px;resize:vertical;font:inherit;font-weight:400;margin:0';
     input.autocomplete = 'off';
     row.append(input);

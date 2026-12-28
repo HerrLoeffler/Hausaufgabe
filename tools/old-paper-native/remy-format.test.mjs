@@ -77,3 +77,24 @@ test('only imported source cards without active tasks, unrelated layers or audio
   {digitizationVersion:1},{scanMode:'view'},{type:'gapfill'},{_typeChanging:true},{points:0},{imageUrl:'http://example.invalid/x'}, {position:0}])
   assert.equal(remySourceReady({...q,...patch}),false,JSON.stringify(patch));
 });
+
+test('suggests the printed field names only for unedited, unambiguous original prompts',()=>{
+ const stem='Aufgabe 8 · Seite 4\nWas kostet die Ware?\nGegeben:\nmit Preisangabe\nGesucht:\nAntwort:\n';
+ const labels='Antwortfelder: 1. Antwort · 2. Antwort · 3. Rechenweg · 4. Antwort';
+ const q={...source(),text:stem+labels};
+ assert.deepEqual(paperFieldNames(q),['1. Gegeben','2. Gesucht','3. Rechenweg','4. Antwort']);
+ assert.equal(paperFieldNames({...q,text:q.text.replace('1. Antwort','1. Nettopreis')})[0],'1. Nettopreis');
+ for(const patch of [q.text.replace('Gesucht:', 'Angaben:'),q.text.replace('Gegeben:', 'Gesucht:')])
+   assert.equal(paperFieldNames({...q,text:patch})[0],'1. Antwort');
+ assert.equal(paperFieldNames({...q,imageAlt:'Beispiel'})[0],'1. Antwort');
+ assert.deepEqual(paperFieldNames({...q,text:'Aufgabe 2 · Seite 1\nFahrrad A\nFahrrad B\nAntwort:\nAntwortfelder: 1. Rechenweg · 2. Rechenweg · 3. Antwort'}),
+   ['1. Rechenweg A','2. Rechenweg B','3. Antwort']);
+});
+test('teacher crops include both price boxes, handle rounding and reject margins outside their image',async()=>{
+ const {paperRegion}=await import('./remy-format.mjs');
+ assert.deepEqual(paperRegion(1400,940,[2,17,2,52]),{x:28,y:160,w:1344,h:291});
+ assert.deepEqual(paperRegion(1400,766,[67,10,2,54]),{x:938,y:77,w:434,h:275});
+ assert.deepEqual(paperRegion(320,199,[0,0,0,0]),{x:0,y:0,w:320,h:199});
+ for(const edges of [[48,0,52,1],[5,20,3,82],[-1,0,0,0],[0,0,0,100],[0.2,0,0,0],[0,0],[0,0,0,NaN]])assert.equal(paperRegion(1400,940,edges),null);
+ assert.equal(paperRegion(0,0,[0,0,0,0]),null);
+});

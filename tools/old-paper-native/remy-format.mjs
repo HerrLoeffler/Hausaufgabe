@@ -1,4 +1,4 @@
-import {answerFieldLabels,answerPrompt,paperNoteText} from './answer-fields.mjs';
+import {paperDisplayLabels,answerPrompt,paperNoteText} from './answer-fields.mjs';
 import {isOriginalImage} from './original-view.mjs';
 
 // This is a local type change in an owned draft. The native editor and the
@@ -33,7 +33,7 @@ export function paperFieldNames(q) {
     }catch{ /* Only an explicit teacher action can create new gaps. */ }
     return [];
   }
-  const names=answerFieldLabels(q).filter(s=>s!==paperNoteText);
+  const names=paperDisplayLabels(q).filter(s=>s!==paperNoteText);
   return names.length?names:['Antwort'];
 }
 export function remyGapRows(names) {
@@ -41,6 +41,17 @@ export function remyGapRows(names) {
 }
 export function remyGapPreview(text) {
   return String(text).replace(/\[[^\]]*\]?/gu,'____');
+}
+// Margins in whole percentages, clockwise from the left. Round edges rather
+// than widths so that both ends match the frame the teacher has selected.
+export function paperRegion(width,height,edges) {
+  if(![width,height].every(x=>Number.isSafeInteger(x)&&x>0&&x<=4096)||
+     !Array.isArray(edges)||edges.length!==4||
+     !edges.every(n=>Number.isInteger(n)&&n>=0&&n<100))return null;
+  const [l,t,r,b]=edges;
+  const x=Math.round(width*l/100),y=Math.round(height*t/100);
+  const w=Math.round(width*(100-r)/100)-x,h=Math.round(height*(100-b)/100)-y;
+  return w>=16&&h>=16?{x,y,w,h}:null;
 }
 function cleanPaperText(value,max,message) {
   if(typeof value!=='string'||value.trim().length>max||!value.trim()||

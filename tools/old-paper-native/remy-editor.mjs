@@ -1,4 +1,5 @@
-import {remyPaperTypes,remySourceReady,remyQuestion,remyGapRows,remyGapPreview,paperFieldNames,paperPrompt} from './remy-format.mjs';
+import {remyPaperTypes,remySourceReady,remyQuestion,remyGapRows,remyGapPreview,paperFieldNames,paperPrompt,paperRegion} from './remy-format.mjs';
+import {hasWorkingNote} from './answer-fields.mjs';
 import {publicLayerCard} from './paper-flow.mjs';
 
 // Undo belongs to one open editor only. The original, its media and its
@@ -66,7 +67,8 @@ export function mountPaperChoice(options) {
       }));
   }else{
     const n=paperFieldNames(q).length;
-    row.append(make('span','Original · '+n+(n===1?' Antwortfeld':' Antwortfelder')),
+    row.append(make('span','Original · '+n+(n===1?' Antwortfeld':' Antwortfelder')+
+      (hasWorkingNote(q)?' + 1 freiwillige Nebenrechnung':'')),
       button('Als Remy-Aufgabe bearbeiten',()=>openPaperChoice(options,'multi')));
   }
   card.querySelector('.questionGrid').after(row);
@@ -85,27 +87,76 @@ export function openPaperChoice(options,initial){
   const layer=publicLayerCard(q);
   const parts=(layer?.parts||[]).filter(p=>p.kind==='image'&&p.w>=20&&p.h>=20);
   const media=select('Bild für die Klasse',[['original','Ganze Aufgabe als Abbildung'],
-    ...parts.map((p,i)=>['part'+i,'Nur Abbildung '+(i+1)]),['none','Ohne Bild']]);
+    ['area','Eigener Bildausschnitt'],...parts.map((p,i)=>['part'+i,'Nur Abbildung '+(i+1)]),['none','Ohne Bild']]);
   const thumb=make('img');thumb.alt='Gewählter Bildausschnitt';thumb.hidden=true;
   const warning=make('p');
-  let cropped='';
+  const box=make('div',null,'gcp-box'),tools=make('div',null,'gcp-crop-tools');
+  const sizes=make('div',null,'gcp-edges');
+  const fields=['Links','Oben','Rechts','Unten'].map(label=>{
+    const input=make('input');
+    input.type='number';input.inputMode='numeric';input.min='0';input.max='99';input.step='1';input.value='0';
+    input.setAttribute('aria-label',label+' abschneiden in Prozent');
+    input.oninput=mediaChanged;sizes.append(group(label+' %',input));return input;
+  });
+  tools.append(make('p','Ziehe auf dem Original einen Rahmen. Oder gib an, wie viel du an jeder Seite abschneiden möchtest.'),
+    sizes,button('Ausschnitt zurücksetzen',()=>{setEdges([0,0,0,0]);mediaChanged();}));
+  frame.append(box);
+  const readEdges=()=>fields.map(f=>f.valueAsNumber);
+  const setEdges=values=>fields.forEach((f,i)=>{f.value=String(values[i]);});
+  const pointer=e=>{
+    const r=pic.getBoundingClientRect();
+    const pct=v=>Math.min(100,Math.max(0,Math.round(v*100)));
+    return [pct((e.clientX-r.left)/r.width),pct((e.clientY-r.top)/r.height)];
+  };
+  const extend=e=>{
+    const [x,y]=pointer(e),[a,b]=drag.start;
+    return [Math.min(x,a),Math.min(y,b),100-Math.max(x,a),100-Math.max(y,b)];
+  };
+  const showBounds=([l,t,r,b])=>{box.hidden=false;box.style.inset=t+'% '+r+'% '+b+'% '+l+'%';};
+  let cropped='',drag=null;
+  frame.onpointerdown=e=>{
+    if(media.value!=='area'||!pic.naturalWidth||drag||e.button!==0||!e.isPrimary)return;
+    e.preventDefault();frame.setPointerCapture(e.pointerId);
+    drag={id:e.pointerId,start:pointer(e)};
+  };
+  frame.onpointermove=e=>{if(drag?.id===e.pointerId)showBounds(extend(e));};
+  frame.onpointerup=e=>{
+    if(drag?.id!==e.pointerId)return;
+    const edges=extend(e);drag=null;
+    if(paperRegion(pic.naturalWidth,pic.naturalHeight,edges))setEdges(edges);
+    mediaChanged();
+  };
+  frame.onpointercancel=frame.onlostpointercapture=e=>{
+    if(drag?.id===e.pointerId){drag=null;mediaChanged();}
+  };
   function mediaChanged(){
-    error.textContent='';cropped='';thumb.hidden=true;
+    error.textContent='';cropped='';thumb.hidden=true;box.hidden=true;
+    const manual=media.value==='area';
+    tools.hidden=!manual;frame.classList.toggle('gcp-cropping',manual);
     if(media.value==='none'){warning.textContent='Nur der neue Text und die neuen Antworten sind in der Schüleransicht sichtbar.';return;}
     if(media.value==='original'){
       warning.textContent='Die gedruckten Felder sind Teil des Bildes. Die Klasse antwortet darunter im neuen Format.';return;
     }
-    const p=parts[Number(media.value.slice(4))];
-    if(!p||!pic.naturalWidth||pic.naturalWidth!==layer.crop.width||pic.naturalHeight!==layer.crop.height){
+    if(!pic.naturalWidth||!pic.naturalHeight||
+      !manual&&(pic.naturalWidth!==layer?.crop.width||pic.naturalHeight!==layer?.crop.height)){
       warning.textContent='Warte, bis das Original geladen ist.';return;
     }
+    const p=manual?paperRegion(pic.naturalWidth,pic.naturalHeight,readEdges()):parts[Number(media.value.slice(4))];
+    if(!p){warning.textContent='Der Ausschnitt ist zu klein. Vergrößere den Rahmen oder prüfe die Ränder.';return;}
+    if(manual)showBounds(readEdges());
     const canvas=make('canvas');canvas.width=p.w;canvas.height=p.h;
-    canvas.getContext('2d').drawImage(pic,p.x,p.y,p.w,p.h,0,0,p.w,p.h);
-    cropped=canvas.toDataURL('image/jpeg',.94);thumb.src=cropped;thumb.hidden=false;
+    const ctx=canvas.getContext('2d');
+    if(!ctx){warning.textContent='Der Browser kann dieses Bild nicht zuschneiden.';return;}
+    ctx.fillStyle='white';ctx.fillRect(0,0,p.w,p.h);
+    ctx.drawImage(pic,p.x,p.y,p.w,p.h,0,0,p.w,p.h);
+    cropped=canvas.toDataURL('image/jpeg',.94);
+    if(cropped.length>750000)cropped=canvas.toDataURL('image/jpeg',.82);
+    canvas.width=canvas.height=0;
+    thumb.src=cropped;thumb.hidden=false;
     warning.textContent='Prüfe, ob der Ausschnitt alle nötigen Angaben enthält.';
   }
   pic.onload=mediaChanged;media.onchange=mediaChanged;mediaChanged();
-  left.append(make('strong','Original'),frame,group('Bild für die Klasse',media),thumb,warning,
+  left.append(make('strong','Original'),frame,group('Bild für die Klasse',media),tools,thumb,warning,
     make('p','Alte Antwortfelder und Lösungen werden im Entwurf ersetzt. Du kannst bis zum Schließen des Editors zum Original zurückkehren. Es startet kein KI-Auftrag.'));
   const format=select('Antwortformat',remyPaperTypes);format.value=initial;
   const prompt=make('textarea');prompt.rows=4;prompt.maxLength=2000;
@@ -200,7 +251,9 @@ export function openPaperChoice(options,initial){
     if(!valid())return;
     let next;
     try{
-      next=remyQuestion(q,{...draft,text:prompt.value,media:media.value.startsWith('part')?'crop':media.value,crop:cropped});
+      if(drag)throw Error('Beende zuerst die Auswahl im Bild.');
+      const useCrop=media.value==='area'||media.value.startsWith('part');
+      next=remyQuestion(q,{...draft,text:prompt.value,media:useCrop?'crop':media.value,crop:cropped});
     }catch(e){error.textContent=e.message;return;}
     if(!valid())return;
     paperUndo.set(next,q);

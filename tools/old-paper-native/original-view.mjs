@@ -208,7 +208,6 @@ export async function mountOriginalView(section,q) {
       if (root.parentNode===stage && anchor.parentNode) anchor.replaceWith(root);
       else anchor.remove();
     }
-    heading?.classList.remove('gc-original-header');
     figure.hidden=false;
     viewport.remove();zoom.remove();expanded=false;
     active=null;
@@ -218,6 +217,10 @@ export async function mountOriginalView(section,q) {
     const inputs=originalControls(section,q);
     const valid=inputs.length===frame.fields.length && inputs.every(input=>section.contains(input));
     const show=valid && (choice ?? (section.clientWidth>=Math.max(560,minWidth)));
+    // The full image includes its title even with the fields underneath.
+    // Preserve the text alternative but avoid a duplicate, flattened prompt
+    // (especially multi-column diagrams) above the printed question.
+    if(frame.heading)heading?.classList.toggle('gc-original-header',valid);
     if (bar.hidden===valid) bar.hidden=!valid;
     const caption=show?'Eingabefelder untereinander':'Im Original bearbeiten';
     if(toggle.textContent!==caption)toggle.textContent=caption;
@@ -247,7 +250,6 @@ export async function mountOriginalView(section,q) {
       return [input,saved];
     });
     for (const node of paths) node.classList.add('gc-original-path');
-    if (frame.heading) heading?.classList.add('gc-original-header');
     active={anchors,paths,controls};
     bar.after(zoom,viewport);
     stage.append(...roots);
@@ -259,7 +261,7 @@ export async function mountOriginalView(section,q) {
   resize?.observe(section);
   const changes=new win.MutationObserver(draw);
   changes.observe(section,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
-  binding.dispose=()=>{changes.disconnect();resize?.disconnect();revert();bar.remove();};
+  binding.dispose=()=>{changes.disconnect();resize?.disconnect();revert();heading?.classList.remove('gc-original-header');bar.remove();};
   draw();
   return true;
 }

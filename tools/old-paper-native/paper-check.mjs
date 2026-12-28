@@ -17,8 +17,30 @@ const positive = n => Number.isFinite(n) && n > 0 && Number.isInteger(n * 2);
 const pointText = n => String(n).replace('.', ',');
 const requireThat = (ok, message) => { if (!ok) throw new CheckError(message); };
 class CheckError extends Error {}
-async function sha(file) {
-  const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+async function sha(file, title='Datei', signal, progress) {
+  // A file chooser may hand us a name before the OS can provide its bytes.
+  // Stop waiting locally. A late read must never authorize the next step.
+  const notice='Die '+title+' lässt sich nicht öffnen. Prüfe den Dateizugriff oder wähle eine lokale Kopie aus einem anderen Ordner.';
+  progress?.(title+' wird auf diesem Gerät geöffnet …');
+  let timer,abortRead;
+  const deadline=new Promise((_,reject)=>{
+    abortRead=()=>reject(signal.reason);
+    signal?.addEventListener('abort',abortRead,{once:true});
+    timer=setTimeout(()=>reject(new CheckError(notice)),12000);
+  });
+  let bytes;
+  try{
+    signal?.throwIfAborted();
+    bytes=await Promise.race([file.arrayBuffer(),deadline]);
+  }catch{
+    signal?.throwIfAborted();
+    throw new CheckError(notice);
+  }finally{
+    clearTimeout(timer);
+    signal?.removeEventListener('abort',abortRead);
+  }
+  signal?.throwIfAborted();
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
   return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2,'0')).join('');
 }
 const localWorksheets = () => import('./worksheet-import.mjs');
@@ -35,7 +57,7 @@ export async function inspectFiles({paper, key, bundle, signal, progress, onShee
   requireThat(!bundle || (bundle.size > 0 && bundle.size <= 1024 * 1024 && /\.json$/i.test(bundle.name)),
     'Bitte eine geprüfte GradeCrew-Datei bis 1 MiB wählen.');
   abort();
-  const source = await sha(paper), answer = key ? await sha(key) : null;
+  const source = await sha(paper,'Probe',signal,progress), answer = key ? await sha(key,'Lösung',signal,progress) : null;
   abort();
   requireThat(source !== answer, 'Du hast zweimal dieselbe Datei ausgewählt. Bitte ersetze die Lösung oder entferne sie.');
   requireThat(!/(?:^|[\W_])(?:l(?:ö|oe)sung(?:en)?|musterl(?:ö|oe)sung(?:en)?|solution(?:s)?)(?=$|[\W_])/iu.test(paper.name) || !key || !/(?:^|[\W_])(?:probe|test|aufgaben)(?=$|[\W_])/iu.test(key.name),
@@ -44,7 +66,7 @@ export async function inspectFiles({paper, key, bundle, signal, progress, onShee
   let draft;
   if (bundle) {
     requireThat(key, 'Wähle auch die zugehörige Lösung. Die Fassung wird mit beiden Dateien abgeglichen.');
-    requireThat(reviewed.has(await sha(bundle)), 'Diese Fassung ist unbekannt oder wurde geändert. Bitte wähle die unveränderte GradeCrew-Datei.');
+    requireThat(reviewed.has(await sha(bundle,'GradeCrew-Datei',signal,progress)), 'Diese Fassung ist unbekannt oder wurde geändert. Bitte wähle die unveränderte GradeCrew-Datei.');
     draft = JSON.parse(await bundle.text());
     requireThat(draft.sourceSha256 === source && draft.solutionSha256 === answer,
       'Die Fassung gehört nicht zu diesem Dateipaar. Bitte prüfe Probe und Lösung.');
@@ -64,6 +86,7 @@ export async function inspectFiles({paper, key, bundle, signal, progress, onShee
   }
   // Keep only counts. Do not retain, publish or log page images or key files.
   if (pdf(paper)||isPagePhoto(paper)) {
+    progress?.('Die Vorschau für das Aufgabenblatt wird vorbereitet …');
     const raw = await render(originalReader(paper,await worksheets()),paper,'Probe');
     const sheet=raw&&await repairSheet(paper,raw,signal);
     abort();

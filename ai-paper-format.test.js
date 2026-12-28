@@ -68,3 +68,32 @@ test('unsupported formats and offscreen, stale or foreign cards do not create an
  const f=fixture();assert.equal(openPaperChoice(f.options,'matching'),false);
  f.expire();assert.equal(openPaperChoice(f.options,'multi'),false);assert.equal(f.find('dialog'),null);f.dom.window.close();
 });
+test('the editor distinguishes response fields from a private working area',async()=>{
+ const f=fixture(),{paperNoteText}=await import('./tools/old-paper-native/answer-fields.mjs');
+ f.q.text+=' · '+paperNoteText;
+ mountPaperChoice(f.options);assert.match(f.find('.gcp-convert span').textContent,/2 Antwortfelder.*1 freiwillige Nebenrechnung/);f.dom.window.close();
+});
+test('a selected image region cannot silently become the full original if the source is unreadable',()=>{
+ const f=fixture();mountPaperChoice(f.options);f.pick('Als Remy-Aufgabe bearbeiten');
+ f.field('select[aria-label="Bild für die Klasse"]','area');
+ f.field('select[aria-label="Antwortformat"]','text');
+ f.pick('Aufgabe übernehmen');assert.equal(f.take.length,0);assert.match(f.find('[role=alert]').textContent,/Bildausschnitt|Bild geladen/);
+ f.field('select[aria-label="Bild für die Klasse"]','none');f.pick('Aufgabe übernehmen');
+ assert.equal(f.take.length,1);assert.equal(f.take[0].imageDataUrl,undefined);f.dom.window.close();
+});
+test('readable printed field captions keep already submitted labels and old draft values intact',async()=>{
+ const {mountAnswerFields,answerFieldsValue,restoreAnswerFields}=await import('./tools/old-paper-native/answer-fields.mjs');
+ const f=fixture(),q={...f.q,text:'Aufgabe 6 · Seite 3\nGegeben:\nGesucht:\nAntwort:\nAntwortfelder: 1. Antwort · 2. Antwort · 3. Rechenweg · 4. Antwort'};
+ const section=f.doc.createElement('section');f.doc.body.append(section);
+ const legacy='1. Antwort: A\n2. Antwort: B\n3. Rechenweg: C\n4. Antwort: D';
+ assert(mountAnswerFields(section,q));assert(restoreAnswerFields(section,legacy));
+ assert.deepEqual([...section.querySelectorAll('label')].map(n=>n.textContent),['1. Gegeben','2. Gesucht','3. Rechenweg','4. Antwort']);
+ assert.equal(answerFieldsValue(section),legacy);f.dom.window.close();
+});
+test('custom margins remain editable and can be reset or cancelled without modifying the source',()=>{
+ const f=fixture();mountPaperChoice(f.options);const before=structuredClone(f.q);f.pick('Als Remy-Aufgabe bearbeiten');
+ f.field('select[aria-label="Bild für die Klasse"]','area');
+ assert.equal(f.find('.gcp-crop-tools').hidden,false);const x=f.find('input[aria-label="Links abschneiden in Prozent"]');assert(x);
+ f.field('input[aria-label="Links abschneiden in Prozent"]','17');assert.equal(x.valueAsNumber,17);
+ f.pick('Ausschnitt zurücksetzen');assert.equal(x.valueAsNumber,0);f.pick('Abbrechen');assert.deepEqual(f.q,before);assert.equal(f.take.length,0);f.dom.window.close();
+});
