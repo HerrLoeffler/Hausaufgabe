@@ -34,3 +34,5 @@ Zentrale Prioritäten und Releasezustände stehen auf aktuellem main.
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · [Originaltreue beim Übernehmen alter Proben](workstreams/old-paper-review-20261228.md). PDF, Fotoseite, Originalkorrektur und ausfüllbare PDF auf feature/gc-old-paper-review-20261228. 146 Modultests, Vorschau und simulierte Abgabe lokal geprüft. Staging-Abnahme offen. Kein Deployment.
 
 - [x] GC-EXTENDED-QUESTION-TYPES-01 · [Angemeldete Schüleransicht der Preisrechnung auf Staging](workstreams/old-paper-review-20261228.md). Version 52c9d683895edbe4, zwei private Entwürfe mit je neun Aufgaben, 29 Punkten und neun Bildern geprüft. Aufgaben 5 und 9 in der zweiten Kopie bearbeitbar. Persönlicher Nutzertest, Gerätewechsel und Wilma separat offen. Keine Production.
+
+- [ ] GC-EXTENDED-QUESTION-TYPES-01 · [Echte Testklasse, Wilma und native PDF-Aufgaben](workstreams/old-paper-review-20261228.md). Beide Varianten mit fiktiven Personen abgeben, Bewertungen mit der Referenz vergleichen, editierbare Aufgaben und unabhängige Bilder an weiteren PDFs prüfen. Nur Staging.
