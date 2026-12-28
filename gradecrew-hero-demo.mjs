@@ -1,5 +1,5 @@
 import { createDemoFlow } from './gradecrew-hero-demo-flow.mjs?v=1';
-import { heroText as t } from './gradecrew-hero-copy.mjs?v=1';
+import { heroText as t } from './gradecrew-hero-copy.mjs?v=2';
 
 const make = (tag, className = '', key = '') => {
   const el = document.createElement(tag);

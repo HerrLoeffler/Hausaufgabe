@@ -1,3 +1,4 @@
+import { availableUiLocales, candidates, discover, loadUiPack, localeNotice, manifest, patternKey } from "./ui-locales.mjs";
 import {
   DEFAULT_LOCALE,
   canonicalizeLocale,
@@ -8,7 +9,63 @@ import {
 
 const SOURCE_LOCALE = "de-DE";
 const ENGLISH_LOCALE = "en-GB";
-const SUPPORTED_BROWSER_UI_LOCALES = Object.freeze([SOURCE_LOCALE, ENGLISH_LOCALE]);
+let choices = availableUiLocales(manifest,{});
+let SUPPORTED_BROWSER_UI_LOCALES = Object.freeze(choices.map(item=>item.locale));
+let load = loadUiPack;
+let selection = 0;
+const loaded = new Map();
+
+export function configurePacks(packs, loader = loadUiPack) {
+  selection++;
+  load = loader;
+  choices = availableUiLocales({schema:1,packs},Object.fromEntries(packs.map(p=>[p.locale,p.version])));
+  SUPPORTED_BROWSER_UI_LOCALES = Object.freeze(choices.map(item=>item.locale));
+  syncLanguageControls();
+}
+
+function choose(locale, {persist=true}={}) {
+  const request = ++selection;
+  const target = resolveSupportedLocale(locale);
+  const item = choices.find(row=>row.locale===target);
+  const commit = () => {
+    const next = setActiveUiLocale(locale);
+    if (persist) persistLocale(next);
+    if (globalThis.document) document.getElementById("uiLanguageNotice")?.remove();
+    if (globalThis.dispatchEvent && globalThis.CustomEvent) {
+      globalThis.dispatchEvent(new CustomEvent("gradecrew:ui-locale-changed", {detail:{locale:next}}));
+    }
+    return next;
+  };
+  if (!item?.version || loaded.get(target)===item.version) return commit();
+  return load(item).then(messages=>{
+    if (request!==selection) return activeLocale;
+    const patterns = patternsFor(ENGLISH_LOCALE).map(({pattern})=>({
+      pattern, replacement:messages[patternKey(pattern)],
+    }));
+    patternCatalogs.delete(target);
+    registerSourcePatterns(target,patterns);
+    registerCatalog(target,messages);
+    loaded.set(target,item.version);
+    return commit();
+  });
+}
+
+export async function restorePacks() {
+  const before = selection;
+  const packs = await discover();
+  const changed = selection!==before;
+  configurePacks(packs);
+  if (changed) return;
+  const saved = urlLocaleCandidate() || storedLocaleCandidate();
+  const locale = resolveBrowserUiLocale();
+  if (saved && candidates.some(c=>c.locale===saved) && !resolveSupportedLocale(saved)) {
+    localeNotice(activeLocale);
+  } else if (locale!==activeLocale) {
+    try { await choose(locale,{persist:false}); }
+    catch { localeNotice(activeLocale); }
+  }
+}
+
 const TRANSLATABLE_ATTRIBUTES = Object.freeze(["aria-label", "alt", "placeholder", "title"]);
 const UI_LOCALE_STORAGE_KEY = "gradecrew.uiLocale";
 const catalogs = new Map([[SOURCE_LOCALE, Object.freeze({})]]);
@@ -28,6 +85,7 @@ const originalDialogs = {};
 const PROTECTED_CONTENT_SELECTORS = Object.freeze([
   "[data-i18n-content]",
   "#secureTitle",
+  '#secureQuestions option:not([value=""])',
   "#secureDescription",
   "#secureRunningTitle",
   "#secureWaitingName",
@@ -223,7 +281,7 @@ function matchesProtectedContent(element) {
 function shouldSkipTextNode(node) {
   const parent = node?.parentElement;
   if (!parent) return false;
-  if (parent.closest?.('[data-i18n-ignore],script,style,code,pre,textarea,[contenteditable="true"]')) return true;
+  if (parent.closest?.('[data-i18n-key],[data-i18n-ignore],script,style,code,pre,textarea,[contenteditable="true"]')) return true;
   if (parent.closest?.("#secureQuestions .secureGapText")) return true;
   return matchesProtectedContent(parent);
 }
@@ -247,9 +305,7 @@ function translateTextNode(node, { force = false } = {}) {
   const current = node.nodeValue || "";
   if (!current.trim()) return;
   const previous = textStates.get(node);
-  const source = force && previous
-    ? previous.source
-    : previous && current === previous.rendered
+  const source = previous && current === previous.rendered
       ? previous.source
       : current;
   const { leading, core, trailing } = splitWhitespace(source);
@@ -273,9 +329,7 @@ function translateAttribute(element, attribute, { force = false } = {}) {
   if (!current) return;
   const state = attributeStateFor(element);
   const previous = state.get(attribute);
-  const source = force && previous
-    ? previous.source
-    : previous && current === previous.rendered
+  const source = previous && current === previous.rendered
       ? previous.source
       : current;
   const rendered = activeLocale === SOURCE_LOCALE ? source : translateSource(source);
@@ -286,9 +340,7 @@ function translateAttribute(element, attribute, { force = false } = {}) {
 function translateSemanticElement(element, key, { force = false } = {}) {
   const current = element.textContent || "";
   const previous = semanticStates.get(element);
-  const sourceFallback = force && previous
-    ? previous.sourceFallback
-    : previous && current === previous.rendered
+  const sourceFallback = previous && current === previous.rendered
       ? previous.sourceFallback
       : element.getAttribute("data-i18n-fallback") || current;
   const rendered = activeLocale === SOURCE_LOCALE
@@ -370,7 +422,7 @@ function injectLanguageControlStyles() {
   style.dataset.gradecrewLanguageControl = "1";
   style.textContent = `
     .gradecrewLanguageControl{display:inline-flex;align-items:center;gap:6px;margin-left:0;white-space:nowrap;flex:0 0 auto}
-    .gradecrewLanguageControl select{min-height:34px;border:1px solid rgba(100,116,139,.35);border-radius:10px;background:var(--gc-surface,#fff);color:inherit;padding:5px 8px;font:inherit;font-size:13px}
+    .gradecrewLanguageControl select{max-inline-size:min(14rem,40vw);min-height:34px;border:1px solid rgba(100,116,139,.35);border-radius:10px;background:var(--gc-surface,#fff);color:inherit;padding:5px 8px;font:inherit;font-size:13px}
     .gradecrewLanguageControl .gcLanguageIcon{font-size:15px;line-height:1}
     .topbar.gradecrewLanguageReady{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"brand nav user language";align-items:center}
     .topbar.gradecrewLanguageReady>.brand{grid-area:brand}
@@ -390,26 +442,37 @@ function injectLanguageControlStyles() {
   document.head.appendChild(style);
 }
 
+function syncSelect(select) {
+  const signature = SUPPORTED_BROWSER_UI_LOCALES.join(",");
+  if (signature !== select.dataset.locales) {
+    select.replaceChildren(...choices.map(({locale,label,dir})=>{
+      const option = document.createElement("option");
+      option.value = option.lang = locale;
+      option.dir = dir;
+      option.textContent = label;
+      return option;
+    }));
+    select.dataset.locales = signature;
+  }
+  select.value = activeLocale;
+}
 function createLocaleSelect(className = "") {
   const select = document.createElement("select");
   select.className = className;
   select.setAttribute("aria-label", "Sprache / Language");
-  select.innerHTML = `<option value="de-DE">DE · Deutsch</option><option value="en-GB">EN · English</option>`;
-  select.value = activeLocale;
-  select.addEventListener("change", () => {
-    const locale = resolveSupportedLocale(select.value) || SOURCE_LOCALE;
-    persistLocale(locale);
-    setActiveUiLocale(locale);
-    try {
-      globalThis.dispatchEvent?.(new CustomEvent("gradecrew:ui-locale-changed", { detail: { locale } }));
-    } catch (_) {}
+  syncSelect(select);
+  select.addEventListener("change", async () => {
+    const locale = select.value;
+    syncSelect(select);
+    try { await choose(locale); }
+    catch { localeNotice(activeLocale); }
   });
   return select;
 }
 
 function syncLanguageControls() {
   if (!globalThis.document) return;
-  document.querySelectorAll("[data-gradecrew-locale-select]").forEach(select => { select.value = activeLocale; });
+  document.querySelectorAll("[data-gradecrew-locale-select]").forEach(syncSelect);
   const card = document.getElementById("gradecrewLanguageSettingsCard");
   if (card) {
     const copy = languageControlCopy();
@@ -444,10 +507,13 @@ function ensureLanguageControls() {
 export function setActiveUiLocale(locale) {
   const normalized = resolveSupportedLocale(locale);
   if (!normalized) throw new Error(`GradeCrew UI locale is not enabled: ${canonicalizeLocale(locale) || locale}`);
+  const selected = choices.find(item=>item.locale===normalized);
+  if (selected.version && loaded.get(normalized)!==selected.version) throw Error("Load UI language first");
+  selection++;
   activeLocale = normalized;
   if (globalThis.document?.documentElement) {
     globalThis.document.documentElement.lang = normalized;
-    globalThis.document.documentElement.dir = "ltr";
+    globalThis.document.documentElement.dir = selected.dir;
   }
   removeObserver();
   translateTree(globalThis.document?.documentElement, { force: true });
@@ -462,7 +528,7 @@ export function installBrowserI18n(options = {}) {
   installNativeDialogTranslation();
   const api = Object.freeze({
     sourceLocale: SOURCE_LOCALE,
-    supportedUiLocales: supportedUiLocales(),
+    get supportedUiLocales() { return supportedUiLocales(); },
     get locale() { return activeLocale; },
     t,
     translateSource,
@@ -470,11 +536,7 @@ export function installBrowserI18n(options = {}) {
     formatDate: (value, formatOptions) => formatLocaleDate(value, activeLocale, formatOptions),
     formatList: (items, formatOptions) => new Intl.ListFormat(activeLocale, formatOptions).format(items),
     formatRelativeTime: (value, unit, formatOptions) => new Intl.RelativeTimeFormat(activeLocale, formatOptions).format(value, unit),
-    setLocale(locale, { persist = true } = {}) {
-      const next = setActiveUiLocale(locale);
-      if (persist) persistLocale(next);
-      return next;
-    },
+    setLocale: choose,
   });
   globalThis.GradeCrewI18n = api;
   browserInstalled = true;

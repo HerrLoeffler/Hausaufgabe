@@ -123,6 +123,7 @@ jobs:
           node --test shared/i18n/i18n-core.test.mjs
           node --test shared/i18n/browser-runtime.test.mjs
           node --test shared/i18n/assessment-locale.test.mjs
+          node --test tools/ui/ui-packs.test.mjs
           node --test i18n-integration.test.mjs
           node --test student-content-locale.test.mjs
 

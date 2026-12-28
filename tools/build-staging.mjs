@@ -1,3 +1,4 @@
+import { verifiedPaths } from './i18n/packs.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +16,7 @@ if ((await fs.readdir(output)).length) throw new Error('Build directory must be 
 const config = await fs.readFile(path.join(root, environment.configFile), 'utf8');
 if (!config.includes(`projectId: "${environment.projectId}"`) || !config.includes(`appEnvironment = "${environment.name}"`)) throw new Error('Firebase configuration contradicts the explicit release environment.');
 const files = [
+  ...verifiedPaths(), 'shared/i18n/ui-admin.mjs', 'functions/lib/ui-manifest.mjs', 'shared/i18n/ui-locales.mjs', 'shared/i18n/workspace-messages.mjs',
   'question-feedback-client.mjs', 'legal-content.de.json', 'legal-pages.css',
   'visual-preview255.mjs', 'tools/extended-preview/client.mjs', 'tools/extended-preview/ai-client.mjs', 'tools/extended-preview/recovery-dialog.mjs', 'visual-tasks.mjs', 'visual-format-choice.mjs', 'dreisatz.mjs', 'shared/dreisatz-builder.js', 'visual/authoring-fields.mjs', 'visual/core.js', 'visual/legacy-core.js', 'visual/sequence-illustrations.js', 'visual/assets/cosmos-botanical-v1.png', 'visual/renderers.js', 'interactive-task-authoring.mjs', 'visual/visual.css',
   'review-capture.mjs', 'review-mode.mjs', 'review-store.mjs', 'review-mode.css', 'functions/lib/review-checks.json',

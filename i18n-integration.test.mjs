@@ -1,8 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { heroText } from "./gradecrew-hero-copy.mjs?v=1";
-import { setActiveUiLocale } from "./shared/i18n/browser-runtime.mjs?v=3";
+import { heroText } from "./gradecrew-hero-copy.mjs?v=2";
+import { setActiveUiLocale } from "./shared/i18n/browser-runtime.mjs?v=4";
 
 const read = path => fs.readFileSync(new URL(path, import.meta.url), "utf8");
 
@@ -31,7 +31,7 @@ const app = read("./app.js");
 const workspaceCss = read("./workspace.css");
 
 test("teacher app installs shared i18n before importing the core app", () => {
-  const i18nIndex = startup.indexOf('from "./shared/i18n/bootstrap.mjs?v=3"');
+  const i18nIndex = startup.indexOf('from "./shared/i18n/bootstrap.mjs?v=4"');
   const appIndex = startup.indexOf('await import("./app.js?v=');
   assert.ok(i18nIndex >= 0, "startup must import the shared i18n bootstrap");
   assert.ok(appIndex > i18nIndex, "i18n must be ready before app.js starts");
@@ -61,7 +61,7 @@ test("verified staging build ships both locale catalogs and every i18n runtime d
 
 test("German and English are enabled browser UI locales", () => {
   assert.match(core, /SUPPORTED_UI_LOCALES\s*=\s*Object\.freeze\(\[DEFAULT_LOCALE,\s*"en-GB"\]\)/);
-  assert.match(browserRuntime, /SUPPORTED_BROWSER_UI_LOCALES\s*=\s*Object\.freeze\(\[SOURCE_LOCALE,\s*ENGLISH_LOCALE\]\)/);
+  assert.match(browserRuntime, /availableUiLocales\(manifest,\{\}\)/);
   assert.match(germanCatalog, /DE_DE_MESSAGES_VERSION\s*=\s*"de-DE@2"/);
   assert.match(englishCatalog, /EN_GB_MESSAGES_VERSION\s*=\s*"en-GB@2"/);
   assert.match(bootstrap, /registerCatalog\("en-GB", enGBMessages\)/);
@@ -185,13 +185,13 @@ test("assessment locale survives normal saves and cannot silently change during 
 });
 
 test("bilingual browser module graph is cache-busted consistently", () => {
-  assert.match(startup, /bootstrap\.mjs\?v=3/);
-  assert.match(startup, /gradecrew-entry-flow\.js\?v=7/);
-  assert.match(startup, /assessment-locale-ui\.mjs\?v=3/);
-  assert.match(secureHtml, /bootstrap\.mjs\?v=3/);
-  assert.match(bootstrap, /browser-runtime\.mjs\?v=3/);
-  assert.match(bootstrap, /messages-de-DE\.mjs\?v=3/);
-  assert.match(bootstrap, /messages-en-GB\.mjs\?v=3/);
+  assert.match(startup, /bootstrap\.mjs\?v=4/);
+  assert.match(startup, /gradecrew-entry-flow\.js\?v=8/);
+  assert.match(startup, /assessment-locale-ui\.mjs\?v=4/);
+  assert.match(secureHtml, /bootstrap\.mjs\?v=4/);
+  assert.match(bootstrap, /browser-runtime\.mjs\?v=4/);
+  assert.match(bootstrap, /messages-de-DE\.mjs\?v=4/);
+  assert.match(bootstrap, /messages-en-GB\.mjs\?v=4/);
   assert.match(visualEnhancements, /remy-ai-help\.js\?v=5/);
   assert.match(visualEnhancements, /crew-assistant-ui\.js\?v=8/);
   assert.match(remyHelp, /crew-assistant-core\.js\?v=7/);

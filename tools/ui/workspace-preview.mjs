@@ -55,9 +55,9 @@ const render = new Function('document','state','log','secureAudioPublicationBloc
  ${source('$("quizSearch").addEventListener','$("backFromEditor").addEventListener')}
  return {renderQuizList,renderAiJobs};
 `)(document,state,log,secureAudioPublicationBlocked);
-const { registerCatalog,registerSourcePatterns,setActiveUiLocale,translateTree } = await import('../../shared/i18n/browser-runtime.mjs?v=3');
-const { enGBMessages,enGBSourcePatterns } = await import('../../shared/i18n/messages-en-GB.mjs?v=3');
-const { enGBCrewMessages,enGBCrewSourcePatterns } = await import('../../shared/i18n/extensions-en-GB-crew.mjs?v=3');
+const { registerCatalog,registerSourcePatterns,setActiveUiLocale,translateTree } = await import('../../shared/i18n/browser-runtime.mjs?v=4');
+const { enGBMessages,enGBSourcePatterns } = await import('../../shared/i18n/messages-en-GB.mjs?v=4');
+const { enGBCrewMessages,enGBCrewSourcePatterns } = await import('../../shared/i18n/extensions-en-GB-crew.mjs?v=4');
 registerCatalog('en-GB',{...enGBMessages,...enGBCrewMessages});registerSourcePatterns('en-GB',[...enGBSourcePatterns,...enGBCrewSourcePatterns]);
 render.renderQuizList();render.renderAiJobs();
 const { installWorkspaceUpgrade } = await import('../../gradecrew-workspace-upgrade.mjs');

@@ -1,7 +1,7 @@
 import { GRADECREW_ASSETS } from "./generated/gradecrew-assets.js?v=1.2.0";
-import { translateTree } from "./shared/i18n/browser-runtime.mjs?v=3";
-import "./gradecrew-hero-copy.mjs?v=1";
-import { installHeroDemo } from "./gradecrew-hero-demo.mjs?v=1";
+import { translateTree } from "./shared/i18n/browser-runtime.mjs?v=4";
+import "./gradecrew-hero-copy.mjs?v=2";
+import { installHeroDemo } from "./gradecrew-hero-demo.mjs?v=2";
 
 const $ = id => document.getElementById(id);
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({

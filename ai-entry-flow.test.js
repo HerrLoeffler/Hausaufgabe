@@ -112,7 +112,7 @@ test('public design stays away from dashboard and secure student selectors', () 
 });
 
 test('startup installs v7 entry before app handlers and staging packages all scene assets', () => {
-  const entryImport = startup.indexOf('const { installGradeCrewEntryFlow } = await import("./gradecrew-entry-flow.js?v=7")');
+  const entryImport = startup.indexOf('const { installGradeCrewEntryFlow } = await import("./gradecrew-entry-flow.js?v=8")');
   const installerCall = startup.indexOf('installGradeCrewEntryFlow();');
   const appImport = startup.indexOf('./app.js?v=');
   assert.ok(entryImport >= 0, 'entry installer must be imported explicitly');

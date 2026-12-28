@@ -117,3 +117,9 @@ Während dieses Passes ist `feature/gradecrew-app-integration` um PostHog-/Deplo
 - Vier eingefrorene Fingerprints aus bb91ce3 (mit/ohne Bilder und Answer-Shuffle) zuerst rot reproduziert, danach grün. 44/44 Backendtests erfolgreich. Zweites unabhängiges Review bestätigt Korrektur, keine weiteren wichtigen Befunde.
 - Korrektur wird als eigener Codecheckpoint veröffentlicht; dessen exakte CI noch prüfen. Release-Stufe für diesen neuen Code bis dahin branch_only. Kein Deploy, keine bezahlten Aufrufe; Versuchshistorie/Budget erhalten.
 - Genau ein nächster Schritt: Remote-CI des Kompatibilitätscheckpoints prüfen.
+
+## GC-I18N-02 · UI-Sprachpakete · 2026-12-28 12:35 UTC
+
+Auftrag aus Plan #482. Webbasis feature/gradecrew-app-integration bei 5e45e9df. Eigener Branch feature/i18n-ui-packs-20261228. Nur die Oberfläche, DE/EN bleiben die einzigen angebotenen Sprachen. Keine Erweiterung von Testsprache, KI oder Bewertung. GC-I18N-03 bleibt getrennt.
+
+Zwischenstand mit Export und Prüfung, bedarfsgeladenen Paketen, Startseite, beiden Schüleransichten, Verwaltung mit Vorschau und transaktionaler Freigabe. 38 unverbindliche Kandidaten, kein Zusatzpaket im Manifest. Lokale Prüfungen für Freigabe, Rücknahme, Rollen und simulierte Pakete. Offene Schritte sind der vollständige Rücklauf, Browserprobe, Review und CI. Keine Veröffentlichung, keine bezahlten Aufrufe, keine Änderungen an Live oder Testumgebung.

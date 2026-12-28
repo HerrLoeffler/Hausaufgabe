@@ -5,7 +5,6 @@ const source = entries => Object.fromEntries(
 export const enGBCrewMessages = Object.freeze({
   ...source({
     "Erstellung ist bereit.": "Creation is ready.",
-    "Verbindung wird geprüft …": "Checking connection …",
     "Aufgabe als Höraufgabe": "Read question aloud",
     "Antworten als Höraufgabe": "Read answers aloud",
     "Audio anhören und anpassen": "Listen and adjust audio",

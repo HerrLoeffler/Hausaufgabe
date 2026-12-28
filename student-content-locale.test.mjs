@@ -4,7 +4,7 @@ import fs from "node:fs";
 import vm from "node:vm";
 import { createRequire } from "node:module";
 import * as assessmentLocale from "./shared/i18n/assessment-locale.mjs";
-import { setActiveUiLocale, registerCatalog } from "./shared/i18n/browser-runtime.mjs";
+import { configurePacks, installBrowserI18n, setActiveUiLocale, registerCatalog } from "./shared/i18n/browser-runtime.mjs";
 import { enGBMessages, enGBSourcePatterns } from "./shared/i18n/messages-en-GB.mjs";
 import { registerSourcePatterns } from "./shared/i18n/browser-runtime.mjs";
 import { formatMathText } from "./shared/math-display.mjs";
@@ -44,7 +44,7 @@ for (const runtime of ["legacy", "secure"]) {
     test(`${runtime}: true/false follows ${contentLocale || "legacy German default"} under ${uiLocale} UI`, async () => {
       setActiveUiLocale(uiLocale);
       const quiz = { contentLocale, gradingLocale: uiLocale };
-      const question = { id: "tf", type: "truefalse", text: "Original question", points: 1 };
+      const question = { id: "tf", type: "truefalse", text: "Weiter", points: 1 };
       const before = JSON.stringify({ quiz, question });
       const dom = render(runtime, quiz, [question]);
       assert.deepEqual([...dom.window.document.querySelectorAll('label > span')].map(x => x.textContent), expected);
@@ -53,9 +53,17 @@ for (const runtime of ["legacy", "secure"]) {
       for (const key of ["document", "NodeFilter", "MutationObserver"]) globalThis[key] = dom.window[key];
       // The real DOM translator must leave these content labels and answer state intact.
       setActiveUiLocale(uiLocale === "en-GB" ? "de-DE" : "en-GB");
+      const api = installBrowserI18n({ userLocale: "en-GB" });
+      configurePacks([{ locale:"ar-SA", version:"a".repeat(64) }], async()=>({
+        ...enGBMessages, "source:Weiter":"UI ONLY", "source:True":"UI ONLY", "source:Richtig":"UI ONLY",
+        ...Object.fromEntries(enGBSourcePatterns.map(({pattern,replacement})=>["pattern:"+pattern.source,replacement])),
+      }));
+      await api.setLocale("ar-SA");
+      assert.equal(dom.window.document.documentElement.dir,"rtl");
       await new Promise(resolve => setTimeout(resolve, 0));
       assert.deepEqual([...dom.window.document.querySelectorAll('label > span')].map(x => x.textContent), expected);
       assert.equal(dom.window.document.querySelector('input[value="false"]').checked, true);
+      assert.match(dom.window.document.body.textContent,/Weiter/);
       assert.equal(JSON.stringify({ quiz, question }), before);
       setActiveUiLocale("de-DE");
       for (const key of ["document", "NodeFilter", "MutationObserver"]) delete globalThis[key];

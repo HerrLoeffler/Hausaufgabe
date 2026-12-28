@@ -44,6 +44,7 @@ import {
   Timestamp
 } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-functions.js";
+import { installUiAdmin } from "./shared/i18n/ui-admin.mjs";
 import { createAccountController } from "./admin-account-actions.mjs?v=3";
 import * as firebaseModule from "./firebase-config.js?v=2.3.0";
 import { parseJsonWithRepair } from "./ai-json-tools.js?v=2.3.0";
@@ -85,6 +86,11 @@ const secureAudioPublicationBlocked = (quiz, questions = []) =>
 const secureAudioPublicationMessage = "Dieser Test enthält Audioantworten oder Nur-Hören-Aufgaben. Die sichere Schülerfreigabe ist noch nicht geprüft. Verwende vorerst ergänzendes Audio mit sichtbarem Fragetext.";
 
 const app = initializeApp(firebaseConfig);
+installUiAdmin(document.getElementById("adminPanelOverview"), {
+  projectId: firebaseConfig.projectId,
+  environment: appEnvironment,
+  set: data => httpsCallable(getFunctions(app, "europe-west1"), "setUiPackEnabled")(data),
+});
 const auth = getAuth(app);
 const db = getFirestore(app);
 const questionFeedback = createQuestionFeedbackClient({project: firebaseConfig.projectId, api: async (data, scope) => {
@@ -488,7 +494,7 @@ function renderFirstAiGuideStep(step) {
       title: "Beschreibe deinen Test",
       text: "Trage Fach, Klasse und vor allem das Thema ein. Aufgabenanzahl, Schwierigkeit und Punkte kannst du direkt anpassen.",
       extra: '<div id="firstAiGuideValidation" class="firstAiGuideValidation hidden"></div>',
-      action: '<button class="button primary firstAiGuideNext" type="button">Weiter</button>'
+      action: '<button class="button primary firstAiGuideNext" data-i18n-key="nav.next" type="button">Weiter</button>'
     });
   } else if (step === "generate") {
     card.innerHTML = firstAiGuideCardHtml({
@@ -1719,7 +1725,7 @@ async function renderLocalDraftList() {
       card.innerHTML = `<div><strong>Lokaler Bearbeitungsstand · ${escapeHtml(draft.quiz?.title || "Neuer Test")}</strong>
         <p>${Number(draft.questions?.length || 0)} Aufgaben · zuletzt lokal gesichert ${escapeHtml(new Date(draft.savedAt).toLocaleString("de-DE"))}</p>
         <small>Nur in diesem Browser verfügbar. Zum Übertragen auf andere Geräte im Editor „Speichern“ wählen.</small></div>
-        <div class="quizActions"><button class="button secondary resumeDraft" type="button">Bearbeitung fortsetzen</button>
+        <div class="quizActions"><button class="button secondary resumeDraft" data-i18n-key="session.resume" type="button">Bearbeitung fortsetzen</button>
         <button class="button ghost discardDraft" type="button">Lokalen Stand verwerfen</button></div>`;
       card.querySelector(".resumeDraft").addEventListener("click", () => draft.newManualQuiz ? resumeManualDraft(draft) : openEditor(draft.quizId));
       card.querySelector(".discardDraft").addEventListener("click", async () => {

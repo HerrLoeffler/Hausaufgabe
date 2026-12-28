@@ -1,8 +1,8 @@
-import { registerCatalog, t } from './shared/i18n/browser-runtime.mjs?v=3';
+import { registerCatalog, t } from './shared/i18n/browser-runtime.mjs?v=4';
 
 // Public hero UI copy lives in the existing GradeCrew interface-language runtime.
 // Example questions are fixed demo content; actual assessment language is independent.
-const de = {
+export const de = {
   'hero.cocoRole': 'Dein Guide', 'hero.cocoAction': 'Coco kennenlernen', 'hero.cocoTitle': 'Coco hilft dir weiter.',
   'hero.cocoPhase0': 'Seite 1 von 3', 'hero.cocoPhase1': 'Seite 2 von 3', 'hero.cocoPhase2': 'Seite 3 von 3',
   'hero.cocoHeading0': 'Dein Ratgeber für GradeCrew',
@@ -76,7 +76,7 @@ const de = {
   'hero.feedback': '„Igel“ ist ein Nomen. Die Antwort erfüllt das Kriterium und erhält den vollen Punkt.'
 };
 
-const en = {
+export const en = {
   'hero.cocoRole': 'Your guide', 'hero.cocoAction': 'Meet Coco', 'hero.cocoTitle': 'Coco helps you along.',
   'hero.cocoPhase0': 'Page 1 of 3', 'hero.cocoPhase1': 'Page 2 of 3', 'hero.cocoPhase2': 'Page 3 of 3',
   'hero.cocoHeading0': 'Your GradeCrew guide', 'hero.cocoBody0': 'I am Coco. Ask me when you have a question or need help finding your way around GradeCrew.',
