@@ -7,7 +7,7 @@ import { enGBCrewMessages, enGBCrewSourcePatterns } from '../../shared/i18n/exte
 import { workspaceMessages, workspacePatterns } from '../../shared/i18n/workspace-messages.mjs';
 import { de, en } from '../../gradecrew-hero-copy.mjs';
 import { copy } from '../../homepage/copy.mjs';
-import { candidates, manifest, patternKey } from '../../shared/i18n/ui-locales.mjs';
+import { candidates, manifest, patternKey, isCount } from '../../shared/i18n/ui-locales.mjs';
 
 const file = path => new URL('../../'+path,import.meta.url);
 const read = path => readFileSync(file(path),'utf8');
@@ -16,7 +16,10 @@ const patterns = [...enGBSourcePatterns,...enGBCrewSourcePatterns,...workspacePa
 const rows = new Map();
 function add(key, german, english) {
   if (rows.has(key) || !german || !english) throw Error('Duplicate or incomplete source: '+key);
-  rows.set(key,{key,de:german,en:english,text:''});
+  const context = key.startsWith('home.') ? 'Startseite' : key.startsWith('hero.') ? 'Einführung' :
+    key==='nav.next' ? 'Nächster Schritt' : key==='session.resume' ? 'Entwurf fortsetzen' :
+    key.startsWith('pattern:') ? 'Dynamische Meldung' : 'Oberfläche';
+  rows.set(key,{key,context,de:german,en:english,text:''});
 }
 for (const catalog of [enGBMessages,enGBCrewMessages,workspaceMessages,en]) {
   for (const [key,value] of Object.entries(catalog)) {
@@ -28,7 +31,7 @@ for (const [,german,english] of read('homepage/app.js').matchAll(/(?:tr|htmlTr)\
   const key='home.text:'+german;
   if (rows.get(key)?.en !== english) add(key,german,english);
 }
-for (const {pattern,replacement} of patterns) add(patternKey(pattern),pattern.source,replacement);
+for (const {pattern,replacement} of patterns) add(patternKey(pattern),patternKey(pattern).slice(8),replacement);
 
 export function auditSources() {
   // Check literal keys before object construction can silently hide a duplicate.
@@ -49,9 +52,21 @@ export function auditSources() {
 }
 const entries = [...rows.values()];
 const source = sha(JSON.stringify(entries));
-export function template(locale) {
+export function template(locale,previous) {
   if (!candidates.some(c=>c.locale===locale)) throw Error('Unknown language');
-  return {locale,source,entries:structuredClone(entries)};
+  const categories=new Intl.PluralRules(locale).resolvedOptions().pluralCategories;
+  const next=entries.flatMap(row=>isCount(row.key)
+    ? categories.map(plural=>({...row,plural,key:row.key+'#'+plural}))
+    : [{...row}]);
+  if (previous) {
+    if (previous.locale!==locale) throw Error('Wrong source language');
+    const old=new Map(previous.entries.map(row=>[row.key,row]));
+    for (const row of next) {
+      const match=old.get(row.key);
+      if (match && match.de===row.de && match.en===row.en && match.context===row.context) row.text=match.text;
+    }
+  }
+  return {locale,source,entries:next};
 }
 const tokens = s => JSON.stringify((s.match(/\$[1-9]\d*|\{[\w.-]+\}/g)||[]).sort());
 function validate(row,text) {
@@ -61,12 +76,13 @@ function validate(row,text) {
   }
 }
 export function compile(draft) {
-  const {locale}=template(draft.locale);
+  const {locale,entries}=template(draft.locale);
+  const expected=new Map(entries.map(row=>[row.key,row]));
   if (draft.source!==source || draft.entries.length!==entries.length) throw Error('Outdated or incomplete UI pack');
   const result=new Map();
   for (const {key,text} of draft.entries) {
-    if (!rows.has(key) || result.has(key)) throw Error('Unknown or duplicate key: '+key);
-    validate(rows.get(key),text);
+    if (!expected.has(key) || result.has(key)) throw Error('Unknown or duplicate key: '+key);
+    validate(expected.get(key),text);
     result.set(key,text);
   }
   const messages=Object.fromEntries(entries.map(({key})=>[key,result.get(key)]));
@@ -89,14 +105,20 @@ export function verifiedPaths() {
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [, ,command,arg]=process.argv;
-  verifiedPaths();
-  if (command==='export') console.log(JSON.stringify(template(arg),null,2));
+  auditSources();
+  if (command==='export') {
+    const previous=process.argv[4] && JSON.parse(readFileSync(process.argv[4],'utf8'));
+    console.log(JSON.stringify(template(arg,previous),null,2));
+  }
   else if (command==='prepare') {
     const {meta,data}=compile(JSON.parse(readFileSync(arg,'utf8')));
     mkdirSync(file('shared/i18n/packs/'),{recursive:true});
     writeFileSync(file('shared/i18n/packs/'+meta.version+'.json'),data);
-    const packs=[meta,...manifest.packs.filter(p=>p.version!==meta.version)];
+    const packs=[meta,...manifest.packs.filter(p=>p.version!==meta.version && p.locale!==meta.locale),
+      ...manifest.packs.filter(p=>p.version!==meta.version && p.locale===meta.locale &&
+        /^[a-f0-9]{64}$/.test(p.version) && JSON.parse(read('shared/i18n/packs/'+p.version+'.json')).source===source)];
+    // Other stale locales still block the build until updated; never silently withdraw them.
     writeFileSync(file('functions/lib/ui-manifest.mjs'),'export const manifest = '+JSON.stringify({schema:1,packs},null,2)+';\n');
-  } else if (command==='check') console.log(entries.length+' UI keys, '+manifest.packs.length+' optional packs');
+  } else if (command==='check') console.log(entries.length+' UI keys, '+verifiedPaths().length+' optional packs');
   else throw Error('Use check, export <locale> or prepare <file>');
 }

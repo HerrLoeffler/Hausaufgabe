@@ -1,4 +1,4 @@
-import { availableUiLocales, candidates, discover, loadUiPack, localeNotice, manifest, patternKey } from "./ui-locales.mjs";
+import { availableUiLocales, candidates, discover, loadUiPack, localeNotice, manifest, localPattern } from "./ui-locales.mjs";
 import {
   DEFAULT_LOCALE,
   canonicalizeLocale,
@@ -37,10 +37,13 @@ function choose(locale, {persist=true}={}) {
     return next;
   };
   if (!item?.version || loaded.get(target)===item.version) return commit();
-  return load(item).then(messages=>{
+  return load(item).catch(error=>{
+    if (request===selection) throw error;
+  }).then(messages=>{
     if (request!==selection) return activeLocale;
+    const rules = new Intl.PluralRules(target);
     const patterns = patternsFor(ENGLISH_LOCALE).map(({pattern})=>({
-      pattern, replacement:messages[patternKey(pattern)],
+      pattern, replacement:localPattern(pattern,messages,rules),
     }));
     patternCatalogs.delete(target);
     registerSourcePatterns(target,patterns);
@@ -57,7 +60,8 @@ export async function restorePacks() {
   configurePacks(packs);
   if (changed) return;
   const saved = urlLocaleCandidate() || storedLocaleCandidate();
-  const locale = resolveBrowserUiLocale();
+  if (!saved) return;
+  const locale = resolveBrowserUiLocale({deviceLocale:""});
   if (saved && candidates.some(c=>c.locale===saved) && !resolveSupportedLocale(saved)) {
     localeNotice(activeLocale);
   } else if (locale!==activeLocale) {
@@ -84,6 +88,10 @@ const originalDialogs = {};
 // that only translate the fixed UI prefix/suffix and preserve the embedded content.
 const PROTECTED_CONTENT_SELECTORS = Object.freeze([
   "[data-i18n-content]",
+  "#studentQuestions .markColorChoice",
+  "#secureQuestions .markColorChoice",
+  "#studentQuestions .gc-visual",
+  "#secureQuestions .gc-visual",
   "#secureTitle",
   '#secureQuestions option:not([value=""])',
   "#secureDescription",
@@ -300,7 +308,7 @@ function splitWhitespace(value) {
   return { leading, core: text.slice(leading.length, end), trailing };
 }
 
-function translateTextNode(node, { force = false } = {}) {
+function translateTextNode(node) {
   if (!node || node.nodeType !== 3 || shouldSkipTextNode(node)) return;
   const current = node.nodeValue || "";
   if (!current.trim()) return;
@@ -324,7 +332,7 @@ function attributeStateFor(element) {
   return state;
 }
 
-function translateAttribute(element, attribute, { force = false } = {}) {
+function translateAttribute(element, attribute) {
   const current = element.getAttribute(attribute);
   if (!current) return;
   const state = attributeStateFor(element);
@@ -337,7 +345,7 @@ function translateAttribute(element, attribute, { force = false } = {}) {
   if (current !== rendered) element.setAttribute(attribute, rendered);
 }
 
-function translateSemanticElement(element, key, { force = false } = {}) {
+function translateSemanticElement(element, key) {
   const current = element.textContent || "";
   const previous = semanticStates.get(element);
   const sourceFallback = previous && current === previous.rendered

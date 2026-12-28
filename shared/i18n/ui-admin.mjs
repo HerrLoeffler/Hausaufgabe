@@ -30,6 +30,10 @@ export function installUiAdmin(root, {
     body.querySelectorAll('button').forEach(button=>{button.disabled=true;});
     status.textContent='Verbindung wird geprüft …';
     try {
+      if (change?.enabled && !verified.has(change.version)) {
+        await load(change);
+        verified.add(change.version);
+      }
       if (change) await set(change);
       const state=registry.packs.length ? await read() : {projectId,activeVersions:{}};
       if (state.projectId!==projectId) throw Error('Wrong environment');
@@ -49,7 +53,6 @@ export function installUiAdmin(root, {
         sample.dataset.i18nIgnore='1';
         const action=make('button',active?'Ausblenden':'Freischalten');
         action.dataset.release=locale;
-        action.disabled=!active && !verified.has(version);
         preview.onclick=async()=>{
           preview.disabled=true;
           try {

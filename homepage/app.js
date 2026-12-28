@@ -85,7 +85,7 @@ function coordinateSvg() {
       marks+=`<circle cx="${X(x)}" cy="${Y(y)}" r="8" fill="${name==='A'?'#2869c8':'#e6844f'}" stroke="white" stroke-width="2"/><text x="${X(x)+10}" y="${Y(y)-9}" class="point-label">${name}</text>`;
   }
   const position=point[currentPoint] ? `${point[currentPoint].x} | ${point[currentPoint].y}` : tr('noch nicht gesetzt','not placed yet');
-  return `<svg data-grid="coordinate" tabindex="0" class="graph-svg" viewBox="40 10 280 280" role="application" aria-label="${htmlTr('Koordinatensystem; gewählten Punkt mit Pfeiltasten verschieben','Coordinate plane; move the selected point with arrow keys')}. ${currentPoint}: ${position}">${lines}${marks}<rect x="52" y="22" width="256" height="256" fill="transparent"/></svg>`;
+  return `<svg data-grid="coordinate" tabindex="0" class="graph-svg" viewBox="40 10 280 280" role="application" aria-label="${htmlTr('Koordinatensystem; gewählten Punkt mit Pfeiltasten verschieben','Coordinate plane; move the selected point with arrow keys')}. ${currentPoint}: ${esc(position)}">${lines}${marks}<rect x="52" y="22" width="256" height="256" fill="transparent"/></svg>`;
 }
 
 function protractor(degrees) {

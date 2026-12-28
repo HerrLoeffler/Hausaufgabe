@@ -56,7 +56,9 @@ export async function loadUiPack({locale,version}, request = fetch) {
 }
 
 export function patternKey(pattern) {
-  return 'pattern:' + pattern.source;
+  let index=0;
+  const example=pattern.source.slice(1,-1).replace(/\((?:\\d\+|\.\*|\.\+)\)/g,()=>'$'+(++index)).replace(/\\([.?])/g,'$1');
+  return 'pattern:' + example;
 }
 export function localeNotice(locale) {
   const text = locale.startsWith('en') ? 'Language unavailable. Your current language is still in use.' :
@@ -67,4 +69,18 @@ export function localeNotice(locale) {
   status.setAttribute('role','status');
   status.textContent = text;
   document.body.append(status);
+}
+
+// Only counts use plural rules. Task numbers, codes and captured user text stay literal.
+export function isCount(key) {
+  return key.startsWith('pattern:') && /^(Emmi hat )?\$1 (Aufgabe|Punkt|Minute|Abgabe|Erstellung|ausgewählt|offen)/.test(key.slice(8));
+}
+export function localPattern(pattern,messages,rules) {
+  const key=patternKey(pattern);
+  if (!isCount(key) || !messages[key+'#other']) return messages[key];
+  return (_, ...args)=>{
+    const form=rules.select(Number(args[0]));
+    const text=messages[key+'#'+form] || messages[key+'#other'];
+    return text.replace(/\$(\d+)/g,(_token,n)=>args[Number(n)-1]);
+  };
 }

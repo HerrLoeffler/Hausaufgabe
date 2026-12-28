@@ -1,3 +1,4 @@
+import { patternKey } from "./shared/i18n/ui-locales.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -56,7 +57,7 @@ for (const runtime of ["legacy", "secure"]) {
       const api = installBrowserI18n({ userLocale: "en-GB" });
       configurePacks([{ locale:"ar-SA", version:"a".repeat(64) }], async()=>({
         ...enGBMessages, "source:Weiter":"UI ONLY", "source:True":"UI ONLY", "source:Richtig":"UI ONLY",
-        ...Object.fromEntries(enGBSourcePatterns.map(({pattern,replacement})=>["pattern:"+pattern.source,replacement])),
+        ...Object.fromEntries(enGBSourcePatterns.map(({pattern,replacement})=>[patternKey(pattern),replacement])),
       }));
       await api.setLocale("ar-SA");
       assert.equal(dom.window.document.documentElement.dir,"rtl");

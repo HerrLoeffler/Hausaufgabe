@@ -1723,7 +1723,7 @@ async function renderLocalDraftList() {
       const card = document.createElement("article");
       card.className = "card aiJobCard";
       card.innerHTML = `<div><strong>Lokaler Bearbeitungsstand · ${escapeHtml(draft.quiz?.title || "Neuer Test")}</strong>
-        <p>${Number(draft.questions?.length || 0)} Aufgaben · zuletzt lokal gesichert ${escapeHtml(new Date(draft.savedAt).toLocaleString("de-DE"))}</p>
+        <p>${Number(draft.questions?.length || 0)} Aufgaben · zuletzt lokal gesichert ${escapeHtml(new Date(draft.savedAt).toLocaleString(globalThis.GradeCrewI18n?.locale || "de-DE"))}</p>
         <small>Nur in diesem Browser verfügbar. Zum Übertragen auf andere Geräte im Editor „Speichern“ wählen.</small></div>
         <div class="quizActions"><button class="button secondary resumeDraft" data-i18n-key="session.resume" type="button">Bearbeitung fortsetzen</button>
         <button class="button ghost discardDraft" type="button">Lokalen Stand verwerfen</button></div>`;
