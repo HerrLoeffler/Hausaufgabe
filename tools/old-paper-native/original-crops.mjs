@@ -1,6 +1,6 @@
 // Extract original, unannotated page rectangles. Only the public worksheet
 // importer assigns sourceSha256, task extents and field rectangles.
-export async function originalCrops(sheet,{flexible=false}={}) {
+export async function originalCrops(sheet,{flexible=false,wholeTasks=false}={}) {
   const fail=()=>{throw Error('Das Originalblatt und die Antwortfelder passen nicht sicher zusammen.')};
   if(sheet?.version!==1 || !/^[a-f0-9]{64}$/.test(sheet.sourceSha256) || !Array.isArray(sheet.pages) || !sheet.pages.length)fail();
   const result=[];
@@ -41,7 +41,7 @@ export async function originalCrops(sheet,{flexible=false}={}) {
           rect:{x,y,w,h},labels:rows.map(r=>r.role==='cell'?'Tabelle '+r.table+', Zeile '+r.row+', Spalte '+r.column:
             r.role==='label'?'Beschriftung':r.role==='grid'?'Rechenweg':r.role==='writing'?'Text':'Antwort')});
       };
-      if(flexible&&!(f.length===18&&new Set(f.map(r=>r.table)).size===3&&f.every(r=>r.role==='cell'))){
+      if(wholeTasks||flexible&&!(f.length===18&&new Set(f.map(r=>r.table)).size===3&&f.every(r=>r.role==='cell'))){
         // No guessed subtask boundaries. Every page without frames is retained.
         cut('',Math.max(0,left),Math.max(0,top),Math.min(p.width,right),Math.min(p.height,bottom),f,true);
         continue;

@@ -90,8 +90,10 @@ function originalRules(doc) {
   const style=doc.createElement('style'); style.dataset.gcOriginalSheet='';
   style.textContent=`
     .gc-original-window{max-width:100%;min-width:0;overflow:auto;overscroll-behavior-inline:contain;padding:2px}
-    .gc-original-stage{position:relative;width:100%;margin-inline:auto;isolation:isolate}
-    .gc-original-stage>figure{display:block!important;line-height:0!important;margin:0!important;border:none!important;padding:0!important;width:100%!important;max-width:none!important;max-height:none!important}
+    /* The hidden text of display:contents labels can still create an
+       anonymous line box. Bind percentages to the image, never this line. */
+    .gc-original-stage{position:relative;display:block;width:100%;min-height:0!important;margin-inline:auto;isolation:isolate;line-height:0!important;font-size:0!important;contain:size}
+    .gc-original-stage>figure{position:absolute!important;inset:0!important;height:100%!important;display:block!important;line-height:0!important;margin:0!important;border:none!important;padding:0!important;width:100%!important;max-width:none!important;max-height:none!important}
     .gc-original-stage>figure img{display:block!important;width:100%!important;height:auto!important;max-width:none!important;max-height:none!important;object-fit:contain!important;margin:0!important;border:none!important;padding:0!important;border-radius:0!important}
     .gc-original-stage .gc-original-path{display:contents!important;font-size:0!important;line-height:0!important;visibility:hidden!important}
     .gc-original-stage .gc-original-path>:not(.gc-original-path,.gc-original-input){display:none!important}
@@ -106,7 +108,7 @@ function originalRules(doc) {
     .gc-original-header{position:absolute!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;overflow:hidden!important;white-space:nowrap!important}
     .gc-original-switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
     .gc-original-switch[hidden]{display:none!important}
-    .gc-original-switch button{cursor:pointer}
+    .gc-original-switch button{cursor:pointer;min-height:44px;white-space:normal}
   `;
   doc.head.append(style);
 }
@@ -164,6 +166,7 @@ export async function mountOriginalView(section,q) {
   figure.before(bar);
   const viewport=doc.createElement('div');viewport.className='gc-original-window';
   const stage=doc.createElement('div');stage.className='gc-original-stage';
+  stage.style.aspectRatio=frame.width+' / '+frame.height;
   viewport.append(stage);
   const minWidth=Math.ceil(Math.max(420,...frame.fields.map(f=>24*frame.width/f.h)));
   stage.style.minWidth=minWidth+'px';

@@ -1,3 +1,5 @@
+import {mountReview} from './review-ui.mjs';
+import {paperFieldLimit} from './answer-fields.mjs';
 import {recoverTable} from './table-recovery.mjs';
 import {recognizeLayers,currentLayerCard,restoreLayerCard,applyLayerChange,layeredDraft,layerPlan} from './paper-flow.mjs';
 import {originalCrops} from './original-crops.mjs';
@@ -91,113 +93,93 @@ export function mountPaperFlow({host,bridge,file,sheet,current,ideas,open,readSc
   const live=()=>!signal.aborted&&current()&&host.isConnected;
   const panel=layerNode(doc,'section',null,'gc-paper-flow');
   panel.dataset.telemetryPrivate='';
-  const heading=layerNode(doc,'strong','Aufgabenblatt');
-  const nav=layerNode(doc,'div',null,'gc-paper-nav');
-  const page=layerNode(doc,'img');page.alt='Originalseite';page.decoding='async';
-  const frame=layerNode(doc,'div',null,'gc-paper-frame');
-  const info=layerNode(doc,'p','Text, Bilder und Eingabefelder werden erkannt …');
-  const mode=layerButton(doc,'Original zeigen',()=>{original=!original;draw();});
-  const select=layerNode(doc,'select');select.setAttribute('aria-label','Seite im Original');
-  sheet.pages.forEach((p,i)=>{
-    const option=layerNode(doc,'option','Seite '+p.page+' von '+sheet.pages.length);option.value=String(i);select.append(option);
-  });
-  const canvas=layerNode(doc,'div',null,'gc-paper-page');
-  frame.append(canvas);nav.append(heading,select,mode);panel.append(nav,frame,info);host.append(panel);
-  let index=0,original=false,elements=null;
-  function draw(){
-    const p=sheet.pages[index];page.src=p.image;page.alt='Originalseite '+p.page;
-    mode.textContent=original?'Bereiche zeigen':'Original zeigen';
-    canvas.replaceChildren(page);
-    if(original)return;
-    const areas=[...p.fields,...(elements?.pages[index]?.items||[])].slice(0,600);
-    for(const f of areas){
-      const type=f.kind==='image'?'Bild':f.kind==='text'?'Text':'Antwortfeld';
-      const box=layerNode(doc,'span');box.title=type;box.dataset.part=type;
-      for(const [key,n] of Object.entries({left:f.x/p.width,top:f.y/p.height,width:f.w/p.width,height:f.h/p.height}))box.style[key]=n*100+'%';
-      canvas.append(box);
-    }
-  }
-  select.onchange=()=>{index=select.selectedIndex;draw();};draw();
+  const review=layerNode(doc,'dialog',null,'gcr-dialog');review.setAttribute('aria-label','Aufgabenblatt prüfen');
+  review.dataset.telemetryPrivate='';
+  const descriptors=sheet.pages.flatMap(p=>p.tasks.map(t=>({id:String(t.task),page:p.page,
+    fields:p.fields.filter(f=>f.task===t.task)})));
+  const verified=reviewed(descriptors);
+  const title=layerNode(doc,'strong','Original übernehmen');
+  const info=layerNode(doc,'p','Aufgaben und Bilder bleiben im Original. Prüfe die blauen Antwortfelder und passe sie direkt auf dem Blatt an.');
+  const result=layerNode(doc,'p');result.setAttribute('role','status');
+  const btn=layerButton(doc,'Original prüfen und bearbeiten',()=>show());
+  btn.className='button primary';
+  panel.append(title,info,btn,result);
+  host.prepend(panel);
   const extracted=readLayers(file,sheet,signal).catch(()=>null);
+  let editor=null,scores=verified||[],alternative=null,busy=false;
+  const blocked=layerPlan(descriptors,[]).find(r=>r.format);
+  const fallback={pages:sheet.pages.map(p=>({page:p.page,items:[]}))};
   const ready=(async()=>{
-    elements=await extracted;
-    if(!live()||!elements)return;
-    draw();
-    const counts=elements.pages.flatMap(p=>p.items);
-    const n=counts.filter(p=>p.kind==='image').length;
-    info.textContent=(counts.length-n)+' Textbereiche · '+n+' Bilder · '+sheet.pages.reduce((s,p)=>s+p.fields.length,0)+' mögliche Eingabefelder. Erkennung bitte prüfen.';
-    if(!bridge?.layered)return;
-    const crops=await cut(sheet,{flexible:true});
-    if(!live()||!crops.length)return;
-    const rows=layerPlan(crops,[]);
-    const controls=layerNode(doc,'details');
-    controls.append(layerNode(doc,'summary','Als bearbeitbare Aufgaben übernehmen'));
-    const notice=layerNode(doc,'p','Bitte die Punkte vergleichen. Nur sicher erkannte Tabellen werden automatisch bewertet. Offene Antworten bitte prüfen. Das Lösungsblatt wird nicht übernommen.');
-    const list=layerNode(doc,'div',null,'gc-paper-scores');
-    const boxes=rows.map((r,i)=>{
-      const label=layerNode(doc,'label');
-      const field=layerNode(doc,'input');field.type='number';field.min='0.5';field.max='100';field.step='0.5';
-      field.placeholder='Punkte';field.setAttribute('aria-label','Punkte für Aufgabe '+(i+1));
-      field.oninput=()=>{field.dataset.changed='1';};
-      const count=r.mode==='complex'?'mehr als 12 Felder · Sammelantwort prüfen':r.mode==='free'?'freie Antwort':r.fields+' Eingabe'+(r.fields===1?'':'n');
-      label.append(layerNode(doc,'span',(i+1)+'. Seite '+r.page+' · '+count),field);list.append(label);return field;
-    });
-    const check=layerNode(doc,'input');check.type='checkbox';
-    const consent=layerNode(doc,'label');consent.append(check,doc.createTextNode(' Die Ausschnitte sind vollständig und die Punkte stimmen.'));
-    const message=layerNode(doc,'p');message.setAttribute('role','status');
-    let alternative=null;
-    const blocked=rows.find(r=>r.format);
-    const draft=layerButton(doc,'Im GradeCrew-Editor öffnen',async()=>{
-      if(!live()||draft.disabled)return;
-      const points=boxes.map(b=>Number(b.value));
-      const bad=points.findIndex(n=>!Number.isInteger(2*n)||n<0.5||n>100);
-      if(bad!==-1){message.textContent='Bitte die Punkte für Aufgabe '+(bad+1)+' prüfen.';boxes[bad].focus();return;}
-      if(!check.checked){message.textContent='Bitte zuerst Ausschnitte und Punkte bestätigen.';check.focus();return;}
-      draft.disabled=true;
-      const selected=alternative;
-      try{
-        await open(async(makeId,valid)=>{
-          const copy=await layeredDraft({sheet,crops,elements,points,makeId,signal,current:()=>valid()&&live()});
-          for(const row of rows){
-            if(row.mode!=='table'||(selected&&row===blocked))continue;
-            const table=await recoverTable(copy.questions[row.i]).catch(()=>null);
-            if(!live()||!valid())throw Error('Auswahl geändert');
-            if(table)copy.questions[row.i]=table;
-          }
-          if(selected&&blocked){
-            const row=copy.questions[blocked.i];
-            // Use an explicit replacement, never append a second scored copy.
-            copy.questions[blocked.i]={...structuredClone(selected),id:row.id,position:row.position,points:row.points};
-          }
-          return copy;
-        });
-      }catch{if(live())message.textContent='Die Übernahme wurde gestoppt. Bitte Dateiauswahl und Berechtigung prüfen.';}
-      finally{draft.disabled=false;}
-    });
-    list.addEventListener('input',()=>{check.checked=false;});
-    controls.append(notice,list,consent,draft,message);
-    if(blocked){
-      const model=layerNode(doc,'section',null,'gc-paper-model');
-      model.append(layerNode(doc,'p','Aufgabe '+(blocked.i+1)+' · Das Format lässt sich nicht vollständig zuordnen. Eine freie Antwort ist vorbereitet.'));
-      panel.append(model);
-      void offerAutomaticModel({host:model,bridge,current:live,authorize,requiredCells:blocked.format==='table'?blocked.fields:0,idea:ideas.find(v=>v.format===blocked.format),
-        accept:value=>{alternative=value;check.checked=false;notice.textContent=value?
-          'Aufgabe '+(blocked.i+1)+' wird durch den neuen Modellvorschlag ersetzt. Die Punkte bleiben erhalten. Bitte die neue Lösung prüfen.':
-          'Das Original wird mit offenen Antworten zur manuellen Korrektur übernommen.';}});
-    }
-    panel.append(controls);
-    const checked=reviewed(crops);
-    if(checked){
-      boxes.forEach((field,i)=>{field.value=String(checked[i]);});
-      notice.textContent='29 Punkte aus dem geprüften Dateipaar. Die drei Punkte für Aufgabe 8 stammen aus der Lösung. Bei geprüften Tabellen zählt jede richtige Zelle ½ Punkt. Offene Antworten bitte prüfen.';
-      return;
-    }
-    let marks=[];
-    try{marks=await readScores(sheet,{signal});}catch{}
-    if(!live())return;
-    const scored=layerPlan(crops,marks);
-    if(check.checked||draft.disabled)return;
-    boxes.forEach((field,i)=>{if(!field.dataset.changed&&scored[i].points)field.value=String(scored[i].points);});
-  })().catch(()=>{if(live())info.textContent='Das Original ist verfügbar. Nicht alle Bereiche konnten sicher zugeordnet werden.';});
-  return {ready,extracted,dispose(){ctl.abort();panel.remove();page.removeAttribute('src');}};
+    if(verified)return;
+    try{
+      const marks=await readScores(sheet,{signal});
+      if(!live())return;
+      scores=layerPlan(descriptors,marks).map(r=>r.points);
+      editor?.suggest(scores);
+    }catch{ /* The original is usable even if local OCR cannot be loaded. */ }
+  })();
+  if(blocked){
+    const modelHost=layerNode(doc,'section',null,'gc-paper-model');
+    modelHost.append(layerNode(doc,'p','Aufgabe '+(blocked.i+1)+(blocked.fields>paperFieldLimit?
+      ' hat viele Felder. Teile sie im Original in Abschnitte.':' hat kein erkanntes Feld. Ergänze es im Original oder lass die Antwort frei.')));
+    panel.append(modelHost);
+    void offerAutomaticModel({host:modelHost,bridge,current:live,authorize,requiredCells:blocked.format==='table'?blocked.fields:0,
+      idea:ideas?.find(v=>v.format===blocked.format),accept:value=>{
+        alternative=value;
+        // Switching to an explicit replacement requires renewed confirmation.
+        if(editor)editor.dispose();
+        editor=null;
+        info.textContent=value?'Aufgabe '+(blocked.i+1)+' wird durch den bestätigten Vorschlag ersetzt. Prüfe diesen im Editor.':
+          'Das unveränderte Aufgabenbild bleibt erhalten.';
+      }});
+  }
+  async function commit(layout,points){
+    if(!live()||busy||!review.open)throw Error('Bitte die Dateiauswahl erneut prüfen.');
+    const valid=()=>live()&&review.open;
+    busy=true;
+    try{
+      await open(async(makeId,current)=>{
+        const guarded=()=>current()&&valid();
+        if(!guarded())throw Error('Auswahl geändert.');
+        const crops=await cut(layout,{flexible:true,wholeTasks:true});
+        if(!guarded())throw Error('Auswahl geändert.');
+        const elements=await extracted||fallback;
+        const copy=await layeredDraft({sheet:layout,crops,elements,points,makeId,signal,current:guarded});
+        for(const row of layerPlan(crops,[])){
+          if(row.mode!=='table'||(alternative&&row.i===blocked.i))continue;
+          const table=await recoverTable(copy.questions[row.i]).catch(()=>null);
+          if(!guarded())throw Error('Auswahl geändert.');
+          if(table)copy.questions[row.i]=table;
+        }
+        if(alternative&&blocked){
+          const same=layout.pages.every((p,i)=>JSON.stringify(p.tasks)===JSON.stringify(sheet.pages[i].tasks)&&
+            p.fields.length===sheet.pages[i].fields.length&&p.fields.every((f,j)=>['x','y','w','h','task'].every(k=>f[k]===sheet.pages[i].fields[j][k])));
+          if(!same)throw Error('Bitte vor einer Änderung am Original den Modellvorschlag zurücknehmen.');
+          const q=copy.questions[blocked.i];
+          copy.questions[blocked.i]={...structuredClone(alternative),id:q.id,position:q.position,points:q.points};
+        }
+        return copy;
+      });
+    }catch(e){
+      if(!live())return;
+      if(/^(Bitte |Aufgabe |Das Originalblatt|Für diese Aufgabe)/.test(e.message))throw e;
+      throw Error('Übernahme gestoppt. Prüfe die Dateiauswahl, Berechtigung und Punkte.');
+    }finally{busy=false;}
+  }
+  function finish(){if(!busy){review.close();btn.focus();}}
+  review.oncancel=e=>{if(busy)e.preventDefault();};
+  function show(){
+    if(!live()||busy)return;
+    if(!review.isConnected)doc.body.append(review);
+    review.showModal();
+    if(!editor)editor=mountReview(review,{sheet,scores,commit,finish,notice:alternative?info.textContent:
+      verified?'Die 29 Punkte stammen aus dem geprüften Dateipaar. Aufgabe 8 wurde anhand des Lösungsblatts ergänzt.':
+      'Übernimm nur die Aufgabenblätter. Kontrolliere die Punkte und ergänze die Lösungen im Editor.'});
+    editor.refresh();
+  }
+  return {ready,extracted,dispose(){
+    ctl.abort();editor?.dispose();editor=null;
+    if(review.open)review.close();
+    review.remove();panel.remove();
+  }};
 }

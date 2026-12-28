@@ -1,7 +1,6 @@
 // Assemble scoped hosting files from a verified staging snapshot. Does not publish.
-import {readFileSync,writeFileSync,mkdirSync,copyFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
-import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 import {buildSecure} from './secure-build.mjs';
 const [appDir,uploadDir,out,secureDir=appDir]=process.argv.slice(2);
@@ -390,7 +389,7 @@ const parts=[
   localText('answer-fields.mjs'),
   localText('owned-template.mjs'),
   localText('original-crops.mjs'),
-  ...['pdf-elements.mjs','layout-repair.mjs','scan-elements.mjs','paper-parts.mjs','paper-flow.mjs','layer-store.mjs','table-recovery.mjs','parts-editor.mjs','oskar-auto.mjs','layer-ui.mjs']
+  ...['pdf-elements.mjs','layout-repair.mjs','review-model.mjs','review-ui.mjs','scan-elements.mjs','paper-parts.mjs','paper-flow.mjs','layer-store.mjs','table-recovery.mjs','parts-editor.mjs','oskar-auto.mjs','layer-ui.mjs']
     .map(name=>localText(name).replace(/^import .*$/gm,'')),
   localText('original-view.mjs').replace(/^import .*$/gm,''),
   localText('import-revision.mjs'),
@@ -401,4 +400,4 @@ const parts=[
   localText('sheet-room.mjs').replace(/^import .*$/m,'').replace(/^export /gm,'')
 ];
 writeFileSync(join(out,'paper-check.mjs'),parts.join('\n'));
-copyFileSync(fileURLToPath(new URL('paper-check.css',import.meta.url)),join(out,'paper-check.css'));
+writeFileSync(join(out,'paper-check.css'),localText('paper-check.css')+'\n'+localText('review-ui.css'));

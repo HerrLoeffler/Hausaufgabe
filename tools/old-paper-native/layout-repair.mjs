@@ -4,11 +4,11 @@ import {readPaperElements} from './pdf-elements.mjs';
 // optional solution nor its annotations are inputs to this module.
 const repairedElements=new WeakMap();
 export const embeddedForSheet=sheet=>repairedElements.get(sheet);
-const layoutInside=(a,b)=>a.x>=b.x&&a.y>=b.y&&a.x+a.w<=b.x+b.w&&a.y+a.h<=b.y+b.h;
+export const layoutInside=(a,b)=>a.x>=b.x&&a.y>=b.y&&a.x+a.w<=b.x+b.w&&a.y+a.h<=b.y+b.h;
 const layoutOverlap=(a,b)=>Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x))*
   Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y));
-const layoutClash=(a,b)=>layoutOverlap(a,b)>.25*Math.min(a.w*a.h,b.w*b.h);
-const layoutOrder=(a,b)=>Math.abs(a.y-b.y)<.2*Math.min(a.h,b.h)?a.x-b.x:a.y-b.y;
+export const layoutClash=(a,b)=>layoutOverlap(a,b)>.25*Math.min(a.w*a.h,b.w*b.h);
+export const layoutOrder=(a,b)=>Math.abs(a.y-b.y)<.2*Math.min(a.h,b.h)?a.x-b.x:a.y-b.y;
 const identityLabel=/^(?:(?:vor[- ]?(?:und )?)?name|nachname|klasse|datum|schule|note|punkte|unterschrift|bewertung|erreichte punkte|date|class)\s*[:._]*$/iu;
 
 function layoutHeadings(items,page){

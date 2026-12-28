@@ -399,6 +399,9 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
     const checked=!!ready && ready.paper===sourceFile && ready.key===solutionFile && ready.bundle===(input.files[0]||null);
     if(!busy) start.textContent=operation?'Bitte warten …':!checked?'Dateien prüfen':ready.result.draft?'Im Editor öffnen':'Mit Remy digitalisieren';
     if(operation||room) start.disabled=true;
+    const originalReady=checked&&!!ready?.result.layout&&!ready?.bundle&&owned?.layered;
+    if(originalReady)start.textContent='Alternativ mit Remy neu erstellen';
+    start.classList.toggle('paperAlternative',Boolean(originalReady));
     const locked=busy || !!operation;
     autoOption.hidden=!owned?.oskar||!owned?.layered||!pdf(sourceFile)||!!input.files[0]||checked;
     autoModel.disabled=locked||autoOption.hidden;
@@ -499,7 +502,9 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
     } else show('Dateiauswahl geprüft · Keine lokale Layoutanalyse der Probe.');
     if(layout?.fields>0 && layout.groups>0){
       const startLocal=button(doc,'Original lokal ausprobieren',()=>tryOriginal(startLocal));
-      review.append(startLocal,el(doc,'p','Ohne KI · Die Testeingaben bleiben lokal und verändern den Online-Entwurf nicht.'));
+      const extra=el(doc,'details','','paperPackage');
+      extra.append(el(doc,'summary','Weitere Vorschauoptionen'),startLocal,el(doc,'p','Dieser separate Probelauf startet mit der erkannten Fassung und speichert keine Eingaben.'));
+      review.append(extra);
     }
     if(result.omitted){
       review.dataset.kind='warn';

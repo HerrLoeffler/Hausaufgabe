@@ -82,7 +82,10 @@ export async function prepareOwnedPaper({pair,quiz,uid,questions,scale,clean,val
 // exercise 8. No points are inferred from a similar page layout alone.
 export function reviewedLayerPoints(pair,crops){
   const spec=reviewedLayouts.get(pair);
-  if(!spec||crops.length!==11)return null;
+  if(!spec)return null;
+  if(crops.length===spec.counts.length && crops.every((c,i)=>c.id===String(i+1)&&c.fields.length===spec.counts[i]))
+    return spec.points.slice();
+  if(crops.length!==11)return null;
   const ids=['1a','1b','1c','2','3','4','5','6','7','8','9'];
   const sizes=[6,6,6,...spec.counts.slice(1)];
   if(crops.some((c,i)=>c.id!==ids[i]||c.fields.length!==sizes[i]))return null;

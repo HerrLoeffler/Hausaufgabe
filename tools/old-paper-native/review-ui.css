@@ -1,0 +1,98 @@
+/* Shared by the staging dialog and the private file. No app-wide overrides. */
+.gcr-dialog{margin:auto;padding:0;border:1px solid #c8d6ed;box-shadow:0 12px 50px #12274b38;border-radius:20px;max-width:none;max-height:none;width:min(1510px,calc(100vw - 32px));height:calc(100dvh - 32px);overflow:hidden;background:#fff}
+.gcr-dialog::backdrop{background:#152a4766}
+.gcr-review{background:#fff;font:400 15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#142942;height:100%;display:flex;flex-direction:column;text-align:left;overflow:hidden;--gcr-stroke:#d8e2f0;--gcr-brand:#2857cb;--gcr-wash:#edf4ff}
+.gcr-review [hidden]{display:none!important}
+.gcr-review *{box-sizing:border-box;min-width:0;letter-spacing:normal}
+.gcr-review :is(button,input,select,textarea,summary){font:inherit;margin:0;text-transform:none;text-indent:0}
+.gcr-review :is(button,select,.gcr-points,summary){cursor:pointer;min-height:44px;background:white;border:1px solid #c4d2e8;border-radius:10px;font-size:14px;font-weight:600;line-height:1.3;color:#21437a;padding:9px 13px;box-shadow:none;width:auto;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.gcr-review select{display:block;appearance:auto;padding-inline:9px}
+.gcr-review :is(button,summary):hover:not(:disabled){background:#f1f6ff;border-color:#96b5e9}
+.gcr-review :is(button,select,input,textarea,summary,.gcr-scroll):focus-visible{outline:3px solid #2857cb;outline-offset:2px;z-index:5}
+.gcr-review button:disabled{opacity:.52;cursor:default}
+.gcr-head,.gcr-toolbar,.gcr-head-actions,.gcr-nav,.gcr-tabs,.gcr-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gcr-head,.gcr-toolbar{justify-content:space-between;border-bottom:1px solid var(--gcr-stroke);padding:12px 22px}
+.gcr-head{padding-block:15px}
+.gcr-name{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}
+.gcr-name strong{color:#162948;font-size:21px;letter-spacing:-.03em}
+.gcr-total,.gcr-field-text,.gcr-hint,.gcr-notice,.gcr-consent,.gcr-status{font-size:14px;line-height:1.45;color:#455d7c}
+.gcr-total{font-weight:550}
+.gcr-review .gcr-icon{width:44px;font:500 27px/1 Arial,sans-serif;padding:0}
+.gcr-tabs{background:#edf1f8;gap:0;padding:3px;border-radius:12px}
+.gcr-review .gcr-tab{background:none;color:#405779;border-color:transparent;padding-inline:20px}
+.gcr-review .gcr-tab[aria-pressed=true]{color:#1e4cbe;background:#fff;box-shadow:0 1px 5px #21395720}
+.gcr-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gcr-review .gcr-row button{padding-inline:6px}
+.gcr-review .gcr-row [aria-pressed=true],.gcr-review .gcr-primary{background:var(--gcr-brand);color:#fff;border-color:var(--gcr-brand)}
+.gcr-review .gcr-primary:hover:not(:disabled),.gcr-review .gcr-row [aria-pressed=true]:hover:not(:disabled){background:#2046ad;color:white}
+.gcr-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(292px,27%,344px);min-height:0;flex:1}
+.gcr-body:not(:has(.gcr-side)){grid-template-columns:minmax(0,1fr)}
+.gcr-scroll{background:#e8eef6;overflow:auto;overscroll-behavior:contain;padding:22px;scroll-padding:22px;min-height:0}
+.gcr-paper{position:relative;margin:0 auto;background:white;box-shadow:0 2px 14px #15315020;isolation:isolate;line-height:1}
+.gcr-paper>img{display:block;position:static;width:100%;height:auto;max-height:none;padding:0;border:none;border-radius:0;margin:0;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.gcr-review .gcr-paper>.gcr-box,.gcr-review .gcr-answer,.gcr-area,.gcr-ghost{display:block;position:absolute;box-sizing:border-box;border:1px solid #2e69ceba;background:#4385f31a;min-width:0;min-height:0;max-height:none;max-width:none;border-radius:3px;padding:0;margin:0;box-shadow:none;line-height:1.1}
+.gcr-review .gcr-paper>.gcr-box{touch-action:none;user-select:none;cursor:move;overflow:visible}
+.gcr-review .gcr-paper>.gcr-box:is([aria-pressed=true],:hover){z-index:2;background:#306ef326;border-color:#1d56cc;outline:2px solid #1d5ada;outline-offset:0}
+.gcr-review .gcr-handle{display:none;position:absolute;bottom:-13px;right:-13px;width:28px;height:28px;cursor:nwse-resize;touch-action:none}
+.gcr-review .gcr-box[aria-pressed=true] .gcr-handle{display:block}
+.gcr-handle::after{content:"";position:absolute;inset:5px;border:2px solid white;border-radius:50%;background:#2356c9;box-shadow:0 1px 5px #1a356c55}
+.gcr-area{pointer-events:none;outline:1px dashed #5979b940;border:none;background:transparent}
+.gcr-area.gcr-found{outline:3px solid #2356c9}
+.gcr-review:not([data-tool=""]) .gcr-paper{touch-action:none;cursor:crosshair}
+.gcr-review:not([data-tool=""]) .gcr-paper .gcr-box{pointer-events:none}
+.gcr-review .gcr-ghost{outline:2px dashed #2356c9;pointer-events:none}
+.gcr-review .gcr-answer{font:500 16px/1.18 Arial,sans-serif;resize:none;overflow:auto;color:#10294b;padding:1px 4px;box-shadow:none}
+.gcr-review .gcr-answer:focus{z-index:3;background:white;outline:2px solid var(--gcr-brand);outline-offset:0}
+.gcr-side{border-left:1px solid var(--gcr-stroke);display:flex;flex-direction:column;min-height:0;overflow:auto}
+.gcr-panel{flex:1 0 auto;padding:20px 19px;display:grid;align-content:start;gap:15px}
+.gcr-summary{font-size:18px;font-weight:700;letter-spacing:-.025em}
+.gcr-tools,.gcr-scores,.gcr-footer,.gcr-selected,.gcr-merge{display:grid;gap:10px}
+.gcr-review .gcr-selected{padding:10px;background:var(--gcr-wash);border-radius:10px}
+.gcr-review .gcr-remove{color:#a12729}
+.gcr-review .gcr-more summary{border:none;width:100%;background:#f1f5fb;font-weight:600}
+.gcr-more summary:after{content:" ▾";margin-left:7px}
+.gcr-more[open] summary:after{content:" ▴"}
+.gcr-more>button,.gcr-more>.gcr-merge{margin-top:8px;width:100%}
+.gcr-scores{border-top:1px solid var(--gcr-stroke);padding-top:16px;gap:6px}
+.gcr-task-row{display:grid;align-items:center;grid-template-columns:1fr 76px;gap:8px}
+.gcr-review .gcr-locate{display:flex;align-items:baseline;gap:2px 8px;justify-content:space-between;flex-wrap:wrap;padding:6px;border-color:transparent;text-align:left}
+.gcr-locate span{font-size:13px;font-weight:400;color:#475f7d}
+.gcr-locate .gcr-check,.gcr-status[data-error=true]{color:#973b11}
+.gcr-review .gcr-points{display:block;width:100%;cursor:text;padding:6px;font-size:16px;color:#142942}
+.gcr-review .gcr-points[aria-invalid=true]{border:2px solid #a55025}
+.gcr-status,.gcr-notice{margin:0 18px 12px;background:#edf4ff;padding:11px 12px;border-radius:10px;overflow-wrap:anywhere}
+.gcr-status[data-error=true]{background:#fff2df}
+.gcr-notice{margin:0}
+.gcr-footer{position:sticky;bottom:0;padding:16px 19px 18px;background:#fff;border-top:1px solid var(--gcr-stroke)}
+.gcr-footer:empty{display:none}
+.gcr-consent{display:flex;align-items:flex-start;gap:10px;cursor:pointer;font-weight:500;min-height:44px}
+.gcr-review .gcr-consent input{width:20px;height:20px;min-width:20px;min-height:20px;accent-color:var(--gcr-brand)}
+.gcr-review .gcr-primary{min-height:48px;font-size:15px}
+@media(max-width:890px){
+ .gcr-dialog{width:100%;height:100dvh;border-radius:0;border:0}
+ .gcr-head,.gcr-toolbar{padding:10px 12px}
+ .gcr-head{flex-wrap:nowrap}
+ .gcr-head-actions{flex:none}
+ .gcr-name{display:block}.gcr-name strong{font-size:18px}.gcr-name .gcr-total{font-size:13px}
+ .gcr-scroll{padding:12px}
+ .gcr-review .gcr-tab{padding-inline:12px}
+}
+@media(max-width:740px){
+ .gcr-review{overflow:auto}
+ .gcr-toolbar,.gcr-nav,.gcr-tabs{gap:4px;justify-content:center}
+ .gcr-toolbar{display:grid;grid-template-columns:1fr;gap:7px}
+ .gcr-nav{display:grid;grid-template-columns:44px minmax(100px,1fr) 44px minmax(78px,1fr)}
+ .gcr-review select{padding-inline:3px;font-size:13px}
+ .gcr-review .gcr-tab{flex:1 1 0;padding-inline:4px;white-space:nowrap;font-size:13px}
+ .gcr-body,.gcr-body:not(:has(.gcr-side)){display:flex;flex-direction:column;flex:1 0 auto}
+ .gcr-scroll{height:56dvh;min-height:305px;overscroll-behavior:auto;padding:8px}
+ .gcr-body:not(:has(.gcr-side)) .gcr-scroll{height:auto;flex:1 1 60dvh}
+ .gcr-side{display:block;border:none;overflow:visible}
+ .gcr-footer{position:static}
+ .gcr-panel{padding:14px;gap:10px}
+ .gcr-summary{font-size:16px}
+ .gcr-head-actions .gcr-button{padding-inline:9px;font-size:13px}
+ .gcr-head{flex-wrap:wrap;gap:6px}
+ .gcr-review .gcr-handle{width:44px;height:44px;bottom:-22px;right:-22px}
+ .gcr-review .gcr-handle:after{inset:12px}
+}
