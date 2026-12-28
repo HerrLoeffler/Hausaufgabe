@@ -29,13 +29,15 @@ export const getDoc=async r=>snap(r.path),getDocs=async r=>many(r.path),onSnapsh
   return ()=>{clearTimeout(timer);listeners.get(r.path).delete(emit)};
 };
 const no=()=>{throw Error('Unerwartete Aktion im Bedienungstest');};
-export const setDoc=async(r,delta)=>{
-  if(delta.published===true)no();
-  dbData[r.path]={...dbData[r.path],...delta};
+// A normal question save replaces the document. Merging unconditionally
+// resurrects obsolete original-paper layout data after a format conversion.
+export const setDoc=async(r,delta,options={})=>{
+  if(delta.published===true||delta.shareEnabled===true||options.mergeFields)no();
+  dbData[r.path]=options.merge?{...dbData[r.path],...delta}:{...delta};
   if(r.path.startsWith('quizzes/'))await window.__demoStore([[r.path,dbData[r.path]]]);
 };
-export const updateDoc=setDoc;
-export const runTransaction=async(_db,fn)=>fn({get:getDoc,set:setDoc,update:setDoc});
+export const updateDoc=(r,delta)=>setDoc(r,delta,{merge:true});
+export const runTransaction=async(_db,fn)=>fn({get:getDoc,set:setDoc,update:updateDoc});
 export const addDoc=no,deleteDoc=no,createUserWithEmailAndPassword=no,signInWithEmailAndPassword=no,
   sendPasswordResetEmail=no,sendEmailVerification=no,signOut=no,updateProfile=no,connectAuthEmulator=no,
   connectFirestoreEmulator=no,connectFunctionsEmulator=no,ref=no,uploadBytesResumable=no,deleteObject=no;
@@ -80,7 +82,7 @@ export const httpsCallable=(_,name)=>async request=>{
 };
 export const writeBatch=()=>{
   const changes=[];
-  return {set:(...args)=>changes.push(args),update:(...args)=>changes.push(args),
+  return {set:(...args)=>changes.push(args),update:(r,delta)=>changes.push([r,delta,{merge:true}]),
     delete:no, commit:async()=>{for(const entry of changes)await setDoc(...entry);}};
 };
 export const getCountFromServer=async r=>({data:()=>({count:many(r.path).size})});

@@ -43,3 +43,20 @@ Der Bildschirmtest erwartet das geprüfte Paar SHEET und KEY. Das Werkzeug speic
 Der Einstieg der Testumgebung ist an ihren Hostnamen gebunden. Die Aufzeichnung nutzt in einem leeren Kontext diese Adresse. Jede Anfrage wird vorab abgefangen und aus dem lokalen Verzeichnis oder der Testdatenquelle beantwortet, alle übrigen werden abgewiesen. Service Worker sind deaktiviert. Chrome läuft bei diesem Test zusätzlich im Offlinemodus. WebKit würde in diesem Modus auch die lokal abgefangene Navigation verweigern. Keine Anmeldung, Serververbindung, Modellabfrage oder Veröffentlichung.
 
 Bei Angabe des lokalen kompilierten assessment-core.js als CORE startet nach der Vorschau zusätzlich der getrennte Schülerzugang. Die Breite ist standardmäßig 390 Pixel. Die echte Vertragsbildung, Eingabebereinigung und Auswertung laufen innerhalb des Tests. Die Funktionen für Start, Wiederaufnahme und Abgabe antworten aus dem Arbeitsspeicher. Geprüft werden die Maße jedes sichtbaren Feldes, der Wechsel der Darstellungsart, die Wiederherstellung von 53 Eingaben und das Fehlen der freiwilligen Nebenrechnung sowie privater Lösungen. Ohne CORE enthält der Nachweis keine Schülerabnahme. Die Testdateien sind ausschließlich für lokale Entwicklungszweige vorgesehen.
+
+## Vom Original zur Remy-Aufgabe
+
+Die dritte Anleitung verwendet die sieben erhaltenen Aufgaben und zwei manuell ausgewählte Antwortformate aus dem Staging-Beispiel. Die Eingabedateien, das ausgefüllte Lehrerbeispiel, alle Aufnahmen und die Stimme bleiben privat. SHEET und KEY sind das oben beschriebene Dateipaar. EXERCISE ist eine lokale JSON-Datei mit den Schlüsseln text, question und options. Das erste Feld enthält den vorbereiteten Rucksacktext, in dem die 65 noch markiert wird. Die beiden anderen enthalten die Fahrradfrage und vier Antworten, davon sind die erste und dritte richtig. CORE ist die lokale assessment-core.js. Sprache und Zeitmarken stehen in convert.json, die Aufnahme dauert 66,5 Sekunden.
+
+```sh
+GC_ASSESSMENT_CORE="$CORE" node tools/remy-tutorial/capture-convert.cjs "$WEB" "$BUILD" "$TAKE" "$SHEET" "$KEY" "$EXERCISE"
+GC_ASSESSMENT_CORE="$CORE" GC_CHECK=1 GC_COMPARE=1 GC_STUDENT_WIDTH=820 node tools/remy-tutorial/capture-convert.cjs "$WEB" "$BUILD" "$CHECK" "$SHEET" "$KEY" "$EXERCISE"
+node tools/remy-tutorial/render-convert.cjs "$TAKE" "$WAV" "$OUT" proof
+node tools/remy-tutorial/render-convert.cjs "$TAKE" "$WAV" "$OUT"
+```
+
+Der Ablauf benötigt das passende WebKit. Die freigegebene Grafiksitzung ist auf macOS Voraussetzung. Die Speicherung und der getrennte Schülerstart werden ausschließlich im Arbeitsspeicher nachgebildet. Erst nach der sichtbaren Speicherbestätigung wird die Vorschau geöffnet. Der Test prüft auch den Wechsel vom bereits gespeicherten Original zur Mischfassung. Eine vollständige Schreiboperation ersetzt den Datensatz inklusive alter Layoutschlüssel. Nur ausdrückliche Teiländerungen werden in den Testbestand eingemischt.
+
+GC_COMPARE erzeugt 18 Aufnahmen der leeren Karten. Bei den sieben unveränderten Aufgaben müssen die Bilddaten, CSS-Koordinaten und die auf Bildpixel gerundeten Maße jedes Eingabefeldes übereinstimmen. Die Prüfsumme der Bildschirmabbildung wird getrennt erfasst, da sich die Höhe vorausgehender Aufgaben ändern kann. Beim erneuten Öffnen des Schülerzugangs werden drei ausgefüllte Lücken, die Auswahl und 46 reguläre Originaleingaben geprüft. Die Nebenrechnung bleibt außerhalb der Abgabe. Zwei richtige Kreuze ergeben vier Punkte, alle vier Kreuze null. Der Prüflauf vergleicht auch zwei Schreibweisen für die Eurobeträge.
+
+Die Regie verwendet die aufgezeichneten Bildausschnitte. Sie lässt bei den beiden Übernahme-Schaltflächen den leeren Zwischenraum der rechten Spalte aus. Alle sichtbaren Steuerelemente, Häkchen und Texte stammen aus dem Browser. Das Beispiel zeigt eine didaktische Änderung. Die Auswahl der Fahrradpreise ersetzt die ursprüngliche schriftliche Begründung.

@@ -130,6 +130,7 @@ async function original({assets,build,out,files,playwright,engine='chromium',raw
     await shot('editor',54.12);
     await click('save',55.38,'#saveQuizBtn');
     await p.waitForFunction(()=>window.__demoCalls?.some(r=>r.name==='syncQuestionAudioDrafts'));
+    await p.locator('#saveState').filter({hasText:'Auf dem Server gespeichert'}).waitFor();
     const rows=Object.entries(t.quizzes).filter(([k])=>k.includes('/questions/')).map(([,q])=>q).sort((a,b)=>a.position-b.position);
     assert.deepEqual(rows.map(q=>q.points),scores);
     assert.equal(JSON.stringify(t.quizzes).includes(value),false);
