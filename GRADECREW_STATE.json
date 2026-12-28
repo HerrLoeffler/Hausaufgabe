@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "observed_at": "2026-12-28T15:22:12.876Z",
+  "observed_at": "2026-12-28T17:34:01.543Z",
   "repository": "HerrLoeffler/Hausaufgabe",
   "registry_branch": "main",
   "description": "Zentrale, datierte Release- und Workstream-Sicht. Vor Änderungen Remote-Branches, CI und Deployments erneut prüfen.",
@@ -1139,11 +1139,11 @@
       "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
       "scope": "Isolated test project only",
       "branch": "feature/local-staging-remy-probe-20261228",
-      "source_commit": "60735119c7c16ae7710f79be3a8f6760ea617e77",
+      "source_commit": "8cfcb526bfe6c8be96ee3f6ea26e78fa7bef9f86",
       "stage": "staging_deployed",
       "project": "gradecrew-staging-2026",
-      "hosting_version": "52c9d683895edbe4",
-      "verified_at": "2026-12-28T15:12:01.889Z",
+      "hosting_version": "d09119c3833a19fe",
+      "verified_at": "2026-12-28T17:33:36.079Z",
       "handoff": "workstreams/remy-preisrechnung-20261228.md"
     }
   },
@@ -6123,26 +6123,27 @@
       "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
       "branch": "feature/local-staging-remy-probe-20261228",
       "stage": "staging_deployed",
-      "verification_scope": "Angemeldete Schüleransicht aus zwei privaten Entwürfen mit jeweils neun Aufgaben, neun Bildern und 29 Punkten geprüft. 54 Originalfelder oder sieben Originale plus bearbeitbare Lücken und Mehrfachauswahl. Keine reale Klassenabgabe.",
+      "verification_scope": "Zwei Varianten mit je zwei fiktiven Personen abgegeben, 212 Eingabestände abgeglichen. Eigene Wilma-Prüfung je Aufgabenfassung ausgeliefert.",
       "staging": {
         "date": "2026-12-28",
         "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
-        "commit": "60735119c7c16ae7710f79be3a8f6760ea617e77",
-        "tree": "900e01e8c52c5d9801030253df5d2b1f22a48239",
+        "commit": "8cfcb526bfe6c8be96ee3f6ea26e78fa7bef9f86",
+        "tree": "a64a436044725f7c5d9bc3d3d43333bffc289a2c",
         "project": "gradecrew-staging-2026",
         "type": "hosting:selective",
-        "ci_run": 52322490344,
+        "ci_run": 52347983839,
         "ci_status": "success",
-        "release": "1798470705087000",
-        "verified_at": "2026-12-28T15:12:01.889Z",
-        "hosting_version": "52c9d683895edbe4",
-        "previous_version": "8b9f5358fa8501de",
+        "release": "1798479195104000",
+        "verified_at": "2026-12-28T17:33:36.079Z",
+        "hosting_version": "d09119c3833a19fe",
+        "previous_version": "52c9d683895edbe4",
         "paths": [
-          "/paper-check.mjs",
-          "/paper-check.css"
+          "/app.js",
+          "/paper-check.css",
+          "/paper-check.mjs"
         ],
         "verified_files": 929,
-        "unchanged_files": 927,
+        "unchanged_files": 926,
         "public_urls_verified": 12,
         "hosting_config_unchanged": true,
         "functions_changed": false,
@@ -6153,9 +6154,9 @@
       "owner": "GradeCrew · Remy-Proben",
       "user_test": "pending",
       "handoff": "workstreams/remy-preisrechnung-20261228.md",
-      "source_commit": "60735119c7c16ae7710f79be3a8f6760ea617e77",
+      "source_commit": "8cfcb526bfe6c8be96ee3f6ea26e78fa7bef9f86",
       "runtime_merged_into_main": false,
-      "next_action": "Martin prüft die gespeicherten Varianten. Physische Geräte und Wilma separat offen. Kein Productionauftrag."
+      "next_action": "Vorschläge im Klassenkonto vergleichen, neue PDFs nativ importieren und erneut testen. Keine Productionfreigabe."
     }
   ],
   "deployments": [
@@ -6448,6 +6449,33 @@
       ],
       "verified_files": 929,
       "unchanged_files": 927,
+      "public_urls_verified": 12,
+      "hosting_config_unchanged": true,
+      "functions_changed": false,
+      "rules_deployed": false,
+      "production_changed": false,
+      "user_test": "pending"
+    },
+    {
+      "date": "2026-12-28",
+      "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
+      "commit": "8cfcb526bfe6c8be96ee3f6ea26e78fa7bef9f86",
+      "tree": "a64a436044725f7c5d9bc3d3d43333bffc289a2c",
+      "project": "gradecrew-staging-2026",
+      "type": "hosting:selective",
+      "ci_run": 52347983839,
+      "ci_status": "success",
+      "release": "1798479195104000",
+      "verified_at": "2026-12-28T17:33:36.079Z",
+      "hosting_version": "d09119c3833a19fe",
+      "previous_version": "52c9d683895edbe4",
+      "paths": [
+        "/app.js",
+        "/paper-check.css",
+        "/paper-check.mjs"
+      ],
+      "verified_files": 929,
+      "unchanged_files": 926,
       "public_urls_verified": 12,
       "hosting_config_unchanged": true,
       "functions_changed": false,
@@ -7187,11 +7215,11 @@
     },
     "remy_original_20261228": {
       "stage": "staging_deployed",
-      "source_commit": "60735119c7c16ae7710f79be3a8f6760ea617e77",
+      "source_commit": "8cfcb526bfe6c8be96ee3f6ea26e78fa7bef9f86",
       "report": "workstreams/remy-preisrechnung-20261228.md",
-      "hosting_version": "52c9d683895edbe4",
-      "scope": "Angemeldete Schüleransicht aus zwei privaten Entwürfen mit jeweils neun Aufgaben, neun Bildern und 29 Punkten geprüft. 54 Originalfelder oder sieben Originale plus bearbeitbare Lücken und Mehrfachauswahl. Keine reale Klassenabgabe.",
-      "verified_at": "2026-12-28T15:12:01.889Z",
+      "hosting_version": "d09119c3833a19fe",
+      "scope": "Zwei Varianten mit je zwei fiktiven Personen abgegeben, 212 Eingabestände abgeglichen. Eigene Wilma-Prüfung je Aufgabenfassung ausgeliefert.",
+      "verified_at": "2026-12-28T17:33:36.079Z",
       "production_changed": false
     }
   },

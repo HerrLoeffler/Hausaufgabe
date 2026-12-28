@@ -21,3 +21,9 @@ Die Lehrkraft kann pro Aufgabe das Original behalten oder die Aufgabe manuell in
 - Keine Klassenfreigabe, keine echte Prüfungsabgabe, kein Zugriff mit Schülerkonto, kein physischer Gerätewechsel und keine neue Wilma-Korrektur. Keine neuen Modellaufträge. Die früheren Versuche und das Budget bleiben bestehen. Die frühere Warnung der Sprachvorgabe für neue Entwürfe bleibt separat zu prüfen.
 
 Der beauftragte Test in der angemeldeten Schüleransicht ist erledigt. Martin kann beide privaten Entwürfe unter Meine Tests vergleichen und die Formate in Aufgabe 5 und 9 bearbeiten. Persönliche Abnahme sowie ein getrennter Geräte- und Abgabetest bleiben offen. Keine Productionfreigabe.
+
+### 28.12.2026 · 17.34 UTC · Isolierte Staging-Klasse und neue Korrekturoberfläche
+
+Beide früheren Entwürfe unverändert. Zwei geschützte Testkopien, offene Bewertungskriterien vor Freigabe nachgetragen. Zwei künstliche Konten und je zwei Abgaben bestätigt, alle Eingabestände geprüft. Die zuvor separat erreichbare Wilma-Ansicht schlug für beide Dreisätze 6/6 vor. Die gespeicherten Aufgabenfassungen unterscheiden sich vom Editor. Bei einem Hinweis wurde kein Auftrag gestartet, weil der ursprüngliche Kontext nicht eindeutig zugeordnet wurde. Neues Gesamtlimit für diese Tests zusätzlich 3 €, bisher 2 Starts mit 5.026 Mikro-Euro. Historische Grenze getrennt. Keine Änderungen an den Kontingenten.
+
+8cfcb526bfe6c8be96ee3f6ea26e78fa7bef9f86 · CI 52347983839 erfolgreich. Aktiv auf gradecrew-staging-2026 · d09119c3833a19fe · Release 1798479195104000, vorher 52c9d683895edbe4. 3 Webdateien geändert, 926 unverändert, Konfiguration unverändert. 929 Hostingdateien und 12 öffentliche URLs geprüft. 177 Modultests, 4 Breiten mit simulierter Korrektur. Keine Änderungen an der KI- oder Rollenlogik. Nächster Schritt ist der Abgleich der echten serverseitigen Vorschläge und der Entscheidungsspeicherung. Separater Fachbranch, keine Zusammenführung, keine Productionfreigabe.
