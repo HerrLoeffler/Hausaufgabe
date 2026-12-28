@@ -87,9 +87,9 @@ function element(tag,text){
 }
 
 import {gray,quality} from './page-mosaic.mjs';
-import {borders,outline,createPage,paint,NX,NY,N,point,inverse} from './sheet-plane.mjs?v=20261217-16';
+import {borders,outline,createPage,paint,NX,NY,N,point,inverse} from './sheet-plane.mjs?v=20261228-17';
 
-const VERSION='Scan 16';
+const VERSION='Scan 17';
 // Collect numeric counters only. Never copy DOM text, device labels,
 // exception strings, timestamps, identifiers, coordinates or image data.
 const reasons=new Map([
@@ -512,7 +512,18 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
       if(error)reject(new Error(error));else resolve(value);
     }
     function cancel(){finish(null);}
-    function hide(){if(document.hidden)cancel();}
+    function pauseCapture(message){
+      if(done)return;
+      if(!mosaic?.progress)return cancel();
+      stop(true);showNative();warn();
+      count.textContent='Kamera pausiert';live.textContent='';
+      hint.textContent='Dein Scan bleibt erhalten.';
+      note.textContent=message||'Zum Fortsetzen zeig dieselbe Seite.';
+      actions.replaceChildren(control('Weiter scannen',()=>start(true),true));
+      if(mosaic.frames>=3)actions.append(control('Ansehen',()=>review(mosaic.complete)));
+      actions.append(exit);
+    }
+    function hide(){if(document.hidden&&stream)pauseCapture();}
     const exit=control('Abbrechen',cancel);
     dialog.oncancel=cancel;
     if(signal.aborted)return cancel();
@@ -613,12 +624,16 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
           name==='NotReadableError'||name==='AbortError'?
           'Die Kamera ist gerade belegt. Schließe andere Kamera-Apps und versuche es erneut.':
           'Die Kamera konnte nicht gestartet werden ('+name+'). Versuche es erneut oder nutze „Seite fotografieren“.';
+        if(resume&&mosaic?.progress)return pauseCapture(text);
         finish(null,text);
       };
       try{
         const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:2560},height:{ideal:1920}},audio:false});
         if(token!==serial){media.getTracks().forEach(t=>t.stop());return;}
-        stream=media;track=media.getVideoTracks()[0];track.onended=()=>fail({name:'NotReadableError'});
+        stream=media;track=media.getVideoTracks()[0];track.onended=()=>{
+          if(token===serial)mosaic?.progress?pauseCapture():fail({name:'NotReadableError'});
+        };
+        if(document.hidden){pauseCapture();return;}
         video.srcObject=media;
         void continuousFocus(track);
         let playError;
@@ -629,8 +644,8 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         let sameSpot,stillViews=0,contextSpot,contextUntil=0;
         let lastLocated=-Infinity,lastMessage='',lostAt,lastView;
         let lastClock=NaN,lastPaint=0,lastSample=-Infinity,lastStats=-Infinity,misses=0,analysisErrors=0;
-        let previousProbe,stallSince=0,changesAt=0,changed='',waiting=false,hintAt=0;
-        let previousId,previousTime,fullCost=0,overruns=0,native=false,draining=false;
+        let previousProbe,previousDirect=false,stallSince=0,changesAt=0,changed='',waiting=false,hintAt=0;
+        let previousId,previousTime,unverified=false,fullCost=0,overruns=0,native=false,draining=false;
         let previousPose,shakeSince=0,shakes=0,awaitingSample=false,lastCue;
         let lastAdvance=performance.now(),nextSeries=0,followUps=0;
         let nextPlay=lastAdvance+800,playing=false;
@@ -647,20 +662,29 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
         // At most one callback generation may advance the pipeline. Safari
         // may repeat mediaTime for a live MediaStream, while presentedFrames
         // continues to identify genuinely new camera frames.
+        function breakSequence(){
+          dropDetails();mosaic?.discontinuity();draining=false;followUps=0;
+          lastSample=lastLocated=-Infinity;lastView=previousPose=sameSpot=contextSpot=undefined;
+          contextUntil=stillViews=shakes=misses=hintAt=0;lostAt=undefined;awaitingSample=false;
+        }
         function clockTick(){tick(false);}
         function schedule(){
           if(token!==serial)return;
           const generation=++scheduleGeneration;
           if(typeof video.requestVideoFrameCallback==='function'){
             try{
-              callback=video.requestVideoFrameCallback((time,meta)=>{
+              callback=video.requestVideoFrameCallback((_time,meta)=>{
                 if(token!==serial||generation!==scheduleGeneration)return;
                 callback=null;clearTimeout(timer);
-                if(meta?.presentedFrames!=null&&meta.presentedFrames===previousId&&meta.mediaTime===previousTime){
-                  clockTick();return;
-                }
-                previousId=meta?.presentedFrames;previousTime=meta?.mediaTime;
-                tick(true,previousId);
+                const id=meta?.presentedFrames,time=meta?.mediaTime;
+                // WebKit can leave mediaTime at zero on a valid live feed.
+                // A repeated frame identifier cannot become a new vote
+                // merely because the playback clock continued ticking.
+                const fresh=Number.isSafeInteger(id)?id!==previousId:
+                  Number.isFinite(time)&&time!==previousTime;
+                if(id<previousId||time<previousTime)breakSequence();
+                previousId=id;previousTime=time;
+                tick(fresh,id);
               });
               timer=setTimeout(()=>{
                 if(token!==serial||generation!==scheduleGeneration)return;
@@ -680,7 +704,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
           try{
             const w=video.videoWidth,h=video.videoHeight,now=performance.now();
             if(lastPaint&&now-lastPaint>650&&!waiting){
-              metrics.stalled();
+              metrics.stalled();breakSequence();
               warn();
               showNative();
               count.textContent='Kamera pausiert';note.textContent='Dein Scan bleibt erhalten.';
@@ -692,10 +716,12 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
               const scale=512/Math.max(w,h);
               const width=Math.round(w*scale),height=Math.round(h*scale);
               if(!overlay.width||sourceWidth!==w||sourceHeight!==h){
-                if(!resume||sourceWidth!==w||sourceHeight!==h)clear();
+                if(mosaic?.progress)breakSequence();
+                else clear();
+                previousProbe=undefined;unverified=false;
                 lastAdvance=now;nextSeries=0;followUps=0;lastSample=-Infinity;
                 fullCost=0;overruns=0;native=false;stillViews=0;sameSpot=null;previousPose=null;lastView=undefined;shakes=0;awaitingSample=false;
-                resume=false;canFinish=false;
+                canFinish=!!(mosaic?.progress&&mosaic.frames>=3);
                 sourceWidth=w;sourceHeight=h;map.hidden=!mosaic;
                 probe.width=overlay.width=width;probe.height=overlay.height=height;
                 // Retain a 2560px camera feed, bounding the four early
@@ -703,7 +729,15 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 const f=Math.min(1,2560/Math.max(w,h));
                 shot.width=Math.round(w*f);shot.height=Math.round(h*f);
                 resolution.textContent=live.title='Kamerabild '+w+' × '+h+' px · Verarbeitung '+shot.width+' × '+shot.height+' px';
-                actions.replaceChildren(...(mosaic?[restart,exit]:[exit]));
+                if(canFinish)finishScan.textContent=mosaic.complete?'Fertig':'Ansehen';
+                actions.replaceChildren(...(canFinish?[finishScan,restart,exit]:mosaic?[restart,exit]:[exit]));
+              }
+              if(anchor&&anchor.landscape!==(w>h)){
+                showNative();warn();lastPaint=now;waiting=false;
+                count.textContent='Kamera gedreht';live.textContent='';
+                hint.textContent=anchor.landscape?'Dreh das Handy wieder quer.':'Dreh das Handy wieder hochkant.';
+                note.textContent='Dein Scan bleibt erhalten.';
+                schedule();return;
               }
               // Keep a single source exposure for both the tint and writing.
               // Under load use native playback + page map. In that mode a
@@ -722,21 +756,33 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 (mosaic.targetDensity>=1.05||misses>0||awaitingSample);
               const cadence=closePass?Math.min(interval,Math.max(92,fullCost+38)):interval;
               const due=!drain&&(!mosaic||mosaic.frames<2||now-lastSample>=cadence);
-              const directProbe=native&&!due&&!followUps&&misses<3;
+              const trackingOnly=mosaic?.frames>=2&&(!!drain||(!due&&!followUps));
+              const directProbe=presented&&!unverified&&trackingOnly&&native&&!due&&!followUps&&misses<3;
               if(!directProbe)source.drawImage(video,0,0,shot.width,shot.height);
               ctx.drawImage(directProbe?video:shot,0,0,width,height);
               const pixels=ctx.getImageData(0,0,width,height),im=gray(pixels);
               // Some MediaStreams stop reporting both timestamps and rVFC.
               // Only admit a fallback sample on evidence of a new exposure.
-              if(!presented&&previousProbe&&video.currentTime===lastClock&&previousProbe.length===im.values.length){
-                stallSince ||= now;
+              const fallback=!presented&&(typeof video.requestVideoFrameCallback==='function'||video.currentTime===lastClock);
+              if(fallback&&previousDirect){
+                // Reset the comparison baseline when switching from a
+                // one-step video resize to the full-exposure canvas.
+                previousDirect=false;previousProbe=im.values;unverified=true;
+                schedule();return;
+              }
+              if((fallback||unverified)&&previousProbe&&previousProbe.length===im.values.length){
+                if(!presented)stallSince ||= now;
                 let changed=0;
                 for(let i=0;i<im.values.length;i+=13)
                   if(Math.abs(im.values[i]-previousProbe[i])>2&&++changed>=8)break;
-                if(changed<8){schedule();return;}
+                if(changed<8){
+                  if(presented){unverified=false;stallSince=0;}
+                  schedule();return;
+                }
               }
+              unverified=fallback;
               if(presented)stallSince=0;
-              previousProbe=im.values;lastClock=video.currentTime;
+              previousDirect=directProbe;previousProbe=im.values;lastClock=video.currentTime;
               clearTimeout(watch);waiting=false;
               examined++;metrics.frame(now,frameId);
               const edges=borders(im);
@@ -759,7 +805,7 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 canFinish=false;draining=false;
               }
               if(!anchor&&edges.H){
-                anchor=inspect(pixels);
+                anchor=inspect(pixels);anchor.landscape=w>h;
                 if(!anchor.signature){
                   anchor.signature=Array(192).fill(0);
                   const [l,t]=edges.quad[0],[r,b]=edges.quad[2];
@@ -782,7 +828,6 @@ export function scanPage({number,previous=[],signal,practice=false,recognition=f
                 // Leave a presentation opportunity between expensive captures.
                 // Keep tracking the target, but never queue extra costly bursts.
                 if(native&&fullCost>50)followUps=0;
-                const trackingOnly=mosaic.frames>=2&&(!!drain||(!due&&!followUps));
                 const before=mosaic.audit?.targetFixed,covered=mosaic.count,frames=mosaic.frames;
                 const H=mosaic.merge(im,edges,shot,false,trackingOnly,now);
                 pose=H;fast=mosaic.moving;

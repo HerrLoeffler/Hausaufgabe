@@ -460,7 +460,7 @@ function motionMatch(letters,frame,H,H0){
 export function tracker(ref,H0){
   const focus=focusIndex(ref,H0);
   let locate=referenceTracker(ref,H0),renewed=false;
-  return (im,edges,archived=false,aim)=>{
+  const track=(im,edges,archived=false,aim)=>{
     const H=locate(im,edges,archived,!renewed,aim);
     // Replace a soft initial template once, only after matching the same
     // complete page. Never chain successive close-ups into the reference.
@@ -469,6 +469,8 @@ export function tracker(ref,H0){
     }
     return H;
   };
+  track.discontinuity=()=>locate.discontinuity();
+  return track;
 }
 // Six degrees of freedom for narrow crops where perspective is poorly
 // conditioned. Require the same two-dimensional spread as consensus().
@@ -496,7 +498,7 @@ function referenceTracker(ref,H0){
   const featuresAt=(nx,ny)=>landmarks(orig,box,nx,ny).map(p=>({...p,uv:point(inv,p.x,p.y)}))
     .filter(p=>p.uv.every(a=>a>.045&&a<.955));
   const features=featuresAt(13,18),sparse=features.length<13*18/2;
-  let nearFeatures,interiorFeatures;
+  let nearFeatures,interiorFeatures,closeFeatures;
   // A pair of short lines cannot constrain an eight-parameter transform.
   // Cache only corners whose ink is concentrated in one narrow band.
   const bands=unit.map(([u,v])=>{
@@ -521,7 +523,7 @@ function referenceTracker(ref,H0){
   function detail(im,H,x,y){
     return across(im,H,x,y)-.5*(across(im,H,x-.012,y)+across(im,H,x+.012,y));
   }
-  let fine,ink;
+  let fine,ink,extraFine;
   function fineSamples(){
     return fine??=pts.map(([x,y])=>[x+.0045,y,detail(orig,H0,x+.0045,y)]).filter(p=>Math.abs(p[2])>8);
   }
@@ -533,11 +535,30 @@ function referenceTracker(ref,H0){
       aa+=a*a;bb+=b*b;ab+=a*b;
       n++;
     }
+    // A very small crop may have insufficient interleaved detail.
+    // Probe a second, disjoint subpixel grid instead of reducing evidence.
+    if(n<64&&n>=32&&H[0]>2.5*H0[0]){
+      extraFine??=pts.map(([x,y])=>[x,y+.003,detail(orig,H0,x,y+.003)]).filter(p=>Math.abs(p[2])>8);
+      for(const [x,y,a] of extraFine){
+        const b=detail(frame,H,x,y);
+        if(!Number.isFinite(b))continue;
+        aa+=a*a;bb+=b*b;ab+=a*b;
+        n++;
+      }
+    }
     return n>=64?ab/Math.sqrt(aa*bb):0;
   }
-  let last=H0,prior,lost=0,key;
-  return function locate(im,edges,archived,allowRecovery,aim){
-    if(im.width!==orig.width||im.height!==orig.height)return;
+  let last=H0,prior,lost=0,key,turn;
+  let width=orig.width,height=orig.height;
+  function locate(im,edges,archived,allowRecovery,aim){
+    // A changed sensor crop shifts the principal point. Translate the
+    // search seed only. Every accepted pose still needs fresh matches.
+    if(im.width!==width||im.height!==height){
+      if(archived||(im.width>im.height)!==(width>height))return;
+      locate.discontinuity();
+      last=mul([1,0,(im.width-width)/2,0,1,(im.height-height)/2,0,0,1],last);
+      width=im.width;height=im.height;
+    }
     const frame=soften(im);
     // At > 1.8× magnification a 3 px probe can fall entirely inside
     // a stroke. Retry at twice the radius only with stronger independent
@@ -560,7 +581,7 @@ function referenceTracker(ref,H0){
       // a shaded reference. An equal shadow cannot identify a page.
       (letters.length<10*anchors.length||letters.length<2*fineSamples().length||textDetail(frame,H)>.32);
     function scaledMatch(H){
-      if(!known.length&&!archived&&aim&&prior&&lost<=1&&H[0]>1.6*H0[0]&&H[0]<3.4*H0[0]){
+      if(!known.length&&!archived&&aim&&H[0]>1.6*H0[0]&&H[0]<3.4*H0[0]){
         // Match the bandwidth of the original low-resolution writing
         // at high magnification. This is used only for identification.
         const probe=H[0]>2.5*H0[0]?(broad??=soften(soften(scaled()))):scaled();
@@ -587,6 +608,10 @@ function referenceTracker(ref,H0){
         if(aim&&H[0]>1.24*H0[0]){
           if(!key||lost||H[0]/key.H[0]>1.19||H[0]/key.H[0]<.86)key={frame,H};
         }else key=null;
+        // A brief pause at maximum zoom erases the live velocity.
+        // Retain the preceding, verified pose for one reversal hypothesis.
+        turn=key&&!known.length&&!lost&&prior&&Math.abs(H[0]-last[0])<4&&
+          last[0]-prior[0]>4&&last[0]-prior[0]<last[0]*.2?prior:null;
         prior=lost>1?null:last;last=H;lost=0;
       }
       return H;
@@ -608,16 +633,66 @@ function referenceTracker(ref,H0){
        similarity(pts,frame,edges.H)>.58&&lettering(letters,frame,edges.H)>.65&&
        lettering(anchors,frame,edges.H)>.84)return keep(edges.H);
     const atRim=known.length===1&&known.some(([x,y,u,v])=>Math.min(x?im.width-u:u,y?im.height-v:v)<10);
+    // Fit an incremental similarity. A full projective fit of sparse
+    // close-up strokes can distort the unseen edge of the page.
+    function incremental(samples,minSpan=36){
+      let x=0,y=0,u=0,v=0;
+      for(const [a,b,c,d] of samples){x+=a;y+=b;u+=c;v+=d;}
+      const n=samples.length;x/=n;y/=n;u/=n;v/=n;
+      let dot=0,cross=0,den=0;
+      for(const [a,b,c,d] of samples){
+        dot+=(a-x)*(c-u)+(b-y)*(d-v);
+        cross+=(a-x)*(d-v)-(b-y)*(c-u);
+        den+=(a-x)**2+(b-y)**2;
+      }
+      if(den<n*minSpan**2)return;
+      const a=dot/den,b=cross/den;
+      return [a,-b,u-a*x+b*y,b,a,v-a*y-b*x,0,0,1];
+    }
+    // A close-up can contain only a narrow column of writing. A projective
+    // fit through that column can magnify a subpixel matching error into a
+    // large displacement in the empty half of the frame. First test a
+    // similarity in original camera pixels, so no cumulative drift is added.
+    function direct(rows){
+      if(rows.length<9)return;
+      const samples=rows.map(([x,y,u,v])=>[...point(H0,x,y),u,v]);
+      function residual([a,b,c,d],[x,y,u,v]){
+        return (a*x-b*y+c-u)**2+(b*x+a*y+d-v)**2;
+      }
+      let best=[],seed=31;
+      const pick=()=>samples[(seed=seed*16807%2147483647)%samples.length];
+      for(let i=0;i<48;i++){
+        const [x,y,u,v]=pick(),[s,t,p,q]=pick(),dx=s-x,dy=t-y,r=dx*dx+dy*dy;
+        if(r<625)continue;
+        const a=((p-u)*dx+(q-v)*dy)/r,b=((q-v)*dx-(p-u)*dy)/r;
+        const guess=[a,b,u-a*x+b*y,v-b*x-a*y];
+        const support=samples.filter(p=>residual(guess,p)<2.4**2);
+        if(support.length>best.length)best=support;
+      }
+      let H;
+      for(const tol of [1.8,1.35,1.35]){
+        const n=best.length;
+        if(n<Math.max(9,samples.length*.55))return;
+        const step=incremental(best,25);
+        if(!step)return;
+        H=mul(step,H0);
+        const model=[step[0],step[3],step[2],step[5]];
+        best=samples.filter(p=>residual(model,p)<tol*tol);
+      }
+      if(best.length>=9&&H&&valid(H)&&lettering(letters,broad||scaled(),H)>.62&&textDetail(broad||scaled(),H)>.54)return H;
+    }
     function fit(prediction,target=false){
       const warp=mul(prediction,inv),rows=[],zoom=Math.abs(warp[0]/warp[8]);
       // A cropped corner or magnified interior contains only a fraction
       // of the original landmarks. Sample more densely only in these views.
       const samples=known.length===1&&!target?(nearFeatures??=featuresAt(17,24)):
+        !known.length&&aim&&!archived&&zoom>2.25?(closeFeatures??=featuresAt(31,43)):
         (!known.length||target)&&zoom>1.75?(interiorFeatures??=featuresAt(21,29)):features;
       // A dense page already has native texture across at least half the
       // landmark grid. Preserve this detail and the original template of
       // pre-overview shots. Match scales for sparse live close-ups.
-      const source=sparse&&!archived&&(known.length!==1||target)&&zoom>1.5?scaled():frame;
+      const source=sparse&&!archived&&(known.length!==1||target)&&zoom>1.5?
+        !known.length&&aim&&zoom>2.5?(broad??=soften(soften(scaled()))):scaled():frame;
       for(const p of samples){
         const [u,v]=point(warp,p.x,p.y);
         if(u<0||v<0||u>=im.width||v>=im.height)continue;
@@ -631,6 +706,13 @@ function referenceTracker(ref,H0){
         const constrained=consensus(rows,known,edges);
         if(valid(constrained))return constrained;
       }
+      // On a densely printed page at moderate zoom the original stroke
+      // alignment resolves tiny letters better than a constrained motion.
+      const narrow=!known.length&&!archived&&aim&&zoom>1.3&&(sparse||zoom>1.86);
+      if(narrow){
+        const fixed=direct(rows);
+        if(fixed)return fixed;
+      }
       if(target&&!known.length&&prior){
         const matched=rows.filter(([x,y,u,v])=>dist(point(prediction,x,y),[u,v])<4);
         if(matched.length>Math.max(9,rows.length*.6)){
@@ -639,7 +721,16 @@ function referenceTracker(ref,H0){
         }
       }
       const H=consensus(rows,known.length===4?[]:known);
-      if(valid(H))return H;
+      if(valid(H)){
+        // Without visible corners, accept projective extrapolation only
+        // when ink constrains both axes of the current view.
+        if(narrow){
+          const inliers=rows.filter(([x,y,u,v])=>dist(point(H,x,y),[u,v])<2);
+          const span=i=>Math.max(...inliers.map(p=>p[i]))-Math.min(...inliers.map(p=>p[i]));
+          if(span(2)<im.width*.42||span(3)<im.height*.42)return;
+        }
+        return H;
+      }
       if(target){
         const matched=rows.filter(([x,y,u,v])=>dist(point(prediction,x,y),[u,v])<3);
         if(matched.length>Math.max(9,rows.length*.56)){
@@ -680,7 +771,7 @@ function referenceTracker(ref,H0){
       if(!key||lost>1||archived||known.length||!aim||prediction[0]<1.86*H0[0])return;
       const back=inverse(key.H),warp=back&&mul(prediction,back);
       if(!warp||warp[0]/warp[8]>1.5||warp[0]/warp[8]<.7)return;
-      const features=key.pts??=landmarks(key.frame,[0,0,im.width,im.height],13,17)
+      const features=key.pts??=landmarks(key.frame,[0,0,im.width,im.height],...(key.H[0]>2.3*H0[0]?[19,25]:[13,17]))
         .filter(p=>point(back,p.x,p.y).every(x=>x>.04&&x<.96));
       const rows=[];
       for(const p of features){
@@ -688,22 +779,6 @@ function referenceTracker(ref,H0){
         if(u<13||v<13||u>=im.width-13||v>=im.height-13)continue;
         const q=match(frame,localAffine(warp,p.x,p.y),p);
         if(q&&q.score>.80&&dist([u,v],[q.u,q.v])<12)rows.push([p.x,p.y,q.u,q.v]);
-      }
-      // Fit an incremental similarity. A full projective fit of sparse
-      // close-up strokes can distort the unseen edge of the page.
-      function incremental(samples){
-        let x=0,y=0,u=0,v=0;
-        for(const [a,b,c,d] of samples){x+=a;y+=b;u+=c;v+=d;}
-        const n=samples.length;x/=n;y/=n;u/=n;v/=n;
-        let dot=0,cross=0,den=0;
-        for(const [a,b,c,d] of samples){
-          dot+=(a-x)*(c-u)+(b-y)*(d-v);
-          cross+=(a-x)*(d-v)-(b-y)*(c-u);
-          den+=(a-x)**2+(b-y)**2;
-        }
-        if(den<n*36**2)return;
-        const a=dot/den,b=cross/den;
-        return [a,-b,u-a*x+b*y,b,a,v-a*y-b*x,0,0,1];
       }
       if(rows.length<9)return;
       let samples=rows;
@@ -734,6 +809,12 @@ function referenceTracker(ref,H0){
     }
     const next=follow(last)||fit(last);
     if(next)return keep(next);
+    if(turn&&!archived&&aim&&!known.length&&!lost){
+      // A prediction can only initialize search. Always obtain new
+      // correspondences and pass the same original-letter checks.
+      const reverse=follow(turn)||fit(turn,true);
+      if(reverse)return keep(reverse);
+    }
     // A circle is a search hint only. Use its neighbouring strokes and
     // the closest visible side to seed a fit before throttling the costly
     // global search. A printed line can mimic a second side at the rim.
@@ -836,7 +917,9 @@ function referenceTracker(ref,H0){
       const H=fit(mul([a,c,e,b,d,f,0,0,1],H0));
       if(H)return keep(H);
     }
-  };
+  }
+  locate.discontinuity=()=>{prior=key=turn=undefined;lost=0;};
+  return locate;
 }
 
 // Inverse mapping avoids holes. Keep the uncoloured source and presentation
@@ -1259,18 +1342,69 @@ function exerciseGrid(src,rgba){
   return values;
 }
 
+// A slightly bowed fold does not stay on one row after rectification.
+// Measure a vertical shadow profile on narrow strips. A single letter
+// must never define the profile: require smooth troughs all the way
+// across the page, then interpolate only their shared attenuation.
+function bentFold(src,rgba,seed,values){
+  const step=36,half=step/2,radius=30,band=radius*2+1;
+  const samples=new Uint8Array(13),profile=new Uint8Array(band),strips=[];
+  if(seed<=radius||seed>=D-radius)return;
+  let prior;
+  for(let x=half;x<W;x+=step){
+    for(let i=0,k=(seed-radius)*W+x;i<band;i++,k+=W){
+      let n=0;
+      for(let dx=-12;dx<=12;dx+=2)if(rgba[4*(k+dx)+3])samples[n++]=src[k+dx];
+      profile[i]=n===13?samples.sort()[7]:0;
+    }
+    let mid=16;
+    for(let j=17;j<band-16;j++)if(profile[j]<profile[mid])mid=j;
+    const top=profile[mid-16],bottom=profile[mid+16],depth=Math.min(top,bottom)-profile[mid];
+    if(Math.min(top,bottom)<185||Math.abs(top-bottom)>8||depth<22||depth>78)continue;
+    const delta=new Uint8Array(band);
+    let width=0,weight=0,centre=0,ok=true;
+    for(let j=mid-15;j<=mid+15;j++){
+      if(Math.abs(profile[j]-profile[j-1])>12){ok=false;break;}
+      const d=Math.max(0,Math.round(top+(bottom-top)*(j-mid+16)/32)-profile[j]);
+      if(d>12)width++;
+      delta[j]=d;weight+=d;centre+=d*j;
+    }
+    if(!ok||width<8||width>22)continue;
+    centre/=weight;
+    if(prior&&(x-prior.x>3*step||Math.abs(centre-prior.centre)>1+(x-prior.x)*.055||
+       Math.abs(depth-prior.depth)>12))return;
+    strips.push(prior={x,centre,depth,delta});
+  }
+  if(strips.length<.8*W/step||strips[0].x>2*step||strips.at(-1).x<W-2*step)return;
+  values??=src.slice();
+  for(let x=0,i=0;x<W;x++){
+    if(i+2<strips.length&&x>strips[i+1].x)i++;
+    const a=strips[i],b=strips[i+1],f=clamp((x-a.x)/(b.x-a.x),0,1);
+    for(let j=0,k=(seed-radius)*W+x;j<band;j++,k+=W){
+      const d=Math.round((1-f)*a.delta[j]+f*b.delta[j]);
+      if(d)values[k]=Math.min(255,src[k]+d);
+    }
+  }
+  return values;
+}
+
 // A broad horizontal crease can cross a text block. Estimate only the
 // attenuation shared across most of the sheet. Keep all local residuals
 // (including a pencil dot) in the focus signal and the original in export.
 function foldFocus(src,rgba){
   // Cheap first pass. Do not sort thousands of rows on a flat sheet.
+  const bands=[];
   let possible=false;
   for(let y=16;y<D-16;y+=3){
     let hits=0;
     for(let k=y*W+22;k<(y+1)*W-20;k+=54){
       if(rgba[4*k+3]&&src[k]>=138&&Math.min(src[k-16*W],src[k+16*W])-src[k]>=16)hits++;
     }
-    if(hits>=8){possible=true;break;}
+    if(hits>=8)possible=true;
+    if(hits<13)continue;
+    const last=bands.at(-1);
+    if(!last||y-last.start>30)bands.push({start:y,seed:y,hits});
+    else if(hits>last.hits){last.seed=y;last.hits=hits;}
   }
   if(!possible)return;
   const level=new Uint8Array(D),row=new Uint8Array(48);
@@ -1295,12 +1429,16 @@ function foldFocus(src,rgba){
     }
     if(!valid||wide<8||wide>22)continue;
     values??=src.slice();
+    for(const band of bands)if(Math.abs(y-band.seed)<32)band.handled=true;
     for(let j=y-15;j<=y+15;j++){
       const delta=Math.max(0,Math.round(a+(b-a)*(j-y+16)/32)-level[j]);
       for(let k=j*W;k<(j+1)*W;k++)values[k]=Math.min(255,src[k]+delta);
     }
     y+=30;
   }
+  // Skip already compensated rows. Bound the work on striped patterns.
+  for(const band of bands.filter(b=>!b.handled).sort((a,b)=>b.hits-a.hits).slice(0,3))
+    values=bentFold(src,rgba,band.seed,values)||values;
   return values;
 }
 
@@ -2192,6 +2330,13 @@ export function createPage(photo,ref,H0){
     previous=null;missedPreview=missedFull=false;
     for(const b of blocks||[]){b.run=0;b.blank=0;b.edgeRun=0;}
   }
+  function discontinuity(){
+    // Discard only transient evidence. The page, its confirmed pixels,
+    // original lettering and outstanding target survive the interruption.
+    interrupt();locate.discontinuity();
+    prior=lastPose=undefined;moving=false;lastFull=-Infinity;
+    for(const b of blocks||[]){b.earlyRun=0;b.softSeq=b.lastSharp=-1;}
+  }
   function merge(im,edges,shot,archived=false,trackOnly=false,now){
     let zoomOrigin,zoomLimit;
     const H=frames?locate(im,edges,archived,aim):H0;
@@ -2704,7 +2849,7 @@ export function createPage(photo,ref,H0){
     }
     return H;
   }
-  return {merge,mask,owner,uncertain,audit,get measured(){return measured;},get registered(){return registered;},
+  return {merge,discontinuity,mask,owner,uncertain,audit,get measured(){return measured;},get registered(){return registered;},
     get improvements(){return improvements;},get frames(){return frames;},get count(){return count;},
     get complete(){return progress===N&&!pendingText;},
     get progress(){return progress;},get reason(){return reason;},

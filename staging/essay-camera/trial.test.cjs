@@ -12,6 +12,12 @@ const sharp=require(root+'/node_modules/sharp');
 const rubric=JSON.parse(fs.readFileSync(process.env.TEST_RUBRIC));
 const sum=s=>createHash('sha256').update(s).digest('hex');
 const now=Date.parse('2026-12-14T17:30:00Z');
+// The fixture describes a dated trial. Keep the synthetic grant and both
+// mocked handlers on the same clock, including on machines past its end.
+let clock=now;
+test.before(()=>test.mock.method(Date,'now',()=>clock));
+test.after(()=>test.mock.restoreAll());
+test.afterEach(()=>{clock=now;});
 const title='Der Funt', story='Das wahr ein Fuchs.',text=title+'\n\n'+story;
 const attemptId='a_'+'a'.repeat(28),attemptToken='t'.repeat(43),questionId='q1';
 function setup(){
@@ -89,9 +95,10 @@ test('real image processing, handler, immutable first transcript, corrected rece
  assert.throws(()=>validateEssayProposal({...essay,criteria:essay.criteria.slice(1)},ctx));
  essay.criteria[1].evidence=['Erfundener Beleg'];assert.throws(()=>validateEssayProposal(essay,ctx));
 });
-for(const what of ['expired','revoked','new-question','closed','policy','owner','budget']){
+for(const what of ['deadline','expired','revoked','new-question','closed','policy','owner','budget']){
  test('no external start for '+what,async()=>{
   const f=await prepare();await f.request();
+  if(what==='deadline')clock=trial.deadline;
   if(what==='expired')f.grant.expiresAt=0;
   if(what==='revoked')f.grant.enabled=false;
   if(what==='new-question')f.q.text='Changed';
