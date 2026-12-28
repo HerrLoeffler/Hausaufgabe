@@ -51,3 +51,10 @@
 .gcEntryQr{display:grid;place-items:center;padding:16px;background:#fff}
 .gcEntryQr :is(canvas,img){max-width:100%;height:auto}
 @container(max-width:780px){.gctBrief,.gctEntries{grid-template-columns:minmax(0,1fr)}.gctTop>.button{width:100%}.gctReview .gctBrief{gap:14px;padding:13px}.gctReview .gctTitle{flex-basis:190px}.gctReview .gctNav{gap:5px;grid-template-columns:44px minmax(0,1fr) 44px}.gctNav select{font-size:14px}}
+
+.gctCells table{border-collapse:collapse;table-layout:fixed;width:100%;margin:4px 0 0;font-size:14px;min-width:0}
+.gctCells :is(th,td){padding:8px 7px;border:1px solid #d6e1ef;vertical-align:top;text-align:left;overflow-wrap:anywhere;white-space:pre-wrap}
+.gctCells thead th{background:#edf4fc}
+.gctCells .gctChanged :is(td,th){background:#fff5e3}
+.gctCells td small{display:block;color:#12654f;font-size:12px;margin-top:3px}
+.gctCells .gctChanged small{color:#8a4307}

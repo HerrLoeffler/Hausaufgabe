@@ -135,12 +135,58 @@ export async function verifiedTaskImages(groups,questions,valid){
   }
   return valid()?found:new Map();
 }
+// Read the table from the frozen review version only. The comparison uses
+// the same numeric / text rules as the existing VIS table evaluator. It never
+// changes a submission or pre-confirms a grade.
+function taskReviewTable(q){
+  if(q?.type!=='visual')return null;
+  try{
+    const t=JSON.parse(q.visualTask);
+    if(t?.format!=='table'||t.spec?.layout||!Array.isArray(t.spec?.columns)||
+      !Array.isArray(t.spec?.rows)||!Array.isArray(t.solution?.cells)||!t.solution.cells.length||
+      t.spec.columns.length>6||t.spec.rows.length>12||!t.spec.rows.every(row=>Array.isArray(row)&&row.length===t.spec.columns.length))return null;
+    const ids=t.spec.rows.flat().filter(c=>c.input).map(c=>c.id),keys=t.solution.cells;
+    if(ids.length!==keys.length||keys.length!==new Set(keys.map(c=>c.id)).size||
+      !keys.every(c=>ids.includes(c.id)&&c.accepted?.length))return null;
+    return t;
+  }catch{return null;}
+}
+export function compareTaskCells(q,given,core=globalThis.GC2){
+  const task=taskReviewTable(q);
+  if(!task||!core?.grade)return null;
+  try{
+    const a=typeof given==='string'&&given.trim()?JSON.parse(given):given==null||given===''?{}:given;
+    const cells=task.solution.cells;
+    if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).some(id=>!cells.some(c=>c.id===id)))return null;
+    const values=cells.map(c=>Object.hasOwn(a,c.id)?a[c.id]:null);
+    if(!values.every(v=>v==null||typeof v==='string'||Number.isFinite(v)))return null;
+    const {details}=core.grade(task,a);
+    if(details?.length!==cells.length)return null;
+    return cells.map((c,index)=>{
+      const ri=task.spec.rows.findIndex(row=>row.some(v=>v.id===c.id));
+      const ci=task.spec.rows[ri].findIndex(v=>v.id===c.id);
+      const value=values[index],match=details[index];
+      if(c.accepted.join(' / ')!==match.expected||typeof match.correct!=='boolean')throw Error('Kein eindeutiger Vergleich');
+      return {id:c.id,row:ri+1,column:ci+1,title:task.spec.columns[ci],expected:match.expected,
+        actual:value==null||!String(value).trim()?'':String(value),matches:match.correct};
+    }).sort((a,b)=>a.row-b.row||a.column-b.column);
+  }catch{return null;}
+}
 export function teacherTaskRubric(q,criteria,answer){
   const base=[criteria,answer].filter(s=>typeof s==='string'&&s.trim()).join('\n').trim();
-  if(!base||q.type!=='gapfill'||criteria)return base;
-  const count=(q.text?.match(/\[[^\[\]]+\]/gu)||[]).length;
+  if(!base||criteria?.trim())return base;
+  if(q.type==='multi'){
+    const selected=q.options?.filter(o=>o.correct).length;
+    if(!selected)return base;
+    return base+'\nEine falsche Auswahl hebt eine richtige auf. Mindestens 0 Punkte. Die verbleibenden richtigen Antworten zählen anteilig.';
+  }
+  const gap=q.type==='gapfill',table=taskReviewTable(q);
+  if(!gap&&!table)return base;
+  const count=table?.solution.cells.length??(q.text?.match(/\[[^\[\]]+\]/gu)||[]).length;
   const share=Number(q.points)/count;
   if(!count||share<=0||!Number.isInteger(2*share))return base;
-  return base+'\nJede der '+count+' Lücken einzeln prüfen. Für jede richtige Lücke '+
-    String(share).replace('.',',')+(share===1?' Punkt.':' Punkte.')+' Abweichungen bitte an der jeweiligen Lücke erklären.';
+  const unit=table?'Zelle':'Lücke',n=count===1?'Die '+unit:'Jede der '+count+' '+unit+'n';
+  return base+'\n'+n+' einzeln prüfen. Für jede richtige '+unit+' '+
+    String(share).replace('.',',')+(share===1?' Punkt.':' Punkte.')+
+    (table?' Abweichungen bitte mit Zeile und Spalte erklären.':' Abweichungen bitte an der jeweiligen Lücke erklären.');
 }

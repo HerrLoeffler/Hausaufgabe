@@ -1,6 +1,6 @@
 import {nativeTypes,compileNativeCard,asNativeType,updateNativeGaps} from './native-tasks.mjs';
 import {nativeIllustration,nativeArtList,nativeColours} from './native-art.mjs';
-import {mountAnswerFields,learnerPrompt} from './answer-fields.mjs';
+import {mountAnswerFields,learnerPrompt,showNativeTableTitle} from './answer-fields.mjs';
 
 export function remyControls(doc){
   const node=(tag,text='',cls='')=>{
@@ -335,6 +335,7 @@ export function previewNativeCard(card,host,index,cache){
     const scroll=node('div','','rnScroll'),table=node('table'),head=node('tr');
     const spec=card.table.spec;
     table.className=spec.columns.length<=3?'rnNarrow':'rnWide';
+    showNativeTableTitle(table,card.table);
     head.append(...spec.columns.map(s=>{const th=node('th',s);th.scope='col';return th;}));table.append(head);
     for(const [i,row] of spec.rows.entries()){
       const line=node('tr');

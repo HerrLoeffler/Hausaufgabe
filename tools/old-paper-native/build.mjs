@@ -4,6 +4,7 @@ import {resolve,join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {buildSecure} from './secure-build.mjs';
 import {addTaskAssessment} from './build-assessment.mjs';
+import {addEditorSave} from './build-editor-save.mjs';
 const [appDir,uploadDir,out,secureDir=appDir]=process.argv.slice(2);
 if(!out || [appDir,uploadDir,secureDir].some(dir=>resolve(dir)===resolve(out))) throw Error('node build.mjs <appDir> <uploadDir> <freshOutputDir> [secureDir]');
 function pinned(dir,file,digest) {
@@ -461,6 +462,7 @@ app=once(app,'    await deleteDoc(doc(db, "quizzes", code));\n    if (admin) awa
 app=once(app,'  return keepLoadedCriteria?legacyCriteriaSaveGuard.preserve(authored,q):authored;',`  if(keepLoadedCriteria)preserveReviewedPaperCriteria(authored,q);
   return keepLoadedCriteria?legacyCriteriaSaveGuard.preserve(authored,q):authored;`);
 app=addTaskAssessment(app,once);
+app=addEditorSave(app,once);
 mkdirSync(out);
 buildSecure(secureDir,out);
 writeFileSync(join(out,'app.js'),app);
@@ -468,6 +470,7 @@ writeFileSync(join(out,'old-test-digitization.mjs'),entry);
 
 const localText=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 const parts=[
+  localText('editor-save.mjs'),
   localText('wilma-tasks.mjs'),
   localText('wilma-tasks-ui.mjs').replace(/^import .*$/gm,''),
   localText('answer-fields.mjs'),

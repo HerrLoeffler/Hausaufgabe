@@ -155,7 +155,72 @@ export function learnerPrompt(q){
   if(lines.length!==4||!lines[0].trim()||!lines.slice(1).every((s,i)=>s.startsWith('abc'[i]+') ')))return text;
   return lines[0];
 }
+// Expose the editable public title and make wide tables usable inside the
+// actual student card, including a table redrawn when resuming an attempt.
+const nativeTableObservers=new WeakMap();
+export function showNativeTableTitle(table,task){
+  const title=typeof task?.title==='string'?task.title.trim():'';
+  if(!title||title==='Tabelle'||title===task.prompt?.trim()||title.length>80||table.caption)return;
+  const caption=table.createCaption();
+  caption.style.cssText='font-size:1rem;font-weight:650;line-height:1.35;text-align:left;overflow-wrap:anywhere;white-space:normal;padding:2px 0 11px';
+  caption.textContent=title;
+}
+function styleStudentTable(section,q){
+  let t;
+  try{t=JSON.parse(q.visualTask);}catch{return;}
+  if(t?.format!=='table'||t.spec?.layout||!Array.isArray(t.spec?.columns)||!/^(?:table-)[A-Za-z0-9_-]+$/u.test(t.id))return;
+  const doc=section.ownerDocument;
+  if(!doc.querySelector('style[data-remy-learner-table]')){
+    const style=doc.createElement('style');style.dataset.remyLearnerTable='';
+    style.textContent=`
+      .gc-visual .table-scroll.gcLearnerTable{container-type:inline-size;max-width:100%;padding:clamp(7px,2vw,17px)}
+      .gcLearnerTable .answer-table{table-layout:fixed;min-width:0;width:100%}
+      .gcLearnerTable .answer-table :is(td,th){white-space:normal;overflow-wrap:anywhere;font-size:15px}
+      .gcLearnerTable .answer-table td input{width:100%;min-width:0;min-height:44px;font-size:16px;padding:8px;box-sizing:border-box}
+      @container (max-width: 600px){
+        .gcLearnerTable .answer-table :is(th,td){padding:8px 6px}
+        .gcLearnerTable .answer-table:is(.manyColumns,.veryWide){display:block}
+        .gcLearnerTable .answer-table:is(.manyColumns,.veryWide) caption{display:block}
+        .gcLearnerTable .answer-table:is(.manyColumns,.veryWide) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+        .gcLearnerTable .answer-table:is(.manyColumns,.veryWide) tbody{display:grid;gap:12px}
+        .gcLearnerTable .answer-table:is(.manyColumns,.veryWide) tr{display:grid;min-width:0;border:1px solid #d5e1f1;border-radius:10px;background:white}
+        .gcLearnerTable .answer-table:is(.manyColumns,.veryWide) td[data-col]{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:center;gap:6px;border:0;padding:9px}
+        .gcLearnerTable .answer-table:is(.manyColumns,.veryWide) td+td[data-col]{border-top:1px solid #d5e1f1}
+        .gcLearnerTable td[data-col]::before{content:attr(data-col);font-weight:650;color:#335477}
+      }
+      @container (min-width:601px) and (max-width:780px){
+        .gcLearnerTable .answer-table.veryWide :is(th,td){padding:6px}
+      }
+      @container (max-width:340px){
+        .gcLearnerTable .answer-table:not(.manyColumns,.veryWide) :is(td,th){padding:7px 3px;font-size:14px}
+        .gcLearnerTable .answer-table td input{padding:6px 3px}
+      }
+    `;
+    doc.head.append(style);
+  }
+  const task={title:t.title,prompt:t.prompt},columns=t.spec.columns;
+  function decorate(){
+    const table=section.querySelector('.gc-visual .table-scroll table.answer-table');
+    if(!table||table.parentElement.classList.contains('gcLearnerTable'))return;
+    if(table.tHead?.rows[0]?.cells.length!==columns.length)return;
+    const wide=columns.length>3;
+    table.parentElement.classList.add('gcLearnerTable');
+    if(wide)table.classList.add(columns.length>4?'veryWide':'manyColumns');
+    showNativeTableTitle(table,task);
+    Array.from(table.tHead.rows[0].cells).forEach(c=>{c.scope='col';});
+    if(wide)for(const row of table.tBodies[0]?.rows||[]){
+      Array.from(row.cells).forEach((cell,j)=>{cell.dataset.col=columns[j];});
+    }
+  }
+  decorate();
+  const Observer=doc.defaultView?.MutationObserver;
+  if(!Observer)return;
+  nativeTableObservers.get(section)?.disconnect();
+  const observer=new Observer(decorate);
+  observer.observe(section,{childList:true,subtree:true});nativeTableObservers.set(section,observer);
+}
 export function finishNativeStudentLayout(section,q){
+  if(q.type==='visual'&&q.audioPresentation!=='listening-only')styleStudentTable(section,q);
   const alt=q.image?.alt||q.imageAlt||'';
   if(/ · Remy-Zeichnung in |^Zeichnung zur Aufgabe · Remy$/u.test(alt)){
     const img=section.querySelector('figure img');
@@ -167,7 +232,13 @@ export function finishNativeStudentLayout(section,q){
   }
   if(q.type==='gapfill'){
     const block=section.querySelector('.secureGapText,.gapSentence');
-    if(block)for(const text of block.querySelectorAll('span'))text.style.whiteSpace='pre-line';
+    if(block){
+      for(const text of block.querySelectorAll('span'))text.style.whiteSpace='pre-line';
+      const gap=/^en/i.test(section.ownerDocument.documentElement.lang)?'Gap ':'Lücke ';
+      block.querySelectorAll('input.inlineGap').forEach((el,i)=>{
+        if(!el.hasAttribute('aria-label')&&!el.hasAttribute('aria-labelledby'))el.setAttribute('aria-label',gap+(i+1));
+      });
+    }
   }else if(!q.digitizationVersion&&q.audioPresentation!=='listening-only'&&String(q.text||'').includes('\n')){
     const title=section.querySelector('h2,h3');
     if(title)title.style.whiteSpace='pre-line';
@@ -234,6 +305,7 @@ export function mountAnswerFields(section, q) {
     row.style.cssText = 'display:grid;gap:5px;min-width:0;align-content:start;overflow-wrap:anywhere;font-weight:600';
     row.textContent = shown[inputs.length];
     const input = doc.createElement('textarea');
+    input.setAttribute('aria-label',shown[inputs.length]);
     input.rows = pairs || triple || /^(?:[ab]\) )?(Linker Teil|Rechter Teil|Ganzer Balken)$/u.test(label) ? 1 :
       /^(?:\d+\. )?(?:Rechnung|Rechenweg)/u.test(label) ? 4 : 2;
     input.style.cssText = 'display:block;width:100%;box-sizing:border-box;min-width:0;min-height:44px;resize:vertical;font:inherit;font-weight:400;margin:0';

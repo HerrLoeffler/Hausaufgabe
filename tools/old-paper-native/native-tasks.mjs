@@ -85,6 +85,8 @@ export function asNativeType(card,type){
 function buildNativeTable(q,card){
   const table=structuredClone(card.table);
   mustNative(table?.format==='table'&&table.spec?.rows?.length&&table.solution?.cells?.length,'Lege eine Tabelle mit Eingabezellen an.');
+  mustNative(nativeClean(table.title,80)&&table.title.trim(),'Gib einen Tabellentitel mit höchstens 80 Zeichen ein.');
+  table.title=table.title.trim();
   const {columns,rows,answerMode}=table.spec;
   mustNative(columns.length>=2&&columns.length<=6&&columns.every(s=>nativeClean(s,120)&&s.trim())&&rows.length>=1&&rows.length<=12,
     'Bitte Spaltentitel und Größe der Tabelle prüfen.');

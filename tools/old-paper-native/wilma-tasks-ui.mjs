@@ -1,4 +1,4 @@
-import {groupWilmaTasks,createTaskSession,verifiedTaskImages,teacherTaskRubric} from './wilma-tasks.mjs';
+import {groupWilmaTasks,createTaskSession,verifiedTaskImages,teacherTaskRubric,compareTaskCells} from './wilma-tasks.mjs';
 
 // The class monitor is already bound to the assignment. Its QR code must
 // never send the class to the classic guest form or contain a personal code.
@@ -128,7 +128,7 @@ export function mountTeacherAssessment({doc,host,quiz,submissions,questions,isCu
     prev.disabled=!index;next.disabled=index===groups.length-1;nav.append(prev,choices,next);
     const entries=make('div','gctEntries'),brief=make('div','gctBrief'),info=make('div','gctInfo');
     const description=String(q.text||'').replace(/\s*Antwortfelder:\s*1\.[\s\S]*$/u,'').trim();
-    info.append(make('h3','',questionTitle(g)+' · '+decimal(q.points)+' Punkte'),
+    info.append(make('h3','',questionTitle(g)+' · '+decimal(q.points)+(Number(q.points)===1?' Punkt':' Punkte')),
       make('p','gctQuestion',q.type==='gapfill'?description.replace(/\[[^\]]+\]/gu,'___'):description));
     const criteria=Array.isArray(q.reviewCriteria)?q.reviewCriteria.map(c=>typeof c==='string'?c:c?.text).filter(Boolean).join('\n'):typeof q.reviewCriteria==='string'?q.reviewCriteria:'';
     const reference=q.type==='text'?q.acceptedAnswers?.join('\n'):correctDisplay(q,quiz.contentLocale);
@@ -157,7 +157,8 @@ export function mountTeacherAssessment({doc,host,quiz,submissions,questions,isCu
         const count=await session.ask(g,people.map(r=>r.submission.id),hint.value);
         if(!valid())return;
         chosen.clear();
-        return count+' von '+people.length+' Antworten mit Punktevorschlag. Die bisherigen Punkte bleiben bis zu deiner Entscheidung erhalten.';
+        return (people.length===1?(count===1?'Ein Punktevorschlag liegt vor.':'Kein Punktevorschlag für diese Antwort.'):
+          count+' von '+people.length+' Antworten mit Punktevorschlag.')+' Die bisherigen Punkte bleiben bis zu deiner Entscheidung erhalten.';
       });
     },true);
     const selection=make('span');
@@ -177,7 +178,7 @@ export function mountTeacherAssessment({doc,host,quiz,submissions,questions,isCu
     pick.append(selection,all,none);
     form.append(prompt);
     const rubric=teacherTaskRubric(q,criteria,reference);
-    if(['text','gapfill'].includes(q.type)&&rubric&&rubric.length<=1600){
+    if(['text','gapfill','visual','number','single','multi','truefalse','dropdown'].includes(q.type)&&rubric&&rubric.length<=1600&&reference!=='Aufgabe prüfen'){
       const use=button('Bewertung aus der Aufgabe einsetzen',()=>{
         if(!valid()||busy||groups[index]!==g)return;
         const text=[hint.value.trim(),rubric].filter(Boolean).join('\n');
@@ -207,6 +208,25 @@ export function mountTeacherAssessment({doc,host,quiz,submissions,questions,isCu
         for(const p of item.parts)list.append(make('li',p.known?'is-known':'',String(p.value??'').trim()||'Leer'));
         answer.append(list);
       }else answer.append(make('p','',answerDisplay(q,s.answers?.[q.id],quiz.contentLocale)));
+      const cells=compareTaskCells(q,s.answers?.[q.id]);
+      if(cells){
+        const compare=make('details','gctCells'),hits=cells.filter(c=>c.matches).length;
+        compare.append(make('summary','',hits+' von '+cells.length+' '+(cells.length===1?'Zelle stimmt':'Zellen stimmen')+' mit dem Schlüssel überein'));
+        const grid=make('table'),head=make('tr'),thead=make('thead'),body=make('tbody');
+        grid.setAttribute('aria-label','Zellen mit der Musterlösung vergleichen');
+        for(const label of ['Zelle','Eingabe','Lösung']){
+          const th=make('th','',label);th.scope='col';head.append(th);
+        }
+        thead.append(head);
+        for(const c of cells){
+          const tr=make('tr',c.matches?'':'gctChanged'),th=make('th','','Z. '+c.row+' · '+c.title);
+          th.scope='row';
+          const value=make('td','',c.actual||'Leer');
+          value.append(make('small','',c.matches?'Stimmt':'Abweichung'));
+          tr.append(th,value,make('td','',c.expected));body.append(tr);
+        }
+        grid.append(thead,body);compare.append(grid);answer.append(compare);
+      }
       const controls=make('div','gctActions'),proposal=row.proposal;
       if(proposal){
         const score=Number.isFinite(proposal.points)?decimal(proposal.points)+' / '+decimal(q.points)+' P':'ohne Punkte';

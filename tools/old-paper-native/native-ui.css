@@ -118,8 +118,8 @@ dialog.rnDialog[open] select[aria-label]{-webkit-appearance:none;appearance:none
 .rnDialog .rnStudent table td input{width:100%;min-width:0;max-width:none;padding:6px}
 @container(max-width:390px){
   .rnStudent .rnWide{display:grid;gap:12px}
-  .rnStudent .rnWide tr:first-child{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
-  .rnStudent .rnWide tr:not(:first-child){display:grid;border:1px solid #d5e1f1;border-radius:9px}
+  .rnStudent .rnWide tr:first-of-type{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+  .rnStudent .rnWide tr:not(:first-of-type){display:grid;border:1px solid #d5e1f1;border-radius:9px}
   .rnStudent .rnWide td[data-title]{display:grid;align-items:center;gap:6px;grid-template-columns:1fr 1fr;border:0;overflow-wrap:anywhere}
   .rnStudent .rnWide td[data-title]+td{border-top:1px solid #d5e1f1}
   .rnStudent .rnWide td[data-title]::before{content:attr(data-title);font-weight:650;color:#335477}
