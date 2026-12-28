@@ -557,3 +557,12 @@ Ausführender Fachchat „Video zur Firmenzentrale bewerten“ 01a2bcb4-73a3-7c8
 - SEC05/06/07/08/13/14/15/17/18 und PRIV04/07/08/09/12/14/15/20 für lokale Speicherung, Autorisierung, Quellen, Bedienung und Datenerhalt im eigenen Umfang prüfen. Ausführung im bestehenden Fachchat, unabhängige Prüfung getrennt. Bestehende Rolle und Begrenzung auf eigenständige Facharbeit erhalten.
 
 Nächster Schritt ist der Abgleich der belegten Videobeispiele mit dem vorhandenen V1-Vertrag und dem installierten Datenfluss.
+
+### Auftragserweiterung und Prüfplan · 28.12.
+
+Martin bezieht die Links unter den Videos, GitHub und konkrete Aufträge ein. Siehe [Praxisauswertung](../docs/reviews/2026-12-28-zentrale-praxis.md). Auf der installierten 0.3.0 im Nur-Lese-Test 11.111 aktive Textabschnitte, 51 gebundene Revisionen. Median der 36 Aufrufe mit zwölf Begriffen 25,5593 ms, p95 46,0562 ms. Modellliste, Konto und Chatliste am vorhandenen Anschluss lesbar, keine neue Facharbeit ausgelöst.
+
+1. Revisionsgebundene Suche beschleunigen, Ergebnistreue bei neuen und alten Revisionen prüfen. Ausfälle einzelner Quellen und Neustart von abgeschlossenen Aufträgen trennen.
+2. Quellengebundene Vorgänge, eigene Aufgaben, Entscheidungen, Fristen und Änderungen in einem lokalen Bestand. Aktualisierung über echte PR-Daten, Probe mit vier neuen PRs bei unverändertem main. Duplikate, veraltete Hinweise, fehlende Nachweise und lokale Bearbeitungen prüfen.
+3. Ein Auftragseingang mit dauerhaftem Beleg und Rückfrage, Ergebnis und Folgeauftrag. Start, Auswahl und Arbeitsumfang explizit. Keine technische Erweiterung der Freigaben.
+4. Eine native Startansicht mit Menü, Such- und Tastaturwegen sowie eingebundenen Fachfunktionen. Klein- und Großdarstellung, tägliche Hauptwege und Fehlerzustände testen. Nur die geprüfte Fassung am vorhandenen App-Pfad installieren. Zuerst Sicherung, danach Integritätsprüfung, Start-, Auftrags- und Neustartnachweis. Keine Änderung der Schul-App oder Produktion.
