@@ -7566,5 +7566,66 @@
     "physical_device_acceptance": "pending",
     "app_store_submission": false,
     "handoff": "workstreams/teacher-auth-restore-20261026.md"
+  },
+  "website_coordination_followup_20261228": {
+    "task_id": "GC-BRAIN-01",
+    "as_of": "2026-12-28T20:19:00Z",
+    "status": "documentation_draft_pending_review",
+    "handoff": "workstreams/gc-brain-project-handoff-20261228.md",
+    "source_main": "4e09043cecda5003986c6db71d16b0b2f3447b30",
+    "purpose": "Gemeinsamen Website-Auftrag mit individuellen Fachnachweisen dokumentieren; historische Release-Stufen unverändert erhalten.",
+    "target": "https://gradecrew.de",
+    "source_kind": "coordinator_handoff_plus_read_only_github_metadata",
+    "local_reference_scope": "Two-file reference snapshot matches main contents. Full main ancestry is not present locally. Apply reviewed document changes on the freshly confirmed actual main tree before integration.",
+    "review_followup": "Independent documentation review and separately supplied specialist metadata incorporated; updated text requires targeted review.",
+    "release_train_modified": false,
+    "global_release_approval": false,
+    "items": [
+      {
+        "task_id": "GC-RELEASE-06",
+        "status": "ci_green_ui_delta_only",
+        "commit": "9f98b28d73248c223e47bd61519aa416e86bc057",
+        "ci_run": 52374592342,
+        "scope": "5 UI snapshots, 7 target files, synthetic DOM checks",
+        "limits": "No full school/test package, real interaction acceptance or deployment proven. Reported 929 active staging files versus 284 manifest entries requires reconciliation."
+      },
+      {
+        "task_id": "GC-DESIGN-05",
+        "status": "reported_local_ui_observation",
+        "commit_prefix": "b78a3b40",
+        "limits": "Preserve existing test classroom functions; local observation is not deployment."
+      },
+      {
+        "task_id": "GC-CLASSROOM-01",
+        "status": "reported_local_packages",
+        "scope": "Individual +5 minutes, saved technical end, authorized resume and approved individual additional time. G3 combined class/individual assistance selectively checked on private PostgreSQL test state according to specialist handoff.",
+        "limits": "Selected local G3 scope only. No diagnosis/grading automation or current product acceptance."
+      },
+      {
+        "task_id": "GC-AI-ROUTING-02",
+        "status": "reported_local_fictional_classroom_program",
+        "scope": "First tasks in mathematics, German and English. Local editor check used fictional model responses.",
+        "limits": "Real AI connection and approval not proven. Persistent real AI via existing service remains open. PR484 is a related open draft under GC-EXTENDED-QUESTION-TYPES-01; task identity with routing is not established."
+      },
+      {
+        "task_id": "GC-BILLING-PLAN-01",
+        "status": "local_review",
+        "limits": "Order components and cancellation/withdrawal locally under review. Reported contractual risk at school-year boundaries and multiple charging under review. Regular access and real payments remain off."
+      },
+      {
+        "task_id": "GC-LAUNCH-CONTROLS-01-PRIVACY",
+        "status": "reported_isolated_synthetic_auth_test",
+        "scope": "Two sign-ins, renewal, sign-out, zero final sessions",
+        "limits": "Privacy specialist state documents Hetzner data-processing agreement including webhosting scope. School agreements, concrete scope, operational evidence and external acceptance remain open. No activated user copies, migration or general data-flow approval."
+      },
+      {
+        "task_id": "GC-BRAIN-01",
+        "status": "previously_verified_local_mac_app",
+        "version": "1.0.1",
+        "build": "5",
+        "limits": "Local app and persisted release metadata do not prove website functionality or integration."
+      }
+    ],
+    "next_action": "Independent review of this documentation patch against current main before any authorized publication or incorporation."
   }
 }

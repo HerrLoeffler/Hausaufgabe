@@ -1,0 +1,37 @@
+# GC-BRAIN-01 · Gemeinsame Projektübergabe für gradecrew.de
+
+Stand 28.12.2026, 20:19 UTC. Dokumentationsentwurf zur Prüfung. Zuständig für diese Zusammenfassung ist der ausführende Dokumentations-Fachchat. Die Zentrale koordiniert Web, Unterricht, Betrieb, unabhängige Abnahme und Abrechnung. Die vorhandenen Fachzuständigkeiten und Task-IDs gelten weiter.
+
+Nachtrag nach unabhängigem Dokumentationsreview und ergänzender Fachübergabe vom 28.12.2026. Der lokale Prüfcommit basiert auf einem gesonderten Referenzsnapshot der bezeichneten main-Dateien. Die Ausgangsdateien TODO.md und GRADECREW_STATE.json stimmen bytegenau mit dem erneut gelesenen main 4e09043c überein. Das lokale Repository enthält keinen vollständigen main-Stammbaum. Die geprüften Textänderungen sind vor Übernahme auf dem dann bestätigten tatsächlichen main-Baum aufzusetzen. Eine reguläre main-Abstammung dieses lokalen Commits wird nicht behauptet.
+
+## Ziel und belastbarer Umfang
+
+Das gemeinsame Ziel bleibt GradeCrew auf gradecrew.de. Weitere Sprachen sind zurückgestellt. Der neue Dienst befindet sich im privaten Aufbau. Der übergebene Veröffentlichungsauftrag ersetzt keine Nachweise des tatsächlich ausgelieferten Pakets. DNS und echte Zahlungen wurden durch diesen Dokumentationsauftrag nicht geändert.
+
+Die folgende Tabelle ergänzt die historischen Angaben auf main. Sie ersetzt weder den Release Train noch frühere Nachweise. „Übergeben“ bezeichnet die Fachstände aus der Koordination vom 28.12. um 20:19 UTC. Für diese Punkte wurden hier keine neuen Funktionstests ausgeführt.
+
+| Task | Vorhandener Stand und Herkunft | Grenze und nächster fachlicher Nachweis |
+|---|---|---|
+| GC-RELEASE-06 | UI-Delta auf [9f98b28d](https://github.com/HerrLoeffler/Hausaufgabe/commit/9f98b28d73248c223e47bd61519aa416e86bc057), [CI 52374592342](https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/52374592342) erfolgreich. Der übergebene Prüfumfang umfasst fünf UI-Schnappschüsse, sieben Zieldateien und synthetische DOM-Prüfungen. | ci_green gilt ausschließlich für dieses Delta. Vollständiges Schul-/Testpaket, echte Bedienung und neuer Deploy sind damit nicht abgenommen. Der Web-Fachstand meldet 929 aktive Dateien gegenüber 284 im release.json. Vollständigen Umfang versionsgebunden abgleichen. |
+| GC-DESIGN-05 | Bestehende öffentliche Homepage und Zugänge laut bisherigen Release-Nachweisen vorhanden. Neuer UI-Stand b78a3b40 auf beiden lokalen Quellständen laut Übergabe gesichtet. | Bestehende Klassenfunktionen der Testseite bewahren. Lokale Sichtung belegt weder gemeinsame Integration noch aktuellen öffentlichen Betrieb dieses UI-Stands. |
+| GC-CLASSROOM-01 | Übergeben sind lokale Pakete für individuelle +5 Minuten, ein technisches Ende mit gesichertem Stand und Freigabe zur Wiederaufnahme sowie genehmigte Zusatzzeit je lernender Person. G3 für kombinierte Klassen-/Einzelhilfe ist laut ergänzender Fachübergabe am privaten PostgreSQL-Teststand ausgewählt geprüft. | Der ausgewählte G3-Nachweis gilt für diesen Testumfang. Keine Diagnose- oder Notenautomatik. Produktintegration, tatsächlicher Erhalt des Prüfungsstands und Freigabe-/Wiederaufnahmeverhalten im gemeinsamen Kandidaten unabhängig prüfen. |
+| GC-AI-ROUTING-02 | Internes Unterrichtsprogramm für erste Aufgaben in Mathematik, Deutsch und Englisch übergeben. Bei der lokalen Editorprüfung wurden fiktive Modellantworten verwendet. Bestehende Routingnachweise auf main bleiben in ihrem ursprünglichen Umfang gültig. [PR484](https://github.com/HerrLoeffler/Hausaufgabe/pull/484) ist ein verwandter offener Entwurf zu interaktiven Fragetypen unter GC-EXTENDED-QUESTION-TYPES-01. | Aufgabenidentität und tatsächlicher KI-Betrieb sind gesondert nachzuweisen. Echte KI-Verbindung und Freigabe sind durch die Editorprüfung nicht belegt. Dauerhafte echte KI über den bestehenden Dienst bleibt offen. |
+| GC-BILLING-PLAN-01 | Bestellkomponenten sowie Kündigung/Widerruf lokal in Prüfung. [PR481](https://github.com/HerrLoeffler/Hausaufgabe/pull/481) ist offen und als Entwurf markiert. | Bekanntes Vertragsrisiko bei Schuljahresgrenzen und Mehrfachberechnung ist laut Fachübergabe in Prüfung. Regulärer Zugang und echte Zahlungen sind weiterhin aus. Vertrags-/Bedienprüfung und technische Anbindung an einen exakten Kandidaten binden. |
+| GC-LAUNCH-CONTROLS-01-PRIVACY | [PR480](https://github.com/HerrLoeffler/Hausaufgabe/pull/480) bleibt offener Entwurf. Isolierter Supabase-Anmeldeversuch laut Übergabe mit fiktivem Zugang, zwei Anmeldungen, Verlängerung, Abmeldung und abschließend null Sitzungen. Der Datenschutz-Fachstand dokumentiert den Hetzner-AVV einschließlich Webhosting-Zuordnung. | Der AVV belegt keine allgemeine Freigabe der Datenflüsse. Schulvereinbarungen, konkreter Auftragsumfang, Betriebsnachweise und externe Abnahme bleiben gesondert zu prüfen. Aus dem isolierten Anmeldeversuch folgt keine aktivierte Benutzerübernahme oder Betriebsmigration. |
+| GC-BRAIN-01 | Eigene Mac-Zentrale 1.0.1 Build 5 lokal installiert und zuvor geprüft. Eigener Code auf [17514be2](https://github.com/HerrLoeffler/Hausaufgabe/commit/17514be2497f1e45bf0f6a1b21de1d096cb04301), Dokumentationsstand auf [3b97ca7c](https://github.com/HerrLoeffler/Hausaufgabe/commit/3b97ca7cef5309600143e94a43a89345c532e91c). | Lokaler App-Stand und gespeicherte Release-Anzeigen sind kein Funktionstest der Website und keine gemeinsame Auslieferung aller Fachpakete. |
+
+[PR482](https://github.com/HerrLoeffler/Hausaufgabe/pull/482) und [PR483](https://github.com/HerrLoeffler/Hausaufgabe/pull/483) sind offene Sprachentwürfe. Ihre Existenz hebt die Zurückstellung zusätzlicher Sprachen nicht auf. PR480–484 wurden für diese Zusammenfassung lesend als offene Entwürfe bestätigt. Daraus wird keine Release-Stufe abgeleitet.
+
+## Website, Testumgebung und lokale Zentrale
+
+Der bereits vorhandene Metadatenstand vom 28.12. um 19:57 UTC unterscheidet gradecrew.de mit gemeldetem Hosting-Commit 37f7bbc1 von der separaten Testumgebung mit ea5f4cf6. Diese Angaben stammen aus gespeicherten Release-Anzeigen. In diesem Dokumentationsauftrag wurden keine Endpunkte, Apps oder Dienste aufgerufen oder gestartet. Hosting-Metadaten belegen keine vollständige Dateiübereinstimmung, Funktionen, Rules oder Geräteabnahme.
+
+Der lokale Stand der Zentrale ist gesondert vom Website-Stand zu führen. Frühere erfolgreiche GitHub- und Projektchat-Abgleiche bestätigen gelesene Quellen, keine gemeinsame Produktintegration.
+
+## Prüfung und Wiederaufnahme
+
+Betroffen sind die Nachvollziehbarkeit der Releasebelege und die sparsame Veröffentlichung von Metadaten. Die SEC-/PRIV-Kataloge bleiben die führenden Kontrolllisten. Hier werden keine Produktkontrollen als erfüllt oder Rechtsfragen als freigegeben markiert. Der unabhängige Review prüft den Dokumentationsumfang und die tatsächlich betroffenen Gates des späteren Kandidaten.
+
+Für eine Aktualisierung nennt die Fachübergabe Task, Komponente, unveränderlichen Commit, Umgebung, tatsächlichen Test, Ergebnis, Grenze und nächste Aktion. Frühere Ergebnisse und Versuchshistorie bleiben erhalten. Unklare laufende Vorgänge vor Wiederholung abgleichen.
+
+Der nächste Schritt ist die unabhängige Prüfung dieses Dokumentationspatches gegen den dann aktuellen main. Danach kann der zuständige Integrationswriter die geprüften Ergänzungen übernehmen. Neue Fachstände werden erst nach gesonderter Übergabe ergänzt. Dieser Entwurf wurde lokal gesichert und weder gepusht noch als PR veröffentlicht.
