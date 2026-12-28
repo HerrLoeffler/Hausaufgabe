@@ -1,25 +1,13 @@
-import {readPrintedWords,readKeyTranscripts} from './scan-elements.mjs';
+import {nativeInkWords} from './native-scan.mjs';
+import {readPrintedWords,readKeyTranscripts,readFormTokens} from './scan-elements.mjs';
 import {readPaperElements} from './pdf-elements.mjs';
 
 // Geometric lines, in reading order. Keep the two input documents separate.
 // A printed word can be incomplete even at a high recognition confidence.
-function nativeInkWords(tsv,page){
-  const words=[];
-  for(const row of tsv.slice(0,1000000).split(/\r?\n/u)){
-    const parts=row.split('\t');
-    if(parts[0]!=='5')continue;
-    const [x,y,w,h,confidence]=parts.slice(6,11).map(Number);
-    const text=parts.slice(11).join(' ').trim();
-    if(!text||![x,y,w,h].every(Number.isInteger)||confidence<0||x<0||y<0||
-       w<=0||h<=0||x+w>page.width||y+h>page.height)continue;
-    words.push({kind:'text',x,y,w,h,text,confidence});
-  }
-  return words;
-}
-export function nativeLines(page,source){
+export function nativeLines(page,source,withForm=true){
   const {height,width}=page;
   const tsv=source?.tsv||readPrintedWords(source);
-  const words=tsv?nativeInkWords(tsv,page):source?.items||[];
+  const words=tsv?(withForm&&readFormTokens(source)||nativeInkWords(tsv,page)):source?.items||[];
   const items=words.filter(x=>x.kind==='text'&&x.text?.trim()).map(i=>({...i,cy:i.y+i.h/2}))
     .sort((a,b)=>a.cy-b.cy||a.x-b.x);
   const lines=[];
@@ -32,15 +20,18 @@ export function nativeLines(page,source){
   }
   return lines.map(line=>{
     const row=line.items.sort((a,b)=>a.x-b.x);
-    const text=row.map(w=>w.text).join(' ').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/gu,' ')
+    let text=row.map(w=>w.text).join(' ').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/gu,' ')
       .replace(/\s+/gu,' ').replace(/\s+([,?!;:])/gu,'$1').normalize('NFC').trim();
+    if(withForm&&line.fromScan)text=text.replace(/(\d)(?=€)/gu,'$1 ').replace(/€\.(?=\d)/gu,'€. ')
+      .replace(/(\d|€)\s*=\s*(?=[+-]?\d)/gu,'$1 = ').replace(/\b(je)(?=\d+\s*P\.)/giu,'$1 ')
+      .replace(/(\d)(?=P\.)/gu,'$1 ');
     return {text,page:page.page,top:line.cy/height,left:row[0].x/width,fromScan:line.fromScan,
       uncertain:row.some(w=>w.confidence<55),items:row};
   }).filter(l=>l.text&&l.top>.012&&l.top<.985);
 }
 
-export function printDocument(pages,source){
-  const rows=pages.map(p=>nativeLines(p,source?.pages.find(e=>e.page===p.page)));
+export function printDocument(pages,source,withForm=true){
+  const rows=pages.map(p=>nativeLines(p,source?.pages.find(e=>e.page===p.page),withForm));
   return {rows:rows.flat(),missing:rows.map((r,i)=>!r.length?i+1:null).filter(Boolean),
     scanned:rows.some(r=>r.some(l=>l.fromScan))};
 }
@@ -67,7 +58,7 @@ export async function readPrivatePrint(key,signal,worksheets){
   return result;
 }
 
-const nativeHeading=/^(?:(?:aufgabe|frage|nr\.?)\s*(\d{1,2})\s*[.):\-–]?\s*|(\d{1,2})\s*[.)](?=\s|$|[A-ZÄÖÜ])\s*)(.*)$/iu;
+const nativeHeading=/^(?:(?:aufgabe|frage|nr\.?)\s*(\d{1,2})\s*[.):\-–—]?\s*|(\d{1,2})\s*[.)](?=\s|$|[A-ZÄÖÜ])\s*)(.*)$/iu;
 const nativeMark=/(?:\s+|^)(?:_* *\/[\s]*)?\(?(\d{1,3}(?:[.,]5)?)\s*(?:P(?:kt)?\.?|Punkte?|BE)\)?\s*$/iu;
 const nativeEnd=/^(?:viel erfolg!?|gesamt(?:punktzahl)?\s*[:.]|lösungen?\s*[·-]\s*seite|noten(?:schlüssel|tabelle)|punkteverteilung|note\b|unterschrift\b|bewertungsraster)/iu;
 const nativeLeaks=/(?:^|\s)(?:(?:muster|beispiel|richtige )?l(?:ö|oe)sung(?:en|sblatt|sschlüssel|svorschlag)?|erwartungshorizont|richtige antwort(?:en)?|bewertungshinweise?)\s*(?:[:=]|für (?:die )?lehrkraft|und (?:bewertung|teilpunkte)|$)/iu;
@@ -242,7 +233,8 @@ function nativeGuess(task,answer,meta){
     return {...base,type:'truefalse',text:all.slice(0,-1).join('\n'),
       correctBoolean:/^(richtig|wahr|falsch)$/iu.test(solver)?!/^falsch$/iu.test(solver):undefined};
   }
-  const choices=optionsFromPrint(task.lines);
+  const rows=task.scan?task.lines.map(s=>s.replace(/^([☐□]\s*[a-t]\))(?=\S)/iu,'$1 ')):task.lines;
+  const choices=optionsFromPrint(rows);
   if(choices){
     const {first,options}=choices;
     const instruction=all.slice(0,first+1).join('\n');
@@ -251,7 +243,8 @@ function nativeGuess(task,answer,meta){
       /(?:genau eine|nur ein|einzige|einzelauswahl|eine antwort|eine aussage|welche (?:antwort|aussage|lösung) (?:ist|stimmt|passt))/iu.test(instruction)?'single':
       /(?:mehrere|beide|alle\b|zwei|drei|vier|mehrfach|richtigen (?:antworten|aussagen))/iu.test(instruction)?'multi':null;
     if(type&&choose){
-      selectPrintedOptions(options,solver,type);
+      const choiceKey=task.scan&&type==='multi'?solver.replace(/^([a-t])\s*und\s*([a-t])$/iu,'$1 und $2'):solver;
+      selectPrintedOptions(options,choiceKey,type);
       return {...base,text:instruction,type,options,keys:[]};
     }
   }
@@ -300,7 +293,13 @@ export function readNativeSet(publicDoc,keyDoc){
       const other=key.tasks[i];
       return t.id===other.id&&t.heading&&(!t.points||!other.points||t.points===other.points);
     });
-  const full=compatible&&source.tasks.every((t,i)=>nativePlain(t.heading)===nativePlain(key.tasks[i].heading));
+  // Sparse OCR may miss a final full stop on one side. Require matching
+  // subject, title, task numbers, points and all words before accepting it.
+  const scanPair=compatible&&(publicDoc.scanned||keyDoc.scanned)&&source.topic&&key.topic&&
+    source.subject&&key.subject&&source.tasks.length>=2&&source.tasks.every((t,i)=>t.points&&key.tasks[i].points===t.points);
+  const titleKey=s=>nativePlain(s).replace(/(\p{L})\.$/u,'$1');
+  const full=compatible&&source.tasks.every((t,i)=>nativePlain(t.heading)===nativePlain(key.tasks[i].heading)||
+    scanPair&&titleKey(t.heading)===titleKey(key.tasks[i].heading));
   // A short key must match in every other respect. Do not mix compact
   // entries and divergent headings or bind a short key to uncertain OCR.
   const compact=compatible&&!full&&source.tasks.length>=2&&source.topic&&source.grade&&source.subject&&

@@ -1,3 +1,5 @@
+import {recoverScanWords} from './native-scan.mjs';
+
 // Private task-sheet analysis. Never use solution pages. The image remains
 // authoritative. Recognition results are suggestions for the teacher only.
 const scanAbort=signal=>{if(signal?.aborted)throw new DOMException('Abgebrochen','AbortError');};
@@ -117,7 +119,8 @@ export function identifyScanParts(p,rgba,tsv=''){
 
 // Transcripts belong to the teacher's local reading only. A transcript must
 // never become serializable as a worksheet, public question or upload.
-const scannedTranscripts=new WeakMap();
+const scannedTranscripts=new WeakMap(),formTokens=new WeakMap();
+export const readFormTokens=page=>formTokens.get(page);
 export const readPrintedWords=page=>scannedTranscripts.get(page);
 export async function readScanElements(sheet,signal){
   return printScan(sheet,signal,(p,data,tsv)=>{
@@ -130,9 +133,44 @@ export async function readScanElements(sheet,signal){
 // Independent decoder for the private answer document. Never feed an answer
 // sheet into task detection, image cropping or a layout session.
 export async function readKeyTranscripts(sheet,signal){
-  return printScan(sheet,signal,(p,_,tsv)=>({page:p.page,tsv}));
+  return printScan(sheet,signal,(p,_,tsv)=>({page:p.page,tsv}),true);
 }
-async function printScan(sheet,signal,collect){
+// A single digit can be missed by sparse page OCR. Read only the visible
+// glyph, on white margins using block and word segmentation. Never guess.
+export function consistentCellNumber(read){
+  let value;
+  for(const mode of [6,8]){
+    const result=read(mode);
+    if(!result||!Number.isFinite(result.confidence)||result.confidence<80||
+       !/^\d{1,5}(?:[.,]\d{1,3})?$/u.test(result.text)||value!==undefined&&value!==result.text)return null;
+    value=result.text;
+  }
+  return value;
+}
+function readIsolatedNumber(box,ctx,core,api){
+  const tile=document.createElement('canvas'),scale=2;
+  try{
+    const pad=Math.max(8,Math.min(14,Math.round(box.h/2)));
+    tile.width=(box.w+2*pad)*scale;tile.height=(box.h+2*pad)*scale;
+    const sub=tile.getContext('2d',{alpha:false});
+    sub.fillStyle='white';sub.fillRect(0,0,tile.width,tile.height);
+    sub.drawImage(ctx.canvas,box.x-2,box.y-2,box.w+4,box.h+4,(pad-2)*scale,(pad-2)*scale,
+      (box.w+4)*scale,(box.h+4)*scale);
+    const bytes=atob(tile.toDataURL('image/png').split(',')[1]);
+    core.FS.writeFile('/input',Uint8Array.from(bytes,c=>c.charCodeAt(0)));
+    return consistentCellNumber(mode=>{
+      try{
+        api.SetPageSegMode(mode);
+        if(api.SetImageFile())return null;
+        api.SetSourceResolution(300);
+        if(api.Recognize(null)!==0)return null;
+        return {text:api.GetUTF8Text().trim(),confidence:api.MeanTextConf()};
+      }finally{api.Clear();}
+    });
+  }finally{tile.width=0;tile.height=0;}
+}
+async function printScan(sheet,signal,collect,privateOnly=false){
+  let reads=0;
   scanAbort(signal);
   if(!Array.isArray(sheet?.pages)||sheet.pages.length>8||!sheet.pages.length||
     typeof sheet.sourceSha256!=='string'||!/^[a-f0-9]{64}$/.test(sheet.sourceSha256))
@@ -185,7 +223,15 @@ async function printScan(sheet,signal,collect){
         }
         await scanNextFrame();
         scanAbort(signal);
-        pages.push(collect(p,data,tsv));
+        const entry=collect(p,data,tsv);
+        if(tsv){
+          try{
+            const cropped=box=>reads++<32?readIsolatedNumber(box,ctx,core,api):null;
+            const tokens=recoverScanWords(p,data,tsv,cropped,privateOnly);
+            if(tokens.length)formTokens.set(entry,tokens);
+          }catch{scanAbort(signal);} // The original transcript remains usable.
+        }
+        pages.push(entry);
       }finally{canvas.width=0;canvas.height=0;}
     }
     scanAbort(signal);

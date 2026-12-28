@@ -279,7 +279,8 @@ export function offerNativePaper({host,sheet,extracted,pair,key,worksheets,curre
         catch{signal.throwIfAborted();noKey=true;}
       }
       if(!live())return;
-      const model=(pair||!key)&&await nativePriceSet(pair,sheet,publicDoc,privateDoc,!key)||readNativeSet(publicDoc,privateDoc);
+      const original=(pair||!key)&&await nativePriceSet(pair,sheet,printDocument(sheet.pages,elements,false),privateDoc,!key);
+      const model=original||readNativeSet(publicDoc,privateDoc);
       model.grades=readPrintedGrades(publicDoc);
       model.useGrades=!!model.grades&&model.grades.max===model.tasks.reduce((n,t)=>n+Number(t.points),0);
       if(noKey)model.warnings.push('Lösungsblatt nicht lesbar. Richtigkeit einzeln prüfen.');

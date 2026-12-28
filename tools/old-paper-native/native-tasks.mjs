@@ -36,6 +36,20 @@ export function nativeEditorReady(q){
   }
   return true;
 }
+// Reopen teacher values in the notation the editor accepts. Pad whole cents
+// for euro amounts without rounding smaller fractions or tolerance values.
+function nativeDecimal(value,money=false){
+  if(value==null)return '';
+  let text=String(value).replace('.',',');
+  const exp=text.match(/^(-?)([0-9])(?:,([0-9]+))?e([+-]?\d+)$/iu);
+  if(exp&&typeof value==='number'){
+    const digits=exp[2]+(exp[3]||''),pos=Number(exp[4])+1;
+    text=exp[1]+(pos<=0?'0,'+'0'.repeat(-pos)+digits:pos>=digits.length?
+      digits.padEnd(pos,'0'):digits.slice(0,pos)+','+digits.slice(pos));
+  }
+  if(money&&/^[+-]?\d+(?:,\d)?$/u.test(text))text+=text.includes(',')?'0':',00';
+  return text;
+}
 export function nativeFromSaved(q,doc=null,draw=nativeIllustration){
   mustNative(nativeEditorReady(q),'Diese Aufgabe hat ein eigenes Bearbeitungsformat.');
   const source=remySourceReady(q);
@@ -54,7 +68,8 @@ export function nativeFromSaved(q,doc=null,draw=nativeIllustration){
     card.fields=labels.length>1?labels:[];
     card.automatic=q.manualReview===false;
   }else if(q.type==='number'){
-    Object.assign(card,{numericAnswer:q.numericAnswer,unit:q.unit||'',tolerance:q.tolerance??0});
+    Object.assign(card,{numericAnswer:nativeDecimal(q.numericAnswer,/^(?:€|Euro|EUR)$/iu.test(q.unit)),
+      unit:q.unit||'',tolerance:nativeDecimal(q.tolerance??0)});
   }else if(q.type==='truefalse')card.correctBoolean=q.correctBoolean;
   else if(q.type==='visual'){
     card.table=JSON.parse(q.visualTask);
