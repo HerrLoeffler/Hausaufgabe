@@ -110,3 +110,43 @@ test('Kein Firebase-Import und keine automatische Ausweichverbindung auf fremdem
     await assert.rejects(remote({op:'list'}),/Staging-Labor/);
   } finally {if(old===undefined)delete globalThis.location;else globalThis.location=old}
 });
+
+test('Browserbrücke bindet den bestehenden Aufruf und verwirft Antworten nach Kontowechsel',async()=>{
+  const {readFileSync}=await import('node:fs');
+  const code=readFileSync(new URL('./remote.mjs',import.meta.url),'utf8');
+  // Replace only the four browser imports in memory. Never contact an external service.
+  let count=0;
+  const isolated=code.replace(/import\('(?:https:\/\/www\.gstatic\.com\/firebasejs\/12\.4\.0\/firebase-(?:app|auth|functions)\.js|\.\.\/\.\.\/firebase-config\.js)'\)/g,
+    ()=>{count++;return 'globalThis.fakeFirebase'});
+  assert.equal(count,4);
+  const old=globalThis.location;
+  let notify, sent, switched=false, reloads=0;
+  const auth={currentUser:{uid},authStateReady:async()=>{}};
+  globalThis.location={origin:'https://'+stage+'.web.app',reload:()=>{reloads++}};
+  globalThis.fakeFirebase={
+    initializeApp:cfg=>cfg, firebaseConfig:{projectId:stage},
+    getAuth:()=>auth,onAuthStateChanged:(_,fn)=>{notify=fn},
+    getFunctions:(cfg,zone)=>{assert.equal(cfg.projectId,stage);assert.equal(zone,'europe-west1')},
+    httpsCallable:(_,name)=>{
+      assert.equal(name,'remyMehrfeld30Review');
+      return async data=>{
+        sent=data;
+        if(switched){auth.currentUser={uid:'other'}; notify(auth.currentUser)}
+        return {data:['private']};
+      };
+    }
+  };
+  try {
+    const bridge=await import('data:text/javascript;base64,'+Buffer.from(isolated).toString('base64'));
+    assert.deepEqual(await bridge.execute({op:'list'}),['private']);
+    assert.deepEqual(sent,{action:'oskarWerkbank',request:{op:'list'}});
+    switched=true;
+    await assert.rejects(bridge.execute({op:'check'}),/Konto gewechselt/);
+    assert.equal(reloads,1);
+    await assert.rejects(bridge.execute({op:'list'}),/Konto gewechselt/);
+    assert.equal(sent.request.op,'check');
+  } finally {
+    if(old===undefined)delete globalThis.location;else globalThis.location=old;
+    delete globalThis.fakeFirebase;
+  }
+});

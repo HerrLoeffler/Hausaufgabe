@@ -72,7 +72,7 @@ function draw(){
  el('check').disabled=true;results('');
  players[t.id](target,t.data,a=>{
    if(current!==trial)return;
-   answer=structuredClone(a);attempt++;results('');el('check').disabled=false;
+   answer=structuredClone(a);attempt++;results('');el('check').disabled=a==null;
  },null);
 }
 function showTask(){
@@ -80,7 +80,8 @@ function showTask(){
  const draft=drafts.get(key(t));
  el('choose').value=m.id;
  for(const b of el('list').children)b.setAttribute('aria-current',String(b.dataset.id===m.id));
- txt('kicker',m.subject+'  ·  Klasse '+m.grade+'  ·  2 Punkte');
+ txt('kicker',m.subject+'  ·  Klasse '+m.grade+(draft?'  ·  Eigener Entwurf, Bewertung offen':'  ·  2 Punkte'));
+ txt('check',draft?'Bewertung prüfen':'Antwort prüfen');
  txt('counter',String(t.seed+1).padStart(2,'0')+' / 20');
  txt('title',m.title);txt('prompt',draft?.prompt||t.prompt);
  txt('action',m.action);txt('origin',t.source);txt('transfer','Transferidee · '+m.transfer);
@@ -90,7 +91,7 @@ function showTask(){
  draw();displayVotes();
 }
 async function openModel(id,seed=['plural','weg'].includes(id)?10:0){
- const now=++opened;trial++;attempt++;el('paper').setAttribute('aria-busy','true');
+ const now=++opened;trial++;attempt++;el('paper').setAttribute('aria-busy','true');el('paper').inert=true;
  el('check').disabled=true;
  try{
    const t=await call({op:'open',id,seed});
@@ -98,12 +99,22 @@ async function openModel(id,seed=['plural','weg'].includes(id)?10:0){
    if(t.id!==id||t.seed!==seed||!players[t.id])throw Error();
    task=t;showTask();
  }catch{
-   if(now===opened)results('Diese Variante konnte nicht geladen werden. Wähle eine andere oder prüfe die Verbindung.',true);
- }finally{if(now===opened)el('paper').removeAttribute('aria-busy')}
+   if(now===opened){
+     if(task)showTask();else txt('title','Variante nicht erreichbar');
+     results('Diese Variante konnte nicht geladen werden. Wähle eine andere oder prüfe die Verbindung.',true);
+   }
+ }finally{if(now===opened){el('paper').removeAttribute('aria-busy');el('paper').inert=false}}
 }
 async function score(){
  const t=task, token=++attempt;
- if(!t||answer===null)return;
+ if(!t||answer==null)return;
+ const invalid=[...el('play').querySelectorAll('input,textarea,select')].find(x=>!x.validity.valid);
+ if(invalid){results('Prüfe die markierte Eingabe. Es wurden noch keine Punkte vergeben.',true);invalid.reportValidity();return}
+ if(drafts.has(key(t))){
+   tried.add(key(t));
+   results('Du hast den Auftrag geändert. Die Punkte des Originals gelten hier nicht. Prüfe die Antwort selbst oder lade unter „Bearbeiten“ das Original.',true);
+   return;
+ }
  el('check').disabled=true;results('Wird geprüft …');
  try{
    const r=await call({op:'score',id:t.id,seed:t.seed,revision:t.revision,answer:structuredClone(answer)});
@@ -117,7 +128,7 @@ function edit(){
  const t=task;if(!t)return;
  const k=key(t),draft=drafts.get(k);
  header('Auftrag bearbeiten');
- add(body,'p','Die Handlung und die Bewertung bleiben fest. Ändere die Formulierung, ohne die fachlichen Angaben zu ändern. Für neue Werte wechsle die Variante.');
+ add(body,'p','Ein eigener Text oder ein Bild braucht eine neue fachliche Prüfung. Die automatische Bewertung pausiert dann. Für geänderte Werte mit passenden Lösungen wechsle die Variante über die Pfeile.');
  const label=add(body,'label','Arbeitsauftrag'),area=add(label,'textarea');area.value=draft?.prompt||t.prompt;area.rows=4;area.maxLength=800;
  const file=add(add(body,'label','Optionales Bild ohne persönliche Daten'),'input');
  file.type='file';file.accept='image/png,image/webp,image/jpeg';
@@ -127,11 +138,12 @@ function edit(){
  const row=add(body,'div','','btns');
  const save=button(row,'Speichern',()=>{
    if(!area.value.trim()||img&&!alt.value.trim()){notice.textContent='Ergänze den Arbeitsauftrag und ggf. die Bildbeschreibung.';return}
-   drafts.set(k,{prompt:area.value.trim(),image:img,alt:alt.value.trim()});
-   votes.delete(k);persist();dialog.close();showTask();
+   if(area.value.trim()===t.prompt&&!img)drafts.delete(k);
+   else drafts.set(k,{prompt:area.value.trim(),image:img,alt:alt.value.trim()});
+   votes.delete(k);tried.delete(k);persist();dialog.close();showTask();
  },'btn primary');
  button(row,'Bild entfernen',()=>{img='';file.value='';alt.value='';notice.textContent='Ohne Zusatzbild.'});
- button(row,'Original laden',()=>{drafts.delete(k);votes.delete(k);persist();dialog.close();showTask()});
+ button(row,'Original laden',()=>{drafts.delete(k);votes.delete(k);tried.delete(k);persist();dialog.close();showTask()});
  file.onchange=()=>{
    const f=file.files[0];if(!f)return;
    if(f.size>500000||!['image/png','image/webp','image/jpeg'].includes(f.type)){notice.textContent='Bitte wähle ein kleineres PNG, JPEG oder WebP.';file.value='';return}
@@ -145,7 +157,7 @@ async function report(){
  header('Prüfbericht');
  const status=add(body,'p','Technische Prüfung …');status.id='reportStatus';
  const table=add(body,'div');
- add(body,'p','Geprüft werden Beispielantworten, Teilpunkte, leere Eingaben und das erneute Laden der Aufgabendaten. Ein Unterrichtseinsatz ist für keines der neuen Modelle freigegeben.','small');
+ add(body,'p','Die Prüfung umfasst nur die Originalvarianten mit Beispielantworten, Teilpunkten, leeren Eingaben und erneutem Laden der Daten. Eigene Entwürfe sind ausgenommen. Keine Unterrichtsfreigabe.','small');
  add(body,'h3','Testify · 28. Dezember 2026');
  add(body,'p','Die drei Online-Reihen lieferten Ausgangsmaterial. Die erweiterten Bedienwege werden hier separat erprobt.');
  for(const [name,count] of [['Meer · Verbformen','10/10'],['England · Zeitangaben','10/10'],['Wald · Koordinaten','9/10']]){
@@ -157,7 +169,7 @@ async function report(){
  try{
   const c=await call({op:'check'});
   const n=c.reports.reduce((s,r)=>s+r.passed,0);
-  status.textContent=n+' von '+c.reports.length*20+' technischen Prüfungen bestanden';
+  status.textContent=(offline?'Beim Erstellen der Datei geprüft · ':'')+n+' von '+c.reports.length*20+' Varianten technisch bestanden';
   for(const [i,m] of models.entries()){
     const r=c.reports.find(x=>x.id===m.id),row=add(table,'div','','check-row');
     add(row,'span',names[i]);add(row,'strong',r.passed+' / '+r.total);
@@ -178,10 +190,10 @@ async function start(){
    const list=await call({op:'list'});models=sequence.map(id=>list.find(x=>x.id===id));
    if(models.some(m=>!m))throw Error();
    menu();updateHint();
-   el('check').onclick=score;el('reset').onclick=draw;el('edit').onclick=edit;
+   el('check').onclick=score;el('reset').onclick=()=>task&&draw();el('edit').onclick=edit;
    el('save').onclick=save;el('review').onclick=report;
-   el('prev').onclick=()=>openModel(task.id,(task.seed+19)%20);
-   el('next').onclick=()=>openModel(task.id,(task.seed+1)%20);
+   el('prev').onclick=()=>task&&openModel(task.id,(task.seed+19)%20);
+   el('next').onclick=()=>task&&openModel(task.id,(task.seed+1)%20);
    await openModel('plural');
  }catch{txt('title','Labor nicht erreichbar');results('Öffne zuerst dein angemeldetes Aufgabenlabor und versuche es erneut.',true)}
 }
