@@ -28,7 +28,7 @@ entry=once(entry,"terminalNotice=false;sourceFile=inputs.paper", "terminalNotice
 entry=once(entry,'render();if(start.disabled)return;', 'render();if(start.disabled||!preflight.beforeSend(sourceFile,solutionFile))return;');
 entry=once(entry,'input={sourceFile,solutionFile,sourceRights:', 'input={sourceFile,solutionFile,paperSummary:preflight.summary(),sourceRights:');
 
-app="import {rememberPaperAdjustment,reconcilePaperAdjustment,readOriginalCrop,savedPaperLayout,restoreSavedPaperLayout,bindReviewedPaperCriteria,preserveReviewedPaperCriteria,savePaperLayers,loadPaperLayers,forgetPaperLayers,mountLayerEditor,attachOriginalPaper,mountOriginalView,originalAltText,isOriginalImage,mountImportRevision,eligiblePaperSource,prepareOwnedPaper,paperNoteText,answerFieldCount,bindPaperKey,answerPrompt,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
+app="import {rememberPaperAdjustment,reconcilePaperAdjustment,readOriginalCrop,savedPaperLayout,restoreSavedPaperLayout,bindReviewedPaperCriteria,preserveReviewedPaperCriteria,savePaperLayers,loadPaperLayers,forgetPaperLayers,mountLayerEditor,attachOriginalPaper,mountOriginalView,originalAltText,isOriginalImage,mountImportRevision,eligiblePaperSource,prepareOwnedPaper,paperNoteText,answerFieldCount,bindPaperKey,answerPrompt,learnerPrompt,finishNativeStudentLayout,answerFieldsValue,answerFieldsComplete,mountAnswerFields,mountFieldEditor,mountWorkingNote,checkedPaperRevision,asManualDraft,checkCoverage,paintCoverage,numericCells,equalShare,planGroupAnswers} from './paper-check.mjs';\n"+app;
 // Keep the legacy ownership, revision, consent and ordering checks for bulk
 // repair, but make its proposed answer fields match the individual action.
 app=once(app,' const list=candidates();if(!list.length)return;',` const list=candidates();if(!list.length)return;
@@ -227,7 +227,7 @@ app=once(app,'  if(quiz.published){showPublish(quiz.id);return true;}',`  if(qui
 app=once(app,'  const expected=binding.session.draftRevision,snapshot=body(),sourceSha256=quiz.digitization.sourceRevision;',`  if(paperCoverage(binding).report.issues.length || state.isDirty)throw Error('Der Entwurf wurde geändert. Prüfe die Antworten und Punkte erneut.');
   const expected=binding.session.draftRevision,snapshot=body(),sourceSha256=quiz.digitization.sourceRevision;`);
 // Same wire format for previews, reopened tests and teacher-edited questions.
-app=once(app,'formatMathText(q.text)}</h3>', 'formatMathText(answerPrompt(q))}</h3>');
+app=once(app,'formatMathText(q.text)}</h3>', 'formatMathText(learnerPrompt(q))}</h3>');
 app=once(app,'      mountVisualQuestion(section, q);','      mountVisualQuestion(section, q);mountWorkingNote(section,q);');
 app=once(app,'    } else if (q.type === "text") {\n      const inp = document.createElement("input");',
   '    } else if (q.type === "text" && !mountAnswerFields(section,q)) {\n      const inp = document.createElement("input");');
@@ -271,7 +271,7 @@ app=once(app," const cards=[...$('questionList').querySelectorAll('.digitizedQue
  }`);
 // A change of type on an imported card used to start a paid rewrite and
 // discard its media. Intercept only these cards in an editable staging draft.
-app="import {mountPaperChoice,openPaperChoice,remySourceReady,remyPaperTypes,paperStyles} from './paper-check.mjs';\n"+app;
+app="import {mountPaperChoice,openPaperChoice,remySourceReady,remyPaperTypes,paperStyles,nativeTypes,attachNativeControl,editNativeQuestion} from './paper-check.mjs';\n"+app;
 app=once(app,'    bindQuestionTextEditor(node, q);\n    type.value = q.type;',`    bindQuestionTextEditor(node, q);
     type.value = q.type;
     const paperEpoch=authStateGeneration,sourceRows=state.questions;
@@ -293,8 +293,14 @@ app=once(app,'    bindQuestionTextEditor(node, q);\n    type.value = q.type;',` 
       return true;
     }};
     const hasPaperSwitch=ownsPaper()&&mountPaperChoice(paperOptions);
-    if(hasPaperSwitch)paperStyles(document);`);
-app=once(app,'      void changeQuestionType(q, index, targetType);',`      if(remySourceReady(q)){
+    const nativeControl=ownsPaper()&&!state.currentQuiz?.ended&&!state.currentQuiz?.published&&
+      !(typeof crewTour!=='undefined'&&crewTour?.ownsQuiz(state.currentQuiz?.id))&&attachNativeControl(paperOptions);
+    if(hasPaperSwitch||nativeControl)paperStyles(document);`);
+app=once(app,'      void changeQuestionType(q, index, targetType);',`      if(nativeControl&&!remySourceReady(q)&&nativeTypes.some(([name])=>name===targetType)){
+        if(targetType!==q.type&&currentPaper())editNativeQuestion(paperOptions,targetType);
+        return;
+      }
+      if(remySourceReady(q)){
         if(!hasPaperSwitch||!currentPaper()||targetType===q.type)return;
         if(remyPaperTypes.some(([name])=>name===targetType)){
           openPaperChoice(paperOptions,targetType);
@@ -305,6 +311,18 @@ app=once(app,'      void changeQuestionType(q, index, targetType);',`      if(re
       void changeQuestionType(q, index, targetType);`);
 app=once(app,'    points.addEventListener("input", (e) => {',`    if(hasPaperSwitch&&remySourceReady(q))type.title='Wähle ein Antwortformat für das Original. Du kannst die neue Aufgabe vor der Übernahme bearbeiten.';
     points.addEventListener("input", (e) => {`);
+// The last-line answer schema remains an internal part of the existing
+// text serialization. Ordinary prompt edits must not expose or erase it.
+app=once(app,'  if (q.type === "gapfill") node.querySelector(".questionTextLabel").classList.add("hidden");',`  const promptOnly=!picture&&!listening&&q.type==='text'&&answerPrompt(q)!==q.text&&typeof q.text==='string';
+  const suffix=promptOnly?'\\n'+q.text.trimEnd().split('\\n').at(-1):'';
+  if(promptOnly){
+    text.value=answerPrompt(q);
+    text.maxLength=Math.max(1,2000-suffix.length);
+  }
+  if (q.type === "gapfill") node.querySelector(".questionTextLabel").classList.add("hidden");`);
+app=once(app,'else if(picture)writePictureText(q,event.target.value);else q.text=event.target.value;',
+  'else if(picture)writePictureText(q,event.target.value);else q.text=event.target.value+suffix;');
+app=once(app,'    if (!publicQuestion.trim()) return ', '    if (!publicQuestion.trim()||q.type==="text"&&/^Antwortfelder:/.test(publicQuestion.trim())) return ');
 const part=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 app+="\n"+part('preview-editor.js')+"\n"+part('oskar.mjs').replace(/^export /gm,'');
 app=once(app,'    await loadStudentQuiz(studentCode);\n    return;\n  }',`    await loadStudentQuiz(studentCode);
@@ -353,7 +371,7 @@ app=once(app,'  const error = validateQuiz() || (firebaseConfig.projectId',`  if
   }
   const error = validateQuiz() || (firebaseConfig.projectId`);
 // Raw coordinates are storage-only. Keep them out of labels and Emmi prompts.
-app=once(app,'    qRoot.appendChild(section);','    qRoot.appendChild(section);\n    void mountOriginalView(section,q);');
+app=once(app,'    qRoot.appendChild(section);','    qRoot.appendChild(section);\n    finishNativeStudentLayout(section,q);\n    void mountOriginalView(section,q);');
 app=app.replace(/^  copy\.mediaIntent = .*$/m,line=>'  copy.mediaIntent = isOriginalImage(q) ? {kind:"none",prompt:"",altText:""} : '+line.split(' = ')[1]);
 app=once(app,'fixedImageAlt: String(question.imageAlt || "")','fixedImageAlt: originalAltText(question)');
 for(const anchor of ['escapeHtml(q.imageAlt || contentLabels.questionImage)','escapeHtml(q.imageAlt || "Abbildung zur Aufgabe")','escapeHtml(q.imageAlt || "")','img.alt = q.imageAlt ||']){
@@ -370,9 +388,9 @@ app=once(app,'    container.appendChild(preview);\n\n    const alt = document.cr
     }
 
     const alt = document.createElement("label");`);
-app=once(app,'      const inp = document.createElement("input");\n      inp.type = "text";\n      inp.name = q.id;',`      const inp = document.createElement(isOriginalImage(q)?"textarea":"input");
+app=once(app,'      const inp = document.createElement("input");\n      inp.type = "text";\n      inp.name = q.id;',`      const inp = document.createElement(isOriginalImage(q)||q.manualReview?"textarea":"input");
       if(inp.tagName==="INPUT")inp.type="text";
-      else inp.setAttribute("aria-label","Antwort");
+      else {inp.setAttribute("aria-label","Antwort");inp.rows=4;}
       inp.name = q.id;`);
 app=once(app,'    state.questions = qs.docs.map((d) => {\n      const solutionAsset = solutionAssetByQuestion.get(d.id) || {};',`    const paperLayouts=new Map();
     state.questions = qs.docs.map((d) => {
@@ -460,12 +478,14 @@ const parts=[
   localText('original-view.mjs').replace(/^import .*$/gm,''),
   localText('remy-format.mjs').replace(/^import .*$/gm,''),
   localText('remy-editor.mjs').replace(/^import .*$/gm,''),
+  ...['native-art.mjs','native-vision.mjs','native-reading.mjs','native-price.mjs','native-tasks.mjs','native-fields.mjs','native-ui.mjs']
+    .map(name=>localText(name).replace(/^import .*$/gm,'')),
   localText('import-revision.mjs'),
-  localText('paper-check.mjs').replace(/^import .*(?:answer-fields|owned-template|original-crops|original-view|paper-flow|layer-ui|layout-repair|photo-page)\.mjs.*$/gm,''),
+  localText('paper-check.mjs').replace(/^import .*(?:answer-fields|owned-template|original-crops|original-view|paper-flow|layer-ui|layout-repair|photo-page|native-ui)\.mjs.*$/gm,''),
   localText('fields.mjs').replace(/^export /gm,''),
   once(localText('score-loader.js'),'  return gcReadPoints;', '  return Object.assign(gcReadPoints,{load});'),
   'const roomStyle='+JSON.stringify(localText('sheet-room.css'))+';',
   localText('sheet-room.mjs').replace(/^import .*$/m,'').replace(/^export /gm,'')
 ];
 writeFileSync(join(out,'paper-check.mjs'),parts.join('\n'));
-writeFileSync(join(out,'paper-check.css'),localText('paper-check.css')+'\n'+localText('review-ui.css')+'\n'+localText('remy-editor.css')+'\n'+localText('wilma-tasks.css'));
+writeFileSync(join(out,'paper-check.css'),localText('paper-check.css')+'\n'+localText('review-ui.css')+'\n'+localText('remy-editor.css')+'\n'+localText('wilma-tasks.css')+'\n'+localText('native-ui.css'));

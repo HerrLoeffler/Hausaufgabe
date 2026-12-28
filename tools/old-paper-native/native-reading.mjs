@@ -213,3 +213,28 @@ export function readNativeSet(publicDoc,keyDoc){
   });
   return {title:source.topic||'Neue Probe',grade:source.grade,subject:source.subject,total:source.total,tasks,warnings};
 }
+
+// Accept a printed six-grade table only when every half point has exactly
+// one grade and the existing, rounded percentage path produces that grade.
+export function readPrintedGrades(doc){
+  const found=[];
+  for(const [i,row] of doc.rows.entries()){
+    if(!/^(?:Note(?:n)?\s+)?1\s+2\s+3\s+4\s+5\s+6$/iu.test(row.text))continue;
+    const line=doc.rows[i+1];
+    if(!line||line.page!==row.page)continue;
+    const text=line.text.replace(/^Punkte\s*/iu,'').trim();
+    const pairs=[...text.matchAll(/(\d{1,3}(?:[.,]5)?)\s*[-–—−]\s*(\d{1,3}(?:[.,]5)?)/gu)];
+    if(pairs.length!==6||pairs.reduce((s,m)=>s.replace(m[0],''),text).trim())continue;
+    const bounds=pairs.map(m=>m.slice(1).map(s=>Number(s.replace(',','.'))));
+    const max=bounds[0][0];
+    if(!max||bounds[5][1]!==0||!bounds.every(([hi,lo],n)=>hi>=lo&&(!n||hi===bounds[n-1][1]-.5)))continue;
+    const thresholds=bounds.map(([,minimum])=>Math.round(minimum/max*100));
+    let safe=true;
+    for(let points=0;points<=max;points+=.5){
+      const grade=bounds.findIndex(([hi,lo])=>points>=lo&&points<=hi);
+      if(grade<0||thresholds.findIndex(th=>Math.round(points/max*100)>=th)!==grade){safe=false;break;}
+    }
+    if(safe)found.push({max,thresholds,bounds});
+  }
+  return found.length===1?found[0]:null;
+}

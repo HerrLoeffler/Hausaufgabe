@@ -169,7 +169,21 @@ export function mountTeacherAssessment({doc,host,quiz,submissions,questions,isCu
     }
     hint.oninput=()=>{drafts.set(g,hint.value);refresh();};
     pick.append(selection,all,none);
-    form.append(prompt,pick,run,sendNotice);brief.append(info,form);
+    form.append(prompt);
+    const rubric=[criteria,reference].filter(Boolean).join('\n').trim();
+    if(q.type==='text'&&rubric&&rubric.length<=1600){
+      const use=button('Bewertung aus der Aufgabe einsetzen',()=>{
+        if(!valid()||busy||groups[index]!==g)return;
+        const text=[hint.value.trim(),rubric].filter(Boolean).join('\n');
+        if(text.length>1600||hint.value.includes(rubric))return;
+        hint.value=text;drafts.set(g,text);refresh();hint.focus();
+      });
+      const paint=()=>{
+        use.disabled=hint.value.includes(rubric)||[hint.value.trim(),rubric].filter(Boolean).join('\n').length>1600;
+      };
+      hint.addEventListener('input',paint);use.addEventListener('click',paint);paint();form.append(use);
+    }
+    form.append(pick,run,sendNotice);brief.append(info,form);
     for(const row of g.rows){
       const s=row.submission,item=row.item(),name=s.studentName||'Abgabe',eligible=row.eligible();
       const line=make('article','gctLine'),top=make('div','gctStudent'),box=make('input'),pickName=make('label');

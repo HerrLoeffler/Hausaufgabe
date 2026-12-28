@@ -98,11 +98,11 @@ export function mountPaperFlow({host,bridge,file,sheet,current,ideas,open,readSc
   const descriptors=sheet.pages.flatMap(p=>p.tasks.map(t=>({id:String(t.task),page:p.page,
     fields:p.fields.filter(f=>f.task===t.task)})));
   const verified=reviewed(descriptors);
-  const title=layerNode(doc,'strong','Original übernehmen');
-  const info=layerNode(doc,'p','Aufgaben und Bilder bleiben im Original. Prüfe die blauen Antwortfelder und passe sie direkt auf dem Blatt an.');
+  const title=layerNode(doc,'strong','Mit Originalbildern übernehmen');
+  const info=layerNode(doc,'p','Für Vorlagen, deren Abbildungen du weiterverwenden darfst. Die Klasse sieht das gedruckte Blatt mit Eingabefeldern.');
   const result=layerNode(doc,'p');result.setAttribute('role','status');
   const btn=layerButton(doc,'Original prüfen und bearbeiten',()=>show());
-  btn.className='button primary';
+  btn.className='button secondary';
   panel.append(title,info,btn,result);
   host.prepend(panel);
   const extracted=readLayers(file,sheet,signal).catch(()=>null);
@@ -123,7 +123,7 @@ export function mountPaperFlow({host,bridge,file,sheet,current,ideas,open,readSc
     modelHost.append(layerNode(doc,'p','Aufgabe '+(blocked.i+1)+(blocked.fields>paperFieldLimit?
       ' hat viele Felder. Teile sie im Original in Abschnitte.':' hat kein erkanntes Feld. Ergänze es im Original oder lass die Antwort frei.')));
     panel.append(modelHost);
-    void offerAutomaticModel({host:modelHost,bridge,current:live,authorize,requiredCells:blocked.format==='table'?blocked.fields:0,
+    const offer=()=>offerAutomaticModel({host:modelHost,bridge,current:live,authorize,requiredCells:blocked.format==='table'?blocked.fields:0,
       idea:ideas?.find(v=>v.format===blocked.format),accept:value=>{
         alternative=value;
         // Switching to an explicit replacement requires renewed confirmation.
@@ -132,6 +132,14 @@ export function mountPaperFlow({host,bridge,file,sheet,current,ideas,open,readSc
         info.textContent=value?'Aufgabe '+(blocked.i+1)+' wird durch den bestätigten Vorschlag ersetzt. Prüfe diesen im Editor.':
           'Das unveränderte Aufgabenbild bleibt erhalten.';
       }});
+    if(authorize)void offer();
+    else if(bridge?.oskar){
+      const choice=layerButton(doc,'Format mit Oskar prüfen',()=>{
+        if(!live()||!choice.isConnected)return;
+        choice.remove();void offer();
+      });
+      modelHost.append(choice);
+    }
   }
   async function commit(layout,points){
     if(!live()||busy||!review.open)throw Error('Bitte die Dateiauswahl erneut prüfen.');

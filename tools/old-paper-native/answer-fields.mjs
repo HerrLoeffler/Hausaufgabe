@@ -144,6 +144,35 @@ export function restoreAnswerFields(section, value) {
   return true;
 }
 
+function tripleFieldGroup(labels){
+  return labels.length===18&&labels.every((label,i)=>
+    label==='abc'[Math.floor(i/6)]+') Zeile '+(1+Math.floor(i%6/2))+(i%2?' rechts':' links'));
+}
+export function learnerPrompt(q){
+  const text=answerPrompt(q);
+  if(!tripleFieldGroup(submittedLabels(q)))return text;
+  const lines=text.split('\n');
+  if(lines.length!==4||!lines[0].trim()||!lines.slice(1).every((s,i)=>s.startsWith('abc'[i]+') ')))return text;
+  return lines[0];
+}
+export function finishNativeStudentLayout(section,q){
+  const alt=q.image?.alt||q.imageAlt||'';
+  if(/ · Remy-Zeichnung in |^Zeichnung zur Aufgabe · Remy$/u.test(alt)){
+    const img=section.querySelector('figure img');
+    if(img){
+      img.style.maxHeight='218px';
+      img.style.objectFit='contain';
+      img.style.maxWidth='100%';
+    }
+  }
+  if(q.type==='gapfill'){
+    const block=section.querySelector('.secureGapText,.gapSentence');
+    if(block)for(const text of block.querySelectorAll('span'))text.style.whiteSpace='pre-line';
+  }else if(!q.digitizationVersion&&q.audioPresentation!=='listening-only'&&String(q.text||'').includes('\n')){
+    const title=section.querySelector('h2,h3');
+    if(title)title.style.whiteSpace='pre-line';
+  }
+}
 function renderBar(grid, rows, q, labels) {
   if(labels.join('|')==='a) Linker Teil|a) Rechter Teil|a) Gleichung (freiwillig)|b) Ganzer Balken|b) Rechter Teil|b) Gleichung (freiwillig)'&&
     /preissenkung/iu.test(q.text)&&/preiserhöhung/iu.test(q.text)){
@@ -154,6 +183,7 @@ function renderBar(grid, rows, q, labels) {
         {text:i?'Der linke Teil steht für den alten Preis.':'Der ganze Balken steht für den alten Preis.'},
         [i?'Ganzer Balken':'Linker Teil','Rechter Teil','Gleichung in Worten']);
       section.style.gridTemplateColumns='minmax(0,1.35fr) minmax(0,1fr)';
+      if(i===0)section.firstElementChild.style.minHeight='84px';
       heading.textContent=(i?'b) ':'a) ')+name;
       heading.style.gridColumn='1 / -1';section.prepend(heading);
       return section;
@@ -196,8 +226,7 @@ export function mountAnswerFields(section, q) {
   grid.style.cssText = 'display:grid;gap:12px 8px;grid-template-columns:minmax(0,1fr);margin:12px 0;min-width:0';
   const pairs = labels.length % 2 === 0 && labels.every((label, i) =>
     label === 'Zeile ' + (1 + Math.floor(i / 2)) + (i % 2 ? ' rechts' : ' links'));
-  const triple=labels.length===18&&labels.every((label,i)=>
-    label==='abc'[Math.floor(i/6)]+') Zeile '+(1+Math.floor(i%6/2))+(i%2?' rechts':' links'));
+  const triple=tripleFieldGroup(labels);
   if (pairs||triple) grid.style.gridTemplateColumns = 'repeat(2,minmax(0,1fr))';
   const rows = [], inputs = [], shown=paperDisplayLabels(q);
   for (const label of labels) {
@@ -205,7 +234,7 @@ export function mountAnswerFields(section, q) {
     row.style.cssText = 'display:grid;gap:5px;min-width:0;align-content:start;overflow-wrap:anywhere;font-weight:600';
     row.textContent = shown[inputs.length];
     const input = doc.createElement('textarea');
-    input.rows = pairs || triple || /^(Linker Teil|Rechter Teil|Ganzer Balken)$/u.test(label) ? 1 :
+    input.rows = pairs || triple || /^(?:[ab]\) )?(Linker Teil|Rechter Teil|Ganzer Balken)$/u.test(label) ? 1 :
       /^(?:\d+\. )?(?:Rechnung|Rechenweg)/u.test(label) ? 4 : 2;
     input.style.cssText = 'display:block;width:100%;box-sizing:border-box;min-width:0;min-height:44px;resize:vertical;font:inherit;font-weight:400;margin:0';
     input.autocomplete = 'off';
@@ -289,7 +318,8 @@ export function checkedPaperRevision(source, next, targetType) {
 }
 
 export function bindPaperKey(host, q, label, manual, mark) {
-  if(!answerFieldLabels(q).length || q.manualReview!==true)return;
+  const compound=answerFieldLabels(q).length>0;
+  if(q.manualReview!==true||!compound&&(!q.acceptedAnswers?.length||q.answerFormat||q.scanMode||q.digitizationVersion))return;
   const doc=host.ownerDocument;
   const title=doc.createElement('span');
   title.textContent='Musterlösung und Bewertungshinweise · nur für die Lehrkraft';
@@ -300,6 +330,7 @@ export function bindPaperKey(host, q, label, manual, mark) {
     const box=doc.createElement('textarea');
     box.setAttribute('aria-label','Musterlösung und Bewertungshinweise '+(i+1));
     box.rows=3;
+    box.maxLength=1000;
     box.value=value;
     box.addEventListener('input',()=>{
       q.acceptedAnswers=Array.from(label.querySelectorAll('textarea'),el=>el.value).filter(s=>s.trim());
@@ -309,6 +340,12 @@ export function bindPaperKey(host, q, label, manual, mark) {
   });
   const control=manual.querySelector('input');
   control.checked=true;
+  if(!compound){
+    control.addEventListener('change',()=>{
+      title.textContent=control.checked?'Musterlösung und Bewertungshinweise · nur für die Lehrkraft':'Automatischer Textvergleich · je Feld eine zulässige Antwort';
+    });
+    return;
+  }
   control.disabled=true;
   control.title='Die Antwortfelder werden gemeinsam geprüft.';
 }

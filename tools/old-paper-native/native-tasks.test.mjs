@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readNativeSet,printedTasks,nativeLines,printDocument} from './native-reading.mjs';
-import {answerFieldsComplete,answerPrompt,answerFieldLabels} from './answer-fields.mjs';
+import {readNativeSet,printedTasks,nativeLines,printDocument,readPrintedGrades} from './native-reading.mjs';
+import {answerFieldsComplete,answerPrompt,answerFieldLabels,learnerPrompt} from './answer-fields.mjs';
 import {nativePriceSet,readPriceValues,priceDreisatz} from './native-price.mjs';
 import {guessNativeArt,nativeIllustration,nativeDrawingSource} from './native-art.mjs';
 import {twoWheels} from './native-vision.mjs';
-import {nativeDraft,nativeEditorReady,nativeFromSaved,asNativeType,compileNativeCard,nativeStatus,blankNativeTable} from './native-tasks.mjs';
+import {nativeDraft,nativeEditorReady,nativeFromSaved,asNativeType,compileNativeCard,nativeStatus,blankNativeTable,updateNativeGaps} from './native-tasks.mjs';
 
 const printed=lines=>({rows:lines.map((text,i)=>({text,left:.075,page:1,top:.1+.028*i})),missing:[],scanned:false});
 const headings=['Kreuze alle richtigen Aussagen an.','Wie viel bezahlst du in Euro?','Ergänze die Lücken.','Stimmt die Aussage?',
@@ -153,4 +153,37 @@ test('native text layout handles column marks, German fractions and successive p
   assert.equal(lines.length,2);
   assert.equal(printedTasks(printDocument([p],{pages:[{page:1,items}]})).tasks[0].points,1.5);
   assert.deepEqual(printDocument([p],{pages:[]}).missing,[1]);
+});
+test('printed grade table maps every possible half point and drops on a changed total',()=>{
+  const grades=readPrintedGrades(printed(['1 2 3 4 5 6','12–11 10,5–9 8,5–7 6,5–5 4,5–2,5 2–0']));
+  assert.deepEqual(grades.thresholds,[92,75,58,42,21,0]);
+  for(let n=0;n<=12;n+=.5){
+    const percent=Math.round(n*100/12);
+    assert.equal(grades.thresholds.findIndex(t=>percent>=t),grades.bounds.findIndex(([a,b])=>n<=a&&n>=b));
+  }
+  assert.equal(readPrintedGrades(printed(['1 2 3 4 5 6','12–11 10–9 8,5–7 6,5–5 4,5–2,5 2–0'])),null);
+  const a={...readNativeSet(doc(),doc(true)),grades,useGrades:true};
+  const build=()=>nativeDraft(a,()=>1,null,()=>true).quiz;
+  assert.deepEqual(build().gradeScaleSnapshot.thresholds,grades.thresholds);
+  a.tasks[1].points=3;
+  assert.equal(build().gradeScaleSnapshot,undefined);
+});
+test('subtask instructions move to their associated group only for the exact layout',()=>{
+  const q=compileNativeCard({...priceDreisatz([[42,100],[80,20],[100,50]]),points:6},'test',1);
+  assert.match(answerPrompt(q),/a\)/u);
+  assert.doesNotMatch(learnerPrompt(q),/a\)/u);
+  assert.match(learnerPrompt({...q,text:q.text.replace('a) Zeile','Erste Zeile')}),/a\)/u);
+  assert.match(learnerPrompt({...q,text:'Zusatzaufgabe\n'+q.text}),/Zusatzaufgabe/u);
+});
+test('removing a gap in the middle preserves the answers to both adjacent gaps',()=>{
+  const card={type:'gapfill',text:'Links ___ und Mitte ___ und rechts ___',gaps:['A','B','C'],gapColors:['blue','','red']};
+  updateNativeGaps(card,'Links ___ und Mitte weg und rechts ___');
+  assert.deepEqual(card.gaps,['A','C']);assert.deepEqual(card.gapColors,['blue','red']);
+  card.text='Links ___ und Mitte weg und rechts ___';
+  updateNativeGaps(card,'Vorab ___ Links ___ und Mitte weg und rechts ___');
+  assert.deepEqual(card.gaps,['','A','C']);
+});
+test('neutral alternative for an identification task cannot preserve a legacy PDF illustration',()=>{
+  assert.equal(nativeEditorReady({id:'s',type:'text',text:'Was siehst du?',points:1,position:1,imageDataUrl:'data:image/png;base64,QQ==',imageAlt:'Abbildung zur Aufgabe'}),false);
+  assert.equal(nativeEditorReady({id:'s',type:'text',text:'Was siehst du?',points:1,position:1,imageDataUrl:'data:image/png;base64,QQ==',imageAlt:'Zeichnung zur Aufgabe · Remy'}),true);
 });

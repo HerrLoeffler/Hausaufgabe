@@ -27,7 +27,7 @@ export function nativeEditorReady(q){
     q.solutionAudioScript||q.solutionAudioDataUrl||q.imageChoicesOnly||q.options?.some(o=>o.imageDataUrl||o.audioDataUrl)||
     q.essayRubric||q.reviewCriteria?.length||q.reviewCriteriaContract||q.aiOrigin||q.aiVariantKept)return false;
   if(remySourceReady(q))return true;
-  if(q.imageDataUrl&&!nativeDrawingSource(q)&&q.imageAlt!=='Abbildung zur Aufgabe')return false;
+  if(q.imageDataUrl&&!nativeDrawingSource(q)&&q.imageAlt!=='Zeichnung zur Aufgabe · Remy')return false;
   if(q.type==='visual'){
     try{
       const data=JSON.parse(q.visualTask);
@@ -141,7 +141,7 @@ export function compileNativeCard(card,id,position,doc=null){
     }
   }
   if(doc&&card.motif)Object.assign(q,nativeIllustration(doc,card.motif,card.colour,card.neutral));
-  else if(doc&&card.keep&&card.keep.imageAlt==='Abbildung zur Aufgabe'&&
+  else if(doc&&card.keep&&card.keep.imageAlt==='Zeichnung zur Aufgabe · Remy'&&
     /^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/u.test(card.keep.imageDataUrl)){
     q.imageDataUrl=card.keep.imageDataUrl;q.imageAlt=card.keep.imageAlt;q.imageByteSize=atob(q.imageDataUrl.split(',')[1]).length;
   }
@@ -168,5 +168,35 @@ export function nativeDraft(model,makeId,doc,valid){
     gradingLocale:'de-DE',resultMode:'points_grade',solutionReleaseMode:'exam_after_end',published:false,
     ended:false,shareEnabled:false,showSolutions:false,shuffleQuestions:false,shuffleAnswers:false,
     totalPoints:questions.reduce((sum,q)=>sum+q.points,0),questionCount:questions.length};
+  if(model.useGrades&&model.grades?.max===quiz.totalPoints){
+    const {thresholds}=model.grades;
+    mustNative(thresholds.length===6&&thresholds[5]===0&&thresholds.every((t,i)=>Number.isInteger(t)&&t>=0&&t<=100&&(!i||t<thresholds[i-1])),
+      'Prüfe den Notenschlüssel.');
+    quiz.gradeScaleId='remy-pdf-'+thresholds.join('-');
+    quiz.gradeScaleSnapshot={id:quiz.gradeScaleId,name:'PDF · '+String(quiz.totalPoints).replace('.',',')+' Punkte',thresholds:thresholds.slice()};
+  }
   return {quiz,questions};
+}
+
+// Keep answers on the correct side of a deletion or insertion, not simply at
+// the previous ordinal. Ambiguous changed spans are cleared for teacher review.
+export function updateNativeGaps(card,next){
+  if(card.type!=='gapfill')return;
+  const before=card.text;
+  const old=Array.from(before.matchAll(/_{3,}/gu)),now=Array.from(next.matchAll(/_{3,}/gu));
+  if(old.length===now.length)return;
+  let left=0,right=0;
+  while(left<Math.min(before.length,next.length)&&before[left]===next[left])left++;
+  while(right<Math.min(before.length,next.length)-left&&before[before.length-1-right]===next[next.length-1-right])right++;
+  const front=old.filter(m=>m.index+m[0].length<=left).length;
+  const back=old.filter(m=>m.index>=before.length-right).length;
+  for(const key of ['gaps','gapColors']){
+    if(!Array.isArray(card[key]))continue;
+    card[key]=now.slice(0,100).map((m,i)=>{
+      if(i<front&&m.index+m[0].length<=left)return card[key][i]||'';
+      if(i>=now.length-back&&m.index>=next.length-right)return card[key][old.length-now.length+i]||'';
+      return '';
+    });
+  }
+  card.caution='Lücken und Lösungen prüfen';
 }

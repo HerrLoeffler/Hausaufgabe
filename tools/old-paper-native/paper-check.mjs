@@ -1,3 +1,4 @@
+import {offerNativePaper} from './native-ui.mjs';
 import {repairSheet} from './layout-repair.mjs';
 import {isPagePhoto,readPagePhoto,resemblesSolution} from './photo-page.mjs';
 import {mountPaperFlow} from './layer-ui.mjs';
@@ -407,9 +408,10 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
     field.dispatchEvent(new doc.defaultView.Event('change',{bubbles:true}));
     field.focus();
   }
-  let ready=null, operation=null, room=null, layers=null, sending=false;
+  let ready=null, operation=null, room=null, layers=null, native=null, sending=false;
   function reset(all=false) {
     autoModel.checked=false;
+    native?.dispose();native=null;
     layers?.dispose();layers=null;
     room?.close(); room=null;
     operation?.abort();
@@ -427,7 +429,7 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
     if(!busy) start.textContent=operation?'Bitte warten …':!checked?'Dateien prüfen':ready.result.draft?'Im Editor öffnen':'Mit Remy digitalisieren';
     if(operation||room) start.disabled=true;
     const originalReady=checked&&!!ready?.result.layout&&!ready?.bundle&&owned?.layered;
-    if(originalReady)start.textContent='Alternativ mit Remy neu erstellen';
+    if(originalReady)start.textContent='Mit KI neu erstellen';
     start.classList.toggle('paperAlternative',Boolean(originalReady));
     const locked=busy || !!operation;
     autoOption.hidden=!owned?.oskar||!owned?.layered||!pdf(sourceFile)||!!input.files[0]||checked;
@@ -444,7 +446,7 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
     if(opt) opt.disabled=busy||!!input.files[0];
     if(opt && input.files[0]) opt.checked=false;
     if (busy)lead.textContent='Remy erhält die ausgewählten Dateien. Du kannst den Fortschritt hier verfolgen.';
-    else if (!operation && checked && !ready.bundle)lead.textContent='Der Auftrag an Remy kann KI-Kontingent verbrauchen.';
+    else if (!operation && checked && !ready.bundle)lead.textContent=originalReady?'Beim Aufbau in Remy bleiben die Dateien lokal. Nur „Mit KI neu erstellen“ sendet sie an den Dienst und kann Kontingent verbrauchen.':'Der Auftrag an Remy kann KI-Kontingent verbrauchen.';
     if (!busy && !operation && !checked && sourceFile) {
       lead.textContent=input.files[0]?'Erst die drei Dateien abgleichen, dann im Editor öffnen.':'Zuerst lokal prüfen. Erst ein zweiter Klick sendet deine Auswahl an Remy.';
     }
@@ -601,6 +603,8 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
           layers=mountPaperFlow({host:review,bridge:owned,file:paperFile,sheet:original,current:live,
             authorize:autoRequested?authorize:null,
             ideas:modelIdeas,open,reviewed:crops=>reviewedLayerPoints(result.pair,crops),readScores:(...args)=>gcReadMarks(...args)});
+          native=offerNativePaper({host:review,sheet:original,extracted:layers.extracted,pair:result.pair,
+            key:keyFile,worksheets:localWorksheets,current:live,open});
         }
         review.focus();
       }

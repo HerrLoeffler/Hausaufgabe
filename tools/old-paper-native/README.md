@@ -1,5 +1,23 @@
 # GC-EXTENDED-QUESTION-TYPES-01 · Alte Probe digitalisieren
 
+## Als Remy-Aufgaben aufbauen · 28.12.2026
+
+Arbeitsstand auf feature/local-staging-remy-probe-20261228 für gradecrew-staging-2026. Nur der Eintrag in der Übergabe mit überprüfter Hosting-Version gilt als Bereitstellungsnachweis. Production bleibt gesperrt.
+
+1. Im Bereich „Tests“ eine alte Probe digitalisieren. Leeres Aufgabenblatt und optional die separate Lösung auswählen. Nach „Dateien prüfen“ über „Als Remy-Aufgaben aufbauen“ in die lokale Prüfung wechseln. Hier startet kein KI-Auftrag. Die getrennte Oskar-Prüfung benötigt eine ausdrückliche Auswahl.
+2. Links den erkannten Aufgabenbestand mit der Druckvorlage abgleichen. Titel, Klasse und Fach sind änderbar. Eine erkannte Notentabelle für alle sechs Noten wird nur übernommen, wenn jede halbe Punktstufe korrekt auf den bestehenden Prozentschlüssel abbildbar ist. Bei abweichender Gesamtpunktzahl den Schlüssel im Editor festlegen.
+3. Pro Aufgabe Arbeitsauftrag, Punkte, Antworttyp, Alternativen, Bewertungsmaßstab und Motiv prüfen. Weitere Aufgaben anlegen, verschieben, kopieren oder entfernen. Die Ansicht für die Klasse enthält leere Felder. Vorlage und Lösungsblatt dienen nur dem lokalen Vergleich. „Im Editor öffnen“ übernimmt die strukturierten Karten in einen privaten manuellen Entwurf. Das Speichern und Veröffentlichen bleiben eigene Schritte.
+4. Über „Aufgabe gestalten“ die einzelne Karte auch nach dem Speichern erneut bearbeiten. Vollständige Musterlösungen mit Dezimalkommas in eigenen Textfeldern. Zur freien Bewertung in den Ergebnissen auf „Aufgaben prüfen“ gehen. Eine Einzelentscheidung bleibt bei der Lehrkraft. „Bewertung aus der Aufgabe einsetzen“ kopiert den Maßstab der tatsächlich abgegebenen Fassung in das bearbeitbare Hinweisfeld. Erst die ausdrückliche Auswahl von Antworten und der Auftrag an Wilma können kostenpflichtig sein. Keine Lernfreigabe. Bereits abgegebene Prüfungen werden durch Bearbeitung des Entwurfs nicht überschrieben.
+5. Native Typen sind Mehrfach- und Einzelauswahl, Lückentext, Zahl, Dropdown, Richtig/Falsch, Freitext mit einem oder mehreren Feldern sowie die vorhandene Tabelle VIS12. Bei Freitext kann eine Feldbezeichnung mit „(freiwillig)“ enden. Eine reine lokale Nebenrechnung wird separat geführt. Bei einem Formatwechsel unbedingt die private Lösung erneut prüfen. Für eingebettete Medien, Essays oder eine abweichende Aufgabenstruktur stehen die bestehenden Fachwerkzeuge bereit.
+
+### Nachweise und Grenzen
+
+Die lokale Texterkennung erwartet nummerierte deutschsprachige Aufgaben. Lösungen werden anhand von Reihenfolge, Überschrift, Punkten und vorhandenen Metadaten verbunden. Eine Übereinstimmung ist keine Garantie für den inhaltlichen Bezug. Fehlende, mehrdeutige oder falsch erkannte Stellen, Zahlen und Einheiten müssen vor der Übernahme geprüft werden. Der geprüfte Preisrechnungs-Scan nutzt zusätzlich den Abgleich beider Dokumente und aller gedruckten Zahlen. Musterlösungen und Bilder der privaten Probe werden nicht mit dem Webstand ausgeliefert. Scans ohne passende Struktur manuell prüfen.
+
+Neue Motive sind eigenständige Zeichnungen mit auswählbaren Farben. Hinweise aus dem Aufgabentext und eine eng begrenzte Erkennung von zwei Rädern und Rahmen in der Seitenansicht unterstützen die Auswahl. Sie erkennen keine beliebigen Gegenstände. Bilder mit entscheidenden Informationen erfordern eine inhaltliche Kontrolle. Bei einer Erkennungsaufgabe darf der Alternativtext die Lösung nicht nennen. Der getrennte ältere Originalmodus behält die Abbildungen. Nur für eigene oder entsprechend freigegebene Materialien verwenden. Keine allgemeine Freigabe zur Übernahme von Vorlagen.
+
+Automatisierte Abdeckung mit `node --test --test-reporter=tap ai-paper-format.test.js`. Ergänzend die echte Speicherung, öffentliche Aufgabenstruktur ohne Lösungsschlüssel, vier Bildschirmbreiten, Lehrerwechsel, Abgabe, Notenschlüssel und Rollen auf dem separaten Staging mit ausschließlich künstlichen Schülerdaten prüfen. Die private Testklasse und Zugangsdaten gehören nicht ins Repository.
+
 ## Original prüfen und übernehmen · 28.12.2026
 
 Der aktuelle Kandidat auf feature/gc-old-paper-review-20261228 ergänzt die Fassung vom 17.12. Die sechs Zieldateien und die strikte Prüfung der Eingaben in build.mjs bleiben bestehen. Die Abschnitte ab „Historischer Stand“ beschreiben den Vorgänger und die ergänzenden Wege. Die reguläre Übernahme im Original behält die Aufgabe mit ihren Bildern und bis zu 28 Feldern zusammen. Bei einer größeren Zahl ist die Aufgabe vor der Übernahme im Bild aufzuteilen. Die lokale Arbeitskopie ist separat nutzbar.
