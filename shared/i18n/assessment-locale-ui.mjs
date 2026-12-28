@@ -15,32 +15,19 @@ let editorLoadToken = 0;
 
 const $ = selector => document.querySelector(selector);
 
-function currentUiLocale() {
-  return /^en(?:-|$)/i.test(String(window.GradeCrewI18n?.locale || "")) ? "en-GB" : "de-DE";
-}
-
 function uiText(german, english) {
-  return currentUiLocale() === "en-GB" ? english : german;
+  const ui=window.GradeCrewI18n;
+  return ui?.locale === "en-GB" ? english : ui?.translateSource(german) ?? german;
 }
 
 function localeFieldCopy() {
-  return currentUiLocale() === "en-GB"
-    ? {
-        label: "Test language",
-        german: "German (Germany)",
-        english: "English (UK)",
-        hint: "Sets the language of questions and solutions. The GradeCrew interface can independently be German or English.",
-      }
-    : {
-        label: "Testsprache",
-        german: "Deutsch (Deutschland)",
-        english: "English (UK)",
-        hint: "Legt die Sprache der Aufgaben und Lösungen fest. Die GradeCrew-Oberfläche kann unabhängig davon Deutsch oder Englisch sein.",
-      };
-}
-
-function optionMarkup(copy = localeFieldCopy()) {
-  return `<option value="de-DE">${copy.german}</option><option value="en-GB">${copy.english}</option>`;
+  return {
+    label: uiText("Testsprache","Test language"),
+    german: uiText("Deutsch (Deutschland)","German (Germany)"),
+    english: uiText("English (UK)","English (UK)"),
+    hint: uiText("Legt die Sprache der Aufgaben und Lösungen fest. Die Sprache der Oberfläche bleibt unabhängig davon.",
+      "Sets the language of questions and solutions independently of the interface language."),
+  };
 }
 
 function createLocaleField(id, hintId) {
@@ -48,9 +35,20 @@ function createLocaleField(id, hintId) {
   const label = document.createElement("label");
   label.className = "gradecrewAssessmentLocaleField span2";
   label.dataset.gradecrewLocaleField = "1";
-  label.innerHTML = `<span class="gradecrewAssessmentLocaleLabel">${copy.label}</span>
-    <select id="${id}" aria-describedby="${hintId}">${optionMarkup(copy)}</select>
-    <small id="${hintId}" class="hint">${copy.hint}</small>`;
+  label.dataset.i18nIgnore = "1";
+  const title = document.createElement("span");
+  title.className = "gradecrewAssessmentLocaleLabel";
+  title.textContent = copy.label;
+  const select = document.createElement("select");
+  select.id = id;
+  select.setAttribute("aria-describedby", hintId);
+  select.add(new Option(copy.german, "de-DE"));
+  select.add(new Option(copy.english, "en-GB"));
+  const hint = document.createElement("small");
+  hint.className = "hint";
+  hint.id = hintId;
+  hint.textContent = copy.hint;
+  label.append(title,select,hint);
   return label;
 }
 

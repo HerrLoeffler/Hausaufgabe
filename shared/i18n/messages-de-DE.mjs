@@ -12,6 +12,8 @@ export const deDEMessages = Object.freeze({
   "common.retry": "Erneut versuchen",
   "common.cancel": "Abbrechen",
   "common.save": "Speichern",
+  "nav.next": "Weiter",
+  "session.resume": "Bearbeitung fortsetzen",
   "nav.features": "Funktionen",
   "nav.crew": "Die Crew",
   "nav.teachers": "Für Lehrkräfte",

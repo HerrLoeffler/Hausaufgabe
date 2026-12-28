@@ -117,3 +117,17 @@ Während dieses Passes ist `feature/gradecrew-app-integration` um PostHog-/Deplo
 - Vier eingefrorene Fingerprints aus bb91ce3 (mit/ohne Bilder und Answer-Shuffle) zuerst rot reproduziert, danach grün. 44/44 Backendtests erfolgreich. Zweites unabhängiges Review bestätigt Korrektur, keine weiteren wichtigen Befunde.
 - Korrektur wird als eigener Codecheckpoint veröffentlicht; dessen exakte CI noch prüfen. Release-Stufe für diesen neuen Code bis dahin branch_only. Kein Deploy, keine bezahlten Aufrufe; Versuchshistorie/Budget erhalten.
 - Genau ein nächster Schritt: Remote-CI des Kompatibilitätscheckpoints prüfen.
+
+## GC-I18N-02 · UI-Sprachpakete · 2026-12-28 12:35 UTC
+
+Auftrag aus Plan #482. Webbasis feature/gradecrew-app-integration bei 5e45e9df. Eigener Branch feature/i18n-ui-packs-20261228. Nur die Oberfläche, DE/EN bleiben die einzigen angebotenen Sprachen. Keine Erweiterung von Testsprache, KI oder Bewertung. GC-I18N-03 bleibt getrennt.
+
+Zwischenstand mit Export und Prüfung, bedarfsgeladenen Paketen, Startseite, beiden Schüleransichten, Verwaltung mit Vorschau und transaktionaler Freigabe. 38 unverbindliche Kandidaten, kein Zusatzpaket im Manifest. Lokale Prüfungen für Freigabe, Rücknahme, Rollen und simulierte Pakete. Offene Schritte sind der vollständige Rücklauf, Browserprobe, Review und CI. Keine Veröffentlichung, keine bezahlten Aufrufe, keine Änderungen an Live oder Testumgebung.
+
+### Review und Prüfstand · 28.12.2026
+
+[Entwurf #483](https://github.com/HerrLoeffler/Hausaufgabe/pull/483) gegen den Webbranch. Erste GitHub-Fassung 71b67df5 mit [grünem Staging-Check](https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/52296390116). Folgeänderung nach Review isoliert Markiergruppen und visuelle Aufgaben, behandelt Anführungszeichen in der Startseite, vermeidet automatisches Laden bei passender Gerätesprache und erhält unveränderte Übersetzungen beim Erneuern. 953 Basiseinträge, zusätzliche Mengenformen nach Zielsprache. [Anleitung](../tools/i18n/README.md).
+
+Lokal 127 gezielte Tests, Functions-Tests und Syntaxprüfung. Chrome mit 390 und 1366 Pixeln und simulierten Freigaben für 38 Zusatzpakete. Startseite und die isolierten Sprachmodule in Arbeitsbereich und sicherem Schülerzugang zeigten 2 → 40 → 2 Optionen. Ein Download je gewähltem Paket und Seitenaufruf. Kein Zugriff auf echte Konten. Export, Vorbereitung, Build und Erneuerung eines synthetischen Pakets in temporärer Kopie geprüft. Kein Zusatzpaket eingecheckt.
+
+Vor Integration den letzten CI-Lauf zum PR-Kopf, Development Status, parallele Änderungen insbesondere #413 und #318 sowie den dann maßgeblichen Webstand erneut abgleichen. Geräteabnahme mit realer Übersetzung, tatsächlicher Admin-Rolle, Fortsetzen und Abgabe in der getrennten Testumgebung bleibt offen. Keine Merge- oder Live-Freigabe.

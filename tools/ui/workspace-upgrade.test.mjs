@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { JSDOM } from 'jsdom';
 import { secureAudioPublicationBlocked } from '../../secure-audio-publication.mjs';
 import { installWorkspaceUpgrade } from '../../gradecrew-workspace-upgrade.mjs';
-import { registerCatalog, registerSourcePatterns, setActiveUiLocale, translateTree, translateSource } from '../../shared/i18n/browser-runtime.mjs?v=3';
+import { registerCatalog, registerSourcePatterns, setActiveUiLocale, translateTree, translateSource } from '../../shared/i18n/browser-runtime.mjs?v=4';
 import { enGBMessages, enGBSourcePatterns } from '../../shared/i18n/messages-en-GB.mjs?v=2';
 const html = fs.readFileSync(new URL('../../index.html',import.meta.url),'utf8');
 const app = fs.readFileSync(new URL('../../app.js',import.meta.url),'utf8');

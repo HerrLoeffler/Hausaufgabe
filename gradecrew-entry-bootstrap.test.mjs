@@ -1,3 +1,4 @@
+import { installUiAdmin } from './shared/i18n/ui-admin.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -34,7 +35,7 @@ test('public entry installs on the real app document and preserves auth controls
     requestAnimationFrame: callback => w.setTimeout(callback, 0)
   });
   try {
-    const { installGradeCrewEntryFlow } = await import('./gradecrew-entry-flow.js?v=7');
+    const { installGradeCrewEntryFlow } = await import('./gradecrew-entry-flow.js?v=8');
     assert.equal(installGradeCrewEntryFlow(), true);
     for (const id of ['loginForm', 'registerForm', 'joinForm', 'forgotBtn', 'loginEmail', 'loginPassword', 'registerName', 'registerEmail', 'registerPassword', 'registerPassword2', 'joinCode']) {
       assert.ok(w.document.getElementById(id), `${id} must survive entry installation`);
@@ -109,7 +110,7 @@ test('app bootstrap binds its real auth controls after public entry installation
     requestAnimationFrame: callback => w.setTimeout(callback, 0)
   });
   try {
-    const { installGradeCrewEntryFlow } = await import('./gradecrew-entry-flow.js?v=7');
+    const { installGradeCrewEntryFlow } = await import('./gradecrew-entry-flow.js?v=8');
     assert.equal(installGradeCrewEntryFlow(), true);
     const appSource = fs.readFileSync('app.js', 'utf8');
     const source = appSource.slice(0, appSource.indexOf('import { initializeApp')).replace(/^import .*;\n/gm,'') + appSource.slice(appSource.indexOf('const diagnostics ='));
@@ -123,7 +124,7 @@ test('app bootstrap binds its real auth controls after public entry installation
     const announcementReads = [];
     const forbidden = () => { forbiddenCalls += 1; throw new Error('Guest tutorial reached a provider'); };
     const bindings = { ...(await import("./interactive-task-authoring.mjs")),
-      initializeApp: () => ({}), getAuth: () => ({}), getFirestore: () => ({}), createAiClient: () => new Proxy({}, { get: () => forbidden }), installReviewMode,
+      installUiAdmin, initializeApp: () => ({}), getAuth: () => ({}), getFirestore: () => ({}), createAiClient: () => new Proxy({}, { get: () => forbidden }), installReviewMode,
       firebaseSignIn: (...args) => { loginCalls.push(args); return Promise.resolve({ user: {} }); },
       createDiagnostics: () => ({ record: noop, setRelease: noop }), installDiagnostics: noop,
       createQuickRemyBridge: () => ({ authChanged: noop, prepare: async () => ({}), submit: async () => ({}), recoverPending: async () => ({ status: 'none' }) }),
@@ -279,7 +280,7 @@ test('native auth intent opens the requested real form and keeps route context',
       w.HTMLDialogElement.prototype.close = function () { this.open = false; };
       Object.assign(globalThis, { window: w, document: w.document, MutationObserver: w.MutationObserver, NodeFilter: w.NodeFilter,
         HTMLImageElement: w.HTMLImageElement, matchMedia: () => ({ matches: false, addEventListener() {} }), requestAnimationFrame: callback => w.setTimeout(callback, 0) });
-      const { installGradeCrewEntryFlow } = await import('./gradecrew-entry-flow.js?v=7');
+      const { installGradeCrewEntryFlow } = await import('./gradecrew-entry-flow.js?v=8');
       assert.equal(installGradeCrewEntryFlow(), true);
       assert.equal(w.document.getElementById('authView').dataset.entryState, expected, `intent=${intent}`);
       assert.equal(w.location.href, url, 'entry selection must not navigate to an untrusted return URL or lose context');
@@ -448,7 +449,7 @@ test('real entry installation moves the same forms into the modern scene and kee
     matchMedia: () => ({ matches: false, addEventListener() {} }), requestAnimationFrame: callback => w.setTimeout(callback, 0) });
   try {
     const forms = Object.fromEntries(['joinForm', 'loginForm', 'registerForm'].map(id => [id, w.document.getElementById(id)]));
-    const { installGradeCrewEntryFlow } = await import('./gradecrew-entry-flow.js?v=7');
+    const { installGradeCrewEntryFlow } = await import('./gradecrew-entry-flow.js?v=8');
     assert.equal(installGradeCrewEntryFlow(), true);
     for (const [id, form] of Object.entries(forms)) assert.equal(w.document.getElementById(id), form);
     assert.ok(w.document.querySelector('#gcEntryStart .gcHeroArtwork[src*="crew-classroom-wide-v4"]'));

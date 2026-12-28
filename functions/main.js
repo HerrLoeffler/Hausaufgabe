@@ -449,6 +449,8 @@ const reviseWholeTest = onCall({ ...assistantOpts, timeoutSeconds: 300, memory: 
 module.exports = {
   ...existing,
   ...require("./admin-account-callables"),
+  getUiPackState: require("./lib/ui-packs").getUiPackState,
+  setUiPackEnabled: require("./lib/ui-packs").setUiPackEnabled,
   ...require("./review-mode-callables"),
   aggregateBugFeedback,
   getBugOpsSummary,
