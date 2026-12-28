@@ -1,3 +1,4 @@
+import {paperFieldLimit} from './answer-fields.mjs';
 import {currentLayerCard,publicLayerCard,reviveLayerCard} from './paper-flow.mjs';
 import {isOriginalImage,originalImageAlt,readOriginalCrop} from './original-view.mjs';
 
@@ -110,7 +111,7 @@ export async function revivePaperSnapshot(key,q,record,current){
       if(!frame||frame.width!==crop.width||frame.height!==crop.height||
         Boolean(frame.heading)!==crop.includesHeading||JSON.stringify(frame.fields)!==JSON.stringify(crop.fields))return false;
       base.imageAlt=await originalImageAlt(base,crop);
-    }else if(crop.fields.length>0&&crop.fields.length<=12)return false;
+    }else if(crop.fields.length>0&&crop.fields.length<=paperFieldLimit)return false;
     if(version!==await layerStoreVersion(key,q)||current()!==true||currentLayerCard(q))return false;
     reviveLayerCard(q,{crop,parts,edits,base});
     return true;
@@ -238,7 +239,7 @@ export async function restoreSavedPaperLayout(ctx,q,raw){
       const frame=await readOriginalCrop(q);
       if(!frame||frame.width!==crop.width||frame.height!==crop.height||
         Boolean(frame.heading)!==crop.includesHeading||JSON.stringify(frame.fields)!==JSON.stringify(crop.fields))return false;
-    }else if(!/^Aufgabenblatt, Seite [0-9]+$/.test(q.imageAlt)||crop.fields.length>0&&crop.fields.length<=12)return false;
+    }else if(!/^Aufgabenblatt, Seite [0-9]+$/.test(q.imageAlt)||crop.fields.length>0&&crop.fields.length<=paperFieldLimit)return false;
     if(!layerStoreLive(ctx)||currentLayerCard(q)||digest!==await paperLayoutDigest(ctx,q,view)||
       !layerStoreLive(ctx)||currentLayerCard(q))return false;
     reviveLayerCard(q,{base:{...q},parts,crop,edits:[]});

@@ -1,3 +1,4 @@
+import {repairSheet} from './layout-repair.mjs';
 import {mountPaperFlow} from './layer-ui.mjs';
 import {attachLayerCards} from './paper-flow.mjs';
 import {originalCrops} from './original-crops.mjs';
@@ -59,7 +60,8 @@ export async function inspectFiles({paper, key, bundle, signal, progress, onShee
   // Keep only counts. Do not retain, publish or log page images or key files.
   if (pdf(paper)) {
     const {importWorksheet} = await worksheets();
-    const sheet = await render(importWorksheet,paper,'Probe');
+    const raw = await render(importWorksheet,paper,'Probe');
+    const sheet=raw&&await repairSheet(paper,raw,signal);
     abort();
     if(sheet) {
       requireThat(sheet.sourceSha256 === source, 'Das Original hat sich geändert. Bitte erneut auswählen.');
@@ -439,7 +441,7 @@ export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
       showProgress('Original wird gelesen …');
       const {importWorksheet,importSolution}=await localWorksheets();
       if(!current())return;
-      const sheet=await importWorksheet(token.paper,{signal});
+      const sheet=await repairSheet(token.paper,await importWorksheet(token.paper,{signal}),signal);
       if(!current()||sheet.sourceSha256!==token.result.source)return;
       const solution=pdf(token.key)&&token.result.solutionPages?await importSolution(token.key,{signal}):null;
       if(!current())return;

@@ -1,3 +1,4 @@
+import {paperFieldLimit} from './answer-fields.mjs';
 // Versioned public image metadata carries geometry, never an answer or a test ID.
 // The digest detects stale edits. It is not an authentication mechanism.
 const originalPrefix = 'Originalaufgabe [GC1:';
@@ -30,7 +31,7 @@ async function originalProof(q, data, geometry) {
   return Array.from(digest.slice(0,16), b => b.toString(16).padStart(2,'0')).join('');
 }
 function originalGeometry(numbers) {
-  if (numbers.length < 7 || numbers.length > 51 || (numbers.length-3)%4 ||
+  if (numbers.length < 7 || numbers.length > 3 + paperFieldLimit * 4 || (numbers.length-3)%4 ||
       !numbers.every(v => Number.isInteger(v) && v >= 0 && v <= 4095)) throw Error('Ungültige Bildmaße.');
   const [width,height,heading] = numbers;
   if (!width || !height || heading>1) throw Error('Ungültige Bildmaße.');
@@ -42,11 +43,27 @@ function originalGeometry(numbers) {
   }
   return {width,height,heading,fields};
 }
+// Older markers remain byte-identical. Two digits per coordinate fit 28
+// fields inside the existing 300-character public image description.
+const originalDigits='0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_';
+function encodeOriginalGeometry(values){
+  if(values.length<=51)return values.map(v=>v.toString(36)).join('.');
+  return '~'+values.map(v=>originalDigits[v>>6]+originalDigits[v&63]).join('');
+}
+function decodeOriginalGeometry(geometry){
+  if(!geometry.startsWith('~'))return originalGeometry(geometry.split('.').map(v=>parseInt(v,36)));
+  if(geometry.length%2===0)throw Error('Unvollständige Bildmaße.');
+  const values=[];
+  for(let i=1;i<geometry.length;i+=2){
+    values.push(originalDigits.indexOf(geometry[i])*64+originalDigits.indexOf(geometry[i+1]));
+  }
+  return originalGeometry(values);
+}
 export async function originalImageAlt(q,crop) {
   const values = [crop.width,crop.height,Number(!!crop.includesHeading),
     ...crop.fields.flatMap(f => [f.x,f.y,f.w,f.h])];
   originalGeometry(values);
-  const geometry = values.map(v=>v.toString(36)).join('.');
+  const geometry = encodeOriginalGeometry(values);
   const marker = originalPrefix + geometry + ':' + await originalProof(q,crop.imageDataUrl,geometry) + ']';
   if (marker.length>300) throw Error('Für diese Aufgabe sind zu viele Originalfelder hinterlegt.');
   return marker;
@@ -99,10 +116,10 @@ function originalRules(doc) {
 export async function readOriginalCrop(q){
   if(!isOriginalImage(q))return null;
   const marker=originalDescription(q),data=originalImageSource(q);
-  const match=/^([0-9a-z.]+):([0-9a-f]{32})\]$/.exec(marker.slice(originalPrefix.length));
+  const match=/^([0-9a-z.]+|~[0-9A-Za-z_-]+):([0-9a-f]{32})\]$/.exec(marker.slice(originalPrefix.length));
   if(!match||marker.length>300)return null;
   try{
-    const frame=originalGeometry(match[1].split('.').map(v=>parseInt(v,36)));
+    const frame=decodeOriginalGeometry(match[1]);
     if(await originalProof(q,data,match[1])!==match[2])return null;
     return {...frame,includesHeading:!!frame.heading,imageDataUrl:data};
   }catch{return null;}
@@ -124,9 +141,9 @@ export async function mountOriginalView(section,q) {
   const data=originalImageSource(q);
   let frame;
   try {
-    const match=/^([0-9a-z.]+):([0-9a-f]{32})\]$/.exec(marker.slice(originalPrefix.length));
+    const match=/^([0-9a-z.]+|~[0-9A-Za-z_-]+):([0-9a-f]{32})\]$/.exec(marker.slice(originalPrefix.length));
     if (!match || marker.length>300 || image.getAttribute('src')!==data) return false;
-    frame=originalGeometry(match[1].split('.').map(v=>parseInt(v,36)));
+    frame=decodeOriginalGeometry(match[1]);
     if (await originalProof(q,data,match[1])!==match[2] || !current()) return false;
     if (typeof image.decode==='function') await image.decode();
     if (!current() || image.getAttribute('src')!==data || originalDescription(q)!==marker ||

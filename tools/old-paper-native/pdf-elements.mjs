@@ -98,6 +98,23 @@ function paperElementImages(list,ops,viewport,page,emit) {
   paperElementCheck(stack.length===0);
 }
 
+// Import geometry only from blank, editable PDF text boxes. Do not copy
+// widget names, actions, values, tooltips or default answers.
+export function emptyTextWidgets(annotations,viewport,page){
+  const boxes=[];
+  for(const a of annotations.slice(0,500)){
+    if(a?.subtype!=='Widget'||a.fieldType!=='Tx'||a.readOnly||a.hidden||a.password||
+       a.noView||a.fieldFlags&8193||a.annotationFlags&35||a.fieldValue||a.defaultFieldValue||
+       !Array.isArray(a.rect)||a.rect.length!==4||!a.rect.every(Number.isFinite))continue;
+    const [x,y,right,bottom]=a.rect;
+    const box=paperElementBounds(page,paperElementProduct(viewport,[right-x,0,0,bottom-y,x,y]));
+    if(box&&box.w>=page.width*.012&&box.h>=page.width*.008){
+      boxes.push({...box,kind:a.multiLine?'textarea':'input'});
+    }
+  }
+  return boxes;
+}
+
 export async function readPaperElements(file,sheet,signal,loadVendor=paperElementVendor) {
   const check=()=>paperElementAbort(signal);
   check();
@@ -144,7 +161,10 @@ export async function readPaperElements(file,sheet,signal,loadVendor=paperElemen
         paperElementText(content,vp.transform,target,emit);
         const operators=await wait(page.getOperatorList({annotationMode:pdfjs.AnnotationMode.DISABLE}));check();
         paperElementImages(operators,pdfjs.OPS,vp.transform,target,emit);
-        pages.push({page:i+1,items});
+        const annotations=page.getAnnotations?await wait(page.getAnnotations({intent:'display'})).catch(()=>[]):[];
+        check();
+        const widgets=emptyTextWidgets(annotations,vp.transform,target);
+        pages.push(widgets.length?{page:i+1,items,widgets}:{page:i+1,items});
       } finally {page.cleanup();}
     }
   } catch(error) {

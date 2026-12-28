@@ -1,5 +1,6 @@
 // The labels are an editable last line of the public prompt. They survive
 // GradeCrew's regular text-question serializer and carry no grading metadata.
+export const paperFieldLimit = 28;
 const note = 'Nebenrechnung (freiwillig, wird nicht gespeichert oder abgegeben)';
 export const paperNoteText=note;
 const groups = new WeakMap();
@@ -19,7 +20,7 @@ export function answerFieldLabels(q) {
   const match = /^Antwortfelder:\s*(.+)$/u.exec(lastLine(q));
   if (!match) return [];
   const labels = match[1].split('·').map(label => label.trim());
-  if (labels.length < 2 || labels.length > 12 || new Set(labels).size !== labels.length ||
+  if (labels.length < 2 || labels.length > paperFieldLimit || new Set(labels).size !== labels.length ||
       labels.some(label => !label || label.length > 80 || /[:\u0000-\u001f]/u.test(label))) return [];
   return labels;
 }
@@ -297,7 +298,7 @@ export function mountFieldEditor(host, q, changed) {
       error.textContent='Gib zuerst einen Aufgabentext ohne eigene Feldliste ein.';return;
     }
     if(!remove && (!rows.length || rows.length!==answerFieldLabels({...q,text,manualReview:true}).length)){
-      error.textContent='Bitte 2 bis 12 verschiedene Bezeichnungen mit je höchstens 80 Zeichen ohne Doppelpunkt und Mittelpunkt eingeben.';return;
+      error.textContent='Bitte 2 bis '+paperFieldLimit+' verschiedene Bezeichnungen mit je höchstens 80 Zeichen ohne Doppelpunkt und Mittelpunkt eingeben.';return;
     }
     if(text.length>2000){error.textContent='Bitte kürze die Aufgabe einschließlich Feldliste auf 2.000 Zeichen.';return;}
     q.text=text;

@@ -1,20 +1,21 @@
+import {embeddedForSheet} from './layout-repair.mjs';
 import {readPaperElements} from './pdf-elements.mjs';
 import {readScanElements} from './scan-elements.mjs';
 import {mapPaperParts} from './paper-parts.mjs';
 import {originalImageAlt,readOriginalCrop} from './original-view.mjs';
-import {answerFieldLabels,paperNoteText} from './answer-fields.mjs';
+import {answerFieldLabels,paperNoteText,paperFieldLimit} from './answer-fields.mjs';
 
 // The matching solution, file handles and page images are never put on a
 // question. The editable source for one card lives only as long as that card.
 const layerCards=new WeakMap();
-const layerLimit=12;
+const layerLimit=paperFieldLimit;
 function layerCheck(signal,current){
   signal?.throwIfAborted();
   if(!current())throw Error('Die Auswahl hat sich geändert.');
 }
 export async function recognizeLayers(file,sheet,signal,read=readPaperElements,scan=readScanElements){
   let embedded;
-  try{embedded=await read(file,sheet,signal);}catch{signal?.throwIfAborted();}
+  try{embedded=embeddedForSheet(sheet)??await read(file,sheet,signal);}catch{signal?.throwIfAborted();}
   const byPage=new Map((embedded?.pages||[]).map(p=>[p.page,p]));
   const missing=sheet.pages.filter(p=>!byPage.get(p.page)?.items?.length);
   if(missing.length){
@@ -61,11 +62,14 @@ export async function layeredDraft({sheet,crops,elements,points,makeId,signal,cu
   layerCheck(signal,current);
   if(!crops.length||crops.length>100||crops.length!==points.length||
      points.some(n=>!Number.isInteger(2*n)||n<0.5||n>100))throw Error('Bitte alle Punkte in halben Schritten prüfen.');
+  const dense=crops.find(c=>c.fields.length>layerLimit);
+  if(dense)throw Error('Aufgabe '+dense.id+' hat mehr als '+layerLimit+' Felder. Bitte die Aufgabe teilen.');
   const parts=mapPaperParts(sheet,elements,crops);
   const questions=await Promise.all(crops.map(async(crop,i)=>{
     const body=parts[i].filter(p=>p.kind==='text'&&p.text).map(p=>p.text).join('\n');
-    const text='Aufgabe '+(i+1)+' · Seite '+crop.page+'\n'+
-      (body&&body.length<1650?body:'Bearbeite die abgebildete Aufgabe.')+layerSuffix(crop,sheet);
+    const title='Aufgabe '+(i+1)+' · Seite '+crop.page+'\n',suffix=layerSuffix(crop,sheet);
+    const text=title+(body && title.length+body.length+suffix.length<=2000 ? body :
+      'Bearbeite die abgebildete Aufgabe.')+suffix;
     const q={id:makeId(),position:i+1,type:'text',text,manualReview:true,acceptedAnswers:[],points:points[i],
       imageDataUrl:crop.imageDataUrl,imageByteSize:atob(crop.imageDataUrl.split(',')[1]).length};
     const count=crop.fields.length;
