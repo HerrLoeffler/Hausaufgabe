@@ -68,3 +68,64 @@ class FreshWorkTests(unittest.TestCase):
   self.src.inventory={'chats':[]};self.src.rpc=RPC()
   self.src.chats();self.src.rpc.clock=1235;self.src.chats()
   self.assertEqual(self.s.db.execute('select count(*) from knowledge').fetchone()[0],1)
+
+ def test_no_further_calls_after_quota_response_even_mid_pagination(self):
+  from central_runtime.github_feed import RateLimit,collect
+  self.s.set_source('github',{'data':{'commit':'a'*40,'files':{v:'{}' for v in ['TODO.md','START_HERE.md','GRADECREW_STATE.json','workstreams/registry.json']}}})
+  requests=[]
+  def fetch(path):
+   requests.append(path)
+   if path=='commits/main':return dict(sha='a'*40)
+   if path.startswith('pulls?'):return []
+   raise RateLimit(time.time()+60)
+  with self.assertRaises(RateLimit):collect(self.src,fetch)
+  self.assertEqual(len(requests),3)
+  self.assertTrue(requests[-1].startswith('issues?'))
+ def test_rate_limit_retains_timestamp_after_restart_and_retries_github_once(self):
+  from central_runtime.github_feed import RateLimit
+  soon=time.time()+180
+  def limit():raise RateLimit(soon)
+  self.s.set_source('github',{'data':{'count':8},'lastSuccess':'good'})
+  self.src.github=limit
+  self.src.chats=lambda: {'count':11}
+  def refresh(**kwargs):
+   self.assertTrue(self.src.refresh(**kwargs))
+   self.assertTrue(self.src.lock.acquire(timeout=3))
+   self.src.lock.release()
+  refresh()
+  self.assertEqual(self.s.source('github')['lastSuccess'],'good')
+  self.assertEqual(self.s.source('github')['retryAt'],soon)
+  self.assertEqual(self.s.source('codex')['data']['count'],11)
+  self.src=Sources(self.s,None,ROOT)
+  history=[]
+  self.src.github=lambda: (history.append('github'),{'count':10})[1]
+  self.src.chats=lambda: (history.append('codex'),{'count':12})[1]
+  refresh()
+  self.assertFalse(self.src.retry_due())
+  self.assertEqual(history,['codex'])
+  self.src.github_retry=time.time()-1
+  self.assertTrue(self.src.retry_due())
+  refresh(github_only=True)
+  self.assertFalse(self.src.retry_due())
+  self.assertEqual(history,['codex','github'])
+  self.assertEqual(self.s.source('github')['data']['count'],10)
+  self.assertFalse(self.s.source('github').get('retryAt'))
+ def test_quota_uses_github_reset_or_retry_after_and_does_not_mask_ordinary_403(self):
+  from central_runtime.github_feed import fetch,RateLimit
+  from unittest.mock import patch
+  import urllib.error
+  now=int(time.time())
+  for code,headers,expiry in [(403,{'X-RateLimit-Reset':str(now+222),'X-RateLimit-Remaining':'0'},now+222),
+                              (429,{'Retry-After':'110'},now+110)]:
+   with patch('urllib.request.urlopen',side_effect=urllib.error.HTTPError('URL',code,'busy',headers,None)):
+    with self.assertRaises(RateLimit) as failure:fetch('commits/main')
+    self.assertGreaterEqual(failure.exception.retry_at,expiry)
+  with patch('urllib.request.urlopen',side_effect=urllib.error.HTTPError('URL',403,'forbidden',{},None)):
+   with self.assertRaisesRegex(RuntimeError,'HTTP 403'):fetch('commits/main')
+ def test_old_rate_warning_checks_quota_before_trying_repository(self):
+  from central_runtime.github_feed import RateLimit,collect
+  from unittest.mock import patch
+  self.s.set_source('github',{'error':'Abruflimit bei GitHub.','data':{'count':27}})
+  with patch('central_runtime.github_feed.fetch',return_value={'resources':{'core':{'remaining':0,'reset':int(time.time())+150}}}) as read:
+   with self.assertRaises(RateLimit):collect(self.src)
+   read.assert_called_once_with('rate_limit')

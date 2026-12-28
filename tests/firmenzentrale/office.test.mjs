@@ -74,3 +74,11 @@ test('Disabling a matched reference persists while the draft is visible',()=>{
  assert.ok(html.includes('data-attachment="one"'))
  assert.ok(!html.includes('data-attachment="one" checked'))
 })
+
+import {topbar} from '../../docs/prototypes/firmenzentrale/office-view.mjs'
+test('A GitHub cooldown is visible separately, including the next local check',()=>{
+ const state={connected:true,sources:{codex:{lastSuccess:new Date().toISOString()},github:{error:'Abruflimit',retryAt:Date.now()/1000+60}}}
+ const rendered=topbar(state,'heute')
+ assert.match(rendered,/GitHub pausiert bis \d{1,2}:\d\d/)
+ assert.ok(!rendered.includes('Abgeglichen um'))
+})

@@ -267,7 +267,7 @@ class Office:
             for name,raw in status.items():
                 source = raw or {}
                 values = source.get('data',{})
-                meta = subset(source,('lastSuccess','lastAttempt','error'))
+                meta = subset(source,('lastSuccess','lastAttempt','error','retryAt'))
                 meta.update(subset(values,('count','complete','messages','commit','issueTime','runTime',
                                            'runError','issueError','indexedMessages','capturedAt')))
                 meta.update(busy=name in pending,errors=len(values.get('errors',[])))

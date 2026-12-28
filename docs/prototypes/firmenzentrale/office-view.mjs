@@ -33,7 +33,7 @@ export function topbar(data,route){
  const g=data.sources.github,c=data.sources.codex
  const warning=Boolean(data.error||g.error||c.error||!data.connected||g.runError||g.issueError||c.errors||
       (!data.refreshing&&(!g.lastSuccess||!c.lastSuccess||[g,c].some(x=>Date.now()-Date.parse(x.lastSuccess)>data.interval*2000))))
- const status=data.refreshing?'Aktualisiere …':warning?'Quellen prüfen':'Abgeglichen um '+clock([g.lastSuccess,c.lastSuccess].filter(Boolean).sort()[0])
+ const status=data.refreshing?'Aktualisiere …':g.retryAt>Date.now()/1000?'GitHub pausiert bis '+clock(g.retryAt*1000):warning?'Quellen prüfen':'Abgeglichen um '+clock([g.lastSuccess,c.lastSuccess].filter(Boolean).sort()[0])
  return `<div class="bar-brand">${tool('menu','Menü','menu')}<span>${route==='heute'?'Guten Tag, Martin':e(labels[route])}</span></div>
  <div class="bar-search">${button('find','Suchen','search','plain')}</div>
  <div class="bar-right"><a href="#/quellen" class="sync ${warning?'warn':''}"><span class="light"></span>${e(status)}</a>

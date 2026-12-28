@@ -100,6 +100,8 @@ class Service:
     first_check=float('inf')
    if t>=next_refresh:
     self.sources.refresh();next_refresh=t+INTERVAL
+   elif self.sources.retry_due():
+    self.sources.refresh(github_only=True)
    if t>=next_intake:
     next_intake=t+1
     if self.intake.has_pending():threading.Thread(target=self.intake.tick,daemon=True).start()

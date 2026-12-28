@@ -1,6 +1,6 @@
 """Read-only, dated projections. Failed refreshes retain last successful data."""
 import json, threading, re, time
-from .github_feed import collect
+from .github_feed import collect, RateLimit
 INTERVAL=600
 PROJECT='g-p-6ab1877c30108191b2aabf44e8bf23e4'
 SKIP=re.compile(r'^(GC Auftrag ·|\[GradeCrew Zentralenanliegen)|(?:schüler|personen|schulkind|klassen)(?:liste|daten|namen|[- ]?csv)|\.csv\b',re.I)
@@ -10,6 +10,7 @@ EXCLUDED={'01a15092-1911-7830-837a-85c68bc8f094'} # student/person CSV
 class Sources:
  def __init__(self, store, rpc, root):
   self.store=store;self.rpc=rpc;self.root=root;self.lock=threading.Lock();self.busy=False;self.pending=set();self.stop=threading.Event();self.github_after=0;self.on_change=None
+  self.github_retry=(store.source('github') or {}).get('retryAt') or 0
   self.inventory=json.loads((root/'docs/prototypes/firmenzentrale/inventory.json').read_text())
  def status(self):
   return {'refreshing':self.busy,'intervalSeconds':INTERVAL,'sources':{key:self.store.source(key) for key in ['codex','github','cloud']},'baselineAt':self.inventory['capturedAt'],'limits':['Quellenimport ist keine fachliche Abnahme.','ChatGPT-Cloudchats werden über den Desktopconnector geprüft; kein automatischer Abruf durch diesen Dienst.','Anhänge, Bilder und sämtliche historischen Codefassungen sind nicht vollständig fachlich ausgewertet. Historische Textsuche: höchstens24000Zeichen je Nachricht; Cloudtexte teils gekürzt.']}
@@ -25,14 +26,18 @@ class Sources:
   return result
  def warm(self):
   if not self.stop.is_set():self.store.warm_knowledge(self.revisions())
- def refresh(self):
+ def retry_due(self):
+  return bool(self.github_retry and time.time()>=self.github_retry and not self.busy)
+ def refresh(self,github_only=False):
   if not self.lock.acquire(blocking=False):return False
   self.busy=True
-  tasks={'cloud':self.read_cloud,'codex':self.chats,'github':self.github}
+  tasks={'github':self.github} if github_only else {'cloud':self.read_cloud,'codex':self.chats,'github':self.github}
   self.pending=set(tasks)
   def one(key,fn):
    try:
-    if key=='github' and time.monotonic()<self.github_after:return
+    if key=='github':
+     if time.time()<self.github_retry or time.monotonic()<self.github_after:return
+     self.github_retry=0
     data=fn()
     if self.stop.is_set():return
     if key!='cloud':
@@ -40,8 +45,12 @@ class Sources:
      if key=='github':self.github_after=time.monotonic()+45
    except Exception as e:
     if self.stop.is_set():return
-    if key=='github' and 'Abruflimit' in str(e):self.github_after=time.monotonic()+INTERVAL
     old=self.store.source(key) or {}
+    if key=='github':
+     old.pop('retryAt',None)
+     if isinstance(e,RateLimit):
+      self.github_retry=e.retry_at
+      old['retryAt']=self.github_retry
     self.store.set_source(key,dict(old,lastAttempt=now(),error=str(e)[:300]))
    finally:
     self.pending.discard(key)
