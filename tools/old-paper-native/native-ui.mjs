@@ -1,6 +1,6 @@
 import {remyControls,paintNativeFields,previewNativeCard} from './native-fields.mjs';
 import {nativeTypes,nativeDraft,nativeEditorReady,nativeFromSaved,compileNativeCard,nativeStatus,asNativeType} from './native-tasks.mjs';
-import {printDocument,readPrivatePrint,readNativeSet,readPrintedGrades} from './native-reading.mjs';
+import {printDocument,readPrivatePrint,readNativeSet,readPrintedGrades,suggestScanGrades,scanKeyOffer,acceptScanKey} from './native-reading.mjs';
 import {nativePriceSet} from './native-price.mjs';
 import {suggestNativeDrawings} from './native-vision.mjs';
 
@@ -48,7 +48,8 @@ function nativeDialog({doc,model,sheet,keyPages,current,commit,single=false,posi
   let scale=null;
   if(!single&&model.grades){
     const summary=node('p','Noten 1 bis 6 ab '+model.grades.bounds.map(([,lo])=>taskDecimal(lo)).join(' · ')+' Punkten.');
-    scale=check('Notentabelle aus der Probe',model.useGrades,v=>{model.useGrades=v;didChange(false);});
+    scale=check(model.gradeOffer?'Geprüfte Bereiche übernehmen':'Notentabelle aus der Probe',model.useGrades,v=>{model.useGrades=v;didChange(false);});
+    if(model.gradeOffer)details.append(node('p','Die Notenziffern waren nicht lesbar. Prüfe die Reihenfolge. Ohne Haken gilt der Standardschlüssel.'));
     details.append(scale,summary);
   }
   const shortName=(t,i)=>String(i+1)+' · '+nativeTypeName(t.type);
@@ -95,7 +96,7 @@ function nativeDialog({doc,model,sheet,keyPages,current,commit,single=false,posi
     pager.append(goBack,count,forward);
     top.append(pager);
     const head=node('span','Probe','rnOverline');
-    if(model.grades)meta.querySelector('summary').textContent='Daten und Notenschlüssel';
+    if(model.grades)meta.querySelector('summary').textContent=model.gradeOffer?'Notenschlüssel prüfen':'Daten und Notenschlüssel';
     left.append(head,context,meta,nav,add);
     const actions=node('div','','rnActions');
     actions.append(earlier,later,duplicate,remove,undo);info.append(actions);
@@ -105,18 +106,23 @@ function nativeDialog({doc,model,sheet,keyPages,current,commit,single=false,posi
       hints.append(node('summary','Hinweise zum Einlesen'));
       for(const s of model.warnings)hints.append(node('p',s));
       left.insertBefore(hints,nav);
-      if(!model.tasks.some(t=>t.scanned))hints.open=true;
+      if(!model.fromScan&&!model.tasks.some(t=>t.scanned))hints.open=true;
     }
   }
   const controls=node('div','','rnTopline');
   const banner=node('div','','rnFlag');
   const indicators=node('span','','rnOverline');
-  controls.append(indicators,info);form.append(controls,banner,changes);
+  const reviewKey=button('Kurzlösung prüfen',()=>{
+    if(!safe()||busy||!scanKeyOffer(item()))return;
+    mode='solution';drawRight();choosePane('view');right.scrollTop=0;
+    preview.querySelector('button')?.focus({preventScroll:true});
+  });
+  controls.append(indicators,info);form.append(controls,banner,reviewKey,changes);
   const sheets=node('div','','rnStack');
   const drawRight=()=>{
     tabs.replaceChildren();
-    const card=item();
-    const page=sheet?.pages.find(p=>p.page===card.page),answer=keyPages?.find(p=>p.page===card.solutionPage);
+    const card=item(),offer=scanKeyOffer(card);
+    const page=sheet?.pages.find(p=>p.page===card.page),answer=keyPages?.find(p=>p.page===(card.solutionPage??offer?.page));
     if(mode==='sheet'&&!page||mode==='solution'&&!answer)mode='preview';
     const tab=(v,title)=>{
       const b=button(title,()=>{mode=v;drawRight();});
@@ -138,6 +144,20 @@ function nativeDialog({doc,model,sheet,keyPages,current,commit,single=false,posi
         const active=box.classList.toggle('is-zoom');zoom.textContent=active?'Einpassen':'Vergrößern';
       });
       const line=node('div','','rnLine');line.append(node('strong','Seite '+paper.page+' · nur für dich'),zoom);
+      if(mode==='solution'&&offer){
+        const privateKey=node('div','','rnPrivate');
+        privateKey.append(node('small','Kurzlösung '+card.origin+' · nur für dich'),node('p',offer.text,'rnTranscript'));
+        if(offer.ready){
+          const take=button('Lösung für Aufgabe '+(index+1)+' einsetzen',()=>{
+            if(!safe()||busy||item()!==card||mode!=='solution'||!take.isConnected||!acceptScanKey(card))return;
+            mode='preview';didChange(false);go(index);
+            changes.querySelector('select')?.focus({preventScroll:true});
+          },'primary');
+          privateKey.append(node('p','Vergleiche die Lösung mit dem Scan. Nur diese Aufgabe ändert sich.'),take);
+        }else privateKey.append(node('p',offer.changed?'Deine Änderungen bleiben erhalten. Trage die Lösung selbst ein.':
+          'Die Antwort lässt sich nicht sicher einsetzen. Trage sie selbst ein.'));
+        preview.append(privateKey);
+      }
       box.append(image);preview.append(line,box);
       if(mode==='solution'&&card.printedKey)sheets.append(node('p',card.printedKey,'rnTranscript'));
     }
@@ -152,12 +172,18 @@ function nativeDialog({doc,model,sheet,keyPages,current,commit,single=false,posi
       const active=total===model.grades.max;
       const box=scale.querySelector('input');box.disabled=!active;
       box.checked=!!(model.useGrades&&active);
-      scale.querySelector('span').textContent=active?'Notentabelle aus der Probe':'Punktsumme geändert · Standardschlüssel';
+      const label=active?(model.gradeOffer?'Geprüfte Bereiche übernehmen':'Notentabelle aus der Probe'):'Punktsumme geändert · Standardschlüssel';
+      scale.querySelector('span').textContent=label;box.setAttribute('aria-label',label);
     }
     const state=nativeStatus(item());
     const warn=state.ok?item().caution:state.label;
     banner.textContent=warn?(warn==='Lösung abgleichen'?'Endwert im Scan unklar. Vergleiche die Lösung mit dem Lösungsblatt.':warn):'';
-    banner.hidden=!warn;
+    if(warn==='Scan prüfen')banner.textContent='Scan prüfen · Vergleiche Zahlen, Zeichen und Text mit der Vorlage.';
+    if(model.gradeOffer&&index===0&&!model.useGrades&&total===model.grades.max)
+      banner.textContent+=(banner.textContent?' · ':'')+'Notenschlüssel prüfen. Aktuell gilt der Standardschlüssel.';
+    banner.hidden=!banner.textContent;
+    reviewKey.hidden=!scanKeyOffer(item());
+    reviewKey.disabled=busy;
     banner.classList.toggle('rnInvalid',!state.ok);
     submit.disabled=busy||!single&&!consent.checked;
     cancel.disabled=busy;
@@ -168,7 +194,7 @@ function nativeDialog({doc,model,sheet,keyPages,current,commit,single=false,posi
   function didChange(redrawPreview=true){
     if(!safe()||busy)return;
     changed=true;consent.checked=false;message.textContent='';statusOnly();
-    if(redrawPreview&&mode==='preview')drawRight();
+    if(redrawPreview&&(mode==='preview'||mode==='solution'&&scanKeyOffer(item())))drawRight();
   }
   function updateItem(button,task,i,state=nativeStatus(task)){
     const short=task.text.split('\n')[0].trim();
@@ -281,8 +307,16 @@ export function offerNativePaper({host,sheet,extracted,pair,key,worksheets,curre
       if(!live())return;
       const original=(pair||!key)&&await nativePriceSet(pair,sheet,printDocument(sheet.pages,elements,false),privateDoc,!key);
       const model=original||readNativeSet(publicDoc,privateDoc);
+      model.fromScan=publicDoc.scanned||privateDoc?.scanned;
       model.grades=readPrintedGrades(publicDoc);
-      model.useGrades=!!model.grades&&model.grades.max===model.tasks.reduce((n,t)=>n+Number(t.points),0);
+      const points=model.tasks.reduce((n,t)=>n+Number(t.points),0);
+      model.useGrades=!!model.grades&&model.grades.max===points;
+      if(!model.grades&&!original){
+        const suggestion=suggestScanGrades(publicDoc);
+        if(suggestion&&suggestion.max===points&&model.total===points){
+          model.grades=suggestion;model.gradeOffer=true;
+        }else if(publicDoc.scanned)model.warnings.push('Keine eindeutige Notentabelle. Prüfe den Notenschlüssel im Editor.');
+      }
       if(noKey)model.warnings.push('Lösungsblatt nicht lesbar. Richtigkeit einzeln prüfen.');
       if(!live())return;
       set('Passende Zeichnungen vorbereiten …');

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readNativeSet,printedTasks,nativeLines,printDocument,readPrintedGrades} from './native-reading.mjs';
+import {readNativeSet,printedTasks,nativeLines,printDocument,readPrintedGrades,suggestScanGrades,scanKeyOffer,acceptScanKey} from './native-reading.mjs';
 import {answerFieldsComplete,answerPrompt,answerFieldLabels,learnerPrompt} from './answer-fields.mjs';
 import {nativePriceSet,readPriceValues,priceDreisatz,blankPriceLayout} from './native-price.mjs';
 import {guessNativeArt,nativeIllustration,nativeDrawingSource} from './native-art.mjs';
@@ -332,4 +332,98 @@ test('only an exact blank layout can trigger arithmetic without a key, a mismatc
   await assert.rejects(nativePriceSet(null,sheet,doc(),null,true),/nicht eindeutig/u);
   sheet.pages[0].fields.pop();
   assert.equal(blankPriceLayout(sheet),null);
+});
+
+test('short scanned suggestions require an explicit action for each task, survive reordering and never travel with a copy',()=>{
+  const paper=compactPaper(),key=compactKey();
+  paper.scanned=true;key.scanned=true;
+  const {tasks,warnings}=readNativeSet(paper,key);
+  assert.match(warnings.join(' '),/einzeln/);
+  assert.ok(tasks.every(t=>scanKeyOffer(t)?.ready));
+  assert.doesNotMatch(JSON.stringify(tasks),/Komma vor|lacht|Nebensatz|rufe \| gehen|Er läuft,/u);
+  const clone=structuredClone(tasks[3]);
+  assert.equal(scanKeyOffer(clone),null);
+  assert.equal(acceptScanKey(clone),false);
+  tasks.reverse();
+  const free=tasks[2];
+  free.keys.push('');free.colour='blue';free.motif='book';
+  assert.equal(acceptScanKey(free),true);
+  assert.equal(free.motif,'book');assert.equal(free.colour,'blue');
+  assert.match(free.keys[0],/Komma vor/);
+  assert.equal(scanKeyOffer(free),null);assert.equal(acceptScanKey(free),false);
+  assert.ok(tasks.filter(t=>scanKeyOffer(t)?.ready).length===5);
+  for(const t of tasks)if(t!==free)assert.equal(acceptScanKey(t),true);
+  assert.deepEqual(tasks[0].table.solution.cells.map(c=>c.accepted),[['rufe'],['gehen']]);
+  assert.equal(tasks[1].correctBoolean,true);
+  assert.deepEqual(tasks[3].gaps,['lacht','spricht']);
+  assert.deepEqual(tasks[4].options.map(x=>x.correct),[true,false,true,false]);
+  assert.deepEqual(tasks[5].options.map(x=>x.correct),[false,true,false]);
+  assert.ok(tasks.every(t=>nativeStatus(t).ok));
+});
+test('teacher changes cannot be overwritten by a stale key offer',()=>{
+  const key=compactKey();key.scanned=true;
+  const {tasks}=readNativeSet(compactPaper(),key);
+  tasks[0].options[0].correct=true;tasks[1].options.reverse();
+  tasks[2].gaps[0]='eigene Lösung';tasks[3].keys=['Meine Bewertung'];
+  tasks[4].correctBoolean=false;tasks[5].table.spec.rows[0][0].text='angepasst';
+  const after=structuredClone(tasks);
+  for(const t of tasks){
+    const offer=scanKeyOffer(t);
+    assert.equal(offer.changed,true);
+    assert.equal(offer.ready,false);
+    assert.equal(acceptScanKey(t),false);
+  }
+  assert.deepEqual(tasks,after);
+});
+test('no manual match for a wrong key, wrong total, missing page or duplicate numbering',()=>{
+  for(const change of [d=>d.rows[1].text='Thema: Gedichte',d=>d.missing.push(1),d=>d.rows[5].text='Aufgabe 1 (2 BE)',
+    d=>d.rows[0].text='Leistungsnachweis im Fach Biologie',d=>d.rows[2].text='Klasse 8',d=>d.rows.splice(1,1),
+    d=>d.rows[3].text='Aufgabe 1 (5 BE)',d=>d.rows[4].text='Ohne Markierung',
+    d=>d.rows.unshift({...d.rows[0],text:'Name ___ / 12 Punkte'})]){
+    const key=compactKey();
+    key.scanned=true;change(key);
+    const model=readNativeSet(compactPaper(),key);
+    assert.ok(model.tasks.every(t=>!scanKeyOffer(t)&&!t.printedKey&&!t.keys?.length));
+  }
+});
+test('a missing sentence stop is resolved only by explicit review of a unique choice',()=>{
+  const paper=compactPaper(),key=compactKey();
+  key.scanned=true;
+  paper.rows[6].text='[ ] Lina schläft. [ ] Lina packt [ ] Lina tanzt.';
+  const card=readNativeSet(paper,key).tasks[0];
+  assert.ok(card.options.every(o=>!o.correct));
+  assert.equal(acceptScanKey(card),true);
+  assert.deepEqual(card.options.map(o=>o.correct),[false,true,false]);
+  paper.rows[6].text='[ ] Lina packt. [ ] Lina packt [ ] Lina tanzt.';
+  const ambiguous=readNativeSet(paper,key).tasks[0];
+  assert.equal(scanKeyOffer(ambiguous).ready,false);assert.equal(acceptScanKey(ambiguous),false);
+  assert.ok(ambiguous.options.every(o=>!o.correct));
+});
+test('scanned full headings require equal words, metadata and scores to ignore a single final stop',()=>{
+  const doc=printed([...compactHeader,'Aufgabe 1 – Kreuze beide an. (1 P.)','Aufgabe 2 – Frage. (2 P.)']);
+  const key=printed([...compactHeader,'Aufgabe 1 – Kreuze beide an (1 P.)','Lösung: prüfen',
+    'Aufgabe 2 – Frage. (2 P.)','Lösung: Ja']);
+  assert.ok(readNativeSet(doc,key).tasks.every(t=>!t.printedKey));
+  key.scanned=true;
+  assert.ok(readNativeSet(doc,key).tasks.every(t=>t.printedKey));
+  key.rows[2].text='Jahrgangsstufe 8';
+  assert.ok(readNativeSet(doc,key).tasks.every(t=>!t.printedKey));
+  key.rows[2].text='Angaben für Lehrkräfte';
+  assert.ok(readNativeSet(doc,key).tasks.every(t=>t.printedKey));
+  for(const v of ['Kreuze eine an (1 P.)','Kreuze beide an (2 P.)','Kreuze beide an']){
+    key.rows[3].text='Aufgabe 1 – '+v;
+    assert.ok(readNativeSet(doc,key).tasks.every(t=>!t.printedKey));
+  }
+});
+test('grade bands without headers require a separate opt-in, a complete aligned footer and unambiguous half points',()=>{
+  const bands='12–11 10,5–9 8,5–7 6,5–5 4,5–2,5 2–0';
+  const doc=printed(['Viel Erfolg!',bands]);doc.scanned=true;
+  Object.assign(doc.rows[1],{fromScan:true,top:.91,items:bands.split(' ').map((text,i)=>({x:100+182*i,w:70,text,confidence:91}))});
+  assert.equal(readPrintedGrades(doc),null);
+  assert.deepEqual(suggestScanGrades(doc).thresholds,[92,75,58,42,21,0]);
+  for(const change of [d=>d.scanned=false,d=>d.rows[0].text='Tabelle',d=>d.rows[1].text=bands.replace('10,5','10'),
+    d=>d.rows[1].items[4].x+=72,d=>d.rows[1].items[0].confidence=18,d=>d.rows[1].top=.45,d=>d.missing.push(1)]){
+    const bad=structuredClone(doc);change(bad);
+    assert.equal(suggestScanGrades(bad),null);
+  }
 });
