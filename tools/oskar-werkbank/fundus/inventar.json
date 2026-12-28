@@ -1,0 +1,161 @@
+{
+  "task": "OSKAR-0b9f576c",
+  "source": {
+    "gamesDoc": "a6fb73dd8cb5b0e16516cd33136ecf1a8415416f65eca407fedddc569455284b",
+    "games": "bc6d70587d157a0efec333c21732ffa550e66d824dd4adb7f78b0e8100dc2d26",
+    "show": "d03010fb9af5a86be2446d1c988cdfdb4b469ce288a54c16633294c103a23157",
+    "touch": "aea41eeb1b6ac4baa652c112d0e7c00e271ea2211db307d0ee73ed41bf5c186d",
+    "teaching": "08ddabb50c1e30d888d21eb425fce6fd6d050d48b030ac51dfd2d9f604c233af",
+    "author": "d59c0ed1f6e00a144207b3ac917ba89f08dde8a004b33707c8dff55f8f2b579a"
+  },
+  "techniques": [
+    {
+      "key": "fakten",
+      "numbers": [1,14,32,41,43,44,45,46,47,49,50,53,84,110],
+      "action": "Prüfen, lesen und ordnen",
+      "transfer": "Unverändert in bestehenden Formaten abbildbar. Eigenständiges neues Modell nur bei weiterem Leistungsnachweis."
+    },
+    {
+      "key": "merken",
+      "numbers": [2,8,15,31,35,36,51,70,102],
+      "action": "Reihen, Nachbarn und Wechsel erkennen",
+      "transfer": "Zustände im Test parallel zugänglich halten, falls Erinnern nicht das Lernziel ist."
+    },
+    {
+      "key": "regel",
+      "numbers": [3,16,40,42,68,85,100],
+      "action": "Rechen- und Auswahlregeln wechseln",
+      "transfer": "Transferfall mit geänderter Regel und gezieltem Gegenbeispiel. Bedienung per Tipp und Taste."
+    },
+    {
+      "key": "reflex",
+      "numbers": [4,13,18,28,37,38,57,60,71,79,80,98,99,105,106,107,108,109,119],
+      "action": "Zeitfenster oder Steuerung treffen",
+      "transfer": "Keine Geschicklichkeitspunkte. Zeit anhalten, Bahn vorhersagen und Wirkung begründen."
+    },
+    {
+      "key": "dosieren",
+      "numbers": [5,64,65,66,67,96,103],
+      "action": "Nachlauf, Flugbahn, Hebelarm, Reflexion und Regler",
+      "transfer": "Veränderung vorhersagen, genau eine Größe verändern, Abweichung einer Ursache zuordnen."
+    },
+    {
+      "key": "netz",
+      "numbers": [6,11,12,52,69,77,78,91,111],
+      "action": "Pfad, Leitung oder Strahl planen",
+      "transfer": "Erst Verbindung bauen, dann gezielt Kante sperren. Gültige Alternativen und notwendige Abweichung prüfen."
+    },
+    {
+      "key": "strategie",
+      "numbers": [7,9,10,48,72,87,89],
+      "action": "Risiko, Kapazität und konkurrierende Ziele",
+      "transfer": "Faire deterministische Fälle vorgeben. Keine Verlustrisiken oder Glücksboni als Leistungsmaß."
+    },
+    {
+      "key": "budget",
+      "numbers": [17,54,59,81,83,86,113],
+      "action": "Bestand, Größen, Aufteilung und Fristen",
+      "transfer": "Randfall erzeugen, Entscheidungen unter neuer Bedingung erneut prüfen."
+    },
+    {
+      "key": "gruppe",
+      "numbers": [19,20,21,22,23,24,25,26,27,29,30,56,61,62,63,88,90,114,115,116,117,118,120,121],
+      "action": "Verteilte Hinweise, Produktion, Abstimmung und Körperbewegung",
+      "transfer": "Keine Mitschnitte, Kontakte oder Gruppenabhängigkeit. Unterschiedliche Ausschnitte als individuelle Belegaufgabe nutzen."
+    },
+    {
+      "key": "sicht",
+      "numbers": [39,55,82,92,93,94,97,101,112],
+      "action": "Sichtfelder, Rotation, Überlagerung, Faltung und Belegung",
+      "transfer": "Zuletzt ausgeführte Konstruktion ändern, eine im Gegenfall noch gültige Eigenschaft belegen."
+    },
+    {
+      "key": "logik",
+      "numbers": [58,73,74,75,76,95,104],
+      "action": "Mengen, Mehrfachwirkung und Nebenbedingungen",
+      "transfer": "Eine Hypothese durch eigenen Gegenversuch widerlegen. Geratene Endauswahl genügt nicht."
+    },
+    {
+      "key": "audio",
+      "numbers": [33,34,122,123,124],
+      "action": "Akustische Merkmale und Transformationen vergleichen",
+      "transfer": "Nur eigene freigegebene Materialien verwenden. Kein Rückgriff auf Quellen des privaten Spiels."
+    }
+  ],
+  "schoolDrafts": [
+    "pendel",
+    "meldung",
+    "quellen",
+    "bauten",
+    "diagramm",
+    "kasse",
+    "schleife",
+    "zufall",
+    "nachricht",
+    "bon",
+    "energie",
+    "daten",
+    "passiv",
+    "ende",
+    "angebote"
+  ],
+  "workshop": [
+    "grid",
+    "tiles",
+    "bars",
+    "order",
+    "match",
+    "words",
+    "line",
+    "filter",
+    "balance",
+    "lights"
+  ],
+  "studio": [
+    "weg",
+    "schnitt",
+    "bezug",
+    "uhr",
+    "reise",
+    "plural",
+    "temperatur",
+    "gegenbeispiel",
+    "wertkarten",
+    "schaltplan"
+  ],
+  "links": [
+    [
+      "grid",
+      "rectangle",
+      "tiles"
+    ],
+    [
+      "grid",
+      "distance",
+      "line"
+    ],
+    [
+      "balance",
+      "share",
+      "tiles"
+    ],
+    [
+      "balance",
+      "difference",
+      "line"
+    ]
+  ],
+  "existingResearch": [
+    "evidence",
+    "tariff",
+    "council",
+    "lab",
+    "route",
+    "source"
+  ],
+  "existingGames": [
+    "Spurensuche",
+    "Lichtspiel",
+    "Fair teilen"
+  ]
+}
