@@ -38,6 +38,9 @@ class Intake:
    current=self.get(item['id'])
    if all(current.get(k)==v for k,v in changes.items()):return current
    current.update(changes,updatedAt=now());self.store.db.execute('UPDATE central_intake SET value=? WHERE id=?',(encode(current),item['id']));self.store._event('intake/'+item['id'],'state',{'state':current['state'],'turnId':current.get('turnId')});return current
+ def has_pending(self):
+  with self.store.lock:
+   return self.store.db.execute("SELECT 1 FROM central_intake WHERE json_extract(value,'$.state') NOT IN ('answered','unknown','needs_attention','cancelled') LIMIT 1").fetchone() is not None
  def tick(self):
   if not self.tick_lock.acquire(blocking=False):return
   try:

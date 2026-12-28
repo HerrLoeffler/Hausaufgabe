@@ -3,7 +3,7 @@ import hashlib, json, os, threading, time, re
 from pathlib import Path
 from .store import Store, now
 from .rpc import RPC
-from .sources import Sources
+from .sources import Sources,INTERVAL
 from .releases import Releases
 from .operations import Operations
 from .desktop_host import DesktopHost
@@ -31,17 +31,30 @@ class Service:
   self.operations=Operations(self.store,self.root,host=self.desktop_host,start=start)
   self.intake=Intake(self.store,host=self.desktop_host)
   self.intake.router=LocalCoordinator(self.intake,self)
-  if start:self.releases.start()
-  if start:threading.Thread(target=self.connect,args=(binary,),daemon=True).start()
- def connect(self,binary=None):
-  try:
-   self.rpc=RPC(self.store.root,self.event,self.server_request,binary);self.version=self.rpc.info.get('userAgent');self.sources.rpc=self.rpc
-   self.models=self.rpc.call('model/list',{}).get('data',[])
-   account=self.rpc.call('account/read',{}).get('account')
-   if not account:raise RuntimeError('Codex ist nicht angemeldet. Bestehende Anmeldung in Codex prüfen.')
-   self.ready=True;self.intake.reader=self.rpc;self.operations.rpc=self.rpc;self.operations.refresh();self.reconcile();self.sources.refresh()
+  self.binary=binary;self.connecting=threading.Lock()
+  if start:
+   self.releases.start()
+   threading.Thread(target=self.sources.warm,daemon=True).start()
+   threading.Thread(target=self.connect,args=(binary,),daemon=True).start()
    threading.Thread(target=self.loop,daemon=True).start()
-  except Exception as e:self.error=str(e)[:500];self.ready=False
+ def connect(self,binary=None):
+  if not self.connecting.acquire(blocking=False):return
+  try:
+   if self.ready or self.stop.is_set():return
+   if self.rpc:self.rpc.close()
+   self.rpc=RPC(self.store.root,self.event,self.server_request,binary or self.binary)
+   self.version=self.rpc.info.get('userAgent')
+   self.models=self.rpc.call('model/list',{}).get('data',[])
+   if not self.rpc.call('account/read',{}).get('account'):
+    raise RuntimeError('Codex ist nicht angemeldet. Bestehende Anmeldung in Codex prüfen.')
+   self.sources.rpc=self.rpc;self.intake.reader=self.rpc;self.operations.rpc=self.rpc
+   self.reconcile();self.operations.refresh()
+   self.ready=True;self.error=''
+  except Exception as e:
+   self.error=str(e)[:500];self.ready=False;self.sources.rpc=None
+  finally:
+   self.connecting.release()
+   if not self.stop.is_set():self.sources.refresh()
  def state(self):
   return {'evidence':load_evidence(self.root),'preview':{'enabled':bool(getattr(self,'preview',False))},'connected':self.ready and self.rpc is not None and self.rpc.process.poll() is None,'error':self.error,'version':self.version,'profile':'Analyse, Konzepte und Berichte. Produktcode, externe Nachrichten und Liveänderungen sind nicht freigegeben.','models':[{'id':m.get('id'),'model':m.get('model')} for m in self.models],'requests':[{k:v for k,v in r.items() if k!='context'} for r in self.store.list()],'sources':self.sources.public(),'releases':self.releases.public(),'operations':self.operations.public(),'intake':{'items':self.intake.items(),'connected':self.ready,'mode':'own-specialists','profile':'Analyse, Konzepte und quellengebundene Berichte. Produktänderungen und Livefreigaben sind nicht enthalten.'}}
  def submit(self,payload,role=None,user_intent=None):
@@ -65,20 +78,32 @@ class Service:
    context['workAssignment']={k:work.get(k) for k in ['id','externalTaskId','title','scope','next','gap','domainId','topicId','ownerConversationId','environment','source']};context['lastOwnerMessage']=obs.get('lastMessage');context['ownerStatusLimit']='Gespeicherte Textmeldung, keine sichere Aussage über aktuelle Desktopaktivität.'
   return self.store.create(payload,context)
  def loop(self):
-  next_refresh=time.monotonic()+300
+  next_refresh=time.monotonic()+INTERVAL
+  next_connect=time.monotonic()+60
+  first_check=time.monotonic()+5
   next_intake=0
-  while not self.stop.wait(1):
-   if time.monotonic()>=next_intake:
-    next_intake=time.monotonic()+5;threading.Thread(target=self.intake.tick,daemon=True).start()
-   if not self.ready:continue
-   if time.monotonic()>=next_refresh:self.sources.refresh();next_refresh=time.monotonic()+300
+  while not self.stop.wait(.5):
+   t=time.monotonic()
+   if t>=first_check:
+    if self.connecting.locked() and not self.sources.busy:self.sources.refresh()
+    first_check=float('inf')
+   if t>=next_refresh:
+    self.sources.refresh();next_refresh=t+INTERVAL
+   if t>=next_intake:
+    next_intake=t+1
+    if self.intake.has_pending():threading.Thread(target=self.intake.tick,daemon=True).start()
+   if not self.ready:
+    if t>=next_connect and not self.connecting.locked():
+     next_connect=t+60;threading.Thread(target=self.connect,daemon=True).start()
+    continue
    with self.lock:
     if self.active:
      r=self.store.get(self.active)
      if r['status'] in TERMINAL:self.active=None
     if not self.active:
-     queued=[r for r in self.store.list()[::-1] if r['status']=='queued']
-     if queued:self.active=queued[0]['id'];threading.Thread(target=self.start_request,args=(self.active,),daemon=True).start()
+     with self.store.lock:
+      queued=self.store.db.execute("SELECT id FROM requests WHERE json_extract(value,'$.status')='queued' ORDER BY rowid LIMIT 1").fetchone()
+     if queued:self.active=queued[0];threading.Thread(target=self.start_request,args=(self.active,),daemon=True).start()
  def start_request(self,ident):
   r=self.store.update(ident,status='starting',attempts=self.store.get(ident)['attempts']+1,error='')
   try:
@@ -115,8 +140,9 @@ class Service:
    for r in self.store.list():
     if r['status'] in ['running','starting','waiting_user']:self.store.update(r['id'],status='unknown',error=self.error)
    return
+  if method not in {'turn/started','item/completed','thread/tokenUsage/updated','turn/completed'}:return
   r=self.find(p)
-  if not r:return
+  if not r or r['status'] in TERMINAL:return
   ident=r['id']
   if method=='turn/started':self.store.update(ident,turnId=p['turn']['id'],status='running')
   elif method=='item/completed' and p.get('item',{}).get('type')=='agentMessage':
@@ -182,7 +208,7 @@ class Service:
   self.store.event(ident,'interrupt_intent',{});self.rpc.call('turn/interrupt',{'threadId':r['threadId'],'turnId':r['turnId']})
  def reconcile(self):
   for r in self.store.list():
-   if r['status'] not in ['starting','running','waiting_user','unknown','completed']:continue
+   if r['status'] not in ['starting','running','waiting_user','unknown']:continue
    if not r['threadId'] or not r['turnId']:
     self.store.update(r['id'],status='unknown',error='Startfenster ohne eindeutigen Turnbeleg. Kein automatischer Neustart.');continue
    try:
@@ -193,7 +219,7 @@ class Service:
     else:self.store.update(r['id'],status='unknown',error='Vorgang nach Dienstneustart nicht sicher abgeschlossen; kein zweiter Start.')
    except Exception as e:self.store.update(r['id'],status='unknown',error='Abgleich nicht möglich: '+str(e)[:300])
  def close(self):
-  self.operations.close()
+  self.stop.set();self.sources.stop.set();self.operations.close()
   if self.desktop_host:self.desktop_host.close()
   self.stop.set();self.releases.close()
   if self.rpc:self.rpc.close()

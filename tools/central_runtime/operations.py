@@ -147,7 +147,7 @@ class Operations:
       old=self.store.source('ops:'+ident) or {};previous=old.get('data',{})
       if not force and previous.get('sourceUpdatedAt') is not None and previous.get('sourceUpdatedAt')==meta.get('thread',{}).get('updatedAt') and not old.get('error'):
        self.store.set_source('ops:'+ident,dict(old,lastAttempt=now(),lastChecked=now()));continue
-      turns=reader.call('thread/turns/list',{'threadId':owner['conversationId'],'limit':2,'itemsView':'full'},timeout=20)
+      turns=reader.call('thread/turns/list',{'threadId':owner['conversationId'],'limit':2,'itemsView':'summary','deferImages':True},timeout=20)
       self.observe(ident,meta,turns,live=reader is self.host)
      except Exception as e:
       old=self.store.source('ops:'+ident) or {};self.store.set_source('ops:'+ident,dict(old,lastAttempt=now(),error=str(e)[:300]))
