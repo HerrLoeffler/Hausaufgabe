@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<title>GradeCrew Zentrale</title>
+<link rel="stylesheet" href="office.css">
+<script type="module" src="office.mjs"></script>
+</head>
+<body>
+<a href="#inhalt" class="skip">Zum Inhalt</a>
+<div id="office">
+ <button id="veil" aria-label="Menü schließen" data-action="menu" hidden></button>
+ <aside id="rail" aria-label="Seitenleiste">
+  <a id="brand" href="#/heute"><img id="logo" alt="" width="42" height="42" hidden><span>GradeCrew<small>Firmenzentrale</small></span></a>
+  <div id="shortcuts"></div>
+  <nav id="nav" aria-label="Hauptnavigation"></nav>
+  <div id="pins"></div>
+  <div id="account"></div>
+ </aside>
+ <div id="paper">
+  <header id="bar"></header>
+  <div id="notice" role="status" hidden></div>
+  <main id="inhalt" tabindex="-1"><p class="muted" role="status">Die Zentrale lädt deine Vorgänge …</p></main>
+ </div>
+</div>
+<dialog id="panel" aria-labelledby="modal-title"></dialog>
+<dialog id="finder" aria-labelledby="find-title"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

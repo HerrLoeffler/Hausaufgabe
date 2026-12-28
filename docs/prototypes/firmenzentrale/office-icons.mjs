@@ -1,0 +1,37 @@
+const p={
+ heute:'M5 4h14a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM7 2v4m10-4v4M3 9h18M8 14l3 3 5-5',
+ aufgaben:'M19 11v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h10M8 11l4 4 9-11',
+ auftraege:'M3 14l4-10h10l4 10v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 14h5l2 3h4l2-3h5',
+ vorgaenge:'M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 10h18',
+ gedaechtnis:'M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1ZM12 6v14',
+ bereiche:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ quellen:'M3 5c0-4 18-4 18 0s-18 4-18 0Zm0 0v14c0 4 18 4 18 0V5M3 12c0 4 18 4 18 0',
+ search:'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM16 16l6 6',
+ plus:'M12 5v14M5 12h14',right:'M9 5l7 7-7 7',back:'M15 5l-7 7 7 7',arrow:'M4 12h16m-7-7 7 7-7 7',
+ close:'M5 5l14 14M19 5L5 19',refresh:'M20 5v6h-6M4 19v-6h6M20 11a8 8 0 0 0-14-5M4 13a8 8 0 0 0 14 5',
+ dot:'M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z',check:'M4 12l5 5L20 6',
+ time:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 3',menu:'M3 5h18M3 12h18M3 19h18',
+ report:'M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h5',download:'M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5',
+ pin:'M9 4h6m-5 0-1 7-3 3v1h12v-1l-3-3-1-7m-2 11v6',
+ advice:'M12 9v5m0 3v.1M4 20h16a1.5 1.5 0 0 0 1-2.2l-8-14a1.3 1.3 0 0 0-2 0l-8 14A1.5 1.5 0 0 0 4 20Z',
+ talk:'M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4ZM8 10h8m-8 4h4',
+ layers:'M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',
+ web:'M2 5h20v14H2zM2 9h20M6 7h.1M8 7h.1M7 14h10',
+ classroom:'M3 20h18M5 20V9l7-5 7 5v11m-9 0v-6h4v6M12 9v1',
+ native:'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM11 18h2',
+ games:'M3 9c1-5 5-4 9-3 4-1 8-2 9 3l1 8c0 4-4 2-7-1H9c-3 3-7 5-7 1ZM6 11h4m-2-2v4m7-1h.1m2-2h.1',
+ learning:'M2 8l10-5 10 5-10 5zM6 10v7c4 3 8 3 12 0v-7m4-2v8',
+ design:'M3 20l5-1L21 6l-3-3L5 16zM14 7l3 3',
+ customers:'M15 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21v-2a6 5 0 0 1 6-5h4a6 5 0 0 1 6 5v2m-1-17q6 4 0 8',
+ strategy:'M3 5h18v14H3zM3 9h18m-14 6h3',
+ governance:'M12 2l8 3v7q0 6-8 10-8-4-8-10V5zM8 11l3 3 5-5',
+ operations:'M2 12h5l3-8 4 16 3-8h5',
+ central:'M3 21V4h12v17m0-14h6v14M7 8h4m-4 4h4m-4 4h4M2 21h20',
+ goal:'M12 22a10 10 0 1 0 0-20 10 10 0 1 0 0 20ZM12 17a5 5 0 1 0 0-10 5 5 0 1 0 0 10ZM12 12h.01',
+ decision:'M12 2l10 10-10 10L2 12zM8 12l3 3 5-6',
+ bolt:'M13 2 4 14h7l-1 8 10-13h-8z',
+ send:'M4 20 20 4M6 4h14v14'
+}
+export function icon(name,size=19){
+ return `<svg aria-hidden="true" focusable="false" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${p[name]||p.report}"/></svg>`
+}
