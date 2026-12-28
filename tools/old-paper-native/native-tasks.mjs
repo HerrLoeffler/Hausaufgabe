@@ -86,7 +86,7 @@ function buildNativeTable(q,card){
   const table=structuredClone(card.table);
   mustNative(table?.format==='table'&&table.spec?.rows?.length&&table.solution?.cells?.length,'Lege eine Tabelle mit Eingabezellen an.');
   const {columns,rows,answerMode}=table.spec;
-  mustNative(columns.length>=2&&columns.length<=8&&columns.every(s=>nativeClean(s,120)&&s.trim())&&rows.length<=20,
+  mustNative(columns.length>=2&&columns.length<=6&&columns.every(s=>nativeClean(s,120)&&s.trim())&&rows.length>=1&&rows.length<=12,
     'Bitte Spaltentitel und Größe der Tabelle prüfen.');
   const ids=new Set();
   for(const row of rows){
@@ -97,8 +97,8 @@ function buildNativeTable(q,card){
       if(!c.input)continue;
       mustNative(!c.text,'Eine Eingabezelle darf keine sichtbare Vorgabe enthalten.');
       const answers=table.solution.cells.find(cell=>cell.id===c.id)?.accepted;
-      mustNative(answers?.length&&answers.length<=20&&answers.every(v=>nativeClean(v,120)&&v.trim()&&
-        (answerMode!=='numeric'||/^[+-]?\d+(?:[,.]\d+)?$/u.test(v.trim()))),'Ergänze die Lösungen aller Eingabezellen.');
+      mustNative(answers?.length&&answers.length<=8&&answers.every(v=>nativeClean(v,120)&&v.trim()&&
+        (answerMode!=='numeric'||/^[+-]?\d+(?:[,.]\d+)?$/u.test(v.trim()))),'Ergänze pro Eingabezelle eine bis acht zulässige Lösungen.');
     }
   }
   const inputIds=rows.flat().filter(c=>c.input).map(c=>c.id);

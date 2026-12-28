@@ -76,7 +76,7 @@ function editNativeTable(host,card,change){
     const plus=button('Spalte ergänzen',()=>{
       spec.columns.push('Spalte '+(spec.columns.length+1));spec.rows.forEach(row=>row.push(fixed()));draw();change();
     });
-    plus.disabled=spec.columns.length>=8;
+    plus.disabled=spec.columns.length>=6;
     rows.append(node('strong','Spalten'),headers,plus);
     spec.rows.forEach((row,i)=>{
       const line=node('details','','rnFold'),name='Zeile '+(i+1);
@@ -105,7 +105,7 @@ function editNativeTable(host,card,change){
       const row=[];spec.rows.push(row);spec.columns.forEach(()=>row.push(fixed()));draw();change();
       const last=Array.from(rows.querySelectorAll('details')).at(-1);last.open=true;last.querySelector('input').focus();
     });
-    add.disabled=spec.rows.length>=20;rows.append(add);
+    add.disabled=spec.rows.length>=12;rows.append(add);
   }
   draw();host.append(wrap);
 }
@@ -124,15 +124,37 @@ export function paintNativeFields(host,card,{change,switchType,redraw}){
   },{rows:Math.min(7,Math.max(3,Math.ceil(card.text.length/44)+1)),placeholder:'Was soll die Klasse tun?'});
   host.replaceChildren(pair,field('Arbeitsauftrag',prompt),body);
   const onList=(a,i)=>s=>{a[i]=s;change();};
-  const addNumbered=(parent,list,placeholder,apply)=>{
-    const count=Math.max(1,list.length);
-    for(let i=0;i<count;i++){
-      const name=placeholder+' '+(i+1);
-      const row=node('div','','rnLine'),box=input(name,list[i]||'',onList(list,i),{max:80,placeholder:name});
-      const del=button('×',()=>{list.splice(i,1);apply();change();});
-      del.setAttribute('aria-label',name+' entfernen');row.append(box,del);parent.append(row);
-    }
-  };
+  function positionButtons(parent,items,index,name,refresh){
+    const shift=by=>{
+      const dest=index+by;if(dest<0||dest>=items.length)return;
+      items.splice(dest,0,items.splice(index,1)[0]);refresh();change();
+      parent.children[dest]?.querySelector('input[type="text"]')?.focus();
+    };
+    const up=button('↑',()=>shift(-1)),down=button('↓',()=>shift(1));
+    up.setAttribute('aria-label',name+' nach oben');down.setAttribute('aria-label',name+' nach unten');
+    up.title='Nach oben';down.title='Nach unten';
+    up.disabled=index===0;down.disabled=index===items.length-1;
+    return [up,down];
+  }
+  // Serialize the optional flag at the answer-contract boundary. Teachers can
+  // rename a label without having to preserve or retype a control suffix.
+  const optionalEnd=/\s*\(freiwillig\)\s*$/iu;
+  function fieldRow(parent,fields,i,refresh){
+    const row=node('div','','rnLine rnNamed'),name='Feld '+(i+1);
+    const tools=node('div','','rnLine rnTools');
+    let voluntary=optionalEnd.test(fields[i]);
+    const update=()=>{
+      const clean=box.value.replace(optionalEnd,'').trimEnd();
+      fields[i]=clean&&voluntary?clean+' (freiwillig)':clean;change();
+    };
+    const box=input(name,fields[i].replace(optionalEnd,''),update,{max:80,placeholder:name});
+    const flag=check(name+' freiwillig',voluntary,v=>{voluntary=v;update();});
+    flag.querySelector('span').textContent='Freiwillig';
+    const del=button('×',()=>{fields.splice(i,1);refresh();change();});
+    del.setAttribute('aria-label',name+' entfernen');del.disabled=fields.length<=2;
+    tools.append(flag,...positionButtons(parent,fields,i,name,refresh),del);
+    row.append(box,tools);parent.append(row);
+  }
   const gapFields=node('div','','rnStack');
   function syncGaps(){
     const n=(card.text.match(/_{3,}/gu)||[]).length;
@@ -162,7 +184,9 @@ export function paintNativeFields(host,card,{change,switchType,redraw}){
         const text=input(name,o.text,v=>{o.text=v;change();},{max:1000,placeholder:name});
         const del=button('×',()=>{card.options.splice(i,1);draw();change();});
         del.disabled=card.options.length<=2;del.setAttribute('aria-label',name+' entfernen');
-        row.append(mark,text,del);options.append(row);
+        const tools=node('div','','rnLine rnTools');
+        tools.append(...positionButtons(options,card.options,i,name,draw),del);
+        row.append(mark,text,tools);options.append(row);
       });
     };
     draw();
@@ -207,12 +231,13 @@ export function paintNativeFields(host,card,{change,switchType,redraw}){
       const fold=node('details','','rnFold');
       fold.append(node('summary',fields.length+' Felder bearbeiten'),custom);fold.open=fields.length<=4;
       const rows=node('div','','rnStack');
-      const add=button('Feld ergänzen',()=>{fields.push('');draw();change();rows.lastElementChild.querySelector('input').focus();});
+      const add=button('Feld ergänzen',()=>{fields.push('');draw();change();rows.lastElementChild.querySelector('input[type="text"]').focus();});
       function draw(){
-        rows.replaceChildren();add.disabled=fields.length>=28;addNumbered(rows,fields,'Feld',draw);
-        if(fields.length===2)rows.querySelectorAll('button').forEach(b=>b.disabled=true);
+        rows.replaceChildren();add.disabled=fields.length>=28;
+        fold.querySelector('summary').textContent=fields.length+' Felder bearbeiten';
+        fields.forEach((v,i)=>fieldRow(rows,fields,i,draw));
       }
-      custom.append(rows,add,node('small','Ein optionales Feld endet mit „(freiwillig)“. Alle Eingaben bleiben gemeinsam bewertbar.'));
+      custom.append(rows,add,node('small','Freiwillige Felder dürfen leer bleiben. Alle Eingaben gehören zur selben Antwort.'));
       draw();picker.append(fold);
     }else{
       picker.append(check('Kurze Antwort automatisch vergleichen',card.automatic,v=>{card.automatic=v;redraw();change();}));
@@ -309,13 +334,14 @@ export function previewNativeCard(card,host,index,cache){
   if(card.type==='visual'){
     const scroll=node('div','','rnScroll'),table=node('table'),head=node('tr');
     const spec=card.table.spec;
-    head.append(...spec.columns.map(s=>node('th',s)));table.append(head);
+    table.className=spec.columns.length<=3?'rnNarrow':'rnWide';
+    head.append(...spec.columns.map(s=>{const th=node('th',s);th.scope='col';return th;}));table.append(head);
     for(const [i,row] of spec.rows.entries()){
       const line=node('tr');
       row.forEach((c,j)=>{
-        const cell=node('td');
+        const cell=node('td');cell.dataset.title=spec.columns[j];
         if(!c.input)cell.textContent=c.text;
-        else{const box=node('input');box.setAttribute('aria-label','Zeile '+(i+1)+' · '+spec.columns[j]);cell.append(box);}
+        else{const box=node('input');box.setAttribute('aria-label','Zeile '+(i+1)+' · '+spec.columns[j]);box.autocomplete='off';if(spec.answerMode==='numeric')box.inputMode='decimal';cell.append(box);}
         line.append(cell);
       });
       table.append(line);

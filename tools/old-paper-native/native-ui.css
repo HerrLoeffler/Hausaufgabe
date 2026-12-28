@@ -72,7 +72,19 @@ dialog.rnDialog[open] select[aria-label]{-webkit-appearance:none;appearance:none
 .rnDialog .rnLabel :is(input,textarea,select){font-size:16px}
 .rnDialog .rnCheck{min-height:44px;font-weight:550;font-size:14px;gap:9px}
 .rnLine input,.rnLine textarea{flex:1 1 0}
-.rnLine.rnChoice{gap:7px}
+.rnEditFields{container-type:inline-size}
+.rnLine.rnChoice,.rnLine.rnNamed{gap:6px}
+.rnLine.rnTools{gap:3px;flex-shrink:0;justify-content:flex-end}
+.rnTools .button{border-color:transparent;background:transparent}
+.rnTools .button:hover:not(:disabled){background:#edf4ff}
+.rnTools .button:last-child:not(:disabled){color:#9e3b2a}
+.rnTools .rnCheck{margin-right:5px}
+@container(max-width:425px){
+  .rnLine.rnChoice,.rnLine.rnNamed{flex-wrap:wrap;gap:4px;padding-block:4px;border-bottom:1px solid var(--rn-line)}
+  .rnTools{flex:1 0 100%;width:100%}
+  .rnNamed .rnTools .rnCheck{margin-right:auto}
+  .rnNamed .rnTools .button{min-width:40px}
+}
 .rnChoice .rnCheck{padding:6px;min-width:34px;justify-content:center}
 .rnChoice .rnCheck span{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
 .rnDialog .rnFold{border:1px solid var(--rn-line);border-radius:11px;background:white}
@@ -91,19 +103,32 @@ dialog.rnDialog[open] select[aria-label]{-webkit-appearance:none;appearance:none
 .rnCaption{font-weight:650;font-size:15px;color:#22496e}
 .rnCaption>span{border-radius:7px;color:#184f9c;background:#eef5ff;padding:3px 8px}
 .rnQuestion,.rnTranscript{white-space:pre-wrap;line-height:1.55}
+.rnPreview,.rnStudent,.rnRight{grid-template-columns:minmax(0,1fr)}
+.rnStudent>.rnStack{display:flex;flex-direction:column;align-items:stretch;width:100%}
+.rnStudent>.rnStack>.rnPreviewOption{flex:0 0 auto;width:100%}
 .rnStudent>img{max-width:100%;max-height:156px;object-fit:contain;justify-self:center}
 .rnDialog .rnPreviewOption{border:1px solid #d5e0ef;border-radius:11px;padding:11px 12px;min-height:46px;font-weight:450}
 .rnPreviewOption:has(input:checked){background:#f0f6ff;border-color:#87adeb}
 .rnDialog .rnQuestion .rnBlank{width:6em;padding:6px;min-height:42px;display:inline;margin:4px 2px}
 .rnScroll,.rnSheetBox{max-width:100%;overflow:auto}
-.rnStudent table{border-collapse:collapse;font-size:13px;text-align:left;min-width:360px;table-layout:auto}
+.rnScroll{container-type:inline-size}
+.rnStudent table{border-collapse:collapse;font-size:13px;text-align:left;width:100%;table-layout:auto}
+.rnStudent .rnNarrow{table-layout:fixed}
+.rnStudent .rnNarrow :is(th,td){overflow-wrap:anywhere;hyphens:auto}
+.rnDialog .rnStudent table td input{width:100%;min-width:0;max-width:none;padding:6px}
+@container(max-width:390px){
+  .rnStudent .rnWide{display:grid;gap:12px}
+  .rnStudent .rnWide tr:first-child{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+  .rnStudent .rnWide tr:not(:first-child){display:grid;border:1px solid #d5e1f1;border-radius:9px}
+  .rnStudent .rnWide td[data-title]{display:grid;align-items:center;gap:6px;grid-template-columns:1fr 1fr;border:0;overflow-wrap:anywhere}
+  .rnStudent .rnWide td[data-title]+td{border-top:1px solid #d5e1f1}
+  .rnStudent .rnWide td[data-title]::before{content:attr(data-title);font-weight:650;color:#335477}
+}
 .rnStudent th,.rnStudent td{overflow-wrap:normal;word-break:normal;hyphens:auto}
-.rnStudent td input{width:74px;max-width:88px;padding:6px}
 .rnDialog .rnNavText strong{font-size:13px}
 .rnInline{margin:8px 0 2px}
 .rnStudent th,.rnStudent td{vertical-align:middle;padding:6px;border:1px solid #d5e1f1}
 .rnStudent th{background:#f3f6fe}
-.rnStudent td input{min-width:60px}
 .rnSheetBox{max-height:56dvh;border:1px solid #cdd9e9}
 .rnSheetBox img.rnPaper{display:block;width:100%;height:auto;max-width:none}
 .rnSheetBox.is-zoom img.rnPaper{width:max(195%,720px)}
@@ -152,7 +177,11 @@ dialog.rnDialog[open] select[aria-label]{-webkit-appearance:none;appearance:none
   .rnCompact{padding:0 12px 8px}
   .rnNav{padding:2px 6px;gap:3px}
   .rnWorkspace{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
-  .rnDialog[data-pane=edit] .rnRight,.rnDialog[data-pane=view] .rnEdit{display:none}
+  .rnDialog[data-pane=edit] .rnRight,.rnDialog[data-pane=view] .rnEdit,.rnDialog[data-pane=view] .rnNav{display:none}
+  .rnDialog[data-pane=view] .rnBody{grid-template-rows:minmax(0,1fr)}
+  .rnDialog[data-pane=view] .rnTabs{position:sticky;top:-10px;background:#f3f7fd;z-index:1}
+  .rnDialog .rnStudent{padding:10px}
+  .rnDialog .rnStudent td,.rnDialog .rnStudent th{padding:4px}
   .rnFoot{display:grid;grid-template-columns:1fr;gap:3px;padding:6px 12px max(8px,env(safe-area-inset-bottom))}
   .rnFoot .rnCheck{min-height:36px}
   .rnFoot .rnCheck,.rnAlert{font-size:13px}

@@ -2,9 +2,10 @@ import {priceTableModel} from './table-recovery.mjs';
 import {answerPrompt} from './answer-fields.mjs';
 import {reviewedLayerPoints} from './owned-template.mjs';
 
-// The printed scan has no text layer. Only the double-verified pair and a
-// second check of ALL printed givens qualify for this layout. No given,
-// model answer, crop or student data is embedded in the application.
+// A scanned original with no text layer. Match the exact pair, or the exact
+// blank original when the teacher chose no key. Both paths verify every
+// printed given independently before calculating draft answers. A supplied
+// but unmatched key is never treated as an absent key.
 const printedValueSignature='4edb9d2c2543f78ff10a21c245087dfc35ca28f27232b098c4b72465710751da';
 const priceZones=[[1,.221,.58],[1,.65,.89],[2,.19,.28],[2,.41,.5],[2,.63,.94],
   [3,.162,.52],[3,.59,.9],[4,.17,.4],[4,.49,.8]];
@@ -101,9 +102,18 @@ function priceComparison([prices,rates]){
     cents:ends};
 }
 
-export async function nativePriceSet(pair,sheet,doc,keyDoc){
+export function blankPriceLayout(sheet){
+  if(sheet.sourceSha256!=='f637282cdbf3aa1e85306e536007a32ea5762191769c66bd90f9904b1c66b9c2'||sheet.pages?.length!==4)return null;
+  const counts=[18,6,4,7,4,4,4,4,3];
+  const tasks=sheet.pages.flatMap(p=>p.tasks||[]),fields=sheet.pages.flatMap(p=>p.fields||[]);
+  if(fields.length!==54||tasks.length!==9||!tasks.every((t,i)=>t.task===i+1&&fields.filter(f=>f.task===t.task).length===counts[i]))return null;
+  return [6,2,2,3,3,3,3,3,4];
+}
+
+export async function nativePriceSet(pair,sheet,doc,keyDoc,onlyPaper=false){
   const descriptors=sheet.pages.flatMap(p=>p.tasks.map(t=>({id:String(t.task),fields:p.fields.filter(f=>f.task===t.task)})));
-  const points=reviewedLayerPoints(pair,descriptors);
+  const fromBlank=onlyPaper&&!pair&&!keyDoc;
+  const points=fromBlank?blankPriceLayout(sheet):reviewedLayerPoints(pair,descriptors);
   if(!points||points.length!==9)return null;
   const values=readPriceValues(doc);
   const bytes=new TextEncoder().encode(JSON.stringify(values));
@@ -132,9 +142,10 @@ export async function nativePriceSet(pair,sheet,doc,keyDoc){
     if(i===1)crossChecked=/neuer Preis/iu.test(hint)&&/Senkung/u.test(hint)&&/Erhöhung/u.test(hint);
     if(i===2)crossChecked=JSON.stringify(Array.from(hint.matchAll(/=\s*(\d+)\s*%/gu),m=>m[1]))===JSON.stringify(card.gaps);
     if(i===3)crossChecked=table.solution.cells.every(c=>money.includes(Number(c.accepted[0].replace(',',''))));
-    return {...card,points:points[i],origin:i+1,page:priceZones[i][0],solutionPage:ranges[i][0],
-      scanned:true,caution:crossChecked?'':'Lösung abgleichen'};
+    return {...card,points:points[i],origin:i+1,page:priceZones[i][0],solutionPage:keyDoc?ranges[i][0]:undefined,
+      scanned:true,caution:!keyDoc?'Berechnete Lösung prüfen':crossChecked?'':'Lösung abgleichen'};
   });
   return {title:'Preisrechnung · Preise und Mehrwertsteuer',grade:'7',subject:'Mathematik',total:points.reduce((a,b)=>a+b,0),
-    tasks,warnings:['Die Angaben des geprüften Scanpaars stimmen. Die Lösungen wurden aus den Zahlen berechnet. Prüfe die Bewertungsmaßstäbe und die freien Rechenwege.']};
+    tasks,warnings:[fromBlank?'Du hast nur die Probe gewählt. Die Lösungen sind aus den Angaben berechnet. Prüfe die Punkte, besonders bei Aufgabe 8, und passe die Bewertung an.':
+      'Die Angaben des geprüften Scanpaars stimmen. Die Lösungen wurden aus den Zahlen berechnet. Prüfe die Bewertungsmaßstäbe und die freien Rechenwege.']};
 }

@@ -96,7 +96,7 @@ export function printedTasks(doc,privateSide=false){
       const mark=match[3].match(nativeMark);
       const points=mark?Number(mark[1].replace(',','.')):null;
       const heading=nativeTrimHeading(match[3]);
-      task={id,heading,points,page:line.page,top:line.top,lines:[],scan:line.fromScan,uncertain:line.uncertain};
+      task={id,heading,points,page:line.page,top:line.top,lines:[],bands:[],scan:line.fromScan,uncertain:line.uncertain};
       tasks.push(task);
       if(tasks.length>100)throw Error('Zu viele Abschnitte. Bitte die Probe aufteilen.');
       continue;
@@ -108,23 +108,115 @@ export function printedTasks(doc,privateSide=false){
     }
     if(/^(?:[_\s.·…–]|─){3,}$/u.test(text))continue;
     if(!task.heading&&!privateSide){task.heading=text;continue;}
-    task.lines.push(text);
+    task.lines.push(text);task.bands.push(line.items||[]);
     if(line.uncertain)task.uncertain=true;
   }
   return {topic,subject,grade,total,tasks,warnings};
 }
+// A printed line can contain several columns of choices. Only consume a
+// complete suffix with empty boxes or consecutive A–T markers. Instructions,
+// wrapped fragments and unmarked lists remain available as teacher text.
 function optionsFromPrint(body){
-  const options=[],indices=[];
-  let invalid=false;
-  for(const [i,text] of body.entries()){
-    const match=/^(?:[☐□○◯]\s*)?([a-t])[.)]\s*(?:[☐□○◯]\s*)?(.+)$/iu.exec(text);
-    if(match){
-      const id=match[1].toLowerCase();
-      if(id!==String.fromCharCode(97+options.length))invalid=true;
-      options.push({text:match[2],correct:false});indices.push(i);
+  const found=[];
+  let first=body.length;
+  for(let i=body.length-1;i>=0;i--){
+    const line=body[i];
+    const markers=Array.from(line.matchAll(/(?:^|\s+)(?:(?:\[\s*\]|[☐□○◯])\s*(?:([a-t])[.)]\s+)?|([a-t])(?:\)\s*|\.\s+)(?:(?:\[\s*\]|[☐□○◯])\s*)?)/giu));
+    if(!markers.length||markers[0].index!==0)break;
+    const entries=markers.map((m,j)=>({
+      letter:(m[1]||m[2]||'').toLowerCase(),
+      text:line.slice(m.index+m[0].length,markers[j+1]?.index??line.length).trim()
+    }));
+    if(entries.some(o=>!o.text||o.text.length>1000)||entries.length+found.length>20)return null;
+    found.unshift(...entries);first=i;
+  }
+  if(found.length<2||new Set(found.map(o=>nativePlain(o.text))).size!==found.length)return null;
+  if(found.some(o=>o.letter)&&!found.every((o,i)=>o.letter===String.fromCharCode(97+i)))return null;
+  return {first,options:found.map(o=>({text:o.text,correct:false}))};
+}
+
+function selectPrintedOptions(options,solver,type){
+  if(!solver)return;
+  // Resolve a quoted answer as a whole before splitting on words such as “und”.
+  const byValue=s=>options.findIndex(o=>nativePlain(o.text)===nativePlain(s));
+  const exact=byValue(solver);
+  const items=exact>=0?[solver]:solver.split(/\s*(?:[,;|+&]|\bund\b)\s*/iu);
+  const numbers=items.map(s=>{
+    const value=byValue(s);
+    const letter=/^[a-t][.)]?$/iu.test(s)?s.toLowerCase().charCodeAt(0)-97:-1;
+    if(value>=0&&letter>=0&&letter<options.length&&letter!==value)return -1;
+    return value>=0?value:letter;
+  });
+  if(numbers.length!==new Set(numbers).size||numbers.some(n=>n<0||n>=options.length)||(type!=='multi'&&numbers.length!==1))return;
+  options.forEach((o,i)=>{o.correct=numbers.includes(i);});
+}
+function isPrintedTrueFalse(s){
+  const choices=(s||'').replace(/\[\s*\]|[☐□○◯]/gu,' ').trim();
+  return /^(?:richtig|wahr)\s+(?:(?:\/|oder)\s*)?falsch$|^(?:richtig|wahr)\/\s*falsch$/iu.test(choices);
+}
+
+// Group words separated by at least one full character height. Columns must
+// align to a common left, centre or right anchor across all body rows.
+function tableBand(text,items=[]){
+  if(text.includes('|')){
+    const parts=text.split('|').map(s=>s.trim());
+    if(!parts[0])parts.shift();if(!parts.at(-1))parts.pop();
+    return {explicit:true,cells:parts.map(text=>({text}))};
+  }
+  const cells=[];
+  for(const item of items){
+    if(![item.x,item.w,item.h].every(Number.isFinite)||!item.text?.trim())return null;
+    const prev=cells.at(-1);
+    if(prev&&item.x-prev.end<Math.max(4,Math.min(item.h,prev.h)*1.12)){
+      prev.text+=' '+item.text.trim();prev.end=Math.max(prev.end,item.x+item.w);
+    }else cells.push({text:item.text.trim(),x:item.x,end:item.x+item.w,h:item.h});
+  }
+  return {explicit:false,cells};
+}
+function tableFromPrint(task,solver,meta){
+  const bands=[];
+  for(let i=task.lines.length-1;i>=0;i--){
+    const row=tableBand(task.lines[i],task.bands?.[i]);
+    if(!row||row.cells.length<2)break;
+    if(row.cells.length>6||bands.length>12||
+       row.cells.some(c=>!c.text||c.text.length>120||/[\[\]]/u.test(c.text))||
+       bands.length&&(row.explicit!==bands[0].explicit||row.cells.length!==bands[0].cells.length))return null;
+    bands.unshift(row);
+  }
+  if(bands.length<2)return null;
+  const [head,...rest]=bands,columns=head.cells.map(c=>c.text);
+  const hole=s=>/^_{3,}$/u.test(s);
+  if(columns.some(s=>s.length>100||/_{3,}/u.test(s))||new Set(columns.map(nativePlain)).size!==columns.length)return null;
+  if(!head.explicit){
+    for(let i=0;i<columns.length;i++){
+      const group=bands.map(b=>b.cells[i]);
+      const aligned=[a=>a.x,a=>(a.x+a.end)/2,a=>a.end].some(anchor=>{
+        const values=group.map(anchor);
+        return Math.max(...values)-Math.min(...values)<=Math.max(3,Math.min(...group.map(a=>a.h))*.82);
+      });
+      if(!aligned)return null;
     }
   }
-  return !invalid&&options.length>=2&&indices.every((n,i)=>n===body.length-options.length+i)?options:[];
+  const fixed=task.lines.slice(0,task.lines.length-bands.length);
+  if(fixed.some(t=>/_{3,}|\|/u.test(t))||rest.some(b=>b.cells.some(c=>/_{3,}/u.test(c.text)&&!hole(c.text))))return null;
+  const inputs=[];
+  const rows=rest.map((band,i)=>band.cells.map(({text},j)=>{
+    const id='r'+(i+1)+'c'+(j+1),input=hole(text);
+    if(input)inputs.push({id,accepted:['']});
+    return {id,input,text:input?'':text};
+  }));
+  if(!inputs.length||inputs.length===rows.length*columns.length)return null;
+  const answers=solver.split('|').map(s=>s.trim());
+  const complete=answers.length===inputs.length&&answers.every(s=>s&&s.length<=120&&!/[\[\]\n\r]/u.test(s));
+  if(complete)inputs.forEach((cell,i)=>{cell.accepted=[answers[i]];});
+  const numeric=complete&&answers.every(s=>/^[+-]?\d+(?:[,.]\d+)?$/u.test(s));
+  const text=[task.heading,...fixed].join('\n');
+  const spec={columns,rows,answerMode:numeric?'numeric':'text'};
+  if(numeric)spec.numericForm='decimal';
+  const table={schemaVersion:2,format:'table',id:'table-'+task.id,revision:0,
+    title:'Tabelle',subject:meta.subject,grade:meta.grade,maxPoints:task.points||1,hint:'',prompt:text,
+    objective:'Fehlende Einträge ergänzen.',rationale:'Jede Eingabe zählt gleich viel.',spec,solution:{cells:inputs}};
+  return {type:'visual',text,table,note:false,caution:'Tabelle prüfen'};
 }
 
 function privateAnswer(task){
@@ -134,29 +226,45 @@ function privateAnswer(task){
   return {value:match[1],notes:rest.join(' ')};
 }
 
-function nativeGuess(task,answer){
+function nativeGuess(task,answer,meta){
   const heading=task.heading,all=[heading,...task.lines];
-  let text=all.join('\n').trim();
+  const text=all.join('\n').trim();
   const base={points:task.points||'',type:'text',text,keys:[],origin:task.id,page:task.page,top:task.top,
-    caution:task.scan?'Scan prüfen':'',fields:[]};
+    caution:task.scan||task.uncertain?'Scan prüfen':'',fields:[]};
   const solver=answer?.value||'';
-  const options=optionsFromPrint(task.lines);
-  const choose=/\b(?:kreuz\p{L}*|wähl\p{L}*|markier\p{L}*|auswahl|ankreuzen|mehrfach|richtig\p{L}* (?:antwort|aussage))/iu.test(heading);
-  if(options.length&&choose){
-    const type=/(?:liste|dropdown|auswahlmenü)/iu.test(heading)?'dropdown':
-      /(?:genau eine|nur ein|einzige|einzelauswahl|eine antwort|eine aussage|welche (?:antwort|aussage) (?:ist|stimmt))/iu.test(heading)?'single':
-      /(?:mehrere|beide|alle|zwei|drei|vier|mehrfach|richtigen (?:antworten|aussagen))/iu.test(heading)?'multi':null;
-    if(type){
-      const ids=solver.toLowerCase().split(/\s*(?:[,;|+&]|\bund\b)\s*/u).map(s=>s.replace(/[.)]$/u,''));
-      const match=ids.length===new Set(ids).size&&ids.every(s=>/^[a-t]$/u.test(s)&&s.charCodeAt(0)-97<options.length)&&
-        (type==='multi'||ids.length===1);
-      if(match)options.forEach((o,i)=>{o.correct=ids.includes(String.fromCharCode(97+i));});
-      return {...base,text:all.slice(0,-options.length).join('\n'),type,options};
-    }
+  if(answer)base.keys=[[answer.value,answer.notes].filter(Boolean).join('\n')];
+  if(/\b\p{L}*tabelle\b/iu.test(heading)){
+    const table=tableFromPrint(task,solver,meta);
+    if(table)return {...base,keys:[],...table};
+    return {...base,caution:'Tabelle zuordnen'};
   }
-  if(/^(?:richtig\s*(?:\/|oder)?\s*falsch|wahr\s*(?:\/|oder)?\s*falsch)$/iu.test(task.lines.at(-1)?.replace(/[☐□○◯]/gu,'').trim()||'')){
+  if(isPrintedTrueFalse(task.lines.at(-1))){
     return {...base,type:'truefalse',text:all.slice(0,-1).join('\n'),
       correctBoolean:/^(richtig|wahr|falsch)$/iu.test(solver)?!/^falsch$/iu.test(solver):undefined};
+  }
+  const choices=optionsFromPrint(task.lines);
+  if(choices){
+    const {first,options}=choices;
+    const instruction=all.slice(0,first+1).join('\n');
+    const choose=/\b(?:kreuz\p{L}*|wähl\p{L}*|markier\p{L}*|auswahl|ankreuzen|mehrfach|richtig\p{L}* (?:antwort|aussage)|welche (?:antwort|aussage|lösung))/iu.test(instruction);
+    const type=/(?:aus der liste|dropdown|auswahlmenü)/iu.test(instruction)?'dropdown':
+      /(?:genau eine|nur ein|einzige|einzelauswahl|eine antwort|eine aussage|welche (?:antwort|aussage|lösung) (?:ist|stimmt|passt))/iu.test(instruction)?'single':
+      /(?:mehrere|beide|alle\b|zwei|drei|vier|mehrfach|richtigen (?:antworten|aussagen))/iu.test(instruction)?'multi':null;
+    if(type&&choose){
+      selectPrintedOptions(options,solver,type);
+      return {...base,text:instruction,type,options,keys:[]};
+    }
+  }
+  // Printed rows with individual field names describe a structured answer,
+  // even when a typesetter has used underscores for handwriting.
+  const labels=[];
+  for(const s of task.lines.slice().reverse()){
+    const name=s.match(/^([\p{L} \d-]{1,60})\s*:\s*(?:_{3,})?$/u)?.[1]?.trim();
+    if(!name)break;labels.unshift(name);
+  }
+  if(labels.length>=2&&labels.length<=28&&new Set(labels.map(nativePlain)).size===labels.length&&
+    !/_{3,}/u.test(all.slice(0,-labels.length).join('\n'))){
+    return {...base,fields:labels,text:all.slice(0,-labels.length).join('\n')};
   }
   const holes=text.match(/_{3,}/gu)||[];
   const numeric=/^(?:rechne|berechne|ermittle|bestimme|wie (?:viel|hoch|groß)|gib (?:die zahl|den wert)|wandle)\b/iu;
@@ -173,12 +281,7 @@ function nativeGuess(task,answer){
     return {...base,type:'gapfill',text:text.replace(/_{3,}/gu,'___'),
       gaps:entries.length===holes.length&&entries.every(v=>v&&!/[[\]\r\n]/u.test(v))?entries:holes.map(()=>'')};
   }
-  const labels=task.lines.map(s=>s.match(/^([\p{L} \d-]{1,60})\s*:\s*(?:_{3,})?$/u)?.[1]).filter(Boolean);
-  if(labels.length>=2&&labels.length<=28&&new Set(labels).size===labels.length){
-    base.fields=labels;
-    base.text=all.filter(s=>!labels.includes(s.split(':')[0])).join('\n');
-  }else if(holes.length)base.caution='Felder zuordnen';
-  if(answer)base.keys=[[answer.value,answer.notes].filter(Boolean).join('\n')];
+  if(holes.length)base.caution='Felder zuordnen';
   return base;
 }
 
@@ -190,20 +293,33 @@ export function readNativeSet(publicDoc,keyDoc){
   if(publicDoc.missing.length)throw Error('Seite '+publicDoc.missing.join(', ')+' ist nicht lesbar. Bitte prüfe die Vorlage.');
   const key=keyDoc?printedTasks(keyDoc,true):null;
   const warnings=[...source.warnings];
-  const matched=key&&source.tasks.length===key.tasks.length&&!source.warnings.length&&!key.warnings.length&&
+  const compatible=key&&source.tasks.length===key.tasks.length&&!source.warnings.length&&!key.warnings.length&&
     !keyDoc.missing.length&&(!source.topic||!key.topic||nativePlain(source.topic)===nativePlain(key.topic))&&
     (!source.subject||!key.subject||nativePlain(source.subject)===nativePlain(key.subject))&&
     (!source.grade||!key.grade||source.grade===key.grade)&&source.tasks.every((t,i)=>{
       const other=key.tasks[i];
-      return t.id===other.id&&t.heading&&nativePlain(t.heading)===nativePlain(other.heading)&&
-        (!t.points||!other.points||t.points===other.points);
+      return t.id===other.id&&t.heading&&(!t.points||!other.points||t.points===other.points);
     });
+  const full=compatible&&source.tasks.every((t,i)=>nativePlain(t.heading)===nativePlain(key.tasks[i].heading));
+  // A short key must match in every other respect. Do not mix compact
+  // entries and divergent headings or bind a short key to uncertain OCR.
+  const compact=compatible&&!full&&source.tasks.length>=2&&source.topic&&source.grade&&source.subject&&
+    key.topic&&key.grade&&key.subject&&!publicDoc.scanned&&!keyDoc.scanned&&
+    source.tasks.every((t,i)=>{
+      const k=key.tasks[i];
+      return !k.heading&&t.points&&k.points&&t.points===k.points&&privateAnswer(k)&&
+        !t.scan&&!t.uncertain&&!k.scan&&!k.uncertain;
+    })&&(!source.total||source.total===source.tasks.reduce((n,t)=>n+t.points,0))&&
+      (!key.total||key.total===key.tasks.reduce((n,t)=>n+t.points,0));
+  const matched=full||compact;
+  if(compact)warnings.push('Kurzlösung ohne Aufgabentexte. Thema, Fach, Klasse, Nummern und Punkte stimmen überein. Vergleiche jede Antwort mit der Vorlage.');
   if(key&&!matched)warnings.push('Die Lösung passt nicht eindeutig zu den Aufgaben. Es wurde kein Schlüssel übernommen.');
   if(!key)warnings.push('Kein Lösungsschlüssel. Ergänze die richtigen Antworten oder wähle Freitext.');
   if(source.total&&source.tasks.every(t=>t.points)&&source.total!==source.tasks.reduce((n,t)=>n+t.points,0))
     warnings.push('Punktsumme weicht von der gedruckten Gesamtzahl ab.');
   const tasks=source.tasks.map((t,i)=>{
-    const a=matched?privateAnswer(key.tasks[i]):null,card=nativeGuess(t,a);
+    const a=matched?privateAnswer(key.tasks[i]):null,card=nativeGuess(t,a,source);
+    if(compact&&!card.caution)card.caution='Kurzlösung prüfen';
     if(matched&&(!a||key.tasks[i].scan||key.tasks[i].uncertain))card.caution='Lösung prüfen';
     if(matched){
       card.solutionPage=key.tasks[i].page;

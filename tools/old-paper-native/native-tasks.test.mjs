@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readNativeSet,printedTasks,nativeLines,printDocument,readPrintedGrades} from './native-reading.mjs';
 import {answerFieldsComplete,answerPrompt,answerFieldLabels,learnerPrompt} from './answer-fields.mjs';
-import {nativePriceSet,readPriceValues,priceDreisatz} from './native-price.mjs';
+import {nativePriceSet,readPriceValues,priceDreisatz,blankPriceLayout} from './native-price.mjs';
 import {guessNativeArt,nativeIllustration,nativeDrawingSource} from './native-art.mjs';
 import {twoWheels} from './native-vision.mjs';
 import {nativeDraft,nativeEditorReady,nativeFromSaved,asNativeType,compileNativeCard,nativeStatus,blankNativeTable,updateNativeGaps} from './native-tasks.mjs';
@@ -215,4 +215,121 @@ test('neutral saved drawing restores its choices on edit without storing the ans
 test('neutral drawing remains neutral when the question type changes',()=>{
   const next=asNativeType({type:'text',text:'Welches Fahrzeug?',motif:'bike',colour:'plum',neutral:true},'multi');
   assert.equal(next.motif,'bike');assert.equal(next.colour,'plum');assert.equal(next.neutral,true);
+});
+
+const compactHeader=['Leistungsnachweis im Fach Deutsch','Thema: Zeichensetzung','Jahrgangsstufe 7'];
+const compactPaper=()=>printed([...compactHeader,
+ 'Aufgabe 1 – Welche Aussage stimmt? (1 BE)','„Lina packt.“','Kreuze eine Antwort an.',
+ '[ ] Lina schläft. [ ] Lina packt. [ ] Lina tanzt.',
+ 'Aufgabe 2 – Markiere die beiden Nomen. (2 BE)','A) Blatt B) rot C) Stein D) tragen',
+ 'Aufgabe 3 – Setze die Wörter ein. (2 BE)','Sie ___ laut und er ___ leise.',
+ 'Aufgabe 4 – Verbessere und begründe. (2 BE)','„Er läuft weil er kann.“','Korrektur: ____','Begründung: ____',
+ 'Aufgabe 5 – Stimmt die Aussage? (1 BE)','„Baum“ ist ein Nomen.','[ ] Richtig [ ] Falsch',
+ 'Aufgabe 6 – Ergänze die Tabelle. (2 BE)','Trage die fehlenden Formen ein.',
+ 'Infinitiv | ich | wir','rufen | ___ | rufen','gehen | gehe | ___']);
+const compactKey=()=>printed([...compactHeader,
+ 'Aufgabe 1 (1 BE)','Lösung: Lina packt.',
+ 'Aufgabe 2 (2 BE)','Lösung: A und C',
+ 'Aufgabe 3 (2 BE)','Lösung: lacht | spricht',
+ 'Aufgabe 4 (2 BE)','Lösung: Er läuft, weil er kann.','Komma vor dem Nebensatz.',
+ 'Aufgabe 5 (1 BE)','Lösung: wahr',
+ 'Aufgabe 6 (2 BE)','Lösung: rufe | gehen']);
+test('compact teacher keys and inline answer rows become separate editable native controls',()=>{
+  const model=readNativeSet(compactPaper(),compactKey());
+  assert.deepEqual(model.tasks.map(c=>c.type),['single','multi','gapfill','text','truefalse','visual']);
+  assert.ok(model.warnings.some(w=>w.includes('Kurzlösung')));
+  assert.deepEqual(model.tasks[0].options.map(o=>o.correct),[false,true,false]);
+  assert.deepEqual(model.tasks[1].options.map(o=>o.text),['Blatt','rot','Stein','tragen']);
+  assert.deepEqual(model.tasks[1].options.map(o=>o.correct),[true,false,true,false]);
+  assert.deepEqual(model.tasks[2].gaps,['lacht','spricht']);
+  assert.deepEqual(model.tasks[3].fields,['Korrektur','Begründung']);
+  assert.equal(model.tasks[3].keys[0],'Er läuft, weil er kann.\nKomma vor dem Nebensatz.');
+  assert.equal(model.tasks[4].correctBoolean,true);
+  assert.doesNotMatch(model.tasks[4].text,/\[ \]|Falsch/u);
+  const a=model.tasks[5];
+  assert.equal(a.table.spec.answerMode,'text');
+  assert.equal(a.table.subject,'Deutsch');
+  assert.deepEqual(a.table.solution.cells.map(c=>c.accepted),[['rufe'],['gehen']]);
+  assert.deepEqual(a.table.spec.rows.map(r=>r.map(c=>c.input)),[[false,true,false],[false,false,true]]);
+  assert.ok(model.tasks.every(c=>nativeStatus(c).ok));
+  let i=0;
+  const {questions}=nativeDraft(model,()=>String(++i),null,()=>true);
+  assert.doesNotMatch(questions.map(q=>q.type==='gapfill'?'':q.text).join(' '),/Komma vor|rufe \||___|Aufgabe 6|A\) Blatt|\[ \]/u);
+  for(const a of questions)assert.deepEqual(compileNativeCard(nativeFromSaved(a),a.id,a.position),a);
+});
+test('short answer keys require explicit topic, matching subject, grade, points, IDs and a unique response per task',()=>{
+  for(const edit of [
+    d=>d.rows.splice(0,1),d=>d.rows.splice(1,1),d=>d.rows.splice(2,1),
+    d=>d.rows[2].text='Jahrgangsstufe 6',d=>d.rows[1].text='Thema: Zusammensetzung',
+    d=>d.rows[3].text='Aufgabe 1',d=>d.rows[3].text='Aufgabe 1 (2 BE)',
+    d=>d.rows[3].text='Aufgabe 1 – Eine andere Frage (1 BE)',
+    d=>d.rows[5].text='Aufgabe 1 (2 BE)',d=>d.rows[4].text='Keine sichere Zuordnung',
+    d=>d.rows.splice(4,0,{...d.rows[4]}),d=>d.rows[3].uncertain=true,d=>d.scanned=true
+  ]){
+    const key=compactKey();edit(key);
+    const model=readNativeSet(compactPaper(),key);
+    assert.ok(model.tasks.every(c=>!c.printedKey&&!c.keys?.length));
+    assert.deepEqual(model.tasks.at(-1).table.solution.cells.map(c=>c.accepted),[[''],['']]);
+  }
+});
+test('without a solution, choices and table rectangle remain editable but no correct response is guessed',()=>{
+  const model=readNativeSet(compactPaper(),null);
+  assert.deepEqual(model.tasks.map(c=>c.type),['single','multi','gapfill','text','truefalse','visual']);
+  for(const i of [0,1,2,4,5])assert.equal(nativeStatus(model.tasks[i]).ok,false);
+  assert.deepEqual(model.tasks[2].gaps,['','']);
+  assert.equal(model.tasks[0].options.filter(q=>q.correct).length,0);
+  assert.equal(model.tasks[4].correctBoolean,undefined);
+  assert.equal(model.tasks[3].fields.length,2);
+});
+test('table suggestions require aligned printed columns with explicit blanks',()=>{
+  const source=compactPaper();
+  const lines=source.rows.slice(-3);
+  lines.forEach(l=>{
+    l.items=l.text.split(' | ').map((text,i)=>({text,x:60+220*i,w:75,h:24}));
+    l.text=l.items.map(c=>c.text).join(' ');
+  });
+  const result=readNativeSet(source,compactKey());
+  assert.equal(result.tasks.at(-1).type,'visual');
+  lines.at(-1).items[1].x+=120;
+  const ambiguous=readNativeSet(source,compactKey()).tasks.at(-1);
+  assert.equal(ambiguous.type,'text');assert.match(ambiguous.caution,/Tabelle/);
+  const other=compactPaper();
+  other.rows.at(-1).text='nur zwei | ___';
+  assert.equal(readNativeSet(other,compactKey()).tasks.at(-1).type,'text');
+});
+test('one-line and multi-line options require consecutive labels or distinct blank markers',()=>{
+  const read=(...body)=>readNativeSet(printed(['1. Kreuze alle passenden Wörter an. 2 P.',...body]),null).tasks[0];
+  assert.deepEqual(read('☐ rot','☐ gelb','☐ blau').options.map(o=>o.text),['rot','gelb','blau']);
+  assert.equal(read('a) rot b) grün','c) blau d) grau').options.length,4);
+  assert.equal(read('a) rot c) grün').type,'text');
+  assert.equal(read('a) rot','b) grün','weitere Anweisung').type,'text');
+  assert.equal(read('Bringe ein Beispiel, z. B. das Wort und.').type,'text');
+  const solved=compactKey();solved.rows[4].text='Lösung: X';
+  assert.ok(readNativeSet(compactPaper(),solved).tasks[0].options.every(o=>!o.correct));
+});
+test('the native table editor follows the same row, column and answer limits as the assessment',()=>{
+  const table=blankNativeTable();table.solution.cells.forEach((s,i)=>s.accepted=[String(i+1)]);
+  const many=structuredClone(table);
+  many.spec.columns=Array.from({length:7},(_,i)=>'K'+i);
+  many.spec.rows.forEach((line,i)=>{for(let n=2;n<7;n++)line.push({id:'i'+i+'c'+n,input:false,text:'Fest'});});
+  const tall=structuredClone(table);
+  for(let i=2;i<13;i++)tall.spec.rows.push([0,1].map(j=>({id:'i'+i+'c'+j,input:false,text:'Fest'})));
+  const answers=structuredClone(table);
+  answers.solution.cells[0].accepted=Array.from({length:9},(_,i)=>String(i));
+  for(const t of [many,tall,answers])assert.equal(nativeStatus({table:t,text:'Ergänze.',type:'visual',points:2}).ok,false);
+});
+
+test('only an exact blank layout can trigger arithmetic without a key, a mismatched key never qualifies',async()=>{
+  const counts=[18,6,4,7,4,4,4,4,3];
+  const sheet={sourceSha256:'f637282cdbf3aa1e85306e536007a32ea5762191769c66bd90f9904b1c66b9c2',
+    pages:[[1,2],[3,4,5],[6,7],[8,9]].map((ids,p)=>({page:p+1,tasks:ids.map(task=>({task})),
+      fields:ids.flatMap(task=>Array.from({length:counts[task-1]},()=>({task}))) }))};
+  assert.deepEqual(blankPriceLayout(sheet),[6,2,2,3,3,3,3,3,4]);
+  assert.equal(blankPriceLayout({...sheet,sourceSha256:'b'.repeat(64)}),null);
+  assert.equal(await nativePriceSet(null,sheet,doc(),doc(true),true),null);
+  assert.equal(await nativePriceSet(null,sheet,doc(),null,false),null);
+  assert.equal(await nativePriceSet('mismatch',sheet,doc(),null,true),null);
+  await assert.rejects(nativePriceSet(null,sheet,doc(),null,true),/nicht eindeutig/u);
+  sheet.pages[0].fields.pop();
+  assert.equal(blankPriceLayout(sheet),null);
 });
