@@ -124,3 +124,22 @@ test('Zweitlösungen erhalten kein Muster, abweichende Wertung erzeugt einen gez
  assert.deepEqual(issue.actions[0].seeds,[0]);
  assert.match(issue.actions[0].reason,/Gegenprobe/);
 });
+domtest('Zehn andere Varianten ohne weitere Buchung und anonymes Fehlermerkmal beim Export',async launch=>{
+ const {el,w}=launch();await wait();
+ el('choices').children[1].click();
+ const links=el('follow').querySelectorAll('button');
+ assert.equal(links.length,10);
+ assert.equal(new Set([...links].map(b=>b.textContent)).size,10);
+ assert.ok([...links].every(b=>b.textContent!=='11'));
+ links[0].click();await wait();assert.equal(el('counter').textContent,'12 / 20');
+ el('choices').children[2].click();el('follow').querySelectorAll('button')[4].click();
+ let download;
+ w.URL.createObjectURL=file=>{download=file;return 'blob:local'};
+ w.HTMLAnchorElement.prototype.click=()=>{};
+ el('save').click();
+ const reader=new w.FileReader();
+ const json=await new Promise(resolve=>{reader.onload=()=>resolve(JSON.parse(reader.result));reader.readAsText(download)});
+ assert.equal(json.decisions.length,2);
+ assert.equal(json.decisions[1].reason,'Punkte unfair');
+ assert.deepEqual(Object.keys(json.decisions[1]).sort(),['id','variant','choice','edited','revision','reason'].sort());
+});

@@ -29,7 +29,7 @@ button:hover:not(:disabled,.primary,[aria-current=true],[aria-pressed=true]){bac
 #edit{margin-left:auto}#result{color:#174c42;padding:14px;margin-top:12px;border-radius:10px;background:var(--tint);font-weight:620}#result[data-tone=warn]{color:#74400b;background:#fff2cf}
 details,#vote{border-top:1px solid #e4eced;margin-top:18px;padding-top:15px}summary{font-size:15px;font-weight:610;color:var(--ink)}
 details p,dialog p{margin:8px 0 12px;color:var(--ink)}h3{font-size:17px;margin-bottom:10px}#choices .btn{font-size:14px;padding-inline:12px}
-#choices [aria-pressed=true]{color:white;background:var(--sea)}#decision{margin-top:9px}footer{padding-block:17px 30px;flex-wrap:wrap}
+#follow p{margin-block:12px 8px;font-weight:560}#follow .btn{font-size:14px;padding:8px 12px;min-width:42px}#vote [aria-pressed=true]{color:white;background:var(--sea)}#decision{margin-top:9px}footer{padding-block:17px 30px;flex-wrap:wrap}
 dialog{max-width:610px;width:94%;color:var(--text);max-height:88dvh}dialog::backdrop{background:#13313e66}.close{float:right;padding:0;width:42px;font-size:24px}dialog h2{font-size:25px;padding-top:5px;margin-right:45px}
 dialog h3{margin-top:20px}dialog label,.mobile{display:grid;gap:6px;margin-block:14px;font-weight:600}dialog input,dialog textarea,select{background:white;border-radius:9px;border:1px solid #92aab1;font-size:16px;font-weight:430;padding:10px;width:100%;min-width:0}
 .check-row{font-size:15px;gap:14px;border-bottom:1px solid var(--line);padding-block:8px}

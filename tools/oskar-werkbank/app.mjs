@@ -16,7 +16,8 @@ const sequence=['plural','uhr','weg','schnitt','bezug','temperatur','reise','geg
 const names=['Pluralprobe','Zeigeruhr','Zwei Wege zum Ziel','Flächen teilen','Grundwert wechseln','Durch den Nullpunkt','Reisewortschatz','Gegenbeispiele','Wertkarten tauschen','Doppelte Schaltung'];
 const choices=['Für Remy vormerken','10 ähnliche','Verbessern','Übertragen','Verwerfen'];
 let models,task,answer,opened=0,trial=0,attempt=0;
-const drafts=new Map(),votes=new Map(),tried=new Set();
+const drafts=new Map(),votes=new Map(),tried=new Set(),causes=new Map();
+const causesList=['Auftrag unklar','Zu leicht zu erraten','Fachlich falsch','Bedienung schwierig','Punkte unfair','Zu ähnlich','Kein Mehrwert'];
 let memory=false;
 if(offline) {
   txt('mode','Lokale Lehrkraftprobe');
@@ -24,6 +25,7 @@ if(offline) {
     const saved=JSON.parse(localStorage.getItem('oskar.privat.01')||'{}');
     for(const [k,v] of saved.votes||[]) if(typeof k==='string' && choices.includes(v))votes.set(k,v);
     for(const [k,v] of saved.drafts||[]) if(typeof k==='string'&&v&&typeof v.prompt==='string'&&(!v.image||/^data:image\/(?:png|jpeg|webp);base64,/.test(v.image))) drafts.set(k,v);
+    for(const [k,v] of saved.causes||[]) if(votes.has(k)&&causesList.includes(v))causes.set(k,v);
     memory=true;
   }catch{}
 }
@@ -31,7 +33,7 @@ function updateHint(){
  txt('hint',offline?(memory?'Lehrkraftprobe · Entwürfe auf diesem Gerät':'Lehrkraftprobe · Änderungen nur in diesem Fenster'):'Privates Labor · Änderungen nur in diesem Fenster');
 }
 function persist(){
- if(memory)try{localStorage.setItem('oskar.privat.01',JSON.stringify({votes:[...votes],drafts:[...drafts]}))}catch{memory=false}
+ if(memory)try{localStorage.setItem('oskar.privat.01',JSON.stringify({votes:[...votes],drafts:[...drafts],causes:[...causes]}))}catch{memory=false}
  updateHint();
 }
 const key=t=>[t.id,t.seed,t.revision].join('.');
@@ -57,11 +59,33 @@ function displayVotes() {
  const target=el('choices');target.replaceChildren();
  for(const label of choices) {
    const b=button(target,label,()=>{
-     const k=key(task);
+     const k=key(task);causes.delete(k);
      if(votes.get(k)===label)votes.delete(k);else votes.set(k,label);
      persist();displayVotes();
    });
    b.setAttribute('aria-pressed',String(choice===label));
+ }
+ const extra=el('follow');extra.replaceChildren();
+ const current=task,k=key(task);
+ if(choice==='10 ähnliche'){
+   add(extra,'p','Zehn weitere Varianten aus dieser Reihe öffnen');
+   const group=add(extra,'div','','btns');
+   for(let i=1;i<=10;i++) {
+     const next=(current.seed+i)%20;
+     button(group,String(next+1),()=>openModel(current.id,next));
+   }
+ }else if(choice==='Verbessern'||choice==='Verwerfen'){
+   add(extra,'p','Was soll Oskar daraus lernen?');
+   const group=add(extra,'div','','btns');
+   for(const reason of causesList){
+     const b=button(group,reason,()=>{
+       if(causes.get(k)===reason)causes.delete(k);else causes.set(k,reason);
+       persist();displayVotes();
+     });
+     b.setAttribute('aria-pressed',String(causes.get(k)===reason));
+   }
+ }else if(choice==='Übertragen'){
+   add(extra,'p','Vorschlag für den nächsten Versuch · '+models.find(m=>m.id===current.id).transfer);
  }
  txt('decision',choice?'Vorgemerkt für Variante '+(task.seed+1)+'. Im Export enthalten. Keine automatische Freigabe oder Buchung.':'Entscheidungen bleiben privat. Sie lösen keine KI-Kosten aus.');
 }
@@ -140,10 +164,10 @@ function edit(){
    if(!area.value.trim()||img&&!alt.value.trim()){notice.textContent='Ergänze den Arbeitsauftrag und ggf. die Bildbeschreibung.';return}
    if(area.value.trim()===t.prompt&&!img)drafts.delete(k);
    else drafts.set(k,{prompt:area.value.trim(),image:img,alt:alt.value.trim()});
-   votes.delete(k);tried.delete(k);persist();dialog.close();showTask();
+   votes.delete(k);causes.delete(k);tried.delete(k);persist();dialog.close();showTask();
  },'btn primary');
  button(row,'Bild entfernen',()=>{img='';file.value='';alt.value='';notice.textContent='Ohne Zusatzbild.'});
- button(row,'Original laden',()=>{drafts.delete(k);votes.delete(k);tried.delete(k);persist();dialog.close();showTask()});
+ button(row,'Original laden',()=>{drafts.delete(k);votes.delete(k);causes.delete(k);tried.delete(k);persist();dialog.close();showTask()});
  file.onchange=()=>{
    const f=file.files[0];if(!f)return;
    if(f.size>500000||!['image/png','image/webp','image/jpeg'].includes(f.type)){notice.textContent='Bitte wähle ein kleineres PNG, JPEG oder WebP.';file.value='';return}
@@ -168,6 +192,8 @@ async function report(){
  add(body,'p','England blieb wegen einer anderen Sortierkarte gesperrt. Im Wald wurde ein Pilz als Pflanze eingeordnet. Die lokale Fassung führt den Fundort unter Pilzforschung. Laut Labor zusammen 0,083788 USD.','small');
  add(body,'h3','Deine Auswahl');
  add(body,'p',votes.size+' Entscheidungen · '+tried.size+' Varianten in diesem Fenster ausprobiert.');
+ const frequent=causesList.map(c=>[c,[...causes.values()].filter(x=>x===c).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+ for(const [label,count] of frequent)add(body,'p',label+' · '+count+' Rückmeldungen im Export','small');
  try{
   const c=await call({op:'check'});
   const n=c.reports.reduce((s,r)=>s+r.passed,0);
@@ -184,7 +210,7 @@ async function report(){
 function save(){
  const json=JSON.stringify({task:'OSKAR-0b9f576c',private:true,decisions:[...votes].map(([k,choice])=>{
    const [id,seed,revision]=k.split('.');
-   return {id,variant:Number(seed)+1,revision,choice,edited:drafts.has(k)};
+   return {id,variant:Number(seed)+1,revision,choice,edited:drafts.has(k),reason:causes.get(k)||null};
  })},null,2);
  const a=document.createElement('a');a.download='Oskar-Entscheidungen.json';
  a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
