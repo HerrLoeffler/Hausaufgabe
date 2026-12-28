@@ -160,7 +160,7 @@ export function nativeIllustration(doc,motif,colour='teal',neutral=false){
   const imageDataUrl=canvas.toDataURL('image/png');canvas.width=canvas.height=0;
   if(!imageDataUrl.startsWith('data:image/png;base64,')||imageDataUrl.length>460000)throw Error('Die Zeichnung kann nicht übernommen werden.');
   return {imageDataUrl,imageByteSize:atob(imageDataUrl.split(',')[1]).length,
-    imageAlt:neutral?'Abbildung zur Aufgabe':label+' · Remy-Zeichnung in '+tone};
+    imageAlt:neutral?'Zeichnung zur Aufgabe · Remy':label+' · Remy-Zeichnung in '+tone};
 }
 
 export function nativeDrawingSource(q){

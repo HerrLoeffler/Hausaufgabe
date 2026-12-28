@@ -183,6 +183,15 @@ test('removing a gap in the middle preserves the answers to both adjacent gaps',
   updateNativeGaps(card,'Vorab ___ Links ___ und Mitte weg und rechts ___');
   assert.deepEqual(card.gaps,['','A','C']);
 });
+test('a neutral generated drawing is still recognised as editable after rendering and serialisation',()=>{
+  const canvasDoc={createElement:()=>({
+    getContext:()=>new Proxy({},{get:(target,key)=>target[key]??(()=>{})}),
+    toDataURL:()=>'data:image/png;base64,QQ=='
+  })};
+  const image=nativeIllustration(canvasDoc,'ruler','teal',true);
+  assert.equal(image.imageAlt,'Zeichnung zur Aufgabe · Remy');
+  assert.equal(nativeEditorReady(JSON.parse(JSON.stringify({id:'s',type:'text',text:'Was siehst du?',points:1,position:1,...image}))),true);
+});
 test('neutral alternative for an identification task cannot preserve a legacy PDF illustration',()=>{
   assert.equal(nativeEditorReady({id:'s',type:'text',text:'Was siehst du?',points:1,position:1,imageDataUrl:'data:image/png;base64,QQ==',imageAlt:'Abbildung zur Aufgabe'}),false);
   assert.equal(nativeEditorReady({id:'s',type:'text',text:'Was siehst du?',points:1,position:1,imageDataUrl:'data:image/png;base64,QQ==',imageAlt:'Zeichnung zur Aufgabe · Remy'}),true);
