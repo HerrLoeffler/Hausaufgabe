@@ -1,0 +1,53 @@
+.gctReview,.gcClassEntry{color:#172e4a;overflow-wrap:anywhere;line-height:1.45;text-align:left;--task-line:#d8e2ee}
+.gctReview{margin:0 0 18px;padding:clamp(14px,2vw,24px);container-type:inline-size}
+.gctReview *,.gcClassEntry *{box-sizing:border-box;min-width:0}
+.gctReview [hidden]{display:none!important}
+.gctReview :is(h2,h3,p),.gcClassEntry :is(p,h2){margin:0;line-height:1.45;text-wrap:pretty}
+.gctReview h2,.gcClassEntry h2{font-size:21px;letter-spacing:-.4px}
+.gctReview h3{font-size:17px}
+.gctReview :is(p,small),.gcClassEntry p{font-size:14px;color:#425876}
+.gctReview :is(.button,input,textarea,select),.gcClassEntry :is(.button,input){font:inherit;font-size:15px;min-height:44px;border-radius:11px}
+.gctReview .button,.gcClassEntry .button{font-weight:650;line-height:1.3;white-space:normal;height:auto;padding:10px 14px;cursor:pointer;margin:0}
+.gctReview .button.secondary,.gcClassEntry .button{color:#23496e;border:1px solid #c9d8e8;background:white}
+.gctReview .button.secondary:hover,.gcClassEntry .button:hover{background:#edf5ff}
+.gctReview :is(input:not([type=checkbox]),textarea,select),.gcClassEntry input{padding:9px 11px;background:white;color:#142942;border:1px solid #acbfd5;width:100%;margin:0;font-size:16px;line-height:1.4}
+.gctReview :is(button,input,summary,select,textarea):focus-visible,.gcClassEntry :focus-visible{outline:3px solid #2877cc;outline-offset:3px}
+.gctReview :disabled{opacity:.55;cursor:default}
+.gctTop,.gctStudent,.gctPick,.gctActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.gctTitle{flex:1 1 270px}
+.gctTop>img{object-fit:contain}
+.gctPanel{margin-top:16px;display:grid;gap:16px}
+.gctPanel[aria-busy=true]{opacity:.64}
+.gctNav{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:9px;max-width:570px}
+.gctReview .gctNav .button{font-size:20px;padding:5px}
+.gctBrief,.gctEntries{display:grid;gap:14px;align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gctBrief{padding:16px;background:#f2f7fc;border-radius:15px;border:1px solid #d5e4f2;gap:22px}
+.gctInfo,.gctForm,.gctLine,.gctReview label,.gctAdvice{display:grid;gap:9px}
+.gctReview label{font-size:14px;font-weight:650;margin:0}
+.gctReview textarea{resize:vertical;min-height:84px;font-weight:400}
+.gctInfo strong{margin-top:7px;font-size:14px}
+.gctReview .gctQuestion,.gctReview .gctSolution,.gctResponse p{white-space:pre-wrap;color:#233c5a}
+.gctReview summary{cursor:pointer;color:#285990;font-weight:650;font-size:14px;padding:7px 0}
+.gctMedia img{max-width:100%;border-radius:8px}
+.gctReview .gctPick{gap:4px 12px;font-size:14px;font-weight:600}
+.gctReview .gctPick .button{font-size:14px;min-height:36px;background:transparent;color:#1c558b;border:0;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.gctLine{border:1px solid var(--task-line);padding:15px;border-radius:14px;gap:14px;align-self:stretch;grid-template-rows:auto 1fr auto}
+.gctStudent{justify-content:space-between}
+.gctStudent label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:16px;min-height:38px}
+.gctStudent input[type=checkbox]{width:21px;height:21px;min-height:0;margin:0;accent-color:#196fbf}
+.gctState{padding:5px 10px;border-radius:9px;color:#344e70;font-size:13px;font-weight:650;background:#edf3fa}
+.gctResponse{font-size:15px}
+.gctGapValues{margin:0;padding:0 0 0 22px}
+.gctGapValues .is-known{color:#125d4a}
+.gctAdvice{margin-top:12px;padding:12px;border-radius:12px;background:#edf9f5;color:#145344;font-size:15px;gap:4px}
+.gctReview .gctActions{align-items:flex-end;gap:8px;border-top:1px solid var(--task-line);padding-top:12px}
+.gctReview .gctActions label{width:102px;gap:4px}
+.gctReview .gctActions .button{font-size:14px;padding:9px}
+.gctReview .gctNotice:not(:empty){margin-top:14px;padding:10px 14px;border-radius:10px;background:#eef5ff;color:#21456b}
+.gctReview .gctNotice.is-error,.gctReview .gctWarning{color:#953329;background:#fff2eb}
+.gcClassEntry{width:min(440px,calc(100vw - 24px));padding:24px;border:1px solid #dae4ed;border-radius:18px;box-shadow:0 16px 70px #12274b36}
+.gcClassEntry::backdrop{background:#10254588}
+.gcClassEntry p,.gcClassEntry input{margin:12px 0}
+.gcEntryQr{display:grid;place-items:center;padding:16px;background:#fff}
+.gcEntryQr :is(canvas,img){max-width:100%;height:auto}
+@container(max-width:780px){.gctBrief,.gctEntries{grid-template-columns:minmax(0,1fr)}.gctTop>.button{width:100%}.gctReview .gctBrief{gap:14px;padding:13px}.gctReview .gctTitle{flex-basis:190px}.gctReview .gctNav{gap:5px;grid-template-columns:44px minmax(0,1fr) 44px}.gctNav select{font-size:14px}}

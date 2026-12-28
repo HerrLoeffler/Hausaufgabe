@@ -3,6 +3,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {resolve,join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {buildSecure} from './secure-build.mjs';
+import {addTaskAssessment} from './build-assessment.mjs';
 const [appDir,uploadDir,out,secureDir=appDir]=process.argv.slice(2);
 if(!out || [appDir,uploadDir,secureDir].some(dir=>resolve(dir)===resolve(out))) throw Error('node build.mjs <appDir> <uploadDir> <freshOutputDir> [secureDir]');
 function pinned(dir,file,digest) {
@@ -441,6 +442,7 @@ app=once(app,'    await deleteDoc(doc(db, "quizzes", code));\n    if (admin) awa
     if (admin) await writeAdminAudit("quiz_deleted_permanently",`);
 app=once(app,'  return keepLoadedCriteria?legacyCriteriaSaveGuard.preserve(authored,q):authored;',`  if(keepLoadedCriteria)preserveReviewedPaperCriteria(authored,q);
   return keepLoadedCriteria?legacyCriteriaSaveGuard.preserve(authored,q):authored;`);
+app=addTaskAssessment(app,once);
 mkdirSync(out);
 buildSecure(secureDir,out);
 writeFileSync(join(out,'app.js'),app);
@@ -448,6 +450,8 @@ writeFileSync(join(out,'old-test-digitization.mjs'),entry);
 
 const localText=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 const parts=[
+  localText('wilma-tasks.mjs'),
+  localText('wilma-tasks-ui.mjs').replace(/^import .*$/gm,''),
   localText('answer-fields.mjs'),
   localText('owned-template.mjs'),
   localText('original-crops.mjs'),
@@ -464,4 +468,4 @@ const parts=[
   localText('sheet-room.mjs').replace(/^import .*$/m,'').replace(/^export /gm,'')
 ];
 writeFileSync(join(out,'paper-check.mjs'),parts.join('\n'));
-writeFileSync(join(out,'paper-check.css'),localText('paper-check.css')+'\n'+localText('review-ui.css')+'\n'+localText('remy-editor.css'));
+writeFileSync(join(out,'paper-check.css'),localText('paper-check.css')+'\n'+localText('review-ui.css')+'\n'+localText('remy-editor.css')+'\n'+localText('wilma-tasks.css'));
