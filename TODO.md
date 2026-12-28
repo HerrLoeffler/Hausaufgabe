@@ -32,3 +32,5 @@ Zentrale Prioritäten und Releasezustände stehen auf aktuellem main.
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · 20:01 UTC · [PR 479 und Abnahme](workstreams/old-paper-native-20261215.md). 20-Feld-Test abgeschlossen. Nur aktuellen 54-Feld-Stand durch Betreiber auf Staging ausliefern, anschließend Gerätewechsel und Wilma über alle offenen Antworten belegen. Bestehende Runde nicht wiederholen.
 
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · [Originaltreue beim Übernehmen alter Proben](workstreams/old-paper-review-20261228.md). PDF, Fotoseite, Originalkorrektur und ausfüllbare PDF auf feature/gc-old-paper-review-20261228. 146 Modultests, Vorschau und simulierte Abgabe lokal geprüft. Staging-Abnahme offen. Kein Deployment.
+
+- [ ] GC-EXTENDED-QUESTION-TYPES-01 · [Staging-Abnahme der Preisrechnung](workstreams/old-paper-review-20261228.md). Original und native Bearbeitung im selben privaten Entwurf, Abgleich der sechs Dateien, echter angemeldeter Durchlauf. Keine Production.
