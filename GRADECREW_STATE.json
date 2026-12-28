@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "observed_at": "2026-12-28T19:06:47.200Z",
+  "observed_at": "2026-12-28T19:28:33.187Z",
   "repository": "HerrLoeffler/Hausaufgabe",
   "registry_branch": "main",
   "description": "Zentrale, datierte Release- und Workstream-Sicht. Vor Änderungen Remote-Branches, CI und Deployments erneut prüfen.",
@@ -1139,11 +1139,11 @@
       "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
       "scope": "Isolated test project only",
       "branch": "feature/local-staging-remy-probe-20261228",
-      "source_commit": "5a5baa29374a39253b6e9fdd63d24f01ab11e3e3",
+      "source_commit": "2924ad256cfecd9786515321cf8e520da1c32734",
       "stage": "staging_deployed",
       "project": "gradecrew-staging-2026",
-      "hosting_version": "7393697a6359d78f",
-      "verified_at": "2026-12-28T19:06:37.686Z",
+      "hosting_version": "bff59c9b057af633",
+      "verified_at": "2026-12-28T19:28:16.643Z",
       "handoff": "workstreams/remy-preisrechnung-20261228.md"
     }
   },
@@ -6123,23 +6123,23 @@
       "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
       "branch": "feature/local-staging-remy-probe-20261228",
       "stage": "staging_deployed",
-      "verification_scope": "Sechs Staging-Runden mit zwei fiktiven Konten abgeschlossen. 90/90 Werte nach Wiederaufruf geprüft, davon 54 mit Wilma und 36 über Regeln.",
+      "verification_scope": "90/90 Punktewerte und 35/35 Bilder in der Nachkontrolle, 209 lokale Tests und 42 Aufgaben in sechs Importen.",
       "staging": {
         "date": "2026-12-28",
         "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
-        "commit": "5a5baa29374a39253b6e9fdd63d24f01ab11e3e3",
-        "tree": "797485bc5636abd7d63db8f0496da08659338341",
+        "commit": "2924ad256cfecd9786515321cf8e520da1c32734",
+        "tree": "2a98b9c6170a41832e43a2dde8a4ff23416afb98",
         "project": "gradecrew-staging-2026",
         "type": "hosting:selective",
-        "ci_run": 52363957080,
+        "ci_run": 52367958891,
         "ci_status": "success",
-        "release": "1798484781725000",
-        "verified_at": "2026-12-28T19:06:37.686Z",
-        "hosting_version": "7393697a6359d78f",
-        "previous_version": "64ef306d7fc4ea8e",
+        "release": "1798486082841000",
+        "verified_at": "2026-12-28T19:28:16.643Z",
+        "hosting_version": "bff59c9b057af633",
+        "previous_version": "7393697a6359d78f",
         "paths": [
-          "/paper-check.mjs",
-          "/classroom/online-workspace.mjs"
+          "/paper-check.css",
+          "/paper-check.mjs"
         ],
         "verified_files": 929,
         "unchanged_files": 927,
@@ -6153,9 +6153,9 @@
       "owner": "GradeCrew · Remy-Proben",
       "user_test": "pending",
       "handoff": "workstreams/remy-preisrechnung-20261228.md",
-      "source_commit": "5a5baa29374a39253b6e9fdd63d24f01ab11e3e3",
+      "source_commit": "2924ad256cfecd9786515321cf8e520da1c32734",
       "runtime_merged_into_main": false,
-      "next_action": "Korrekturbilder und Zuordnung im angemeldeten Konto kontrollieren. Keine Live-Freigabe."
+      "next_action": "Die zusätzliche Deutschprobe als Klassenkopie mit zwei Testkonten prüfen. Keine Production."
     }
   ],
   "deployments": [
@@ -6526,6 +6526,32 @@
       "paths": [
         "/paper-check.mjs",
         "/classroom/online-workspace.mjs"
+      ],
+      "verified_files": 929,
+      "unchanged_files": 927,
+      "public_urls_verified": 16,
+      "hosting_config_unchanged": true,
+      "functions_changed": false,
+      "rules_deployed": false,
+      "production_changed": false,
+      "user_test": "pending"
+    },
+    {
+      "date": "2026-12-28",
+      "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
+      "commit": "2924ad256cfecd9786515321cf8e520da1c32734",
+      "tree": "2a98b9c6170a41832e43a2dde8a4ff23416afb98",
+      "project": "gradecrew-staging-2026",
+      "type": "hosting:selective",
+      "ci_run": 52367958891,
+      "ci_status": "success",
+      "release": "1798486082841000",
+      "verified_at": "2026-12-28T19:28:16.643Z",
+      "hosting_version": "bff59c9b057af633",
+      "previous_version": "7393697a6359d78f",
+      "paths": [
+        "/paper-check.css",
+        "/paper-check.mjs"
       ],
       "verified_files": 929,
       "unchanged_files": 927,
@@ -7268,11 +7294,11 @@
     },
     "remy_original_20261228": {
       "stage": "staging_deployed",
-      "source_commit": "5a5baa29374a39253b6e9fdd63d24f01ab11e3e3",
+      "source_commit": "2924ad256cfecd9786515321cf8e520da1c32734",
       "report": "workstreams/remy-preisrechnung-20261228.md",
-      "hosting_version": "7393697a6359d78f",
-      "scope": "Sechs Staging-Runden mit zwei fiktiven Konten abgeschlossen. 90/90 Werte nach Wiederaufruf geprüft, davon 54 mit Wilma und 36 über Regeln.",
-      "verified_at": "2026-12-28T19:06:37.686Z",
+      "hosting_version": "bff59c9b057af633",
+      "scope": "90/90 Punktewerte und 35/35 Bilder in der Nachkontrolle, 209 lokale Tests und 42 Aufgaben in sechs Importen.",
+      "verified_at": "2026-12-28T19:28:16.643Z",
       "production_changed": false
     }
   },
