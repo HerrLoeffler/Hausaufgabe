@@ -30,3 +30,5 @@ Zentrale Prioritäten und Releasezustände stehen auf aktuellem main.
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · 19:53 UTC · [Testlauf und Import](workstreams/old-paper-native-20261215.md). Sechs Hostingdateien mit aktuellem Staging abgleichen. Reale Testabgabe bereits erfolgt, keine Doppelstarts. Wilma, privates Raster und Speicherwiederherstellung abschließen.
 
 - [ ] GC-EXTENDED-QUESTION-TYPES-01 · 20:01 UTC · [PR 479 und Abnahme](workstreams/old-paper-native-20261215.md). 20-Feld-Test abgeschlossen. Nur aktuellen 54-Feld-Stand durch Betreiber auf Staging ausliefern, anschließend Gerätewechsel und Wilma über alle offenen Antworten belegen. Bestehende Runde nicht wiederholen.
+
+- [ ] GC-EXTENDED-QUESTION-TYPES-01 · [Originaltreue beim Übernehmen alter Proben](workstreams/old-paper-review-20261228.md). c00690e3 sichert die Felderkennung. Lokale Korrektur und Prüfung der Schüleransicht folgen auf feature/gc-old-paper-review-20261228. Kein Deployment.
