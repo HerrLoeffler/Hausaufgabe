@@ -4,6 +4,8 @@ GC-PLUGINS-01 · Die ausführbare Anleitung läuft ausschließlich offline gegen
 
 ## Ausführen
 
+Auf dem Mac die integrierten Browserwerkzeuge bevorzugen. Die folgenden separaten Aufzeichnungen nur in einer freigegebenen Sitzung mit Grafikzugriff und passender Browserversion ausführen. Die macOS-Sandbox ist für diese Starts gesperrt.
+
 Vorausgesetzt sind Node 24, playwright-core 1.62.1 mit passendem Browser und für das Rendern @napi-rs/canvas 0.1.100, FFmpeg mit libx264 und AAC sowie Avenir Next oder eine gleichwertige lokal installierte Schrift über GC_FONT. Die beiden Pakete außerhalb des ausgelieferten Webordners über NODE_PATH bereitstellen. Alle Ausgabeordner privat und außerhalb von Hosting und Git anlegen.
 
 ```sh

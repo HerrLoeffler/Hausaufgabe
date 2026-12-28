@@ -14,6 +14,7 @@ function localFile(dir,name) {
   if(fs.existsSync(file)&&fs.realpathSync(file).startsWith(root+path.sep)&&fs.statSync(file).isFile()) return file;
 }
 async function sandbox({playwright,assets,build,engine='chromium',screen={width:1366,height:768},scale=1,touch=false,debug=false,extra={},recordVideo,stageFixture=false}){
+  if(process.env.CODEX_SANDBOX==='seatbelt')throw Error('Für den Browser ist eine freigegebene Sitzung mit Grafikzugriff nötig.');
   // The old-paper entry point is only present under the staging hostname.
   // Fulfil every request locally. WebKit in offline emulation rejects even intercepted document navigations.
   const ORIGIN=stageFixture?'https://gradecrew-staging-2026.web.app':LOOPBACK;

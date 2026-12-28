@@ -72,6 +72,11 @@ async function studentOriginal(t,core,width=390){
     const v=kind==='note'?'lokal-bleiben':kind==='table'?String(i+1):'Eintrag '+(i+1);
     await field.fill(v);
   }
+  const clipped=await fields.evaluateAll(nodes=>nodes.filter(el=>{
+    const css=getComputedStyle(el);
+    return Math.max(parseFloat(css.fontSize),parseFloat(css.lineHeight))>el.clientHeight+.6;
+  }).length);
+  assert.equal(clipped,0,'Each input must display at least one full line.');
   const get=()=>p.evaluate(()=>JSON.parse(sessionStorage.getItem('gradecrew_secure_answers:v1:LOCAL:local-only')||'null'));
   const answered=await get();
   assert.equal(Object.keys(answered).length,9);assert(!JSON.stringify(answered).includes('lokal-bleiben'));
@@ -99,7 +104,7 @@ async function studentOriginal(t,core,width=390){
   assert.equal(after.filter(Boolean).length,53);
   assert(!JSON.stringify(safe).includes('lokal-bleiben'));assert.equal(attempt,1);
   assert.deepEqual(t.errors,[]);assert.deepEqual(t.blocked,[]);assert.equal(t.missing.size,0);
-  return {width,geometry,typed:before.length,restored:after.filter(Boolean).length,notSubmitted:1,
+  return {width,geometry,clipped,typed:before.length,restored:after.filter(Boolean).length,notSubmitted:1,
     submitted:Object.keys(submitted).length,privateSolutionsAbsent:true,simulation:true,needsReview:grade.needsReview};
  }finally{await p.close();}
 }
