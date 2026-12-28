@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "observed_at": "2026-12-02T20:24:30.762476+00:00",
+  "observed_at": "2026-12-28T15:03:44.262Z",
   "repository": "HerrLoeffler/Hausaufgabe",
   "registry_branch": "main",
   "description": "Zentrale, datierte Release- und Workstream-Sicht. Vor Änderungen Remote-Branches, CI und Deployments erneut prüfen.",
@@ -1134,6 +1134,17 @@
       "approval": "direct_human_yes_for_exact_ec7",
       "receipt": "workstreams/tutorial-overlay-release-status-20261029.json",
       "next_action": "Martin reloads and checks the published tutorial on physical iPhone/iPad. Next promoter must CAS against ec7 or newer and preserve both tutorial modules. Global X during free student answering remains separate."
+    },
+    "remy_original_20261228": {
+      "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
+      "scope": "Isolated test project only",
+      "branch": "feature/local-staging-remy-probe-20261228",
+      "source_commit": "aa556238143a6479347df7e04c94a83352210d33",
+      "stage": "staging_deployed",
+      "project": "gradecrew-staging-2026",
+      "hosting_version": "8b9f5358fa8501de",
+      "verified_at": "2026-12-28T14:53:34.645Z",
+      "handoff": "workstreams/remy-preisrechnung-20261228.md"
     }
   },
   "production": {
@@ -6106,6 +6117,49 @@
       },
       "testflight_availability": "unconfirmed; question pending with Martin",
       "physical_logo_acceptance": "open"
+    },
+    {
+      "id": "remy-old-paper-original-20261228",
+      "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
+      "branch": "feature/local-staging-remy-probe-20261228",
+      "stage": "staging_deployed",
+      "verification_scope": "Echte Staging-Anmeldung und gespeicherter privater Entwurf. Alle 9 Abbildungen und 54 Eingabepositionen in der Schüleransicht geprüft. 29 Punkte. Keine Klassenfreigabe.",
+      "staging": {
+        "date": "2026-12-28",
+        "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
+        "commit": "aa556238143a6479347df7e04c94a83352210d33",
+        "tree": "9107b03a8eff353bdda1e92b14cc1ef9c71196bc",
+        "project": "gradecrew-staging-2026",
+        "type": "hosting:selective",
+        "ci_run": 52319154190,
+        "ci_status": "success",
+        "release": "1798469599736000",
+        "verified_at": "2026-12-28T14:53:34.645Z",
+        "hosting_version": "8b9f5358fa8501de",
+        "previous_version": "189fac6824d4fa3d",
+        "paths": [
+          "/app.js",
+          "/old-test-digitization.mjs",
+          "/secure-student.js",
+          "/secure-deadline-guard.js",
+          "/paper-check.mjs",
+          "/paper-check.css"
+        ],
+        "verified_files": 929,
+        "unchanged_files": 923,
+        "public_urls_verified": 12,
+        "hosting_config_unchanged": true,
+        "functions_changed": false,
+        "rules_deployed": false,
+        "production_changed": false,
+        "user_test": "pending"
+      },
+      "owner": "GradeCrew · Remy-Proben",
+      "user_test": "pending",
+      "handoff": "workstreams/remy-preisrechnung-20261228.md",
+      "source_commit": "aa556238143a6479347df7e04c94a83352210d33",
+      "runtime_merged_into_main": false,
+      "next_action": "Beschriftungen und Bildauswahl verbessern und zweite Variante nach erneuter Anmeldung im Testkonto prüfen."
     }
   ],
   "deployments": [
@@ -6348,6 +6402,36 @@
       "user_test": "pending",
       "production": false,
       "rules_deployed": false
+    },
+    {
+      "date": "2026-12-28",
+      "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
+      "commit": "aa556238143a6479347df7e04c94a83352210d33",
+      "tree": "9107b03a8eff353bdda1e92b14cc1ef9c71196bc",
+      "project": "gradecrew-staging-2026",
+      "type": "hosting:selective",
+      "ci_run": 52319154190,
+      "ci_status": "success",
+      "release": "1798469599736000",
+      "verified_at": "2026-12-28T14:53:34.645Z",
+      "hosting_version": "8b9f5358fa8501de",
+      "previous_version": "189fac6824d4fa3d",
+      "paths": [
+        "/app.js",
+        "/old-test-digitization.mjs",
+        "/secure-student.js",
+        "/secure-deadline-guard.js",
+        "/paper-check.mjs",
+        "/paper-check.css"
+      ],
+      "verified_files": 929,
+      "unchanged_files": 923,
+      "public_urls_verified": 12,
+      "hosting_config_unchanged": true,
+      "functions_changed": false,
+      "rules_deployed": false,
+      "production_changed": false,
+      "user_test": "pending"
     }
   ],
   "blockers": [
@@ -7078,6 +7162,15 @@
       "report": "docs/evidence/wilma-ordering-release-20261202/STAGE.md",
       "verified_at": "2026-12-02T20:24:30.762476+00:00",
       "next_action": "Exact source promoted selectively to Live after actual fictional Stage/model/UI acceptance; no additional paid repeats."
+    },
+    "remy_original_20261228": {
+      "stage": "staging_deployed",
+      "source_commit": "aa556238143a6479347df7e04c94a83352210d33",
+      "report": "workstreams/remy-preisrechnung-20261228.md",
+      "hosting_version": "8b9f5358fa8501de",
+      "scope": "Echte Staging-Anmeldung und gespeicherter privater Entwurf. Alle 9 Abbildungen und 54 Eingabepositionen in der Schüleransicht geprüft. 29 Punkte. Keine Klassenfreigabe.",
+      "verified_at": "2026-12-28T14:53:34.645Z",
+      "production_changed": false
     }
   },
   "school_release_20261018": {
