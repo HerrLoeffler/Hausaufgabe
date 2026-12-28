@@ -170,7 +170,9 @@ export async function repairSheet(file,sheet,signal,read=readPaperElements){
       if(image.naturalWidth!==p.width||image.naturalHeight!==p.height)throw Error('Das Seitenbild passt nicht zum Original.');
       canvas.width=p.width;canvas.height=p.height;
       const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:true});ctx.drawImage(image,0,0);
-      const page=repairPage(p,ctx.getImageData(0,0,p.width,p.height),elements?.pages.find(e=>e.page===p.page),previous);
+      const source=elements?.pages.find(e=>e.page===p.page);
+      const page=repairPage(p,ctx.getImageData(0,0,p.width,p.height),source,previous);
+      if(source?.printSize)page.printSize=[...source.printSize];
       pages.push(page);previous+=page.tasks.length;
     }finally{canvas.width=canvas.height=0;image.removeAttribute('src');}
   }

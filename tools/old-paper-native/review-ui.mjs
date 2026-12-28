@@ -1,5 +1,6 @@
 import {createReview,layoutPoint,validPaperPoints} from './review-model.mjs';
 import {paperFieldLimit} from './answer-fields.mjs';
+import {downloadPaperForm} from './review-export.mjs';
 
 // One controller for the regular teacher dialog and the private offline copy.
 // Coordinates never depend on the display zoom or the viewport.
@@ -69,6 +70,9 @@ export function mountReview(host,{sheet,scores=[],title='Original prüfen',commi
   const submit=button('Im Editor öffnen',submitToEditor,'primary');
   if(commit)footer.append(consent,submit);
   if(saveCopy)footer.append(button('Arbeitskopie sichern',()=>saveCopy(model.read(),model.scores()),'primary'));
+  const exportPDF=button('Ausfüllbare PDF speichern',savePDF);
+  if(saveCopy)footer.append(exportPDF);
+  else if(commit)more.append(exportPDF);
   if(saveStudent)footer.append(button('Schülerblatt speichern',()=>saveStudent(model.read(),model.scores())));
   const clear=button('Eingaben leeren',()=>{answers.clear();paint();message('Alle Testeingaben wurden geleert.');});
   panel.append(summary,tools,instruction,clear,scoreboard,keys);
@@ -89,6 +93,20 @@ export function mountReview(host,{sheet,scores=[],title='Original prüfen',commi
   };
   function message(text,error=false){
     status.textContent=text;status.dataset.error=String(error);status.hidden=!text;
+  }
+  async function savePDF(){
+    if(busy)return;
+    const active=()=>root.isConnected&&(!commit||host.open);
+    busy=true;root.inert=true;exportPDF.textContent='PDF wird erstellt …';
+    try{
+      await downloadPaperForm(doc,model.read(),active);
+      if(active())message('Leere PDF vorbereitet. Prüfe die Datei vor der Weitergabe.');
+    }catch(e){
+      if(active())message(e.message?.startsWith('Bitte ')?e.message:'Die PDF konnte nicht erstellt werden. Prüfe die Felder und die Dateigröße.',true);
+    }finally{
+      busy=false;root.inert=false;exportPDF.textContent='Ausfüllbare PDF speichern';
+      if(active())exportPDF.focus({preventScroll:true});
+    }
   }
   function size(){
     const available=Math.max(200,viewport.clientWidth-2*parseFloat(doc.defaultView.getComputedStyle(viewport).paddingLeft||'0'));

@@ -73,7 +73,8 @@ export function createReview(sheet,initial=[]){
     read(){
       const copy=structuredClone(state.pages);
       return {version:1,sourceSha256:sheet.sourceSha256,pages:copy.map((p,i)=>({
-        page:source[i].page,width:source[i].width,height:source[i].height,image:source[i].image,...p
+        page:source[i].page,width:source[i].width,height:source[i].height,image:source[i].image,
+        ...(source[i].printSize?{printSize:[...source[i].printSize]}:{}),...p
       }))};
     },
     scores:()=>[...state.scores],

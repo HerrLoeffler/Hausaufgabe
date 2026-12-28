@@ -164,7 +164,9 @@ export async function readPaperElements(file,sheet,signal,loadVendor=paperElemen
         const annotations=page.getAnnotations?await wait(page.getAnnotations({intent:'display'})).catch(()=>[]):[];
         check();
         const widgets=emptyTextWidgets(annotations,vp.transform,target);
-        pages.push(widgets.length?{page:i+1,items,widgets}:{page:i+1,items});
+        const entry=widgets.length?{page:i+1,items,widgets}:{page:i+1,items};
+        Object.defineProperty(entry,'printSize',{value:[base.width,base.height]});
+        pages.push(entry);
       } finally {page.cleanup();}
     }
   } catch(error) {
