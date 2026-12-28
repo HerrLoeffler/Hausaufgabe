@@ -336,7 +336,7 @@ function button(doc,label,run) {
   b.addEventListener('click',run);
   return b;
 }
-function styles(doc) {
+export function paperStyles(doc) {
   if (doc.querySelector('link[data-paper-check]')) return;
   const css = doc.createElement('link');
   css.rel='stylesheet';
@@ -348,7 +348,7 @@ const plural=(count,one,many)=>count+' '+(count===1?one:many);
 
 export function createCheck({dialog,active,openDraft,owned,refresh,done}) {
   const doc = dialog.ownerDocument;
-  styles(doc);
+  paperStyles(doc);
   const files=dialog.querySelector('.oldTestFiles');
   const lead=el(doc,'p','Prüfe zuerst die Dateien in diesem Browser. Anschließend kannst du Remy beauftragen.','paperLead');
   files.before(lead);
@@ -684,7 +684,7 @@ function modelHelp(node,report) {
 
 export function paintCoverage(node, report, {jump,add,split,layout}) {
   const doc=node.ownerDocument;
-  styles(doc);
+  paperStyles(doc);
   const {issues,hints,points,filled,groups,answers}=report;
   const title=issues.length?'Vor der Freigabe prüfen':'Antworten und Punkte';
   node.className='paperScan paperCoverage';

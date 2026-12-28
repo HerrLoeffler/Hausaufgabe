@@ -1,0 +1,53 @@
+/* Locally scoped to the paper import and native authoring choice. */
+.gcp-convert{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 14px;padding:10px 12px;border:1px solid #d5e3f7;border-radius:12px;background:#f4f8ff;color:#27476b;font-size:14px;font-weight:600;line-height:1.45}
+.gcp-convert .button{min-height:44px;white-space:normal;line-height:1.3}
+dialog.gcp-format{position:fixed;inset:0;margin:auto;padding:0;width:min(1080px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);border:1px solid #c8d6ed;border-radius:20px;box-shadow:0 12px 50px #12274b38;color:#142942;background:white;overflow:hidden;font:400 16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.gcp-format[open]{display:flex;flex-direction:column}
+.gcp-format::backdrop{background:#152a4766}
+.gcp-format *{min-width:0;box-sizing:border-box;letter-spacing:normal}
+.gcp-format [hidden]{display:none!important}
+.gcp-head,.gcp-foot,.gcp-tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px}
+.gcp-head,.gcp-foot{flex-shrink:0;padding:16px 22px}
+.gcp-head{justify-content:space-between;border-bottom:1px solid #d8e2f0}
+.gcp-head strong{font-size:21px;letter-spacing:-.03em}
+.gcp-head span{font-size:14px;font-weight:600;color:#405979}
+.gcp-foot{justify-content:flex-end;border-top:1px solid #d8e2f0}
+.gcp-format .gcp-alert{flex:1 1 270px;color:#a52e32;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.gcp-format .gcp-alert:empty{display:none}
+.gcp-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;flex:1 1 auto;overflow:auto;overscroll-behavior:contain}
+.gcp-source,.gcp-edit,.gcp-details,.gcp-options,.gcp-number{display:grid;align-content:start;gap:12px}
+.gcp-source,.gcp-edit{padding:22px}
+.gcp-source{background:#f4f8ff;border-right:1px solid #d8e2f0}
+.gcp-source img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #cedcf0;background:white;max-height:39dvh;object-fit:contain}
+.gcp-source img:not(.gcp-picture img){width:auto;max-width:100%;max-height:128px}
+.gcp-format label{display:grid;gap:6px;color:#192f4c;font-size:14px;font-weight:650}
+.gcp-format p{font-size:14px;line-height:1.48;margin:0;color:#415c7a}
+.gcp-format :is(select,textarea,input[type=text]){width:100%;font-size:16px;font-weight:400;font-family:inherit;line-height:1.4;margin:0;background:white;border:1px solid #bccde6;border-radius:10px;padding:10px 12px;min-height:44px;color:#192f4c}
+.gcp-format select{-webkit-appearance:none;appearance:none;height:44px;cursor:pointer;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#405979 50%),linear-gradient(135deg,#405979 50%,transparent 50%);background-size:6px 6px;background-position:calc(100% - 19px) 50%,calc(100% - 13px) 50%;background-repeat:no-repeat}
+.gcp-format textarea{resize:vertical;min-height:100px;height:138px;max-height:45dvh}
+.gcp-format :is(button,input,textarea,select):focus-visible,.gcp-convert button:focus-visible{outline:3px solid #2857cb;outline-offset:2px}
+.gcp-format button{cursor:pointer;min-height:44px;font-size:14px;line-height:1.3;font-weight:600;white-space:normal;height:auto;width:auto}
+.gcp-format button:disabled{opacity:.5;cursor:default}
+.gcp-format .gcp-option{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px}
+.gcp-format .gcp-option label{display:grid;place-items:center;min-height:44px;background:#f2f6fd;border-radius:10px;cursor:pointer}
+.gcp-format .gcp-option label:has(:checked){background:#dcebe1}
+.gcp-option input:is([type=checkbox],[type=radio]){width:20px;height:20px;min-height:0;accent-color:#216d42;cursor:pointer;margin:0}
+.gcp-format .gcp-option button{font-size:22px;padding:4px}
+.gcp-tools{gap:8px}
+.gcp-preview{padding:14px;background:#f4f8ff;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px}
+.gcp-number{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) minmax(0,1fr)}
+dialog.gcp-confirm{width:min(510px,calc(100vw - 32px))}
+.gcp-confirm .gcp-body{display:block;padding:18px 22px}
+@media(max-width:780px){
+  /* The shared fixed feedback button moves into the top dialog and covers its actions. */
+  dialog:is(.gcp-format,.gcr-dialog,.oldTestDigitize)[open] > [data-gradecrew-feedback]{display:none!important}
+  dialog.gcp-format{width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:14px}
+  .gcp-body{display:block}
+  .gcp-source,.gcp-edit,.gcp-head,.gcp-foot{padding:14px;gap:9px}
+  .gcp-source{border-right:none;border-bottom:1px solid #d8e2f0}
+  .gcp-head strong{font-size:18px}
+  .gcp-source img{max-height:26dvh}
+  .gcp-format .gcp-foot button{flex:1 1 110px;padding-inline:8px}
+  .gcp-format .gcp-alert{flex-basis:100%}
+  .gcp-number{grid-template-columns:1fr 1fr}.gcp-number label:first-child{grid-column:1/-1}
+}

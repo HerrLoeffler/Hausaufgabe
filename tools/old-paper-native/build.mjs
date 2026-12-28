@@ -268,6 +268,42 @@ app=once(app," const cards=[...$('questionList').querySelectorAll('.digitizedQue
      });
    }
  }`);
+// A change of type on an imported card used to start a paid rewrite and
+// discard its media. Intercept only these cards in an editable staging draft.
+app="import {mountPaperChoice,openPaperChoice,remySourceReady,remyPaperTypes,paperStyles} from './paper-check.mjs';\n"+app;
+app=once(app,'    bindQuestionTextEditor(node, q);\n    type.value = q.type;',`    bindQuestionTextEditor(node, q);
+    type.value = q.type;
+    const paperEpoch=authStateGeneration,sourceRows=state.questions;
+    const ownsPaper=()=>emmiCanEdit(state.currentQuiz)&&authStateGeneration===paperEpoch&&
+      state.questions===sourceRows&&state.questions[index]===q&&!q._typeChanging&&!hasFrames(q)&&
+      !state.emmiRevisionRunning&&!state.aiVariantsRunning&&!state.variantTask?.questions?.length&&
+      !state.currentQuiz?.digitization?.version;
+    const currentPaper=()=>ownsPaper()&&node.isConnected&&currentViewId()==='editorView'&&
+      !node.closest('[hidden],.hidden')&&!node.classList.contains('questionAiBusy');
+    const paperOptions={card:node,q,current:currentPaper,commit(next){
+      if(!currentPaper())return false;
+      next.position=index+1;
+      const problem=validateQuizQuestions([next],state.currentQuiz.contentLocale);
+      if(problem){toast(problem,'error');return false;}
+      state.questions[index]=next;
+      renderQuestions();markDirty();
+      focusEditorQuestion(index,'.qType');
+      toast('Aufgabe '+(index+1)+' angepasst. Prüfe die Schüleransicht und speichere den Entwurf.');
+      return true;
+    }};
+    const hasPaperSwitch=ownsPaper()&&mountPaperChoice(paperOptions);
+    if(hasPaperSwitch)paperStyles(document);`);
+app=once(app,'      void changeQuestionType(q, index, targetType);',`      if(remySourceReady(q)){
+        if(!hasPaperSwitch||!currentPaper()||targetType===q.type)return;
+        if(remyPaperTypes.some(([name])=>name===targetType)){
+          openPaperChoice(paperOptions,targetType);
+          return;
+        }
+        if(!confirm('Dieser Aufgabentyp benötigt die KI-Überarbeitung. Sie kann Punkte, Bilder und Antworten ändern und Kosten verursachen. Möchtest du fortfahren?')||!currentPaper())return;
+      }
+      void changeQuestionType(q, index, targetType);`);
+app=once(app,'    points.addEventListener("input", (e) => {',`    if(hasPaperSwitch&&remySourceReady(q))type.title='Wähle ein Antwortformat für das Original. Du kannst die neue Aufgabe vor der Übernahme bearbeiten.';
+    points.addEventListener("input", (e) => {`);
 const part=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 app+="\n"+part('preview-editor.js')+"\n"+part('oskar.mjs').replace(/^export /gm,'');
 app=once(app,'    await loadStudentQuiz(studentCode);\n    return;\n  }',`    await loadStudentQuiz(studentCode);
@@ -418,6 +454,8 @@ const parts=[
   ...['pdf-elements.mjs','photo-page.mjs','layout-repair.mjs','review-model.mjs','review-export.mjs','review-ui.mjs','scan-elements.mjs','paper-parts.mjs','paper-flow.mjs','layer-store.mjs','table-recovery.mjs','parts-editor.mjs','oskar-auto.mjs','layer-ui.mjs']
     .map(name=>localText(name).replace(/^import .*$/gm,'')),
   localText('original-view.mjs').replace(/^import .*$/gm,''),
+  localText('remy-format.mjs').replace(/^import .*$/gm,''),
+  localText('remy-editor.mjs').replace(/^import .*$/gm,''),
   localText('import-revision.mjs'),
   localText('paper-check.mjs').replace(/^import .*(?:answer-fields|owned-template|original-crops|original-view|paper-flow|layer-ui|layout-repair|photo-page)\.mjs.*$/gm,''),
   localText('fields.mjs').replace(/^export /gm,''),
@@ -426,4 +464,4 @@ const parts=[
   localText('sheet-room.mjs').replace(/^import .*$/m,'').replace(/^export /gm,'')
 ];
 writeFileSync(join(out,'paper-check.mjs'),parts.join('\n'));
-writeFileSync(join(out,'paper-check.css'),localText('paper-check.css')+'\n'+localText('review-ui.css'));
+writeFileSync(join(out,'paper-check.css'),localText('paper-check.css')+'\n'+localText('review-ui.css')+'\n'+localText('remy-editor.css'));
