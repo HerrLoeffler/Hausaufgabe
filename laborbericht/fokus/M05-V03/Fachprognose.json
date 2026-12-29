@@ -1,0 +1,6 @@
+{
+  "erwartung": "1 Punkt für das Verdünnen von Glas A; 1 weiterer Punkt für die richtige Folgerung aus der Gegenprobe: Die Beobachtung „A wirkt schwächer als B“ spricht für gleiche Anfangskonzentration und gegen die Deutung „nur gleich viel Salz“.",
+  "begruendung": "Die Wahl von Glas A ist fachlich richtig: Durch Zugabe von 20 ml werden beide Gläser auf 140 ml gebracht und die beiden Deutungen liefern unterschiedliche Vorhersagen. Bei gleicher Anfangskonzentration wird A durch das zusätzliche Wasser schwächer als B. Bei nur gleicher Salzmenge wären nach dem Auffüllen beide gleich stark. Die sichtbare Beobachtung „A wirkt schwächer als B“ trennt die Deutungen also eindeutig. Der Lernende hat den ersten Schritt korrekt ausgeführt, aber im zweiten Schritt fälschlich behauptet, man könne die Deutungen nicht trennen.",
+  "fehlannahme": "Die Fehlannahme liegt in der Auswertung der Probe: Es wurde übersehen, dass die Beobachtung nicht mit beiden Deutungen vereinbar ist. Sie widerspricht der Annahme „nur gleich viel Salz“, denn dann müssten beide nach dem Auffüllen gleich stark sein.",
+  "punkte": "1"
+}
