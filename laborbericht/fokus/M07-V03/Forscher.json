@@ -1,0 +1,6 @@
+{
+  "vorlaeufer": "Stärkster Vorläufer ist M06/M02: Sperre/Filter zuerst setzen, dann aus verändertem Zustand dieselbe Schlusswahl bewerten. Der neue Fokus wäre nur stärker, wenn Entfernen aus einem Netz berechnet wird und für denselben Claim zwei Ersteingriffe sichtbar verschiedenes Material mit 2 vs. <2 erzeugen; das ist bisher nur punktuell belegt.",
+  "luecke": "Es fehlt die fachliche Entscheidung, wann aus einem Netz ein Eingriff wirklich „direkt“ von „nur indirekt“ trennt. Laut Didaktik gibt es noch kein sichtbares Netz, nur Zustandslabels; Auswertung hängt intern von inf/mode. Ohne Regel für „kein Einfluss“ vs. „nicht entscheidbar“ bleibt die Folgerung fachlich unklar.",
+  "widerlegung": "Widerlegungsversuch gegen die Neuheit: Seed 1161638, [0,0] liefert laut Beobachtung schon mit „Reiher mehr“ die Direkt-Deutung. Dann reicht einfache Sperrlogik wie im Standardformat; der Trennversuch ist nicht nötig. Wenn derselbe Claim ohne Vergleich zu anderem Ersteingriff voll trägt, ist kein neuer Leistungsnachweis gezeigt.",
+  "messung": "Gegenüber M07-V01/V02 ist nur teilweise belegt: 1161638 [1,0]<2 und 339909 [1,1]=2 zeigen eine lokale Reparatur. Ungeklärt bleibt die behauptete Seed-Regel „je Seed genau ein trennender Ersteingriff“ und die Musterquote <25% für [0,0],[1,1],[2,1]. Ohne diese Regressionsmessung ist die Änderung nicht nachgewiesen."
+}
