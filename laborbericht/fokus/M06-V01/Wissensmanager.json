@@ -1,0 +1,8 @@
+{
+  "ursache": "Kleinste belegte Ursache: Referenzwege und Bewertung stammen nicht aus derselben Fachregel. Bei seed 759226 meldet cases den Weg [1,0] als 2-Punkte-Alternative, play bewertet denselben ausführbaren Weg mit 0. Der Ausschlussweg ist damit nur behauptet, nicht geprüft.",
+  "kleinsterFall": "Seed 759226. Erst op='cases': alternative=[1,0]. Dann op='play' mit [1,0]. Beobachtung: nach anderem ersten Filter anderer Materialzustand, Abschluss aber score 0 statt 2. Gegenprobe im selben Seed: [0,0] bleibt ein 2-Punkte-Kontrollweg.",
+  "bewahrt": "Früher Erfolg, erneut zu prüfen: seed 759226 [0,0] endet mit vollem Nachweis und score 2. Dieser trennende Kontrollfall darf durch die Reparatur nicht verloren gehen. Sichtbar verschiedenes Material nach erstem Klick ist bereits belegt und soll erhalten bleiben.",
+  "grenze": "Offen bleibt, ob [1,0] fachlich wirklich ein zweiter Vollweg sein soll oder ob cases falsch ist. Ebenfalls offen: Wie oft Vollpunkte noch per Muster/Raten erreichbar sind; belegt ist nur, dass 136/528 Volltreffer zu häufig sind, nicht welche Seeds das systematisch tragen.",
+  "transfer": "Übertragbar auf andere Modelle mit Gegenprobe: Verdünnungstest, Pendel-Kontrollpaar, Quellenprüfung. Regel: Referenzfälle, sichtbare Zustände und score müssen aus EINER Beobachtungslogik kommen; ein alternativer Vollweg zählt nur, wenn derselbe Weg im play identisch endet.",
+  "naechsterTest": "Nächste Änderung: carrier, Filterrest, zulässige Folgerung und cases aus einer gemeinsamen Regel berechnen. Pflichttest seed 759226: solution/alternative/partial/wrong aus cases lesen und jeweils in play exakt nachspielen; dazu gleiche Endwahl nach anderem Erstfilter: trennend=2, nicht trennend<2."
+}
