@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Der fachliche Kern bleibt Quellenlesen im Netz: Nach Schritt 1 zeigt material nur neu berechnete Ursprungsmengen. Die Schlusswahl prüft dann eine statische Abhängigkeitsregel. Das ist dem bekannten Format „Quellenkette zurückverfolgen/zuordnen“ sehr nah; der Widerruf erzeugt keinen eigenen Nachweis jenseits des Lesens der Restkette.",
+  "gegenfall": "Kleinstfall: Widerruf „A→H“ statt „H→links“; danach ist dieselbe Endwahl „Jetzt unabhängig belegt“ voll richtig. Damit genügt schon das Entfernen der gemeinsamen Mitte. Wenn derselbe Vollpunkt mit bloßem Trennen der Hauptkante gelingt, ist die behauptete neue Kompetenz „genau einen trennenden Widerruf als Nachweis nutzen“ nicht scharf belegt.",
+  "eingriff": "Vergleich mit Standard offenlegen: Was kann diese Fassung mehr als „gemeinsame Quelle markieren, dann Unabhängigkeit wählen“? Für 2 Punkte nur Widerrufe werten, die zwei gleichlautend plausible Endaussagen fachlich trennen. Sonst bleibt es beim alten Quellenformat mit umgeschaltetem Zustand. Lehreränderungen an Text/Bild/Klasse ändern die Fachlogik derzeit nicht.",
+  "kontrolle": "Abhängige Daten werden im Lauf aus denselben Kanten neu berechnet; das ist belegt. Prüffall: Nach Zahl-/Textwechsel muss nach Widerruf von „A→H“ weiter unabhängig, nach Widerruf von „B→links“ weiter nicht unabhängig gelten. Zusätzlicher Gegencheck: Entferne den Widerruf gedanklich; wenn die Endwahl schon direkt aus der Startkette lösbar bleibt, fehlt neuer Nutzen.",
+  "ursache": "bewertung",
+  "urteil": "offen"
+}
