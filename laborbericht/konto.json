@@ -3785,7 +3785,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M05-V01/Wissensmanager.json abgerechnet",
+  "phase": "M05-V01 · Gezielt überarbeiten",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -4803,6 +4803,71 @@
       "basis": "M04-V01",
       "codeHash": "e95478db0a2b7e8105dee329cf41e1dc91ea0df503b3d94dd0a045e34a70037e",
       "approved": false
+    },
+    {
+      "id": "M05-V01",
+      "title": "Salzprobe durch Verdünnen statt Ablesen",
+      "goal": "Lernziel: Eine Stoffmenge über eine Gegenprobe prüfen. SuS sollen erst eines von zwei Gläsern gezielt mit Wasser verdünnen und dann aus der veränderten Geschmacks-/Leitfähigkeitsbeobachtung folgern, ob beide vorher gleich konzentriert waren oder nur gleich viel Salz enthielten.",
+      "mechanism": "Trennend ist nur das Verdünnen des kleineren Glases um genau die Volumendifferenz. Dann sagen die Erklärungen verschiedenes voraus: gleiche Konzentration -> das verdünnte kleinere Glas wird schwächer; gleich viel Salz -> danach gleich stark. Verdünnt man das größere Glas, erwarten beide Erklärungen dieselbe Beobachtung, also höchstens Teilpunkt.",
+      "change": "Erstfassung als ausführbares Modul mit gemeinsamer Fachregel für Sicht und Bewertung.",
+      "next": "Baue die Fachregel neu: Nur der trennende Erstklick darf 2 ermöglichen. Verdünnung des größeren Glases darf dieselbe Urteilsaussage nicht belohnen; Teilpunkt nur für korrektes Erkennen „Probe ungeeignet“. Zugabemenge nicht als Volumendifferenz wählen; kein sichtbares Gleichziehen als Signal. Prüfe erneut: Pflichtfälle: seed 374981 [1,0]=2, [0,0]=0, [0,3]=1 falls Option 3 „Probe taugt nicht“ ist. Zähle alle 8 Zwei-Klick-Wege: Vollpunkte <25%, gleicher Schluss nach zwei Erstklicks verschieden bewertet, aber ohne Zahlenleck. Zusätzlich Seed mit vertauschten Glasgrößen prüfen. Kontrollfall: Früherer Erfolg, erneut geprüft: Die Aufgabe hält die Identität 'erst eingreifen, dann folgern'; unterschiedliche erste Klicks führen zu verschiedenem Material. Erneuter Ausgang: Das reicht nicht, weil die Sichtänderung die Trennkraft nicht verlässlich aus derselben Fachregel wie die Bewertung abbildet.",
+      "passed": 6,
+      "total": 22,
+      "ok": false,
+      "defects": [
+        "Startmaterial wiederholt sich",
+        "Immer erste oder letzte Wahl erzielt zu oft volle Punkte",
+        "Keine blinde Probe erreichte eine vollständige Lösung.",
+        "Kritiker · Kürzester Gegenfall: seed 374981. [1,0] ergibt 2, [0,0] ergibt 1. Endaussage 0 ist gleich, nur der erste Eingriff unterscheidet. Leak: Start 110/90 ml, Zugabe 20 ml. Wer das kleinere Glas wählt, sieht danach 110/110 ml; das markiert systematisch den Vollpunktweg. Vorliegender Einwand ist nicht gelöst. Nötig wäre: d nicht stets = Volumendifferenz; kein sichtbares Gleichziehen als Signal; weniger als 2 von 8 Pfaden mit 2 Punkten; Beobachtung aus Fachregel statt Mustertext ableiten. Sonst bleibt Klickheuristik 'kleineres Glas, dann 0 oder 2'.",
+        "Lehrkraft · Kleinster Unterrichtsgegenfall: A 90 ml, B 110 ml, anfangs gleich salzig, +20 ml Wasser. Wer B verdünnt und dann „gleiche Konzentration“ wählt, bekommt 1. Fachlich müsste die Wahl des größeren Glases den Nachweis eher schwächen statt Teilpunkt für das richtige Endurteil tragen. Vor einer Freigabe Vergleich mit Standardformat: gleiche Startdaten, aber ohne Wahlhandlung nur Urteil abfragen. Wenn dort dasselbe richtige Urteil erreichbar ist, fehlt Mehrwert. Zusätzlich Daten so bauen, dass nur eine Verdünnung die Hypothesen trennt; danach muss dieselbe Schlussoption verschieden bewertet werden.",
+        "Didaktik · Seed 374981: A 110 ml, B 90 ml. Nach [0] wird A verdünnt, A ist weniger salzig. Das passt sowohl zu „anfangs gleiche Konzentration“ als auch zu „gleich viel Salz“. Damit widerlegt die beobachtete Wirkung die 1-Punkt-Wertung für [0,0]. Bewertungsregel ändern: Teilpunkt nur für korrektes Erkennen der ungeeigneten Probe, also eher [großes Glas,3]. [großes Glas,0] nicht belohnen. Zudem Schlussoptionen so formulieren, dass zwischen Urteil und Aussage über die Aussagekraft der Probe klar getrennt wird.",
+        "Oskar · Zurücknehmen, wenn dasselbe richtige Urteil ohne trennende Verdünnung weiter 2 erreicht, wenn das kleinere Glas seedübergreifend heuristisch bevorzugt bleibt oder wenn Material nach Schritt 1 die Trennkraft nicht aus derselben Fachregel wie die Bewertung zeigt."
+      ],
+      "reviews": {
+        "Forscher": "Es fehlt der belegte fachliche Entscheid: Welche Verdünnung trennt hier wirklich \"gleiche Konzentration\" von \"gleiche Salzmenge\"? Nur \"ein Glas mit Wasser ändern\" reicht nicht. Gezeigt werden muss: derselbe Schluss nach zwei verschiedenen Verdünnungen führt verschieden begründet zu 2 vs. 0/1.",
+        "Erfinder": "Ich wähle A. Weniger Bedienlast, klarere Kausalität, leichter aus einer Regel ableitbar. Der prüfbare Unterschied: Bei gleicher Schlusswahl muss je Seed eine Verdünnung 2 Punkte und eine andere nur 0/1 geben. B wäre erst sinnvoll, wenn A diesen Unterschied nicht zuverlässig erzeugt.",
+        "Entwickler": "Erstfassung als ausführbares Modul mit gemeinsamer Fachregel für Sicht und Bewertung.",
+        "Testschüler · erstkontakt": "Weg [0, 2] · Simulierte Wertung 0/2 · Es ist nicht direkt messbar, wie stark die Salzkonzentration im Vergleich ist; daher nehme ich das größere Glas, damit die Verdünnung prozentual kleiner ausfällt. Die Probe zeigt, dass die Ausgangs-Konzentrationen nicht gleich waren; nur gleich viel Salz zu haben reicht dafür nicht aus.",
+        "Testschüler · unsicher": "Weg [0, 0] · Simulierte Wertung 1/2 · Unklar, ob nach Menge oder nach gleicher Verdünnung entschieden werden soll. Schwer war, dass nur das Ergebnis nach dem Verdünnen gegeben ist und ich daraus auf vorherige Salzverhältnisse schließen musste.",
+        "Testschüler · transfer": "Weg [0, 0] · Simulierte Wertung 1/2 · Unklar ist, welches Glas am Ende weniger salzig sein soll, aber zum Verdünnen eignet sich fachlich das größere Glas eher, weil die Zugabe von 70 ml dort die Konzentration stärker verändert. Ich muss aus der Gegenprobe die beste Folgerung ziehen; zuerst prüfe ich, ob gleiche ursprüngliche Salzmenge oder gleiche Konzentration passt.",
+        "Kritiker": "widerspruch · Widerlegung gelungen: Volle Punkte sind per Ratetrick häufig. Es gibt 8 mögliche Zwei-Klick-Wege; genau 2 geben 2 Punkte: [si,0] und [si,2]. Das sind 25%, passend zu 131/528≈24,8%. Zudem verrät die Zahlendarstellung den guten Erstklick: kleineres Glas wählen macht danach immer gleiche ml-Zahlen. Kürzester Gegenfall: seed 374981. [1,0] ergibt 2, [0,0] ergibt 1. Endaussage 0 ist gleich, nur der erste Eingriff unterscheidet. Leak: Start 110/90 ml, Zugabe 20 ml. Wer das kleinere Glas wählt, sieht danach 110/110 ml; das markiert systematisch den Vollpunktweg.",
+        "Lehrkraft": "widerspruch · Die Kernhandlung ist hier: erst ein Glas wählen, dann dieselbe Schlussauswahl bewerten. Das war im Bestand als „Kontrollpaar wählen“ und „erst eingreifen, dann am Gegenfall prüfen“ bereits prinzipiell möglich. Neu belegt wäre nur der Fachfall Salz/Konzentration, nicht sicher eine neue Methode. Kleinster Unterrichtsgegenfall: A 90 ml, B 110 ml, anfangs gleich salzig, +20 ml Wasser. Wer B verdünnt und dann „gleiche Konzentration“ wählt, bekommt 1. Fachlich müsste die Wahl des größeren Glases den Nachweis eher schwächen statt Teilpunkt für das richtige Endurteil tragen.",
+        "Didaktik": "widerspruch · Bewertungswiderspruch: [0,0] wird mit 1 Punkt bewertet. Fachlich ist die Folgerung „Vorher gleiche Konzentration“ nach Verdünnung des größeren Glases nicht belegt; diese Probe trennt die Hypothesen nicht. Dafür müsste 0 gelten oder Auswahl 3 als Teilwissen anerkannt werden. Seed 374981: A 110 ml, B 90 ml. Nach [0] wird A verdünnt, A ist weniger salzig. Das passt sowohl zu „anfangs gleiche Konzentration“ als auch zu „gleich viel Salz“. Damit widerlegt die beobachtete Wirkung die 1-Punkt-Wertung für [0,0].",
+        "Oskar": "Hauptmangel: Die Gegenprobe ist fachlich nicht trennend. Seed 374981 zeigt: [1,0]=2, aber [0,0]=1 bei gleicher Schlussaussage. Der erste Klick wird über Zahlentrick „kleineres Glas→gleiche ml“ heuristisch erratbar; damit hängt Vollwertung nicht sauber am beobachteten Nachweis.",
+        "Wissensmanager": "Kleinste belegte Ursache: Die Verdünnung des größeren Glases trennt die Hypothesen nicht, wird aber teils noch für dieselbe Schlussaussage belohnt. Dazu kommt ein Zahlenleck: 'kleineres Glas wählen' ist über sichtbares Gleichziehen der ml heuristisch erratbar. Offen bleibt, ob für alle Seeds genau ein Erstklick 2 ermöglichen kann und ob symmetrische Fälle gleich behandelt werden. Ebenfalls offen: ob ohne Zahlenleck zufälliges Klicken selten voll trifft und ob dieselbe Schlusswahl nach ungeeigneter Probe sicher 0/1 bleibt."
+      },
+      "trace": [
+        {
+          "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+          "material": "Glas A: 110 ml. Glas B: 90 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 20 ml Wasser zugeben.",
+          "choices": [
+            "Glas A verduennen",
+            "Glas B verduennen"
+          ],
+          "choice": 0
+        },
+        {
+          "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+          "material": "Glas A: 130 ml. Glas B: 90 ml. Nach der Verduennung wirkt Glas A nun weniger salzig als Glas B.",
+          "choices": [
+            "Vorher hatten beide die gleiche Konzentration.",
+            "Vorher war nur gleich viel Salz enthalten.",
+            "Die Verduennung spricht gegen nur gleich viel Salz.",
+            "Mit dieser Probe kann man das nicht unterscheiden."
+          ],
+          "choice": 2
+        },
+        {
+          "prompt": "Die Abgabe ist abgeschlossen.",
+          "material": "Glas A: 130 ml. Glas B: 90 ml. Nach der Verduennung wirkt Glas A nun weniger salzig als Glas B.",
+          "choices": []
+        }
+      ],
+      "decision": "Gezielt überarbeiten",
+      "preview": true,
+      "basis": "M05-V01",
+      "codeHash": "c4bfe406d5a5bd47fe53f7dd9550ebf7b17ff5c3fe34ebcdddfc3013647a6fcb",
+      "approved": false
     }
   ],
   "focusCount": 5,
@@ -4905,6 +4970,13 @@
       "gegenfall": "Kleinster Gegenfall: seed 220641. [1,0] gibt 2, aber [4,1] nur 1. Beide Seiten-Widerrufe erzeugen sichtbar trennende Restursprünge. Offen bleibt: Für weitere Seeds ist noch nicht belegt, ob symmetrische Seitenfälle immer gleich behandelt und Stammkanten sicher unter 2 bleiben.",
       "test": "Nächste prüfbare Änderung: Restursprünge, trennenden Status und score aus EINER Kantenrepräsentation ableiten. Pflichttest seed 220641: trennender Seiten-Widerruf + passende Schlusswahl =2; symmetrischer Seitenfall ebenfalls =2; Stammkante + gleiche Schlusswahl <2; weiterer Erstwiderruf =0/1.",
       "belegt": false
+    },
+    {
+      "id": "M05-V01",
+      "ursache": "Kleinste belegte Ursache: Die Verdünnung des größeren Glases trennt die Hypothesen nicht, wird aber teils noch für dieselbe Schlussaussage belohnt. Dazu kommt ein Zahlenleck: 'kleineres Glas wählen' ist über sichtbares Gleichziehen der ml heuristisch erratbar.",
+      "gegenfall": "Seed 374981: Start A 110 ml, B 90 ml. [1,0] ergibt 2, [0,0] ergibt 1. Beide enden mit derselben Aussage, aber nur [1] ist als trennende Probe gedacht. Nach [0] passt die Beobachtung weiter zu beiden Erklärungen; 1 Punkt widerlegt die Fachregel.",
+      "test": "Bewertung und Material aus EINER Fachregel ableiten: 2 Punkte nur nach trennender Verdünnung; größeres Glas + gleiche Urteilsaussage =0, ggf. 'Probe ungeeignet' =1. Pflichttests: seed 374981 [1,0]=2, [0,0]=0, [0,3]=1; alle 8 Endwege zählen, Vollpunkte <25%.",
+      "belegt": false
     }
   ],
   "dismissed": [
@@ -4961,11 +5033,11 @@
       "versagen": "Gescheitert wäre die Idee, wenn dieselbe volle Begründung auch ohne Verdünnung oder nach beliebiger Verdünnung möglich bleibt. Ebenfalls Scheitern: Der erste Eingriff ändert nur Zahlenoptik, nicht die fachlich prüfbare Lage; oder zufälliges Klicken erreicht häufig 2 Punkte, weil die Schlusswahl die Hauptarbeit übernimmt."
     },
     "turn": 1,
-    "best": null,
-    "last": null,
+    "best": "M05-V01",
+    "last": "M05-V01",
     "failed": {},
     "open": [],
-    "phase": "Erstversuch",
+    "phase": "Baue die Fachregel neu: Nur der trennende Erstklick darf 2 ermöglichen. Verdünnung des größeren Glases darf dieselbe Urteilsaussage nicht belohnen; Teilpunkt nur für korrektes Erkennen „Probe ungeeignet“. Zugabemenge nicht als Volumendifferenz wählen; kein sichtbares Gleichziehen als Signal. Prüfe erneut: Pflichtfälle: seed 374981 [1,0]=2, [0,0]=0, [0,3]=1 falls Option 3 „Probe taugt nicht“ ist. Zähle alle 8 Zwei-Klick-Wege: Vollpunkte <25%, gleicher Schluss nach zwei Erstklicks verschieden bewertet, aber ohne Zahlenleck. Zusätzlich Seed mit vertauschten Glasgrößen prüfen. Kontrollfall: Früherer Erfolg, erneut geprüft: Die Aufgabe hält die Identität 'erst eingreifen, dann folgern'; unterschiedliche erste Klicks führen zu verschiedenem Material. Erneuter Ausgang: Das reicht nicht, weil die Sichtänderung die Trennkraft nicht verlässlich aus derselben Fachregel wie die Bewertung abbildet.",
     "seeds": [
       374981,
       1303484,
@@ -4987,7 +5059,8 @@
       17505483,
       18453640,
       19591190
-    ]
+    ],
+    "cause": "technik"
   },
   "focusImage": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "reused": [
