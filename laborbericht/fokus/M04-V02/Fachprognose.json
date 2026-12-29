@@ -1,0 +1,6 @@
+{
+  "erwartung": "Fachlich richtig ist: genau einen Weitergabeschritt widerrufen, dann die verbleibenden Meldungen prüfen und daraus korrekt folgern, ob eine unabhängige Bestätigung noch vorliegt. Ein Punkt ist verdient für einen zulässigen einzelnen Widerrufschritt; ein weiterer Punkt für die richtige Schlussfolgerung aus der veränderten Kette.",
+  "begruendung": "Sichtbar ist ein einzelner Widerruf von „schwarzes Brett → rechts“. Das erfüllt die Aufforderung, genau einen Weitergabeschritt zu widerrufen. Anschließend wird bei den verbleibenden Meldungen „keine“ bzw. „keine“ festgehalten und daraus „Noch keine unabhängige Bestätigung“ gefolgert. Diese Folgerung passt zu der dargestellten Situation: Es bleibt keine unabhängige Absicherung übrig.",
+  "fehlannahme": "Keine fachliche Fehlannahme im sichtbaren Weg erkennbar. Die Wahl, zuerst rechts zu prüfen, ist hier nicht entscheidend.",
+  "punkte": "2"
+}
