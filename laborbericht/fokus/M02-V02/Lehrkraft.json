@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Der behauptete neue Nachweis ist so nicht belegt. Im Code wirkt die 2. Handlung fachlich nicht auf die Bewertung: scoreEnd(d,closed,chosen) nutzt nur 1. Sperre und Endquelle. Damit ist „dieselbe zweite Prüfhandlung unter verändertem Sichtfeld auswerten“ nicht das bewertete Können.",
+  "gegenfall": "Kleinster Gegenfall: Seed 322579. [1,0,0] und [1,1,0] geben beide 2 Punkte. Die zwei verschiedenen Prüfluken führen also trotz verschiedener Beobachtung zur selben Vollwertung. Damit war die gezeigte Handlung im besseren Standardformat schon ersetzbar: Endquelle nach trennender Sperre wählen.",
+  "eingriff": "Für echte Neuerung muss die 2. Handlung in die Fachregel eingehen: Vollpunkt nur, wenn die gewählte Prüfluke unter der gesetzten Sperre die Kandidaten trennt und die Quellenwahl genau zu dieser Beobachtung passt. Entfernt man die Prüfluke gedanklich, darf derselbe volle Nachweis nicht mehr möglich sein.",
+  "kontrolle": "Kontrollfrage bei Änderung: gleicher Seed, gleiche Endquelle, gleiche 1. Sperre, aber zwei verschiedene Prüfluken müssen einmal 2 und einmal 0/1 liefern, falls nur eine fachlich trennend ist. Zusätzlich Emmi-Test: andere Namen/Bild weg/leichterer Text darf nur Texte ändern; fachabhängige Lösung muss neu aus seed folgen.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
