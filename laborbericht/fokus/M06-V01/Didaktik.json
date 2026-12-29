@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Bewertungswiderspruch belegt: Für Seed 759226 nennt cases die Folge [1,0] als alternative mit 2 Punkten, play bewertet dieselbe Folge mit 0. Zudem widerspricht die Fachlogik dem Voraburteil: Aus „unter Grün bleibt die Überlagerung“ folgt eher Rot, nicht Grün.",
+  "gegenfall": "Seed 759226: Start [1] zeigt anderes Material als [0]; die Interaktion erzeugt also eine prüfbare Beobachtung. Aber [1,0] muss nach Referenz 2 geben und gibt 0. Kontrollfall [0,0] gibt 2. Damit sind gleiche Schlusswahlen je nach Filter unterscheidbar, aber inkonsistent dokumentiert.",
+  "eingriff": "Bewertungsregel und Referenzfälle auf dieselbe Fachregel bringen: Entweder alternative-Fall streichen/ändern oder score so anpassen, dass die begründete Gegendeutung aus dem trennenden Filter konsistent 2 Punkte erhält. Danach alte Kontrollfälle und [1,2] erneut prüfen.",
+  "kontrolle": "Prüfen: Für denselben Seed müssen cases und play für solution/alternative/partial/wrong identisch ausfallen. Zusätzlich zwei erste Filter mit gleicher Endwahl testen. Wenn ohne Filter dieselbe volle Leistung möglich bleibt, ist das Modell fachlich zu schwach.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
