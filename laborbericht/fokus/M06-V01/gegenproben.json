@@ -1,0 +1,215 @@
+{
+  "blindeWege": [
+    {
+      "profil": "erstkontakt",
+      "aktionen": [
+        1,
+        2
+      ],
+      "fertig": true,
+      "punkte": 1,
+      "huerden": [
+        "Es ist nur ein Mischbild sichtbar, daher bleibt unklar, ob der Grünanteil oder eine Überlagerung den Fleck wirklich trägt.",
+        "Die Sicht sagt nicht eindeutig, ob Rot oder Grün den Fleck trägt, weil nur die Überlagerung hervorgehoben wird."
+      ]
+    },
+    {
+      "profil": "unsicher",
+      "aktionen": [
+        1,
+        1
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Schwer verständlich ist, welcher Anteil wirklich gemeint ist und ob der Filter die Störung ausblenden soll.",
+        "Unklar ist, ob der Fleck dadurch wirklich auf Grün liegt oder nur verdeckt wird."
+      ]
+    },
+    {
+      "profil": "transfer",
+      "aktionen": [
+        1,
+        1
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Die sichtbare Schwierigkeit ist, dass nur das Mischbild zu sehen ist und unklar bleibt, welcher Filter den oberen Schleier am besten trennt.",
+        "Es ist nur ein Filter genannt; daraus folgt noch nicht sicher, welche Markierung den Fleck trägt."
+      ]
+    }
+  ],
+  "weg": [
+    {
+      "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein langer Fleck mittig wirkt graugrün; eine Nebenfärbung stört den Blick.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mit Grünfilter wird die Fleckstelle unauffällig, sichtbar bleibt vor allem die überlagernde Schicht.",
+      "choices": [
+        "Rot trägt den Fleck",
+        "Grün trägt den Fleck",
+        "mit diesem Filter nicht entscheidbar"
+      ],
+      "choice": 2
+    },
+    {
+      "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mit Grünfilter wird die Fleckstelle unauffällig, sichtbar bleibt vor allem die überlagernde Schicht.",
+      "choices": []
+    }
+  ],
+  "vergleich": [
+    {
+      "seed": 759226,
+      "weg": [
+        0,
+        0
+      ],
+      "gegenweg": [
+        1,
+        0
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+            "material": "Mischbild: Ein langer Fleck mittig wirkt graugrün; eine Nebenfärbung stört den Blick.",
+            "choices": [
+              "Rotfilter auflegen",
+              "Grünfilter auflegen",
+              "Blaufilter auflegen"
+            ]
+          },
+          {
+            "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+            "material": "Mit Rotfilter bleibt die Fleckstelle klar sichtbar, die störende Schicht fällt weitgehend weg.",
+            "choices": [
+              "Rot trägt den Fleck",
+              "Grün trägt den Fleck",
+              "mit diesem Filter nicht entscheidbar"
+            ]
+          },
+          {
+            "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+            "material": "Mit Rotfilter bleibt die Fleckstelle klar sichtbar, die störende Schicht fällt weitgehend weg.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+            "material": "Mischbild: Ein langer Fleck mittig wirkt graugrün; eine Nebenfärbung stört den Blick.",
+            "choices": [
+              "Rotfilter auflegen",
+              "Grünfilter auflegen",
+              "Blaufilter auflegen"
+            ]
+          },
+          {
+            "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+            "material": "Mit Grünfilter wird die Fleckstelle unauffällig, sichtbar bleibt vor allem die überlagernde Schicht.",
+            "choices": [
+              "Rot trägt den Fleck",
+              "Grün trägt den Fleck",
+              "mit diesem Filter nicht entscheidbar"
+            ]
+          },
+          {
+            "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+            "material": "Mit Grünfilter wird die Fleckstelle unauffällig, sichtbar bleibt vor allem die überlagernde Schicht.",
+            "choices": []
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1408779,
+      "weg": [
+        1,
+        1
+      ],
+      "gegenweg": [
+        2,
+        1
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+            "material": "Mischbild: Ein randnaher Fleck nahe der Mitte wirkt orange; eine Mischfärbung überlagert die Stelle.",
+            "choices": [
+              "Rotfilter auflegen",
+              "Grünfilter auflegen",
+              "Blaufilter auflegen"
+            ]
+          },
+          {
+            "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+            "material": "Mit Grünfilter bleibt die Fleckstelle klar sichtbar, die störende Schicht fällt weitgehend weg.",
+            "choices": [
+              "Rot trägt den Fleck",
+              "Grün trägt den Fleck",
+              "mit diesem Filter nicht entscheidbar"
+            ]
+          },
+          {
+            "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+            "material": "Mit Grünfilter bleibt die Fleckstelle klar sichtbar, die störende Schicht fällt weitgehend weg.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+            "material": "Mischbild: Ein randnaher Fleck nahe der Mitte wirkt orange; eine Mischfärbung überlagert die Stelle.",
+            "choices": [
+              "Rotfilter auflegen",
+              "Grünfilter auflegen",
+              "Blaufilter auflegen"
+            ]
+          },
+          {
+            "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+            "material": "Mit Blaufilter werden Fleck und Umgebung fast gleich dunkel. Die Stelle bleibt so nicht trennbar.",
+            "choices": [
+              "Rot trägt den Fleck",
+              "Grün trägt den Fleck",
+              "mit diesem Filter nicht entscheidbar"
+            ]
+          },
+          {
+            "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+            "material": "Mit Blaufilter werden Fleck und Umgebung fast gleich dunkel. Die Stelle bleibt so nicht trennbar.",
+            "choices": []
+          }
+        ]
+      }
+    }
+  ],
+  "fruehereFehler": []
+}
