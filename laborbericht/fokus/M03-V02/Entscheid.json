@@ -1,0 +1,8 @@
+{
+  "befund": "Größte belegte Hürde: Die Vollwertung folgt noch nicht strikt der fachlichen Trennbarkeit. Bei seed 144193 ist [1,1,0] fachlich eindeutig, bekommt aber nur 1. Damit steuert teils eine verdeckte Gut/Schlecht-Logik statt des beobachteten Nachweises die Punkte.",
+  "auftrag": "Bewertung nur aus Kandidaten nach Schalter+Testzahl ableiten: 2 Punkte genau dann, wenn der beobachtete Output unter genau einer sichtbaren Restregel möglich ist und die Endwahl dazu passt. 1 Punkt für teilrichtig, 0 sonst. Kein hidden good. Alten Sichtbarkeitsgewinn unverändert lassen.",
+  "gegenprobe": "Pflicht: seed 144193 [1,1,0] -> 2. Alter Blindweg seed 144193 [0,0,0] bleibt 0/1. Zusatz: gleicher Seed, gleiche Testzahl, beide Schalter prüfen; wenn beide Befunde jeweils eindeutig trennen, müssen beide Wege 2 geben. Nach Abschluss weiter immer 0.",
+  "ruecknahme": "Zurücknehmen, wenn weiter ein fachlich eindeutiger Schalter-Testzahl-Befund unter 2 bleibt, wenn 2 Punkte noch von einer vorab markierten 'guten' Schalterseite abhängen oder wenn der alte Gegenfall [0,0,0] wieder voll wird.",
+  "ursache": "bewertung",
+  "behalten": false
+}
