@@ -1,0 +1,201 @@
+[
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+        "material": "Kandidaten: A: +4 dann ·2 oder B: ·5 dann +1.",
+        "choices": [
+          "erstes Modul ausschalten",
+          "zweites Modul ausschalten"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Wähle jetzt eine Testzahl.",
+        "material": "Kandidaten: A: +4 dann ·2 oder B: ·5 dann +1. Das erste Modul ist aus. Sichtbar bleibt nur: A wirkt wie ·2, B wirkt wie +1.",
+        "choices": [
+          "1",
+          "0",
+          "3"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Welche volle Regel passt zu diesem Befund?",
+        "material": "Kandidaten: A: +4 dann ·2 oder B: ·5 dann +1. Erstes Modul aus. Testzahl 0 ergibt 0.",
+        "choices": [
+          "A: +4 dann ·2",
+          "B: ·5 dann +1"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Kandidaten: A: +4 dann ·2 oder B: ·5 dann +1. Testzahl 0 ergab 0.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      1,
+      1
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es gibt zwei Kandidaten-Reihenfolgen: A und B. Ich soll genau ein Modul abschalten und dann eine Zahl testen, aber die Zahl fehlt noch.",
+        "huerde": "Unklar, welche Zahl getestet werden soll; ohne die Zahl kann ich nur ein Modul wählen. Ich wähle das erste Modul als naheliegende erste Aktion.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Sichtbar wirkt A wie ·2 und B wie +1. Ich soll jetzt eine Testzahl wählen, aber die genaue Zuordnung bleibt etwas unklar.",
+        "huerde": "Die verbliebene Wirkung der Kandidaten ist sichtbar, doch ich muss trotzdem eine Zahl aus den Optionen wählen.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Bei Testzahl 0 ergibt sich 0; mit ausgeschaltetem erstem Modul bleibt bei A nur ·2, bei B nur +1. Das passt zu B, weil 0 bei ·5 dann +1 ebenfalls 0 ergibt.",
+        "huerde": "Erstes Modul ist aus, daher ist die Wirkung nur teilweise sichtbar.",
+        "aktion": 1,
+        "geraten": false
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+        "material": "Kandidaten: A: +4 dann ·2 oder B: ·5 dann +1.",
+        "choices": [
+          "erstes Modul ausschalten",
+          "zweites Modul ausschalten"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Wähle jetzt eine Testzahl.",
+        "material": "Kandidaten: A: +4 dann ·2 oder B: ·5 dann +1. Das erste Modul ist aus. Sichtbar bleibt nur: A wirkt wie ·2, B wirkt wie +1.",
+        "choices": [
+          "1",
+          "0",
+          "3"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Welche volle Regel passt zu diesem Befund?",
+        "material": "Kandidaten: A: +4 dann ·2 oder B: ·5 dann +1. Erstes Modul aus. Testzahl 0 ergibt 0.",
+        "choices": [
+          "A: +4 dann ·2",
+          "B: ·5 dann +1"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Kandidaten: A: +4 dann ·2 oder B: ·5 dann +1. Testzahl 0 ergab 0.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      1,
+      1
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Ich sehe zwei Möglichkeiten: A mit \"+4 dann ·2\" und B mit \"·5 dann +1\". Ich soll genau ein Modul abschalten und dann eine Zahl testen.",
+        "huerde": "Die Formulierung \"erstes/zweites Modul\" ist etwas schwer verständlich, weil nicht ganz klar ist, ob A oder B gemeint ist.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Sichtbar bleibt A wie ·2 und B wie +1.",
+        "huerde": "Ich bin unsicher, wie die Testzahl genau gemeint ist; naheliegend ist die Wahl passend zur sichtbaren Wirkung. Das Schwerverständliche war die Zuordnung der Modulinformationen.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Erstes Modul ist aus, und bei Testzahl 0 kommt 0 heraus. Dann bleibt bei A nur ·2 und bei B nur +1; das passt eher zu B.",
+        "huerde": "Die Formulierung „Erstes Modul aus“ war etwas schwer verständlich.",
+        "aktion": 1,
+        "geraten": true
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 2,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+        "material": "Kandidaten: A: +4 dann ·3 oder B: ·5 dann +2.",
+        "choices": [
+          "erstes Modul ausschalten",
+          "zweites Modul ausschalten"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Wähle jetzt eine Testzahl.",
+        "material": "Kandidaten: A: +4 dann ·3 oder B: ·5 dann +2. Das erste Modul ist aus. Sichtbar bleibt nur: A wirkt wie ·3, B wirkt wie +2.",
+        "choices": [
+          "1",
+          "0",
+          "3",
+          "4"
+        ],
+        "choice": 3
+      },
+      {
+        "prompt": "Welche volle Regel passt zu diesem Befund?",
+        "material": "Kandidaten: A: +4 dann ·3 oder B: ·5 dann +2. Erstes Modul aus. Testzahl 4 ergibt 6.",
+        "choices": [
+          "A: +4 dann ·3",
+          "B: ·5 dann +2"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Kandidaten: A: +4 dann ·3 oder B: ·5 dann +2. Testzahl 4 ergab 6.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      3,
+      1
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es gibt zwei Kandidatenfolgen: A (+4 dann ·3) und B (·5 dann +2).",
+        "huerde": "Ich soll genau ein Modul abschalten, aber aus der sichtbaren Angabe ist nicht klar, welches der beiden Einzelschritte als erstes oder zweites Modul gemeint ist. Die erste Schwierigkeit ist also die Zuordnung der Schaltaktion zu A oder B.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Sichtbar bleibt nur: A wirkt wie ·3, B wirkt wie +2.",
+        "huerde": "Die Testzahl ist nicht direkt angegeben; ich muss aus der sichtbaren Wirkung einen anderen Weg nehmen.",
+        "aktion": 3,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Das erste Modul ist aus; bei Testzahl 4 bleibt für A nur ·3 und das ergibt 12, für B nur +2 und das ergibt 6. Der Befund 6 passt also zu B.",
+        "huerde": "Die Formulierung „Erstes Modul aus“ wirkt zunächst doppeldeutig, deshalb musste ich das sichtbare Restmuster passend deuten.",
+        "aktion": 1,
+        "geraten": false
+      }
+    ],
+    "profil": "transfer"
+  }
+]
