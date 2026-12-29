@@ -1315,7 +1315,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M01-V04/Wissensmanager.json abgerechnet",
+  "phase": "M01-V04 · Rücknahme und Reparatur",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -1533,6 +1533,82 @@
       "basis": "M01-V01",
       "codeHash": "00cb47b233eb5529ce1f6729c0f824f09be2bd5c29e414f77eaf0eaddff9e01e",
       "approved": false
+    },
+    {
+      "id": "M01-V04",
+      "title": "Stromkreis prüfen durch gezieltes Trennen",
+      "goal": "Die Lernenden sollen in einem einfachen Stromnetz den störenden Zweig isolieren: erst genau eine Verbindung trennen, dann aus der geänderten Lampenbeobachtung folgern, welcher Teil in Reihe oder parallel wirkte.",
+      "mechanism": "Volltreffer nur bei Zweig-Trennung plus Prüfung der gemeinsamen Lampe plus Deutung „eigener Weg“. Gemeinsame Trennung mit gleicher Prüfhandlung und gleicher Deutung gibt 0; richtige Deutung ohne trennenden Nachweis gibt 1.",
+      "change": "2 Punkte nur noch mit Kontrollpaar: 1. Trennstelle wählen, 2. dieselbe Prüfhandlung über eine Lampe, 3. Deutung. Die Sicht zeigt nur Zustände der Lampen, keine Fachdeutung.",
+      "next": "Baue Schritt 2 so um, dass er neue Beobachtung erzeugt: Nach Schritt 1 nur Teilzustand/Prüfangebot, nicht alle Lampenzustände. Erst die gewählte Lampenprüfung zeigt genau diesen Status. Vergib 2 nur bei Kontrollpaar: gleiche Deutung, aber je nach Ersttrennung 2 vs 0/1. Gleichwertige weiter-leuchtende Lampen gleich werten. Prüfe erneut: Pflicht mit gleichem Seed 395450: zwei verschiedene erste Trennungen mit sichtbar verschiedener Erstwirkung, danach gleiche Prüfwahl + gleiche Deutung; einmal 2, einmal 0/1. Prüfe ferner, dass aus Schritt-1-material allein kein sicherer Vollnachweis mehr möglich ist. Parallel-Fall: beide fachlich gleichwertigen Beleglampen müssen gleich punkten. Kontrollfall: Früher fachlich richtiger Kontrollweg bleibt sachlich zulässig: Seed 395450, Seitenzweig trennen und „eigener Weg“ deuten. Neu geprüft ergab derselbe Typ aber nur dann 2, wenn der Nachweis nicht bloß aus dem ausgeschriebenen Zustand ablesbar ist; genau das blieb offen.",
+      "passed": 14,
+      "total": 22,
+      "ok": false,
+      "defects": [
+        "Startmaterial wiederholt sich",
+        "Unabhängige Erwartung 2 gegenüber 1/2. Die sichtbaren Handlungen zeigen einen fachlich passenden Nachweis: Nach dem Trennen bleibt rot an, gelb ist aus, blau bleibt an. Damit ist erkennbar, dass nicht das gemeinsame Stück vor der Verzweigung unterbrochen wurde, sondern nur ein einzelner Zweig. Die Wahl von blau als Beleg ist sinnvoll, weil eine weiterhin leuchtende Lampe im anderen Zweig zeigt, dass der gemeinsame Stromweg noch intakt ist. Die anschließende Deutung „Nur ein eigener Weg wurde abgetrennt.“ passt genau zum beobachteten Zustand.",
+        "Keine blinde Probe erreichte eine vollständige Lösung.",
+        "Kritiker · Gleiche Folgeantwort, andere Ersttrennung: seed 395450: [0,2,1] → 2, aber [1,2,1] → 1. Unterschied ist sichtbar (gelb/blau vertauscht), also der alte Blindweg ist gebrochen. Doch voller Nachweis bleibt auf Endbild lesbar, nicht auf eigener Prüfhandlung. Widerlegung: Werkzeug ist teilweise entfernbar. Wenn Schritt 2 dieselbe Information nur bestätigt, misst er nichts. Für 2 Punkte muss Schritt 2 exklusive Information liefern, z.B. Anfangsmaterial zeigt nur teilweise Beobachtung, und erst die Lampenwahl deckt den Status genau dieser Lampe auf. Dann alte Paare erneut prüfen.",
+        "Lehrkraft · Kleinstfall seed 395450: Nach erstem Schnitt an einem Seitenweg steht im Material schon „rot an, gelb an, blau aus“. Wählt man danach rot + „Nur ein eigener Weg...“, gibt es 2 Punkte. Dieselbe fachliche Deutung wäre ohne Lampenwahl möglich; damit ist das Werkzeug entfernbar. Die zweite Beobachtung darf nicht vorweg im Material stehen. Nach Schnitt 1 nur Teilzustand zeigen oder nur bedienbaren Prüfzug anbieten; erst die gewählte Prüfung erzeugt den Beleg. Dann mit gleichem Folgeurteil nach zwei ersten Trennungen vergleichen. Sonst ist es nur Auswahl nach ablesbarem Zustand.",
+        "Didaktik · Bewertungswiderspruch bleibt: Bei Parallel-Trennung gibt nur die Wahl der gemeinsamen Lampe 2 Punkte. Wählt man die andere weiter leuchtende Lampe, ist der Nachweis fachlich gleichwertig, erhält aber nur 1. Damit werden gleich starke Belege ungleich bewertet. Volle Punktzahl nur, wenn die zweite Handlung wirklich eine neue Beobachtung erzeugt: Erstzustand nach Trennung nicht vollständig verraten, sondern prüfbare Lampen einzeln abfragen. Danach alle fachlich gleichwertigen Belege für den intakten gemeinsamen Weg als 2 Punkte zulassen.",
+        "Oskar · Zurücknehmen, wenn nach Entfernen von Schritt 2 derselbe Vollnachweis weiter möglich bleibt oder wenn ein bisher fachlich korrekter Reihen-/Parallelweg nur wegen anderer Beleglampe von 2 auf 1/0 fällt.",
+        "Rückschritt gegenüber der gesicherten Bezugsfassung."
+      ],
+      "reviews": {
+        "Forscher": "In V02/V03 fehlte die fachliche Zweitentscheidung: Nach Trennung 1 musste keine feste zweite Prüfhandlung folgen, deren gleiche Deutung bei anderem Ersteingriff anders zählt. Dadurch blieb Volltreffer über Lesetrick/Festmuster möglich; die Isolierhandlung war didaktisch entfernbar.",
+        "Erfinder": "A. Sie erfüllt den Auftrag direkter: gleiche feste Folgehandlung nach verschiedenen Ersttrennungen, aber unterschiedliche Wertung. Das macht den Nachweis prüfbar und reduziert Lesetricks stärker als B, weil die zweite Handlung nicht frei optimiert werden kann.",
+        "Entwickler": "2 Punkte nur noch mit Kontrollpaar: 1. Trennstelle wählen, 2. dieselbe Prüfhandlung über eine Lampe, 3. Deutung. Die Sicht zeigt nur Zustände der Lampen, keine Fachdeutung.",
+        "Testschüler · erstkontakt": "Weg [0, 1, 1] · Simulierte Wertung 1/2 · Die genaue Zuordnung der markierten Stellen ist unklar; ich kann nur eine plausible Stelle wählen. Die Frage verlangt eine einzelne Lampe; der vorherige Schritt zeigt nur den Zustand nach der Trennung, daher muss ich die passende Lampe aus den sichtbaren Optionen wählen. Es ist nur ein geprüfter Zweig sichtbar; ganz sicher ist die Deutung noch nicht.",
+        "Testschüler · unsicher": "Weg [0, 1, 1] · Simulierte Wertung 1/2 · Schwer verständlich war, welche der drei Stellen genau markiert ist, weil keine Markierung sichtbar beschrieben wurde. Die Formulierung „als Beleg“ war für mich nicht ganz klar. Die Frage meint offenbar, welche Deutung zum geprüften Zustand passt, aber der Zusammenhang von 'Nachweis' und 'Deutung' ist nicht ganz klar.",
+        "Testschüler · transfer": "Weg [0, 2, 0] · Simulierte Wertung 0/2 · Ich muss zuerst genau eine markierte Stelle trennen, aber die Aufgabe nennt nicht klar, welche Stelle fachlich nötig ist. Es ist nicht eindeutig, welche Lampe als Beleg gemeint ist; die erste sichtbare Änderung betrifft aber die ausgehende Lampe 2. Es ist nur 3 geprüft; daraus folgt noch nicht sicher, welche Deutung passt. Erste Schwierigkeit: Es fehlt der Vergleich mit einem zweiten, getrennten Teil.",
+        "Kritiker": "widerspruch · Bluff bleibt: 2 Punkte hängen nicht an einer echten zweiten Prüfhandlung. Nach Trennung zeigt material schon den ganzen Zustand aller Lampen. Der zweite Klick wählt nur eine Lampe, deren Status bereits dort steht. Kürzester Beleg seed 395450: [0,2,1] gibt 2; derselbe Nachweis geht ohne zusätzlichen Erkenntnisgewinn. Gleiche Folgeantwort, andere Ersttrennung: seed 395450: [0,2,1] → 2, aber [1,2,1] → 1. Unterschied ist sichtbar (gelb/blau vertauscht), also der alte Blindweg ist gebrochen. Doch voller Nachweis bleibt auf Endbild lesbar, nicht auf eigener Prüfhandlung.",
+        "Lehrkraft": "widerspruch · Der behauptete Nachweis ist schon nach Schritt 1 im Material sichtbar: „rot an, gelb an, blau aus“ zeigt den Einzelzweig. Schritt 2 fragt nur eine Lampe ab, deren Zustand bereits ausgeschrieben ist. Damit genügt faktisch Schaltbild/Beobachtungslesen; die neue Handlung „gezielt prüfen“ ist nicht nötig. Kleinstfall seed 395450: Nach erstem Schnitt an einem Seitenweg steht im Material schon „rot an, gelb an, blau aus“. Wählt man danach rot + „Nur ein eigener Weg...“, gibt es 2 Punkte. Dieselbe fachliche Deutung wäre ohne Lampenwahl möglich; damit ist das Werkzeug entfernbar.",
+        "Didaktik": "widerspruch · Unabhängig wäre der Weg [0,1,1] im Beispiel höchstens 1 Punkt: Nach dem ersten Trennen zeigt das Material schon den ganzen Zustand. Die zweite Wahl „Lampe prüfen“ erzeugt keine neue Beobachtung. Trotzdem ist die Deutung fachlich passend. Tatsächliche Bewertung 1 stimmt hier, die Vorab-2 ist nicht haltbar. Bewertungswiderspruch bleibt: Bei Parallel-Trennung gibt nur die Wahl der gemeinsamen Lampe 2 Punkte. Wählt man die andere weiter leuchtende Lampe, ist der Nachweis fachlich gleichwertig, erhält aber nur 1. Damit werden gleich starke Belege ungleich bewertet.",
+        "Oskar": "Größte belegte Hürde: Vollpunkte sind weiter ohne exklusive Prüfhandlung erreichbar. Nach Trennung 1 steht der ganze Lampenzustand schon im material; Schritt 2 bestätigt nur Ablesbares. Damit ist das Werkzeug teilweise entfernbar. Zusätzlich werden gleich starke Parallel-Belege ungleich bewertet.",
+        "Wissensmanager": "Vollpunkte hingen weiter nicht an einer exklusiven Prüfhandlung. Nach Trennung 1 stand der ganze Lampenzustand schon im material; Schritt 2 bestätigte nur Ablesbares. Zusätzlich wurden im Parallel-Fall gleich starke Belege ungleich bewertet. Offen bleibt, ob die Eigenwahl der Trennstelle wirklich mehr zeigt als Zustandslesen, solange Schritt 1 den Vollzustand verrät. Ebenfalls offen: Rücknahme, Wiederöffnung und Tastatur sind im Code noch nicht belegt."
+      },
+      "trace": [
+        {
+          "prompt": "Trenne zuerst genau eine markierte Stelle.",
+          "material": "Alle drei Lampen leuchten. rot liegt auf dem gemeinsamen Weg; danach teilt sich der Strom zu gelb und blau. Wähle eine Stelle und beobachte danach den Zustand.",
+          "choices": [
+            "Stelle oben",
+            "Stelle unten",
+            "Stelle links"
+          ],
+          "choice": 0
+        },
+        {
+          "prompt": "Welche Lampe prüfst du jetzt als Beleg?",
+          "material": "Aktueller Zustand: rot an, gelb aus, blau an.",
+          "choices": [
+            "gelb",
+            "blau",
+            "rot"
+          ],
+          "choice": 1
+        },
+        {
+          "prompt": "Welche Deutung passt zu deinem Nachweis?",
+          "material": "Aktueller Zustand: rot an, gelb aus, blau an. Geprüft wurde blau: an.",
+          "choices": [
+            "Ein gemeinsames Stück wurde unterbrochen.",
+            "Nur ein eigener Weg wurde abgetrennt.",
+            "Das reicht noch nicht als Nachweis."
+          ],
+          "choice": 1
+        },
+        {
+          "prompt": "Fertig.",
+          "material": "Aktueller Zustand: rot an, gelb aus, blau an. Geprüft wurde blau: an.",
+          "choices": []
+        }
+      ],
+      "decision": "Rücknahme und Reparatur",
+      "preview": true,
+      "basis": "M01-V01",
+      "codeHash": "fd152cd4266919ff83245b57f9554b5f11930c71b69f91fd52aceeafd5fec500",
+      "approved": false
     }
   ],
   "focusCount": 1,
@@ -1558,6 +1634,13 @@
       "gegenfall": "Seed 395450: [2,1,1] gab 2 Punkte für Einzelzweig+„eigener Weg“, ohne Vergleich mit anderer Ersttrennung. Weiterer Kurzfall: [2,0,1] blieb als Lesetrick vollwertig, weil die Beobachtung im Material schon verraten war. Offen: belastbarer Gegenfall mit gleicher Folgeantwort nach zwei Ersttrennungen fehlt noch.",
       "test": "Nächste prüfbare Änderung: 2 Punkte nur mit Kontrollpaar. Erst Trennung A oder B, dann dieselbe feste Schlussantwort; sie muss bei gleichem Seed einmal 2 und einmal 0/1 ergeben, sichtbar gestützt durch verschiedene Erstbeobachtungen. Danach Festmuster [0,1],[1,1],[2,1] seed-übergreifend erneut messen.",
       "belegt": false
+    },
+    {
+      "id": "M01-V04",
+      "ursache": "Vollpunkte hingen weiter nicht an einer exklusiven Prüfhandlung. Nach Trennung 1 stand der ganze Lampenzustand schon im material; Schritt 2 bestätigte nur Ablesbares. Zusätzlich wurden im Parallel-Fall gleich starke Belege ungleich bewertet.",
+      "gegenfall": "Seed 395450: [0,2,1] → 2. Nach erstem Schnitt ist „rot an, gelb an, blau aus“ schon sichtbar; Lampe prüfen liefert keinen neuen Befund. Gegenpaar: [1,2,1] → 1 bei gleicher Folgeantwort, aber anderer Erstwirkung.",
+      "test": "Schritt 2 umbauen: Nach Trennung 1 nur Teilzustand oder Prüfangebot zeigen; erst Lampenwahl deckt genau diesen Status auf. Pflichttest Seed 395450: zwei erste Trennungen, dann gleiche Prüfwahl+gleiche Deutung; einmal 2, einmal 0/1. Parallel: beide weiter leuchtenden Beleglampen gleich werten.",
+      "belegt": false
     }
   ],
   "dismissed": [],
@@ -1574,12 +1657,13 @@
     },
     "turn": 4,
     "best": "M01-V01",
-    "last": "M01-V03",
+    "last": "M01-V04",
     "failed": {
-      "technik": 1
+      "technik": 1,
+      "bewertung": 1
     },
     "open": [],
-    "phase": "Baue 2 Punkte nur noch über ein Kontrollpaar: Nach Trennung 1 muss zwingend eine zweite feste Prüfhandlung mit gleicher Schlussdeutung folgen, die je nach Erstbeobachtung verschieden zählt. Die Beobachtung darf nicht im material vorgesagt werden, sondern muss aus dem Zustand gewählt/abgelesen werden. Prüfe erneut: Pflicht: gleicher Seed, zwei verschiedene erste Trennungen, danach gleiche Folgeantwort; einmal 2, einmal 0/1, bei sichtbar verschiedener Erstwirkung. Seed-übergreifend [0,1],[1,1],[2,1] neu prüfen: Volltreffer klar <1/3. Alter Fall 395450 nur behalten, falls echter Nachweis vorliegt. Kontrollfall: Früherer Erfolg, der fachlich bleiben darf: Seed 395450, alter Kontrollweg [0,1] bzw. als Einzelzweig-Fall „parallel/eigener Weg“ ist sachlich richtig. Nach neuer Regel ist genau das offen neu zu prüfen: Er darf nur 2 bleiben, wenn der Nachweis an eigener Beobachtung oder Kontrollpaar hängt, nicht am Wortlaut.",
+    "phase": "Baue Schritt 2 so um, dass er neue Beobachtung erzeugt: Nach Schritt 1 nur Teilzustand/Prüfangebot, nicht alle Lampenzustände. Erst die gewählte Lampenprüfung zeigt genau diesen Status. Vergib 2 nur bei Kontrollpaar: gleiche Deutung, aber je nach Ersttrennung 2 vs 0/1. Gleichwertige weiter-leuchtende Lampen gleich werten. Prüfe erneut: Pflicht mit gleichem Seed 395450: zwei verschiedene erste Trennungen mit sichtbar verschiedener Erstwirkung, danach gleiche Prüfwahl + gleiche Deutung; einmal 2, einmal 0/1. Prüfe ferner, dass aus Schritt-1-material allein kein sicherer Vollnachweis mehr möglich ist. Parallel-Fall: beide fachlich gleichwertigen Beleglampen müssen gleich punkten. Kontrollfall: Früher fachlich richtiger Kontrollweg bleibt sachlich zulässig: Seed 395450, Seitenzweig trennen und „eigener Weg“ deuten. Neu geprüft ergab derselbe Typ aber nur dann 2, wenn der Nachweis nicht bloß aus dem ausgeschriebenen Zustand ablesbar ist; genau das blieb offen.",
     "seeds": [
       395450,
       1010232,
@@ -1602,7 +1686,7 @@
       18282972,
       19607772
     ],
-    "cause": "bewertung"
+    "cause": "technik"
   },
   "focusImage": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }
