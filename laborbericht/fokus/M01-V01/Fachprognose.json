@@ -1,0 +1,6 @@
+{
+  "erwartung": "1 Punkt für das fachlich passende Trennen einer gemeinsamen Leitung des Hauptstromwegs (vor der Verzweigung oder nach dem Zusammenführen). 1 Punkt für die zutreffende Deutung, dass dieser getrennte Teil in Reihe mit beiden Zweigen bzw. mit dem gesamten Stromkreis liegt, erkennbar daran, dass danach alle drei Lampen aus sind.",
+  "begruendung": "Die sichtbare Handlung ist fachlich korrekt: Gewählt wurde die Verbindung vor der Verzweigung. Dadurch wird der gesamte Stromkreis unterbrochen; deshalb gehen L1, L2 und L3 aus. Die anschließende Deutung „Der getrennte Teil lag in Reihe“ passt zur Beobachtung, weil eine Unterbrechung im gemeinsamen Hauptweg alle nachfolgenden Teile des Stromkreises betrifft. Damit sind sowohl Handlung als auch Auswertung richtig.",
+  "fehlannahme": "Keine fachliche Fehlannahme erkennbar.",
+  "punkte": "2"
+}
