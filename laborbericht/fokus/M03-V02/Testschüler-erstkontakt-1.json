@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Es bleibt bei A nur ·5 sichtbar, bei B nur +4. Ich wähle die Testzahl 1, weil sie beide sichtbaren Einzel-Module direkt prüft.",
+  "huerde": "Die Wirkung des abgeschalteten Moduls ist nicht direkt sichtbar; ich muss aus dem verbleibenden Modul schließen.",
+  "aktion": 1,
+  "geraten": true
+}
