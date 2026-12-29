@@ -1,0 +1,85 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'sha256-F21g0XD6e4k8+COdXy15RM6WkW3LGVywzcctIlNyFcI='; style-src 'sha256-B1Ehg1MH/uy2AVfOt1qxVabnNN753uNi3MbAyCdxi+Y='">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oskars Aufgabenlabor · Ausprobieren</title><style>
+*{box-sizing:border-box}
+body{margin:0 auto;width:min(94%,760px);color:#133640;background:#edf4f5;font:17px/1.53 system-ui,sans-serif;overflow-wrap:anywhere}
+header,footer,.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem;padding:1.2rem 0}
+header{color:#275961}header b{font-size:1.08rem}
+main{background:white;border-radius:20px;overflow:hidden}
+.heading,.content{padding:clamp(18px,4vw,36px)}
+.heading{background:#143f49;color:white}
+h1,h2,p{margin:0}h1{font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.2;letter-spacing:-.03em}
+h2{font-size:clamp(1.18rem,3vw,1.48rem);line-height:1.3}
+#step{color:#126861;font-weight:650;margin-bottom:.5rem}
+#material{background:#ebf6f4;border-left:5px solid #19766f;padding:1rem;margin:1.1rem 0}
+#prompt,#material,button,li{white-space:pre-line}
+#options{display:grid;gap:10px}
+button{color:#073a41;cursor:pointer;background:white;text-align:left;border:1px solid #87a7ae;border-radius:10px;min-height:48px;padding:.75rem 1rem;font:inherit;font-weight:570;overflow-wrap:anywhere;touch-action:manipulation}
+button:hover:enabled{background:#e5f4f3;border-color:#1b7772}
+button:active:enabled{background:#c9ebe5}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,summary:focus-visible,h2:focus-visible{outline:3px solid #b5490b;outline-offset:3px}
+#result{color:#0f4e42;background:#cfede2;padding:1rem;font-weight:620;border-radius:10px}
+.controls{padding-bottom:0}.controls button{font-size:.96rem;padding:.65rem .8rem;background:#f2f6f7;border:0}
+details{margin-top:1.2rem;border-top:1px solid #b4cbd0}
+summary{font-weight:600;cursor:pointer;padding-top:.85rem;min-height:46px}
+ol{margin-bottom:0;padding-left:1.3rem}
+footer{color:#3c5a62;font-size:.95rem}
+@media(max-width:480px){body{font-size:16px}.controls button{padding-inline:.6rem}.controls{gap:.3rem}}
+</style></head>
+<body><header><b>GradeCrew · Oskars Aufgabenlabor</b><span>Isolierte Vorschau</span></header>
+<main><div class="heading"><h1>Sichtfeld mit Sperre: Quelle durch Gegenprobe identifizieren</h1></div>
+<div class="content">
+<noscript>Öffne diese Datei im Browser mit aktiviertem JavaScript, um den Versuch auszuprobieren.</noscript>
+<p id="step" aria-live="polite"></p><h2 id="prompt" tabindex="-1" aria-describedby="material"></h2>
+<p id="material"></p><div id="options" role="group" aria-labelledby="prompt"></div>
+<p id="result" role="status" hidden></p>
+<div class="controls"><button type="button" id="undo" disabled>Rückgängig</button>
+<button type="button" id="restart" disabled>Von vorn</button></div>
+<details id="history" hidden><summary>Meine Schritte</summary><ol id="list"></ol></details>
+</div></main>
+<footer><span>Ein Testbeispiel für Lehrkräfte. Die fachliche Abnahme steht aus.
+Die Auswahl bleibt auf diesem Gerät und wird beim Neuladen verworfen.</span></footer>
+<div id="data" hidden>[{"prompt":"Pruefe die Behauptung mit einer Sperre.","material":"Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schliesse erst genau ein Fenster.","choices":["Fenster links schliessen","Fenster mitte schliessen","Fenster rechts schliessen"],"first":1},{"prompt":"Waehle eine Pruefluke.","material":"Nach der Sperre: links gesperrt, mitte Signal, rechts kein Signal. Oeffne nun genau eine Pruefluke.","choices":["Pruefluke mitte oeffnen","Pruefluke rechts oeffnen"],"first":4},{"prompt":"Waehle eine Pruefluke.","material":"Nach der Sperre: links Signal, mitte gesperrt, rechts kein Signal. Oeffne nun genau eine Pruefluke.","choices":["Pruefluke links oeffnen","Pruefluke rechts oeffnen"],"first":6},{"prompt":"Waehle eine Pruefluke.","material":"Nach der Sperre: links Signal, mitte Signal, rechts gesperrt. Oeffne nun genau eine Pruefluke.","choices":["Pruefluke links oeffnen","Pruefluke mitte oeffnen"],"first":8},{"prompt":"Waehle die Quelle.","material":"Beobachtung unter derselben Sperre: links gesperrt, [mitte Signal], rechts kein Signal. Welche Quelle erzeugt den Start-Hinweis?","choices":["Quelle A","Quelle B","Quelle C"],"first":10},{"prompt":"Waehle die Quelle.","material":"Beobachtung unter derselben Sperre: links gesperrt, mitte Signal, [rechts kein Signal]. Welche Quelle erzeugt den Start-Hinweis?","choices":["Quelle A","Quelle B","Quelle C"],"first":13},{"prompt":"Waehle die Quelle.","material":"Beobachtung unter derselben Sperre: [links Signal], mitte gesperrt, rechts kein Signal. Welche Quelle erzeugt den Start-Hinweis?","choices":["Quelle A","Quelle B","Quelle C"],"first":16},{"prompt":"Waehle die Quelle.","material":"Beobachtung unter derselben Sperre: links Signal, mitte gesperrt, [rechts kein Signal]. Welche Quelle erzeugt den Start-Hinweis?","choices":["Quelle A","Quelle B","Quelle C"],"first":19},{"prompt":"Waehle die Quelle.","material":"Beobachtung unter derselben Sperre: [links Signal], mitte Signal, rechts gesperrt. Welche Quelle erzeugt den Start-Hinweis?","choices":["Quelle A","Quelle B","Quelle C"],"first":22},{"prompt":"Waehle die Quelle.","material":"Beobachtung unter derselben Sperre: links Signal, [mitte Signal], rechts gesperrt. Welche Quelle erzeugt den Start-Hinweis?","choices":["Quelle A","Quelle B","Quelle C"],"first":25},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":1},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":0},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":0},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":1},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":0},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":0},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":2},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":0},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":0},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":2},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":0},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":0},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":1},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":0},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":0},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":1},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":0},{"prompt":"Auftrag beendet.","material":"Deine Entscheidung wurde geprueft.","choices":[],"score":0}]</div><script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const states=JSON.parse(byId('data').textContent);
+byId('data').remove();
+const path=[0];
+function draw(moveFocus) {
+  const pos=path.length-1, index=path[pos], current=states[index], done=!current.choices.length;
+  byId('undo').disabled=byId('restart').disabled=!pos;
+  byId('step').textContent=done?'Versuch beendet':'Schritt '+(pos+1);
+  byId('prompt').textContent=current.prompt;
+  byId('material').textContent=current.material;
+  const panel=byId('options');
+  panel.replaceChildren();
+  current.choices.forEach((text,i)=>{
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=text;
+    button.addEventListener('click',()=>{
+      if(path[path.length-1]!==index)return;
+      path.push(current.first+i);
+      draw(true);
+    });
+    panel.append(button);
+  });
+  const result=byId('result');
+  result.hidden=!done;
+  result.textContent=done?'Simulierte Bewertung · '+current.score+' von 2 Punkten. Keine Note.':'';
+  byId('history').hidden=!pos;
+  byId('list').replaceChildren();
+  for(let i=1;i<=pos;i++){
+    const prev=states[path[i-1]];
+    const li=document.createElement('li');
+    li.textContent=prev.choices[path[i]-prev.first];
+    byId('list').append(li);
+  }
+  if(moveFocus)byId('prompt').focus();
+}
+byId('undo').addEventListener('click',()=>{if(path.length>1){path.pop();draw(true);}});
+byId('restart').addEventListener('click',()=>{path.length=1;draw(true);});
+draw(false);
+</script></body></html>

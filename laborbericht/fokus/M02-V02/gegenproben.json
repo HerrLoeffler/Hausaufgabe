@@ -1,0 +1,477 @@
+{
+  "blindeWege": [
+    {
+      "profil": "erstkontakt",
+      "aktionen": [
+        1,
+        0,
+        0
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Ich sehe noch keine eindeutige Zuordnung zu A, B oder C, daher ist die erste Schwierigkeit die Musterwahl.",
+        "Es gibt zwei Möglichkeiten; passend zur aktuellen Sicht wirkt links als die naheliegende Wahl, aber ich bin nicht ganz sicher, weil nur die ",
+        "Die Zuordnung der Quellen zu den Signalmustern ist nur indirekt sichtbar; die erste Schwierigkeit ist, die verbleibende Quelle aus der bishe"
+      ]
+    },
+    {
+      "profil": "unsicher",
+      "aktionen": [
+        1,
+        0,
+        0
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Unklar war, was mit \"Sperre\" genau gemeint ist; das Muster ist aber sichtbar genug.",
+        "Ich muss nun genau eine von zwei Pruefluken oeffnen; naheliegend ist links, weil dort Signal steht.",
+        "Etwas schwer war, dass die frühere Sperre und die neue Quelle miteinander verglichen werden mussten."
+      ]
+    },
+    {
+      "profil": "transfer",
+      "aktionen": [
+        2,
+        0,
+        0
+      ],
+      "fertig": true,
+      "punkte": 1,
+      "huerden": [
+        "Es ist unklar, welches Fenster die Sperre sinnvoll erfüllt; ich muss aus den sichtbaren Richtungen das passende einzelne Fenster wählen.",
+        "Beide sichtbaren Pruefluken passen zu Signal; ohne weitere Regel ist die Wahl nicht eindeutig.",
+        "Es ist nicht eindeutig, welche der beiden übrigen Quellen den Start-Hinweis erzeugt."
+      ]
+    }
+  ],
+  "weg": [
+    {
+      "prompt": "Pruefe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schliesse erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schliessen",
+        "Fenster mitte schliessen",
+        "Fenster rechts schliessen"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Waehle eine Pruefluke.",
+      "material": "Nach der Sperre: links Signal, mitte gesperrt, rechts kein Signal. Oeffne nun genau eine Pruefluke.",
+      "choices": [
+        "Pruefluke links oeffnen",
+        "Pruefluke rechts oeffnen"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Waehle die Quelle.",
+      "material": "Beobachtung unter derselben Sperre: [links Signal], mitte gesperrt, rechts kein Signal. Welche Quelle erzeugt den Start-Hinweis?",
+      "choices": [
+        "Quelle A",
+        "Quelle B",
+        "Quelle C"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Auftrag beendet.",
+      "material": "Deine Entscheidung wurde geprueft.",
+      "choices": []
+    }
+  ],
+  "vergleich": [
+    {
+      "seed": 322579,
+      "weg": [
+        1,
+        0,
+        0
+      ],
+      "gegenweg": [
+        2,
+        0,
+        0
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Pruefe die Behauptung mit einer Sperre.",
+            "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schliesse erst genau ein Fenster.",
+            "choices": [
+              "Fenster links schliessen",
+              "Fenster mitte schliessen",
+              "Fenster rechts schliessen"
+            ]
+          },
+          {
+            "prompt": "Waehle eine Pruefluke.",
+            "material": "Nach der Sperre: links Signal, mitte gesperrt, rechts kein Signal. Oeffne nun genau eine Pruefluke.",
+            "choices": [
+              "Pruefluke links oeffnen",
+              "Pruefluke rechts oeffnen"
+            ]
+          },
+          {
+            "prompt": "Waehle die Quelle.",
+            "material": "Beobachtung unter derselben Sperre: [links Signal], mitte gesperrt, rechts kein Signal. Welche Quelle erzeugt den Start-Hinweis?",
+            "choices": [
+              "Quelle A",
+              "Quelle B",
+              "Quelle C"
+            ]
+          },
+          {
+            "prompt": "Auftrag beendet.",
+            "material": "Deine Entscheidung wurde geprueft.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Pruefe die Behauptung mit einer Sperre.",
+            "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schliesse erst genau ein Fenster.",
+            "choices": [
+              "Fenster links schliessen",
+              "Fenster mitte schliessen",
+              "Fenster rechts schliessen"
+            ]
+          },
+          {
+            "prompt": "Waehle eine Pruefluke.",
+            "material": "Nach der Sperre: links Signal, mitte Signal, rechts gesperrt. Oeffne nun genau eine Pruefluke.",
+            "choices": [
+              "Pruefluke links oeffnen",
+              "Pruefluke mitte oeffnen"
+            ]
+          },
+          {
+            "prompt": "Waehle die Quelle.",
+            "material": "Beobachtung unter derselben Sperre: [links Signal], mitte Signal, rechts gesperrt. Welche Quelle erzeugt den Start-Hinweis?",
+            "choices": [
+              "Quelle A",
+              "Quelle B",
+              "Quelle C"
+            ]
+          },
+          {
+            "prompt": "Auftrag beendet.",
+            "material": "Deine Entscheidung wurde geprueft.",
+            "choices": []
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1669048,
+      "weg": [
+        1,
+        0,
+        1
+      ],
+      "gegenweg": [
+        2,
+        0,
+        1
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Pruefe die Behauptung mit einer Sperre.",
+            "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schliesse erst genau ein Fenster.",
+            "choices": [
+              "Fenster links schliessen",
+              "Fenster mitte schliessen",
+              "Fenster rechts schliessen"
+            ]
+          },
+          {
+            "prompt": "Waehle eine Pruefluke.",
+            "material": "Nach der Sperre: links kein Signal, mitte gesperrt, rechts Signal. Oeffne nun genau eine Pruefluke.",
+            "choices": [
+              "Pruefluke links oeffnen",
+              "Pruefluke rechts oeffnen"
+            ]
+          },
+          {
+            "prompt": "Waehle die Quelle.",
+            "material": "Beobachtung unter derselben Sperre: [links kein Signal], mitte gesperrt, rechts Signal. Welche Quelle erzeugt den Start-Hinweis?",
+            "choices": [
+              "Quelle A",
+              "Quelle B",
+              "Quelle C"
+            ]
+          },
+          {
+            "prompt": "Auftrag beendet.",
+            "material": "Deine Entscheidung wurde geprueft.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Pruefe die Behauptung mit einer Sperre.",
+            "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schliesse erst genau ein Fenster.",
+            "choices": [
+              "Fenster links schliessen",
+              "Fenster mitte schliessen",
+              "Fenster rechts schliessen"
+            ]
+          },
+          {
+            "prompt": "Waehle eine Pruefluke.",
+            "material": "Nach der Sperre: links kein Signal, mitte Signal, rechts gesperrt. Oeffne nun genau eine Pruefluke.",
+            "choices": [
+              "Pruefluke links oeffnen",
+              "Pruefluke mitte oeffnen"
+            ]
+          },
+          {
+            "prompt": "Waehle die Quelle.",
+            "material": "Beobachtung unter derselben Sperre: [links kein Signal], mitte Signal, rechts gesperrt. Welche Quelle erzeugt den Start-Hinweis?",
+            "choices": [
+              "Quelle A",
+              "Quelle B",
+              "Quelle C"
+            ]
+          },
+          {
+            "prompt": "Auftrag beendet.",
+            "material": "Deine Entscheidung wurde geprueft.",
+            "choices": []
+          }
+        ]
+      }
+    }
+  ],
+  "fruehereFehler": [
+    {
+      "seed": 1669048,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "vorher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Prüfe die Behauptung mit einer Sperre.",
+            "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+            "choices": [
+              "Fenster links schließen",
+              "Fenster mitte schließen",
+              "Fenster rechts schließen"
+            ]
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Pruefe die Behauptung mit einer Sperre.",
+            "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schliesse erst genau ein Fenster.",
+            "choices": [
+              "Fenster links schliessen",
+              "Fenster mitte schliessen",
+              "Fenster rechts schliessen"
+            ]
+          }
+        ]
+      },
+      "gleicheBedienfolge": true
+    },
+    {
+      "seed": 322579,
+      "actions": [
+        1,
+        0,
+        0
+      ],
+      "reason": "Alter blinder Weg",
+      "vorher": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Prüfe die Behauptung mit einer Sperre.",
+            "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+            "choices": [
+              "Fenster links schließen",
+              "Fenster mitte schließen",
+              "Fenster rechts schließen"
+            ]
+          },
+          {
+            "prompt": "Wähle eine Prüfluke.",
+            "material": "Geschlossen: mitte. Öffne nun genau eine Prüfluke.",
+            "choices": [
+              "Prüfluke links öffnen",
+              "Prüfluke rechts öffnen"
+            ]
+          },
+          {
+            "prompt": "Wähle die Quelle.",
+            "material": "Geschlossen: mitte. Prüfblick links: Signal. Welche Quelle erzeugt den Start-Hinweis?",
+            "choices": [
+              "Quelle A",
+              "Quelle B",
+              "Quelle C"
+            ]
+          },
+          {
+            "prompt": "Auftrag beendet.",
+            "material": "Deine Entscheidung wurde geprüft.",
+            "choices": []
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Pruefe die Behauptung mit einer Sperre.",
+            "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schliesse erst genau ein Fenster.",
+            "choices": [
+              "Fenster links schliessen",
+              "Fenster mitte schliessen",
+              "Fenster rechts schliessen"
+            ]
+          },
+          {
+            "prompt": "Waehle eine Pruefluke.",
+            "material": "Nach der Sperre: links Signal, mitte gesperrt, rechts kein Signal. Oeffne nun genau eine Pruefluke.",
+            "choices": [
+              "Pruefluke links oeffnen",
+              "Pruefluke rechts oeffnen"
+            ]
+          },
+          {
+            "prompt": "Waehle die Quelle.",
+            "material": "Beobachtung unter derselben Sperre: [links Signal], mitte gesperrt, rechts kein Signal. Welche Quelle erzeugt den Start-Hinweis?",
+            "choices": [
+              "Quelle A",
+              "Quelle B",
+              "Quelle C"
+            ]
+          },
+          {
+            "prompt": "Auftrag beendet.",
+            "material": "Deine Entscheidung wurde geprueft.",
+            "choices": []
+          }
+        ]
+      },
+      "gleicheBedienfolge": false
+    },
+    {
+      "seed": 322579,
+      "actions": [
+        2,
+        0,
+        0
+      ],
+      "reason": "Anderer erster Eingriff",
+      "vorher": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Prüfe die Behauptung mit einer Sperre.",
+            "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+            "choices": [
+              "Fenster links schließen",
+              "Fenster mitte schließen",
+              "Fenster rechts schließen"
+            ]
+          },
+          {
+            "prompt": "Wähle eine Prüfluke.",
+            "material": "Geschlossen: rechts. Öffne nun genau eine Prüfluke.",
+            "choices": [
+              "Prüfluke links öffnen",
+              "Prüfluke mitte öffnen"
+            ]
+          },
+          {
+            "prompt": "Wähle die Quelle.",
+            "material": "Geschlossen: rechts. Prüfblick links: Signal. Welche Quelle erzeugt den Start-Hinweis?",
+            "choices": [
+              "Quelle A",
+              "Quelle B",
+              "Quelle C"
+            ]
+          },
+          {
+            "prompt": "Auftrag beendet.",
+            "material": "Deine Entscheidung wurde geprüft.",
+            "choices": []
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Pruefe die Behauptung mit einer Sperre.",
+            "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schliesse erst genau ein Fenster.",
+            "choices": [
+              "Fenster links schliessen",
+              "Fenster mitte schliessen",
+              "Fenster rechts schliessen"
+            ]
+          },
+          {
+            "prompt": "Waehle eine Pruefluke.",
+            "material": "Nach der Sperre: links Signal, mitte Signal, rechts gesperrt. Oeffne nun genau eine Pruefluke.",
+            "choices": [
+              "Pruefluke links oeffnen",
+              "Pruefluke mitte oeffnen"
+            ]
+          },
+          {
+            "prompt": "Waehle die Quelle.",
+            "material": "Beobachtung unter derselben Sperre: [links Signal], mitte Signal, rechts gesperrt. Welche Quelle erzeugt den Start-Hinweis?",
+            "choices": [
+              "Quelle A",
+              "Quelle B",
+              "Quelle C"
+            ]
+          },
+          {
+            "prompt": "Auftrag beendet.",
+            "material": "Deine Entscheidung wurde geprueft.",
+            "choices": []
+          }
+        ]
+      },
+      "gleicheBedienfolge": false
+    }
+  ]
+}

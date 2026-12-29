@@ -1,0 +1,203 @@
+[
+  {
+    "ok": true,
+    "score": 2,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Pruefe die Behauptung mit einer Sperre.",
+        "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schliesse erst genau ein Fenster.",
+        "choices": [
+          "Fenster links schliessen",
+          "Fenster mitte schliessen",
+          "Fenster rechts schliessen"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Waehle eine Pruefluke.",
+        "material": "Nach der Sperre: links Signal, mitte gesperrt, rechts kein Signal. Oeffne nun genau eine Pruefluke.",
+        "choices": [
+          "Pruefluke links oeffnen",
+          "Pruefluke rechts oeffnen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Waehle die Quelle.",
+        "material": "Beobachtung unter derselben Sperre: [links Signal], mitte gesperrt, rechts kein Signal. Welche Quelle erzeugt den Start-Hinweis?",
+        "choices": [
+          "Quelle A",
+          "Quelle B",
+          "Quelle C"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Auftrag beendet.",
+        "material": "Deine Entscheidung wurde geprueft.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      1,
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Mitte zeigt Signal; nach dem Muster ist Mitte bei A und B dabei. Ich soll erst genau ein Fenster schließen.",
+        "huerde": "Ich sehe noch keine eindeutige Zuordnung zu A, B oder C, daher ist die erste Schwierigkeit die Musterwahl.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach der Sperre ist links Signal, Mitte gesperrt, rechts kein Signal. Es soll genau eine Prüfluke geöffnet werden.",
+        "huerde": "Es gibt zwei Möglichkeiten; passend zur aktuellen Sicht wirkt links als die naheliegende Wahl, aber ich bin nicht ganz sicher, weil nur die Sperre und das Signalmuster gegeben sind.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach der Sperre ist links Signal, mitte gesperrt, rechts kein Signal.",
+        "huerde": "Die Zuordnung der Quellen zu den Signalmustern ist nur indirekt sichtbar; die erste Schwierigkeit ist, die verbleibende Quelle aus der bisherigen Folge abzuleiten.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 2,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Pruefe die Behauptung mit einer Sperre.",
+        "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schliesse erst genau ein Fenster.",
+        "choices": [
+          "Fenster links schliessen",
+          "Fenster mitte schliessen",
+          "Fenster rechts schliessen"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Waehle eine Pruefluke.",
+        "material": "Nach der Sperre: links Signal, mitte gesperrt, rechts kein Signal. Oeffne nun genau eine Pruefluke.",
+        "choices": [
+          "Pruefluke links oeffnen",
+          "Pruefluke rechts oeffnen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Waehle die Quelle.",
+        "material": "Beobachtung unter derselben Sperre: [links Signal], mitte gesperrt, rechts kein Signal. Welche Quelle erzeugt den Start-Hinweis?",
+        "choices": [
+          "Quelle A",
+          "Quelle B",
+          "Quelle C"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Auftrag beendet.",
+        "material": "Deine Entscheidung wurde geprueft.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      1,
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Mitte zeigt Signal, also gehört sie zum Muster von A oder B. Bei \"Sperre\" ist etwas schwer verständlich, aber ich nehme die naheliegende Bedeutung: genau ein Fenster zuerst schließen.",
+        "huerde": "Unklar war, was mit \"Sperre\" genau gemeint ist; das Muster ist aber sichtbar genug.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach der Sperre ist links Signal, mitte gesperrt, rechts kein Signal. Das erste Lesen war etwas schwer, weil nicht klar war, welche Stelle mit „Prüfluke“ gemeint ist.",
+        "huerde": "Ich muss nun genau eine von zwei Pruefluken oeffnen; naheliegend ist links, weil dort Signal steht.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Unter derselben Sperre ist links Signal, mitte gesperrt, rechts kein Signal. Das wirkt so, als käme der Start-Hinweis aus Quelle A.",
+        "huerde": "Etwas schwer war, dass die frühere Sperre und die neue Quelle miteinander verglichen werden mussten.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 1,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Pruefe die Behauptung mit einer Sperre.",
+        "material": "Muster: A→nord+ost, B→ost+sued, C→nord+sued. Start: Ost zeigt Signal. Schliesse erst genau ein Fenster.",
+        "choices": [
+          "Fenster nord schliessen",
+          "Fenster ost schliessen",
+          "Fenster sued schliessen"
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Waehle eine Pruefluke.",
+        "material": "Nach der Sperre: nord Signal, ost Signal, sued gesperrt. Oeffne nun genau eine Pruefluke.",
+        "choices": [
+          "Pruefluke nord oeffnen",
+          "Pruefluke ost oeffnen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Waehle die Quelle.",
+        "material": "Beobachtung unter derselben Sperre: [nord Signal], ost Signal, sued gesperrt. Welche Quelle erzeugt den Start-Hinweis?",
+        "choices": [
+          "Quelle A",
+          "Quelle B",
+          "Quelle C"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Auftrag beendet.",
+        "material": "Deine Entscheidung wurde geprueft.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      2,
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Start: Ost zeigt Signal. Muster nennt für A nord+ost, für B ost+sued, für C nord+sued. Es soll erst genau ein Fenster geschlossen werden.",
+        "huerde": "Es ist unklar, welches Fenster die Sperre sinnvoll erfüllt; ich muss aus den sichtbaren Richtungen das passende einzelne Fenster wählen.",
+        "aktion": 2,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach der Sperre sind nord und ost Signal, sued ist gesperrt. Es soll genau eine Pruefluke geoeffnet werden.",
+        "huerde": "Beide sichtbaren Pruefluken passen zu Signal; ohne weitere Regel ist die Wahl nicht eindeutig.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach der Sperre stehen nord und ost auf Signal, sued ist gesperrt. Das passt am ehesten zu Quelle A oder C; erster Unsicherheitsgrund: nur eine sichtbare Zuordnung fehlt.",
+        "huerde": "Es ist nicht eindeutig, welche der beiden übrigen Quellen den Start-Hinweis erzeugt.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "transfer"
+  }
+]
