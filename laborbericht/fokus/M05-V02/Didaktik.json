@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Unabhaengig fachlich traegt die Fassung nicht: \"anfangs gleich salzig\" bedeutet gleiche Konzentration. Bei verschiedenen Volumina ist Deutung II \"gleich viel Salz\" damit schon vor der Verdünnung ausgeschlossen. Der Eingriff prueft nichts Neues; die Beobachtung nach Schritt 1 ist vorgegeben.",
+  "gegenfall": "Seed 374981: A 110 ml, B 80 ml, anfangs gleich salzig. Dann kann nicht zugleich nur gleich viel Salz vorliegen. Auch ohne Interaktion ist \"gleiche Konzentration\" die einzige fachlich haltbare Deutung. [1,3] muss daher 0 bleiben; ein Teilpunkt waere fachlich falsch.",
+  "eingriff": "Auftrag umstellen: Anfangsbeobachtung darf nicht schon Konzentration verraten. Statt \"gleich salzig\" braucht es eine unscharfe oder gleiche Endantwort bei zwei Hypothesen plus eine aus der Fachregel berechnete Nachbeobachtung. Die Beobachtung nach Verdünnung muss aus beiden Deutungen verschieden folgen, nicht nur behauptet werden.",
+  "kontrolle": "Pruefen, ob dieselbe volle Loesung ohne Verdünnung moeglich ist. Fuer jeden Seed beide Hypothesen rechnerisch durchspielen und nur dann 2 erlauben, wenn der gewaehlte Erstklick verschiedene Vorhersagen erzeugt. Zudem muss die Nachbeobachtung je nach Erstklick sichtbar verschieden sein und aus den Zahlen folgen.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
