@@ -1,0 +1,5 @@
+{
+  "befund": "Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle.",
+  "naechsterTest": "Regression für harte Vorrangregeln: 1) ein Pflichtfeld fehlt, sonst alles korrekt -> block. 2) eine Zahl ist falsch, sonst alles korrekt -> block. Danach noch ein Fall mit zwei null-Werten prüfen; Erwartung bleibt manual.",
+  "urteil": "ok"
+}
