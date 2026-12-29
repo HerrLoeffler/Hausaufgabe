@@ -1,0 +1,158 @@
+[
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Waehle ein Glas fuer die Wasserzugabe.",
+        "material": "Glas A: 120 ml. Glas B: 140 ml. Zwei Deutungen sind offen: I gleiche Anfangskonzentration, II nur gleich viel Salz. Du gibst genau 20 ml Wasser in ein Glas und vergleichst dann erneut per Vergleichsprobe.",
+        "choices": [
+          "Glas A verduennen",
+          "Glas B verduennen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+        "material": "Du hast Glas A verduennt. Jetzt: A 140 ml, B 140 ml. Wenn I gilt: A wirkt schwaecher als B. Wenn II gilt: Beide wirken gleich stark. Die Vergleichsprobe zeigt: A wirkt schwaecher als B.",
+        "choices": [
+          "Das spricht fuer gleiche Anfangskonzentration.",
+          "Das spricht fuer nur gleich viel Salz.",
+          "Die Probe spricht gegen nur gleich viel Salz.",
+          "Mit dieser Probe kann man die Deutungen nicht trennen.",
+          "Beide Deutungen bleiben gleich gut moeglich."
+        ],
+        "choice": 3
+      },
+      {
+        "prompt": "Die Abgabe ist abgeschlossen.",
+        "material": "A 140 ml, B 140 ml. Wenn I: A wirkt schwaecher als B. Wenn II: Beide wirken gleich stark. Beobachtung: A wirkt schwaecher als B.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      3
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es gibt zwei Gläser: A mit 120 ml und B mit 140 ml. Es soll genau 20 ml Wasser in ein Glas gegeben werden und danach mit einer Vergleichsprobe erneut verglichen werden.",
+        "huerde": "Die offene Schwierigkeit ist, welche Deutung gemeint ist: gleiche Anfangskonzentration oder nur gleich viel Salz. Dafür ist aus der Angabe kein sicheres Kriterium ersichtlich.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach dem Verdünnen zeigt die Vergleichsprobe: A wirkt schwächer als B.",
+        "huerde": "Die Probe passt sowohl zu I als auch zu II nicht eindeutig genug, weil nur der Vergleich A gegen B vorliegt.",
+        "aktion": 3,
+        "geraten": true
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 2,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Waehle ein Glas fuer die Wasserzugabe.",
+        "material": "Glas A: 120 ml. Glas B: 140 ml. Zwei Deutungen sind offen: I gleiche Anfangskonzentration, II nur gleich viel Salz. Du gibst genau 20 ml Wasser in ein Glas und vergleichst dann erneut per Vergleichsprobe.",
+        "choices": [
+          "Glas A verduennen",
+          "Glas B verduennen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+        "material": "Du hast Glas A verduennt. Jetzt: A 140 ml, B 140 ml. Wenn I gilt: A wirkt schwaecher als B. Wenn II gilt: Beide wirken gleich stark. Die Vergleichsprobe zeigt: A wirkt schwaecher als B.",
+        "choices": [
+          "Das spricht fuer gleiche Anfangskonzentration.",
+          "Das spricht fuer nur gleich viel Salz.",
+          "Die Probe spricht gegen nur gleich viel Salz.",
+          "Mit dieser Probe kann man die Deutungen nicht trennen.",
+          "Beide Deutungen bleiben gleich gut moeglich."
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Die Abgabe ist abgeschlossen.",
+        "material": "A 140 ml, B 140 ml. Wenn I: A wirkt schwaecher als B. Wenn II: Beide wirken gleich stark. Beobachtung: A wirkt schwaecher als B.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      2
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Zwei Gläser: A hat 120 ml, B hat 140 ml. Ich soll 20 ml Wasser in ein Glas geben und dann vergleichen.",
+        "huerde": "Es ist schwer verständlich, welche Deutung gemeint ist: gleiche Anfangskonzentration oder nur gleich viel Salz. Ich nehme die naheliegende Deutung mit der kleineren Menge, damit sich die Konzentration stärker ändert.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach dem Verdünnen wirkt A schwächer als B.",
+        "huerde": "Schwer verständlich war, was genau mit den zwei Deutungen nach der Vergleichsprobe unterschieden werden soll.",
+        "aktion": 2,
+        "geraten": false
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Waehle ein Glas fuer die Wasserzugabe.",
+        "material": "Glas A: 160 ml. Glas B: 90 ml. Zwei Deutungen sind offen: I gleiche Anfangskonzentration, II nur gleich viel Salz. Du gibst genau 70 ml Wasser in ein Glas und vergleichst dann erneut per Geschmacksprobe.",
+        "choices": [
+          "Glas A verduennen",
+          "Glas B verduennen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+        "material": "Du hast Glas A verduennt. Jetzt: A 230 ml, B 90 ml. Wenn I gilt: A wirkt schwaecher als B. Wenn II gilt: A wirkt schwaecher als B. Die Geschmacksprobe zeigt: A wirkt schwaecher als B.",
+        "choices": [
+          "Das spricht fuer gleiche Anfangskonzentration.",
+          "Das spricht fuer nur gleich viel Salz.",
+          "Die Probe spricht gegen nur gleich viel Salz.",
+          "Mit dieser Probe kann man die Deutungen nicht trennen.",
+          "Beide Deutungen bleiben gleich gut moeglich."
+        ],
+        "choice": 4
+      },
+      {
+        "prompt": "Die Abgabe ist abgeschlossen.",
+        "material": "A 230 ml, B 90 ml. Wenn I: A wirkt schwaecher als B. Wenn II: A wirkt schwaecher als B. Beobachtung: A wirkt schwaecher als B.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      4
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Zwei Gläser sind sichtbar: A mit 160 ml, B mit 90 ml. Es sollen genau 70 ml Wasser in ein Glas gegeben und danach per Geschmacksprobe verglichen werden. Eine offene Schwierigkeit ist, dass zwei Deutungen möglich sind: gleiche Anfangskonzentration oder nur gleich viel Salz.",
+        "huerde": "Ohne weitere Angabe ist nicht klar, welches Glas fachlich sicher die passendere Wahl ist. Der andere Weg ist, das größere Volumen zu verdünnen, damit die Änderung meist kleiner und vergleichbarer bleibt.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach der Verdünnung wirkt A schwächer als B. Das passt zu beiden offenen Deutungen, weil die Probe nur zeigt, dass A nun schwächer ist.",
+        "huerde": "Die Angaben trennen die Deutungen nicht eindeutig, weil die gleiche Probe bei I und II möglich bleibt.",
+        "aktion": 4,
+        "geraten": false
+      }
+    ],
+    "profil": "transfer"
+  }
+]

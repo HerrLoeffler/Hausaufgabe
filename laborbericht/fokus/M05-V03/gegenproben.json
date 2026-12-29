@@ -1,0 +1,397 @@
+{
+  "blindeWege": [
+    {
+      "profil": "erstkontakt",
+      "aktionen": [
+        0,
+        3
+      ],
+      "fertig": true,
+      "punkte": 0,
+      "huerden": [
+        "Die offene Schwierigkeit ist, welche Deutung gemeint ist: gleiche Anfangskonzentration oder nur gleich viel Salz. Dafür ist aus der Angabe k",
+        "Die Probe passt sowohl zu I als auch zu II nicht eindeutig genug, weil nur der Vergleich A gegen B vorliegt."
+      ]
+    },
+    {
+      "profil": "unsicher",
+      "aktionen": [
+        0,
+        2
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Es ist schwer verständlich, welche Deutung gemeint ist: gleiche Anfangskonzentration oder nur gleich viel Salz. Ich nehme die naheliegende D",
+        "Schwer verständlich war, was genau mit den zwei Deutungen nach der Vergleichsprobe unterschieden werden soll."
+      ]
+    },
+    {
+      "profil": "transfer",
+      "aktionen": [
+        0,
+        4
+      ],
+      "fertig": true,
+      "punkte": 0,
+      "huerden": [
+        "Ohne weitere Angabe ist nicht klar, welches Glas fachlich sicher die passendere Wahl ist. Der andere Weg ist, das größere Volumen zu verdünn",
+        "Die Angaben trennen die Deutungen nicht eindeutig, weil die gleiche Probe bei I und II möglich bleibt."
+      ]
+    }
+  ],
+  "weg": [
+    {
+      "prompt": "Waehle ein Glas fuer die Wasserzugabe.",
+      "material": "Glas A: 120 ml. Glas B: 140 ml. Zwei Deutungen sind offen: I gleiche Anfangskonzentration, II nur gleich viel Salz. Du gibst genau 20 ml Wasser in ein Glas und vergleichst dann erneut per Vergleichsprobe.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+      "material": "Du hast Glas A verduennt. Jetzt: A 140 ml, B 140 ml. Wenn I gilt: A wirkt schwaecher als B. Wenn II gilt: Beide wirken gleich stark. Die Vergleichsprobe zeigt: A wirkt schwaecher als B.",
+      "choices": [
+        "Das spricht fuer gleiche Anfangskonzentration.",
+        "Das spricht fuer nur gleich viel Salz.",
+        "Die Probe spricht gegen nur gleich viel Salz.",
+        "Mit dieser Probe kann man die Deutungen nicht trennen.",
+        "Beide Deutungen bleiben gleich gut moeglich."
+      ],
+      "choice": 3
+    },
+    {
+      "prompt": "Die Abgabe ist abgeschlossen.",
+      "material": "A 140 ml, B 140 ml. Wenn I: A wirkt schwaecher als B. Wenn II: Beide wirken gleich stark. Beobachtung: A wirkt schwaecher als B.",
+      "choices": []
+    }
+  ],
+  "vergleich": [
+    {
+      "seed": 374981,
+      "weg": [
+        0,
+        0
+      ],
+      "gegenweg": [
+        1,
+        0
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Waehle ein Glas fuer die Wasserzugabe.",
+            "material": "Glas A: 120 ml. Glas B: 140 ml. Zwei Deutungen sind offen: I gleiche Anfangskonzentration, II nur gleich viel Salz. Du gibst genau 20 ml Wasser in ein Glas und vergleichst dann erneut per Vergleichsprobe.",
+            "choices": [
+              "Glas A verduennen",
+              "Glas B verduennen"
+            ]
+          },
+          {
+            "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+            "material": "Du hast Glas A verduennt. Jetzt: A 140 ml, B 140 ml. Wenn I gilt: A wirkt schwaecher als B. Wenn II gilt: Beide wirken gleich stark. Die Vergleichsprobe zeigt: A wirkt schwaecher als B.",
+            "choices": [
+              "Das spricht fuer gleiche Anfangskonzentration.",
+              "Das spricht fuer nur gleich viel Salz.",
+              "Die Probe spricht gegen nur gleich viel Salz.",
+              "Mit dieser Probe kann man die Deutungen nicht trennen.",
+              "Beide Deutungen bleiben gleich gut moeglich."
+            ]
+          },
+          {
+            "prompt": "Die Abgabe ist abgeschlossen.",
+            "material": "A 140 ml, B 140 ml. Wenn I: A wirkt schwaecher als B. Wenn II: Beide wirken gleich stark. Beobachtung: A wirkt schwaecher als B.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Waehle ein Glas fuer die Wasserzugabe.",
+            "material": "Glas A: 120 ml. Glas B: 140 ml. Zwei Deutungen sind offen: I gleiche Anfangskonzentration, II nur gleich viel Salz. Du gibst genau 20 ml Wasser in ein Glas und vergleichst dann erneut per Vergleichsprobe.",
+            "choices": [
+              "Glas A verduennen",
+              "Glas B verduennen"
+            ]
+          },
+          {
+            "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+            "material": "Du hast Glas B verduennt. Jetzt: A 120 ml, B 160 ml. Wenn I gilt: A wirkt staerker als B. Wenn II gilt: A wirkt staerker als B. Die Vergleichsprobe zeigt: A wirkt staerker als B.",
+            "choices": [
+              "Das spricht fuer gleiche Anfangskonzentration.",
+              "Das spricht fuer nur gleich viel Salz.",
+              "Die Probe spricht gegen nur gleich viel Salz.",
+              "Mit dieser Probe kann man die Deutungen nicht trennen.",
+              "Beide Deutungen bleiben gleich gut moeglich."
+            ]
+          },
+          {
+            "prompt": "Die Abgabe ist abgeschlossen.",
+            "material": "A 120 ml, B 160 ml. Wenn I: A wirkt staerker als B. Wenn II: A wirkt staerker als B. Beobachtung: A wirkt staerker als B.",
+            "choices": []
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1303484,
+      "weg": [
+        1,
+        0
+      ],
+      "gegenweg": [
+        0,
+        0
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Waehle ein Glas fuer die Wasserzugabe.",
+            "material": "Glas A: 110 ml. Glas B: 70 ml. Zwei Deutungen sind offen: I gleiche Anfangskonzentration, II nur gleich viel Salz. Du gibst genau 40 ml Wasser in ein Glas und vergleichst dann erneut per Vergleichsprobe.",
+            "choices": [
+              "Glas A verduennen",
+              "Glas B verduennen"
+            ]
+          },
+          {
+            "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+            "material": "Du hast Glas B verduennt. Jetzt: A 110 ml, B 110 ml. Wenn I gilt: A wirkt staerker als B. Wenn II gilt: Beide wirken gleich stark. Die Vergleichsprobe zeigt: A wirkt staerker als B.",
+            "choices": [
+              "Das spricht fuer gleiche Anfangskonzentration.",
+              "Das spricht fuer nur gleich viel Salz.",
+              "Die Probe spricht gegen nur gleich viel Salz.",
+              "Mit dieser Probe kann man die Deutungen nicht trennen.",
+              "Beide Deutungen bleiben gleich gut moeglich."
+            ]
+          },
+          {
+            "prompt": "Die Abgabe ist abgeschlossen.",
+            "material": "A 110 ml, B 110 ml. Wenn I: A wirkt staerker als B. Wenn II: Beide wirken gleich stark. Beobachtung: A wirkt staerker als B.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Waehle ein Glas fuer die Wasserzugabe.",
+            "material": "Glas A: 110 ml. Glas B: 70 ml. Zwei Deutungen sind offen: I gleiche Anfangskonzentration, II nur gleich viel Salz. Du gibst genau 40 ml Wasser in ein Glas und vergleichst dann erneut per Vergleichsprobe.",
+            "choices": [
+              "Glas A verduennen",
+              "Glas B verduennen"
+            ]
+          },
+          {
+            "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+            "material": "Du hast Glas A verduennt. Jetzt: A 150 ml, B 70 ml. Wenn I gilt: A wirkt schwaecher als B. Wenn II gilt: A wirkt schwaecher als B. Die Vergleichsprobe zeigt: A wirkt schwaecher als B.",
+            "choices": [
+              "Das spricht fuer gleiche Anfangskonzentration.",
+              "Das spricht fuer nur gleich viel Salz.",
+              "Die Probe spricht gegen nur gleich viel Salz.",
+              "Mit dieser Probe kann man die Deutungen nicht trennen.",
+              "Beide Deutungen bleiben gleich gut moeglich."
+            ]
+          },
+          {
+            "prompt": "Die Abgabe ist abgeschlossen.",
+            "material": "A 150 ml, B 70 ml. Wenn I: A wirkt schwaecher als B. Wenn II: A wirkt schwaecher als B. Beobachtung: A wirkt schwaecher als B.",
+            "choices": []
+          }
+        ]
+      }
+    }
+  ],
+  "fruehereFehler": [
+    {
+      "seed": 3337814,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "vorher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Verduenne genau eines der beiden Glaeser mit Wasser und entscheide erst danach, was die Probe zeigt.",
+            "material": "Glas A: 110 ml. Glas B: 160 ml. Beide wirken anfangs gleich salzig. Deutung I: anfangs gleiche Konzentration. Deutung II: anfangs gleich viel Salz. Du gibst genau 15 ml Wasser zu einem Glas.",
+            "choices": [
+              "Glas A verduennen",
+              "Glas B verduennen"
+            ]
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Waehle ein Glas fuer die Wasserzugabe.",
+            "material": "Glas A: 170 ml. Glas B: 110 ml. Zwei Deutungen sind offen: I gleiche Anfangskonzentration, II nur gleich viel Salz. Du gibst genau 60 ml Wasser in ein Glas und vergleichst dann erneut per Vergleichsprobe.",
+            "choices": [
+              "Glas A verduennen",
+              "Glas B verduennen"
+            ]
+          }
+        ]
+      },
+      "gleicheBedienfolge": true
+    },
+    {
+      "seed": 1303484,
+      "actions": [
+        0,
+        0
+      ],
+      "reason": "Immer erste oder letzte Wahl erzielt zu oft volle Punkte",
+      "vorher": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Verduenne genau eines der beiden Glaeser mit Wasser und entscheide erst danach, was die Probe zeigt.",
+            "material": "Glas A: 110 ml. Glas B: 140 ml. Beide wirken anfangs gleich salzig. Deutung I: anfangs gleiche Konzentration. Deutung II: anfangs gleich viel Salz. Du gibst genau 15 ml Wasser zu einem Glas.",
+            "choices": [
+              "Glas A verduennen",
+              "Glas B verduennen"
+            ]
+          },
+          {
+            "prompt": "Welche Folgerung passt zu dieser Gegenprobe am besten?",
+            "material": "Glas A: 125 ml. Glas B: 140 ml. Nach der Wasserzugabe wirkt Glas A nun weniger salzig als Glas B.",
+            "choices": [
+              "Vorher hatten beide die gleiche Konzentration.",
+              "Vorher war nur gleich viel Salz enthalten.",
+              "Die Beobachtung spricht gegen gleich viel Salz.",
+              "Diese Probe taugt nicht, um die beiden Deutungen zu trennen."
+            ]
+          },
+          {
+            "prompt": "Die Abgabe ist abgeschlossen.",
+            "material": "Glas A: 125 ml. Glas B: 140 ml. Nach der Wasserzugabe wirkt Glas A nun weniger salzig als Glas B.",
+            "choices": []
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Waehle ein Glas fuer die Wasserzugabe.",
+            "material": "Glas A: 110 ml. Glas B: 70 ml. Zwei Deutungen sind offen: I gleiche Anfangskonzentration, II nur gleich viel Salz. Du gibst genau 40 ml Wasser in ein Glas und vergleichst dann erneut per Vergleichsprobe.",
+            "choices": [
+              "Glas A verduennen",
+              "Glas B verduennen"
+            ]
+          },
+          {
+            "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+            "material": "Du hast Glas A verduennt. Jetzt: A 150 ml, B 70 ml. Wenn I gilt: A wirkt schwaecher als B. Wenn II gilt: A wirkt schwaecher als B. Die Vergleichsprobe zeigt: A wirkt schwaecher als B.",
+            "choices": [
+              "Das spricht fuer gleiche Anfangskonzentration.",
+              "Das spricht fuer nur gleich viel Salz.",
+              "Die Probe spricht gegen nur gleich viel Salz.",
+              "Mit dieser Probe kann man die Deutungen nicht trennen.",
+              "Beide Deutungen bleiben gleich gut moeglich."
+            ]
+          },
+          {
+            "prompt": "Die Abgabe ist abgeschlossen.",
+            "material": "A 150 ml, B 70 ml. Wenn I: A wirkt schwaecher als B. Wenn II: A wirkt schwaecher als B. Beobachtung: A wirkt schwaecher als B.",
+            "choices": []
+          }
+        ]
+      },
+      "gleicheBedienfolge": false
+    },
+    {
+      "seed": 374981,
+      "actions": [
+        1,
+        3
+      ],
+      "reason": "Alter blinder Weg",
+      "vorher": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Verduenne genau eines der beiden Glaeser mit Wasser und entscheide erst danach, was die Probe zeigt.",
+            "material": "Glas A: 110 ml. Glas B: 80 ml. Beide wirken anfangs gleich salzig. Deutung I: anfangs gleiche Konzentration. Deutung II: anfangs gleich viel Salz. Du gibst genau 25 ml Wasser zu einem Glas.",
+            "choices": [
+              "Glas A verduennen",
+              "Glas B verduennen"
+            ]
+          },
+          {
+            "prompt": "Welche Folgerung passt zu dieser Gegenprobe am besten?",
+            "material": "Glas A: 110 ml. Glas B: 105 ml. Nach der Wasserzugabe wirkt Glas B nun weniger salzig als Glas A.",
+            "choices": [
+              "Vorher hatten beide die gleiche Konzentration.",
+              "Vorher war nur gleich viel Salz enthalten.",
+              "Die Beobachtung spricht gegen gleich viel Salz.",
+              "Diese Probe taugt nicht, um die beiden Deutungen zu trennen."
+            ]
+          },
+          {
+            "prompt": "Die Abgabe ist abgeschlossen.",
+            "material": "Glas A: 110 ml. Glas B: 105 ml. Nach der Wasserzugabe wirkt Glas B nun weniger salzig als Glas A.",
+            "choices": []
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Waehle ein Glas fuer die Wasserzugabe.",
+            "material": "Glas A: 120 ml. Glas B: 140 ml. Zwei Deutungen sind offen: I gleiche Anfangskonzentration, II nur gleich viel Salz. Du gibst genau 20 ml Wasser in ein Glas und vergleichst dann erneut per Vergleichsprobe.",
+            "choices": [
+              "Glas A verduennen",
+              "Glas B verduennen"
+            ]
+          },
+          {
+            "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+            "material": "Du hast Glas B verduennt. Jetzt: A 120 ml, B 160 ml. Wenn I gilt: A wirkt staerker als B. Wenn II gilt: A wirkt staerker als B. Die Vergleichsprobe zeigt: A wirkt staerker als B.",
+            "choices": [
+              "Das spricht fuer gleiche Anfangskonzentration.",
+              "Das spricht fuer nur gleich viel Salz.",
+              "Die Probe spricht gegen nur gleich viel Salz.",
+              "Mit dieser Probe kann man die Deutungen nicht trennen.",
+              "Beide Deutungen bleiben gleich gut moeglich."
+            ]
+          },
+          {
+            "prompt": "Die Abgabe ist abgeschlossen.",
+            "material": "A 120 ml, B 160 ml. Wenn I: A wirkt staerker als B. Wenn II: A wirkt staerker als B. Beobachtung: A wirkt staerker als B.",
+            "choices": []
+          }
+        ]
+      },
+      "gleicheBedienfolge": false
+    }
+  ]
+}
