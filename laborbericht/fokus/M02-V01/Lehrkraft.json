@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Der neue Nachweis ist nur teilweise neu. Gegenprobe durch eigene Sperre ist mehr als eine reine Endauswahl; gleicher Schlussklick kann je nach erster Sperre 2 oder 1 Punkt geben. Aber die aktuelle Fassung prüft nur drei feste Quellenmuster mit fast gleichem Starttext; der beobachtete Denkschritt bleibt eng und teils ablesbar.",
+  "gegenfall": "Kleinstmöglicher Unterrichtsgegenfall: Start „Mitte zeigt Signal“. Kind schließt Mitte, öffnet links, sieht Signal und wählt A. Ein zweites Kind schließt links, öffnet Mitte, sieht Signal und wählt ebenfalls A. Gleiche Endquelle, aber nur der erste Weg trennt B/C. Das muss verschieden bewertet werden.",
+  "eingriff": "Mit bestem Vorläufer vergleichen: Kontrollpaar/Quellenbeleg konnte schon Ursache-Wirkung durch gezielte Gegenprobe prüfen. Neu wäre hier nur, dass der Lernende die trennende Sperre selbst erzeugt. Dafür braucht es mehr fachlich verschiedene Muster, deutlich verschiedene Startdaten und eine neutrale Rücknahme/Probe der Bedienung.",
+  "kontrolle": "Änderungen gedanklich: andere Zahlen/Text/Bild weg ändern die Fachlogik nicht. Andere Klasse ebenfalls nicht. Neu berechnet wird nur seed→Startfenster/Quelle; Quellenmuster, Labels und Punkte-Regel bleiben fest. Der Technikhinweis zeigt zudem identische Startmaterialien für verschiedene seeds; Varianz ist derzeit zu klein belegt.",
+  "ursache": "fachlogik",
+  "urteil": "offen"
+}
