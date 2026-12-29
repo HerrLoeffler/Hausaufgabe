@@ -1,0 +1,60 @@
+{
+  "code": "export function run(x){\n  function done(prompt,material,choices,score){return {prompt:prompt,material:material,choices:choices,score:score};}\n  function bad(){return done('Eingabe ungültig.','Die Folge passt nicht zu einer gültigen Bearbeitung.',[],0);}\n  if(!x||typeof x!=='object') return bad();\n  var op=x.op, seed=(x.seed>>>0), actions=x.actions;\n  if(!Array.isArray(actions)) return bad();\n  for(var i=0;i<actions.length;i++) if(typeof actions[i]!=='number'||actions[i]!==Math.floor(actions[i])) return bad();\n\n  var carrier=seed%2; //0 Rot, 1 Grün\n  var forms=['runder','langer','kleiner','sternförmiger','ovaler'];\n  var looks=['gelblich','bräunlich','oliv','graugrün','orange','blass'];\n  var places=['oben links','mittig','unten rechts','am Rand','nahe der Mitte'];\n  var veils=['eine Mischfärbung liegt darüber','die Umgebung ist mitgefärbt','ein zweiter Farbschleier stört','ein Farbsaum überlagert die Stelle','eine Nebenfärbung verdeckt den Blick'];\n  var bg=['hell','körnig','ruhig','unruhig','fein'];\n  var f=forms[seed%forms.length];\n  var l=looks[((seed/2)|0)%looks.length];\n  var p=places[((seed/5)|0)%places.length];\n  var v=veils[((seed/11)|0)%veils.length];\n  var b=bg[((seed/17)|0)%bg.length];\n  var prompt='Lege genau einen Farbfilter auf das Mischbild und folgere dann, welche Markierung den Fleck wirklich trägt.';\n  var start='Mischbild: Ein '+f+' Fleck '+p+' wirkt '+l+'; der Hintergrund ist '+b+', und '+v+'.';\n\n  function obs(filter){\n    if(filter===2) return 2;          // nicht trennbar\n    return filter===carrier?0:1;      // 0 direkter Nachweis, 1 Konkurrenz sichtbar/Träger ausgeblendet\n  }\n  function matAfter(filter){\n    var o=obs(filter);\n    if(o===2) return 'Mit Blaufilter werden Fleck und Umgebung fast gleich dunkel. Die Stelle bleibt so nicht trennbar.';\n    if(carrier===0){\n      return filter===0\n        ? 'Mit Rotfilter bleibt die Fleckstelle klar sichtbar; die störende Schicht tritt stark zurück.'\n        : 'Mit Grünfilter bleibt vor allem die überlagernde Schicht sichtbar; die Fleckstelle selbst verschwindet im Hintergrund.';\n    }\n    return filter===1\n      ? 'Mit Grünfilter bleibt die Fleckstelle klar sichtbar; die störende Schicht tritt stark zurück.'\n      : 'Mit Rotfilter bleibt vor allem die überlagernde Schicht sichtbar; die Fleckstelle selbst verschwindet im Hintergrund.';\n  }\n  function score(filter,claim){\n    var o=obs(filter);\n    if(o===2) return claim===2?1:0;\n    if(o===0) return claim===carrier?2:0;\n    return claim===carrier?2:(claim===2?1:0);\n  }\n  function cases(){\n    var solution=carrier===0?[0,0]:[1,1];\n    var alternative=carrier===0?[1,0]:[0,1];\n    var partial=carrier===0?[2,2]:[2,2];\n    var wrong=carrier===0?[2,1]:[2,0];\n    return {solution:solution,alternative:alternative,partial:partial,wrong:wrong};\n  }\n\n  if(op==='cases'){\n    if(actions.length!==0) return bad();\n    return cases();\n  }\n  if(op!=='play') return bad();\n\n  if(actions.length===0) return done(prompt,start,['Rotfilter auflegen','Grünfilter auflegen','Blaufilter auflegen'],0);\n  var a0=actions[0];\n  if(a0<0||a0>2) return bad();\n  if(actions.length===1) return done(prompt,matAfter(a0),['Rot trägt den Fleck','Grün trägt den Fleck','mit diesem Filter nicht entscheidbar'],0);\n  var a1=actions[1];\n  if(a1<0||a1>2) return bad();\n  if(actions.length>2) return bad();\n  return done(prompt,matAfter(a0),[],score(a0,a1));\n}",
+  "rule": "Vollpunkte gibt es für zwei fachlich begründete Wege: direkter Nachweis mit passendem Farbfilter oder Ausschluss der Konkurrenz mit dem anderen Filter. Blaufilter bleibt nicht entscheidend und gibt nur bei passender Offen-Antwort 1 Punkt.",
+  "rank": [
+    0,
+    0,
+    10,
+    -3,
+    -6
+  ],
+  "failed": [
+    759226,
+    4430344,
+    6571558,
+    9121238,
+    10379832,
+    11669116,
+    12814238,
+    14866108,
+    16265424,
+    17043112,
+    19491788,
+    52733706
+  ],
+  "examples": [
+    {
+      "seed": 759226,
+      "actions": [
+        0,
+        0
+      ],
+      "reason": "Immer erste oder letzte Wahl erzielt zu oft volle Punkte"
+    },
+    {
+      "seed": 759226,
+      "actions": [
+        2,
+        2
+      ],
+      "reason": "Alter blinder Weg"
+    },
+    {
+      "seed": 759226,
+      "actions": [
+        1,
+        0
+      ],
+      "reason": "Anderer erster Eingriff"
+    }
+  ],
+  "issues": [
+    "Immer erste oder letzte Wahl erzielt zu oft volle Punkte",
+    "Keine blinde Probe erreichte eine vollständige Lösung.",
+    "Kritiker · Kürzester Gegenfall: gerader seed, z.B. 759226. [0,0] => 2 und [1,0] => 2. Nach 1. Klick ist material verschieden, aber gleiche Schlusswahl erhält gleich viele Punkte. Das widerspricht dem Erfolgskriterium. Zufall bleibt hoch: 129/528 ≈ 24%, passend zu 2 Volltreffern unter 9 Endpfaden. Für obs(filter)===1 darf die direkte Farbbehauptung nicht 2 geben. Dann nur 1 für „nicht entscheidbar“ oder 0 für falsche Überdeutung; 2 nur bei trennendem Filter obs===0 plus passender Folgerung. cases.alternative muss dann aus derselben Regel neu berechnet werden, nicht als zweiter Vollweg bestehen.",
+    "Lehrkraft · Kleinster Gegenfall: seed 0. Start: Träger Rot. Folge [1,0] ergibt Material „überlagernde Schicht sichtbar; Fleckstelle verschwindet“, aber score=2. Dieselbe Endantwort wäre auch ohne Filtertest voll erreichbar. Zahlen, leichtere Sprache, Bild weg oder andere Klasse ändern diese Logik nicht. Vollpunkte nur, wenn der erste Filter die Fleckstelle als trennenden Sichtzustand erhält und die Folgerung dazu passt. Der Gegenfilter darf höchstens 1 Punkt geben: sinnvolle Gegenprobe oder „nicht entscheidbar“. cases muss diese Regel aus derselben Fachlogik ableiten, nicht eine zweite Voll-Lösung eröffnen.",
+    "Didaktik · Seed 759226: [1,0] ergibt Material „Fleckstelle ... verschwindet im Hintergrund“ und score 2. Gleiche Endwahl [2,0] ergibt 0. Es gibt also verschiedene Beobachtungen, aber nicht genau einen trennenden Filter. Entfernt man die behauptete Eindeutigkeit des Eingriffs, bleibt Vollpunkt über Alternativweg möglich. Bewertungsregel an Ziel anpassen: 2 Punkte nur, wenn der gewählte Filter die Fleckstelle selbst sichtbar von der Störung trennt und die Folgerung dazu passt. Ausschlussweg als 1 Punkt oder eigenes Ziel kennzeichnen. Zusätzlich Fälle bauen, in denen Rot und Grün nicht symmetrisch dieselbe Logik tragen.",
+    "Oskar · Rücknehmen, wenn der Kontrollfall [0,0] bei seed 759226 seine 2 Punkte verliert, wenn cases erneut einen nicht voll spielbaren Vollweg ausgibt oder wenn Vollpunkte weiter über festes Muster 'erste/letzte Wahl' auffällig oft erreichbar sind."
+  ],
+  "technical": false
+}

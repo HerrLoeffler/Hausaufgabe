@@ -1,0 +1,64 @@
+{
+  "id": "M06-V02",
+  "title": "Mikroskopbild durch Filtertest prüfen",
+  "goal": "SuS sollen einen Bildhinweis durch eigenen Filtertest absichern: erst genau einen Farbfilter auf ein Mischbild legen, dann dieselbe Struktur erneut prüfen und folgern, welche Markierung den Fleck wirklich trägt. Beobachtbarer Erfolg: einen Störeinfluss gezielt ausblenden und die Deutung mit der veränderten Sicht begründen.",
+  "mechanism": "Vollpunkte gibt es für zwei fachlich begründete Wege: direkter Nachweis mit passendem Farbfilter oder Ausschluss der Konkurrenz mit dem anderen Filter. Blaufilter bleibt nicht entscheidend und gibt nur bei passender Offen-Antwort 1 Punkt.",
+  "change": "Referenzwege, Material nach Filter und Bewertung sind jetzt aus einer gemeinsamen Fachregel abgeleitet: seed bestimmt die Trägerfarbe; der erste Filter erzeugt genau einen Beobachtungstyp; daraus folgen zulässige Deutungen.",
+  "next": "Baue score und cases strikt aus einer Regel: 2 Punkte nur, wenn der Erstfilter die Fleckstelle als trennenden Sichtzustand erhält und die Folgerung dazu passt. Wenn die Fleckstelle verschwindet bzw. nur Störung bleibt: direkte Farbbehauptung nie 2, nur 'nicht entscheidbar' höchstens 1. Prüfe erneut: Pflicht: seed 759226 cases lesen, dann alle vier Wege in play nachspielen. [0,0]=2 muss bleiben. [1,0] muss unter 2 fallen, ideal 0; [1,2] höchstens 1. Zusätzlich gespiegelt für Gegenfarbe: bei passendem Seed [1,1]=2 und [0,1]<2. Gleiche Endwahl nach anderem Erstfilter muss verschieden bewertet werden. Kontrollfall: Früher Erfolg, erneut zu prüfen: seed 759226, [0,0]. Der Kontrollweg blieb als trennender Nachweis belegt und soll 2 Punkte behalten. Bereits belegt ist auch: verschiedene Erstfilter erzeugen verschiedenes Material nach dem ersten Klick; dieser Unterschied muss erhalten bleiben.",
+  "passed": 10,
+  "total": 22,
+  "ok": false,
+  "defects": [
+    "Immer erste oder letzte Wahl erzielt zu oft volle Punkte",
+    "Keine blinde Probe erreichte eine vollständige Lösung.",
+    "Kritiker · Kürzester Gegenfall: gerader seed, z.B. 759226. [0,0] => 2 und [1,0] => 2. Nach 1. Klick ist material verschieden, aber gleiche Schlusswahl erhält gleich viele Punkte. Das widerspricht dem Erfolgskriterium. Zufall bleibt hoch: 129/528 ≈ 24%, passend zu 2 Volltreffern unter 9 Endpfaden. Für obs(filter)===1 darf die direkte Farbbehauptung nicht 2 geben. Dann nur 1 für „nicht entscheidbar“ oder 0 für falsche Überdeutung; 2 nur bei trennendem Filter obs===0 plus passender Folgerung. cases.alternative muss dann aus derselben Regel neu berechnet werden, nicht als zweiter Vollweg bestehen.",
+    "Lehrkraft · Kleinster Gegenfall: seed 0. Start: Träger Rot. Folge [1,0] ergibt Material „überlagernde Schicht sichtbar; Fleckstelle verschwindet“, aber score=2. Dieselbe Endantwort wäre auch ohne Filtertest voll erreichbar. Zahlen, leichtere Sprache, Bild weg oder andere Klasse ändern diese Logik nicht. Vollpunkte nur, wenn der erste Filter die Fleckstelle als trennenden Sichtzustand erhält und die Folgerung dazu passt. Der Gegenfilter darf höchstens 1 Punkt geben: sinnvolle Gegenprobe oder „nicht entscheidbar“. cases muss diese Regel aus derselben Fachlogik ableiten, nicht eine zweite Voll-Lösung eröffnen.",
+    "Didaktik · Seed 759226: [1,0] ergibt Material „Fleckstelle ... verschwindet im Hintergrund“ und score 2. Gleiche Endwahl [2,0] ergibt 0. Es gibt also verschiedene Beobachtungen, aber nicht genau einen trennenden Filter. Entfernt man die behauptete Eindeutigkeit des Eingriffs, bleibt Vollpunkt über Alternativweg möglich. Bewertungsregel an Ziel anpassen: 2 Punkte nur, wenn der gewählte Filter die Fleckstelle selbst sichtbar von der Störung trennt und die Folgerung dazu passt. Ausschlussweg als 1 Punkt oder eigenes Ziel kennzeichnen. Zusätzlich Fälle bauen, in denen Rot und Grün nicht symmetrisch dieselbe Logik tragen.",
+    "Oskar · Rücknehmen, wenn der Kontrollfall [0,0] bei seed 759226 seine 2 Punkte verliert, wenn cases erneut einen nicht voll spielbaren Vollweg ausgibt oder wenn Vollpunkte weiter über festes Muster 'erste/letzte Wahl' auffällig oft erreichbar sind."
+  ],
+  "reviews": {
+    "Forscher": "Es fehlt die belegte Fachentscheidung, welcher Erstfilter bei seed 759226 trennend ist und welche Folgerung daraus zulässig bleibt. Gegenüber V01 wurde die Änderung nur gefordert, nicht nachgewiesen: cases und play sollen aus einer Regel stammen, aber für den bekannten Konflikt [1,0] vs. score 0 liegt noch kein Vorher-Nachher-Beleg vor.",
+    "Erfinder": "Ich wähle A. Prüfdifferenz ist direkt sichtbar: verschiedene erste Filter erzeugen verschiedene Restbilder, und dieselbe Endwahl kann je nach Erstfilter 2 oder <2 geben. Das passt genau zur geforderten Ausschlusslogik und erhält den Kontrollweg [0,0] leichter stabil als B.",
+    "Entwickler": "Referenzwege, Material nach Filter und Bewertung sind jetzt aus einer gemeinsamen Fachregel abgeleitet: seed bestimmt die Trägerfarbe; der erste Filter erzeugt genau einen Beobachtungstyp; daraus folgen zulässige Deutungen.",
+    "Testschüler · erstkontakt": "Weg [2, 2] · Simulierte Wertung 1/2 · Ohne weitere Angaben ist nicht eindeutig, welcher Filter den Fleck am besten sichtbar macht. Die Stelle bleibt dadurch nicht trennbar, also lässt sich nicht sicher erkennen, welche Markierung den Fleck trägt.",
+    "Testschüler · unsicher": "Weg [2, 2] · Simulierte Wertung 1/2 · Schwer verständlich war, welcher Farbfilter passend ist und was genau mit „wirklich trägt“ gemeint ist. Die Stelle bleibt so nicht trennbar; ich kann daraus nicht sicher lesen, welche Markierung den Fleck wirklich trägt.",
+    "Testschüler · transfer": "Weg [1, 2] · Simulierte Wertung 1/2 · Es ist nicht direkt sicher, welcher Farbanteil den Fleck wirklich trägt. Dann ist nicht sicher erkennbar, welche Markierung den Fleck wirklich trägt.",
+    "Kritiker": "widerspruch · Vollpunkte hängen nicht am trennenden Filter. In score() gibt auch der Gegenfilter 2 Punkte, wenn danach die Trägerfarbe genannt wird. Damit ist der Nachweisweg nicht unterscheidbar; dieselbe Endwahl wird trotz anderer Beobachtung gleich bewertet. Kürzester Gegenfall: gerader seed, z.B. 759226. [0,0] => 2 und [1,0] => 2. Nach 1. Klick ist material verschieden, aber gleiche Schlusswahl erhält gleich viele Punkte. Das widerspricht dem Erfolgskriterium. Zufall bleibt hoch: 129/528 ≈ 24%, passend zu 2 Volltreffern unter 9 Endpfaden.",
+    "Lehrkraft": "widerspruch · Der neue Nachweisweg ist nicht gesichert. Im besten Standardformat „Welche Farbe trägt den Fleck?“ wäre dieselbe Endwahl schon möglich. Hier erhält sie teils weiter 2 Punkte, obwohl der erste Filter laut Material die Fleckstelle gerade ausblendet. Dann wird die Kompetenz nur behauptet, nicht belegt. Kleinster Gegenfall: seed 0. Start: Träger Rot. Folge [1,0] ergibt Material „überlagernde Schicht sichtbar; Fleckstelle verschwindet“, aber score=2. Dieselbe Endantwort wäre auch ohne Filtertest voll erreichbar. Zahlen, leichtere Sprache, Bild weg oder andere Klasse ändern diese Logik nicht.",
+    "Didaktik": "widerspruch · Die Bewertung ist fachlich nicht sauber zur Zielbeschreibung: Für seed 759226 geben [0,0] und [1,0] beide 2 Punkte. Nach Grünfilter verschwindet die Fleckstelle; volle Punkte beruhen dann auf Ausschluss, nicht auf erneutem Prüfen derselben Struktur. Damit tragen zwei Erstfilter voll, obwohl „nur ein Filter trennt“ gefordert war. Seed 759226: [1,0] ergibt Material „Fleckstelle ... verschwindet im Hintergrund“ und score 2. Gleiche Endwahl [2,0] ergibt 0. Es gibt also verschiedene Beobachtungen, aber nicht genau einen trennenden Filter. Entfernt man die behauptete Eindeutigkeit des Eingriffs, bleibt Vollpunkt über Alternativweg möglich.",
+    "Oskar": "Größte belegte Hürde bleibt dieselbe Ursache wie M06-V01: Vollwertung folgt nicht stabil aus einer gemeinsamen Fachregel. Für seed 759226 ist [1,0] nach Nachher weiter mit score 2 belegt, obwohl das Material sagt: Fleckstelle verschwindet, sichtbar bleibt die Störung. Damit ist der Filter nicht trennend.",
+    "Wissensmanager": "Referenzwege, sichtbarer Filterbefund und score waren nicht fest an dieselbe Fachregel gebunden. Belegter Fehlversuch: seed 759226, cases nennt [1,0] als Vollweg, play gibt dafür 0; später ist sogar [1,0]=2 belegt, obwohl der Befund sagt: Fleckstelle verschwindet, Störung bleibt sichtbar. Offen blieb, ob die neue Fassung die Regel schon sauber durchhält: Es gibt widersprüchliche Belege zu [1,0] bei demselben Seed. Ungeklärt ist auch, ob über den Seedraum wirklich beide Spiegelungen stabil vorkommen und ob Vollpunkte noch über Musterwahl zu oft erreichbar sind."
+  },
+  "trace": [
+    {
+      "prompt": "Lege genau einen Farbfilter auf das Mischbild und folgere dann, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein langer Fleck oben links wirkt blass; der Hintergrund ist hell, und eine Mischfärbung liegt darüber.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ],
+      "choice": 2
+    },
+    {
+      "prompt": "Lege genau einen Farbfilter auf das Mischbild und folgere dann, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mit Blaufilter werden Fleck und Umgebung fast gleich dunkel. Die Stelle bleibt so nicht trennbar.",
+      "choices": [
+        "Rot trägt den Fleck",
+        "Grün trägt den Fleck",
+        "mit diesem Filter nicht entscheidbar"
+      ],
+      "choice": 2
+    },
+    {
+      "prompt": "Lege genau einen Farbfilter auf das Mischbild und folgere dann, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mit Blaufilter werden Fleck und Umgebung fast gleich dunkel. Die Stelle bleibt so nicht trennbar.",
+      "choices": []
+    }
+  ],
+  "decision": "Gezielt überarbeiten",
+  "preview": true,
+  "basis": "M06-V01",
+  "codeHash": "7688104145bfbeb2d218af8682b8436c5cbcf584c88e0964f6ccfbb1c14c7071",
+  "approved": false
+}
