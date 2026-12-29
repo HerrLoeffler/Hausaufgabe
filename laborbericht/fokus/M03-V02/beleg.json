@@ -1,0 +1,75 @@
+{
+  "id": "M03-V02",
+  "title": "Zahlmaschine mit Schaltertest",
+  "goal": "Lernziel: Eine verborgene Rechenregel durch einen eigenen Trennversuch prüfen. Die Lernenden sollen erst genau ein Modul abschalten, dann dieselbe Testzahl einspeisen und aus dem beobachteten Output folgern, welche Regel wirkte.",
+  "mechanism": "2 Punkte nur bei richtiger Endauswahl mit gutem Schalter und trennender Testzahl; sonst bei richtiger Endauswahl 1 oder 0.",
+  "change": "Regelpaar auf Reihenfolgevarianten umgestellt und Zahlangebot so berechnet, dass beim guten Schalter mindestens eine Testzahl nicht trennt und mindestens zwei trennen.",
+  "next": "Bewertung nur aus Kandidaten nach Schalter+Testzahl ableiten: 2 Punkte genau dann, wenn der beobachtete Output unter genau einer sichtbaren Restregel möglich ist und die Endwahl dazu passt. 1 Punkt für teilrichtig, 0 sonst. Kein hidden good. Alten Sichtbarkeitsgewinn unverändert lassen. Prüfe erneut: Pflicht: seed 144193 [1,1,0] -> 2. Alter Blindweg seed 144193 [0,0,0] bleibt 0/1. Zusatz: gleicher Seed, gleiche Testzahl, beide Schalter prüfen; wenn beide Befunde jeweils eindeutig trennen, müssen beide Wege 2 geben. Nach Abschluss weiter immer 0. Kontrollfall: Früherer Erfolg, erneut bestätigt: Die Schalterhandlung ist sofort sichtbar. Verschiedene erste Eingriffe erzeugen verschiedene Restzustände im Material. Dieser Teil blieb erhalten; offen ist nur weiter, ob die zweite Handlung überall fachlich nötig und korrekt bewertet ist.",
+  "passed": 5,
+  "total": 22,
+  "ok": false,
+  "defects": [
+    "Startmaterial wiederholt sich",
+    "Unabhängige Erwartung 1 gegenüber 0/2. Die sichtbare Leistung zeigt einen grundsätzlich passenden Ansatz: Es wurde genau ein Modul abgeschaltet und mit 0 eine passende Testzahl gewählt, die die beiden verbleibenden Operationen klar unterscheidet. Der entscheidende Auswertungsschritt ist jedoch falsch, denn aus dem Ergebnis 0 hätte A statt B gefolgert werden müssen. Damit ist die Strategie teilweise korrekt, die Entscheidung aber fachlich falsch.",
+    "Keine blinde Probe erreichte eine vollständige Lösung.",
+    "Kritiker · seed 144193: Schalter 2 aus → Testzahl 0 → Ausgabe 4. Unter den sichtbaren Regeln gilt dann A:+4, B:·5; nur A liefert 4. actions [1,1,0] ist daher fachlich voll begründet, Code gibt aber score 1. Gleiches Muster bei seed 1612857 mit [1,1,1]. Bewertung an Trennbarkeit binden, nicht an good. 2 Punkte für jede Schalter-Testzahl-Kombination, bei der der beobachtete Output unter genau einer Kandidatenregel möglich ist. Zusatztest: gleicher Seed, gleiche Zahl, beide Schalter; wenn beide Befunde eindeutig sind, müssen beide 2 Punkte geben.",
+    "Lehrkraft · Kleinster Unterrichtsgegenfall: seed 53635805. A:+1 dann·2, B:·2 dann+1. Schalter 'erstes Modul aus', Testzahl 1 ergibt bei beiden 2. Wer danach A wählt, kann 1 Punkt bekommen, obwohl der Versuch nicht trennt. Damit ist die Kompetenz 'Trennversuch wählen' nicht vollständig nachgewiesen. Prüfe dieselbe Fassung ohne Bild/mit leichterem Text/andere Klasse: Fachkern bleibt. Kritisch ist eher die Parametrik. Die Testzahlen werden neu aus seed berechnet; auch a,b, Wahrheit und guter Schalter stammen aus seed. Abhängigkeiten wirken konsistent. Nicht belegt ist nur, ob alle Seeds stets mindestens einen trennenden und einen nicht trennenden Test liefern.",
+    "Didaktik · Der belegte Gegenfall ist genau der dokumentierte Weg [0,1,1]. Vorab: teilrichtig, 1 Punkt. Tatsächlich: falsche Regelwahl, 0 Punkte. Damit liegt ein echter Bewertungswiderspruch vor. Zusätzlich wechseln die Beispiel-Seeds nur Zahlenwerte; ein Beleg für unterschiedliche Randfälle außer Parameterwechsel ist hier nicht vorgelegt. Didaktisch zu klären ist die Teilpunktregel: Soll ein sinnvoller Trennversuch mit falscher Schlussfolgerung 1 Punkt geben, muss pts() dies abbilden. Soll 0 bleiben, muss die Erwartung im Voraburteil korrigiert werden. Der Schaltereingriff selbst erzeugt aber beobachtbar verschiedene Restzustände im material.",
+    "Oskar · Zurücknehmen, wenn weiter ein fachlich eindeutiger Schalter-Testzahl-Befund unter 2 bleibt, wenn 2 Punkte noch von einer vorab markierten 'guten' Schalterseite abhängen oder wenn der alte Gegenfall [0,0,0] wieder voll wird.",
+    "Rückschritt gegenüber der gesicherten Bezugsfassung."
+  ],
+  "reviews": {
+    "Forscher": "Gegenüber M03-V01 fehlt die fachliche Auswahlentscheidung für Handlung 2. Belegt ist nur: Der Schalter ist sichtbar. Unbelegt bleibt, dass zwei Testzahlen bei gleichem guten Schalter und gleicher Endauswahl verschieden zu bewerten sind. Ohne diesen 2-vs-0/1-Fall ist die Zahlwahl weiter entfernbar.",
+    "Erfinder": "Ich wähle A. Überprüfbarer Unterschied: Bei gleichem sinnvollen Schalter und gleicher Endauswahl existieren zwei angebotene Testzahlen, von denen genau eine trennt. Bei B trennt derselbe Schalter meist schon ohne gezielte Zahl. A passt direkt zur geforderten 2-vs-0/1-Prüfung.",
+    "Entwickler": "Regelpaar auf Reihenfolgevarianten umgestellt und Zahlangebot so berechnet, dass beim guten Schalter mindestens eine Testzahl nicht trennt und mindestens zwei trennen.",
+    "Testschüler · erstkontakt": "Weg [0, 1, 1] · Simulierte Wertung 0/2 · Unklar bleibt, ob mit dem Ausschalten genau A oder nur ein Teil der Folge gemeint ist; ich nehme die erste sichtbare Option. Die Wirkung des abgeschalteten Moduls ist nicht direkt sichtbar; ich muss aus dem verbleibenden Modul schließen. Die Angabe „Testzahl 0 ergibt 0“ passt nicht direkt zu den sichtbaren Kandidaten; ich nehme die sichtbare Struktur als entscheidend und folgere aus dem ausgeschalteten ersten Modul.",
+    "Testschüler · unsicher": "Weg [0, 0, 0] · Simulierte Wertung 1/2 · Ich bin unsicher, ob mit 'erstes Modul' der erste Schritt im Kandidaten oder das erste von links gemeint ist. Unklar war, wie die Testzahl genau gemeint ist; naheliegend ist aber die sichtbare Modulwahl. Die Testzahl trennt die Kandidaten nicht sicher, weil beide bei 1 zu 5 führen.",
+    "Testschüler · transfer": "Weg [0, 0, 1] · Simulierte Wertung 1/2 · Unklar ist, welches Modul fachlich der sinnvollere andere Weg ist, weil nur die Reihenfolge A: +1 dann ·2 oder B: ·2 dann +1 sichtbar ist. Die sichtbaren Angaben nennen keine direkte Testzahl-Regel, deshalb ist nur die beste Wahl möglich. Schwierigkeit: Erstes Modul ist schon festgelegt, aber die Wirkung auf die Zahlen ist nicht vollständig sichtbar. Unklare Zuordnung der Module zum Rechenweg; der Befund allein reicht nicht sicher für A oder B.",
+    "Kritiker": "widerspruch · Widerlegung gelungen: Die 2 Punkte hängen an verborgenem good=s%2 statt am Beleg. Bei seed 144193 ist [1,1,0] nur 1 Punkt, obwohl „zweites Modul aus, Test 0 ergibt 4“ A eindeutig beweist. Kürzeste Stelle: nach Schritt 2 ist der Befund schon trennend, die Endwertung bestraft trotzdem. seed 144193: Schalter 2 aus → Testzahl 0 → Ausgabe 4. Unter den sichtbaren Regeln gilt dann A:+4, B:·5; nur A liefert 4. actions [1,1,0] ist daher fachlich voll begründet, Code gibt aber score 1. Gleiches Muster bei seed 1612857 mit [1,1,1].",
+    "Lehrkraft": "offen · Neu gegenüber Zahlentabelle ist nur der sichtbare Zwischenzustand nach Schalterwahl: Bei gleichem Kandidatenpaar ändern sich die noch wirksamen Teilregeln. Das ist im Standardformat ohne Zustandswechsel nicht beobachtbar. Aber die Endentscheidung bleibt weiter eine 2er-Auswahl; der zusätzliche Nachweis hängt vollständig an Schalter+Testzahl. Kleinster Unterrichtsgegenfall: seed 53635805. A:+1 dann·2, B:·2 dann+1. Schalter 'erstes Modul aus', Testzahl 1 ergibt bei beiden 2. Wer danach A wählt, kann 1 Punkt bekommen, obwohl der Versuch nicht trennt. Damit ist die Kompetenz 'Trennversuch wählen' nicht vollständig nachgewiesen.",
+    "Didaktik": "widerspruch · Nachweisbarer Widerspruch: Für seed 144193 und Weg [0,1,1] vergibt die Funktion 0 Punkte (Referenz wrong), das vorab abgegebene Urteil fordert 1. Fachlich ist die Endentscheidung falsch: Bei „erstes Modul aus“ liefert 0 nur bei A den Output 0. Das unabhängige Urteil und die Ist-Bewertung stimmen also nicht überein. Der belegte Gegenfall ist genau der dokumentierte Weg [0,1,1]. Vorab: teilrichtig, 1 Punkt. Tatsächlich: falsche Regelwahl, 0 Punkte. Damit liegt ein echter Bewertungswiderspruch vor. Zusätzlich wechseln die Beispiel-Seeds nur Zahlenwerte; ein Beleg für unterschiedliche Randfälle außer Parameterwechsel ist hier nicht vorgelegt.",
+    "Oskar": "Größte belegte Hürde: Die Vollwertung folgt noch nicht strikt der fachlichen Trennbarkeit. Bei seed 144193 ist [1,1,0] fachlich eindeutig, bekommt aber nur 1. Damit steuert teils eine verdeckte Gut/Schlecht-Logik statt des beobachteten Nachweises die Punkte.",
+    "Wissensmanager": "Belegte Ursache: Vollpunkte hängen noch nicht rein an fachlicher Trennbarkeit. Nach Schalter+Testzahl kann der Befund eindeutig sein, die Bewertung folgt aber teils einer verdeckten Gut/Schlecht-Logik. Offen bleibt die Seed-Breite: nicht belegt ist, ob für alle Seeds trennende und unergiebige Zahlen vorkommen. Grenze der bisherigen Reparatur: Ein alter Blindweg wurde zwar abgeschwächt, aber Fairness ist nicht gesichert. Der Gegenfall [0,0,0] soll auf 0/1 bleiben; zugleich darf kein fachlich eindeutiger Weg wie [1,1,0] unter 2 Punkten bleiben. Beides ist noch nicht gemeinsam belegt."
+  },
+  "trace": [
+    {
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Wähle jetzt eine Testzahl.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Erstes Modul aus: sichtbar bleibt nur ·5 bei A und +4 bei B.",
+      "choices": [
+        "1",
+        "0",
+        "2",
+        "4"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Welche volle Regel passt zu diesem Befund?",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Erstes Modul aus. Testzahl 0 ergibt 0.",
+      "choices": [
+        "A: +4 dann ·5",
+        "B: ·5 dann +4"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Fertig.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Testzahl 0 ergab 0.",
+      "choices": []
+    }
+  ],
+  "decision": "Rücknahme und Reparatur",
+  "preview": true,
+  "basis": "M03-V01",
+  "codeHash": "771a11deea1107d6b0b31a7c12692e6cc47536298db19a9695e7b390d448d938",
+  "approved": false
+}

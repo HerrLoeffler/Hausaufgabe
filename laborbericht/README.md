@@ -1,6 +1,6 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M03-V02/Wissensmanager.json abgerechnet
+**In Arbeit** · M03-V02 · Rücknahme und Reparatur
 
 210 API-Belege · 3.256235 USD inkl. Vorverbrauch · 8.034 von 30 EUR mit Puffer und Reservierungen
 
@@ -10,6 +10,7 @@ Jede Zeile gehört zu einer bestimmten Fassung. Gleicher Buchstabe und gleiche M
 
 | Fassung | Technik | Entscheidung | Ausprobieren |
 |---|---:|---|---|
+| [M03-V02](fokus/M03-V02/beleg.json) | 5/22 | Rücknahme und Reparatur | [Versuch](fokus/M03-V02/Ausprobieren.html) |
 | [M03-V01](fokus/M03-V01/beleg.json) | 8/22 | Gezielt überarbeiten | [Versuch](fokus/M03-V01/Ausprobieren.html) |
 | [M02-V03](fokus/M02-V03/beleg.json) | 3/22 | Offen zurückgestellt | [Versuch](fokus/M02-V03/Ausprobieren.html) |
 | [M02-V02](fokus/M02-V02/beleg.json) | 6/22 | Gezielt überarbeiten | [Versuch](fokus/M02-V02/Ausprobieren.html) |
