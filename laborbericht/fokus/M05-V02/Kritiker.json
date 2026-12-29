@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Bluff bleibt: Die Fachregel ist direkt im Startleck kodiert. Vollpunkte gibt es genau dann, wenn zuerst das kleinere Volumen gewählt wird. Kürzester Ratetrick: seed 374981, actions [1,0] => 2. Dafür reicht Startzahl lesen; die Gegenprobe selbst wird nicht gebraucht.",
+  "gegenfall": "Gleiche Schlusswahl, anderer Erstklick: seed 374981 [1,0] => 2, aber [0,0] => 0. Der Unterschied wird nicht aus einer berechneten Beobachtung hergeleitet, sondern aus first===si. Zudem meldet raten 133/528 Volltreffer; das ist >25% und verfehlt das eigene Kriterium.",
+  "eingriff": "Trennkraft aus beiden Deutungen berechnen, nicht aus 'kleineres Glas'. Die Beobachtung nach Verdünnung muss je Hypothese verschieden vorhergesagt werden; 2 Punkte nur, wenn gewählte Verdünnung diese Vorhersagen trennt und die Schlussoption genau dazu passt. Danach alle 8 Wege neu zählen.",
+  "kontrolle": "Vorheriger Einwand ist nicht gelöst: Zwar führen verschiedene Erstklicks zu verschiedenem material, aber die Bewertung bleibt an der Startordnung der Volumina aufgehängt. Kontrolltest: Für mehrere Seeds Strategie 'kleineres Glas, dann 0' prüfen; wenn immer 2 möglich ist, bleibt das Leck bestehen.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
