@@ -1,0 +1,54 @@
+{
+  "roles": {
+    "Oskar": {
+      "befund": "Der Null-Fall ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} liefert der Code block, der Vertrag verlangt manual. Die harte Blockade auf values.some(v => v === null) verhindert die geforderte manuelle Prüfung.",
+      "naechsterTest": "Nur diesen Gegenfall prüfen: revision=submitted als gleicher nichtleerer String, checks mit exakt 2,2,1,0 und genau einem null. Erwartet manual, nicht block. Danach zusätzlich einen Fall mit fehlendem Feld und einen mit falscher Zahl prüfen, damit diese weiter blocken.",
+      "urteil": "reparieren"
+    },
+    "Forscher": {
+      "befund": "Der Prüfer blockt den Vertrags-Grenzfall zu hart: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} muss manual kommen, nicht block. So wird die geforderte menschliche Prüfung im Null-Fall abgeschnitten.",
+      "naechsterTest": "Nur den kleinsten Gegenfall ausführen: revision=submitted als gleicher nichtleerer String, checks exakt 2,2,1,0 und genau ein null. Erwartet manual. Danach einen Fall mit fehlendem Feld und einen mit falscher Zahl testen; die müssen weiter blocken.",
+      "urteil": "reparieren"
+    },
+    "Erfinder": {
+      "befund": "Der Adapter verletzt den Vertrag im Null-Fall weiter: Bei identischer nichtleerer Revision und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} wird block statt manual geliefert. Fehlende Felder und falsche Zahlen werden korrekt blockiert, aber der explizit manuell zu prüfende Grenzfall ist noch nicht getrennt.",
+      "naechsterTest": "Die Null-Prüfung gezielt umstellen und nur den Gegenfall testen: revision=submitted, alle Pflichtfelder vorhanden, Werte 2,2,1,0,0 und genau ein null in checks.*. Erwartet manual. Danach separat Fall ohne Pflichtfeld und Fall mit falscher Zahl prüfen: beide müssen block bleiben.",
+      "urteil": "reparieren"
+    },
+    "Entwickler": {
+      "befund": "Der Adapter blockt den Vertrags-Grenzfall zu hart. Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* muss manual kommen; der bisherige Code liefert block. Fehlende Felder, falsche Zahlen und Typfehler bleiben weiterhin block.",
+      "naechsterTest": "Nur den kleinsten Gegenfall prüfen: revision=submitted als gleicher nichtleerer String, checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Erwartet manual. Danach getrennt einen Fall mit fehlendem Pflichtfeld und einen mit falscher Zahl testen; beide müssen block bleiben.",
+      "urteil": "reparieren",
+      "code": "export function run(x) {\n  if (x === null || typeof x !== 'object' || Array.isArray(x)) return 'block';\n  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);\n  if (!has(x, 'revision') || !has(x, 'submitted') || !has(x, 'checks')) return 'block';\n\n  const revision = x.revision;\n  const submitted = x.submitted;\n  const checks = x.checks;\n\n  if (typeof revision !== 'string' || typeof submitted !== 'string') return 'block';\n  if (revision.trim().length === 0 || submitted.trim().length === 0) return 'block';\n  if (revision !== submitted) return 'block';\n  if (checks === null || typeof checks !== 'object' || Array.isArray(checks)) return 'block';\n\n  const keys = ['solution', 'alternative', 'partial', 'wrong', 'blank'];\n  for (const key of keys) {\n    if (!has(checks, key)) return 'block';\n  }\n\n  const expected = [2, 2, 1, 0, 0];\n  let hasNull = false;\n  for (let i = 0; i < keys.length; i++) {\n    const v = checks[keys[i]];\n    if (v === null) {\n      hasNull = true;\n      continue;\n    }\n    if (typeof v !== 'number' || !Number.isFinite(v)) return 'block';\n    if (v !== expected[i]) return 'block';\n  }\n\n  return hasNull ? 'manual' : 'pass';\n}"
+    },
+    "Testschüler": {
+      "befund": "Erster Schritt: Zwei Zahlen nehmen, die nur zu einer Regel passen. Beispiel: 7 passt zur Regel „durch 7 teilbar“, aber nicht zu „durch 9 teilbar“; 9 passt umgekehrt zu „durch 9 teilbar“, aber nicht zu „durch 7 teilbar“. Mögliche Verwechslung: Man denkt vielleicht, beide Regeln hätten wegen ähnlicher Zahlen dieselben Treffer, aber 7 und 9 zeigen den Unterschied direkt.",
+      "naechsterTest": "Prüfe innerhalb bis 30 alle Vielfachen von 7 und 9 und vergleiche die Mengen: 7, 14, 21, 28 gegen 9, 18, 27.",
+      "urteil": "reparieren"
+    },
+    "Kritiker": {
+      "befund": "Kein reproduzierbarer Vertragsbruch sichtbar. Der Adapter blockt fehlende Werte, falsche Zahlen, Typfehler und ungleiche oder leere Revisionen. Der Null-Fall mit sonst korrekten Pflichtwerten führt zu manual wie gefordert; null hat nur dann Vorrang, wenn sonst alles passt.",
+      "naechsterTest": "Kleinsttest für die Grenze: revision=submitted als gleicher nichtleerer String, checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Erwartet manual. Danach ein Fall mit fehlendem Pflichtfeld und einer falschen Zahl; beide müssen block bleiben.",
+      "urteil": "ok"
+    },
+    "Fachdidaktiker": {
+      "befund": "Der Adapter erfüllt den Vertrag: Nicht-Objekte, fehlende Pflichtfelder, leere oder ungleiche Revisionen, Typfehler und falsche Zahlen werden blockiert. Der explizite Null-Grenzfall bei sonst exakt 2,2,1,0,0 wird korrekt auf manual gesetzt. Keine konkrete Vertragsverletzung im Code sichtbar.",
+      "naechsterTest": "Einen letzten Randfall prüfen: revision und submitted als derselbe nichtleere String, checks mit exakt 2,2,1,0,0 und zwei null-Werten. Erwartung bleibt manual. Danach einen Fall mit einer einzigen falschen Zahl testen; der muss block bleiben.",
+      "urteil": "ok"
+    },
+    "Wissensmanager": {
+      "befund": "Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle.",
+      "naechsterTest": "Regression für harte Vorrangregeln: 1) ein Pflichtfeld fehlt, sonst alles korrekt -> block. 2) eine Zahl ist falsch, sonst alles korrekt -> block. Danach noch ein Fall mit zwei null-Werten prüfen; Erwartung bleibt manual.",
+      "urteil": "ok"
+    }
+  },
+  "tests": {
+    "ok": true,
+    "total": 1004,
+    "passed": 1004,
+    "examples": [],
+    "salt": 1899571172
+  },
+  "contract": "Prüfe die Ergebnisse eines Bewertungsadapters. Input {revision,submitted,checks:{solution,alternative,partial,wrong,blank}}. Nur identische nichtleere String-Revisionen. Erwartung 2,2,1,0,0 als exakte Zahlen. Einzelnes oder mehrfaches null ist manuell zu prüfen. Fehlender Wert, falsche Zahl, Typfehler, leere Revision oder Abweichung hat immer Vorrang. Gib genau einen String zurück: block, manual oder pass.",
+  "approved": false
+}
