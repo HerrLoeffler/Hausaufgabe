@@ -1,0 +1,759 @@
+{
+  "ok": false,
+  "passed": 14,
+  "total": 22,
+  "defects": [
+    {
+      "seed": 4633764,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "also": 2694489
+    }
+  ],
+  "public": [
+    {
+      "seed": 395450,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. rot liegt auf dem gemeinsamen Weg; danach teilt sich der Strom zu gelb und blau. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle oben",
+        "Stelle unten",
+        "Stelle links"
+      ]
+    },
+    {
+      "seed": 1010232,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Vor der Teilung liegt 1; in den zwei Seitenwegen liegen 2 und 3. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle unten",
+        "Stelle links",
+        "Stelle oben"
+      ]
+    },
+    {
+      "seed": 2694489,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Nord ist auf dem Stück, das beide Seitenwege gemeinsam nutzen; Ost und West liegen je auf einem eigenen Seitenweg. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle unten",
+        "Stelle links",
+        "Stelle oben"
+      ]
+    },
+    {
+      "seed": 3283212,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. 1 ist auf dem Stück, das beide Seitenwege gemeinsam nutzen; 2 und 3 liegen je auf einem eigenen Seitenweg. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle unten",
+        "Stelle links",
+        "Stelle oben"
+      ]
+    },
+    {
+      "seed": 4633764,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Nord ist auf dem Stück, das beide Seitenwege gemeinsam nutzen; Ost und West liegen je auf einem eigenen Seitenweg. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle unten",
+        "Stelle links",
+        "Stelle oben"
+      ]
+    },
+    {
+      "seed": 5694644,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Ein Weg mit Nord speist zwei getrennte Wege mit Ost und West. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle unten",
+        "Stelle oben",
+        "Stelle links"
+      ]
+    },
+    {
+      "seed": 6759606,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Vor der Teilung liegt A; in den zwei Seitenwegen liegen B und C. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle unten",
+        "Stelle links",
+        "Stelle oben"
+      ]
+    },
+    {
+      "seed": 7797855,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Vor der Teilung liegt rot; in den zwei Seitenwegen liegen gelb und blau. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle links",
+        "Stelle unten",
+        "Stelle oben"
+      ]
+    },
+    {
+      "seed": 8308720,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Die Leitung führt erst über rot und verzweigt dann zu gelb und blau. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle links",
+        "Stelle oben",
+        "Stelle unten"
+      ]
+    },
+    {
+      "seed": 9057775,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. rot liegt auf dem gemeinsamen Weg; danach teilt sich der Strom zu gelb und blau. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle oben",
+        "Stelle links",
+        "Stelle unten"
+      ]
+    },
+    {
+      "seed": 10307080,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Vor der Teilung liegt rot; in den zwei Seitenwegen liegen gelb und blau. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle links",
+        "Stelle oben",
+        "Stelle unten"
+      ]
+    },
+    {
+      "seed": 11793320,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Die Leitung führt erst über rot und verzweigt dann zu gelb und blau. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle oben",
+        "Stelle unten",
+        "Stelle links"
+      ]
+    },
+    {
+      "seed": 12754890,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Ein Weg mit rot speist zwei getrennte Wege mit gelb und blau. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle unten",
+        "Stelle links",
+        "Stelle oben"
+      ]
+    },
+    {
+      "seed": 13158253,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. oben liegt auf dem gemeinsamen Weg; danach teilt sich der Strom zu mitte und unten. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle oben",
+        "Stelle links",
+        "Stelle unten"
+      ]
+    },
+    {
+      "seed": 14429662,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. 1 ist auf dem Stück, das beide Seitenwege gemeinsam nutzen; 2 und 3 liegen je auf einem eigenen Seitenweg. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle oben",
+        "Stelle links",
+        "Stelle unten"
+      ]
+    },
+    {
+      "seed": 15053563,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. oben ist auf dem Stück, das beide Seitenwege gemeinsam nutzen; mitte und unten liegen je auf einem eigenen Seitenweg. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle links",
+        "Stelle oben",
+        "Stelle unten"
+      ]
+    },
+    {
+      "seed": 16845848,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Die Leitung führt erst über oben und verzweigt dann zu mitte und unten. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle unten",
+        "Stelle oben",
+        "Stelle links"
+      ]
+    },
+    {
+      "seed": 17325210,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. rot ist auf dem Stück, das beide Seitenwege gemeinsam nutzen; gelb und blau liegen je auf einem eigenen Seitenweg. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle unten",
+        "Stelle links",
+        "Stelle oben"
+      ]
+    },
+    {
+      "seed": 18282972,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Die Leitung führt erst über 1 und verzweigt dann zu 2 und 3. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle links",
+        "Stelle unten",
+        "Stelle oben"
+      ]
+    },
+    {
+      "seed": 19607772,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Die Leitung führt erst über 1 und verzweigt dann zu 2 und 3. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle links",
+        "Stelle unten",
+        "Stelle oben"
+      ]
+    },
+    {
+      "seed": 31170369,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Ein Weg mit Nord speist zwei getrennte Wege mit Ost und West. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle unten",
+        "Stelle links",
+        "Stelle oben"
+      ]
+    },
+    {
+      "seed": 53889532,
+      "prompt": "Trenne zuerst genau eine markierte Stelle.",
+      "material": "Alle drei Lampen leuchten. Vor der Teilung liegt 1; in den zwei Seitenwegen liegen 2 und 3. Wähle eine Stelle und beobachte danach den Zustand.",
+      "choices": [
+        "Stelle oben",
+        "Stelle links",
+        "Stelle unten"
+      ]
+    }
+  ],
+  "private": [
+    {
+      "seed": 395450,
+      "solution": [
+        0,
+        2,
+        1
+      ],
+      "alternative": [
+        1,
+        2,
+        1
+      ],
+      "partial": [
+        2,
+        2,
+        0
+      ],
+      "wrong": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 1010232,
+      "solution": [
+        2,
+        1,
+        2
+      ],
+      "alternative": [
+        0,
+        1,
+        2
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 2694489,
+      "solution": [
+        2,
+        1,
+        2
+      ],
+      "alternative": [
+        0,
+        1,
+        2
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 3283212,
+      "solution": [
+        2,
+        1,
+        2
+      ],
+      "alternative": [
+        0,
+        1,
+        2
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 4633764,
+      "solution": [
+        2,
+        1,
+        2
+      ],
+      "alternative": [
+        0,
+        1,
+        2
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 5694644,
+      "solution": [
+        1,
+        2,
+        0
+      ],
+      "alternative": [
+        0,
+        2,
+        0
+      ],
+      "partial": [
+        2,
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 6759606,
+      "solution": [
+        2,
+        1,
+        2
+      ],
+      "alternative": [
+        0,
+        1,
+        2
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 7797855,
+      "solution": [
+        2,
+        0,
+        2
+      ],
+      "alternative": [
+        1,
+        0,
+        2
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 8308720,
+      "solution": [
+        1,
+        0,
+        0
+      ],
+      "alternative": [
+        2,
+        0,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 9057775,
+      "solution": [
+        0,
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        1,
+        1
+      ],
+      "partial": [
+        1,
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 10307080,
+      "solution": [
+        1,
+        0,
+        0
+      ],
+      "alternative": [
+        2,
+        0,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 11793320,
+      "solution": [
+        0,
+        2,
+        1
+      ],
+      "alternative": [
+        1,
+        2,
+        1
+      ],
+      "partial": [
+        2,
+        2,
+        0
+      ],
+      "wrong": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 12754890,
+      "solution": [
+        2,
+        1,
+        2
+      ],
+      "alternative": [
+        0,
+        1,
+        2
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 13158253,
+      "solution": [
+        0,
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        1,
+        1
+      ],
+      "partial": [
+        1,
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 14429662,
+      "solution": [
+        0,
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        1,
+        1
+      ],
+      "partial": [
+        1,
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 15053563,
+      "solution": [
+        1,
+        0,
+        0
+      ],
+      "alternative": [
+        2,
+        0,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 16845848,
+      "solution": [
+        1,
+        2,
+        0
+      ],
+      "alternative": [
+        0,
+        2,
+        0
+      ],
+      "partial": [
+        2,
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 17325210,
+      "solution": [
+        2,
+        1,
+        2
+      ],
+      "alternative": [
+        0,
+        1,
+        2
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 18282972,
+      "solution": [
+        2,
+        0,
+        2
+      ],
+      "alternative": [
+        1,
+        0,
+        2
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 19607772,
+      "solution": [
+        2,
+        0,
+        2
+      ],
+      "alternative": [
+        1,
+        0,
+        2
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 31170369,
+      "solution": [
+        2,
+        1,
+        2
+      ],
+      "alternative": [
+        0,
+        1,
+        2
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 53889532,
+      "solution": [
+        0,
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        1,
+        1
+      ],
+      "partial": [
+        1,
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "guess": {
+    "attempts": 528,
+    "full": 37,
+    "firstFull": 0,
+    "lastFull": 0
+  },
+  "failedSeeds": [
+    4633764,
+    9057775,
+    10307080,
+    11793320,
+    14429662,
+    19607772,
+    31170369,
+    53889532
+  ]
+}
