@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-10-28T16:10:20.087Z",
+  "updatedAt": "2026-12-29T11:59:57Z",
   "canonicalBaseBranch": "main",
   "allowedStates": [
     "active",
@@ -781,6 +781,14 @@
       "integrationTarget": "feature/gradecrew-app-integration",
       "state": "active",
       "handoff": "workstreams/auth-brand-alignment-20261026.md"
+    },
+    {
+      "id": "gc-tiktok-01",
+      "title": "GC-TIKTOK-01 · GradeCrew auf TikTok",
+      "primaryBranch": "docs/gc-tiktok-01",
+      "integrationTarget": "main",
+      "state": "active",
+      "handoff": "workstreams/gc-tiktok-01.md"
     }
   ]
 }

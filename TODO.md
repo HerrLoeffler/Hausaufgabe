@@ -1,5 +1,7 @@
 # GradeCrew – gemeinsame To-do-Liste
 
+- [ ] **GC-TIKTOK-01 · TikTok-Profil für GradeCrew** – Firmenpostfach und Logo geprüft. Registrierung und Profilabnahme offen. [Übergabe](workstreams/gc-tiktok-01.md)
+
 - [x] **GC-PEDAGOGY-KB-01 · Automatische Wilma-Vorschläge Live und angenommen:** Quelle694/Hosting69a993a0, beide Origins215/215 Hashes,213 Dateien/Config und Tutorial ec7 erhalten; exakte CI40959952965 grün. Martin bestätigt Vorschläge ohne KI-Start; C1/2 per KI und D2/2 ohne API sind bestätigt gespeichert. Nur A/C haben Providerbelege: insgesamt2, konservativ2178MikroEUR, Reserve0. Neue Freitexte bleiben lehrerpflichtig. Weiterführende Qualitätstests und physische Geräteabnahme sind separat offen. [Beleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md).
 
 - [x] **GC-PEDAGOGY-KB-01 · Wilma Server-Präzisierung:** Backend54f ist veröffentlicht und durch den angenommenen Frontendstand694 ergänzt. Früherer Zwischenstand wird durch den aktuellen [Productionbeleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md) abgelöst.
