@@ -35,3 +35,23 @@ Betroffen sind die Nachvollziehbarkeit der Releasebelege und die sparsame Veröf
 Für eine Aktualisierung nennt die Fachübergabe Task, Komponente, unveränderlichen Commit, Umgebung, tatsächlichen Test, Ergebnis, Grenze und nächste Aktion. Frühere Ergebnisse und Versuchshistorie bleiben erhalten. Unklare laufende Vorgänge vor Wiederholung abgleichen.
 
 Der nächste Schritt ist die unabhängige Prüfung dieses Dokumentationspatches gegen den dann aktuellen main. Danach kann der zuständige Integrationswriter die geprüften Ergänzungen übernehmen. Neue Fachstände werden erst nach gesonderter Übergabe ergänzt. Dieser Entwurf wurde lokal gesichert und weder gepusht noch als PR veröffentlicht.
+
+## 29.12.2026 · Koordinierter Stand 09:50 UTC
+
+Dieser Nachtrag führt die vorhandenen Task-IDs fort. Grundlage ist der bestehende Dokumentationszweig docs/gc-brain-project-handoff-20261228 auf 108e4b1e, main 4e09043c und der von der Zentrale bestätigte grüne Devstatus 52470836435. Die frühere Tabelle bleibt zeitlich historische Übergabe. Die folgenden Stufen stammen aus der heutigen Koordination und den benannten Belegen; sie ersetzen keine allgemeine Produktfreigabe.
+
+| Task | Belegter aktueller Umfang | Offene Grenze / nächste Stufe |
+|---|---|---|
+| GC-CLASSROOM-01 | Akzeptierter lokaler Nachabgleich des 529-Dateien-Pins; getrennte ausführbare PostgreSQL-Persistenzprüfung für Arbeitsstand und Frist über Store-/Verbindungsneustart bereitgestellt. | Die eigene read-only Nachprobe ist ausgeführt. Der gesonderte Persistenzlauf wurde dort nicht ausgeführt; er ist keine vollständige Supabase-/Klassen-/Geräteabnahme. Optional fehlender Klassen-Smoke bleibt als konkrete Prüflücke benannt. |
+| GC-RELEASE-06 | Staging 716669b6909066a0: einzige gemeldete Änderung Papierkorrektur. Separates vorbereitetes Design b022f5d2 mit unabhängigem Nachtest, Reviewpin d3ba0217. | Aus dem Designpin keinen Deploy ableiten. Kein Productionwechsel. |
+| GC-BILLING-PLAN-01 | Rechnung nach Vollzahlung lokal repariert, Pin 23fe7115. Beleganzeige und PDF-Abruf sind getrennte Schritte. Sandbox im Browser erreichbar, Hetzner-Fenster inaktiv. | Aktivierung offen. Eigenständiger lokaler PDF-Folgepin 0f5675ec: 179 HTTP-Anfragen, 88 Ablehnungen, fiktive Zahlungen und private Testdateien geprüft; noch nicht ausgerollt. Keine reale Zahlungsfreigabe. |
+| GC-AI-ROUTING-02 | Auf regulärem Staging genau ein Remy-Auftrag zur Prozentrechnung; durch Emmi zu Freitext geändert und gespeichert. | Begrenzter tatsächlicher Stagingbeleg, kein Nachweis dauerhaften KI-Betriebs im deutschen Serverbetrieb. Keine neue Modellrunde durch diesen Dokumentationsauftrag. |
+| GC-LAUNCH-CONTROLS-01-PRIVACY | Isolierte deutsche Serverumgebung: 532-Dateien-Stand 64d6861ff92cc7ca6a5e8a2e66e21d3dbf3e9738 einschließlich Design 7dddb104 um 09:49:55 UTC installiert, alle Hashes und unveränderte Bestandsdienste bestätigt. Um 09:50:16 UTC PostgreSQL 17.6, Supabase GoTrue 2.200.0, 137 Funktionen und 422 Webdateien bestätigt. | Getrennter Betriebsstand; keine Migration bestehender Konten oder Produktivumschaltung. Keine allgemeine Datenfluss-/Rechtsfreigabe daraus. |
+
+Die Betreiberbelege pg28/joined29/deploy.json und pg28/joined29/probe.json bestätigen im isolierten deutschen Betrieb Registrierung, interne Postfachbestätigung, Anmeldung, Ablehnung eines fremden Geräts, Abmeldung und null Rest-Sitzungen. GET-Hashvergleich für app.js, Workspace, Klassenarbeitszeit und beide Designdateien grün. Das Programm bleibt dauerhaft eingerichtet; flüchtige Prüfprozesse und Testdaten wurden laut Betreiber entfernt. Keine Konto-, Vergleichs- oder Testidentitäten werden in dieser Übergabe veröffentlicht.
+
+Nächste Schritte bleiben taskgebunden: vollständige Klassen-/Geräte-/Persistenzabnahme ergänzen, den noch lokalen PDF-Pin gesondert übernehmen, KI-Dauerbetrieb getrennt belegen und jede Kontenmigration beziehungsweise Produktionsumschaltung ausdrücklich bestätigen. Diese Dokumentation startet weder CI noch Dienste, Anmeldung, Modelle, Zahlungen oder Deployment. Frühere Belege bleiben erhalten.
+
+### Ergänzung bis 09:51:29 UTC
+
+Regulärer echter Staging-Versuch: Remy erstellte eine fiktive Mathematikaufgabe, Emmi überarbeitete sie zu Freitext, die sichere Schüleransicht speicherte genau eine fiktive Lösung. Danach wurde die Freigabe wieder geschlossen. Wilma lieferte einen echten begründeten Vorschlag von 2/2. Kein tatsächlicher Bewertungseintrag wurde übernommen; Kosten sind nicht belegt. Dies ist ausdrücklich kein KI-Betriebsnachweis für Deutschland und ändert keinen Produktionsstatus.

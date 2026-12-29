@@ -963,3 +963,17 @@ Production: f048ed1a, Hosting-only. Logo, Headline und Original-Crew bleiben bei
 - [ ] **GC-LAUNCH-CONTROLS-01-PRIVACY** · Übergebenen isolierten fiktiven Anmeldeversuch auf seinen Umfang begrenzen. Hetzner-AVV einschließlich Webhosting-Zuordnung ist im Datenschutz-Fachstand dokumentiert. Schulvereinbarungen, konkreter Auftragsumfang, Betriebsnachweise und externe Abnahme bleiben offen. PR480 bleibt Entwurf; Benutzerübernahme und allgemeine Datenflussfreigabe sind nicht belegt.
 
 Quelle ist die Koordinationsübergabe vom 28.12.2026, 20:19 UTC mit begrenztem GitHub-Metadatenabgleich. PR482/483 bleiben offene Entwürfe, zusätzliche Sprachen zurückgestellt. Die historischen Angaben und der bestehende Release Train werden durch diese Ergänzung nicht ersetzt.
+
+## 29.12.2026 · Koordinierte Fortsetzung · Stand 09:50 UTC
+
+- [x] **GC-BRAIN-01** · Bestehende [gemeinsame Übergabe](workstreams/gc-brain-project-handoff-20261228.md) um den heutigen begrenzten Sachstand ergänzt; main 4e09043c, gemeldeter Devstatus 52470836435 grün. Frühere Historie erhalten.
+- [x] **GC-CLASSROOM-01** · Lokaler 529-Dateien-Nachabgleich akzeptiert. Getrennte PostgreSQL-Persistenzprobe bereitgestellt; deren Ausführung und vollständige Klassen-/Geräteabnahme bleiben offen.
+- [x] **GC-RELEASE-06** · Staging 716669b6909066a0 mit ausschließlich Papierkorrektur dokumentiert. Design b022f5d2 / Review d3ba0217 separat geprüft, kein daraus abgeleiteter Deploy.
+- [ ] **GC-BILLING-PLAN-01** · Lokaler Vollzahlungsfix 23fe7115, Beleganzeige und PDF getrennt. PDF-Folgepin 0f5675ec mit 179 HTTP / 88 Ablehnungen lokal geprüft, noch nicht ausgerollt; Aktivierung offen, Hetzner-Fenster inaktiv.
+- [ ] **GC-AI-ROUTING-02** · Genau ein regulärer Stagingauftrag Prozentrechnung, durch Emmi zu Freitext geändert und gespeichert. Dauerbetrieb im deutschen Serverbetrieb gesondert nachweisen.
+- [x] **GC-LAUNCH-CONTROLS-01-PRIVACY** · Isolierte deutsche Installation 64d6861f mit 532 Hashes und Design 7dddb104 am 29.12. um 09:49:55 UTC, getrennte Supabase-/PG-Anmeldeprobe 09:50:16 UTC bestätigt; Betreiberbelege pg28/joined29/{deploy,probe}.json.
+- [ ] **GC-LAUNCH-CONTROLS-01-PRIVACY / GC-RELEASE-06** · Keine Migration bestehender Konten, allgemeine Freigabe oder Produktionsumschaltung aus diesen begrenzten Belegen ableiten. Weitere Stufen erst mit eigener Quittung fortschreiben.
+
+Quelle: koordinierte Fachübergaben 09:49–09:50 UTC; keine neuen Produktprüfungen durch diesen Dokumentationspatch. Kein neuer PR, CI-, Zahlungs-, Modell- oder Deploymentstart.
+
+- Ergänzung 09:51:29 UTC, **GC-AI-ROUTING-02 / GC-PEDAGOGY-KB-01**: begrenzter echter Stagingweg Remy → Emmi/Freitext → sichere Schüleransicht mit einer fiktiven gespeicherten Lösung → Freigabe geschlossen → begründeter Wilma-Vorschlag 2/2 bestätigt. Keine Bewertung übernommen, Kosten unbelegt, kein KI-Betriebsnachweis Deutschland.
