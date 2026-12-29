@@ -102,3 +102,10 @@ Werkbank unter tools/oskar-werkbank/hetzner. port.py prüft das vollständige pr
 Nächster Schritt im privaten Betrieb ist eine getrennte Sitzungsprüfung des Overlays. Danach V2-Teamdienst mit persönlicher Testify-Zuordnung und abgeglichenen offenen Vorgängen, Pilot- und Auftragskonto anbinden. Kein paralleler Anbieterstart. Das private 137er-Register allein gibt remyMehrfeld30Review nicht frei. Produktionswechsel, Auth-Konten, Datei- und Datenabgleich, Jobs und DNS bleiben separat offen.
 
 10:00 UTC. PR 485, Code cf7f0f5f. 536 Ausgangsdateien geprüft, 15 Dateien im Overlay, 200 Varianten und Zugriffssperren lokal bestanden. Serverseitige Syntax geprüft. Betreiberprüfung operate29.py verify endet schon lokal bei fdesetup status mit Exit 15. Kein Nachweis über den FileVault-Zustand, kein neuer Serverzugriff. Nächster Schritt ist der Abgleich über den verbundenen Betreiber des privaten Pakets. Keine Produktionsänderung.
+
+
+## 29.12.2026 · OSKAR-0b9f576c · Chat-Automatik pausiert
+
+- [x] Stündliche ChatGPT-Aufgabe „Oskars Aufgabenlabor verbessern“ pausiert. Rücklesen bestätigt paused und is_enabled=false. Letzter Lauf abgeschlossen um 13:40 MEZ, Ergebnis cdc336ef. Die Regel zur lokalen Ersatzentwicklung bei gesperrtem Zugang erklärt die automatischen Codeänderungen. Nicht selbstständig reaktivieren oder durch einen anderen Chat ersetzen.
+- [ ] Separater Testify-Dienst auf Hetzner bleibt ohne aktuellen Start- oder Betriebsnachweis. Die Chatpause ist kein serverseitiger Stopp. Kein neuer Modellaufruf oder Buchungsversuch durch diese Änderung. Auftrag, Versuchshistorie und einmalige 30-EUR-Grenze unverändert. Kein automatischer Neustart aus der alten Übergabe.
+- Release unverändert branch_only für den privaten Einbau. Keine Änderung an Hosting, Produktion oder Firebase.
