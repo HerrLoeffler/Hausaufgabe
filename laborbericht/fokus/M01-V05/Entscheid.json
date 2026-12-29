@@ -1,0 +1,8 @@
+{
+  "befund": "Größte belegte Hürde ist weiter fachliche Varianz statt reiner Benennung: Es liegt nur dieselbe Topologie mit umbenannten Rollen vor. Damit ist der neue Leistungsnachweis nicht gegen den Standard gesichert; Startmaterial wiederholt sich bereits seed-übergreifend.",
+  "auftrag": "Baue aus seed mindestens zwei fachlich verschiedene Netzstrukturen, nicht nur neue Namen/Reihenfolgen: z.B. gemeinsames Stück vor der Verzweigung und gemeinsames Stück nach Zusammenführung. Leite Trennstellen, lokale Erstwirkung, prüfbare Lampen und Wertung vollständig aus derselben Struktur ab.",
+  "gegenprobe": "Pflicht: gleicher Bewertungsweg in beiden Strukturen. Je Struktur ein Seed mit gleicher Deutung, aber zwei Ersttrennungen + gleicher Prüfwahl: einmal 2, einmal 0/1. Zusätzlich zwei Seeds mit verschiedenem Startmaterial und verschiedenem korrekten Vollweg; bloßes Umbenennen zählt nicht.",
+  "ruecknahme": "Wenn nur Texte, Farben, Lampennamen oder choice-Reihenfolgen variieren, aber dieselbe Lösungsstrategie und derselbe Nachweis bleiben, Änderung zurücknehmen. Ebenso zurücknehmen, falls der bisher zulässige Parallel-Alternativweg oder die exklusive Prüfbeobachtung aus Schritt 2 verloren geht.",
+  "ursache": "fachlogik",
+  "behalten": true
+}
