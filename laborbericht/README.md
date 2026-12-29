@@ -1,6 +1,6 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M04-V03/Wissensmanager.json abgerechnet
+**In Arbeit** · M04-V03 · Offen zurückgestellt
 
 277 API-Belege · 4.515872 USD inkl. Vorverbrauch · 10.929 von 30 EUR mit Puffer und Reservierungen
 
@@ -10,6 +10,7 @@ Jede Zeile gehört zu einer bestimmten Fassung. Gleicher Buchstabe und gleiche M
 
 | Fassung | Technik | Entscheidung | Ausprobieren |
 |---|---:|---|---|
+| [M04-V03](fokus/M04-V03/beleg.json) | 0/22 | Offen zurückgestellt | [Versuch](fokus/M04-V03/Ausprobieren.html) |
 | [M04-V02](fokus/M04-V02/beleg.json) | 15/22 | Gezielt überarbeiten | [Versuch](fokus/M04-V02/Ausprobieren.html) |
 | [M04-V01](fokus/M04-V01/beleg.json) | 11/22 | Gezielt überarbeiten | [Versuch](fokus/M04-V01/Ausprobieren.html) |
 | [M03-V03](fokus/M03-V03/beleg.json) | 0/22 | Offen zurückgestellt | [Versuch](fokus/M03-V03/Ausprobieren.html) |

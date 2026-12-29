@@ -1,0 +1,68 @@
+{
+  "id": "M04-V03",
+  "title": "Quellenkette mit Widerruf trennen",
+  "goal": "Lernende sollen die verlässlichste Quelle zu einer Behauptung prüfen: erst genau einen Weitergabeschritt widerrufen, dann aus der veränderten Kette folgern, ob zwei Meldungen unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+  "mechanism": "Nach Widerruf werden linke/rechte Ursprünge per Pfadsuche aus derselben Kantenliste berechnet. Vollwertung nur, wenn genau ein Seiten-Widerruf nichtleere verschiedene Ursprünge erzeugt und „Unabhängig belegt“ gewählt wird. Gleiche/leerende Lage führt nie zu 2; Stammkante max. 1.",
+  "change": "Gemeinsame Kantenlogik für Restquellen und Bewertung; zweiter bewertungsfreier Klick entfernt. 2 Punkte nur bei genau einem Seiten-Widerruf mit sichtbarer Trennung und passender Schlusswahl.",
+  "next": "Baue Kanten, erreichbare Ursprünge je Meldung nach genau einem Widerruf und Score aus EINER Datenquelle. Definiere 2 Punkte nur dann, wenn der Widerruf genau auf einer Seite einen Ursprung entfernt, die andere Seite ihn behält und die Schlusswahl dazu passt. Symmetrische Seitenfälle gleich bewerten; Stammkante max. 1. Prüfe erneut: Pflicht: seed 220641. Ein trennender Seiten-Widerruf + passende Schlusswahl =2. Der symmetrische Gegen-Seitenwiderruf mit gleicher Fachlage ebenfalls =2. Stammkanten-Widerruf + gleiche Schlusswahl <2. Mindestens ein weiterer erster Widerruf mit derselben Schlusswahl =0/1. cases aus derselben Regel ableiten. Kontrollfall: Früherer Erfolg, erneut bestätigt: Nach Schritt 1 wird der Zustand neu berechnet; material ändert sich und die choices wechseln in die Folgerungsphase. Der alte brauchbare Teil bleibt: Widerruf erzeugt einen neuen sichtbaren Zustand, statt nur umbenannt zu werden.",
+  "passed": 0,
+  "total": 22,
+  "ok": false,
+  "defects": [
+    "Startmaterial wiederholt sich",
+    "Referenzweg falsch gewertet oder nicht abgeschlossen",
+    "Unabhängige Erwartung 0 gegenüber 1/2. Sichtbar gewählt wurde jedoch „Schwarzes Brett → Linke Meldung“. Danach ist links weiterhin durch „Bibliothek“ gestützt, rechts aber noch durch „Büro“ über das Schwarze Brett und zusätzlich durch „Bibliothek“. Damit gibt es noch zwei mögliche unabhängige Herkünfte (Bibliothek und Büro). Die gezogene Folgerung „Nur dieselbe Herkunft oder zu schwach“ passt daher nicht zum selbst hergestellten Restnetz. Weder der widerrufene Schritt noch die Schlussentscheidung sind fachlich richtig.",
+    "Keine blinde Probe erreichte eine vollständige Lösung.",
+    "Kritiker · Kürzester konkrete Unterschied: seed 220641. Weg A [1,0] ⇒ 2 Punkte. Weg B [4,1] ⇒ 1 Punkt. Beide erzeugen verschiedene Restmengen auf links/rechts, also unabhängige Belege nach Widerruf eines Seitenastes. Die neue Fassung löst den alten Einwand daher nicht vollständig. Bewertung an der Fachregel statt an side===3 festmachen: 2 Punkte für jeden genau einen Seiten-Widerruf, nach dem eine Seite einen Ursprung verliert und die andere ihn behält, plus passende Schlusswahl „Unabhängig belegt“. cases.alternative dann aus derselben Regel ableiten, nicht hart codieren.",
+    "Lehrkraft · Kleinstfall: seed 220641. Widerruf „Bibliothek → Rechte Meldung“, dann „Nur dieselbe Herkunft oder zu schwach“. Erwartung nach Zieltext: 2, weil genau ein Seiten-Widerruf die gemeinsame Herkunft trennt. Beobachtet: 1. Damit fällt ein trennender Widerruf auf denselben Befund wie ein nicht trennender Stamm- oder Brett-Widerruf zurück. Vor Beibehalt der Mechanik erst Fachregel klären: Welche Seiten-Widerrufe sollen 2 Punkte geben — nur links, rechts oder beide symmetrisch? Dann cases und Bewertung aus derselben Regel ableiten, nicht aus Positionssuche good/alt. Zusatzprobe: anderer Text, Bild weg, andere Klasse, neue Zahlen dürfen die Punktlogik nicht ändern.",
+    "Didaktik · Seed 220641: Nach Widerruf „Bibliothek → Rechte Meldung“ bleibt links „Büro / Bibliothek“, rechts „Büro“. Das ist ebenso trennend wie bei „Bibliothek → Linke Meldung“. Trotzdem erhält nur [1,0] 2 Punkte; [4,1] ist im Code auf 1 festgelegt. Bewertung aus derselben Fachregel für beide Seiten ableiten: 2 Punkte bei jedem Seiten-Widerruf, der genau eine gemeinsame Herkunft sichtbar trennt und zur passenden Schlusswahl führt; Stamm-Widerruf höchstens 1. Referenzfälle danach neu aus der Regel erzeugen, nicht hart auf side===3 zuschneiden.",
+    "Oskar · Zurücknehmen, falls 2 Punkte weiter über feste Kantenposition, links/rechts-Sonderfall oder hart codierte solution/alternative entstehen; ebenso wenn material nach Schritt 1 nicht genau die für die Bewertung genutzten Restursprünge zeigt.",
+    "Rückschritt gegenüber der gesicherten Bezugsfassung."
+  ],
+  "reviews": {
+    "Forscher": "Es fehlt die fachliche Entscheidung: Welcher eine Widerruf trennt gemeinsame von unabhängiger Herkunft tatsächlich? Dafür muss nach Schritt 1 aus derselben Kantenrepräsentation sichtbar entschieden werden: gleicher Ursprung, verschiedene Ursprünge oder keine tragfähige Quelle. Ohne diese Beobachtung bleibt nur Endaussagen-Zählen wie im Standardformat.",
+    "Erfinder": "Ich wähle A. Sie ist näher am belegten Bedarf: Der erste Eingriff selbst muss die fachliche Beobachtung ändern. A entfernt den entbehrlichen Reihenfolgeklick, bindet Bewertung direkt an die nach Widerruf sichtbaren Restursprünge und macht den Gegenbeweis klar: gleiche Schlusswahl nach Stammkante bleibt unter 2.",
+    "Entwickler": "Gemeinsame Kantenlogik für Restquellen und Bewertung; zweiter bewertungsfreier Klick entfernt. 2 Punkte nur bei genau einem Seiten-Widerruf mit sichtbarer Trennung und passender Schlusswahl.",
+    "Testschüler · erstkontakt": "Weg [3, 1] · Simulierte Wertung 1/2 · Ein Weitergabeschritt soll widerrufen werden; danach muss die Unabhängigkeit der Meldungen neu bewertet werden. Ich sehe als erste Schwierigkeit, dass das Schwarze Brett beide Meldungen doppelt bündelt und dadurch eine Meldung nicht mehr getrennt belegt wäre. Die zwei Meldungen haben damit keine klar getrennten Quellen mehr; mindestens eine gemeinsame Herkunft bleibt möglich.",
+    "Testschüler · unsicher": "Weg [3, 1] · Simulierte Wertung 1/2 · Unklar war, welchen einzelnen Weitergabeschritt ich genau widerrufen soll und welche der beiden Meldungen als links/rechts gemeint ist. Unklar war, ob „übrig rechts: Büro / Bibliothek“ noch als echte Doppelbelegung zählt oder schon zu schwach ist.",
+    "Testschüler · transfer": "Weg [3, 0] · Simulierte Wertung 0/2 · Es ist nicht eindeutig, ob nach dem Widerruf genau eine Meldung noch unabhängig belegt bleibt oder ob beide dann auf dieselbe Quelle zurückfallen. Es ist unklar, ob die verbleibenden Hinweise wirklich zwei unabhängige Wege darstellen oder nur dieselbe Herkunft doppelt zeigen.",
+    "Kritiker": "widerspruch · Widerlegung gelungen: Die mitgelieferte Referenz „alternative“ ist fachlich nicht gleichwertig bewertet. Bei seed 220641 liefert actions [4,1] nur 1 Punkt. Nach Schritt 1 bleibt links Büro/Bibliothek, rechts Büro; das ist derselbe Trennfall wie spiegelbildlich bei [1,0], aber score bleibt <2. Kürzester konkrete Unterschied: seed 220641. Weg A [1,0] ⇒ 2 Punkte. Weg B [4,1] ⇒ 1 Punkt. Beide erzeugen verschiedene Restmengen auf links/rechts, also unabhängige Belege nach Widerruf eines Seitenastes. Die neue Fassung löst den alten Einwand daher nicht vollständig.",
+    "Lehrkraft": "widerspruch · Die neue Handlung ist nur teilweise neu. Gegenüber bloßem Quellen-Markieren entsteht zwar ein veränderter Zustand nach Widerruf. Aber der volle Nachweis gelingt hier nicht stabil: derselbe Fachfall seed 220641 liefert für den fachlich begründeten Alternativweg [4,1] nur 1 statt 2 Punkt. Damit ist die Trennung der Herkunft nicht verlässlich bewertet. Kleinstfall: seed 220641. Widerruf „Bibliothek → Rechte Meldung“, dann „Nur dieselbe Herkunft oder zu schwach“. Erwartung nach Zieltext: 2, weil genau ein Seiten-Widerruf die gemeinsame Herkunft trennt. Beobachtet: 1. Damit fällt ein trennender Widerruf auf denselben Befund wie ein nicht trennender Stamm- oder Brett-Widerruf zurück.",
+    "Didaktik": "widerspruch · Bewertungswiderspruch belegt: Für seed 220641 ist [4,1] als alternative mit 2 Punkten referenziert, der Code gibt 1. Fachlich sind Widerruf „b→L“ und „b→R“ symmetrisch; beide erzeugen beobachtbar verschiedene Restquellen und können dieselbe Schlussart „unabhängig belegt“ tragen. Seed 220641: Nach Widerruf „Bibliothek → Rechte Meldung“ bleibt links „Büro / Bibliothek“, rechts „Büro“. Das ist ebenso trennend wie bei „Bibliothek → Linke Meldung“. Trotzdem erhält nur [1,0] 2 Punkte; [4,1] ist im Code auf 1 festgelegt.",
+    "Oskar": "Hauptmangel bleibt fachlogisch: Vollwertung ist nicht aus derselben Trennregel abgeleitet wie der sichtbare Restzustand. Belegt an seed 220641: fachlich symmetrische Seiten-Widerrufe werden ungleich bewertet; damit hängt 2 Punkte noch an Positionslogik statt an beobachteter Quellenabhängigkeit.",
+    "Wissensmanager": "Belegte Ursache: Vollwertung folgt noch nicht durchgehend derselben Kantenlogik wie der sichtbare Restzustand. Bei seed 220641 werden fachlich symmetrische Seiten-Widerrufe ungleich bewertet; 2 Punkte hängen teils an Position/Label statt an beobachteter Trennung der Herkunft. Nicht belegt sind Seed-Breite, echte fachliche Vielfalt der Startdaten und ob genau ein trennender Erstwiderruf pro Seed existiert. Ebenfalls offen: ob cases vollständig aus derselben Fachregel kommen oder teils noch hart codierte Referenzwege enthalten."
+  },
+  "trace": [
+    {
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Probe startet heute. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Bibliothek.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Probe startet heute“",
+        "Bibliothek → Linke Meldung zu „Probe startet heute“",
+        "Büro → Schwarzes Brett",
+        "Schwarzes Brett → Linke Meldung zu „Probe startet heute“",
+        "Bibliothek → Rechte Meldung zu „Probe startet heute“"
+      ],
+      "choice": 3
+    },
+    {
+      "prompt": "Folgere aus der veränderten Kette.",
+      "material": "Widerrufen: Schwarzes Brett → Linke Meldung zu „Probe startet heute“. Übrig links: Bibliothek. Übrig rechts: Büro / Bibliothek.",
+      "choices": [
+        "Unabhängig belegt",
+        "Nur dieselbe Herkunft oder zu schwach"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Abgeschlossen.",
+      "material": "Übrig links: Bibliothek. Übrig rechts: Büro / Bibliothek.",
+      "choices": []
+    }
+  ],
+  "decision": "Offen zurückgestellt",
+  "preview": true,
+  "basis": "M04-V01",
+  "codeHash": "e95478db0a2b7e8105dee329cf41e1dc91ea0df503b3d94dd0a045e34a70037e",
+  "approved": false
+}
