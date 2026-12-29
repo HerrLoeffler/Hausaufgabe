@@ -1,0 +1,5 @@
+{
+  "befund": "Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
+  "naechsterTest": "Den Null-Pfad isoliert prüfen: revision=submitted, alle Pflichtfelder korrekt, dann blank=null und separat partial=null. Erwartung jeweils manual. Danach einen Fall mit fehlendem checks-Schlüssel testen, um block-Vorrang zu sichern.",
+  "urteil": "reparieren"
+}
