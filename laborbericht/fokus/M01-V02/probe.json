@@ -1,0 +1,692 @@
+{
+  "ok": false,
+  "passed": 0,
+  "total": 22,
+  "defects": [
+    {
+      "seed": 3283212,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "also": 2694489
+    },
+    {
+      "seed": 395450,
+      "actions": [],
+      "reason": "Mehr als ein Drittel der Zufallsversuche mit voller Punktzahl",
+      "full": 183,
+      "trials": 528
+    }
+  ],
+  "public": [
+    {
+      "seed": 395450,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Eine Lampe liegt im gemeinsamen Weg, zwei liegen in zwei Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Z trennen",
+        "Stelle Y trennen",
+        "Stelle X trennen"
+      ]
+    },
+    {
+      "seed": 1010232,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Zwei Teilwege treffen sich wieder zu einem gemeinsamen Weg mit einer weiteren Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Z trennen",
+        "Stelle X trennen",
+        "Stelle Y trennen"
+      ]
+    },
+    {
+      "seed": 2694489,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Ein gemeinsamer Weg speist zwei Teilwege mit je einer Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle X trennen",
+        "Stelle Z trennen",
+        "Stelle Y trennen"
+      ]
+    },
+    {
+      "seed": 3283212,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Ein gemeinsamer Weg speist zwei Teilwege mit je einer Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Z trennen",
+        "Stelle X trennen",
+        "Stelle Y trennen"
+      ]
+    },
+    {
+      "seed": 4633764,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Ein gemeinsamer Weg speist zwei Teilwege mit je einer Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Z trennen",
+        "Stelle X trennen",
+        "Stelle Y trennen"
+      ]
+    },
+    {
+      "seed": 5694644,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Vor dem Aufteilen liegt eine Lampe, in jedem Teilweg liegt eine weitere. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Z trennen",
+        "Stelle Y trennen",
+        "Stelle X trennen"
+      ]
+    },
+    {
+      "seed": 6759606,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Zwei Teilwege treffen sich wieder zu einem gemeinsamen Weg mit einer weiteren Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Z trennen",
+        "Stelle X trennen",
+        "Stelle Y trennen"
+      ]
+    },
+    {
+      "seed": 7797855,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Zwei Teilwege treffen sich wieder zu einem gemeinsamen Weg mit einer weiteren Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle X trennen",
+        "Stelle Z trennen",
+        "Stelle Y trennen"
+      ]
+    },
+    {
+      "seed": 8308720,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Eine Lampe ist gemeinsam, die beiden anderen liegen in getrennten Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Y trennen",
+        "Stelle X trennen",
+        "Stelle Z trennen"
+      ]
+    },
+    {
+      "seed": 9057775,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Eine Lampe liegt im gemeinsamen Weg, zwei liegen in zwei Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle X trennen",
+        "Stelle Y trennen",
+        "Stelle Z trennen"
+      ]
+    },
+    {
+      "seed": 10307080,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Zwei Teilwege treffen sich wieder zu einem gemeinsamen Weg mit einer weiteren Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Y trennen",
+        "Stelle X trennen",
+        "Stelle Z trennen"
+      ]
+    },
+    {
+      "seed": 11793320,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Eine Lampe ist gemeinsam, die beiden anderen liegen in getrennten Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Z trennen",
+        "Stelle Y trennen",
+        "Stelle X trennen"
+      ]
+    },
+    {
+      "seed": 12754890,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Vor dem Aufteilen liegt eine Lampe, in jedem Teilweg liegt eine weitere. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Z trennen",
+        "Stelle X trennen",
+        "Stelle Y trennen"
+      ]
+    },
+    {
+      "seed": 13158253,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Eine Lampe liegt im gemeinsamen Weg, zwei liegen in zwei Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle X trennen",
+        "Stelle Y trennen",
+        "Stelle Z trennen"
+      ]
+    },
+    {
+      "seed": 14429662,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Ein gemeinsamer Weg speist zwei Teilwege mit je einer Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Y trennen",
+        "Stelle X trennen",
+        "Stelle Z trennen"
+      ]
+    },
+    {
+      "seed": 15053563,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Ein gemeinsamer Weg speist zwei Teilwege mit je einer Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle X trennen",
+        "Stelle Y trennen",
+        "Stelle Z trennen"
+      ]
+    },
+    {
+      "seed": 16845848,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Eine Lampe ist gemeinsam, die beiden anderen liegen in getrennten Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Z trennen",
+        "Stelle Y trennen",
+        "Stelle X trennen"
+      ]
+    },
+    {
+      "seed": 17325210,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Ein gemeinsamer Weg speist zwei Teilwege mit je einer Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Z trennen",
+        "Stelle X trennen",
+        "Stelle Y trennen"
+      ]
+    },
+    {
+      "seed": 18282972,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Eine Lampe ist gemeinsam, die beiden anderen liegen in getrennten Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Z trennen",
+        "Stelle X trennen",
+        "Stelle Y trennen"
+      ]
+    },
+    {
+      "seed": 19607772,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Eine Lampe ist gemeinsam, die beiden anderen liegen in getrennten Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Z trennen",
+        "Stelle X trennen",
+        "Stelle Y trennen"
+      ]
+    },
+    {
+      "seed": 31652485,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Ein gemeinsamer Weg speist zwei Teilwege mit je einer Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle X trennen",
+        "Stelle Y trennen",
+        "Stelle Z trennen"
+      ]
+    },
+    {
+      "seed": 53637949,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Eine Lampe ist gemeinsam, die beiden anderen liegen in getrennten Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle X trennen",
+        "Stelle Y trennen",
+        "Stelle Z trennen"
+      ]
+    }
+  ],
+  "private": [
+    {
+      "seed": 395450,
+      "solution": [
+        2,
+        0
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 1010232,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 2694489,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 3283212,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 4633764,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 5694644,
+      "solution": [
+        2,
+        0
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 6759606,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 7797855,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 8308720,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        0,
+        1
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 9057775,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 10307080,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        0,
+        1
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 11793320,
+      "solution": [
+        2,
+        0
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 12754890,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 13158253,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 14429662,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        0,
+        1
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 15053563,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 16845848,
+      "solution": [
+        2,
+        0
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 17325210,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 18282972,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 19607772,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 31652485,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 53637949,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    }
+  ],
+  "guess": {
+    "attempts": 528,
+    "full": 183,
+    "firstFull": 7,
+    "lastFull": 0
+  },
+  "failedSeeds": [
+    395450,
+    1010232,
+    2694489,
+    3283212,
+    4633764,
+    5694644,
+    6759606,
+    7797855,
+    8308720,
+    9057775,
+    10307080,
+    11793320,
+    12754890,
+    13158253,
+    14429662,
+    15053563,
+    16845848,
+    17325210,
+    18282972,
+    19607772,
+    31652485,
+    53637949
+  ]
+}
