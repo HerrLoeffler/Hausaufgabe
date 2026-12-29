@@ -1,0 +1,206 @@
+[
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Trenne zuerst genau eine Stelle.",
+        "material": "Zu Beginn leuchten alle drei Lampen. 1 liegt im gemeinsamen Stück; danach teilen sich zwei Wege mit 2 und 3. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+        "choices": [
+          "Stelle K2 trennen",
+          "Stelle K3 trennen",
+          "Stelle K1 trennen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Prüfe jetzt genau eine Lampe.",
+        "material": "An der getrennten Stelle fällt 2 sofort aus. Mehr siehst du noch nicht sicher.",
+        "choices": [
+          "2 prüfen",
+          "3 prüfen",
+          "1 prüfen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Deute nun deine Trennung mit dieser Prüfung.",
+        "material": "Prüfung: 2 ist aus.",
+        "choices": [
+          "Der getrennte Teil lag im gemeinsamen Weg.",
+          "Nur ein eigener Weg wurde abgetrennt.",
+          "Dafür reicht meine Prüfung noch nicht."
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Prüfung: 2 ist aus.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Zu Beginn leuchten alle drei Lampen; 1 liegt im gemeinsamen Stück, danach gehen 2 und 3 getrennt weiter.",
+        "huerde": "Es ist unklar, welche Stelle die einzige gemeinsame Stelle vor der Aufteilung ist.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Bei der getrennten Stelle fällt 2 sofort aus. Mehr ist noch nicht sicher.",
+        "huerde": "Es ist nur diese Beobachtung sichtbar; die passende Lampe scheint zuerst 2 zu sein.",
+        "aktion": 0,
+        "geraten": false
+      },
+      {
+        "beobachtung": "Prüfung 2 ist aus; die Trennung scheint damit den Weg von 2 zu betreffen.",
+        "huerde": "Es ist noch nicht sicher, ob der getrennte Teil im gemeinsamen Weg lag oder nur ein eigener Weg abgetrennt wurde.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Trenne zuerst genau eine Stelle.",
+        "material": "Zu Beginn leuchten alle drei Lampen. 1 liegt im gemeinsamen Stück; danach teilen sich zwei Wege mit 2 und 3. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+        "choices": [
+          "Stelle K2 trennen",
+          "Stelle K3 trennen",
+          "Stelle K1 trennen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Prüfe jetzt genau eine Lampe.",
+        "material": "An der getrennten Stelle fällt 2 sofort aus. Mehr siehst du noch nicht sicher.",
+        "choices": [
+          "2 prüfen",
+          "3 prüfen",
+          "1 prüfen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Deute nun deine Trennung mit dieser Prüfung.",
+        "material": "Prüfung: 2 ist aus.",
+        "choices": [
+          "Der getrennte Teil lag im gemeinsamen Weg.",
+          "Nur ein eigener Weg wurde abgetrennt.",
+          "Dafür reicht meine Prüfung noch nicht."
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Prüfung: 2 ist aus.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Zu Beginn sind alle drei Lampen an. K1 liegt im gemeinsamen Stück, K2 und K3 sind die zwei Abzweige.",
+        "huerde": "Ich bin unsicher, weil „genau eine Stelle“ nur indirekt sagt, welche Lampe danach sicher geprüft werden soll.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "An der getrennten Stelle fällt 2 sofort aus. Das deutet darauf hin, dass 2 mit der getrennten Stelle zusammenhängt. Die Stelle ist für mich schwer verständlich, aber naheliegend ist jetzt 2 zu prüfen.",
+        "huerde": "Unklar ist, welche Lampen genau direkt betroffen sind; ich gehe nach der naheliegenden Deutung.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Prüfung: 2 ist aus. Das passt am ehesten dazu, dass die Trennung im gemeinsamen Weg lag. Schwierigkeit: Die Formulierung „deine Trennung“ ist etwas unklar.",
+        "huerde": "Die erste Schwierigkeit war, ob „gemeinsamer Weg“ oder „eigener Weg“ gemeint ist.",
+        "aktion": 0,
+        "geraten": false
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Trenne zuerst genau eine Stelle.",
+        "material": "Zu Beginn leuchten alle drei Lampen. rot liegt im gemeinsamen Stück; danach teilen sich zwei Wege mit gelb und blau. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+        "choices": [
+          "Stelle K3 trennen",
+          "Stelle K1 trennen",
+          "Stelle K2 trennen"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Prüfe jetzt genau eine Lampe.",
+        "material": "An der getrennten Stelle fällt rot sofort aus. Mehr siehst du noch nicht sicher.",
+        "choices": [
+          "blau prüfen",
+          "rot prüfen",
+          "gelb prüfen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Deute nun deine Trennung mit dieser Prüfung.",
+        "material": "Prüfung: blau ist aus.",
+        "choices": [
+          "Der getrennte Teil lag im gemeinsamen Weg.",
+          "Nur ein eigener Weg wurde abgetrennt.",
+          "Dafür reicht meine Prüfung noch nicht."
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Prüfung: blau ist aus.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      1,
+      0,
+      2
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Zu Beginn leuchten alle drei Lampen; rot liegt im gemeinsamen Stück, danach gibt es zwei Wege mit gelb und blau. Ich soll genau eine Stelle trennen und danach genau eine Lampe prüfen.",
+        "huerde": "Ohne weitere Skizze ist nicht sicher, welche der drei Stellen direkt vor dem gemeinsamen Stück liegt. Ich wähle die Stelle, die den gemeinsamen Anfang am ehesten betrifft.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "An der getrennten Stelle fällt rot sofort aus. Mehr ist noch nicht sicher.",
+        "huerde": "Ich soll jetzt genau eine Lampe prüfen; rot ist schon auffällig, aber ich wähle eine andere sichtbare Lampe als nächsten fachlichen Schritt.",
+        "aktion": 0,
+        "geraten": false
+      },
+      {
+        "beobachtung": "Blau ist aus, also liegt der Fehler eher im gemeinsamen Bereich.",
+        "huerde": "Ich sehe nur die Prüfung von blau nach einer Trennung bei K1; daraus lässt sich nicht sicher nur eine der Deutungen beweisen.",
+        "aktion": 2,
+        "geraten": false
+      }
+    ],
+    "profil": "transfer"
+  }
+]
