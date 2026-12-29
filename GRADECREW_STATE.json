@@ -1992,7 +1992,8 @@
       "handoff": "workstreams/GC-EXTENDED-QUESTION-TYPES-01-labor-20261228.md",
       "scope": "OSKAR-0b9f576c. Zehnerreihe als Neuheitsbeleg abgelehnt. V2 privat vorbereitet. 0,083788 USD aus drei Inhaltsreihen auf Staging. Kein neuer API-Teamstart oder Rollout.",
       "local_validation": "29.12.2026 · 120 lokale Tests und elf simulierte Bedienwege. Neue Rollenobergrenze mit Abrechnungspuffer geprüft. Um 10:49 Uhr Hosting mit 929 Dateien unverändert. Kein neuer API-Start.",
-      "next_action": "Betreiberverbindung, aktive Dienst- und Hostingversion, Auftragsbindung und einmalige 30-EUR-Deckung abgleichen. Enges Staging-Paket prüfen. Echten Teamablauf, Geräte, Remy, Emmi und Abgabe mit Wilma belegen."
+      "hetzner_preview": {"branch":"feature/oskar-hetzner-20261229","pull_request":485,"stage":"branch_only","code":"cf7f0f5fe7da10f8c8d36a58fec94872263194a6"},
+      "next_action": "Hetzner-Vorschau mit Betreiber prüfen. V2, Versuchshistorie und Kosten vor einem Start abgleichen. Kein Firebase-Start."
     },
     {
       "id": "launch-controls-20261010",
