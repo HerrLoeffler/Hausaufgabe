@@ -2940,7 +2940,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M03-V03/Wissensmanager.json abgerechnet",
+  "phase": "M03-V03 · Offen zurückgestellt",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -3676,6 +3676,81 @@
       "basis": "M03-V01",
       "codeHash": "771a11deea1107d6b0b31a7c12692e6cc47536298db19a9695e7b390d448d938",
       "approved": false
+    },
+    {
+      "id": "M03-V03",
+      "title": "Zahlmaschine mit Schaltertest",
+      "goal": "Lernziel: Eine verborgene Rechenregel durch einen eigenen Trennversuch prüfen. Die Lernenden sollen erst genau ein Modul abschalten, dann dieselbe Testzahl einspeisen und aus dem beobachteten Output folgern, welche Regel wirkte.",
+      "mechanism": "",
+      "change": "",
+      "next": "Baue je Seed die Kandidaten und Zahlmenge so, dass nach jedem sichtbaren Schalter genau mindestens eine angebotene Zahl trennt und mindestens eine nicht trennt. Vergib 2 nur bei trennender Zahl+passender Endwahl, 1 bei passender Teilstrategie oder falscher Schlusswahl, sonst 0. Sichtbarer Schaltereffekt bleibt. Prüfe erneut: Pflicht: seed 144193 alle 12 Endwege auswerten; [1,1,0]->2 bleibt. Beim selben Schalter müssen zwei verschiedene Testzahlen mit gleicher Endwahl einmal 2 und einmal 0/1 geben. Zusätzlich gleicher Seed, beide Schalter prüfen; falls beide Befunde eindeutig trennen, beide Wege 2. Kontrollfall: Früherer Erfolg, erneut bestätigt: Die Schalterhandlung ist sofort sichtbar. Verschiedene erste Eingriffe erzeugen verschiedene Restzustände im Material; dieser Sichtbarkeitsgewinn blieb erhalten. Keine blinde Probe erreichte dabei trotzdem eine vollständige Lösung.",
+      "passed": 0,
+      "total": 22,
+      "ok": false,
+      "defects": [
+        "Startmaterial wiederholt sich",
+        "Immer erste oder letzte Wahl erzielt zu oft volle Punkte",
+        "Mehr als ein Drittel der Zufallsversuche mit voller Punktzahl",
+        "Unabhängige Erwartung 1 gegenüber 0/2. Sichtbar gelungen ist die Wahl einer tauglichen Testsituation: 'erstes Modul ausschalten' und danach die Testzahl 0 wählen, denn damit unterscheiden sich die Kandidaten eindeutig. Nicht gelungen ist die Entscheidung am Ende: Aus dem Befund '0 ergibt 0' hätte auf A: '+4 dann ·2' geschlossen werden müssen, gewählt wurde aber B. Daher ist die Strategie teilweise richtig, die Auswertung falsch.",
+        "Kritiker · Der alte Einwand ist nur teilweise gelöst: seed 144193, [0,0,0] gibt jetzt 1 statt vorher voller Wertung. Aber der Grundfehler bleibt, weil schon beliebiges Umschalten plus eine von mehreren Testzahlen oft trotzdem sicher trennt und 2 Punkte bringt. Nicht nur einen schlechten Blindweg sperren. Für volle 2 Punkte muss die Testzahl aus einer kleineren, gezielt kritischen Menge kommen oder beide Schalter sollen mögliche Testzahlen enthalten, von denen nur wenige wirklich trennen. Danach denselben seed erneut auf Klickanteile prüfen.",
+        "Lehrkraft · Kleinstmöglicher Gegenfall: seed 144193, actions [0,0,0]. Erstes Modul aus, Testzahl 1 liefert 2; beide Restregeln passen, also kein Trennversuch. Wenn dieselbe Endwahl hier Teilpunkte erhält, ist nur richtige Auswahl bewertet. Zudem: 200/528 Zufallswege mit 2 Punkten widerlegen Trennschärfe. Vergleich mit Vorläufer erzwingen: gleiche Kandidaten einmal mit Schalter, einmal ohne Schalter, aber mit vorgegebenen zwei Restzuständen. Nur wenn der Schalter eine andere fachliche Bewertung ermöglicht, ist die Methode neu. Außerdem volle Punkte nur für wenige, ausdrücklich trennende Testzahlen je Restzustand.",
+        "Didaktik · Auch strategisches Raten bleibt zu erfolgreich: angegeben sind 200 volle Treffer bei 528 Zufallsversuchen. Damit ist voller Nachweis zu oft ohne gesicherte Begründung erreichbar. Das verletzt die Rücknahmebedingung und schwächt die Aussagekraft der 2 Punkte deutlich. Bewertung in zwei Stufen trennen: 1 Punkt für nachweislich trennenden Versuch, 1 weiterer für korrekte Schlusswahl. Zusätzlich Testzahlen/Regeln so wählen, dass blindes Klicken selten 2 Punkte erreicht. Die erste Schalterhandlung ist sichtbar und sollte erhalten bleiben.",
+        "Oskar · Zurücknehmen, wenn weiter viele Volltreffer durch Klicken möglich sind, wenn nach einem Schalter alle angebotenen Zahlen trennen oder keine trennt, oder wenn der alte Pflichtfall [1,1,0] seine 2 Punkte verliert. Rückschritt auch, falls der erste Schalter nicht mehr sichtbar verschiedene Restzustände zeigt.",
+        "Rückschritt gegenüber der gesicherten Bezugsfassung."
+      ],
+      "reviews": {
+        "Forscher": "Gegen M03-V02 fehlt noch die fachliche Entscheidung, ob die gewählte Testzahl unter dem gewählten Schalter wirklich trennt. Der erste Eingriff ist sichtbar belegt; offen ist nur, ob Schritt 2 nötig ist und die Bewertung allein aus den nach Schalter sichtbaren Kandidaten plus beobachtetem Output folgt, nicht aus versteckter good-Logik.",
+        "Erfinder": "Ich wähle A. Sie ändert am Bestand am wenigsten: Schalter-Sichtbarkeit bleibt, nur Schritt 2 und die Auswertung werden strikt an Kandidatenlogik gebunden. Der prüfbare Unterschied ist: gleicher Schalter, zwei Zahlwahlen, einmal trennend 2 und einmal nicht trennend 0/1.",
+        "Entwickler": "",
+        "Testschüler · erstkontakt": "Weg [0, 1, 1] · Simulierte Wertung 0/2 · Unklar, welche Zahl getestet werden soll; ohne die Zahl kann ich nur ein Modul wählen. Ich wähle das erste Modul als naheliegende erste Aktion. Die verbliebene Wirkung der Kandidaten ist sichtbar, doch ich muss trotzdem eine Zahl aus den Optionen wählen. Erstes Modul ist aus, daher ist die Wirkung nur teilweise sichtbar.",
+        "Testschüler · unsicher": "Weg [0, 1, 1] · Simulierte Wertung 0/2 · Die Formulierung \"erstes/zweites Modul\" ist etwas schwer verständlich, weil nicht ganz klar ist, ob A oder B gemeint ist. Ich bin unsicher, wie die Testzahl genau gemeint ist; naheliegend ist die Wahl passend zur sichtbaren Wirkung. Das Schwerverständliche war die Zuordnung der Modulinformationen. Die Formulierung „Erstes Modul aus“ war etwas schwer verständlich.",
+        "Testschüler · transfer": "Weg [0, 3, 1] · Simulierte Wertung 2/2 · Ich soll genau ein Modul abschalten, aber aus der sichtbaren Angabe ist nicht klar, welches der beiden Einzelschritte als erstes oder zweites Modul gemeint ist. Die erste Schwierigkeit ist also die Zuordnung der Schaltaktion zu A oder B. Die Testzahl ist nicht direkt angegeben; ich muss aus der sichtbaren Wirkung einen anderen Weg nehmen. Die Formulierung „Erstes Modul aus“ wirkt zunächst doppeldeutig, deshalb musste ich das sichtbare Restmuster passend deuten.",
+        "Kritiker": "widerspruch · Widerlegt: Volle Punkte sind nicht selten. Bei seed 144193 gibt es 12 vollständige Wege; 4 davon geben 2 Punkte: [0,1,0], [0,2,0], [1,1,0], [1,2,0]. Das sind 33%. Kürzester Nachweis: seed 144193, [0,1,0] -> 2. Der alte Einwand ist nur teilweise gelöst: seed 144193, [0,0,0] gibt jetzt 1 statt vorher voller Wertung. Aber der Grundfehler bleibt, weil schon beliebiges Umschalten plus eine von mehreren Testzahlen oft trotzdem sicher trennt und 2 Punkte bringt.",
+        "Lehrkraft": "widerspruch · Neu belegt ist nur: erster Klick erzeugt zwei sichtbare Restzustände. Nicht belegt ist, dass diese Schülerhandlung über das beste bekannte Format hinaus nötig ist. Nach dem Schalten werden die Restregeln direkt angezeigt; damit bleibt vor allem eine Auswahl einer trennenden Testzahl. Kleinstmöglicher Gegenfall: seed 144193, actions [0,0,0]. Erstes Modul aus, Testzahl 1 liefert 2; beide Restregeln passen, also kein Trennversuch. Wenn dieselbe Endwahl hier Teilpunkte erhält, ist nur richtige Auswahl bewertet. Zudem: 200/528 Zufallswege mit 2 Punkten widerlegen Trennschärfe.",
+        "Didaktik": "widerspruch · Mein Urteil widerspricht der implementierten Bewertung: Ein trennender Schalter+Test ohne richtige Schlusswahl verdient laut vorab 1 Punkt, pts() gibt dann 0. Beispiel seed 144193, [0,1,1]: fachlich sinnvolle Trennung, aber falsche Auswertung; Code vergibt 0 statt Teilpunkt. Auch strategisches Raten bleibt zu erfolgreich: angegeben sind 200 volle Treffer bei 528 Zufallsversuchen. Damit ist voller Nachweis zu oft ohne gesicherte Begründung erreichbar. Das verletzt die Rücknahmebedingung und schwächt die Aussagekraft der 2 Punkte deutlich.",
+        "Oskar": "Größte belegte Hürde bleibt die Parametrik, nicht mehr primär die Punkteregel: Bei seed 144193 erhalten 4 von 12 Endwegen 2 Punkte; insgesamt 200/528 Zufallswege sind voll. Damit ist die Testzahl oft beliebig wirksam und die geforderte gezielte Trennung nicht nachweisbar.",
+        "Wissensmanager": "Kleinste belegte Ursache: Die Parametrik macht die Testzahl oft entbehrlich. Bei seed 144193 führen 4 von 12 Endwegen zu 2 Punkten; 200 von 528 Zufallswegen waren voll. Damit hängt Vollwertung zu oft nicht an einer gezielt trennenden Zahlwahl. Offen geblieben ist die Seed-Breite. Belegt sind einzelne Seeds und Klickhäufigkeiten, aber nicht, dass alle Seeds fachlich verschiedene Startdaten mit trennender und unergiebiger Zahl liefern. Auch Startmaterial-Wiederholungen wurden weiter beobachtet."
+      },
+      "trace": [
+        {
+          "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+          "material": "Kandidaten: A: +4 dann ·2 oder B: ·5 dann +1.",
+          "choices": [
+            "erstes Modul ausschalten",
+            "zweites Modul ausschalten"
+          ],
+          "choice": 0
+        },
+        {
+          "prompt": "Wähle jetzt eine Testzahl.",
+          "material": "Kandidaten: A: +4 dann ·2 oder B: ·5 dann +1. Das erste Modul ist aus. Sichtbar bleibt nur: A wirkt wie ·2, B wirkt wie +1.",
+          "choices": [
+            "1",
+            "0",
+            "3"
+          ],
+          "choice": 1
+        },
+        {
+          "prompt": "Welche volle Regel passt zu diesem Befund?",
+          "material": "Kandidaten: A: +4 dann ·2 oder B: ·5 dann +1. Erstes Modul aus. Testzahl 0 ergibt 0.",
+          "choices": [
+            "A: +4 dann ·2",
+            "B: ·5 dann +1"
+          ],
+          "choice": 1
+        },
+        {
+          "prompt": "Fertig.",
+          "material": "Kandidaten: A: +4 dann ·2 oder B: ·5 dann +1. Testzahl 0 ergab 0.",
+          "choices": []
+        }
+      ],
+      "decision": "Offen zurückgestellt",
+      "preview": true,
+      "basis": "M03-V01",
+      "codeHash": "7f1ca27f0bdfccfd6df0a3c21e3a77a3db3c1bbea9eed98914dac7a74fa34dbd",
+      "approved": false
     }
   ],
   "focusCount": 3,
@@ -3750,6 +3825,13 @@
       "gegenfall": "Kleinster Gegenfall: seed 144193, actions [1,1,0]. Sichtbar: zweites Modul aus, Testzahl 0, Output 4. Unter den sichtbaren Restregeln passt das nur zu A; der Nachweis trennt also eindeutig. Tatsächliche Bewertung: nur 1 statt 2.",
       "test": "Nächste prüfbare Änderung: Bewertung allein aus Kandidatenlogik berechnen. 2 Punkte genau dann, wenn Output nach Schalter+Testzahl unter genau einer sichtbaren Restregel möglich ist und die Endwahl passt. Pflichtfälle: seed 144193 [1,1,0] -> 2; [0,0,0] bleibt 0/1; gleiche Zahl unter beiden Schaltern mitprüfen.",
       "belegt": false
+    },
+    {
+      "id": "M03-V03",
+      "ursache": "Kleinste belegte Ursache: Die Parametrik macht die Testzahl oft entbehrlich. Bei seed 144193 führen 4 von 12 Endwegen zu 2 Punkten; 200 von 528 Zufallswegen waren voll. Damit hängt Vollwertung zu oft nicht an einer gezielt trennenden Zahlwahl.",
+      "gegenfall": "Gegenfall: seed 144193. [1,1,0] ist fachlich trennend und muss 2 sein; [0,0,0] ist nicht trennend und darf nur 0/1 sein. Offen bleibt: Für alle Seeds ist nicht belegt, dass nach demselben Schalter mindestens eine Zahl trennt und eine andere nicht.",
+      "test": "Nächste prüfbare Änderung: Zahlmenge je Seed so bauen, dass beim selben sichtbaren Schalter mindestens eine Zahl 2 und eine andere 0/1 ergibt. Pflicht: seed 144193 [1,1,0]->2, [0,0,0]->0/1; alle 12 Endwege zählen; nach Abschluss weitere Schritte immer 0.",
+      "belegt": false
     }
   ],
   "dismissed": [
@@ -3772,51 +3854,19 @@
         "Startmaterial wiederholt sich"
       ],
       "stand": "M02-V01"
-    }
-  ],
-  "active": {
-    "tag": "M03",
-    "target": {
+    },
+    {
       "titel": "Zahlmaschine mit Schaltertest",
       "ziel": "Lernziel: Eine verborgene Rechenregel durch einen eigenen Trennversuch prüfen. Die Lernenden sollen erst genau ein Modul abschalten, dann dieselbe Testzahl einspeisen und aus dem beobachteten Output folgern, welche Regel wirkte.",
-      "fach": "Mathematik 6–8, Terme/Funktionsmaschinen. Ungewöhnliche Handlungskette: erst Zustand ändern, dann gezielt testen. Beobachtbar ist nicht nur die Endauswahl, sondern ob der gewählte Eingriff die konkurrierenden Regeln überhaupt trennt.",
-      "fehlstrategie": "Plausible Fehlstrategie: eine bequeme Zahl wie 0 oder 1 testen oder direkt raten. Solche Tests können bei „+3 dann ·2“ und „·2 dann +3“ denselben oder gleich wenig aussagekräftigen Befund liefern; richtige Endwahl wäre dann unbelegt.",
-      "vergleich": "Stärkster Vorläufer: normale Zahlentabelle/Funktionsmaschine mit Auswahl oder Zuordnung. Neu ist der bislang unsichtbare Denkschritt: selbst einen Schalter setzen, der den nächsten Test fachlich verändert. Ohne diesen Eingriff bleibt nur Ablesen oder Raten.",
-      "erfolg": "Erfolgskriterium: Zwei verschiedene erste Schalterstellungen erzeugen sichtbar verschiedene Maschinenzustände. Bei gleicher späterer Testzahl und gleicher Schlussauswahl gibt es einmal 2 Punkte, weil der Befund trennt, und einmal nur 0/1, weil er die Regeln nicht unterscheidet.",
-      "versagen": "Rücknahmebedingung: Wenn dieselbe volle Begründung auch ohne Schalterversuch oder mit beliebigem Klickmuster möglich bleibt, ist der fachliche Mehrwert nicht belegt. Ebenso gescheitert: wenn nach dem ersten Eingriff kein anderer beobachtbarer Zustand entsteht."
-    },
-    "turn": 3,
-    "best": "M03-V01",
-    "last": "M03-V02",
-    "failed": {
-      "technik": 1
-    },
-    "open": [],
-    "phase": "Bewertung nur aus Kandidaten nach Schalter+Testzahl ableiten: 2 Punkte genau dann, wenn der beobachtete Output unter genau einer sichtbaren Restregel möglich ist und die Endwahl dazu passt. 1 Punkt für teilrichtig, 0 sonst. Kein hidden good. Alten Sichtbarkeitsgewinn unverändert lassen. Prüfe erneut: Pflicht: seed 144193 [1,1,0] -> 2. Alter Blindweg seed 144193 [0,0,0] bleibt 0/1. Zusatz: gleicher Seed, gleiche Testzahl, beide Schalter prüfen; wenn beide Befunde jeweils eindeutig trennen, müssen beide Wege 2 geben. Nach Abschluss weiter immer 0. Kontrollfall: Früherer Erfolg, erneut bestätigt: Die Schalterhandlung ist sofort sichtbar. Verschiedene erste Eingriffe erzeugen verschiedene Restzustände im Material. Dieser Teil blieb erhalten; offen ist nur weiter, ob die zweite Handlung überall fachlich nötig und korrekt bewertet ist.",
-    "seeds": [
-      144193,
-      1612857,
-      2440482,
-      3135341,
-      4795954,
-      5009138,
-      6113318,
-      7215418,
-      8130613,
-      9084813,
-      10014143,
-      11262194,
-      12184475,
-      13085706,
-      14398209,
-      15132663,
-      16360093,
-      17163022,
-      18334897,
-      19834725
-    ],
-    "cause": "technik"
-  },
+      "mechanik": "",
+      "entscheidung": "Offen zurückgestellt",
+      "grund": [
+        "Startmaterial wiederholt sich"
+      ],
+      "stand": "M03-V01"
+    }
+  ],
+  "active": null,
   "focusImage": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "reused": [
     {

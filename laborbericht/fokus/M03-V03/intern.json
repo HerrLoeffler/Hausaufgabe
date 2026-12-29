@@ -1,0 +1,72 @@
+{
+  "code": "export function run(x){\nfunction I(v){return typeof v==='number'&&v>=0&&v===Math.floor(v)}\nfunction bad(){return {prompt:'Prüfe die versteckte Regel.',material:'Ungültige Eingabe.',choices:[],score:0}}\nif(!x||typeof x!=='object'||(x.op!=='play'&&x.op!=='cases')||!I(x.seed)||!Array.isArray(x.actions))return bad()\nvar s=x.seed,a=3+s%3,q=4+s%2,r=2+((s>>3)%2),truth=(s>>1)%2\nvar A={name:'A: +'+a+' dann ·'+r,f1:function(z){return z+a},f2:function(z){return z*r},full:function(z){return (z+a)*r}}\nvar B={name:'B: ·'+q+' dann +'+(r-1),f1:function(z){return z*q},f2:function(z){return z+(r-1)},full:function(z){return z*q+(r-1)}}\nvar cand=[A,B],tests=(function(){var t=[1,0,2+s%3,3+((s>>1)%2)],u=[],i;for(i=0;i<t.length;i++)if(u.indexOf(t[i])<0)u.push(t[i]);return u})()\nfunction rest(dis,i,z){return dis===0?cand[i].f2(z):cand[i].f1(z)}\nfunction uniq(dis,z,y){var m=0,i;for(i=0;i<2;i++)if(rest(dis,i,z)===y)m++;return m===1}\nfunction base(){return 'Kandidaten: '+A.name+' oder '+B.name+'.'}\nfunction step(ac){var i,d,t,z,y,c\n for(i=0;i<ac.length;i++)if(!I(ac[i]))return {ok:false}\n if(ac.length>3)return {ok:false}\n if(ac.length===0)return {ok:true,k:0}\n d=ac[0]; if(d<0||d>1)return {ok:false}\n if(ac.length===1)return {ok:true,k:1,d:d}\n t=ac[1]; if(t<0||t>=tests.length)return {ok:false}\n z=tests[t]; y=rest(d,truth,z)\n if(ac.length===2)return {ok:true,k:2,d:d,t:t,z:z,y:y}\n c=ac[2]; if(c<0||c>1)return {ok:false}\n return {ok:true,k:3,d:d,t:t,z:z,y:y,c:c}\n }\n function pts(st){if(!st.ok||st.k!==3)return 0; if(st.c!==truth)return 0; return uniq(st.d,st.z,st.y)?2:1}\n if(x.op==='cases'){\n  var solution=[1,1,truth],alternative=[0,1,truth],partial=[0,0,truth],wrong=[1,1,1-truth]\n  return {solution:solution,alternative:alternative,partial:partial,wrong:wrong}\n }\n var st=step(x.actions)\n if(!st.ok)return bad()\n if(st.k===0)return {prompt:'Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.',material:base(),choices:['erstes Modul ausschalten','zweites Modul ausschalten'],score:0}\n if(st.k===1){\n  var m1=st.d===0?'Das erste Modul ist aus. Sichtbar bleibt nur: A wirkt wie ·'+r+', B wirkt wie +'+(r-1)+'.':'Das zweite Modul ist aus. Sichtbar bleibt nur: A wirkt wie +'+a+', B wirkt wie ·'+q+'.'\n  return {prompt:'Wähle jetzt eine Testzahl.',material:base()+' '+m1,choices:tests.map(function(v){return ''+v}),score:0}\n }\n if(st.k===2){\n  var m2=(st.d===0?'Erstes Modul aus. ':'Zweites Modul aus. ')+'Testzahl '+st.z+' ergibt '+st.y+'.'\n  return {prompt:'Welche volle Regel passt zu diesem Befund?',material:base()+' '+m2,choices:[A.name,B.name],score:0}\n }\n return {prompt:'Fertig.',material:base()+' Testzahl '+st.z+' ergab '+st.y+'.',choices:[],score:pts(st)}\n}",
+  "rule": "",
+  "rank": [
+    0,
+    0,
+    0,
+    -3,
+    -8
+  ],
+  "failed": [
+    144193,
+    1612857,
+    2440482,
+    3135341,
+    4795954,
+    5009138,
+    6113318,
+    7215418,
+    8130613,
+    9084813,
+    10014143,
+    11262194,
+    12184475,
+    13085706,
+    14398209,
+    15132663,
+    16360093,
+    17163022,
+    18334897,
+    19834725,
+    31584356,
+    53080831
+  ],
+  "examples": [
+    {
+      "seed": 6113318,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich"
+    },
+    {
+      "seed": 2440482,
+      "actions": [
+        1,
+        3,
+        1
+      ],
+      "reason": "Immer erste oder letzte Wahl erzielt zu oft volle Punkte"
+    },
+    {
+      "seed": 144193,
+      "actions": [
+        0,
+        1,
+        1
+      ],
+      "reason": "Alter blinder Weg"
+    }
+  ],
+  "issues": [
+    "Startmaterial wiederholt sich",
+    "Immer erste oder letzte Wahl erzielt zu oft volle Punkte",
+    "Mehr als ein Drittel der Zufallsversuche mit voller Punktzahl",
+    "Unabhängige Erwartung 1 gegenüber 0/2. Sichtbar gelungen ist die Wahl einer tauglichen Testsituation: 'erstes Modul ausschalten' und danach die Testzahl 0 wählen, denn damit unterscheiden sich die Kandidaten eindeutig. Nicht gelungen ist die Entscheidung am Ende: Aus dem Befund '0 ergibt 0' hätte auf A: '+4 dann ·2' geschlossen werden müssen, gewählt wurde aber B. Daher ist die Strategie teilweise richtig, die Auswertung falsch.",
+    "Kritiker · Der alte Einwand ist nur teilweise gelöst: seed 144193, [0,0,0] gibt jetzt 1 statt vorher voller Wertung. Aber der Grundfehler bleibt, weil schon beliebiges Umschalten plus eine von mehreren Testzahlen oft trotzdem sicher trennt und 2 Punkte bringt. Nicht nur einen schlechten Blindweg sperren. Für volle 2 Punkte muss die Testzahl aus einer kleineren, gezielt kritischen Menge kommen oder beide Schalter sollen mögliche Testzahlen enthalten, von denen nur wenige wirklich trennen. Danach denselben seed erneut auf Klickanteile prüfen.",
+    "Lehrkraft · Kleinstmöglicher Gegenfall: seed 144193, actions [0,0,0]. Erstes Modul aus, Testzahl 1 liefert 2; beide Restregeln passen, also kein Trennversuch. Wenn dieselbe Endwahl hier Teilpunkte erhält, ist nur richtige Auswahl bewertet. Zudem: 200/528 Zufallswege mit 2 Punkten widerlegen Trennschärfe. Vergleich mit Vorläufer erzwingen: gleiche Kandidaten einmal mit Schalter, einmal ohne Schalter, aber mit vorgegebenen zwei Restzuständen. Nur wenn der Schalter eine andere fachliche Bewertung ermöglicht, ist die Methode neu. Außerdem volle Punkte nur für wenige, ausdrücklich trennende Testzahlen je Restzustand.",
+    "Didaktik · Auch strategisches Raten bleibt zu erfolgreich: angegeben sind 200 volle Treffer bei 528 Zufallsversuchen. Damit ist voller Nachweis zu oft ohne gesicherte Begründung erreichbar. Das verletzt die Rücknahmebedingung und schwächt die Aussagekraft der 2 Punkte deutlich. Bewertung in zwei Stufen trennen: 1 Punkt für nachweislich trennenden Versuch, 1 weiterer für korrekte Schlusswahl. Zusätzlich Testzahlen/Regeln so wählen, dass blindes Klicken selten 2 Punkte erreicht. Die erste Schalterhandlung ist sichtbar und sollte erhalten bleiben.",
+    "Oskar · Zurücknehmen, wenn weiter viele Volltreffer durch Klicken möglich sind, wenn nach einem Schalter alle angebotenen Zahlen trennen oder keine trennt, oder wenn der alte Pflichtfall [1,1,0] seine 2 Punkte verliert. Rückschritt auch, falls der erste Schalter nicht mehr sichtbar verschiedene Restzustände zeigt.",
+    "Rückschritt gegenüber der gesicherten Bezugsfassung."
+  ],
+  "technical": false
+}
