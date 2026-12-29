@@ -1,0 +1,655 @@
+{
+  "ok": true,
+  "passed": 22,
+  "total": 22,
+  "defects": [],
+  "public": [
+    {
+      "seed": 339909,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Barsch 7, Grille 4, Kaefer 4, Schnecke 7. Pruefe, ob Barsch die Art Grille direkt frisst oder nur ueber Kaefer wirkt.",
+      "choices": [
+        "Barsch entfernen",
+        "Kaefer entfernen",
+        "Schnecke entfernen"
+      ]
+    },
+    {
+      "seed": 1161638,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Eule 6, Reiher 5, Hecht 3, Frosch 6. Pruefe, ob Eule die Art Reiher direkt frisst oder nur ueber Hecht wirkt.",
+      "choices": [
+        "Eule entfernen",
+        "Hecht entfernen",
+        "Frosch entfernen"
+      ]
+    },
+    {
+      "seed": 2311168,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Frosch 6, Fuchs 6, Reiher 4, Luchs 7. Pruefe, ob Frosch die Art Fuchs direkt frisst oder nur ueber Reiher wirkt.",
+      "choices": [
+        "Frosch entfernen",
+        "Reiher entfernen",
+        "Luchs entfernen"
+      ]
+    },
+    {
+      "seed": 3853734,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Luchs 7, Eule 4, Fuchs 7, Hecht 7. Pruefe, ob Luchs die Art Eule direkt frisst oder nur ueber Fuchs wirkt.",
+      "choices": [
+        "Luchs entfernen",
+        "Fuchs entfernen",
+        "Hecht entfernen"
+      ]
+    },
+    {
+      "seed": 4248244,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Frosch 7, Fuchs 6, Reiher 7, Luchs 3. Pruefe, ob Frosch die Art Fuchs direkt frisst oder nur ueber Reiher wirkt.",
+      "choices": [
+        "Frosch entfernen",
+        "Reiher entfernen",
+        "Luchs entfernen"
+      ]
+    },
+    {
+      "seed": 5651662,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Reiher 5, Luchs 5, Frosch 4, Fuchs 6. Pruefe, ob Reiher die Art Luchs direkt frisst oder nur ueber Frosch wirkt.",
+      "choices": [
+        "Reiher entfernen",
+        "Frosch entfernen",
+        "Fuchs entfernen"
+      ]
+    },
+    {
+      "seed": 6336086,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Eule 4, Reiher 5, Hecht 6, Frosch 6. Pruefe, ob Eule die Art Reiher direkt frisst oder nur ueber Hecht wirkt.",
+      "choices": [
+        "Eule entfernen",
+        "Hecht entfernen",
+        "Frosch entfernen"
+      ]
+    },
+    {
+      "seed": 7258075,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Hase 3, Kaefer 3, Maus 6, Barsch 7. Pruefe, ob Hase die Art Kaefer direkt frisst oder nur ueber Maus wirkt.",
+      "choices": [
+        "Hase entfernen",
+        "Maus entfernen",
+        "Barsch entfernen"
+      ]
+    },
+    {
+      "seed": 8459283,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Kaefer 6, Schnecke 4, Barsch 4, Grille 7. Pruefe, ob Kaefer die Art Schnecke direkt frisst oder nur ueber Barsch wirkt.",
+      "choices": [
+        "Kaefer entfernen",
+        "Barsch entfernen",
+        "Grille entfernen"
+      ]
+    },
+    {
+      "seed": 9885005,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Grille 3, Maus 4, Schnecke 3, Hase 3. Pruefe, ob Grille die Art Maus direkt frisst oder nur ueber Schnecke wirkt.",
+      "choices": [
+        "Grille entfernen",
+        "Schnecke entfernen",
+        "Hase entfernen"
+      ]
+    },
+    {
+      "seed": 10644995,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Schnecke 3, Hase 7, Grille 7, Maus 7. Pruefe, ob Schnecke die Art Hase direkt frisst oder nur ueber Grille wirkt.",
+      "choices": [
+        "Schnecke entfernen",
+        "Grille entfernen",
+        "Maus entfernen"
+      ]
+    },
+    {
+      "seed": 11195254,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Reiher 7, Luchs 3, Frosch 3, Fuchs 5. Pruefe, ob Reiher die Art Luchs direkt frisst oder nur ueber Frosch wirkt.",
+      "choices": [
+        "Reiher entfernen",
+        "Frosch entfernen",
+        "Fuchs entfernen"
+      ]
+    },
+    {
+      "seed": 12193325,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Grille 3, Maus 3, Schnecke 6, Hase 4. Pruefe, ob Grille die Art Maus direkt frisst oder nur ueber Schnecke wirkt.",
+      "choices": [
+        "Grille entfernen",
+        "Schnecke entfernen",
+        "Hase entfernen"
+      ]
+    },
+    {
+      "seed": 13458852,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Fuchs 5, Hecht 3, Luchs 7, Eule 3. Pruefe, ob Fuchs die Art Hecht direkt frisst oder nur ueber Luchs wirkt.",
+      "choices": [
+        "Fuchs entfernen",
+        "Luchs entfernen",
+        "Eule entfernen"
+      ]
+    },
+    {
+      "seed": 14577076,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Frosch 4, Fuchs 3, Reiher 6, Luchs 4. Pruefe, ob Frosch die Art Fuchs direkt frisst oder nur ueber Reiher wirkt.",
+      "choices": [
+        "Frosch entfernen",
+        "Reiher entfernen",
+        "Luchs entfernen"
+      ]
+    },
+    {
+      "seed": 15721236,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Fuchs 4, Hecht 5, Luchs 7, Eule 7. Pruefe, ob Fuchs die Art Hecht direkt frisst oder nur ueber Luchs wirkt.",
+      "choices": [
+        "Fuchs entfernen",
+        "Luchs entfernen",
+        "Eule entfernen"
+      ]
+    },
+    {
+      "seed": 16063605,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Barsch 3, Grille 4, Kaefer 7, Schnecke 6. Pruefe, ob Barsch die Art Grille direkt frisst oder nur ueber Kaefer wirkt.",
+      "choices": [
+        "Barsch entfernen",
+        "Kaefer entfernen",
+        "Schnecke entfernen"
+      ]
+    },
+    {
+      "seed": 17398668,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Fuchs 6, Hecht 6, Luchs 4, Eule 7. Pruefe, ob Fuchs die Art Hecht direkt frisst oder nur ueber Luchs wirkt.",
+      "choices": [
+        "Fuchs entfernen",
+        "Luchs entfernen",
+        "Eule entfernen"
+      ]
+    },
+    {
+      "seed": 18506583,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Kaefer 6, Schnecke 4, Barsch 6, Grille 5. Pruefe, ob Kaefer die Art Schnecke direkt frisst oder nur ueber Barsch wirkt.",
+      "choices": [
+        "Kaefer entfernen",
+        "Barsch entfernen",
+        "Grille entfernen"
+      ]
+    },
+    {
+      "seed": 19412767,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Hase 5, Kaefer 6, Maus 3, Barsch 5. Pruefe, ob Hase die Art Kaefer direkt frisst oder nur ueber Maus wirkt.",
+      "choices": [
+        "Hase entfernen",
+        "Maus entfernen",
+        "Barsch entfernen"
+      ]
+    },
+    {
+      "seed": 31746427,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Hase 5, Kaefer 3, Maus 5, Barsch 4. Pruefe, ob Hase die Art Kaefer direkt frisst oder nur ueber Maus wirkt.",
+      "choices": [
+        "Hase entfernen",
+        "Maus entfernen",
+        "Barsch entfernen"
+      ]
+    },
+    {
+      "seed": 52365279,
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Kaefer 7, Schnecke 3, Barsch 4, Grille 5. Pruefe, ob Kaefer die Art Schnecke direkt frisst oder nur ueber Barsch wirkt.",
+      "choices": [
+        "Kaefer entfernen",
+        "Barsch entfernen",
+        "Grille entfernen"
+      ]
+    }
+  ],
+  "private": [
+    {
+      "seed": 339909,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 1161638,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        2,
+        0
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 2311168,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        0
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3853734,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        0
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 4248244,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        0
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 5651662,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        0
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 6336086,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        2,
+        0
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 7258075,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 8459283,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 9885005,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 10644995,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 11195254,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        0
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 12193325,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 13458852,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        0
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 14577076,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        0
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 15721236,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        0
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 16063605,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 17398668,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        0
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 18506583,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 19412767,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 31746427,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        2,
+        2
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 52365279,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    }
+  ],
+  "guess": {
+    "attempts": 528,
+    "full": 87,
+    "firstFull": 6,
+    "lastFull": 0
+  },
+  "failedSeeds": []
+}
