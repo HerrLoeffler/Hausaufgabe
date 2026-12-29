@@ -1,0 +1,5 @@
+{
+  "befund": "Der Adapter ist noch falsch: Bei identischer Revision und korrektem Grundschema mit checks.partial=true und checks.blank=null liefert er manual, die Regression verlangt block. Damit sind null-Werte in checks.* nicht wie gefordert priorisiert. Der Fehler ist reproduzierbar und betrifft den bekannten Gegenfall.",
+  "naechsterTest": "Null in checks.* weiter isolieren: revision=submitted, Pflichtfelder korrekt, nur blank=null oder partial=null variieren und prüfen, ob immer block statt manual zurückkommt. Danach einen Fall mit fehlendem check-Feld gegenprüfen.",
+  "urteil": "reparieren"
+}
