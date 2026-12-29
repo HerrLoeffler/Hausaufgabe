@@ -1,6 +1,6 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M04/Oskar.json abgerechnet
+**In Arbeit** · M04 · Ziel fixiert
 
 229 API-Belege · 3.594142 USD inkl. Vorverbrauch · 8.826 von 30 EUR mit Puffer und Reservierungen
 

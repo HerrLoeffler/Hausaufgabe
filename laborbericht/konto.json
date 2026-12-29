@@ -2953,7 +2953,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M04/Oskar.json abgerechnet",
+  "phase": "M04 · Ziel fixiert",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -2965,7 +2965,7 @@
   "focusRun": 52569784484,
   "focusController": "ffec739f974c50d24a519b9542a956dc2ce57f23",
   "focusSlot": 1,
-  "focus": "Zahlmaschine mit Schaltertest · Lernziel: Eine verborgene Rechenregel durch einen eigenen Trennversuch prüfen. Die Lernenden sollen erst genau ein Modul abschalten, dann dieselbe Testzahl einspeisen und aus dem beobachteten Output folgern, welche Regel wirkte.",
+  "focus": "Quellenkette mit Widerruf trennen · Lernende sollen die verlässlichste Quelle zu einer Behauptung prüfen: erst genau einen Weitergabeschritt widerrufen, dann aus der veränderten Kette folgern, ob zwei Meldungen unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
   "revisions": [
     {
       "id": "M01-V01",
@@ -3766,7 +3766,7 @@
       "approved": false
     }
   ],
-  "focusCount": 3,
+  "focusCount": 4,
   "continuation": false,
   "experience": [
     {
@@ -3879,7 +3879,46 @@
       "stand": "M03-V01"
     }
   ],
-  "active": null,
+  "active": {
+    "tag": "M04",
+    "target": {
+      "titel": "Quellenkette mit Widerruf trennen",
+      "ziel": "Lernende sollen die verlässlichste Quelle zu einer Behauptung prüfen: erst genau einen Weitergabeschritt widerrufen, dann aus der veränderten Kette folgern, ob zwei Meldungen unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "fach": "Gesellschaftslehre/Deutsch: Informationen prüfen, Quellenabhängigkeit erkennen, Doppelzählung vermeiden.",
+      "fehlstrategie": "Zwei übereinstimmende Meldungen automatisch als starke Bestätigung werten und nur Endaussagen zählen; der eigene Eingriff in die Kette wird nicht zur Trennung gemeinsamer und unabhängiger Herkunft genutzt.",
+      "vergleich": "Nächster Standard ist Quellen markieren/zuordnen. Neu ist der selbst erzeugte Zustand: Ein Widerruf verändert, welche Belege übrig bleiben. Gleiche Schlussauswahl muss je nach zuerst getrenntem Schritt unterschiedlich bewertet werden.",
+      "erfolg": "2 Punkte nur, wenn der gewählte Widerruf die gemeinsame Herkunft sichtbar trennt und die Schlussaussage dazu passt; 1 Punkt bei richtiger Endaussage ohne trennenden Nachweis; 0 bei bloßem Zählen oder falscher Deutung.",
+      "versagen": "Wenn dieselbe Schlussaussage ohne den Widerruf oder nach beliebigem erstem Eingriff voll möglich bleibt, ist die neue Handlung fachlich entbehrlich. Dann wäre das nur Quellenlesen im alten Format, nicht neue Prüfmechanik."
+    },
+    "turn": 0,
+    "best": null,
+    "last": null,
+    "failed": {},
+    "open": [],
+    "phase": "Erstversuch",
+    "seeds": [
+      220641,
+      1340015,
+      2865302,
+      3199761,
+      4365926,
+      5897253,
+      6455251,
+      7132788,
+      8564534,
+      9576723,
+      10610706,
+      11822167,
+      12170297,
+      13790204,
+      14512138,
+      15040726,
+      16867354,
+      17276584,
+      18062216,
+      19504794
+    ]
+  },
   "focusImage": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "reused": [
     {
