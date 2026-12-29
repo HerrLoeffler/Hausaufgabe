@@ -1,0 +1,5 @@
+{
+  "befund": "Die Versionslogik ist noch nicht vollständig abgesichert. Belegt ist nur der einfache Edit-Pfad; offen bleibt, ob undo wirklich nur vom aktuellen Stand auf den direkten Vorgänger zurückspringt und ob eine früher schon gültige Revision danach sicher gesperrt bleibt. Genau dort drohen stille Historienbrüche.",
+  "naechsterTest": "Historie r0→r1→r2 aufbauen. Dann undo mit base=r2: Ergebnis muss exakt r1 sein. Danach edit mit base=r1 und einer schon früher verwendeten Revision r2 senden: muss ignoriert werden. Zusätzlich undo mit falscher base testen; auch das muss wirkungslos bleiben.",
+  "urteil": "reparieren"
+}
