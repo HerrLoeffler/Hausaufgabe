@@ -1,0 +1,155 @@
+[
+  {
+    "ok": true,
+    "score": 1,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Lege genau einen Farbfilter auf das Mischbild und folgere dann, welche Markierung den Fleck wirklich trägt.",
+        "material": "Mischbild: Ein langer Fleck oben links wirkt blass; der Hintergrund ist hell, und eine Mischfärbung liegt darüber.",
+        "choices": [
+          "Rotfilter auflegen",
+          "Grünfilter auflegen",
+          "Blaufilter auflegen"
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Lege genau einen Farbfilter auf das Mischbild und folgere dann, welche Markierung den Fleck wirklich trägt.",
+        "material": "Mit Blaufilter werden Fleck und Umgebung fast gleich dunkel. Die Stelle bleibt so nicht trennbar.",
+        "choices": [
+          "Rot trägt den Fleck",
+          "Grün trägt den Fleck",
+          "mit diesem Filter nicht entscheidbar"
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Lege genau einen Farbfilter auf das Mischbild und folgere dann, welche Markierung den Fleck wirklich trägt.",
+        "material": "Mit Blaufilter werden Fleck und Umgebung fast gleich dunkel. Die Stelle bleibt so nicht trennbar.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      2,
+      2
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es gibt ein Mischbild mit einem blass wirkenden Fleck oben links auf hellem Hintergrund. Es soll genau ein Farbfilter aufgelegt werden, um die echte Markierung zu erkennen.",
+        "huerde": "Ohne weitere Angaben ist nicht eindeutig, welcher Filter den Fleck am besten sichtbar macht.",
+        "aktion": 2,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Mit dem Blaufilter werden Fleck und Umgebung fast gleich dunkel.",
+        "huerde": "Die Stelle bleibt dadurch nicht trennbar, also lässt sich nicht sicher erkennen, welche Markierung den Fleck trägt.",
+        "aktion": 2,
+        "geraten": false
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 1,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Lege genau einen Farbfilter auf das Mischbild und folgere dann, welche Markierung den Fleck wirklich trägt.",
+        "material": "Mischbild: Ein langer Fleck oben links wirkt blass; der Hintergrund ist hell, und eine Mischfärbung liegt darüber.",
+        "choices": [
+          "Rotfilter auflegen",
+          "Grünfilter auflegen",
+          "Blaufilter auflegen"
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Lege genau einen Farbfilter auf das Mischbild und folgere dann, welche Markierung den Fleck wirklich trägt.",
+        "material": "Mit Blaufilter werden Fleck und Umgebung fast gleich dunkel. Die Stelle bleibt so nicht trennbar.",
+        "choices": [
+          "Rot trägt den Fleck",
+          "Grün trägt den Fleck",
+          "mit diesem Filter nicht entscheidbar"
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Lege genau einen Farbfilter auf das Mischbild und folgere dann, welche Markierung den Fleck wirklich trägt.",
+        "material": "Mit Blaufilter werden Fleck und Umgebung fast gleich dunkel. Die Stelle bleibt so nicht trennbar.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      2,
+      2
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Im Mischbild wirkt der Fleck oben links blass auf hellem Hintergrund. Die Aufgabe verlangt genau einen Farbfilter, um die echte Markierung zu prüfen.",
+        "huerde": "Schwer verständlich war, welcher Farbfilter passend ist und was genau mit „wirklich trägt“ gemeint ist.",
+        "aktion": 2,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Mit dem Blaufilter werden Fleck und Umgebung fast gleich dunkel.",
+        "huerde": "Die Stelle bleibt so nicht trennbar; ich kann daraus nicht sicher lesen, welche Markierung den Fleck wirklich trägt.",
+        "aktion": 2,
+        "geraten": true
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 1,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Lege genau einen Farbfilter auf das Mischbild und folgere dann, welche Markierung den Fleck wirklich trägt.",
+        "material": "Mischbild: Ein langer Fleck mittig wirkt graugrün; der Hintergrund ist ruhig, und ein Farbsaum überlagert die Stelle.",
+        "choices": [
+          "Rotfilter auflegen",
+          "Grünfilter auflegen",
+          "Blaufilter auflegen"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Lege genau einen Farbfilter auf das Mischbild und folgere dann, welche Markierung den Fleck wirklich trägt.",
+        "material": "Mit Grünfilter bleibt vor allem die überlagernde Schicht sichtbar; die Fleckstelle selbst verschwindet im Hintergrund.",
+        "choices": [
+          "Rot trägt den Fleck",
+          "Grün trägt den Fleck",
+          "mit diesem Filter nicht entscheidbar"
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Lege genau einen Farbfilter auf das Mischbild und folgere dann, welche Markierung den Fleck wirklich trägt.",
+        "material": "Mit Grünfilter bleibt vor allem die überlagernde Schicht sichtbar; die Fleckstelle selbst verschwindet im Hintergrund.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      1,
+      2
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Ein Farbsaum überlagert die Stelle, also kann ein Filter helfen, den echten Fleck besser zu trennen.",
+        "huerde": "Es ist nicht direkt sicher, welcher Farbanteil den Fleck wirklich trägt.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Mit dem Grünfilter bleibt vor allem die überlagernde Schicht sichtbar; die Fleckstelle selbst verschwindet im Hintergrund.",
+        "huerde": "Dann ist nicht sicher erkennbar, welche Markierung den Fleck wirklich trägt.",
+        "aktion": 2,
+        "geraten": false
+      }
+    ],
+    "profil": "transfer"
+  }
+]
