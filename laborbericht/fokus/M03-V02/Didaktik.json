@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Nachweisbarer Widerspruch: Für seed 144193 und Weg [0,1,1] vergibt die Funktion 0 Punkte (Referenz wrong), das vorab abgegebene Urteil fordert 1. Fachlich ist die Endentscheidung falsch: Bei „erstes Modul aus“ liefert 0 nur bei A den Output 0. Das unabhängige Urteil und die Ist-Bewertung stimmen also nicht überein.",
+  "gegenfall": "Der belegte Gegenfall ist genau der dokumentierte Weg [0,1,1]. Vorab: teilrichtig, 1 Punkt. Tatsächlich: falsche Regelwahl, 0 Punkte. Damit liegt ein echter Bewertungswiderspruch vor. Zusätzlich wechseln die Beispiel-Seeds nur Zahlenwerte; ein Beleg für unterschiedliche Randfälle außer Parameterwechsel ist hier nicht vorgelegt.",
+  "eingriff": "Didaktisch zu klären ist die Teilpunktregel: Soll ein sinnvoller Trennversuch mit falscher Schlussfolgerung 1 Punkt geben, muss pts() dies abbilden. Soll 0 bleiben, muss die Erwartung im Voraburteil korrigiert werden. Der Schaltereingriff selbst erzeugt aber beobachtbar verschiedene Restzustände im material.",
+  "kontrolle": "Kontrollfall aus Referenzen: [0,1,0] und [0,2,0] erhalten 2 Punkte, [0,0,0] nur 1. Damit ist belegt: gleiche Schalterwahl, gleiche Endregel, aber verschiedene Testzahlen werden unterschieden. Die zweite Handlung ist also fachlich wirksam; ohne Testzahlwahl ist voller Nachweis aus den Belegen nicht gezeigt.",
+  "ursache": "bewertung",
+  "urteil": "widerspruch"
+}
