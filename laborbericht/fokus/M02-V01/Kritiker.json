@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Widerlegt ist der Vollnachweis nicht. Belegt ist nur: gleiche Quellenwahl wird je nach erster Sperre verschieden bewertet. Kürzester Nachweis: Seed 322579, [1,0,0]→2 Punkte, aber [2,0,0]→1 Punkt. Der erste Eingriff wirkt also fachlich auf die Bewertung.",
+  "gegenfall": "Offene Schwäche: Die Seed-Variation zeigt im Startmaterial nur 3 Startlagen; ein gemeldeter Technikhinweis nennt Wiederholung. Beleg: Seeds 322579 und 53924353 starten beide mit „Mitte zeigt Signal“. Damit ist inhaltliche Vielfalt über Seeds bislang nicht nachgewiesen.",
+  "eingriff": "Gezielt gegen Bluff prüfen: feste Muster wie [0,0,0], [1,0,1], [2,0,2] über viele unbekannte Seeds auswerten und Trefferquote je Startlage getrennt berichten. Zusätzlich prüfen, ob ohne Auswertung des Prüfblicks dieselbe Endwahl bei beiden Prüfluken gleich oft 2 Punkte erhält.",
+  "kontrolle": "Vorliegende Kontrolle trägt: Seed 1669048 zeigt den verlangten Unterschied ebenfalls. [1,0,1]→2 Punkte, [2,0,1]→1 Punkt. Der frühere Einwand „gleiche Folgeeingabe trotz anderer Sperre gleich gut“ ist für diese Fassung damit nicht belegt.",
+  "ursache": "technik",
+  "urteil": "offen"
+}
