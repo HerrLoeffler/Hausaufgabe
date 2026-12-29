@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Der neue Nachweisweg ist nicht gesichert. Im besten Standardformat „Welche Farbe trägt den Fleck?“ wäre dieselbe Endwahl schon möglich. Hier erhält sie teils weiter 2 Punkte, obwohl der erste Filter laut Material die Fleckstelle gerade ausblendet. Dann wird die Kompetenz nur behauptet, nicht belegt.",
+  "gegenfall": "Kleinster Gegenfall: seed 0. Start: Träger Rot. Folge [1,0] ergibt Material „überlagernde Schicht sichtbar; Fleckstelle verschwindet“, aber score=2. Dieselbe Endantwort wäre auch ohne Filtertest voll erreichbar. Zahlen, leichtere Sprache, Bild weg oder andere Klasse ändern diese Logik nicht.",
+  "eingriff": "Vollpunkte nur, wenn der erste Filter die Fleckstelle als trennenden Sichtzustand erhält und die Folgerung dazu passt. Der Gegenfilter darf höchstens 1 Punkt geben: sinnvolle Gegenprobe oder „nicht entscheidbar“. cases muss diese Regel aus derselben Fachlogik ableiten, nicht eine zweite Voll-Lösung eröffnen.",
+  "kontrolle": "Kontrollfall beibehalten: Für Träger Rot muss [0,0] 2 Punkte liefern, für Träger Grün [1,1]. Gegenprobe: gleiche Endwahl nach anderem Erstfilter, z. B. seed 0 [0,0]=2, [1,0]<2. Prüfen, dass bei Parameteränderung alle abhängigen Daten aus seed neu berechnet werden; bisher hängt Fachlogik nur an seed%2.",
+  "ursache": "bewertung",
+  "urteil": "widerspruch"
+}
