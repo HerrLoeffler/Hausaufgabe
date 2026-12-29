@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Bewertungswiderspruch belegt: Für seed 220641 wird im Vorab 2 Punkte für [3,0,0] erwartet, run gibt 0. Zudem berechnet roots wegen Quellenlabels 'A/B/X' gegen Kantenquellen 0/1/2 stets leere Restquellen. Die beobachtete Kette ist damit fachlich leer und der Widerruf erzeugt keinen gültigen Nachweis.",
+  "gegenfall": "Bei seed 220641 zeigen nach jedem Widerruf die Restquellen fachlich keine echte Trennung; im Material erscheinen nur leere Mengen bzw. kein belastbarer Herkunftsvergleich. Trotzdem liefert cases eine 2-Punkte-Lösung [3,0,1]. Die Vollwertung hängt damit nicht an beobachteter Quellenabhängigkeit, sondern an fest codierter Kante+Schlusswahl.",
+  "eingriff": "Nicht tragfähig. roots muss aus denselben Quellbezeichnern wie die Kanten rechnen; erst dann darf die Schlussbewertung aus den verbleibenden Ursprüngen folgen. Zusätzlich muss die Erstwahl fachliche Beobachtung ändern oder entfallen. Ohne Interaktion dürfte dieselbe Folgerung sonst gleich gut möglich sein.",
+  "kontrolle": "Prüfen: seed 220641 und ein Gegen-seed mit anderer Seitenlage. Nach trennendem Widerruf müssen links/rechts unterschiedliche, nichtleere Restquellen sichtbar sein; nach Stamm-/falschem Widerruf nicht. Gleiche Schlussaussage ohne trennenden Widerruf darf max. 1 Punkt geben. Fälle mit leerer Seite als Volltreffer ausschließen.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
