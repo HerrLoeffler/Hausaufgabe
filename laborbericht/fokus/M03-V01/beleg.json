@@ -1,0 +1,72 @@
+{
+  "id": "M03-V01",
+  "title": "Zahlmaschine mit Schaltertest",
+  "goal": "Lernziel: Eine verborgene Rechenregel durch einen eigenen Trennversuch prüfen. Die Lernenden sollen erst genau ein Modul abschalten, dann dieselbe Testzahl einspeisen und aus dem beobachteten Output folgern, welche Regel wirkte.",
+  "mechanism": "2 Punkte nur bei richtiger Regelwahl und trennendem Schalter+Test. 1 Punkt bei richtiger Regelwahl ohne trennenden Nachweis. 0 sonst. Unterschiedliche Seeds erzeugen zwei echte Strukturen: mal ist nur das Abschalten von Schritt 1 trennend, mal nur das von Schritt 2.",
+  "change": "Erstfassung als echte Zahlmaschine mit Schaltertest: Schritt 1 schaltet einen von zwei Rechenschritten ab, Schritt 2 testet eine Zahl, Schritt 3 wählt die volle Regel. Die Sicht nach Schritt 1 zeigt sofort einen anderen Restzustand.",
+  "next": "Baue Regelpaare und Zahlenangebot so um, dass nach demselben guten Schalter mindestens eine Zahl trennt und mindestens eine nicht. 2 Punkte nur, wenn Schalter UND Testzahl trennen; gleiche Endauswahl mit unergiebiger Zahl nur 0/1. Die Trennlogik muss rein aus der Fachregel berechnet werden. Prüfe erneut: Pflichtfall mit gleichem Seed: gleicher guter Schalter, gleiche Endauswahl, aber zwei verschiedene Testzahlen -> einmal 2, einmal 0/1. Zusatz: ohne Testzahlwahl oder mit bloß bequemem 0/1-Wert darf kein voller Nachweis möglich sein. Alter Gegenfall seed 144193 [0,0,0] muss auf 0/1 fallen. Kontrollfall: Früherer Erfolg, der erhalten blieb: Die Schalterhandlung ist jetzt sofort sichtbar. Verschiedene erste Eingriffe erzeugen verschiedene Restzustände im Material. Dieser Teil wurde erneut positiv bestätigt; offen bleibt nur, ob die zweite Handlung fachlich wirklich nötig ist.",
+  "passed": 8,
+  "total": 22,
+  "ok": false,
+  "defects": [
+    "Startmaterial wiederholt sich",
+    "Kritiker · Ratetrick: Es gibt 2·n·2 Endpfade, davon n volle Treffer; bei n=4 also 4/16=25%, bei n=3 3/12=25%. Volltreffer per Zufall sind nicht selten. Kürzester Beleg: seed 144193, nur nach [0] sieht man schon, dass 0,1,3,5 alle gleich geeignet sind. Vorheriger Einwand ist nicht gelöst. Der Schalter unterscheidet Zustände sichtbar, aber die zweite Denkhandlung bleibt bluffbar. Nötig wäre ein Fall, in dem unter demselben sinnvollen Schalter mindestens eine angebotene Testzahl nicht trennt und deshalb trotz richtiger Endwahl nur 0/1 ergibt.",
+    "Lehrkraft · Kleinster Unterrichtsgegenfall: Regelpaar „·2 dann +3“ / „·2 dann -3“. Wähle „zweiten Schritt ausschalten“ und teste 0. Dann bleibt +3 bzw. -3; die Unterscheidung ist schon ohne kluge Testzahl möglich. Damit prüft die Aufgabe nicht verlässlich den behaupteten Trennversuch mit gezielt gewählter gleicher Testzahl. Vergleich mit bestem Vorläufer nötig: Wenn dieselbe Unterscheidung schon durch eine gewöhnliche Tabelle mit vorgegebenem Kontrollwert möglich ist, ist der Mehrwert des Schalters unklar. Hier sollte nur ein Schalter zugelassen werden, der die Regeln nicht allein trennt; die Trennung muss erst durch die Zahlwahl entstehen.",
+    "Didaktik · Nachgewiesener Widerspruch zum Fokus: Die Fehlstrategie „bequeme Zahl 0/1“ soll unbelegt sein. Hier erhält [0,0,0] 2 Punkte; 0 liefert 3 bzw. -3 und trennt klar. Auch die Beispiele wechseln nur Parameter/Zeichen, nicht die fachliche Randbedingung der Testeignung. Referenzen zeigen fast identische Muster. Fachlich tragfähiger wäre ein Kandidatenpaar, bei dem gleiche Testzahl je nach Abschaltung einmal trennt und einmal nicht, z. B. Reihenfolgevarianten (+a dann ·b) vs (·b dann +a). Dann muss mindestens eine angebotene Testzahl unergiebig sein; 2 Punkte nur bei trennender Abschaltung UND trennender Testwahl.",
+    "Oskar · Zurücknehmen, wenn nach dem Umbau unter einem guten Schalter weiterhin jede angebotene Zahl voll trennend ist, wenn 2 Punkte weiter ohne echte Zahlwahl erreichbar bleiben oder wenn die Schalterwahl allein schon die Regeln eindeutig trennt."
+  ],
+  "reviews": {
+    "Forscher": "Aus den Vorbefunden fehlt genau die nachweisbare Fachentscheidung: Nach Schritt 1 muss noch offen sein, welche Regel gilt, aber die Wahl des abgeschalteten Moduls muss die Aussagekraft des nächsten Tests verändern. Sonst ist Schritt 1 bloß Markierung. Zu prüfen ist daher 2 vs 0/1 bei gleicher Testzahl und gleicher Endwahl allein durch verschiedene Erstabschaltung.",
+    "Erfinder": "Ich wähle A. Unterschied ist fachlich klarer: Der erste Eingriff ändert die wirksame Maschine, nicht nur die Sicht. Das bindet den Trennversuch direkt an die Rechenregel. B droht wieder wie bloße Anzeige-/Fensterlogik zu wirken und damit M02 nah zu bleiben.",
+    "Entwickler": "Erstfassung als echte Zahlmaschine mit Schaltertest: Schritt 1 schaltet einen von zwei Rechenschritten ab, Schritt 2 testet eine Zahl, Schritt 3 wählt die volle Regel. Die Sicht nach Schritt 1 zeigt sofort einen anderen Restzustand.",
+    "Testschüler · erstkontakt": "Weg [0, 3, 0] · Simulierte Wertung 2/2 · Unklar ist, welcher Schritt genau mit „abgeschaltet“ gemeint ist; ich nehme den ersten Schritt als naheliegend an. Es ist nicht ganz klar, ob die Testzahl besonders gewählt werden soll, um A und B zu unterscheiden. Der erste Schritt ist ausgeschaltet, deshalb entscheidet nur die Wirkung des zweiten Schritts.",
+    "Testschüler · unsicher": "Weg [0, 0, 0] · Simulierte Wertung 2/2 · Die Formulierung \"Schalte genau einen Schritt ab\" ist unklar, weil nicht sicher ist, ob der erste oder der zweite Rechenschritt gemeint ist. Etwas schwer verständlich war, was mit „Der erste Schritt ist aus“ genau gemeint ist. Die Formulierung „Erster Schritt aus“ war etwas schwer verständlich.",
+    "Testschüler · transfer": "Weg [0, 0, 0] · Simulierte Wertung 0/2 · Unklar ist, welcher Schritt als sinnvoller anderer Weg gemeint ist. Die frühere Wahl schaltete den ersten Schritt ab, daher muss ich nur den verbleibenden Schritt als Test beachten. Ich nehme 0 als einfache Testzahl. Unklar ist, ob der ausgeschaltete erste Schritt zu A oder B gehört.",
+    "Kritiker": "widerspruch · Widerlegung: Die Testzahl trennt nie. Bei seed 144193 gibt [0,0,0] 2 Punkte; ebenso würden [0,1,0],[0,2,0],[0,3,0] 2 geben. Nach richtigem Schalter ist jede angebotene Zahl vollwertig, auch 0 und 1. Damit wird kein gezielter Trennversuch nachgewiesen. Ratetrick: Es gibt 2·n·2 Endpfade, davon n volle Treffer; bei n=4 also 4/16=25%, bei n=3 3/12=25%. Volltreffer per Zufall sind nicht selten. Kürzester Beleg: seed 144193, nur nach [0] sieht man schon, dass 0,1,3,5 alle gleich geeignet sind.",
+    "Lehrkraft": "widerspruch · Neu gegenüber Zahlentabelle ist hier nur sichtbar: erst Schalter wählen, dann Testzahl. Der Zustand ändert sich im Materialtext. Aber der Nachweis der Trennleistung gelingt nicht stabil: In den Beispielen entscheidet teils schon die Schalterwahl allein, weil nur eine Restwirkung die Kandidaten unterscheidet. Kleinster Unterrichtsgegenfall: Regelpaar „·2 dann +3“ / „·2 dann -3“. Wähle „zweiten Schritt ausschalten“ und teste 0. Dann bleibt +3 bzw. -3; die Unterscheidung ist schon ohne kluge Testzahl möglich. Damit prüft die Aufgabe nicht verlässlich den behaupteten Trennversuch mit gezielt gewählter gleicher Testzahl.",
+    "Didaktik": "widerspruch · Bewertung und Lernziel fallen auseinander: Volle 2 Punkte hängen fast nur an der richtigen Abschaltung. Bei seed 144193 trennt nach Abschaltung des 1. Schritts jede angebotene Testzahl, auch 0. Der Schritt „geeignete Testzahl wählen“ wird nicht geprüft; die Interaktion ist didaktisch weitgehend entfernbar. Nachgewiesener Widerspruch zum Fokus: Die Fehlstrategie „bequeme Zahl 0/1“ soll unbelegt sein. Hier erhält [0,0,0] 2 Punkte; 0 liefert 3 bzw. -3 und trennt klar. Auch die Beispiele wechseln nur Parameter/Zeichen, nicht die fachliche Randbedingung der Testeignung. Referenzen zeigen fast identische Muster.",
+    "Oskar": "Größte belegte Hürde: Die Testzahl ist fachlich entfernbar. Unter demselben sinnvollen Schalter trennen alle angebotenen Zahlen; volle 2 Punkte hängen damit fast nur an Schalter+Endwahl. Das verfehlt das Lernziel „gezielten Trennversuch wählen“ und lässt Zufallstreffer von ca. 25% zu.",
+    "Wissensmanager": "Belegt ist: Die Testzahl ist fachlich entfernbar. Nach einem sinnvollen Schalter trennen im aktuellen Modell alle angebotenen Zahlen; 2 Punkte hängen fast nur noch an Schalter+Endauswahl. So wird die beabsichtigte Denkhandlung „gezielt prüfen“ nicht nachgewiesen. Offen ist weiter die fachliche Varianz über Seeds. Es gibt Hinweise auf wiederholtes Startmaterial; damit ist noch nicht belegt, dass verschiedene Seeds echte andere fachliche Fälle erzeugen statt nur Umbenennungen oder Parameterwechsel derselben Struktur."
+  },
+  "trace": [
+    {
+      "prompt": "Schalte genau einen Schritt ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3.",
+      "choices": [
+        "ersten Schritt ausschalten",
+        "zweiten Schritt ausschalten"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Wähle jetzt eine Testzahl.",
+      "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Der erste Schritt ist aus. Jetzt wirkt nur noch Schritt 2.",
+      "choices": [
+        "0",
+        "1",
+        "3",
+        "5"
+      ],
+      "choice": 3
+    },
+    {
+      "prompt": "Welche volle Regel passt dazu?",
+      "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Erster Schritt aus. Test 5 ergibt 8.",
+      "choices": [
+        "A: ·2 dann +3",
+        "B: ·2 dann -3"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Fertig.",
+      "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Test 5 ergab 8.",
+      "choices": []
+    }
+  ],
+  "decision": "Gezielt überarbeiten",
+  "preview": true,
+  "basis": "M03-V01",
+  "codeHash": "ee28b7fb49e25ad4367a1c4eef3c7a9af6f1e92b8d61b943b867952d06822a99",
+  "approved": false
+}

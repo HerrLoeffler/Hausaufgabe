@@ -1,0 +1,60 @@
+{
+  "code": "export function run(x){\nfunction n(v){return typeof v==='number'&&v>=0&&v===Math.floor(v)}\nif(!x||typeof x!=='object'||!n(x.seed)||!Array.isArray(x.actions)||(x.op!=='play'&&x.op!=='cases'))return {prompt:'Fehler.',material:'Ungültige Eingabe.',choices:[],score:0}\nconst s=x.seed;\nconst a=2+s%4;\nconst b=2+((s>>2)%3);\nconst t=s%2;\nconst truth=(s>>1)%2;\nconst cand=t===0?[{name:'A: +'+a+' dann ·'+b,full:function(z){return (z+a)*b},first:function(z){return z+a},second:function(z){return z*b}},{name:'B: -'+a+' dann ·'+b,full:function(z){return (z-a)*b},first:function(z){return z-a},second:function(z){return z*b}}]:[{name:'A: ·'+b+' dann +'+a,full:function(z){return z*b+a},first:function(z){return z*b},second:function(z){return z+a}},{name:'B: ·'+b+' dann -'+a,full:function(z){return z*b-a},first:function(z){return z*b},second:function(z){return z-a}}];\nconst tests=(function(){const r=[0,1,2+s%3,4+s%2];const u=[];for(let i=0;i<r.length;i++)if(u.indexOf(r[i])<0)u.push(r[i]);return u})();\nconst goodDisable=t===0?1:0;\nconst badDisable=1-goodDisable;\nfunction pred(ci,dis,z){return dis===0?cand[ci].second(z):cand[ci].first(z)}\nfunction discr(dis,z){return pred(0,dis,z)!==pred(1,dis,z)}\nfunction baseMat(){return 'Kandidaten: '+cand[0].name+' oder '+cand[1].name+'.'}\nfunction state(actions){\n if(actions.length===0)return {ok:true,step:0};\n if(actions.length>3)return {ok:false};\n for(let i=0;i<actions.length;i++)if(!n(actions[i]))return {ok:false};\n const d=actions[0];\n if(d<0||d>1)return {ok:false};\n if(actions.length===1)return {ok:true,step:1,d};\n const ti=actions[1];\n if(ti<0||ti>=tests.length)return {ok:false};\n const z=tests[ti],y=pred(truth,d,z);\n if(actions.length===2)return {ok:true,step:2,d,ti,z,y};\n const ci=actions[2];\n if(ci<0||ci>1)return {ok:false};\n return {ok:true,step:3,d,ti,z,y,ci};\n }\n function score(st){if(!st.ok||st.step!==3)return 0; if(st.ci!==truth)return 0; return discr(st.d,st.z)?2:1}\n if(x.op==='cases'){\n  const goodTests=[]; for(let i=0;i<tests.length;i++)if(discr(goodDisable,tests[i]))goodTests.push(i);\n  const gi=goodTests[0], ai=goodTests[1]!==undefined?goodTests[1]:goodTests[0], bi=goodTests[0];\n  return {solution:[goodDisable,gi,truth],alternative:[goodDisable,ai,truth],partial:[badDisable,bi,truth],wrong:[goodDisable,gi,1-truth]};\n }\n const st=state(x.actions);\n if(!st.ok)return {prompt:'Prüfe die versteckte Regel.',material:baseMat(),choices:[],score:0};\n if(st.step===0)return {prompt:'Schalte genau einen Schritt ab, teste dann eine Zahl und entscheide.',material:baseMat(),choices:['ersten Schritt ausschalten','zweiten Schritt ausschalten'],score:0};\n if(st.step===1){\n  const m=st.d===0?'Der erste Schritt ist aus. Jetzt wirkt nur noch Schritt 2.':'Der zweite Schritt ist aus. Jetzt wirkt nur noch Schritt 1.';\n  return {prompt:'Wähle jetzt eine Testzahl.',material:baseMat()+' '+m,choices:tests.map(function(v){return ''+v}),score:0};\n }\n if(st.step===2){\n  const m=(st.d===0?'Erster Schritt aus.':'Zweiter Schritt aus.')+' Test '+st.z+' ergibt '+st.y+'.';\n  return {prompt:'Welche volle Regel passt dazu?',material:baseMat()+' '+m,choices:[cand[0].name,cand[1].name],score:0};\n }\n return {prompt:'Fertig.',material:baseMat()+' Test '+st.z+' ergab '+st.y+'.',choices:[],score:score(st)}\n}",
+  "rule": "2 Punkte nur bei richtiger Regelwahl und trennendem Schalter+Test. 1 Punkt bei richtiger Regelwahl ohne trennenden Nachweis. 0 sonst. Unterschiedliche Seeds erzeugen zwei echte Strukturen: mal ist nur das Abschalten von Schritt 1 trennend, mal nur das von Schritt 2.",
+  "rank": [
+    0,
+    0,
+    8,
+    -3,
+    -5
+  ],
+  "failed": [
+    6113318,
+    7215418,
+    8130613,
+    9084813,
+    11262194,
+    12184475,
+    13085706,
+    14398209,
+    16360093,
+    17163022,
+    18334897,
+    19834725,
+    31778766,
+    54529707
+  ],
+  "examples": [
+    {
+      "seed": 6113318,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich"
+    },
+    {
+      "seed": 144193,
+      "actions": [
+        0,
+        3,
+        0
+      ],
+      "reason": "Alter blinder Weg"
+    },
+    {
+      "seed": 144193,
+      "actions": [
+        1,
+        0,
+        0
+      ],
+      "reason": "Anderer erster Eingriff"
+    }
+  ],
+  "issues": [
+    "Startmaterial wiederholt sich",
+    "Kritiker · Ratetrick: Es gibt 2·n·2 Endpfade, davon n volle Treffer; bei n=4 also 4/16=25%, bei n=3 3/12=25%. Volltreffer per Zufall sind nicht selten. Kürzester Beleg: seed 144193, nur nach [0] sieht man schon, dass 0,1,3,5 alle gleich geeignet sind. Vorheriger Einwand ist nicht gelöst. Der Schalter unterscheidet Zustände sichtbar, aber die zweite Denkhandlung bleibt bluffbar. Nötig wäre ein Fall, in dem unter demselben sinnvollen Schalter mindestens eine angebotene Testzahl nicht trennt und deshalb trotz richtiger Endwahl nur 0/1 ergibt.",
+    "Lehrkraft · Kleinster Unterrichtsgegenfall: Regelpaar „·2 dann +3“ / „·2 dann -3“. Wähle „zweiten Schritt ausschalten“ und teste 0. Dann bleibt +3 bzw. -3; die Unterscheidung ist schon ohne kluge Testzahl möglich. Damit prüft die Aufgabe nicht verlässlich den behaupteten Trennversuch mit gezielt gewählter gleicher Testzahl. Vergleich mit bestem Vorläufer nötig: Wenn dieselbe Unterscheidung schon durch eine gewöhnliche Tabelle mit vorgegebenem Kontrollwert möglich ist, ist der Mehrwert des Schalters unklar. Hier sollte nur ein Schalter zugelassen werden, der die Regeln nicht allein trennt; die Trennung muss erst durch die Zahlwahl entstehen.",
+    "Didaktik · Nachgewiesener Widerspruch zum Fokus: Die Fehlstrategie „bequeme Zahl 0/1“ soll unbelegt sein. Hier erhält [0,0,0] 2 Punkte; 0 liefert 3 bzw. -3 und trennt klar. Auch die Beispiele wechseln nur Parameter/Zeichen, nicht die fachliche Randbedingung der Testeignung. Referenzen zeigen fast identische Muster. Fachlich tragfähiger wäre ein Kandidatenpaar, bei dem gleiche Testzahl je nach Abschaltung einmal trennt und einmal nicht, z. B. Reihenfolgevarianten (+a dann ·b) vs (·b dann +a). Dann muss mindestens eine angebotene Testzahl unergiebig sein; 2 Punkte nur bei trennender Abschaltung UND trennender Testwahl.",
+    "Oskar · Zurücknehmen, wenn nach dem Umbau unter einem guten Schalter weiterhin jede angebotene Zahl voll trennend ist, wenn 2 Punkte weiter ohne echte Zahlwahl erreichbar bleiben oder wenn die Schalterwahl allein schon die Regeln eindeutig trennt."
+  ],
+  "technical": false
+}
