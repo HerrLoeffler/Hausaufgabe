@@ -1,0 +1,8 @@
+{
+  "ursache": "Vollpunkte hingen weiter nicht an einer exklusiven Prüfhandlung. Nach Trennung 1 stand der ganze Lampenzustand schon im material; Schritt 2 bestätigte nur Ablesbares. Zusätzlich wurden im Parallel-Fall gleich starke Belege ungleich bewertet.",
+  "kleinsterFall": "Seed 395450: [0,2,1] → 2. Nach erstem Schnitt ist „rot an, gelb an, blau aus“ schon sichtbar; Lampe prüfen liefert keinen neuen Befund. Gegenpaar: [1,2,1] → 1 bei gleicher Folgeantwort, aber anderer Erstwirkung.",
+  "bewahrt": "Früher fachlich richtiger Kontrollweg bleibt sachlich zulässig: Seed 395450, Seitenzweig trennen und „eigener Weg“ deuten. Neu geprüft ergab derselbe Typ aber nur dann 2, wenn der Nachweis nicht bloß aus dem ausgeschriebenen Zustand ablesbar ist; genau das blieb offen.",
+  "grenze": "Offen bleibt, ob die Eigenwahl der Trennstelle wirklich mehr zeigt als Zustandslesen, solange Schritt 1 den Vollzustand verrät. Ebenfalls offen: Rücknahme, Wiederöffnung und Tastatur sind im Code noch nicht belegt.",
+  "transfer": "Übertragbar ins andere Fach: Experimente/Kontrollpaare nur dann voll werten, wenn die zweite Handlung neue Beobachtung erzeugt, nicht bloß schon sichtbare Daten bestätigt. Beispiel Chemie/Wärmelehre: Messpunkt wählen muss neue Evidenz liefern.",
+  "naechsterTest": "Schritt 2 umbauen: Nach Trennung 1 nur Teilzustand oder Prüfangebot zeigen; erst Lampenwahl deckt genau diesen Status auf. Pflichttest Seed 395450: zwei erste Trennungen, dann gleiche Prüfwahl+gleiche Deutung; einmal 2, einmal 0/1. Parallel: beide weiter leuchtenden Beleglampen gleich werten."
+}
