@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Die Interaktion erzeugt nach dem 1. Klick verschiedene Beobachtungen; gleiche Endwahl wird je nach Erstfilter anders bewertet, z.B. Seed 759226: [0,0]=2, [1,0]=0. Das stützt den Nachweisweg. Fachlich bleibt aber Antwort 3 zu unscharf: Auf trennendem Filter gibt sie die Markierung nicht an und erhält dennoch 2.",
+  "gegenfall": "Seed 759226: [0,3] bekommt 2. Sichtbar ist nur: Rotfilter lässt die Fleckstelle klar, Grünschleier wird schwach. Daraus folgt höchstens „Rot trägt den Fleck, Grün ist Störung“. Die gewertete Antwort nennt den Träger nicht. So ist Vollpunkt ohne vollständige Folgerung möglich.",
+  "eingriff": "Vollpunkte nur für eine farblich bestimmte Folgerung vergeben. Antwort 3 entweder entfernen oder auf 1 Punkt begrenzen. Prüfen: [0,0]=2 bleibt; [0,3]<2; gespiegelt bei ungeradem Seed [1,1]=2. Zusätzlich einen Fall sichern, in dem falscher Erstfilter + richtige Endfarbe weiter 0 bleibt.",
+  "kontrolle": "Kontrollfall trägt: Seed 759226, [0,0] bleibt ein trennender Weg mit 2. Die Beispiele variieren aber teils nur Form/Ort/Wortlaut; der fachliche Randfall wechselt erst mit carrier=seed%2. Als Beleg für Varianz reicht daher nicht jede Beispielgruppe, sondern nur Fälle mit unterschiedlichem Träger.",
+  "ursache": "bewertung",
+  "urteil": "widerspruch"
+}
