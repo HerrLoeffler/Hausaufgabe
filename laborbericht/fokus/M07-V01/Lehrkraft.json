@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Die gezeigte Handlung ist im bekannten Format „Kontrollpaar wählen“ bereits angelegt: eine Maßnahme wählen, Zustand lesen, Deutung bewerten. Neu wäre nur, wenn dieselbe Schlusswahl nach verschiedenem ersten Eingriff verschieden bewertet würde. Im Code erhalten aber Entfernen von A und M beide volle 2 Punkte.",
+  "gegenfall": "Kleinster Gegenfall: seed 0. [0,0] und [1,0] enden beide mit score 2. Die erste Beobachtung ist verschieden, die gleiche Deutung „A frisst B direkt“ wird aber gleich bewertet. Damit wird kein trennender gegen einen nicht trennenden Versuch unterschieden.",
+  "eingriff": "Nicht Artentausch oder andere Zahlen ändern, sondern die Fachregel: Für jeden Fall genau eine informative Entfernung festlegen, die Rivalenerklärungen trennt; eine zweite plausible, aber nicht trennende Entfernung muss bei gleicher Schlusswahl nur 1 Punkt geben. Trends und Punkte aus demselben Netz ableiten.",
+  "kontrolle": "Gedankliche Änderungen wie leichtere Sprache, andere Zahlen, andere Klasse oder Bild weg ändern hier nichts Wesentliches; Zahlen sind Dekor. Prüffall nach Umbau: gleicher seed, gleiche Schlusswahl nach zwei ersten Entfernungen muss zu 2 vs. 1/0 führen. Zusätzlich prüfen: geänderte Namen/Zahlen berechnen alle Folgetexte neu.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
