@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Es gibt zwei Module: A und B. Gefragt ist, genau ein Modul abzuschalten und danach eine Zahl zu testen.",
+  "huerde": "Unklar ist, welches Modul fachlich der sinnvollere andere Weg ist, weil nur die Reihenfolge A: +1 dann ·2 oder B: ·2 dann +1 sichtbar ist.",
+  "aktion": 0,
+  "geraten": true
+}
