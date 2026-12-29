@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Nach der Sperre ist links Signal, Mitte gesperrt, rechts kein Signal. Es soll genau eine Prüfluke geöffnet werden.",
+  "huerde": "Es gibt zwei Möglichkeiten; passend zur aktuellen Sicht wirkt links als die naheliegende Wahl, aber ich bin nicht ganz sicher, weil nur die Sperre und das Signalmuster gegeben sind.",
+  "aktion": 0,
+  "geraten": true
+}
