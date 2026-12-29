@@ -17,4 +17,4 @@ Fachprüfung, Bedienung auf echten Geräten, Übernahme in Remy, Änderungen in 
 
 Kalkulation in Mikro-USD aus dem Tokenverbrauch, inklusive 0,083788 USD aus dem bisherigen Auftrag. Für die Obergrenze rechnen wir vorsorglich 1 USD als 1,50 EUR und addieren 0,01 USD je Abruf. Kein Rechnungsbetrag. Offene Reservierungen sperren jeden weiteren Versand.
 
-Aktueller Schritt · 01-schueler/Entwickler abgerechnet
+Aktueller Schritt · 01-schueler Tests protokolliert
