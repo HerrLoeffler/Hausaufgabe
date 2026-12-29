@@ -1,0 +1,6 @@
+{
+  "vorlaeufer": "Stärkster Vorläufer ist das feste Kontrollpaar: zwei vorgegebene Trennbeobachtungen, danach dieselbe Deutung abfragen. Das zeigt schon, dass gleiche Folgeantwort je nach Beobachtung anders zählt. Gegen die freie Wahl hier ist noch nicht belegt, dass sie mehr kann als dieses einfachere Format.",
+  "luecke": "Die fehlende fachliche Entscheidung ist nicht „Reihe oder parallel?“, sondern: War die zuerst gewählte Trennstelle als Nachweis nötig? Dafür muss dieselbe Zweitwahl nach zwei verschiedenen Ersttrennungen verschieden bewertet werden. In V2 ist das laut Gegenfällen nicht gesichert; [0,1] bleibt Volltreffer.",
+  "widerlegung": "Behauptete Neuheit widerlegt, wenn ein Kontrollpaar ohne freie Erstwahl dieselbe Unterscheidung leistet. Vorliegender Gegenbeleg: seed 395450, [0,1] => 2; damit trägt ein festes Muster weiter. Solange gleiche Zweitantwort nicht sichtbar an Erstbeobachtung gebunden ist, ist die freie Trennung didaktisch entbehrlich.",
+  "messung": "Prüfmaß gegen Vorgänger: gleicher seed, zwei verschiedene erste Trennungen, danach gleiche Folgeantwort; erwartet einmal 2, einmal 0/1 bei erkennbar anderer Erstbeobachtung. Zusatz: seed-übergreifend [0,1],[1,1],[2,1]; Volltreffer klar <1/3. Alter Weg 395450:[0,1] nur behalten, wenn Beobachtungspflicht belegt ist."
+}
