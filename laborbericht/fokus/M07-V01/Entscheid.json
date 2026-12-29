@@ -1,0 +1,8 @@
+{
+  "befund": "Größte belegte Hürde: 2 Punkte sind ohne trennenden Nachweis erreichbar. Derselbe Claim wird nach informativem und unergiebigem Ersteingriff gleich voll bewertet, z.B. seed 1161638 [1,0] und seed 0 [1,0]. Damit misst die Aufgabe nicht die geforderte Isolation des Störfaktors.",
+  "auftrag": "Baue Bewertung und cases aus einer Regel: Für jedes Netz aus erstem Entfernen berechnen, ob es direkte vs. indirekte Erklärung trennt. Nur trennender Ersteingriff + passende Folgerung => 2. Plausibel, aber nicht trennend oder korrektes 'nicht entscheidbar' => 1. Sonst 0. Pflichtprobe: gleicher Claim nach zwei Ersteingriffen muss 2 vs <2 ergeben.",
+  "gegenprobe": "Alten Fehler nachspielen: seed 1161638 [1,0] darf nicht mehr 2 sein. Kontrollfall halten: ein belegter trennender Weg bleibt 2. Zusätzlich für denselben seed cases.solution/alternative/partial/wrong jeweils in play exakt nachspielen; cases und play müssen identisch sein.",
+  "ruecknahme": "Zurücknehmen, wenn weiter ein fester Ersteingriff oft 2 liefert, wenn ohne informative Zustandsänderung Vollpunkte möglich sind oder wenn gleicher Claim nach verschiedenem Ersteingriff nicht verschieden bewertet wird. Dann bleibt die neue Methode unbewiesen.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
