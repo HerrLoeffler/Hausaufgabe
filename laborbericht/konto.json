@@ -5,11 +5,7 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": {
-    "key": "01-schueler/Testschüler",
-    "request": "180f5a5bb0775d56b49b69c22209a783dd1a5df243b26ac209bb6105164c6263",
-    "hold": 55000
-  },
+  "pending": null,
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -54,11 +50,22 @@
       "usd": 13110,
       "responseHash": "5696e1dd1f7bfe37d6ae404e9133fae66e89ca8d95c62110bdd68e72b741904f",
       "status": "completed"
+    },
+    {
+      "key": "01-schueler/Testschüler",
+      "request": "180f5a5bb0775d56b49b69c22209a783dd1a5df243b26ac209bb6105164c6263",
+      "hold": 55000,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "input": 190,
+      "output": 219,
+      "usd": 1128,
+      "responseHash": "a1fd778b8889946f847c2a688f4516be8068745e93ecd8b4f8f1d42885154dc6",
+      "status": "completed"
     }
   ],
   "rounds": [],
   "lessons": [],
-  "phase": "01-schueler/Testschüler reserviert",
+  "phase": "01-schueler/Testschüler abgerechnet",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }
