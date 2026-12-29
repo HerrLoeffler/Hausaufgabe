@@ -1,0 +1,5 @@
+{
+  "befund": "Erster Schritt: Zwei Zahlen nehmen, die nur zu einer Regel passen. Beispiel: 7 passt zur Regel „durch 7 teilbar“, aber nicht zu „durch 9 teilbar“; 9 passt umgekehrt zu „durch 9 teilbar“, aber nicht zu „durch 7 teilbar“. Mögliche Verwechslung: Man denkt vielleicht, beide Regeln hätten wegen ähnlicher Zahlen dieselben Treffer, aber 7 und 9 zeigen den Unterschied direkt.",
+  "naechsterTest": "Prüfe innerhalb bis 30 alle Vielfachen von 7 und 9 und vergleiche die Mengen: 7, 14, 21, 28 gegen 9, 18, 27.",
+  "urteil": "reparieren"
+}

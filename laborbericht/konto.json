@@ -5,11 +5,7 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": {
-    "key": "04-bewertung/Testschüler",
-    "request": "fcb6d5a03c487ca5aab77ec5691db5fb26da9c8068f8d21be2a05a0fdbeeb7cc",
-    "hold": 55000
-  },
+  "pending": null,
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -318,6 +314,17 @@
       "usd": 9164,
       "responseHash": "f7cda9f0ea4f1b7c843ac0701079173daabbb56f2a6ca4271f86172cc7858650",
       "status": "completed"
+    },
+    {
+      "key": "04-bewertung/Testschüler",
+      "request": "fcb6d5a03c487ca5aab77ec5691db5fb26da9c8068f8d21be2a05a0fdbeeb7cc",
+      "hold": 55000,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "input": 183,
+      "output": 362,
+      "usd": 1767,
+      "responseHash": "4542e8716f96719fba058bd9fd7bf6971f61034282ad973326634545da1ad3a3",
+      "status": "completed"
     }
   ],
   "rounds": [
@@ -351,7 +358,7 @@
     "bewertung · Der Adapter prüft die richtigen Pflichtfelder und die Zielwerte 2,2,1,0,0, aber er markiert null in checks.* als manual. Die vorliegenden Regressionen erwarten dafür block. Damit ist der konkrete Gegenfall identifiziert: identische Revision, korrektes Grundschema, aber partial=true und blank=null.",
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert."
   ],
-  "phase": "04-bewertung/Testschüler reserviert",
+  "phase": "04-bewertung/Testschüler abgerechnet",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }
