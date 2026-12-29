@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Bewertung und Lernziel fallen auseinander: Volle 2 Punkte hängen fast nur an der richtigen Abschaltung. Bei seed 144193 trennt nach Abschaltung des 1. Schritts jede angebotene Testzahl, auch 0. Der Schritt „geeignete Testzahl wählen“ wird nicht geprüft; die Interaktion ist didaktisch weitgehend entfernbar.",
+  "gegenfall": "Nachgewiesener Widerspruch zum Fokus: Die Fehlstrategie „bequeme Zahl 0/1“ soll unbelegt sein. Hier erhält [0,0,0] 2 Punkte; 0 liefert 3 bzw. -3 und trennt klar. Auch die Beispiele wechseln nur Parameter/Zeichen, nicht die fachliche Randbedingung der Testeignung. Referenzen zeigen fast identische Muster.",
+  "eingriff": "Fachlich tragfähiger wäre ein Kandidatenpaar, bei dem gleiche Testzahl je nach Abschaltung einmal trennt und einmal nicht, z. B. Reihenfolgevarianten (+a dann ·b) vs (·b dann +a). Dann muss mindestens eine angebotene Testzahl unergiebig sein; 2 Punkte nur bei trennender Abschaltung UND trennender Testwahl.",
+  "kontrolle": "Neu prüfen mit demselben Seedtyp: gleicher Schlusskandidat, aber zwei Wege mit verschiedenem Nachweis. Fall A: trennende Abschaltung + trennende Zahl => 2. Fall B: gleiche Endauswahl, aber unergiebige Zahl oder falsche Abschaltung => 0/1. Zusätzlich Gegenprobe: Ohne Zahlwahl darf kein voller Nachweis möglich sein.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
