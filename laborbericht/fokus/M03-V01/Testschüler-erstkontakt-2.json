@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Mit dem ersten Schritt aus bleibt nur Schritt 2. Bei Test 5 ergibt sich 8, also passt +3.",
+  "huerde": "Der erste Schritt ist ausgeschaltet, deshalb entscheidet nur die Wirkung des zweiten Schritts.",
+  "aktion": 0,
+  "geraten": false
+}
