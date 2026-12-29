@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Die Bewertung ist fachlich nicht sauber zur Zielbeschreibung: Für seed 759226 geben [0,0] und [1,0] beide 2 Punkte. Nach Grünfilter verschwindet die Fleckstelle; volle Punkte beruhen dann auf Ausschluss, nicht auf erneutem Prüfen derselben Struktur. Damit tragen zwei Erstfilter voll, obwohl „nur ein Filter trennt“ gefordert war.",
+  "gegenfall": "Seed 759226: [1,0] ergibt Material „Fleckstelle ... verschwindet im Hintergrund“ und score 2. Gleiche Endwahl [2,0] ergibt 0. Es gibt also verschiedene Beobachtungen, aber nicht genau einen trennenden Filter. Entfernt man die behauptete Eindeutigkeit des Eingriffs, bleibt Vollpunkt über Alternativweg möglich.",
+  "eingriff": "Bewertungsregel an Ziel anpassen: 2 Punkte nur, wenn der gewählte Filter die Fleckstelle selbst sichtbar von der Störung trennt und die Folgerung dazu passt. Ausschlussweg als 1 Punkt oder eigenes Ziel kennzeichnen. Zusätzlich Fälle bauen, in denen Rot und Grün nicht symmetrisch dieselbe Logik tragen.",
+  "kontrolle": "Pflichtprüfung: gleicher Schluss bei verschiedenen Erstfiltern muss für mindestens einen Seed verschieden bewertet werden, und zwar 2 nur beim wirklich trennenden Sichtzustand. Prüfen: [solution]=2 bleibt; bisheriger Alternativweg [1,0] bei seed 759226 fällt unter 2. Außerdem Nachweis, dass Startbild nicht schon eindeutig ist.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
