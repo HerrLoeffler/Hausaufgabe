@@ -1,0 +1,8 @@
+{
+  "ursache": "Kleinste belegte Ursache: Die 2-Punkte-Regel misst die Isolierhandlung noch nicht. Volltreffer bleiben mit festem Muster/Raten möglich; dieselbe Deutung „parallel“ gibt bei verschiedenen ersten Trennungen 2, ohne dass die erste Wahl als nötiger Nachweis abgesichert ist.",
+  "kleinsterFall": "Kleinster Gegenfall: Seed 395450, Aktionen [0,1] => 2. Damit reicht ein festes Klickmuster ohne gesicherten Beobachtungsnachweis. Weiterer Beleg: 3 Trennstellen × 3 Deutungen, davon 3 Volltreffer; Zufall ergab 183/528 volle Treffer.",
+  "bewahrt": "Früherer Erfolg, der bleiben muss: Nach Trennung eines einzelnen Zweigs führt die Deutung „parallel“ fachlich richtig zu 2, z. B. Seed 395450 mit [0,1]. Nach der Reparatur ist genau dieser Weg noch einmal gegen die neue Regel zu prüfen und darf nur bleiben, wenn er echten Beobachtungsnachweis trägt.",
+  "grenze": "Offen bleibt, ob freie Trennwahl überhaupt mehr zeigt als ein vorgegebenes Kontrollpaar mit denselben Beobachtungen. Auch unklar: ob Seeds fachlich echte Startlagen variieren oder nur Wortlaut/Permutation. Dafür liegt noch kein belegter Vergleich vor.",
+  "transfer": "Übertragbar ins andere Fach: bei Experimentdeutung nur dann volle Punkte, wenn die erste gewählte Maßnahme die spätere Aussage wirklich trägt. Beispiel Chemie/Bio: gezielt eine Bedingung ändern und erst dann aus der veränderten Beobachtung auf Ursache oder Wirkfaktor schließen.",
+  "naechsterTest": "Nächste prüfbare Änderung: dieselbe Folgeantwort muss bei zwei verschiedenen ersten Trennungen mit sichtbar verschiedener Erstbeobachtung unterschiedlich gewertet werden, oder es braucht eine zusätzliche Vergleichsbeobachtung. Danach Festmuster [0,1],[1,1],[2,1] seed-übergreifend erneut prüfen."
+}
