@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Voller Punkt ist per Bluff erreichbar: Nach Klick 1 verrät „… fällt X sofort aus“, ob ein Seitenzweig oder der gemeinsame Weg getrennt wurde. Dann reicht Regel: Wenn nicht die gemeinsame Lampe ausfällt, irgendeine andere Lampe prüfen und „Nur ein eigener Weg…“ wählen. Das nutzt keine neue Beobachtung aus Schritt 2.",
+  "gegenfall": "Kürzester Gegenfall, seed 395450: [0,1,1] ergibt 2. Nach Klick 1 steht schon „2 fällt sofort aus“. Klick 2 auf „3 prüfen“ liefert nur das erwartbare „3 ist an“. Dasselbe gelingt mit [0,2,1]. Zwei verschiedene Prüfungen geben gleich vollen Punkt trotz gleicher Begründung aus Schritt 1.",
+  "eingriff": "Für 2 Punkte darf Schritt 1 die Einordnung nicht schon preisgeben. Zeige nach dem Trennen nur eine neutrale Änderung am Netz, nicht welche Lampe lokal ausfällt; oder bewerte 2 nur, wenn zwei fachlich trennbare Ersttrennungen bei gleicher Deutung verschieden ausfallen und die Zusatzprüfung dafür nötig ist.",
+  "kontrolle": "Nachprüfung gegen alten Einwand fehlt: Prüfe seed 395450 mit Strategie „beliebigen Seitenzweig trennen; andere Lampe prüfen; eigener Weg“. Wenn dabei noch 2 möglich ist, ist der Einwand nicht gelöst. Zusatzbefund: Ratetreffer 79/528 ≈ 15%, also nicht selten genug für vollen Nachweis.",
+  "ursache": "bewertung",
+  "urteil": "widerspruch"
+}
