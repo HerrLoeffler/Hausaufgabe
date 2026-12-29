@@ -4786,7 +4786,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M07/Oskar.json abgerechnet",
+  "phase": "M07 · Ziel fixiert",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -4798,7 +4798,7 @@
   "focusRun": 52569784484,
   "focusController": "ffec739f974c50d24a519b9542a956dc2ce57f23",
   "focusSlot": 1,
-  "focus": "Mikroskopbild durch Filtertest prüfen · SuS sollen einen Bildhinweis durch eigenen Filtertest absichern: erst genau einen Farbfilter auf ein Mischbild legen, dann dieselbe Struktur erneut prüfen und folgern, welche Markierung den Fleck wirklich trägt. Beobachtbarer Erfolg: einen Störeinfluss gezielt ausblenden und die Deutung mit der veränderten Sicht begründen.",
+  "focus": "Nahrungsnetz: Störfaktor durch gezieltes Entfernen trennen · Lernende sollen in einem einfachen Nahrungsnetz einen direkten von einem indirekten Einfluss unterscheiden: erst genau eine Art entfernen, dann aus der veränderten Bestandsanzeige folgern, ob Art A Art B selbst frisst oder nur über eine Zwischenart beeinflusst.",
   "revisions": [
     {
       "id": "M01-V01",
@@ -6198,7 +6198,7 @@
       "approved": false
     }
   ],
-  "focusCount": 6,
+  "focusCount": 7,
   "continuation": false,
   "experience": [
     {
@@ -6404,7 +6404,46 @@
       "stand": "M06-V01"
     }
   ],
-  "active": null,
+  "active": {
+    "tag": "M07",
+    "target": {
+      "titel": "Nahrungsnetz: Störfaktor durch gezieltes Entfernen trennen",
+      "ziel": "Lernende sollen in einem einfachen Nahrungsnetz einen direkten von einem indirekten Einfluss unterscheiden: erst genau eine Art entfernen, dann aus der veränderten Bestandsanzeige folgern, ob Art A Art B selbst frisst oder nur über eine Zwischenart beeinflusst.",
+      "fach": "Biologie",
+      "fehlstrategie": "Typische Fehlstrategie: nur Pfeile bis zur Zielart nachfahren oder den stärksten sichtbaren Rückgang deuten. So kann dieselbe Endaussage geraten werden, ohne den nötigen Trennversuch zu liefern; indirekte Ketten werden dann wie direkte Beziehungen behandelt.",
+      "vergleich": "Nächste vorhandene Mechanik: Pfad/Leitung mit Sperre. Neuer Denkschritt: Nicht nur Erreichbarkeit zeigen, sondern mit einer selbst gewählten Entfernung einen Störfaktor isolieren. Dieselbe Schlusswahl muss nach zwei verschiedenen ersten Entfernungen unterschiedlich begründet und bewertet werden.",
+      "erfolg": "2 Punkte nur, wenn die zuerst entfernte Art einen unterscheidbaren Bestandszustand erzeugt, der direkte und indirekte Erklärung trennt, und die Folgerung dazu passt. 1 Punkt für fachlich passende, aber nicht trennende Probe oder korrektes 'nicht entscheidbar'. 0 sonst.",
+      "versagen": "Rücknahme, wenn dieselbe volle Deutung ohne das Entfernen möglich bleibt, wenn ein festes Klickmuster oft reicht oder wenn verschiedene erste Entfernungen keinen klar verschiedenen beobachtbaren Zustand erzeugen. Dann wäre die Handlung kein echter Leistungsnachweis."
+    },
+    "turn": 0,
+    "best": null,
+    "last": null,
+    "failed": {},
+    "open": [],
+    "phase": "Erstversuch",
+    "seeds": [
+      339909,
+      1161638,
+      2311168,
+      3853734,
+      4248244,
+      5651662,
+      6336086,
+      7258075,
+      8459283,
+      9885005,
+      10644995,
+      11195254,
+      12193325,
+      13458852,
+      14577076,
+      15721236,
+      16063605,
+      17398668,
+      18506583,
+      19412767
+    ]
+  },
   "focusImage": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "reused": [
     {

@@ -1,6 +1,6 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M07/Oskar.json abgerechnet
+**In Arbeit** · M07 · Ziel fixiert
 
 370 API-Belege · 6.273829 USD inkl. Vorverbrauch · 14.961 von 30 EUR mit Puffer und Reservierungen
 
