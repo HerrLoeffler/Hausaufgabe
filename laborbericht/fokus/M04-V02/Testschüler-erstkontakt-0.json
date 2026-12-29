@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Ich sehe drei Orte: Links ist die Halle zu, rechts ist der Hof gesperrt, in der Mitte gibt es ein schwarzes Brett. Gefragt ist, genau einen Weitergabeschritt zu widerrufen.",
+  "huerde": "Es ist unklar, welcher einzelne Schritt vorher gemeint ist; ich wähle daher den naheliegendsten Schritt zum schwarzen Brett.",
+  "aktion": 3,
+  "geraten": true
+}
