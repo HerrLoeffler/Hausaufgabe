@@ -1,0 +1,6 @@
+{
+  "vorlaeufer": "Stärkster Vorläufer ist die Standard-Auswahl „Welche Quelle passt?“. Auch M01/M02-V02 kommen faktisch dahin zurück: Nach Schritt 1 ist die Quelle schon aus dem Material ablesbar, Schritt 2 nur Bestätigung. Gegenüber diesem Format fehlt noch der belegte Zusatz, dass erst die Prüfluke den entscheidenden Nachweis erzeugt.",
+  "luecke": "Die fehlende fachliche Entscheidung ist nicht bloß „welche Quelle?“, sondern „welche Sperre isoliert den Störfaktor so, dass genau diese Prüfluke danach trennend ist?“. Dafür muss nach guter Sperre noch Mehrdeutigkeit bleiben; dieselbe Quellenwahl braucht je nach Erstsperre verschieden starken Beleg.",
+  "widerlegung": "Widerlegungsversuch gegen die Neuheit: Wenn nach [i] das Material schon die Restsignale aller offenen Fenster zeigt oder wenn zwei Prüfluken nach derselben guten Sperre beide 2 Punkte geben, ist das Modell nur eine Auswahlaufgabe mit vorgeschaltetem Klick. Genau das ist in M02-V02 für Seed 322579 belegt.",
+  "messung": "Konkrete Änderung ggü. Vorgänger: Schritt 2 soll in die Fachregel eingehen; nach Sperre nur Teilbefund, erst Prüfluke erzeugt Signal/kein Signal. Belegt ist bisher nur die Absicht plus Kontrollpaare [1,0,0]→2 vs [2,0,0]→1 und [1,0,1]→2 vs [2,0,1]→1. Unbelegt bleibt: verschiedene Strukturen statt Umbenennung."
+}
