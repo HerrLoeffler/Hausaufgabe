@@ -1,0 +1,5 @@
+{
+  "befund": "Kein Vertragsbruch erkennbar: Die Funktion prüft alle Pflichtfelder, lehnt ungültige Eingaben ab und gibt nur {id,seed,revision,prompt,data} zurück. Die verbotenen Schlüssel werden rekursiv auch in Arrays entfernt, andere Felder bleiben unverändert. Die vorhandenen Tests melden 604/604 bestanden.",
+  "naechsterTest": "Zur Absicherung einen Grenzfall mit verschachtelten Arrays und gemischter Groß-/Kleinschreibung testen, z.B. data:{A:[{Answer:1,keep:2}],B:{constructor:3}}. Erwartung: nur die verbotenen Schlüssel verschwinden, alle übrigen Werte bleiben gleich.",
+  "urteil": "ok"
+}
