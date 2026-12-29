@@ -1,0 +1,158 @@
+[
+  {
+    "ok": true,
+    "score": 1,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+        "material": "Zwei Meldungen melden: Probe startet heute. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Bibliothek.",
+        "choices": [
+          "Schwarzes Brett → Rechte Meldung zu „Probe startet heute“",
+          "Bibliothek → Linke Meldung zu „Probe startet heute“",
+          "Büro → Schwarzes Brett",
+          "Schwarzes Brett → Linke Meldung zu „Probe startet heute“",
+          "Bibliothek → Rechte Meldung zu „Probe startet heute“"
+        ],
+        "choice": 3
+      },
+      {
+        "prompt": "Folgere aus der veränderten Kette.",
+        "material": "Widerrufen: Schwarzes Brett → Linke Meldung zu „Probe startet heute“. Übrig links: Bibliothek. Übrig rechts: Büro / Bibliothek.",
+        "choices": [
+          "Unabhängig belegt",
+          "Nur dieselbe Herkunft oder zu schwach"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Abgeschlossen.",
+        "material": "Übrig links: Bibliothek. Übrig rechts: Büro / Bibliothek.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      3,
+      1
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es gibt zwei Meldungen zu „Probe startet heute“ und beide werden vom Schwarzen Brett weitergegeben; zusätzlich gibt es direkte Hinweise von der Bibliothek.",
+        "huerde": "Ein Weitergabeschritt soll widerrufen werden; danach muss die Unabhängigkeit der Meldungen neu bewertet werden. Ich sehe als erste Schwierigkeit, dass das Schwarze Brett beide Meldungen doppelt bündelt und dadurch eine Meldung nicht mehr getrennt belegt wäre.",
+        "aktion": 3,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach dem Widerruf bleibt links nur Bibliothek übrig, rechts Büro oder Bibliothek.",
+        "huerde": "Die zwei Meldungen haben damit keine klar getrennten Quellen mehr; mindestens eine gemeinsame Herkunft bleibt möglich.",
+        "aktion": 1,
+        "geraten": false
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 1,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+        "material": "Zwei Meldungen melden: Probe startet heute. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Bibliothek.",
+        "choices": [
+          "Schwarzes Brett → Rechte Meldung zu „Probe startet heute“",
+          "Bibliothek → Linke Meldung zu „Probe startet heute“",
+          "Büro → Schwarzes Brett",
+          "Schwarzes Brett → Linke Meldung zu „Probe startet heute“",
+          "Bibliothek → Rechte Meldung zu „Probe startet heute“"
+        ],
+        "choice": 3
+      },
+      {
+        "prompt": "Folgere aus der veränderten Kette.",
+        "material": "Widerrufen: Schwarzes Brett → Linke Meldung zu „Probe startet heute“. Übrig links: Bibliothek. Übrig rechts: Büro / Bibliothek.",
+        "choices": [
+          "Unabhängig belegt",
+          "Nur dieselbe Herkunft oder zu schwach"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Abgeschlossen.",
+        "material": "Übrig links: Bibliothek. Übrig rechts: Büro / Bibliothek.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      3,
+      1
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es gibt zwei Meldungen mit derselben Aussage und das Schwarze Brett gibt beide weiter; zusätzlich stehen direkte Hinweise von der Bibliothek da.",
+        "huerde": "Unklar war, welchen einzelnen Weitergabeschritt ich genau widerrufen soll und welche der beiden Meldungen als links/rechts gemeint ist.",
+        "aktion": 3,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach dem Widerrufen bleibt links nur Bibliothek, rechts Büro / Bibliothek übrig.",
+        "huerde": "Unklar war, ob „übrig rechts: Büro / Bibliothek“ noch als echte Doppelbelegung zählt oder schon zu schwach ist.",
+        "aktion": 1,
+        "geraten": true
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+        "material": "Zwei Meldungen melden: Bus kommt später. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Sporthalle.",
+        "choices": [
+          "Café → Schwarzes Brett",
+          "Sporthalle → Linke Meldung zu „Bus kommt später“",
+          "Sporthalle → Rechte Meldung zu „Bus kommt später“",
+          "Schwarzes Brett → Linke Meldung zu „Bus kommt später“",
+          "Schwarzes Brett → Rechte Meldung zu „Bus kommt später“"
+        ],
+        "choice": 3
+      },
+      {
+        "prompt": "Folgere aus der veränderten Kette.",
+        "material": "Widerrufen: Schwarzes Brett → Linke Meldung zu „Bus kommt später“. Übrig links: Sporthalle. Übrig rechts: Café / Sporthalle.",
+        "choices": [
+          "Unabhängig belegt",
+          "Nur dieselbe Herkunft oder zu schwach"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Abgeschlossen.",
+        "material": "Übrig links: Sporthalle. Übrig rechts: Café / Sporthalle.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      3,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Beide Meldungen hängen am Schwarzen Brett; direkte Hinweise gibt es nur von der Sporthalle. Ein Weitergabeschritt vom Schwarzen Brett zu einer der Meldungen kann getrennt geprüft werden.",
+        "huerde": "Es ist nicht eindeutig, ob nach dem Widerruf genau eine Meldung noch unabhängig belegt bleibt oder ob beide dann auf dieselbe Quelle zurückfallen.",
+        "aktion": 3,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach dem Widerruf bleibt links nur Sporthalle übrig; rechts bleiben Café und Sporthalle übrig.",
+        "huerde": "Es ist unklar, ob die verbleibenden Hinweise wirklich zwei unabhängige Wege darstellen oder nur dieselbe Herkunft doppelt zeigen.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "transfer"
+  }
+]

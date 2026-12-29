@@ -1,0 +1,427 @@
+{
+  "blindeWege": [
+    {
+      "profil": "erstkontakt",
+      "aktionen": [
+        3,
+        1
+      ],
+      "fertig": true,
+      "punkte": 1,
+      "huerden": [
+        "Ein Weitergabeschritt soll widerrufen werden; danach muss die Unabhängigkeit der Meldungen neu bewertet werden. Ich sehe als erste Schwierig",
+        "Die zwei Meldungen haben damit keine klar getrennten Quellen mehr; mindestens eine gemeinsame Herkunft bleibt möglich."
+      ]
+    },
+    {
+      "profil": "unsicher",
+      "aktionen": [
+        3,
+        1
+      ],
+      "fertig": true,
+      "punkte": 1,
+      "huerden": [
+        "Unklar war, welchen einzelnen Weitergabeschritt ich genau widerrufen soll und welche der beiden Meldungen als links/rechts gemeint ist.",
+        "Unklar war, ob „übrig rechts: Büro / Bibliothek“ noch als echte Doppelbelegung zählt oder schon zu schwach ist."
+      ]
+    },
+    {
+      "profil": "transfer",
+      "aktionen": [
+        3,
+        0
+      ],
+      "fertig": true,
+      "punkte": 0,
+      "huerden": [
+        "Es ist nicht eindeutig, ob nach dem Widerruf genau eine Meldung noch unabhängig belegt bleibt oder ob beide dann auf dieselbe Quelle zurückf",
+        "Es ist unklar, ob die verbleibenden Hinweise wirklich zwei unabhängige Wege darstellen oder nur dieselbe Herkunft doppelt zeigen."
+      ]
+    }
+  ],
+  "weg": [
+    {
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Probe startet heute. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Bibliothek.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Probe startet heute“",
+        "Bibliothek → Linke Meldung zu „Probe startet heute“",
+        "Büro → Schwarzes Brett",
+        "Schwarzes Brett → Linke Meldung zu „Probe startet heute“",
+        "Bibliothek → Rechte Meldung zu „Probe startet heute“"
+      ],
+      "choice": 3
+    },
+    {
+      "prompt": "Folgere aus der veränderten Kette.",
+      "material": "Widerrufen: Schwarzes Brett → Linke Meldung zu „Probe startet heute“. Übrig links: Bibliothek. Übrig rechts: Büro / Bibliothek.",
+      "choices": [
+        "Unabhängig belegt",
+        "Nur dieselbe Herkunft oder zu schwach"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Abgeschlossen.",
+      "material": "Übrig links: Bibliothek. Übrig rechts: Büro / Bibliothek.",
+      "choices": []
+    }
+  ],
+  "vergleich": [
+    {
+      "seed": 220641,
+      "weg": [
+        1,
+        0
+      ],
+      "gegenweg": [
+        2,
+        0
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+            "material": "Zwei Meldungen melden: Probe startet heute. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Bibliothek.",
+            "choices": [
+              "Schwarzes Brett → Rechte Meldung zu „Probe startet heute“",
+              "Bibliothek → Linke Meldung zu „Probe startet heute“",
+              "Büro → Schwarzes Brett",
+              "Schwarzes Brett → Linke Meldung zu „Probe startet heute“",
+              "Bibliothek → Rechte Meldung zu „Probe startet heute“"
+            ]
+          },
+          {
+            "prompt": "Folgere aus der veränderten Kette.",
+            "material": "Widerrufen: Bibliothek → Linke Meldung zu „Probe startet heute“. Übrig links: Büro. Übrig rechts: Büro / Bibliothek.",
+            "choices": [
+              "Unabhängig belegt",
+              "Nur dieselbe Herkunft oder zu schwach"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Übrig links: Büro. Übrig rechts: Büro / Bibliothek.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+            "material": "Zwei Meldungen melden: Probe startet heute. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Bibliothek.",
+            "choices": [
+              "Schwarzes Brett → Rechte Meldung zu „Probe startet heute“",
+              "Bibliothek → Linke Meldung zu „Probe startet heute“",
+              "Büro → Schwarzes Brett",
+              "Schwarzes Brett → Linke Meldung zu „Probe startet heute“",
+              "Bibliothek → Rechte Meldung zu „Probe startet heute“"
+            ]
+          },
+          {
+            "prompt": "Folgere aus der veränderten Kette.",
+            "material": "Widerrufen: Büro → Schwarzes Brett. Übrig links: Bibliothek. Übrig rechts: Bibliothek.",
+            "choices": [
+              "Unabhängig belegt",
+              "Nur dieselbe Herkunft oder zu schwach"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Übrig links: Bibliothek. Übrig rechts: Bibliothek.",
+            "choices": []
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1340015,
+      "weg": [
+        1,
+        0
+      ],
+      "gegenweg": [
+        2,
+        0
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+            "material": "Zwei Meldungen melden: Brücke bleibt offen. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Sporthalle.",
+            "choices": [
+              "Café → Schwarzes Brett",
+              "Sporthalle → Linke Meldung zu „Brücke bleibt offen“",
+              "Sporthalle → Rechte Meldung zu „Brücke bleibt offen“",
+              "Schwarzes Brett → Linke Meldung zu „Brücke bleibt offen“",
+              "Schwarzes Brett → Rechte Meldung zu „Brücke bleibt offen“"
+            ]
+          },
+          {
+            "prompt": "Folgere aus der veränderten Kette.",
+            "material": "Widerrufen: Sporthalle → Linke Meldung zu „Brücke bleibt offen“. Übrig links: Café. Übrig rechts: Café / Sporthalle.",
+            "choices": [
+              "Unabhängig belegt",
+              "Nur dieselbe Herkunft oder zu schwach"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Übrig links: Café. Übrig rechts: Café / Sporthalle.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+            "material": "Zwei Meldungen melden: Brücke bleibt offen. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Sporthalle.",
+            "choices": [
+              "Café → Schwarzes Brett",
+              "Sporthalle → Linke Meldung zu „Brücke bleibt offen“",
+              "Sporthalle → Rechte Meldung zu „Brücke bleibt offen“",
+              "Schwarzes Brett → Linke Meldung zu „Brücke bleibt offen“",
+              "Schwarzes Brett → Rechte Meldung zu „Brücke bleibt offen“"
+            ]
+          },
+          {
+            "prompt": "Folgere aus der veränderten Kette.",
+            "material": "Widerrufen: Sporthalle → Rechte Meldung zu „Brücke bleibt offen“. Übrig links: Café / Sporthalle. Übrig rechts: Café.",
+            "choices": [
+              "Unabhängig belegt",
+              "Nur dieselbe Herkunft oder zu schwach"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Übrig links: Café / Sporthalle. Übrig rechts: Café.",
+            "choices": []
+          }
+        ]
+      }
+    }
+  ],
+  "fruehereFehler": [
+    {
+      "seed": 3199761,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "vorher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Widerrufe genau einen Weitergabeschritt.",
+            "material": "Links: Die Halle bleibt zu. Rechts: Der Hof bleibt gesperrt. Mitte: schwarzes Brett.",
+            "choices": [
+              "Kiosk → schwarzes Brett",
+              "Sporthalle → schwarzes Brett",
+              "Marktstand → rechts",
+              "schwarzes Brett → rechts",
+              "schwarzes Brett → links"
+            ]
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+            "material": "Zwei Meldungen melden: Probe startet heute. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Bibliothek.",
+            "choices": [
+              "Schwarzes Brett → Rechte Meldung zu „Probe startet heute“",
+              "Bibliothek → Linke Meldung zu „Probe startet heute“",
+              "Büro → Schwarzes Brett",
+              "Schwarzes Brett → Linke Meldung zu „Probe startet heute“",
+              "Bibliothek → Rechte Meldung zu „Probe startet heute“"
+            ]
+          }
+        ]
+      },
+      "gleicheBedienfolge": true
+    },
+    {
+      "seed": 220641,
+      "actions": [
+        3,
+        0,
+        0
+      ],
+      "reason": "Alter blinder Weg",
+      "vorher": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Widerrufe genau einen Weitergabeschritt.",
+            "material": "Links: Die Halle bleibt zu. Rechts: Der Hof bleibt gesperrt. Mitte: schwarzes Brett.",
+            "choices": [
+              "Kiosk → schwarzes Brett",
+              "Sporthalle → schwarzes Brett",
+              "Marktstand → rechts",
+              "schwarzes Brett → rechts",
+              "schwarzes Brett → links"
+            ]
+          },
+          {
+            "prompt": "Welche Meldung prüfst du jetzt zuerst?",
+            "material": "Widerrufen: schwarzes Brett → rechts. Übrig links: keine. Übrig rechts: keine.",
+            "choices": [
+              "Rechtsmeldung zuerst",
+              "Linksmeldung zuerst"
+            ]
+          },
+          {
+            "prompt": "Folgere aus der veränderten Kette.",
+            "material": "Rechts zuerst: keine. Andere Meldung: keine.",
+            "choices": [
+              "Noch keine unabhängige Bestätigung",
+              "Jetzt unabhängig belegt"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Links aus: keine. Rechts aus: keine.",
+            "choices": []
+          }
+        ]
+      },
+      "nachher": {
+        "ok": false,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+            "material": "Zwei Meldungen melden: Probe startet heute. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Bibliothek.",
+            "choices": [
+              "Schwarzes Brett → Rechte Meldung zu „Probe startet heute“",
+              "Bibliothek → Linke Meldung zu „Probe startet heute“",
+              "Büro → Schwarzes Brett",
+              "Schwarzes Brett → Linke Meldung zu „Probe startet heute“",
+              "Bibliothek → Rechte Meldung zu „Probe startet heute“"
+            ]
+          },
+          {
+            "prompt": "Folgere aus der veränderten Kette.",
+            "material": "Widerrufen: Schwarzes Brett → Linke Meldung zu „Probe startet heute“. Übrig links: Bibliothek. Übrig rechts: Büro / Bibliothek.",
+            "choices": [
+              "Unabhängig belegt",
+              "Nur dieselbe Herkunft oder zu schwach"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Übrig links: Bibliothek. Übrig rechts: Büro / Bibliothek.",
+            "choices": []
+          }
+        ],
+        "reason": "Ungültige Aktionsfolge oder Schrittlänge",
+        "at": 2
+      },
+      "gleicheBedienfolge": false
+    },
+    {
+      "seed": 220641,
+      "actions": [
+        4,
+        0,
+        1
+      ],
+      "reason": "Anderer erster Eingriff",
+      "vorher": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Widerrufe genau einen Weitergabeschritt.",
+            "material": "Links: Die Halle bleibt zu. Rechts: Der Hof bleibt gesperrt. Mitte: schwarzes Brett.",
+            "choices": [
+              "Kiosk → schwarzes Brett",
+              "Sporthalle → schwarzes Brett",
+              "Marktstand → rechts",
+              "schwarzes Brett → rechts",
+              "schwarzes Brett → links"
+            ]
+          },
+          {
+            "prompt": "Welche Meldung prüfst du jetzt zuerst?",
+            "material": "Widerrufen: schwarzes Brett → links. Übrig links: keine. Übrig rechts: keine.",
+            "choices": [
+              "Rechtsmeldung zuerst",
+              "Linksmeldung zuerst"
+            ]
+          },
+          {
+            "prompt": "Folgere aus der veränderten Kette.",
+            "material": "Rechts zuerst: keine. Andere Meldung: keine.",
+            "choices": [
+              "Noch keine unabhängige Bestätigung",
+              "Jetzt unabhängig belegt"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Links aus: keine. Rechts aus: keine.",
+            "choices": []
+          }
+        ]
+      },
+      "nachher": {
+        "ok": false,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+            "material": "Zwei Meldungen melden: Probe startet heute. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Bibliothek.",
+            "choices": [
+              "Schwarzes Brett → Rechte Meldung zu „Probe startet heute“",
+              "Bibliothek → Linke Meldung zu „Probe startet heute“",
+              "Büro → Schwarzes Brett",
+              "Schwarzes Brett → Linke Meldung zu „Probe startet heute“",
+              "Bibliothek → Rechte Meldung zu „Probe startet heute“"
+            ]
+          },
+          {
+            "prompt": "Folgere aus der veränderten Kette.",
+            "material": "Widerrufen: Bibliothek → Rechte Meldung zu „Probe startet heute“. Übrig links: Büro / Bibliothek. Übrig rechts: Büro.",
+            "choices": [
+              "Unabhängig belegt",
+              "Nur dieselbe Herkunft oder zu schwach"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Übrig links: Büro / Bibliothek. Übrig rechts: Büro.",
+            "choices": []
+          }
+        ],
+        "reason": "Ungültige Aktionsfolge oder Schrittlänge",
+        "at": 2
+      },
+      "gleicheBedienfolge": false
+    }
+  ]
+}
