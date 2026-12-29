@@ -1,0 +1,8 @@
+{
+  "ursache": "Kleinste belegte Ursache: Vollwertung hing nicht strikt an derselben Fachregel wie Beobachtung und Schluss. Dadurch bekam seed 759226 der Weg [0,3] 2 Punkte, obwohl der trennende Filterbefund keine explizite Farbzuordnung enthält. Der Nachweisweg blieb damit unvollständig.",
+  "kleinsterFall": "Gegenfall: seed 759226. Erstfilter Rot, dann Aussage 3: [0,3] → 2. Beobachtung: Fleckstelle bleibt sichtbar, Grünschleier wird schwach. Das trägt nur „Rot trägt den Fleck“; die gewählte Aussage benennt keinen Träger. Früherer Erfolg bleibt: [0,0] → 2.",
+  "bewahrt": "Bewahrter Kontrollfall: seed 759226, [0,0]. Der trennende Filter plus passende Farbzuordnung war schon vorher voll gültig und soll es bleiben. Erneut zu prüfen nach Umbau: derselbe Weg muss weiter 2 Punkte geben; fällt er ab, ist die Reparatur gescheitert.",
+  "grenze": "Offen bleibt, ob das Modell mehr leistet als ein Zweischritt-Standardformat. Bisher wechselt die Fachlage im Kern nur mit carrier=seed%2; viele Seed-Unterschiede wirken dekorativ. Ungeprüft ist daher, ob Startbilddetails wirklich den Leistungsnachweis tragen oder nur Oberfläche sind.",
+  "transfer": "Übertragbar in anderes Fach: Chemie/Physik mit Sichttest gegen Störgröße. Regel bleibt: 2 Punkte nur, wenn ein selbst erzeugter Prüfzustand die relevante Struktur erhält und die Schlussfolgerung genau dazu passt; Ausschluss ohne eindeutige Zuordnung gibt höchstens 1 Punkt.",
+  "naechsterTest": "Nächste prüfbare Änderung: Aussage 3 nie 2 Punkte; 2 nur bei trennendem Erstfilter und claim===carrier. Dann Pflichtlauf in cases und play für seeds 759226, 0, 1: [0,0]=2, [0,3]<2, [1,0]<2, [1,2]≤1, gespiegelt [1,1]=2 und cases=play."
+}
