@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Neu gegenüber Zahlentabelle ist hier nur sichtbar: erst Schalter wählen, dann Testzahl. Der Zustand ändert sich im Materialtext. Aber der Nachweis der Trennleistung gelingt nicht stabil: In den Beispielen entscheidet teils schon die Schalterwahl allein, weil nur eine Restwirkung die Kandidaten unterscheidet.",
+  "gegenfall": "Kleinster Unterrichtsgegenfall: Regelpaar „·2 dann +3“ / „·2 dann -3“. Wähle „zweiten Schritt ausschalten“ und teste 0. Dann bleibt +3 bzw. -3; die Unterscheidung ist schon ohne kluge Testzahl möglich. Damit prüft die Aufgabe nicht verlässlich den behaupteten Trennversuch mit gezielt gewählter gleicher Testzahl.",
+  "eingriff": "Vergleich mit bestem Vorläufer nötig: Wenn dieselbe Unterscheidung schon durch eine gewöhnliche Tabelle mit vorgegebenem Kontrollwert möglich ist, ist der Mehrwert des Schalters unklar. Hier sollte nur ein Schalter zugelassen werden, der die Regeln nicht allein trennt; die Trennung muss erst durch die Zahlwahl entstehen.",
+  "kontrolle": "Abhängige Daten wirken aus seed berechnet: a,b,t,truth, Tests und Kandidaten passen zusammen. Aber die Techniknotiz meldet wiederholtes Startmaterial für verschiedene Seeds; damit ist inhaltliche Varianz nicht belegt. Gedankliche Änderungen wie leichtere Sprache oder andere Klasse ändern die Fachhandlung nicht; Bildweg ist hier ohnehin ohne Rolle.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
