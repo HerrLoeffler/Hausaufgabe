@@ -1,0 +1,8 @@
+{
+  "befund": "Größte belegte Hürde bleibt dieselbe Ursache wie M06-V01: Vollwertung folgt nicht stabil aus einer gemeinsamen Fachregel. Für seed 759226 ist [1,0] nach Nachher weiter mit score 2 belegt, obwohl das Material sagt: Fleckstelle verschwindet, sichtbar bleibt die Störung. Damit ist der Filter nicht trennend.",
+  "auftrag": "Baue score und cases strikt aus einer Regel: 2 Punkte nur, wenn der Erstfilter die Fleckstelle als trennenden Sichtzustand erhält und die Folgerung dazu passt. Wenn die Fleckstelle verschwindet bzw. nur Störung bleibt: direkte Farbbehauptung nie 2, nur 'nicht entscheidbar' höchstens 1.",
+  "gegenprobe": "Pflicht: seed 759226 cases lesen, dann alle vier Wege in play nachspielen. [0,0]=2 muss bleiben. [1,0] muss unter 2 fallen, ideal 0; [1,2] höchstens 1. Zusätzlich gespiegelt für Gegenfarbe: bei passendem Seed [1,1]=2 und [0,1]<2. Gleiche Endwahl nach anderem Erstfilter muss verschieden bewertet werden.",
+  "ruecknahme": "Rücknehmen, wenn der Kontrollfall [0,0] bei seed 759226 seine 2 Punkte verliert, wenn cases erneut einen nicht voll spielbaren Vollweg ausgibt oder wenn Vollpunkte weiter über festes Muster 'erste/letzte Wahl' auffällig oft erreichbar sind.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
