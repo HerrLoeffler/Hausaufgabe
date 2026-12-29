@@ -1,0 +1,475 @@
+{
+  "blindeWege": [
+    {
+      "profil": "erstkontakt",
+      "aktionen": [
+        0,
+        1,
+        1
+      ],
+      "fertig": true,
+      "punkte": 0,
+      "huerden": [
+        "Unklar bleibt, ob mit dem Ausschalten genau A oder nur ein Teil der Folge gemeint ist; ich nehme die erste sichtbare Option.",
+        "Die Wirkung des abgeschalteten Moduls ist nicht direkt sichtbar; ich muss aus dem verbleibenden Modul schließen.",
+        "Die Angabe „Testzahl 0 ergibt 0“ passt nicht direkt zu den sichtbaren Kandidaten; ich nehme die sichtbare Struktur als entscheidend und folg"
+      ]
+    },
+    {
+      "profil": "unsicher",
+      "aktionen": [
+        0,
+        0,
+        0
+      ],
+      "fertig": true,
+      "punkte": 1,
+      "huerden": [
+        "Ich bin unsicher, ob mit 'erstes Modul' der erste Schritt im Kandidaten oder das erste von links gemeint ist.",
+        "Unklar war, wie die Testzahl genau gemeint ist; naheliegend ist aber die sichtbare Modulwahl.",
+        "Die Testzahl trennt die Kandidaten nicht sicher, weil beide bei 1 zu 5 führen."
+      ]
+    },
+    {
+      "profil": "transfer",
+      "aktionen": [
+        0,
+        0,
+        1
+      ],
+      "fertig": true,
+      "punkte": 1,
+      "huerden": [
+        "Unklar ist, welches Modul fachlich der sinnvollere andere Weg ist, weil nur die Reihenfolge A: +1 dann ·2 oder B: ·2 dann +1 sichtbar ist.",
+        "Die sichtbaren Angaben nennen keine direkte Testzahl-Regel, deshalb ist nur die beste Wahl möglich. Schwierigkeit: Erstes Modul ist schon fe",
+        "Unklare Zuordnung der Module zum Rechenweg; der Befund allein reicht nicht sicher für A oder B."
+      ]
+    }
+  ],
+  "weg": [
+    {
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Wähle jetzt eine Testzahl.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Erstes Modul aus: sichtbar bleibt nur ·5 bei A und +4 bei B.",
+      "choices": [
+        "1",
+        "0",
+        "2",
+        "4"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Welche volle Regel passt zu diesem Befund?",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Erstes Modul aus. Testzahl 0 ergibt 0.",
+      "choices": [
+        "A: +4 dann ·5",
+        "B: ·5 dann +4"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Fertig.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Testzahl 0 ergab 0.",
+      "choices": []
+    }
+  ],
+  "vergleich": [
+    {
+      "seed": 144193,
+      "weg": [
+        0,
+        1,
+        0
+      ],
+      "gegenweg": [
+        1,
+        1,
+        0
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+            "choices": [
+              "erstes Modul aus",
+              "zweites Modul aus"
+            ]
+          },
+          {
+            "prompt": "Wähle jetzt eine Testzahl.",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Erstes Modul aus: sichtbar bleibt nur ·5 bei A und +4 bei B.",
+            "choices": [
+              "1",
+              "0",
+              "2",
+              "4"
+            ]
+          },
+          {
+            "prompt": "Welche volle Regel passt zu diesem Befund?",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Erstes Modul aus. Testzahl 0 ergibt 0.",
+            "choices": [
+              "A: +4 dann ·5",
+              "B: ·5 dann +4"
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Testzahl 0 ergab 0.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+            "choices": [
+              "erstes Modul aus",
+              "zweites Modul aus"
+            ]
+          },
+          {
+            "prompt": "Wähle jetzt eine Testzahl.",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Zweites Modul aus: sichtbar bleibt nur +4 bei A und ·5 bei B.",
+            "choices": [
+              "1",
+              "0",
+              "2",
+              "4"
+            ]
+          },
+          {
+            "prompt": "Welche volle Regel passt zu diesem Befund?",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Zweites Modul aus. Testzahl 0 ergibt 4.",
+            "choices": [
+              "A: +4 dann ·5",
+              "B: ·5 dann +4"
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Testzahl 0 ergab 4.",
+            "choices": []
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1612857,
+      "weg": [
+        0,
+        1,
+        1
+      ],
+      "gegenweg": [
+        1,
+        1,
+        1
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+            "material": "Kandidaten: A: +3 dann ·4 oder B: ·4 dann +3.",
+            "choices": [
+              "erstes Modul aus",
+              "zweites Modul aus"
+            ]
+          },
+          {
+            "prompt": "Wähle jetzt eine Testzahl.",
+            "material": "Kandidaten: A: +3 dann ·4 oder B: ·4 dann +3. Erstes Modul aus: sichtbar bleibt nur ·4 bei A und +3 bei B.",
+            "choices": [
+              "1",
+              "0",
+              "2",
+              "4"
+            ]
+          },
+          {
+            "prompt": "Welche volle Regel passt zu diesem Befund?",
+            "material": "Kandidaten: A: +3 dann ·4 oder B: ·4 dann +3. Erstes Modul aus. Testzahl 0 ergibt 3.",
+            "choices": [
+              "A: +3 dann ·4",
+              "B: ·4 dann +3"
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Kandidaten: A: +3 dann ·4 oder B: ·4 dann +3. Testzahl 0 ergab 3.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+            "material": "Kandidaten: A: +3 dann ·4 oder B: ·4 dann +3.",
+            "choices": [
+              "erstes Modul aus",
+              "zweites Modul aus"
+            ]
+          },
+          {
+            "prompt": "Wähle jetzt eine Testzahl.",
+            "material": "Kandidaten: A: +3 dann ·4 oder B: ·4 dann +3. Zweites Modul aus: sichtbar bleibt nur +3 bei A und ·4 bei B.",
+            "choices": [
+              "1",
+              "0",
+              "2",
+              "4"
+            ]
+          },
+          {
+            "prompt": "Welche volle Regel passt zu diesem Befund?",
+            "material": "Kandidaten: A: +3 dann ·4 oder B: ·4 dann +3. Zweites Modul aus. Testzahl 0 ergibt 0.",
+            "choices": [
+              "A: +3 dann ·4",
+              "B: ·4 dann +3"
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Kandidaten: A: +3 dann ·4 oder B: ·4 dann +3. Testzahl 0 ergab 0.",
+            "choices": []
+          }
+        ]
+      }
+    }
+  ],
+  "fruehereFehler": [
+    {
+      "seed": 6113318,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "vorher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Schalte genau einen Schritt ab, teste dann eine Zahl und entscheide.",
+            "material": "Kandidaten: A: +4 dann ·2 oder B: -4 dann ·2.",
+            "choices": [
+              "ersten Schritt ausschalten",
+              "zweiten Schritt ausschalten"
+            ]
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+            "choices": [
+              "erstes Modul aus",
+              "zweites Modul aus"
+            ]
+          }
+        ]
+      },
+      "gleicheBedienfolge": true
+    },
+    {
+      "seed": 144193,
+      "actions": [
+        0,
+        3,
+        0
+      ],
+      "reason": "Alter blinder Weg",
+      "vorher": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Schalte genau einen Schritt ab, teste dann eine Zahl und entscheide.",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3.",
+            "choices": [
+              "ersten Schritt ausschalten",
+              "zweiten Schritt ausschalten"
+            ]
+          },
+          {
+            "prompt": "Wähle jetzt eine Testzahl.",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Der erste Schritt ist aus. Jetzt wirkt nur noch Schritt 2.",
+            "choices": [
+              "0",
+              "1",
+              "3",
+              "5"
+            ]
+          },
+          {
+            "prompt": "Welche volle Regel passt dazu?",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Erster Schritt aus. Test 5 ergibt 8.",
+            "choices": [
+              "A: ·2 dann +3",
+              "B: ·2 dann -3"
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Test 5 ergab 8.",
+            "choices": []
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+            "choices": [
+              "erstes Modul aus",
+              "zweites Modul aus"
+            ]
+          },
+          {
+            "prompt": "Wähle jetzt eine Testzahl.",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Erstes Modul aus: sichtbar bleibt nur ·5 bei A und +4 bei B.",
+            "choices": [
+              "1",
+              "0",
+              "2",
+              "4"
+            ]
+          },
+          {
+            "prompt": "Welche volle Regel passt zu diesem Befund?",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Erstes Modul aus. Testzahl 4 ergibt 20.",
+            "choices": [
+              "A: +4 dann ·5",
+              "B: ·5 dann +4"
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Testzahl 4 ergab 20.",
+            "choices": []
+          }
+        ]
+      },
+      "gleicheBedienfolge": false
+    },
+    {
+      "seed": 144193,
+      "actions": [
+        1,
+        0,
+        0
+      ],
+      "reason": "Anderer erster Eingriff",
+      "vorher": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Schalte genau einen Schritt ab, teste dann eine Zahl und entscheide.",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3.",
+            "choices": [
+              "ersten Schritt ausschalten",
+              "zweiten Schritt ausschalten"
+            ]
+          },
+          {
+            "prompt": "Wähle jetzt eine Testzahl.",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Der zweite Schritt ist aus. Jetzt wirkt nur noch Schritt 1.",
+            "choices": [
+              "0",
+              "1",
+              "3",
+              "5"
+            ]
+          },
+          {
+            "prompt": "Welche volle Regel passt dazu?",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Zweiter Schritt aus. Test 0 ergibt 0.",
+            "choices": [
+              "A: ·2 dann +3",
+              "B: ·2 dann -3"
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Test 0 ergab 0.",
+            "choices": []
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+            "choices": [
+              "erstes Modul aus",
+              "zweites Modul aus"
+            ]
+          },
+          {
+            "prompt": "Wähle jetzt eine Testzahl.",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Zweites Modul aus: sichtbar bleibt nur +4 bei A und ·5 bei B.",
+            "choices": [
+              "1",
+              "0",
+              "2",
+              "4"
+            ]
+          },
+          {
+            "prompt": "Welche volle Regel passt zu diesem Befund?",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Zweites Modul aus. Testzahl 1 ergibt 5.",
+            "choices": [
+              "A: +4 dann ·5",
+              "B: ·5 dann +4"
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4. Testzahl 1 ergab 5.",
+            "choices": []
+          }
+        ]
+      },
+      "gleicheBedienfolge": false
+    }
+  ]
+}
