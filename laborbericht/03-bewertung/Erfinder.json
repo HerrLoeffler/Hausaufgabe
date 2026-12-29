@@ -1,0 +1,5 @@
+{
+  "befund": "Der Adapter ist noch nicht korrekt. Der dokumentierte Gegenfall bleibt offen: Bei identischer Revision, korrektem Grundschema und null in checks.* liefert die Funktion manual, die Regression verlangt block. Damit hat die Blockade Vorrang vor manueller Prüfung noch nicht überall.",
+  "naechsterTest": "Den Null-Pfad isoliert erneut prüfen: revision=submitted, alle Pflichtfelder korrekt, dann blank=null, partial=null und beide zusammen. Erwartung jeweils block. Anschließend einen Fall mit fehlendem checks-Schlüssel testen.",
+  "urteil": "reparieren"
+}

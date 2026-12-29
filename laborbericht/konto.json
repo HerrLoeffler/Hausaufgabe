@@ -5,11 +5,7 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": {
-    "key": "03-bewertung/Erfinder",
-    "request": "c68e1f18dce19179a9829caec8682e5d35cd8e952f864d0cb91d5fed8de78eb1",
-    "hold": 55000
-  },
+  "pending": null,
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -208,6 +204,17 @@
       "usd": 4759,
       "responseHash": "45b8f6cb1625da193f0dba5b5702a0d060309b1daf4d6b0ab66cc373c24be18d",
       "status": "completed"
+    },
+    {
+      "key": "03-bewertung/Erfinder",
+      "request": "c68e1f18dce19179a9829caec8682e5d35cd8e952f864d0cb91d5fed8de78eb1",
+      "hold": 55000,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "input": 2788,
+      "output": 160,
+      "usd": 2811,
+      "responseHash": "3780bf540ed01afc7bdd74a9248be311535dc5cd16a747d9ac8c58d59f742810",
+      "status": "completed"
     }
   ],
   "rounds": [
@@ -232,7 +239,7 @@
     "schueler · Die Funktion erfüllt den schueler-Vertrag: Sie lehnt null, Arrays und nichtobjektartige Eingaben ab, prüft id/seed/revision/prompt sowie data korrekt und gibt nur {id,seed,revision,prompt,data} zurück. Verbotene Schlüssel werden rekursiv auch in Arrays, unabhängig von Groß-/Kleinschreibung, entfernt; andere Felder bleiben unverändert.",
     "bewertung · Der Adapter prüft die richtigen Pflichtfelder und die Zielwerte 2,2,1,0,0, aber er markiert null in checks.* als manual. Die vorliegenden Regressionen erwarten dafür block. Damit ist der konkrete Gegenfall identifiziert: identische Revision, korrektes Grundschema, aber partial=true und blank=null."
   ],
-  "phase": "03-bewertung/Erfinder reserviert",
+  "phase": "03-bewertung/Erfinder abgerechnet",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }

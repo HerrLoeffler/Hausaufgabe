@@ -1,6 +1,6 @@
 # Oskars Aufgabenlabor
 
-In Arbeit · 1/8 technische Modulprüfungen bestanden · 18 API-Belege · 0.171072 USD kalkuliert inkl. Vorverbrauch · 0.6091 EUR inkl. Sicherheitspuffer und Reservierungen / 30 EUR
+In Arbeit · 1/8 technische Modulprüfungen bestanden · 19 API-Belege · 0.173883 USD kalkuliert inkl. Vorverbrauch · 0.5458 EUR inkl. Sicherheitspuffer und Reservierungen / 30 EUR
 
 Das Labor entwickelt und prüft wiederverwendbare Software. Die zehn früheren Modelle dienen als Testdaten. Kein Modell ist für Lehrkräfte veröffentlicht.
 
@@ -19,4 +19,4 @@ Fachprüfung, Bedienung auf echten Geräten, Übernahme in Remy, Änderungen in 
 
 Kalkulation in Mikro-USD aus dem Tokenverbrauch, inklusive 0,083788 USD aus dem bisherigen Auftrag. Für die Obergrenze rechnen wir vorsorglich 1 USD als 1,50 EUR und addieren 0,01 USD je Abruf. Kein Rechnungsbetrag. Offene Reservierungen sperren jeden weiteren Versand.
 
-Aktueller Schritt · 03-bewertung/Erfinder reserviert
+Aktueller Schritt · 03-bewertung/Erfinder abgerechnet
