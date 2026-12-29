@@ -1,0 +1,6 @@
+{
+  "erwartung": "Für einen Punkt ist das gezielte Entfernen von „Käfer“ als passende Prüfhandlung fachlich sinnvoll. Für den zweiten Punkt müsste aus dem Ergebnis „Käfer fehlt, Barsch weniger, Grille mehr, Schnecke gleich“ geschlossen werden: Der Barsch beeinflusst die Grille über den Käfer, nicht direkt.",
+  "begruendung": "Die sichtbare erste Handlung ist fachlich passend: Wenn geprüft werden soll, ob der Einfluss des Barschs auf die Grille direkt oder über den Käfer läuft, ist das Entfernen des Käfers die geeignete Intervention. Die anschließende Deutung ist jedoch nicht korrekt ausgewählt. Aus den beobachteten Änderungen folgt naheliegend: Ohne Käfer nimmt die Grille zu, also wirkt der Käfer gegen die Grille; zugleich nimmt der Barsch ohne Käfer ab, also hängt der Barsch vom Käfer ab. Das spricht für eine indirekte Wirkung des Barschs auf die Grille über den Käfer. Daher ist „nicht entscheidbar“ hier nicht passend.",
+  "fehlannahme": "Es wurde angenommen, dass die Beobachtung keine klare Aussage erlaubt. Tatsächlich liefert das Muster der Veränderungen einen gezielten Hinweis auf eine indirekte Wirkung über den Käfer.",
+  "punkte": "1"
+}
