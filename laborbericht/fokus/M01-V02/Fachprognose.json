@@ -1,0 +1,6 @@
+{
+  "erwartung": "Ein Punkt ist für die richtige Deutung der Beobachtung verdient: Wenn nach dem Trennen nur L3 ausgeht, während L1 und L2 weiter leuchten, dann lag die getrennte Verbindung in einem parallelen Teilweg. Für die Wahl der Trennstelle ist aus den sichtbaren Schritten kein Fehler erkennbar, weil genau diese beobachtete Folge dokumentiert ist.",
+  "begruendung": "Sichtbar ist: Es wurde genau eine Verbindung getrennt und danach leuchtet nur die zugehörige Lampe L3 nicht mehr, die beiden anderen Lampen bleiben in Betrieb. Das spricht fachlich dafür, dass der getrennte Abschnitt nicht im gemeinsamen Reihenweg lag; sonst wären alle betroffenen Stromkreise unterbrochen. Die anschließende Deutung \"Der getrennte Teil war ein paralleler Teilweg\" ist daher fachlich richtig. Da die sichtbare Handlung gerade zu dieser passenden Beobachtung geführt hat, ist auch die Auswahl der Trennstelle nicht als Fehlleistung zu werten.",
+  "fehlannahme": "Keine fachliche Fehlannahme in den sichtbaren Schritten erkennbar.",
+  "punkte": "2"
+}
