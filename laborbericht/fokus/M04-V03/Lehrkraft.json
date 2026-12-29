@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Die neue Handlung ist nur teilweise neu. Gegenüber bloßem Quellen-Markieren entsteht zwar ein veränderter Zustand nach Widerruf. Aber der volle Nachweis gelingt hier nicht stabil: derselbe Fachfall seed 220641 liefert für den fachlich begründeten Alternativweg [4,1] nur 1 statt 2 Punkt. Damit ist die Trennung der Herkunft nicht verlässlich bewertet.",
+  "gegenfall": "Kleinstfall: seed 220641. Widerruf „Bibliothek → Rechte Meldung“, dann „Nur dieselbe Herkunft oder zu schwach“. Erwartung nach Zieltext: 2, weil genau ein Seiten-Widerruf die gemeinsame Herkunft trennt. Beobachtet: 1. Damit fällt ein trennender Widerruf auf denselben Befund wie ein nicht trennender Stamm- oder Brett-Widerruf zurück.",
+  "eingriff": "Vor Beibehalt der Mechanik erst Fachregel klären: Welche Seiten-Widerrufe sollen 2 Punkte geben — nur links, rechts oder beide symmetrisch? Dann cases und Bewertung aus derselben Regel ableiten, nicht aus Positionssuche good/alt. Zusatzprobe: anderer Text, Bild weg, andere Klasse, neue Zahlen dürfen die Punktlogik nicht ändern.",
+  "kontrolle": "Änderungen wie leichterer Text oder Bild weg ändern die bewertete Handlung nicht. Kritisch ist Emmi-Änderung an Kettenstruktur: Wenn direkte Hinweise links/rechts variieren, müssen Restquellen, Alternativen und Punkte neu berechnet werden. Hier ist c nie fachlich wirksam; ein Teil der Seed-Variation ist also nur Oberfläche, kein neuer Fall.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
