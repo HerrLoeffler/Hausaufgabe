@@ -1,0 +1,155 @@
+[
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+        "material": "Glas A: 110 ml. Glas B: 90 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 20 ml Wasser zugeben.",
+        "choices": [
+          "Glas A verduennen",
+          "Glas B verduennen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+        "material": "Glas A: 130 ml. Glas B: 90 ml. Nach der Verduennung wirkt Glas A nun weniger salzig als Glas B.",
+        "choices": [
+          "Vorher hatten beide die gleiche Konzentration.",
+          "Vorher war nur gleich viel Salz enthalten.",
+          "Die Verduennung spricht gegen nur gleich viel Salz.",
+          "Mit dieser Probe kann man das nicht unterscheiden."
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Die Abgabe ist abgeschlossen.",
+        "material": "Glas A: 130 ml. Glas B: 90 ml. Nach der Verduennung wirkt Glas A nun weniger salzig als Glas B.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      2
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Beide Gläser wirken gleich salzig, aber Glas A hat mehr Inhalt (110 ml) als Glas B (90 ml).",
+        "huerde": "Es ist nicht direkt messbar, wie stark die Salzkonzentration im Vergleich ist; daher nehme ich das größere Glas, damit die Verdünnung prozentual kleiner ausfällt.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach dem Verdünnen ist Glas A trotz mehr Ausgangsvolumen weniger salzig als Glas B.",
+        "huerde": "Die Probe zeigt, dass die Ausgangs-Konzentrationen nicht gleich waren; nur gleich viel Salz zu haben reicht dafür nicht aus.",
+        "aktion": 2,
+        "geraten": false
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 1,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+        "material": "Glas A: 110 ml. Glas B: 90 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 20 ml Wasser zugeben.",
+        "choices": [
+          "Glas A verduennen",
+          "Glas B verduennen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+        "material": "Glas A: 130 ml. Glas B: 90 ml. Nach der Verduennung wirkt Glas A nun weniger salzig als Glas B.",
+        "choices": [
+          "Vorher hatten beide die gleiche Konzentration.",
+          "Vorher war nur gleich viel Salz enthalten.",
+          "Die Verduennung spricht gegen nur gleich viel Salz.",
+          "Mit dieser Probe kann man das nicht unterscheiden."
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Die Abgabe ist abgeschlossen.",
+        "material": "Glas A: 130 ml. Glas B: 90 ml. Nach der Verduennung wirkt Glas A nun weniger salzig als Glas B.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Glas A hat 110 ml, Glas B 90 ml. Beide sind gleich salzig, also wirkt kein Glas klar richtiger.",
+        "huerde": "Unklar, ob nach Menge oder nach gleicher Verdünnung entschieden werden soll.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach der Verduennung ist Glas A weniger salzig als Glas B, obwohl A vorher mehr Volumen hatte.",
+        "huerde": "Schwer war, dass nur das Ergebnis nach dem Verdünnen gegeben ist und ich daraus auf vorherige Salzverhältnisse schließen musste.",
+        "aktion": 0,
+        "geraten": false
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 1,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+        "material": "Glas A: 140 ml. Glas B: 70 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 70 ml Wasser zugeben.",
+        "choices": [
+          "Glas A verduennen",
+          "Glas B verduennen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+        "material": "Glas A: 210 ml. Glas B: 70 ml. Nach der Verduennung wirkt Glas A nun weniger salzig als Glas B.",
+        "choices": [
+          "Vorher hatten beide die gleiche Konzentration.",
+          "Vorher war nur gleich viel Salz enthalten.",
+          "Die Verduennung spricht gegen nur gleich viel Salz.",
+          "Mit dieser Probe kann man das nicht unterscheiden."
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Die Abgabe ist abgeschlossen.",
+        "material": "Glas A: 210 ml. Glas B: 70 ml. Nach der Verduennung wirkt Glas A nun weniger salzig als Glas B.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Glas A enthält mehr Flüssigkeit als Glas B, beide sind gleich salzig. Es soll genau einem Glas 70 ml Wasser zugegeben werden.",
+        "huerde": "Unklar ist, welches Glas am Ende weniger salzig sein soll, aber zum Verdünnen eignet sich fachlich das größere Glas eher, weil die Zugabe von 70 ml dort die Konzentration stärker verändert.",
+        "aktion": 0,
+        "geraten": false
+      },
+      {
+        "beobachtung": "Glas A wurde verdünnt und wirkt danach weniger salzig als Glas B.",
+        "huerde": "Ich muss aus der Gegenprobe die beste Folgerung ziehen; zuerst prüfe ich, ob gleiche ursprüngliche Salzmenge oder gleiche Konzentration passt.",
+        "aktion": 0,
+        "geraten": false
+      }
+    ],
+    "profil": "transfer"
+  }
+]
