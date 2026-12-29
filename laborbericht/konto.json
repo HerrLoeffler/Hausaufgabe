@@ -5,7 +5,11 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": null,
+  "pending": {
+    "key": "01-schueler/Wissensmanager",
+    "request": "1bdd6d5d5b9f34b6eee1034e09f201f615e6df2d70de0a60aadae4fb6b5cb360",
+    "hold": 55000
+  },
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -87,7 +91,7 @@
   ],
   "rounds": [],
   "lessons": [],
-  "phase": "01-schueler/Fachdidaktiker abgerechnet",
+  "phase": "01-schueler/Wissensmanager reserviert",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }
