@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Erstes Modul aus und Testzahl 1 ergibt 5. Bei A bleibt dann ·5, also 1→5; bei B bleibt +4, also 1→5 auch. Das ist schwer eindeutig, aber naheliegend passt A zur Reihenfolge aus der Beschreibung.",
+  "huerde": "Die Testzahl trennt die Kandidaten nicht sicher, weil beide bei 1 zu 5 führen.",
+  "aktion": 0,
+  "geraten": true
+}
