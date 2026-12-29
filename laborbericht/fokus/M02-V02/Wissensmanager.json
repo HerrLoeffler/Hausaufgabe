@@ -1,0 +1,8 @@
+{
+  "ursache": "Kleinste belegte Ursache: Die 2. Handlung ist fachlich entfernbar. Bei Seed 322579 geben [1,0,0] und [1,1,0] beide 2 Punkte; nach [1] ist A schon aus dem Material ableitbar. Schritt 2 markiert nur noch, statt neue Evidenz zu erzeugen.",
+  "kleinsterFall": "Gegenfall: Seed 322579. [1] zeigt schon „links Signal, mitte gesperrt, rechts kein Signal“. Danach [1,0,0]→2 und [1,1,0]→2. Gleiche Quelle, verschiedene Prüfluke, gleiche Vollwertung. Die Prüfluke trägt den Nachweis also nicht.",
+  "bewahrt": "Früherer Erfolg bleibt: gleiche spätere Folge kann je nach Erstsperre verschieden bewertet werden. Belegt: Seed 322579 [1,0,0]→2, aber [2,0,0]→1; Seed 1669048 [1,0,1]→2, aber [2,0,1]→1. Diese Kontrollpaar-Idee erneut bestätigt.",
+  "grenze": "Offen bleibt, wie Schritt 1 sofort fachlich verschieden sein kann, ohne die Quelle schon zu verraten. Der letzte Umbau zeigt zwar nach [i] unterschiedliche Materialien, macht bei guter Sperre aber die Quelle bereits eindeutig. Auch echte seed-Varianz über bloße Wiederholung hinaus ist weiter offen.",
+  "transfer": "Übertragbar ins andere Fach: Quellenkette/Informatische Fehlersuche. Erst genau eine Verbindung oder einen Sensor sperren, dann denselben Test ausführen; volle Wertung nur, wenn die Sperre den Kandidatenraum verändert und der zweite Test daraus eine Ursache trennt.",
+  "naechsterTest": "Nächste Änderung: Nach Schritt 1 nur teilweisen Sofortbefund zeigen; erst die Prüfluke erzeugt Signal/kein Signal. Pflichttest je Seed: gleiche gute Sperre, zwei Prüfluken → mindestens einmal 2 vs 0/1; nach guter Sperre allein darf noch keine Quelle eindeutig sein."
+}
