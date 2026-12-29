@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Links gehört zu A, rechts zu B; die Kette zeigt Werkstatt → Chat → beide Meldungen. Nach Widerruf von genau einem Schritt bleibt nur eine direkte Zuordnung übrig.",
+  "huerde": "Ich muss genau einen Weitergabeschritt wählen; unklar ist, ob der Widerruf bei der gemeinsamen Mitte oder bei einer der Seiten beginnt.",
+  "aktion": 1,
+  "geraten": true
+}
