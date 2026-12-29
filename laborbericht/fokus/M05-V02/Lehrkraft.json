@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Die behauptete neue Leistung ist nur teilweise belegt. Der erste Klick verändert zwar den Zustand, aber die beobachtete Folgerung ist im Material fest vorgegeben: Nach jeder Verdünnung wird das gewählte Glas „weniger salzig“. Damit wird nicht aus neu berechneter Fachlage entschieden, sondern aus der Bewertungsregel first===si.",
+  "gegenfall": "Kleinstmöglicher Gegenfall: Seed 374981. Nach [1] und nach [0] steht jeweils nur: das verdünnte Glas wirkt nun weniger salzig. Dieselbe Schlusswahl 0 wird einmal mit 2, einmal mit 0 bewertet. Im sichtbaren Befund fehlt der fachliche Unterschied; die Trennkraft liegt nur im versteckten Startglas, nicht in neuer Beobachtung.",
+  "eingriff": "Vergleich mit Standardformat: Eine Tabelle mit zwei Hypothesen und zwei Vorhersagen zur Verdünnung könnte denselben Denkschritt schon prüfen, wenn die Beobachtung je nach Hypothese verschieden berechnet und gezeigt wird. Neu wäre erst, wenn die Verdünnung eine andere beobachtbare Folge erzeugt als die Alternative und diese Folge aus denselben Daten stammt wie die Bewertung.",
+  "kontrolle": "Gedankliche Änderungen decken fehlende Neuberechnung: Andere Zahlen, leichterer Text oder Bild weg ändern die Kompetenz nicht. Kritisch ist fachlich: Bei play wird nie berechnet, wie sich Konzentrationen nach Verdünnung unter Deutung I bzw. II unterscheiden; Material bleibt immer gleichartig. Damit ist Emmi-Änderung nur Zahlentausch, kein neu gerechneter Fachfall.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
