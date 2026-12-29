@@ -109,6 +109,8 @@ def _proof(r, title):
 
 
 def _revision(r, prev, seq):
+    if prev is not None and str(prev.get('id')).split('-')[0]!=str(r.get('id')).split('-')[0]:
+        prev=None
     cmp = '' if prev is None else _proof(prev, 'Davor · ' + _text(prev.get('id'), f'Fassung {seq}'))
     label = ('Erster Entwurf' if prev is None else 'Überarbeitung') + ' · ' + _text(r.get('id'), f'Fassung {seq+1}')
     reviews = r.get('reviews') if isinstance(r.get('reviews'), dict) else {}

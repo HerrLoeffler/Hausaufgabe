@@ -94,11 +94,12 @@ def totals(s):
 def render(s):
     rows=[]
     for r in reversed(s['revisions']):
-        rows.append(f"| [{r['id']}](fokus/{r['id']}/beleg.json) | {r['passed']}/{r['total']} | {r['decision']} |")
+        playlink=('[Versuch](fokus/'+r['id']+'/Ausprobieren.html)') if r['preview'] else '–'
+        rows.append(f"| [{r['id']}](fokus/{r['id']}/beleg.json) | {r['passed']}/{r['total']} | {r['decision']} | {playlink} |")
     txt=['# Oskars Aufgabenlabor','',f"**{s['status']}** · {s['phase']}",'',totals(s),'',
        '[Ansicht mit Versionsvergleich herunterladen](Labor.html) · [Konto](konto.json) · [Vorherige Modulprüfung](fokus/Vorher.md) · [Rückmeldungen](https://github.com/HerrLoeffler/Hausaufgabe/pull/486)','',
        'Jede Zeile gehört zu einer bestimmten Fassung. Gleicher Buchstabe und gleiche Modellnummer bedeuten dasselbe Lernziel. Die Testzahlen zählen technische Varianten. Zusätzlich stehen die blinden Lösungswege, die Gegenbeispiele und die getrennten Urteile im jeweiligen Bericht.','',
-       '| Fassung | Technik | Entscheidung |','|---|---:|---|',*rows,'',
+       '| Fassung | Technik | Entscheidung | Ausprobieren |','|---|---:|---|---|',*rows,'',
        'Die früheren zehn Modelle sind Vergleichsmaterial. Zwei der acht früheren Infrastrukturmodule waren isoliert bestätigt. Die übrigen sind offen. Die Bewertung des neuen Verfahrens bleibt getrennt davon. Kein Modell erhält automatisch Lehrerzugang, eine Note oder eine Freigabe.','',
        'Die Schätzung berücksichtigt die bisherigen 0,083788 USD, alle Antworten einschließlich abgebrochener Ausgaben und unverrechnete Reservierungen. Für die Obergrenze werden 1,50 EUR je USD und ein zusätzlicher US-Cent je Antwort veranschlagt. Das ist keine Abrechnung.']
     (ROOT/'README.md').write_text('\n'.join(txt)+'\n')
@@ -110,6 +111,12 @@ def save(s,phase,detail=False):
     if detail or not (DIR/'erste-sicherung.json').exists():
         render(s)
         dump(DIR/'erste-sicherung.json',dict(run=s['focusRun'],basis=ORIGIN))
+    if not detail:
+        md=ROOT/'README.md'
+        lines=md.read_text().splitlines()
+        lines[2]='**'+s['status']+'** · '+phase
+        lines[4]=totals(s)
+        md.write_text(chr(10).join(lines)+chr(10))
     git('add','--','laborbericht')
     git('-c','user.name=Oskar Labor','-c','user.email=41898282+github-actions[bot]@users.noreply.github.com','commit','-qm','OSKAR-0b9f576c · '+phase)
     git('push','origin','HEAD:refs/heads/'+OUT)
@@ -118,6 +125,18 @@ def save(s,phase,detail=False):
 
 def answer(s,path,model,limit,body):
     key=path.relative_to(DIR).as_posix()
+    existing=next((x for x in s['receipts'] if x['request']==sha(body)),None)
+    if existing is not None:
+        # Same public state and instructions must not cost twice. Reuse explicitly, not as fresh evidence.
+        if existing['key'].endswith('.json') and existing['status']=='completed':
+            old=DIR/existing['key']
+            require(old.resolve().is_relative_to(DIR.resolve()))
+            reply=json.loads(old.read_text())
+            if reply.get('verwertbar') is not False:
+                dump(path,{'reused':existing['key'],'evidence':'Keine neue Beobachtung','answer':reply})
+                s.setdefault('reused',[]).append({'key':key,'source':existing['key']})
+                return reply
+        raise Short()
     ident=reserve(s,key,body,model,limit)
     save(s,key+' reserviert')
     response=money.request('responses',body,ident)
