@@ -100,6 +100,8 @@ const budget=require('./auftrag-budget.cjs');""")
   return require('./probe-service.cjs').probe({tx,rounds,d,mission,binding});
  });
  const ref=rounds.doc(d.id);""")
+    # V2 only. The existing cost check adds a cent before checking the 25-cent role ceiling.
+    code=replace(code,'role,limitCents:25,requestId:', 'role,limitCents:24,requestId:')
     code=replace(code,'parsed=parse(role,response.output)','parsed=parse(role,response.output,r)')
     require("permit"   not in code and 'license' not in code and "book.reserveTeam" in code and "book.apply" in code)
     return code.encode()

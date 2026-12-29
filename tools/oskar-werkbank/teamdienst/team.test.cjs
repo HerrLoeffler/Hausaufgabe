@@ -55,11 +55,11 @@ function fixture(t,flags={}){
  t.mock.method(Date,'now',()=>when);
  const original=process.env.GCLOUD_PROJECT;process.env.GCLOUD_PROJECT=staging;
  t.after(()=>{if(original===undefined)delete process.env.GCLOUD_PROJECT;else process.env.GCLOUD_PROJECT=original});
- const calls=[],sample={x:'Zulauf',y:'Abfluss',measure:'Liter',baseline:40,xA:3,yA:-2,xB:2,yB:-2};
+ const calls=[],limits=[],sample={x:'Zulauf',y:'Abfluss',measure:'Liter',baseline:40,xA:3,yA:-2,xB:2,yB:-2};
  let runs=0;
  const provider=()=>async({role,input,onSession,limitCents,readRound})=>{
-  calls.push(role);
-  assert.equal(limitCents,25);assert.ok(input.instruction.startsWith(areal));
+  calls.push(role);limits.push(limitCents);
+  assert.equal(limitCents,24);assert.ok(input.instruction.startsWith(areal));
   assert.match(input.instruction,/124 dokumentierte/);
   const sessionId=randomUUID();await onSession(sessionId);
   if(flags.uncertain)throw Error('unbestätigt');
@@ -119,7 +119,7 @@ function fixture(t,flags={}){
   }
   const answer=Object.fromEntries(input.schema.required.map(x=>[x,raw[x]]));
   return {model:'gpt-6.3-astra',sessionId,turnId:randomUUID(),output:flags.malformed?'{}':JSON.stringify(answer),
-   consumedCents:1,usage:{input_tokens:1000,output_tokens:100}};
+   consumedCents:flags.consumedCents??1,usage:{input_tokens:1000,output_tokens:100}};
  };
  const {handle,mission,binding}=service(provider);
  const docs=new Map(Object.entries({
@@ -156,7 +156,7 @@ function fixture(t,flags={}){
   while(row.status==='running'&&calls.length<300)row=await api('Step',{binding,id,stepToken:row.stepToken});
   return row;
  }
- return {api,round,docs,calls,binding};
+ return {api,round,docs,calls,binding,limits};
 }
 const integration=(name,f)=>test(name,{skip:enabled?false:'OSKAR_MISSION_ARCHIVE muss die private Basis 00056-pof bezeichnen.'},f);
 integration('Acht Rollen führen den Versuch aus, beheben nur die fehlerhafte Fassung und berechnen nach Änderung neu',async t=>{
@@ -182,6 +182,26 @@ integration('Zwei erfolglose Reparaturen wechseln die Ursache, fehlendes Werkzeu
  assert.equal(d.nextTarget.id,'trace');
  await assert.rejects(api('Start',{id:randomUUID(),binding,predecessor:row.id,stepToken:d.stepToken,confirm:true}));
  assert.equal(docs.get(budgetPath).receipts.length,4);
+});
+integration('24 Cent je Rolle plus Sicherheitspuffer passen für alle acht Rollen in die Vormerkung',async t=>{
+ const {round,docs,calls}=fixture(t,{consumedCents:24});
+ const row=await round();
+ assert.equal(row.status,'done');assert.equal(new Set(calls).size,8);assert.equal(calls.length,8);
+ assert.equal(row.spentMicros,2000000);assert.equal(row.reservedMicros,0);
+ for(const key of [master,budgetPath]){
+  assert.equal(docs.get(key).spent,2000000);assert.equal(docs.get(key).pending,null);
+ }
+ assert.equal(docs.get(budgetPath).receipts.length,1);
+});
+integration('Unerwartete 25 Cent plus Puffer überschreiten die Rollendeckung und sperren die Fortsetzung',async t=>{
+ const {round,docs,calls,api,limits}=fixture(t,{consumedCents:25});
+ const row=await round();
+ assert.deepEqual(limits,[24]);
+ assert.equal(row.status,'blocked');assert.equal((await api('Status')).enabled,false);
+ assert.equal(calls.length,1);assert.equal(docs.get(budgetPath).receipts.length,0);
+ for(const key of [master,budgetPath]){
+  assert.equal(docs.get(key).spent,0);assert.equal(docs.get(key).pending.amount,2000000);
+ }
 });
 integration('Ungeklärte Kosten behalten beide Reservierungen, keine zweite Anfrage',async t=>{
  const {round,docs,calls}=fixture(t,{uncertain:true});
