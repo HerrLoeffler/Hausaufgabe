@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Bewertungswiderspruch belegt: Für seed 339909 gibt play([0,2]) 1 Punkt. Sichtbar ist nach Entfernen von Barsch: Grille gleich, Käfer gleich. Das stützt eher „kein Einfluss“ als „nicht entscheidbar“. Die tatsächliche Bewertung vergibt Teilpunkt für eine fachlich schwächere Deutung.",
+  "gegenfall": "Interaktion ist nicht nötig: Bei jedem Start ist die Frage nur „direkt oder nur über M“. Die Auswertung hängt allein von internem inf/mode ab; ein echtes Nahrungsnetz fehlt. Entfernen erzeugt nur vorgefertigte Zustandslabels, kein aus einem Netz abgeleiteter beobachtbarer Trennversuch.",
+  "eingriff": "Fachregel schärfen: Wenn nach Entfernen von A weder B noch M reagieren, muss Claim „kein Einfluss“ statt „nicht entscheidbar“ den Teilpunkt tragen. Zudem ein sichtbares Netz/Beziehungsmodell angeben, aus dem die Bestandsänderung folgt; sonst ist das Entfernen didaktisch entbehrlich.",
+  "kontrolle": "Nachprüfung mit seed 339909: [0,3] sollte 1, [0,2] 0 sein. Weiter prüfen, dass zwei erste Entfernungen wirklich verschiedene beobachtbare Zustände liefern und derselbe Claim einmal 2, einmal <2 ergibt. Ohne sichtbares Netz bleibt der Nachweis der Trennhandlung offen.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
