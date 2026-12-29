@@ -5,11 +5,7 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": {
-    "key": "05-versionen/Oskar",
-    "request": "513a1e834260918aca7d18ef40cb8f4d87187da3f1f0e2d30c98c559f052edc3",
-    "hold": 55000
-  },
+  "pending": null,
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -362,6 +358,17 @@
       "usd": 4569,
       "responseHash": "7c5374f64ec646bbcc6c1396f1b19d043559ddcac4378d1931aaaa7462ca48e1",
       "status": "completed"
+    },
+    {
+      "key": "05-versionen/Oskar",
+      "request": "513a1e834260918aca7d18ef40cb8f4d87187da3f1f0e2d30c98c559f052edc3",
+      "hold": 55000,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "input": 3125,
+      "output": 310,
+      "usd": 3739,
+      "responseHash": "32d4e1a8111298709ee45e48a38be11f2f602173ba4d302935bf4928f7db5d84",
+      "status": "completed"
     }
   ],
   "rounds": [
@@ -404,7 +411,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "05-versionen/Oskar reserviert",
+  "phase": "05-versionen/Oskar abgerechnet",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }

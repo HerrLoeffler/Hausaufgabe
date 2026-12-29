@@ -1,0 +1,5 @@
+{
+  "befund": "Der Vertrag ist teilweise belegt: Bei gültiger Base-Revision und neuer Revision wird der Edit-Zweig korrekt nur einmal übernommen; der Null-Fall in der Bewertung ist separat manual statt block. Offen bleibt die Rücknahmeprüfung über mehrere gültige Revisionen: ein undo darf nur exakt auf den Vorgänger springen und keine alte, jemals gültige Revision erneut einführen.",
+  "naechsterTest": "Test mit Historie draft=r0, edit r1, edit r2, undo base=r2: muss exakt zu r1 zurückgehen; ein zweites undo von r1 zu r0 nur bei passender base. Danach ein edit mit bereits früher verwendeter Revision r1 muss ignoriert werden. Erfolg: aktuelle Revision und Verlauf bleiben widerspruchsfrei.",
+  "urteil": "offen"
+}
