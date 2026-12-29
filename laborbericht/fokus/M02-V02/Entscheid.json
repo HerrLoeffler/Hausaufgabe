@@ -1,0 +1,8 @@
+{
+  "befund": "Größte belegte Hürde: Die 2. Handlung ist fachlich entfernbar. Seed 322579: [1,0,0] und [1,1,0] geben beide 2. Nach [1] ist A schon aus dem Material ableitbar. Damit misst die Aufgabe weiter nur Sperre+Endwahl, nicht den geforderten Gegenversuch mit erzeugter Folgebeobachtung.",
+  "auftrag": "Baue Schritt 2 in die Fachregel ein. Nach Schritt 1 nur teilweisen Sofortbefund zeigen: verschiedene Sperren müssen sichtbar verschieden sein, aber die Quelle noch nicht eindeutig machen. Erst die gewählte Prüfluke erzeugt genau eine neue Signal/kein-Signal-Beobachtung. 2 Punkte nur aus Sperre+Prüfluke+Beobachtung+Quellenwahl.",
+  "gegenprobe": "Pflichttests je Struktur: 1) gleicher Seed, gleiche gute Sperre, zwei Prüfluken: mindestens einmal 2 vs 0/1. 2) nach [i] für zwei Sperren verschiedenes Material. 3) nach guter Sperre allein darf keine Quelle eindeutig sein. 4) gleiches Endziel nach zwei Erstsperren weiter einmal 2, einmal 0/1.",
+  "ruecknahme": "Zurücknehmen, wenn nach Schritt 1 wieder die Quelle eindeutig ablesbar ist oder wenn opened im Endscore faktisch wirkungslos bleibt. Ebenfalls zurücknehmen, wenn Unterschiede nach [0] und [2] nur Benennung sind oder volle Punkte weiter mit festem Muster ohne Auswertung der Prüfluke erreichbar bleiben.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
