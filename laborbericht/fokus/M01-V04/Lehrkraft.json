@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Der behauptete Nachweis ist schon nach Schritt 1 im Material sichtbar: „rot an, gelb an, blau aus“ zeigt den Einzelzweig. Schritt 2 fragt nur eine Lampe ab, deren Zustand bereits ausgeschrieben ist. Damit genügt faktisch Schaltbild/Beobachtungslesen; die neue Handlung „gezielt prüfen“ ist nicht nötig.",
+  "gegenfall": "Kleinstfall seed 395450: Nach erstem Schnitt an einem Seitenweg steht im Material schon „rot an, gelb an, blau aus“. Wählt man danach rot + „Nur ein eigener Weg...“, gibt es 2 Punkte. Dieselbe fachliche Deutung wäre ohne Lampenwahl möglich; damit ist das Werkzeug entfernbar.",
+  "eingriff": "Die zweite Beobachtung darf nicht vorweg im Material stehen. Nach Schnitt 1 nur Teilzustand zeigen oder nur bedienbaren Prüfzug anbieten; erst die gewählte Prüfung erzeugt den Beleg. Dann mit gleichem Folgeurteil nach zwei ersten Trennungen vergleichen. Sonst ist es nur Auswahl nach ablesbarem Zustand.",
+  "kontrolle": "Abhängige Daten werden aus seed neu berechnet: Reihenfolge von Stellen, Lampen und Deutungen variiert. Änderung von Zahlen/Labels/Klasse/Bild weg ändert aber den Leistungsnachweis nicht: Die Strategie bleibt Zustand lesen. Inhaltlich ist es daher keine neue Methode gegenüber Kontrollpaar/MC mit Zustandsdeutung.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
