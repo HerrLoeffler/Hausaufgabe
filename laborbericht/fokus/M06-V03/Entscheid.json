@@ -1,0 +1,8 @@
+{
+  "befund": "Stärkster belegter Mangel: Vollpunkte sind noch ohne vollständige Folgerung erreichbar. Seed 759226: [0,3] gibt 2, obwohl nur ein trennender Filterbefund vorliegt und keine Markierungsfarbe benannt wird. Damit prüft die Aufgabe weiter nicht sicher die geforderte Deutung.",
+  "auftrag": "Baue Vollwertung strikt um: 2 Punkte nur bei trennendem Erstfilter UND expliziter Farbzuordnung claim===carrier. Aussage 3 entfernen oder auf max.1 begrenzen. cases aus derselben Regel neu ableiten. Pflicht: seed 759226/0/1 in cases lesen und exakt in play nachspielen; [0,0]=2, [0,3]<2, [1,0]<2, [1,2]≤1, gespiegelt [1,1]=2.",
+  "gegenprobe": "Kontrollfall muss bleiben: seed 759226 [0,0]=2. Gegenfälle: seed 0 [0,3]<2, [1,0]<2; seed 1 [1,3]<2, [0,1]<2. Zusätzlich prüfen: gleiche Endfarbe nach anderem Erstfilter bleibt verschieden bewertet und cases enthält keinen nicht voll spielbaren Vollweg.",
+  "ruecknahme": "Zurücknehmen, wenn der Kontrollweg [0,0] seine 2 Punkte verliert, wenn Aussage 3 noch irgendwo 2 geben kann oder wenn cases erneut einen Vollweg ausgibt, der in play nicht dieselbe Wertung hat.",
+  "ursache": "bewertung",
+  "behalten": false
+}
