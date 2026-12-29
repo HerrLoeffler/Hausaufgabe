@@ -1,0 +1,8 @@
+{
+  "befund": "Größte belegte Hürde: Nach Schritt 1 ist keine fachliche Zustandsänderung sichtbar; bei [0] und [2] ändert sich nur der Sperrtext. Damit ist die Gegenprobe selbst nicht beobachtbar. Der Nachweis hängt weiter erst an Schritt 2/3 und bleibt teils ablesbar.",
+  "auftrag": "Baue Schritt 1 so um, dass die Sperre sofort eine fachliche Anzeige ändert. Nach actions=[i] muss material für verschiedene i verschieden zeigen, welche Sicht nun Signal/kein Signal liefert. Schritt 2 darf erst diese neue Beobachtung präzisieren; 2 Punkte nur mit trennender Erstsperre plus passender Deutung.",
+  "gegenprobe": "Pflichttest je Seed: zwei verschiedene Erstsperren, danach gleiche Prüfluke und gleiche Quellenwahl. Erwartung: einmal 2, einmal 0/1; schon nach Schritt 1 verschiedenes material. Zusatz: play nach [0] und [2] darf nicht nur im Fensternamen verschieden sein.",
+  "ruecknahme": "Wenn der Sofortbefund nach Schritt 1 nicht ohne Lösungshinweis darstellbar ist oder die gleiche Endquelle dann wieder per Ablesen statt Gegenprobe erreichbar bleibt, Umbau zurücknehmen. Die aktuelle Fassung nur als Zwischenstand sichern, nicht als tragfähige Methode.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
