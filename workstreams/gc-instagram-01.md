@@ -1,6 +1,6 @@
 # GC-INSTAGRAM-01 · Instagram für GradeCrew
 
-Stand 29.12.2026, 12:44 UTC · Fachchat Instagram · Chatlink unbekannt · Business-Profil und externer Link aktiv, Profilprüfung läuft.
+Stand 29.12.2026, 12:50 UTC · Fachchat Instagram · Chatlink unbekannt · Profileinrichtung und Kontrolle abgeschlossen. Kampagnen und E-Mail-Umstellung sind getrennt.
 
 Aufgabenbranch `docs/gc-instagram-01` ab `main` bei `4e09043cecda`, Profilstand `84edb8a5`. Ziel ist main. Kein PR. Die Übergabe liegt auf dem Dokumentationsbranch. Keine Produktänderung, kein CI- oder Deployauftrag und kein Wechsel im Release Train.
 
@@ -10,11 +10,11 @@ Martin hat das Hauptlogo und die Einrichtung des Markenprofils beauftragt. Die B
 
 [Instagram @grade_crew](https://www.instagram.com/grade_crew/) zeigt das offizielle Hauptlogo und den Anzeigenamen **GradeCrew | Digitale Tests**. Nach dem Speichern neu aufgerufen und visuell kontrolliert. Der Hut und beide Buchstaben sind im runden Ausschnitt vollständig zu sehen.
 
-> Wir helfen Lehrkräften, Tests zu erstellen & auszuwerten<br>
-> 10 Tests ausprobieren → gradecrew.de<br>
-> 🐧Coco 🐘Remy 🦊Emmi 🦉Wilma #GradeCrew
+> Für Lehrkräfte · Tests erstellen & auswerten<br>
+> 🐧 Coco · 🐘 Remy · 🦊 Emmi · 🦉 Wilma<br>
+> ↓ 10 Tests ausprobieren · #GradeCrew
 
-Instagram zählt 133 von 150 Zeichen. In den ersten beiden Ansichten kürzte Instagram die Domain. In der ersten freigegebenen Fassung steht sie in Zeile zwei. Auf dem geprüften Desktop sind die Domain und alle vier Namen direkt sichtbar. Der Markenhashtag erscheint nach „Mehr“. Keine erneute Änderung ohne Abgleich mit dem aktuellen Profil.
+Die erste Bio mit 133 Zeichen enthielt die Domain als statischen Text. Nach der Einrichtung des klickbaren Profil-Links wurde die doppelte Adresse entfernt. Die gekürzte Fassung mit 120 von 150 Zeichen zeigt alle vier Namen und den Markenhashtag ohne Aufklappen. Der Pfeil weist zum echten Link. Instagram nach dem Speichern neu geladen. In der Webansicht bei 320, 375 und 1708 Pixeln geprüft, keine native App-Abnahme. Die von Instagram selbst gerenderten englischen Zähler umbrechen bei sehr schmalen Breiten. In der Bio blieb alles lesbar.
 
 ## Grundlagen und Nachweise
 
@@ -22,18 +22,26 @@ Instagram zählt 133 von 150 Zeichen. In den ersten beiden Ansichten kürzte Ins
 - [eduki](https://www.instagram.com/eduki_de/) und [Doodleteacher](https://www.instagram.com/doodleteacher/) nennen ihr Angebot im Profilnamen. Der [Leitfaden zur Bio](https://www.shopify.com/de/blog/instagram-bio) empfiehlt ein wiedererkennbares Profilbild und eine klare nächste Handlung. Für passende Beiträge eignen sich #GradeCrew, [#InstaLehrerzimmer](https://help.eduki.com/hc/de/articles/4402763344018-Wie-kann-ich-mich-mit-anderen-Autor-innen-austauschen) und #DigitaleTests. Keine Reichweitenzusage.
 - PRIV12, Fachchat Instagram. Die [Startseite](https://gradecrew.de/) spricht Lehrkräfte aller Schulformen an und zeigt zehn interaktive Aufgaben in einer Testvorschau. Der neue Probemonat mit zehn eigenen Tests ist in GC-BILLING-PLAN-01 lokal geprüft. Eine öffentliche Freischaltung dieses Kontingents ist hier nicht bestätigt. Keine zusätzliche Gratis- oder Laufzeitaussage. Bei einem geänderten Angebot die Zahl vor Kampagnen abgleichen.
 - PRIV16, Fachchat Instagram. [Impressum](https://gradecrew.de/impressum.html) und Zielseite aufgerufen. Instagram sperrt das Website-Feld am Desktop. Die Domain in der Bio war zunächst nur Text. Keine rechtliche Abnahme.
-- Die eigenständige lokale Profilvorschau unter `outputs/GradeCrew-Instagram/Profilvorschau.html` enthält die vier Originalfiguren und Kopierfunktionen. Layout für 360, 820 und 1708 Pixel geprüft. Keine Veröffentlichung dieser Datei.
+- Die eigenständige lokale Profilvorschau unter `outputs/GradeCrew-Instagram/Profilvorschau.html` enthält die vier Originalfiguren und Kopierfunktionen. Auf den neuen Profilstand aktualisiert. Aktueller Layouttest bei 360, 820 und 1280 Pixeln ohne horizontales Überlaufen. Die fünf Bilder sowie der Wortlaut in Bio.txt wurden geprüft. Keine Veröffentlichung dieser Datei.
 - Das Entwicklungsaudit und die GitHub-Suche ergaben keine konkurrierende Instagram-Aufgabe. Die parallelen Arbeiten an TODO und Registry vor eventueller Integration abgleichen. Die Layoutidee liegt separat als Patch bei der Übergabe. Keine offenen externen Schreibvorgänge oder Kostenreservierungen.
 
 ## Externer Link zur Anmeldung und Registrierung
 
 Martin möchte von Instagram direkt auf eine interaktive Seite mit beiden Kontowegen gelangen. Das Ziel ist [gradecrew.de](https://gradecrew.de/). Die Startseite bietet [Anmelden](https://gradecrew.de/workspace.html?intent=login), [Konto erstellen](https://gradecrew.de/workspace.html?intent=register) und die Testvorschau. Die beiden Links waren bei 390 Pixeln erreichbar. Der Aufgabenwechsel funktionierte live. Die Browser waren bei GradeCrew bereits angemeldet. Kein Konto abgemeldet oder angelegt und keine vollständige Erstregistrierung getestet.
 
-Martin hat den Link in der App eingerichtet. Der Fachchat hat ihn auf @grade_crew direkt angeklickt. Instagram öffnet die erwartete Domain mit beiden Kontoaktionen. Der Wechsel zu Aufgabe 3 „Wortarten“ war möglich. Das Impressum bleibt über die Navigation im Fußbereich der Website erreichbar. Keine Anmelde- oder Verbindungsdaten gespeichert.
+Martin hat den Link in der App eingerichtet. Der Fachchat hat ihn auf @grade_crew direkt angeklickt. Instagram öffnet die erwartete Domain mit beiden Kontoaktionen. Der Wechsel zu Aufgabe 3 „Wortarten“ war möglich. Das Impressum bleibt über die Navigation im Fußbereich der Website erreichbar. Der Klick wurde nach der Profilumstellung und dem Speichern der Bio erneut geprüft. Die Zielseite zeigte beide Kontowege, Demo, Datenschutz und Impressum. Keine Anmeldung ausgelöst.
 
 ## Professionelles Profil
 
-Martin hat die Optimierung aller Profileinstellungen beauftragt. Das bereits öffentliche Konto mit null Beiträgen wurde in der Instagram-Oberfläche zum Business-Profil umgestellt. Die Kategorie „Education website“ ordnet die Website für Lehrkräfte ein. Instagram bestätigte die Umstellung und zeigt die Kategorie neben dem Profil und das professionelle Dashboard an. Die Suche außerhalb von Instagram kann öffentliche Inhalte finden. Keine privaten Kontaktdaten eingeblendet. Kein Werbeauftrag, keine Facebook-Verknüpfung und keine parallele Änderung an der Anmeldung. Die Arbeit an der Kontaktadresse bleibt getrennt.
+Martin hat die Optimierung aller Profileinstellungen beauftragt. Das bereits öffentliche Konto mit null Beiträgen wurde in der Instagram-Oberfläche zum Business-Profil umgestellt. Die Kategorie „Education website“ ordnet die Website für Lehrkräfte ein. Instagram bestätigte die Umstellung und zeigt die Kategorie neben dem Profil und das professionelle Dashboard an. Die Suche außerhalb von Instagram kann öffentliche Inhalte finden. Keine privaten Kontaktdaten eingeblendet. Kein Werbeauftrag, keine Facebook-Verknüpfung und keine parallele Änderung an der Anmeldung. Die Arbeit an der Kontaktadresse bleibt getrennt. Instagram bestätigte die Speicherung für „Display contact info“ aus. Nach Neuladen waren die Kontaktfelder leer und die Anzeige weiterhin aus. Die bestehende Supportseite verwendet noch persönliche Kontaktdaten. Nichts davon wurde in das Instagram-Profil übernommen.
+
+### Erreichbarkeit und Moderation
+
+- „Limits to your reach“ meldet am Prüftag keine Einschränkung. Empfehlungen für Nicht-Follower sind möglich. Profilvorschläge, öffentliche Sichtbarkeit und Suchmaschinensichtbarkeit sind aktiv. Keine Reichweitengarantie.
+- Alle können kommentieren, erwähnen, auf Storys antworten und Nachrichten anfragen. Nur gefolgte Konten und bestehende Gesprächspartner dürfen GradeCrew zu Gruppenchats hinzufügen. Beide Nachrichteneinstellungen nach dem Neuladen bestätigt.
+- Der normale Kommentarfilter war aktiv. Erweiterten Kommentarfilter und Ausblenden verdächtiger Nachrichtenanfragen eingeschaltet und nach dem Neuladen kontrolliert. Laut Instagram ist der Anfragenfilter im Web eingeschränkt. Keine eigenen Sperrwortlisten, keine Nachrichten versendet.
+- Markierte Inhalte brauchen die manuelle Freigabe vor Anzeige im Profil. Privates Story-Archiv für spätere Highlights eingeschaltet. Beide Schalter nach Neuladen geprüft. Keine Story, kein Highlight und kein Beitrag veröffentlicht. Keine neue Erlaubnis zur automatischen Werbenutzung erteilt.
+- Informationsquellen von Instagram sind die [Beschreibung der professionellen Profile](https://srt.facebook.com/help/instagram/138925576505882) und die [Hinweise zu Filtern](https://srt.facebook.com/help/instagram/700284123459336/). Die konkreten Ergebnisse wurden am Konto selbst geprüft.
 
 ### Lokale Vorschau und Grenzen
 
@@ -43,6 +51,8 @@ Martin hat die Optimierung aller Profileinstellungen beauftragt. Das bereits öf
 - `git apply --check` gegen die CSS-Ausgangsdatei erfolgreich. Vier lokale Prüfungen in `artifacts/gc-instagram-01/test-entry.py` erfolgreich. Im integrierten Browser Kopfzeile und Klickziele bei 223, 290, 291, 320, 360, 390, 430, 600, 601, 768 und 1280 CSS-Pixeln ohne Überlagerung geprüft. Sprachwechsel und Kontolinks in beiden Sprachen kontrolliert. Tastaturfokus von Anmeldung zu Kontoerstellung geprüft. Bei 390 Pixeln alle zehn Aufgaben einzeln aufgerufen und die Beispielauswertung nach einer Antwort geöffnet. Kein Test auf einem physischen Handy.
 - Kein Deploy, kein offener Testserver, kein ausgelöster CI- oder Kostenauftrag. Aktiver Arbeitsstand auf `docs/gc-instagram-01`. Der bestehende Profilstand bleibt erhalten. Bei Wiederaufnahme vor einer Änderung den aktuell sichtbaren Link abgleichen.
 
-## Nächster Schritt
+## Übergabe und nächster Schritt
 
-Auf @grade_crew Moderations- und Nachrichteneinstellungen prüfen. Vor Wiederaufnahme Instagram und Aufgabenbranch abgleichen. Bisheriger gesicherter Ausgangsstand `bc037b09`, keine offenen Transaktionen oder Run-IDs.
+GC-INSTAGRAM-01 ist für die beauftragte Profileinrichtung abgeschlossen. Dokumentiert auf `docs/gc-instagram-01` ab Zwischenstand `ecc8a72d` für das Business-Profil. Der Aufgabenbranch ist nicht integriert. Keine offenen externen Vorgänge oder Kostenreservierungen. Keine Änderung der Website oder am Release Train. Die Sicherung enthält nur die Übergabe und die zugehörige TODO-Zeile. Die Einstellungen sind direkt bei Instagram gespeichert.
+
+Vor dem ersten Kampagnenbeitrag die Freischaltung von zehn eigenen Tests für neue Konten vom zuständigen Produktchat belegen lassen. Der geprüfte lokale Stand zum Probemonat ist als unveröffentlicht ausgewiesen. Die öffentliche Testvorschau enthält zehn Aufgaben.
