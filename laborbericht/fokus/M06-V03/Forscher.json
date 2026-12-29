@@ -1,0 +1,6 @@
+{
+  "vorlaeufer": "Stärkstes Vorformat bleibt Auswahl/Zuordnung „welcher Farbstoff markiert?“. Es trennt nur Endwahl. M06 soll zusätzlich den Nachweisweg prüfen: gleicher Schluss nach verschiedenem Erstfilter verschieden bewerten. Gegenüber M06-V01/V02 fehlt noch der belegte Gleichlauf von cases, sichtbarem Filterbefund und score aus genau einer Regel.",
+  "luecke": "Die fachlich fehlende Entscheidung ist nicht „rot oder grün?“, sondern: War der erste Filter trennend für die Fleckstelle oder zeigte er nur Störung? Davon muss abhängen, ob eine Farbbehauptung als Nachweis gilt, nur als Teilwissen zählt oder als Überdeutung 0 bekommt.",
+  "widerlegung": "Widerlegung der behaupteten Neuheit: Solange dieselbe Endwahl ohne trennenden Filter voll punktet, ist es nur ein Standard-Rate/Zuordnungsformat mit Dekorschritt. Belegt war das in M06-V01/V02 für [1,0]. Dann prüft der Erstklick keine neue Leistung, sondern verändert nur den Text des Materials.",
+  "messung": "Konkrete Änderung ggü. Vorgänger ist nur tragfähig, wenn seed 759226 in play die Pflichtbefunde zeigt: [0,0]=2 bleibt; [1,0]<2; [1,2]≤1; und cases gibt genau diese Wege aus derselben Regel aus. Zusätzlich Spiegeltest: Seed mit Gegenfarbe, [1,1]=2 und [0,1]<2. Fehlt das, keine belegte Verbesserung."
+}
