@@ -1,0 +1,5 @@
+{
+  "befund": "Der Kandidat blockt zu hart: Sobald in checks.* ein null vorkommt, liefert die Funktion block. Der Vertrag verlangt hier manual („einzelnes oder mehrfaches null ist manuell zu prüfen“). Reproduzierbarer Gegenfall: revision=submitted, checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} => erwartet manual, beobachtet block.",
+  "naechsterTest": "Null-Pfad isoliert testen: einmal blank=null, einmal partial=null, jeweils bei identischer nonempty Revision und den übrigen Werten 2,2,1,0. Erwartung in beiden Fällen manual. Danach einen Fall mit fehlendem checks-Feld gegenprüfen.",
+  "urteil": "reparieren"
+}
