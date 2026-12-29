@@ -1,0 +1,66 @@
+{
+  "code": "export function run(x){\n  function bad(){return {prompt:'Auftrag beendet.',material:'Ungültige Folge.',choices:[],score:0};}\n  function pick(seed){\n    var names=['A','B','C'], wins=['links','mitte','rechts'];\n    var p=[[1,1,0],[0,1,1],[1,0,1]];\n    var amb=(seed>>>0)%3, cand=[], i, j;\n    for(i=0;i<3;i++) if(p[i][amb]) cand.push(i);\n    var actual=cand[Math.floor((seed>>>0)/3)%2];\n    var sig=[]; for(j=0;j<3;j++) sig[j]=p[actual][j];\n    return {names:names,wins:wins,p:p,amb:amb,cand:cand,actual:actual,sig:sig};\n  }\n  function sourceLabel(i,d){return 'Quelle '+d.names[i];}\n  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}\n  function start(d){\n    var m='Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: '+cap(d.wins[d.amb])+' zeigt Signal. Schließe erst genau ein Fenster.';\n    return {prompt:'Prüfe die Behauptung mit einer Sperre.',material:m,choices:['Fenster links schließen','Fenster mitte schließen','Fenster rechts schließen'],score:0};\n  }\n  function afterClose(d,closed){\n    var open=[],i; for(i=0;i<3;i++) if(i!==closed) open.push(i);\n    var m='Geschlossen: '+d.wins[closed]+'. Öffne nun genau eine Prüfluke.';\n    return {prompt:'Wähle eine Prüfluke.',material:m,choices:['Prüfluke '+d.wins[open[0]]+' öffnen','Prüfluke '+d.wins[open[1]]+' öffnen'],score:0,open:open};\n  }\n  function afterInspect(d,closed,opened){\n    var val=d.sig[opened]?'Signal':'kein Signal';\n    var m='Geschlossen: '+d.wins[closed]+'. Prüfblick '+d.wins[opened]+': '+val+'. Welche Quelle erzeugt den Start-Hinweis?';\n    return {prompt:'Wähle die Quelle.',material:m,choices:[sourceLabel(0,d),sourceLabel(1,d),sourceLabel(2,d)],score:0};\n  }\n  function scoreEnd(d,closed,opened,chosen){\n    if(chosen!==d.actual) return 0;\n    return closed===d.amb?2:1;\n  }\n  function cases(seed){\n    var d=pick(seed), i, others=[];\n    for(i=0;i<3;i++) if(i!==d.amb) others.push(i);\n    var solution=[d.amb,0,d.actual];\n    var alternative=[d.amb,1,d.actual];\n    var c=others[0], open=[]; for(i=0;i<3;i++) if(i!==c) open.push(i);\n    var posAmb=open[0]===d.amb?0:1;\n    var partial=[c,posAmb,d.actual];\n    var wrongSource=(d.actual===d.cand[0]?d.cand[1]:d.cand[0]);\n    var wrong=[c,posAmb,wrongSource];\n    return {solution:solution,alternative:alternative,partial:partial,wrong:wrong};\n  }\n  if(!x||typeof x!=='object'||!Array.isArray(x.actions)||typeof x.seed!=='number'||x.seed<0||x.seed%1) return bad();\n  if(x.op==='cases') return cases(x.seed);\n  if(x.op!=='play') return bad();\n  var d=pick(x.seed), st=start(d), a=x.actions, k, closed, s1, opened, s2;\n  if(a.length===0) return st;\n  if(typeof a[0]!=='number'||a[0]%1||a[0]<0||a[0]>=st.choices.length) return bad();\n  closed=a[0]; s1=afterClose(d,closed);\n  if(a.length===1) return {prompt:s1.prompt,material:s1.material,choices:s1.choices,score:0};\n  if(typeof a[1]!=='number'||a[1]%1||a[1]<0||a[1]>=s1.choices.length) return bad();\n  opened=s1.open[a[1]]; s2=afterInspect(d,closed,opened);\n  if(a.length===2) return {prompt:s2.prompt,material:s2.material,choices:s2.choices,score:0};\n  if(typeof a[2]!=='number'||a[2]%1||a[2]<0||a[2]>=s2.choices.length) return bad();\n  if(a.length>3) return bad();\n  return {prompt:'Auftrag beendet.',material:'Deine Entscheidung wurde geprüft.',choices:[],score:scoreEnd(d,closed,opened,a[2])};\n}",
+  "rule": "Fachregel aus Quellenmustern: Das anfangs sichtbare Signal liegt in genau einem Fenster, das immer zwei Quellen teilen. Wird genau dieses Fenster geschlossen, kann jede der beiden übrigen Prüfluken die beiden Kandidaten unterscheiden. Wird ein anderes Fenster geschlossen, gibt es höchstens 1 Punkt für die richtige Endquelle ohne Isoliernachweis.",
+  "rank": [
+    0,
+    0,
+    3,
+    -3,
+    -6
+  ],
+  "failed": [
+    1669048,
+    2048314,
+    4882030,
+    6564053,
+    7652739,
+    8552034,
+    9184558,
+    10439983,
+    11590296,
+    12352043,
+    13893530,
+    14714481,
+    15322839,
+    16662888,
+    17060281,
+    18582407,
+    19587853,
+    32591899,
+    53924353
+  ],
+  "examples": [
+    {
+      "seed": 1669048,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich"
+    },
+    {
+      "seed": 322579,
+      "actions": [
+        1,
+        0,
+        0
+      ],
+      "reason": "Alter blinder Weg"
+    },
+    {
+      "seed": 322579,
+      "actions": [
+        2,
+        0,
+        0
+      ],
+      "reason": "Anderer erster Eingriff"
+    }
+  ],
+  "issues": [
+    "Startmaterial wiederholt sich",
+    "Volle Punktzahl trotz vollständig geratenem Weg.",
+    "Kritiker · Offene Schwäche: Die Seed-Variation zeigt im Startmaterial nur 3 Startlagen; ein gemeldeter Technikhinweis nennt Wiederholung. Beleg: Seeds 322579 und 53924353 starten beide mit „Mitte zeigt Signal“. Damit ist inhaltliche Vielfalt über Seeds bislang nicht nachgewiesen. Gezielt gegen Bluff prüfen: feste Muster wie [0,0,0], [1,0,1], [2,0,2] über viele unbekannte Seeds auswerten und Trefferquote je Startlage getrennt berichten. Zusätzlich prüfen, ob ohne Auswertung des Prüfblicks dieselbe Endwahl bei beiden Prüfluken gleich oft 2 Punkte erhält.",
+    "Lehrkraft · Kleinstmöglicher Unterrichtsgegenfall: Start „Mitte zeigt Signal“. Kind schließt Mitte, öffnet links, sieht Signal und wählt A. Ein zweites Kind schließt links, öffnet Mitte, sieht Signal und wählt ebenfalls A. Gleiche Endquelle, aber nur der erste Weg trennt B/C. Das muss verschieden bewertet werden. Mit bestem Vorläufer vergleichen: Kontrollpaar/Quellenbeleg konnte schon Ursache-Wirkung durch gezielte Gegenprobe prüfen. Neu wäre hier nur, dass der Lernende die trennende Sperre selbst erzeugt. Dafür braucht es mehr fachlich verschiedene Muster, deutlich verschiedene Startdaten und eine neutrale Rücknahme/Probe der Bedienung.",
+    "Didaktik · Die Forderung „verschiedene erste Eingriffe an verschiedenen Beobachtungen erkennbar“ ist mit play nach 1 Schritt nicht erfüllt: Bei [0] und [2] ändert sich nur der Text zur gewählten Sperre, nicht ein fachlicher Anzeigezustand. Damit bleibt offen, ob die Sperre selbst als Gegenprobe beobachtbar ist. Nach dem Schließen sofort die veränderte Anzeige zeigen, z. B. welche Fenster jetzt Signal/kein Signal zeigen. Dann erst Quelle wählen oder gezielt eine Vergleichsbeobachtung anfordern. Bewertung an die tatsächlich erzeugte Beobachtung koppeln, nicht nur an closed===amb.",
+    "Oskar · Wenn der Sofortbefund nach Schritt 1 nicht ohne Lösungshinweis darstellbar ist oder die gleiche Endquelle dann wieder per Ablesen statt Gegenprobe erreichbar bleibt, Umbau zurücknehmen. Die aktuelle Fassung nur als Zwischenstand sichern, nicht als tragfähige Methode."
+  ],
+  "technical": false
+}

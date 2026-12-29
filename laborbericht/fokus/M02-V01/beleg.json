@@ -1,0 +1,73 @@
+{
+  "id": "M02-V01",
+  "title": "Sichtfeld mit Sperre: Quelle durch Gegenprobe identifizieren",
+  "goal": "Die Lernenden sollen eine Behauptung durch eigenen Gegenversuch prüfen: erst genau ein Sichtfenster schließen, dann aus der veränderten Anzeige folgern, welche Quelle den beobachteten Hinweis tatsächlich erzeugt. Beobachtbarer Erfolg: einen Störfaktor gezielt isolieren und den Schluss begründen.",
+  "mechanism": "Fachregel aus Quellenmustern: Das anfangs sichtbare Signal liegt in genau einem Fenster, das immer zwei Quellen teilen. Wird genau dieses Fenster geschlossen, kann jede der beiden übrigen Prüfluken die beiden Kandidaten unterscheiden. Wird ein anderes Fenster geschlossen, gibt es höchstens 1 Punkt für die richtige Endquelle ohne Isoliernachweis.",
+  "change": "Schritt 1 schließt genau ein Fenster; Schritt 2 öffnet genau eine von zwei verbleibenden Prüfluken; erst Schritt 3 wählt die Quelle. Vollpunkte nur bei trennender Sperre des anfangs mehrdeutigen Fensters.",
+  "next": "Baue Schritt 1 so um, dass die Sperre sofort eine fachliche Anzeige ändert. Nach actions=[i] muss material für verschiedene i verschieden zeigen, welche Sicht nun Signal/kein Signal liefert. Schritt 2 darf erst diese neue Beobachtung präzisieren; 2 Punkte nur mit trennender Erstsperre plus passender Deutung. Prüfe erneut: Pflichttest je Seed: zwei verschiedene Erstsperren, danach gleiche Prüfluke und gleiche Quellenwahl. Erwartung: einmal 2, einmal 0/1; schon nach Schritt 1 verschiedenes material. Zusatz: play nach [0] und [2] darf nicht nur im Fensternamen verschieden sein. Kontrollfall: Früherer Erfolg, erneut bestätigt: gleiche spätere Folge kann je nach Erstsperre verschieden bewertet werden. Beleg aus den vorliegenden Proben: Seed 322579, [1,0,0]→2, aber [2,0,0]→1. Auch Seed 1669048: [1,0,1]→2, [2,0,1]→1. Das bleibt als wirksame Bewertungsidee erhalten.",
+  "passed": 3,
+  "total": 22,
+  "ok": false,
+  "defects": [
+    "Startmaterial wiederholt sich",
+    "Volle Punktzahl trotz vollständig geratenem Weg.",
+    "Kritiker · Offene Schwäche: Die Seed-Variation zeigt im Startmaterial nur 3 Startlagen; ein gemeldeter Technikhinweis nennt Wiederholung. Beleg: Seeds 322579 und 53924353 starten beide mit „Mitte zeigt Signal“. Damit ist inhaltliche Vielfalt über Seeds bislang nicht nachgewiesen. Gezielt gegen Bluff prüfen: feste Muster wie [0,0,0], [1,0,1], [2,0,2] über viele unbekannte Seeds auswerten und Trefferquote je Startlage getrennt berichten. Zusätzlich prüfen, ob ohne Auswertung des Prüfblicks dieselbe Endwahl bei beiden Prüfluken gleich oft 2 Punkte erhält.",
+    "Lehrkraft · Kleinstmöglicher Unterrichtsgegenfall: Start „Mitte zeigt Signal“. Kind schließt Mitte, öffnet links, sieht Signal und wählt A. Ein zweites Kind schließt links, öffnet Mitte, sieht Signal und wählt ebenfalls A. Gleiche Endquelle, aber nur der erste Weg trennt B/C. Das muss verschieden bewertet werden. Mit bestem Vorläufer vergleichen: Kontrollpaar/Quellenbeleg konnte schon Ursache-Wirkung durch gezielte Gegenprobe prüfen. Neu wäre hier nur, dass der Lernende die trennende Sperre selbst erzeugt. Dafür braucht es mehr fachlich verschiedene Muster, deutlich verschiedene Startdaten und eine neutrale Rücknahme/Probe der Bedienung.",
+    "Didaktik · Die Forderung „verschiedene erste Eingriffe an verschiedenen Beobachtungen erkennbar“ ist mit play nach 1 Schritt nicht erfüllt: Bei [0] und [2] ändert sich nur der Text zur gewählten Sperre, nicht ein fachlicher Anzeigezustand. Damit bleibt offen, ob die Sperre selbst als Gegenprobe beobachtbar ist. Nach dem Schließen sofort die veränderte Anzeige zeigen, z. B. welche Fenster jetzt Signal/kein Signal zeigen. Dann erst Quelle wählen oder gezielt eine Vergleichsbeobachtung anfordern. Bewertung an die tatsächlich erzeugte Beobachtung koppeln, nicht nur an closed===amb.",
+    "Oskar · Wenn der Sofortbefund nach Schritt 1 nicht ohne Lösungshinweis darstellbar ist oder die gleiche Endquelle dann wieder per Ablesen statt Gegenprobe erreichbar bleibt, Umbau zurücknehmen. Die aktuelle Fassung nur als Zwischenstand sichern, nicht als tragfähige Methode."
+  ],
+  "reviews": {
+    "Forscher": "Es fehlt die fachliche Entscheidung, welche Sperre als trennender Gegenversuch gilt und welche nur Sicht ändert. Dafür braucht dieselbe Folgeeingabe nach zwei ersten Sperren verschieden bewertete Ergebnisse, gestützt auf verschiedenes material. Laut Vorarbeiten ist genau dieser Beleg noch offen oder unzureichend gesichert.",
+    "Erfinder": "Ich wähle A. Überprüfbarer Unterschied: Nach Schritt 1 sind bei zwei Sperren verschiedene Beobachtungen möglich, aber erst Schritt 2 deckt den relevanten Teilstatus auf. Damit kann dieselbe Prüfwahl+Deutung bei gleichem Seed nach Sperre A 2 Punkte und nach Sperre B nur 1/0 geben. Das trifft die offene Lücke direkter als B.",
+    "Entwickler": "Schritt 1 schließt genau ein Fenster; Schritt 2 öffnet genau eine von zwei verbleibenden Prüfluken; erst Schritt 3 wählt die Quelle. Vollpunkte nur bei trennender Sperre des anfangs mehrdeutigen Fensters.",
+    "Testschüler · erstkontakt": "Weg [1, 0, 0] · Simulierte Wertung 2/2 · Es ist unklar, ob mit der Sperre das mittlere Fenster gemeint ist, weil nur dort das Signal sichtbar ist. Es soll genau eine Prüfluke geöffnet werden, links oder rechts sind möglich. Es ist nicht direkt angegeben, welche Quelle zu diesem Start-Hinweis passt; ich nutze das sichtbare Muster als beste Zuordnung.",
+    "Testschüler · unsicher": "Weg [1, 0, 0] · Simulierte Wertung 2/2 · Die Formulierung wirkt wie eine Sperre; ich deute sie naheliegend als Fenster in der Mitte. Unklar war nur, welche Prüfluke gemeint ist; ich nehme die naheliegende freie Seite. Aus den sichtbaren Angaben wirkt Quelle A naheliegend, weil links ein Signal sichtbar ist und zuvor links als Prüfluke geöffnet wurde.",
+    "Testschüler · transfer": "Weg [1, 0, 0] · Simulierte Wertung 2/2 · Die passende Sperre ist nicht eindeutig direkt genannt, weil nur ein Startsignal sichtbar ist. Es ist unklar, ob links oder rechts die passendere nächste Öffnung ist, weil nur die sichtbaren Angaben da sind. Die sichtbaren Angaben nennen nur die aktuellen Hinweise und die drei Quellen, aber keinen direkten eindeutigen Schlüssel ohne weiteren Vergleich.",
+    "Kritiker": "offen · Widerlegt ist der Vollnachweis nicht. Belegt ist nur: gleiche Quellenwahl wird je nach erster Sperre verschieden bewertet. Kürzester Nachweis: Seed 322579, [1,0,0]→2 Punkte, aber [2,0,0]→1 Punkt. Der erste Eingriff wirkt also fachlich auf die Bewertung. Offene Schwäche: Die Seed-Variation zeigt im Startmaterial nur 3 Startlagen; ein gemeldeter Technikhinweis nennt Wiederholung. Beleg: Seeds 322579 und 53924353 starten beide mit „Mitte zeigt Signal“. Damit ist inhaltliche Vielfalt über Seeds bislang nicht nachgewiesen.",
+    "Lehrkraft": "offen · Der neue Nachweis ist nur teilweise neu. Gegenprobe durch eigene Sperre ist mehr als eine reine Endauswahl; gleicher Schlussklick kann je nach erster Sperre 2 oder 1 Punkt geben. Aber die aktuelle Fassung prüft nur drei feste Quellenmuster mit fast gleichem Starttext; der beobachtete Denkschritt bleibt eng und teils ablesbar. Kleinstmöglicher Unterrichtsgegenfall: Start „Mitte zeigt Signal“. Kind schließt Mitte, öffnet links, sieht Signal und wählt A. Ein zweites Kind schließt links, öffnet Mitte, sieht Signal und wählt ebenfalls A. Gleiche Endquelle, aber nur der erste Weg trennt B/C. Das muss verschieden bewertet werden.",
+    "Didaktik": "offen · Der vorgelegte Weg [1,0,0] ist für den gezeigten Fall fachlich korrekt und die 2 Punkte passen. Aber die erste Sperre erzeugt noch keine überprüfbare Beobachtung im Material; sichtbar ist nur „Geschlossen: ...“. Der Nachweis entsteht erst mit der zusätzlichen Prüfluke. Die Forderung „verschiedene erste Eingriffe an verschiedenen Beobachtungen erkennbar“ ist mit play nach 1 Schritt nicht erfüllt: Bei [0] und [2] ändert sich nur der Text zur gewählten Sperre, nicht ein fachlicher Anzeigezustand. Damit bleibt offen, ob die Sperre selbst als Gegenprobe beobachtbar ist.",
+    "Oskar": "Größte belegte Hürde: Nach Schritt 1 ist keine fachliche Zustandsänderung sichtbar; bei [0] und [2] ändert sich nur der Sperrtext. Damit ist die Gegenprobe selbst nicht beobachtbar. Der Nachweis hängt weiter erst an Schritt 2/3 und bleibt teils ablesbar.",
+    "Wissensmanager": "Kleinste belegte Ursache: Die Sperre ist nach Schritt 1 fachlich noch nicht sichtbar. Bei verschiedenen ersten Sperren ändert sich im material nur der Sperrtext, kein beobachtbarer Anzeigezustand. Damit entsteht der Nachweis erst später und die Isolierhandlung bleibt didaktisch zu schwach gebunden. Offen bleibt, ob seed schon echte fachliche Vielfalt erzeugt. Belegt ist nur Wiederholung im Startmaterial; genannt werden gleiche Starts bei verschiedenen Seeds. Ungeklärt ist auch die Ratewahrscheinlichkeit über viele unbekannte Seeds und ob feste Muster noch zu oft 2 Punkte erreichen."
+  },
+  "trace": [
+    {
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Wähle eine Prüfluke.",
+      "material": "Geschlossen: mitte. Öffne nun genau eine Prüfluke.",
+      "choices": [
+        "Prüfluke links öffnen",
+        "Prüfluke rechts öffnen"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Wähle die Quelle.",
+      "material": "Geschlossen: mitte. Prüfblick links: Signal. Welche Quelle erzeugt den Start-Hinweis?",
+      "choices": [
+        "Quelle A",
+        "Quelle B",
+        "Quelle C"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Auftrag beendet.",
+      "material": "Deine Entscheidung wurde geprüft.",
+      "choices": []
+    }
+  ],
+  "decision": "Gezielt überarbeiten",
+  "preview": true,
+  "basis": "M02-V01",
+  "codeHash": "2283c2c71d3ec03aefd76d9b7ca5752bbccf850f741092ac73c163b3dcc7f985",
+  "approved": false
+}
