@@ -1,0 +1,5 @@
+{
+  "befund": "Die Referenz erfüllt den Vertrag für schueler nicht: id, seed und revision fehlen. data ist zwar ein Objekt, aber ohne die Pflichtfelder darf nichts zurückgegeben werden. Kein Teil der Eingabe ist ausreichend, um einen gültigen Schülerdatensatz zu bauen.",
+  "naechsterTest": "Mit einem vollständigen Objekt testen: id, seed>=0, revision und prompt als nichtleere Strings sowie data als Objekt. Danach prüfen, ob die verbotenen Schlüssel rekursiv aus data entfernt werden und nur {id,seed,revision,prompt,data} bleibt.",
+  "urteil": "reparieren"
+}
