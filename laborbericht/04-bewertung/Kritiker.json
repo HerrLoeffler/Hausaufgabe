@@ -1,0 +1,5 @@
+{
+  "befund": "Kein reproduzierbarer Vertragsbruch sichtbar. Der Adapter blockt fehlende Werte, falsche Zahlen, Typfehler und ungleiche oder leere Revisionen. Der Null-Fall mit sonst korrekten Pflichtwerten führt zu manual wie gefordert; null hat nur dann Vorrang, wenn sonst alles passt.",
+  "naechsterTest": "Kleinsttest für die Grenze: revision=submitted als gleicher nichtleerer String, checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Erwartet manual. Danach ein Fall mit fehlendem Pflichtfeld und einer falschen Zahl; beide müssen block bleiben.",
+  "urteil": "ok"
+}
