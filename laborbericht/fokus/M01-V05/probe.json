@@ -1,0 +1,759 @@
+{
+  "ok": false,
+  "passed": 14,
+  "total": 22,
+  "defects": [
+    {
+      "seed": 4633764,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "also": 3283212
+    }
+  ],
+  "public": [
+    {
+      "seed": 395450,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. 1 liegt im gemeinsamen Stück; danach teilen sich zwei Wege mit 2 und 3. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K2 trennen",
+        "Stelle K3 trennen",
+        "Stelle K1 trennen"
+      ]
+    },
+    {
+      "seed": 1010232,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. rot liegt im gemeinsamen Stück; danach teilen sich zwei Wege mit gelb und blau. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K3 trennen",
+        "Stelle K1 trennen",
+        "Stelle K2 trennen"
+      ]
+    },
+    {
+      "seed": 2694489,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Zwei Teilwege mit mitte und unten treffen sich wieder; im gemeinsamen Stück liegt oben. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K3 trennen",
+        "Stelle K1 trennen",
+        "Stelle K2 trennen"
+      ]
+    },
+    {
+      "seed": 3283212,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Ein einfacher Kreis verzweigt sich in zwei Wege: einer mit gelb, einer mit blau; rot liegt im Stück, das beide gemeinsam nutzen. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K1 trennen",
+        "Stelle K3 trennen",
+        "Stelle K2 trennen"
+      ]
+    },
+    {
+      "seed": 4633764,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Ein einfacher Kreis verzweigt sich in zwei Wege: einer mit gelb, einer mit blau; rot liegt im Stück, das beide gemeinsam nutzen. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K1 trennen",
+        "Stelle K3 trennen",
+        "Stelle K2 trennen"
+      ]
+    },
+    {
+      "seed": 5694644,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. 1 wird von beiden Teilwegen gemeinsam genutzt. In den zwei eigenen Wegen liegen 2 und 3. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K2 trennen",
+        "Stelle K3 trennen",
+        "Stelle K1 trennen"
+      ]
+    },
+    {
+      "seed": 6759606,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Zwei Teilwege mit gelb und blau treffen sich wieder; im gemeinsamen Stück liegt rot. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K1 trennen",
+        "Stelle K3 trennen",
+        "Stelle K2 trennen"
+      ]
+    },
+    {
+      "seed": 7797855,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Ein einfacher Kreis verzweigt sich in zwei Wege: einer mit mitte, einer mit unten; oben liegt im Stück, das beide gemeinsam nutzen. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K3 trennen",
+        "Stelle K1 trennen",
+        "Stelle K2 trennen"
+      ]
+    },
+    {
+      "seed": 8308720,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Ein einfacher Kreis verzweigt sich in zwei Wege: einer mit Mitte, einer mit Süd; Nord liegt im Stück, das beide gemeinsam nutzen. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K1 trennen",
+        "Stelle K2 trennen",
+        "Stelle K3 trennen"
+      ]
+    },
+    {
+      "seed": 9057775,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Zwei Teilwege mit B und C treffen sich wieder; im gemeinsamen Stück liegt A. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K1 trennen",
+        "Stelle K2 trennen",
+        "Stelle K3 trennen"
+      ]
+    },
+    {
+      "seed": 10307080,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Ein einfacher Kreis verzweigt sich in zwei Wege: einer mit Mitte, einer mit Süd; Nord liegt im Stück, das beide gemeinsam nutzen. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K1 trennen",
+        "Stelle K2 trennen",
+        "Stelle K3 trennen"
+      ]
+    },
+    {
+      "seed": 11793320,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Zwei Teilwege mit 2 und 3 treffen sich wieder; im gemeinsamen Stück liegt 1. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K3 trennen",
+        "Stelle K2 trennen",
+        "Stelle K1 trennen"
+      ]
+    },
+    {
+      "seed": 12754890,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. rot wird von beiden Teilwegen gemeinsam genutzt. In den zwei eigenen Wegen liegen gelb und blau. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K3 trennen",
+        "Stelle K1 trennen",
+        "Stelle K2 trennen"
+      ]
+    },
+    {
+      "seed": 13158253,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Ein einfacher Kreis verzweigt sich in zwei Wege: einer mit B, einer mit C; A liegt im Stück, das beide gemeinsam nutzen. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K2 trennen",
+        "Stelle K1 trennen",
+        "Stelle K3 trennen"
+      ]
+    },
+    {
+      "seed": 14429662,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Nord wird von beiden Teilwegen gemeinsam genutzt. In den zwei eigenen Wegen liegen Mitte und Süd. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K1 trennen",
+        "Stelle K2 trennen",
+        "Stelle K3 trennen"
+      ]
+    },
+    {
+      "seed": 15053563,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. A wird von beiden Teilwegen gemeinsam genutzt. In den zwei eigenen Wegen liegen B und C. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K2 trennen",
+        "Stelle K1 trennen",
+        "Stelle K3 trennen"
+      ]
+    },
+    {
+      "seed": 16845848,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Zwei Teilwege mit 2 und 3 treffen sich wieder; im gemeinsamen Stück liegt 1. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K3 trennen",
+        "Stelle K2 trennen",
+        "Stelle K1 trennen"
+      ]
+    },
+    {
+      "seed": 17325210,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. rot wird von beiden Teilwegen gemeinsam genutzt. In den zwei eigenen Wegen liegen gelb und blau. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K1 trennen",
+        "Stelle K3 trennen",
+        "Stelle K2 trennen"
+      ]
+    },
+    {
+      "seed": 18282972,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Ein einfacher Kreis verzweigt sich in zwei Wege: einer mit gelb, einer mit blau; rot liegt im Stück, das beide gemeinsam nutzen. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K3 trennen",
+        "Stelle K1 trennen",
+        "Stelle K2 trennen"
+      ]
+    },
+    {
+      "seed": 19607772,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Ein einfacher Kreis verzweigt sich in zwei Wege: einer mit gelb, einer mit blau; rot liegt im Stück, das beide gemeinsam nutzen. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K1 trennen",
+        "Stelle K3 trennen",
+        "Stelle K2 trennen"
+      ]
+    },
+    {
+      "seed": 31045255,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Zwei Teilwege mit B und C treffen sich wieder; im gemeinsamen Stück liegt A. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K2 trennen",
+        "Stelle K1 trennen",
+        "Stelle K3 trennen"
+      ]
+    },
+    {
+      "seed": 53168856,
+      "prompt": "Trenne zuerst genau eine Stelle.",
+      "material": "Zu Beginn leuchten alle drei Lampen. rot liegt im gemeinsamen Stück; danach teilen sich zwei Wege mit gelb und blau. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+      "choices": [
+        "Stelle K3 trennen",
+        "Stelle K1 trennen",
+        "Stelle K2 trennen"
+      ]
+    }
+  ],
+  "private": [
+    {
+      "seed": 395450,
+      "solution": [
+        0,
+        2,
+        1
+      ],
+      "alternative": [
+        0,
+        1,
+        1
+      ],
+      "partial": [
+        2,
+        2,
+        0
+      ],
+      "wrong": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 1010232,
+      "solution": [
+        2,
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        0,
+        1
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 2694489,
+      "solution": [
+        2,
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        0,
+        1
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3283212,
+      "solution": [
+        2,
+        0,
+        1
+      ],
+      "alternative": [
+        2,
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 4633764,
+      "solution": [
+        2,
+        0,
+        1
+      ],
+      "alternative": [
+        2,
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 5694644,
+      "solution": [
+        0,
+        2,
+        1
+      ],
+      "alternative": [
+        0,
+        0,
+        1
+      ],
+      "partial": [
+        2,
+        2,
+        0
+      ],
+      "wrong": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 6759606,
+      "solution": [
+        2,
+        0,
+        1
+      ],
+      "alternative": [
+        2,
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 7797855,
+      "solution": [
+        2,
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        0,
+        1
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 8308720,
+      "solution": [
+        1,
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 9057775,
+      "solution": [
+        1,
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 10307080,
+      "solution": [
+        1,
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 11793320,
+      "solution": [
+        1,
+        2,
+        1
+      ],
+      "alternative": [
+        1,
+        0,
+        1
+      ],
+      "partial": [
+        2,
+        2,
+        0
+      ],
+      "wrong": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 12754890,
+      "solution": [
+        2,
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        0,
+        1
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 13158253,
+      "solution": [
+        0,
+        0,
+        1
+      ],
+      "alternative": [
+        0,
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        0,
+        0
+      ],
+      "wrong": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 14429662,
+      "solution": [
+        1,
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 15053563,
+      "solution": [
+        0,
+        1,
+        1
+      ],
+      "alternative": [
+        0,
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 16845848,
+      "solution": [
+        1,
+        2,
+        1
+      ],
+      "alternative": [
+        1,
+        0,
+        1
+      ],
+      "partial": [
+        2,
+        2,
+        0
+      ],
+      "wrong": [
+        2,
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 17325210,
+      "solution": [
+        2,
+        0,
+        1
+      ],
+      "alternative": [
+        2,
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 18282972,
+      "solution": [
+        2,
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        0,
+        1
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 19607772,
+      "solution": [
+        2,
+        0,
+        1
+      ],
+      "alternative": [
+        2,
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 31045255,
+      "solution": [
+        0,
+        0,
+        1
+      ],
+      "alternative": [
+        0,
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        0,
+        0
+      ],
+      "wrong": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 53168856,
+      "solution": [
+        2,
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        0,
+        1
+      ],
+      "partial": [
+        1,
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "guess": {
+    "attempts": 528,
+    "full": 79,
+    "firstFull": 0,
+    "lastFull": 0
+  },
+  "failedSeeds": [
+    4633764,
+    10307080,
+    16845848,
+    17325210,
+    18282972,
+    19607772,
+    31045255,
+    53168856
+  ]
+}
