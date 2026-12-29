@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Es gibt vier Arten mit Zahlen: Barsch 7, Grille 4, Kaefer 4, Schnecke 7. Geprüft werden soll, ob Barsch die Grille direkt frisst oder nur über Kaefer wirkt.",
+  "huerde": "Unklar ist, ob Barsch die Grille direkt beeinflusst oder erst über Kaefer. Die Aufgabe verlangt aber zuerst genau eine Art zu entfernen.",
+  "aktion": 1,
+  "geraten": true
+}
