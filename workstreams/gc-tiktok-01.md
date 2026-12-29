@@ -1,6 +1,6 @@
 # GC-TIKTOK-01 · GradeCrew auf TikTok
 
-Stand 2026-12-29T12:25:33Z · ausführender Fachchat TikTok im Auftrag Martins · Chatlink unbekannt · Profil gespeichert, gemeinsame Kontoadresse in Prüfung. Keine Übernahme.
+Stand 2026-12-29T12:33:15Z · ausführender Fachchat TikTok im Auftrag Martins · Chatlink unbekannt · Profil gespeichert, gemeinsame Kontoadresse blockiert. Keine Übernahme.
 
 ## Ziel und Abnahme
 
@@ -13,7 +13,7 @@ Das von Martin genannte bestehende TikTok-Konto verwenden. Die Zuordnung zur Fir
 - Maßgeblich für die Marke ist GC-BRAND-01, `brand.primary` in `feature/gradecrew-app-integration@5e45e9df2449ca7e4c4b735ae754452a6f304ab7`. Lokaler PNG-Export in `outputs/GradeCrew-TikTok/GradeCrew.png` mit 1254 × 1254 Pixeln, visuell und auf Kreisbeschnitt geprüft. Kein zweites Produktasset. Die öffentliche [Website](https://gradecrew.de/) zeigt digitale Tests für Lehrkräfte.
 - [@gradecrew](https://www.tiktok.com/@gradecrew) ist belegt, ohne erkennbaren Bezug zum Projekt. Der frühe Vorschlag für einen neuen Namen entfällt. Erster Namensentwurf war „GradeCrew“. Das allgemeine Firmenpostfach ist in Apple Mail eingerichtet. Vor der Anforderung waren keine früheren TikTok-Mails sichtbar.
 - SEC02/05 und PRIV06/07/12/19 im vorbereiteten Umfang geprüft. Nur projektbezogene Angaben, keine privaten Inhalte oder Zugangsdaten im Repository. Optionale Werbung aus. PRIV16 teilweise geprüft. [Impressum](https://gradecrew.de/impressum.html) erreichbar und in der Bio vorgesehen. Darstellung auf TikTok noch offen. Unabhängige Prüfung und rechtliche Bewertung nicht erfolgt.
-- Routineauftrag. Vorgabe Luna/medium, tatsächliches Modell und Aufwand unbekannt. Kein Modellwechsel, keine Kostenreservierung, keine bezahlten Aufträge oder Deployments. Die Vorbereitung ist nur im Aufgabenbranch dokumentiert.
+- Vorgabe für Routine Luna/medium. Die Chatliste zeigt beim Folgeauftrag gpt-6.3-astra/max. Tatsächlicher Laufzeitwert unbekannt. Kein Modellwechsel, keine Kostenreservierung, keine bezahlten Aufträge oder Deployments. Die Vorbereitung ist nur im Aufgabenbranch dokumentiert.
 
 ## Historie vor der QR-Anmeldung
 
@@ -38,6 +38,17 @@ Nach dem Zwischenstand `4747543af412c4049b337f786ab3c0cd53079e61` hat Martin die
 > Tests erstellen & auswerten<br>
 > Demo & Impressum → gradecrew.de
 
+## Abgleich beider Konten und Grenzen
+
+- Profilstand `ada91b973404f904f4822f677c1a1d3466c83a02`. Auf der [TikTok-Profilseite](https://www.tiktok.com/@grade_crew) sind Anzeigename, Bio und Logo bestätigt. [Website-Link](https://www.tiktok.com/support/faq_detail?id=7581821550328896012&category=web_account) laut TikTok ab 1.000 Followern oder mit verifiziertem Unternehmenskonto. Kein Linkfeld im geprüften Profil und keine Unternehmensverifizierung gestartet.
+- [TikTok-E-Mail](https://www.tiktok.com/support/faq_detail?id=7581820709597583928#anchor-Q2lq) laut Anbieter über die App. In der Webverwaltung wird unter Kontoinformationen nur das Land angeboten. Kein verfügbarer Zugriff auf die native Handy-App. Die E-Mail ist für dieses bestehende Konto weder umgestellt noch verifiziert. Der frühere Code stammte aus der abgebrochenen Registrierung.
+- Meta-Kontenübersicht über das angemeldete Instagram-Profil geöffnet. Die gemeinsame zusätzliche Adresse gewährt Zugriff auf alle drei verknüpften Profile und Geräte. Martin hat genau das Hinzufügen und Bestätigen ausdrücklich freigegeben, alte Kontakte bleiben erhalten. Einmal „Next“ im korrekten offiziellen Dialog. Meta blockiert die Änderung vorübergehend, weil der Mac als ungewohnt gilt. Keine konkrete Wartezeit. Kontaktliste erneut geprüft, Zieladresse fehlt, keine Bestätigung ausstehend und keine neue Mail im Postfach. Keine weitere Anforderung. Der Instagram-Fachchat hat den Stand zur Vermeidung paralleler Versuche erhalten. Keine Umgehung, kein Passwortwechsel.
+- SEC05/06 und PRIV06/07. Kontoinhaber und Umfang vor Bearbeitung überprüft, personenbezogene Zugangsdaten und Codes bleiben außerhalb des Projekts. Der gewünschte gemeinsame Zugang bleibt offen. Kein laufender externer Auftrag bekannt. Lokaler Versuch und bestätigter Zustand werden getrennt geführt.
+
+## Lokaler Clip
+
+Unter `outputs/GradeCrew-TikTok` liegen `GradeCrew-Mathe.mp4`, `Titelbild.png`, `Beitrag.txt`, `Profil.txt` und das Logo. Die Frage zum Punkt A greift die erste der zehn Aufgaben auf der öffentlichen Website auf. Eigene Koordinatenanimation mit vertauschten Werten, Auflösung und den vorhandenen Projektfiguren. Nur selbst erzeugte Geräusche. Gestaltung nach [TikToks Hinweisen zu kurzen, vertikalen Clips](https://ads.tiktok.com/resources/help/article/creative-best-practices?lang=de). Vollständiger lokaler Durchlauf mit FFmpeg über 450 Frames, 15 Sekunden, H.264, 1080 × 1920, 30 fps und AAC. Zwölf Einzelbilder und Koordinatenfolge geprüft. Weder hochgeladen noch veröffentlicht. Keine Freigabe zur Veröffentlichung, keine Produkt- oder Releaseänderung.
+
 ## Nächster Schritt
 
-Kontozuordnung in Metas Kontaktverwaltung prüfen. In TikToks Web-Einstellungen steht unter Konto-Informationen nur die Region. Keine Anmeldedaten im Repository speichern.
+Martin öffnet in der bereits angemeldeten TikTok-App von @grade_crew die Kontoinformationen und bestätigt dort die vereinbarte Firmenadresse. Für Meta bleibt die Sperre am aktuellen Mac maßgeblich. Den Zusatzkontakt erst auf einem vertrauten Gerät oder nach Aufhebung der Sperre bearbeiten und die Kontaktliste vor jedem weiteren Versuch prüfen.
