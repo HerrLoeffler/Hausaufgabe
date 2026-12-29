@@ -457,7 +457,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M01/Oskar.json abgerechnet",
+  "phase": "M01 · Ziel fixiert",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -469,12 +469,51 @@
   "focusRun": 52569784484,
   "focusController": "ffec739f974c50d24a519b9542a956dc2ce57f23",
   "focusSlot": 1,
-  "focus": "Noch kein Kandidat",
+  "focus": "Stromkreis prüfen durch gezieltes Trennen · Die Lernenden sollen in einem einfachen Stromnetz den störenden Zweig isolieren: erst genau eine Verbindung trennen, dann aus der geänderten Lampenbeobachtung folgern, welcher Teil in Reihe oder parallel wirkte.",
   "revisions": [],
-  "focusCount": 0,
+  "focusCount": 1,
   "continuation": false,
   "experience": [],
   "dismissed": [],
-  "active": null,
+  "active": {
+    "tag": "M01",
+    "target": {
+      "titel": "Stromkreis prüfen durch gezieltes Trennen",
+      "ziel": "Die Lernenden sollen in einem einfachen Stromnetz den störenden Zweig isolieren: erst genau eine Verbindung trennen, dann aus der geänderten Lampenbeobachtung folgern, welcher Teil in Reihe oder parallel wirkte.",
+      "fach": "Physik 7/8 · einfache Stromkreise",
+      "fehlstrategie": "Nur auf das Endbild oder die hellste Lampe schauen: „Mehr Kabel = mehr Strom“ bzw. „Wenn nach dem Trennen noch etwas leuchtet, war die getrennte Stelle unwichtig“. So wird nicht zwischen Reihen- und Parallelzweig unterschieden.",
+      "vergleich": "Nächster guter Standard: Schaltbild lesen oder MC zur Reihen/Parallelschaltung. Neu sichtbar wird hier der Denkschritt: selbst eine Trennstelle wählen und dieselbe zweite Beobachtung je nach erstem Eingriff verschieden deuten. Ohne Trennen bleibt dieser Nachweis unsichtbar.",
+      "erfolg": "Erfolg, wenn zwei erste Trennungen zu erkennbar verschiedenen Zuständen führen und dieselbe Folgehandlung danach verschieden bewertet wird. 2 Punkte: trennende Wahl + passende Begründung. 1 Punkt: richtige Einordnung ohne hinreichenden Nachweis. Rücknahme, Tastatur und Wiederöffnung müssen gehen.",
+      "versagen": "Gescheitert, wenn volle Punktzahl durch bloßes Raten, festes Klickmuster oder Endzustand ohne Begründungsnachweis erreichbar ist; wenn das Werkzeug entfernbar ist und dieselbe Leistung als bloße Auswahl bleibt; oder wenn eine Reparatur einen zuvor korrekten Alternativweg entwertet."
+    },
+    "turn": 0,
+    "best": null,
+    "last": null,
+    "failed": {},
+    "open": [],
+    "phase": "Erstversuch",
+    "seeds": [
+      395450,
+      1010232,
+      2694489,
+      3283212,
+      4633764,
+      5694644,
+      6759606,
+      7797855,
+      8308720,
+      9057775,
+      10307080,
+      11793320,
+      12754890,
+      13158253,
+      14429662,
+      15053563,
+      16845848,
+      17325210,
+      18282972,
+      19607772
+    ]
+  },
   "focusImage": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }
