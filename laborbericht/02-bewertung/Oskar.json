@@ -1,0 +1,5 @@
+{
+  "befund": "Falscher Eingang für den Bewertungsvertrag: Es fehlen revision, submitted und checks mit solution/alternative/partial/wrong/blank. Damit lässt sich keine exakte Prüfung der erwarteten Zahlen und der Revisionsgleichheit durchführen.",
+  "naechsterTest": "Erneut mit genau {revision,submitted,checks:{solution,alternative,partial,wrong,blank}} testen. Dann prüfen: identische nichtleere Revision, erwartete Zahlen 2,2,1,0,0. Bei null oder Typfehlern manuell, bei fehlender oder abweichender Vorgabe block.",
+  "urteil": "offen"
+}
