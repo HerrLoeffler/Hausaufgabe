@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Zum gezeigten Weg [4,1] stimmt mein Fachurteil mit 2 Punkten überein. Aber die Bewertung ist insgesamt nicht tragfähig: Auch der Widerruf der Stammkante A→H gibt 2 Punkte. Das entfernt die gemeinsame Quelle komplett, statt einen gemeinsamen Beleg von unabhängigen Belegen zu trennen.",
+  "gegenfall": "Seed 220641: Wahl „Büro → Zettel“ und dann „Jetzt unabhängig belegt“ wird per cases als voll richtig geführt. Dabei wird keine Seitenabhängigkeit geprüft, nur die gemeinsame Zuführung gelöscht. Das ist ein Bewertungswiderspruch zum Ziel des trennenden Nachweises.",
+  "eingriff": "Volle Punkte nur für Widerrufe, die genau eine Meldung vom gemeinsamen Pfad trennen (H→links oder H→rechts). Der Widerruf der Stammkante A→H darf höchstens Teilwert geben. In Schritt 2 Quellen wieder mit echten Namen statt A/B/C anzeigen; sonst ist die Beobachtung didaktisch unnötig erschwert.",
+  "kontrolle": "Prüfen: [H→links, unabhängig]=2; [H→rechts, unabhängig]=2; [A→H, unabhängig]≠2. Zusätzlich Zufallsquote: derzeit 3 von 10 Klickfolgen voll richtig, also nicht „selten“. Beispiele variieren nur Wörter, nicht die Struktur; echte Randfälle fehlen.",
+  "ursache": "bewertung",
+  "urteil": "widerspruch"
+}
