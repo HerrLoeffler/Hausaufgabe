@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Widerlegung: Die angezeigten Restquellen sind stets leer. Kürzester Beleg: seed 220641, play [3]. Erwartbar bliebe links etwas übrig; gezeigt wird „Übrig links: keine. Übrig rechts: keine.“ Ursache: roots startet bei 'A','B','X', die Kanten aber bei 0,1,'H'. Der Widerruf verändert den Nachweis nicht fachlich.",
+  "gegenfall": "Zweiter Gegenfall: Der 2. Schritt ist bewertungsfrei. seed 220641: [0,0,0] und [0,1,0] liefern beide 2; ebenso geben cases.solution und cases.alternative beide Vollwertung. Damit ist „Welche Meldung prüfst du jetzt zuerst?“ kein Leistungsnachweis.",
+  "eingriff": "Rücknahme der Fassung. Erstens roots mit denselben Knotencodes aufbauen und einen Seed nachrechnen, bei dem nach gutem Widerruf links/rechts verschieden bleiben. Zweitens Bewertung an die beobachtete Trennung binden; verschiedene 2. Schritte dürfen nicht dieselbe Vollwertung tragen.",
+  "kontrolle": "Pflichttest 1: seed 220641, nach gutem Widerruf muss material verschiedene Restquellen zeigen, nicht zweimal „keine“. Pflichttest 2: Zwei Wege mit gleichem Endsatz, aber verschiedenem 2. Schritt, müssen unterschiedliche Bewertung haben. Pflichttest 3: cases.alternative darf nicht 2 Punkte haben.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
