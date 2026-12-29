@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Unabhängig wäre der Weg [0,1,1] im Beispiel höchstens 1 Punkt: Nach dem ersten Trennen zeigt das Material schon den ganzen Zustand. Die zweite Wahl „Lampe prüfen“ erzeugt keine neue Beobachtung. Trotzdem ist die Deutung fachlich passend. Tatsächliche Bewertung 1 stimmt hier, die Vorab-2 ist nicht haltbar.",
+  "gegenfall": "Bewertungswiderspruch bleibt: Bei Parallel-Trennung gibt nur die Wahl der gemeinsamen Lampe 2 Punkte. Wählt man die andere weiter leuchtende Lampe, ist der Nachweis fachlich gleichwertig, erhält aber nur 1. Damit werden gleich starke Belege ungleich bewertet.",
+  "eingriff": "Volle Punktzahl nur, wenn die zweite Handlung wirklich eine neue Beobachtung erzeugt: Erstzustand nach Trennung nicht vollständig verraten, sondern prüfbare Lampen einzeln abfragen. Danach alle fachlich gleichwertigen Belege für den intakten gemeinsamen Weg als 2 Punkte zulassen.",
+  "kontrolle": "Mit gleichem Seed zwei erste Trennungen prüfen und danach dieselbe Folge-Deutung ausführen; die Erstwirkung muss sichtbar verschieden sein. Zusätzlich Gegenfall: zwei verschiedene weiter-leuchtende Lampen nach Parallel-Trennung müssen bei gleicher Begründung gleich bewertet werden.",
+  "ursache": "bewertung",
+  "urteil": "widerspruch"
+}

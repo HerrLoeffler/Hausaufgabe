@@ -1,8 +1,8 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M01-V04/Didaktik.json reserviert
+**In Arbeit** · M01-V04/Didaktik.json abgerechnet
 
-100 API-Belege · 1.268008 USD inkl. Vorverbrauch · 3.632 von 30 EUR mit Puffer und Reservierungen
+101 API-Belege · 1.297676 USD inkl. Vorverbrauch · 3.462 von 30 EUR mit Puffer und Reservierungen
 
 [Ansicht mit Versionsvergleich herunterladen](Labor.html) · [Konto](konto.json) · [Vorherige Modulprüfung](fokus/Vorher.md) · [Rückmeldungen](https://github.com/HerrLoeffler/Hausaufgabe/pull/486)
 
