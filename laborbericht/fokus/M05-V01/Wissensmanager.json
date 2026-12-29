@@ -1,0 +1,8 @@
+{
+  "ursache": "Kleinste belegte Ursache: Die Verdünnung des größeren Glases trennt die Hypothesen nicht, wird aber teils noch für dieselbe Schlussaussage belohnt. Dazu kommt ein Zahlenleck: 'kleineres Glas wählen' ist über sichtbares Gleichziehen der ml heuristisch erratbar.",
+  "kleinsterFall": "Seed 374981: Start A 110 ml, B 90 ml. [1,0] ergibt 2, [0,0] ergibt 1. Beide enden mit derselben Aussage, aber nur [1] ist als trennende Probe gedacht. Nach [0] passt die Beobachtung weiter zu beiden Erklärungen; 1 Punkt widerlegt die Fachregel.",
+  "bewahrt": "Früherer Erfolg, erneut geprüft: Die Aufgabe hält die Identität 'erst eingreifen, dann folgern'; unterschiedliche erste Klicks führen zu verschiedenem Material. Erneuter Ausgang: Das reicht nicht, weil die Sichtänderung die Trennkraft nicht verlässlich aus derselben Fachregel wie die Bewertung abbildet.",
+  "grenze": "Offen bleibt, ob für alle Seeds genau ein Erstklick 2 ermöglichen kann und ob symmetrische Fälle gleich behandelt werden. Ebenfalls offen: ob ohne Zahlenleck zufälliges Klicken selten voll trifft und ob dieselbe Schlusswahl nach ungeeigneter Probe sicher 0/1 bleibt.",
+  "transfer": "Übertragbar ins Fach Biologie/Physik: nicht 'richtig raten', sondern eine trennende Gegenprobe wählen. Beispiel: Pflanze mit/ohne Licht oder Pendel mit Kontrollpaar. Grenze: Transfer schadet bei Themen, in denen derselbe Endsatz auch ohne Eingriff voll belegbar ist.",
+  "naechsterTest": "Bewertung und Material aus EINER Fachregel ableiten: 2 Punkte nur nach trennender Verdünnung; größeres Glas + gleiche Urteilsaussage =0, ggf. 'Probe ungeeignet' =1. Pflichttests: seed 374981 [1,0]=2, [0,0]=0, [0,3]=1; alle 8 Endwege zählen, Vollpunkte <25%."
+}
