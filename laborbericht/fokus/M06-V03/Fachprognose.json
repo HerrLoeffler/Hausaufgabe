@@ -1,0 +1,6 @@
+{
+  "erwartung": "Fachlich richtig wäre: den Grünfilter wählen und daraus schließen, dass Rot den Fleck trägt. Wenn der Fleck unter dem Grünfilter unauffällig wird, ist gerade die flecktragende Markierung durch den Filter abgeschwächt; sichtbar bleibt vor allem die überlagernde grüne Störung.",
+  "begruendung": "Sichtbar geleistet wurde zunächst die Wahl des Grünfilters. Das ist als sinnvoller diagnostischer Schritt zu werten und verdient einen Teilpunkt. In der anschließenden Deutung wurde jedoch nicht die richtige Folgerung gezogen: Aus der Beobachtung 'Mit Grünfilter wird die Fleckstelle unauffällig; sichtbar bleibt vor allem die überlagernde Schicht' folgt nicht 'nicht entscheidbar', sondern dass die unterdrückte, also nicht mehr hervortretende rote Markierung den Fleck trägt. Damit ist die Auswertung fachlich nicht korrekt abgeschlossen.",
+  "fehlannahme": "Die Fehlannahme liegt darin, die Beobachtung unter dem Filter nur als unzureichend zu bewerten. Tatsächlich ist gerade das Verschwinden der Fleckwirkung unter dem Grünfilter die entscheidende Information: Der Fleck sitzt auf der durch den Filter abgeschwächten Farbe, nicht auf der sichtbar bleibenden Störfarbe.",
+  "punkte": "1"
+}
