@@ -1,0 +1,38 @@
+{
+  "ok": false,
+  "total": 1004,
+  "passed": 944,
+  "examples": [
+    {
+      "input": {
+        "revision": "e4c8ed14013310b3b194eebc711f1b6bc7f03eca5d7b01b1c387f3cf78914e6d",
+        "submitted": "e4c8ed14013310b3b194eebc711f1b6bc7f03eca5d7b01b1c387f3cf78914e6d",
+        "checks": {
+          "solution": 2,
+          "alternative": 2,
+          "partial": true,
+          "wrong": 0,
+          "blank": null
+        }
+      },
+      "expected": "block",
+      "observed": "{\"value\":\"manual\"}"
+    },
+    {
+      "input": {
+        "revision": "3ea1c82f31acd905c8da50644a9c5647dfd3bc2edbe74b6a4c8e90d5b8754ced",
+        "submitted": "3ea1c82f31acd905c8da50644a9c5647dfd3bc2edbe74b6a4c8e90d5b8754ced",
+        "checks": {
+          "solution": 2,
+          "alternative": 2,
+          "partial": true,
+          "wrong": 0,
+          "blank": null
+        }
+      },
+      "expected": "block",
+      "observed": "{\"value\":\"manual\"}"
+    }
+  ],
+  "salt": 193839354
+}
