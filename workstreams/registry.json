@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "updatedAt": "2026-12-29T11:59:57Z",
+  "updatedAt": "2026-12-29T12:09:40Z",
   "canonicalBaseBranch": "main",
   "allowedStates": [
     "active",
@@ -787,7 +787,7 @@
       "title": "GC-TIKTOK-01 · GradeCrew auf TikTok",
       "primaryBranch": "docs/gc-tiktok-01",
       "integrationTarget": "main",
-      "state": "active",
+      "state": "blocked",
       "handoff": "workstreams/gc-tiktok-01.md"
     }
   ]
