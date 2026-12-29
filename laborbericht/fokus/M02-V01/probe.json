@@ -1,0 +1,770 @@
+{
+  "ok": false,
+  "passed": 3,
+  "total": 22,
+  "defects": [
+    {
+      "seed": 1669048,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "also": 322579
+    }
+  ],
+  "public": [
+    {
+      "seed": 322579,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 1669048,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 2048314,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 3343308,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Links zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 4882030,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 5489678,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Rechts zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 6564053,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Rechts zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 7652739,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Links zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 8552034,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Links zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 9184558,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 10439983,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 11590296,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Links zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 12352043,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Rechts zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 13893530,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Rechts zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 14714481,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Links zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 15322839,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Links zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 16662888,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Links zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 17060281,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 18582407,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Rechts zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 19587853,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 32591899,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    },
+    {
+      "seed": 53924353,
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ]
+    }
+  ],
+  "private": [
+    {
+      "seed": 322579,
+      "solution": [
+        1,
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        1,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 1669048,
+      "solution": [
+        1,
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2048314,
+      "solution": [
+        1,
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 3343308,
+      "solution": [
+        0,
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        1,
+        0
+      ],
+      "partial": [
+        1,
+        0,
+        0
+      ],
+      "wrong": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 4882030,
+      "solution": [
+        1,
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 5489678,
+      "solution": [
+        2,
+        0,
+        1
+      ],
+      "alternative": [
+        2,
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        1,
+        1
+      ],
+      "wrong": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 6564053,
+      "solution": [
+        2,
+        0,
+        2
+      ],
+      "alternative": [
+        2,
+        1,
+        2
+      ],
+      "partial": [
+        0,
+        1,
+        2
+      ],
+      "wrong": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 7652739,
+      "solution": [
+        0,
+        0,
+        2
+      ],
+      "alternative": [
+        0,
+        1,
+        2
+      ],
+      "partial": [
+        1,
+        0,
+        2
+      ],
+      "wrong": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 8552034,
+      "solution": [
+        0,
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        1,
+        0
+      ],
+      "partial": [
+        1,
+        0,
+        0
+      ],
+      "wrong": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 9184558,
+      "solution": [
+        1,
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 10439983,
+      "solution": [
+        1,
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        1,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 11590296,
+      "solution": [
+        0,
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        1,
+        0
+      ],
+      "partial": [
+        1,
+        0,
+        0
+      ],
+      "wrong": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 12352043,
+      "solution": [
+        2,
+        0,
+        2
+      ],
+      "alternative": [
+        2,
+        1,
+        2
+      ],
+      "partial": [
+        0,
+        1,
+        2
+      ],
+      "wrong": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 13893530,
+      "solution": [
+        2,
+        0,
+        1
+      ],
+      "alternative": [
+        2,
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        1,
+        1
+      ],
+      "wrong": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "seed": 14714481,
+      "solution": [
+        0,
+        0,
+        2
+      ],
+      "alternative": [
+        0,
+        1,
+        2
+      ],
+      "partial": [
+        1,
+        0,
+        2
+      ],
+      "wrong": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 15322839,
+      "solution": [
+        0,
+        0,
+        2
+      ],
+      "alternative": [
+        0,
+        1,
+        2
+      ],
+      "partial": [
+        1,
+        0,
+        2
+      ],
+      "wrong": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 16662888,
+      "solution": [
+        0,
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        1,
+        0
+      ],
+      "partial": [
+        1,
+        0,
+        0
+      ],
+      "wrong": [
+        1,
+        0,
+        2
+      ]
+    },
+    {
+      "seed": 17060281,
+      "solution": [
+        1,
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        1,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 18582407,
+      "solution": [
+        2,
+        0,
+        2
+      ],
+      "alternative": [
+        2,
+        1,
+        2
+      ],
+      "partial": [
+        0,
+        1,
+        2
+      ],
+      "wrong": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 19587853,
+      "solution": [
+        1,
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        1,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 32591899,
+      "solution": [
+        1,
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        1,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 53924353,
+      "solution": [
+        1,
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        1,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "guess": {
+    "attempts": 528,
+    "full": 46,
+    "firstFull": 4,
+    "lastFull": 3
+  },
+  "failedSeeds": [
+    1669048,
+    2048314,
+    4882030,
+    6564053,
+    7652739,
+    8552034,
+    9184558,
+    10439983,
+    11590296,
+    12352043,
+    13893530,
+    14714481,
+    15322839,
+    16662888,
+    17060281,
+    18582407,
+    19587853,
+    32591899,
+    53924353
+  ]
+}
