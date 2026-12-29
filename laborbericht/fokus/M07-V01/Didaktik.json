@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Bewertungswiderspruch belegt: Für seed 339909 wurde vorab [1,2] als fachlich passende, aber nicht entscheidende Probe mit 1 Punkt begründet; die tatsächliche Bewertung ist 0. Unabhängig neu geprüft ist [1,1] fachlich stimmig und mit 2 Punkten korrekt, [1,2] daher kein Tragfähigkeitsbeleg.",
+  "gegenfall": "Die Beispiele wechseln vor allem Namen/Zahlen. Der fachliche Randfall ist nur Parität: direkt vs. indirekt. Bestände sind dekorativ. Ein echter Wechsel der Bedingungen ist kaum belegt. Außerdem zeigt die Referenz nur dieselbe Anspruchsstruktur, nicht knappe oder mehrdeutige Grenzfälle.",
+  "eingriff": "Die erste Handlung erzeugt prüfbare Beobachtung: Entfernen von A oder M führt zu verschiedenen Bestandsmustern. Aber die Interaktion wäre didaktisch stärker, wenn nur trennende Entfernungen 2 Punkte tragen und uninformative Entfernungen gezielt als 1-Punkt-Fall begründet werden; das ist bisher nur für S belegt.",
+  "kontrolle": "Neu prüfen: gleicher Seed mit [0,claim], [1,claim], [2,2], [2,claim] sowie Gegenfälle mit falscher Deutung. Zusätzlich Seeds für beide Modi und Fälle, in denen Zahlen wirklich eine Grenze ändern. Prüfen, ob ohne erste Beobachtung kein voller Nachweis möglich bleibt; das ist noch nicht unabhängig gezeigt.",
+  "ursache": "bewertung",
+  "urteil": "offen"
+}
