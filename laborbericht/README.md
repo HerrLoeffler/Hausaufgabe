@@ -1,8 +1,8 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M03-V02/Testschüler-unsicher-1.json reserviert
+**In Arbeit** · M03-V02/Testschüler-unsicher-1.json abgerechnet
 
-199 API-Belege · 3.076133 USD inkl. Vorverbrauch · 7.627 von 30 EUR mit Puffer und Reservierungen
+200 API-Belege · 3.076652 USD inkl. Vorverbrauch · 7.615 von 30 EUR mit Puffer und Reservierungen
 
 [Ansicht mit Versionsvergleich herunterladen](Labor.html) · [Konto](konto.json) · [Vorherige Modulprüfung](fokus/Vorher.md) · [Rückmeldungen](https://github.com/HerrLoeffler/Hausaufgabe/pull/486)
 
