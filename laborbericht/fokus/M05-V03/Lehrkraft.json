@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Die Kernhandlung ist nicht neu belegt. Im Bestand stehen schon „Kontrollpaar wählen“ und das Pendel-Beispiel: erst eine trennende Änderung wählen, dann gleiche Schlussantwort je nach Eignung anders bewerten. Hier ist nur der Fachkontext Salz/Verdünnen neu gezeigt.",
+  "gegenfall": "Kleinster Gegenfall: seed 374981, gleiche Schlusswahl 0. Nach [0,0] gibt es 2 Punkte, nach [1,0] 0 Punkte. Das zeigt die gewünschte Trennung. Aber ohne die eingeblendeten Sätze „Wenn I gilt / Wenn II gilt“ wäre der Nachweis aus eigener Beobachtung nicht mehr sichtbar; dann bliebe nur Behauptung von Kompetenz.",
+  "eingriff": "Als Vergleichsmaßstab genügt das bekannte Format „trennende Gegenprobe wählen“. Prüfen sollte man daher eine Fassung mit leichterem Text, ohne Probe-Namen oder in anderer Klasse: Die bewertete Handlung bleibt gleich. Bild weg ändert hier nichts, da kein Bild trägt. Neuheit liegt also nicht in der Mechanik, nur im Transfer auf Konzentration.",
+  "kontrolle": "Fachlich abhängige Daten werden teils neu berechnet: Volumina, Verdünnungsschritt, Vorhersagen I/II und Bewertung hängen an denselben Größen. Nicht neu variiert ist jedoch die tatsächliche Beobachtung: actual ist stets 0, also immer Hypothese I. Zudem belegen die Technikfälle Wiederholungen im Startmaterial über verschiedene seeds.",
+  "ursache": "transfer",
+  "urteil": "offen"
+}
