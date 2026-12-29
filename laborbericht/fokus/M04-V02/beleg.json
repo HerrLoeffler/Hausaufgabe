@@ -1,0 +1,75 @@
+{
+  "id": "M04-V02",
+  "title": "Quellenkette mit Widerruf trennen",
+  "goal": "Lernende sollen die verlässlichste Quelle zu einer Behauptung prüfen: erst genau einen Weitergabeschritt widerrufen, dann aus der veränderten Kette folgern, ob zwei Meldungen unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+  "mechanism": "2 Punkte nur bei eindeutig trennendem Widerruf und Schluss „unabhängig“. 1 Punkt bei vorsichtiger Schlusswahl nach jedem nichttrennenden Widerruf. Sonst 0.",
+  "change": "Kettenmodell auf genau einen trennenden Seiten-Widerruf pro Seed umgebaut. Zwei Stammquellen speisen die Mitte, eine exklusive Seitenquelle nur eine Meldung. Vollwertung nur beim Widerruf der H→Exklusiv-Meldung plus passender Schlusswahl. Nach Schritt 1 werden Restquellen aus denselben Kanten neu berechnet und angezeigt.",
+  "next": "Baue Restquellen und Bewertung nur aus einer gemeinsamen Kantenrepräsentation. Nach Schritt 1 müssen links/rechts sichtbar verschiedene, nichtleere Ursprünge oder derselbe Ursprung erscheinen. 2 Punkte nur, wenn genau ein Seiten-Widerruf diese Beobachtung erzeugt und die Schlusswahl dazu passt; Stammkante max. 1. Prüfe erneut: Pflicht: seed 220641. Trennender Seiten-Widerruf + passende Schlusswahl =2. Stammkanten-Widerruf + gleiche Schlusswahl ≠2. Mindestens ein weiterer erster Widerruf mit derselben Schlusswahl =0/1. Nach jedem Widerruf material neu prüfen: nie unbegründet beide Seiten „keine“ als Volltreffer. Kontrollfall: Früherer Erfolg, erneut bestätigt: Der Zustand nach einem Widerruf wird grundsätzlich neu berechnet statt nur umbenannt. Im Vorher-Nachher-Beleg ändert sich nach Schritt 1 das material und die Choices wechseln in die Folgerungsphase. Das bleibt brauchbar, auch wenn die Fachlogik der Restquellen falsch ist.",
+  "passed": 15,
+  "total": 22,
+  "ok": false,
+  "defects": [
+    "Startmaterial wiederholt sich",
+    "Unabhängige Erwartung 2 gegenüber 0/2. Sichtbar ist ein einzelner Widerruf von „schwarzes Brett → rechts“. Das erfüllt die Aufforderung, genau einen Weitergabeschritt zu widerrufen. Anschließend wird bei den verbleibenden Meldungen „keine“ bzw. „keine“ festgehalten und daraus „Noch keine unabhängige Bestätigung“ gefolgert. Diese Folgerung passt zu der dargestellten Situation: Es bleibt keine unabhängige Absicherung übrig.",
+    "Keine blinde Probe erreichte eine vollständige Lösung.",
+    "Kritiker · Zweiter Gegenfall: Der 2. Schritt ist bewertungsfrei. seed 220641: [0,0,0] und [0,1,0] liefern beide 2; ebenso geben cases.solution und cases.alternative beide Vollwertung. Damit ist „Welche Meldung prüfst du jetzt zuerst?“ kein Leistungsnachweis. Rücknahme der Fassung. Erstens roots mit denselben Knotencodes aufbauen und einen Seed nachrechnen, bei dem nach gutem Widerruf links/rechts verschieden bleiben. Zweitens Bewertung an die beobachtete Trennung binden; verschiedene 2. Schritte dürfen nicht dieselbe Vollwertung tragen.",
+    "Lehrkraft · Kleinstfall seed 220641: [4,0,1] und [4,1,1] geben beide 2 Punkte. Gleicher Widerruf, gleiche Schlussaussage, nur andere Prüf-Reihenfolge. Also wird nicht belegt, dass die zuerst veränderte Kette die Folgerung fachlich steuert. Der Zusatzschritt ist für die Bestnote entbehrlich. Vergleich mit Standard „Quellen markieren/zuordnen“: Wenn man den Reihenfolgeklick entfernt und direkt nach dem Widerruf urteilen lässt, bleibt derselbe Leistungsnachweis erhalten. Nötig wäre stattdessen eine Bewertung, bei der zwei verschiedene erste Widerrufe bei gleicher Schlusswahl verschieden abschneiden und der Unterschied im Material sichtbar ist.",
+    "Didaktik · Bei seed 220641 zeigen nach jedem Widerruf die Restquellen fachlich keine echte Trennung; im Material erscheinen nur leere Mengen bzw. kein belastbarer Herkunftsvergleich. Trotzdem liefert cases eine 2-Punkte-Lösung [3,0,1]. Die Vollwertung hängt damit nicht an beobachteter Quellenabhängigkeit, sondern an fest codierter Kante+Schlusswahl. Nicht tragfähig. roots muss aus denselben Quellbezeichnern wie die Kanten rechnen; erst dann darf die Schlussbewertung aus den verbleibenden Ursprüngen folgen. Zusätzlich muss die Erstwahl fachliche Beobachtung ändern oder entfallen. Ohne Interaktion dürfte dieselbe Folgerung sonst gleich gut möglich sein.",
+    "Oskar · Fassung zurücknehmen, wenn Restquellen weiter leer/falsch bleiben oder 2 Punkte noch ohne sichtbare Trennung erreichbar sind. Ebenfalls zurücknehmen, wenn cases.alternative erneut 2 hat oder die gleiche Schlusswahl nach anderem Erstklick voll bleibt."
+  ],
+  "reviews": {
+    "Forscher": "Die fehlende fachliche Entscheidung ist nicht „unabhängig oder doppelt?“, sondern: Welcher eine Widerruf trennt die gemeinsame Herkunft genau so, dass zwei gleiche Schlusswahlen unterschiedlich begründet sind? Solange mehrere Widerrufe dieselbe Unabhängigkeit zeigen, bleibt der Eingriff entbehrlich und der Nachweis fällt auf altes Quellenlesen zurück.",
+    "Erfinder": "Ich wähle A. Sie ist näher am vorhandenen Kantenmodell, braucht die kleinste Reparatur und macht verschiedene erste Eingriffe im material klar sichtbar. Bewertungsregel bleibt kausal: 2 nur bei eindeutig trennendem Seitenwiderruf plus passender Schlusswahl; Stammkante und andere Erstklicks bleiben 0/1.",
+    "Entwickler": "Kettenmodell auf genau einen trennenden Seiten-Widerruf pro Seed umgebaut. Zwei Stammquellen speisen die Mitte, eine exklusive Seitenquelle nur eine Meldung. Vollwertung nur beim Widerruf der H→Exklusiv-Meldung plus passender Schlusswahl. Nach Schritt 1 werden Restquellen aus denselben Kanten neu berechnet und angezeigt.",
+    "Testschüler · erstkontakt": "Weg [3, 0, 0] · Simulierte Wertung 0/2 · Es ist unklar, welcher einzelne Schritt vorher gemeint ist; ich wähle daher den naheliegendsten Schritt zum schwarzen Brett. Die Auswahl fragt nach zuerst, aber links gibt es laut Material keine übrig gebliebene Meldung. Es gibt keine sichtbare unabhängige Bestätigung; die Kette bleibt leer.",
+    "Testschüler · unsicher": "Weg [4, 1, 0] · Simulierte Wertung 1/2 · Unklar war, ob \"Weitergabeschritt\" eher eine Weiterleitung von links nach rechts oder umgekehrt meint. Es war schwer verständlich, weil nach dem Widerruf beide Seiten als leer angegeben sind. Unklar war, dass beide Seiten keine Meldung haben; ich deute das als noch nicht unabhängig belegt.",
+    "Testschüler · transfer": "Weg [4, 0, 1] · Simulierte Wertung 0/2 · Es ist unklar, welcher der sichtbaren Wege der gemeinte Weitergabeschritt ist; am naheliegendsten ist der Schritt vom Aushang weiter nach rechts, weil dort ebenfalls ein Ziel genannt wird. Die Frage verlangt eine Prüf-Reihenfolge, aber links und rechts sind gleich leer. Die erste Schwierigkeit ist, dass aus dem Material keine echte Unterscheidung hervorgeht. Es ist nur sichtbar, dass beide Meldungen keine haben; damit fehlt noch eine unabhängige Bestätigung.",
+    "Kritiker": "widerspruch · Widerlegung: Die angezeigten Restquellen sind stets leer. Kürzester Beleg: seed 220641, play [3]. Erwartbar bliebe links etwas übrig; gezeigt wird „Übrig links: keine. Übrig rechts: keine.“ Ursache: roots startet bei 'A','B','X', die Kanten aber bei 0,1,'H'. Der Widerruf verändert den Nachweis nicht fachlich. Zweiter Gegenfall: Der 2. Schritt ist bewertungsfrei. seed 220641: [0,0,0] und [0,1,0] liefern beide 2; ebenso geben cases.solution und cases.alternative beide Vollwertung. Damit ist „Welche Meldung prüfst du jetzt zuerst?“ kein Leistungsnachweis.",
+    "Lehrkraft": "widerspruch · Die volle Wertung hängt nur am Widerruf einer Seitenkante. Der 2. Klick („welche Meldung zuerst?“) ändert die Bewertung nicht fachlich; in cases sind Lösung und Alternative beide mit 2 Punkten. Damit ist der neue Nachweis nicht stärker als Quellen zurückverfolgen plus Schlussauswahl im bekannten Format. Kleinstfall seed 220641: [4,0,1] und [4,1,1] geben beide 2 Punkte. Gleicher Widerruf, gleiche Schlussaussage, nur andere Prüf-Reihenfolge. Also wird nicht belegt, dass die zuerst veränderte Kette die Folgerung fachlich steuert. Der Zusatzschritt ist für die Bestnote entbehrlich.",
+    "Didaktik": "widerspruch · Bewertungswiderspruch belegt: Für seed 220641 wird im Vorab 2 Punkte für [3,0,0] erwartet, run gibt 0. Zudem berechnet roots wegen Quellenlabels 'A/B/X' gegen Kantenquellen 0/1/2 stets leere Restquellen. Die beobachtete Kette ist damit fachlich leer und der Widerruf erzeugt keinen gültigen Nachweis. Bei seed 220641 zeigen nach jedem Widerruf die Restquellen fachlich keine echte Trennung; im Material erscheinen nur leere Mengen bzw. kein belastbarer Herkunftsvergleich. Trotzdem liefert cases eine 2-Punkte-Lösung [3,0,1]. Die Vollwertung hängt damit nicht an beobachteter Quellenabhängigkeit, sondern an fest codierter Kante+Schlusswahl.",
+    "Oskar": "Hauptmangel: Die beobachtete Kette ist fachlich leer. Nach Widerruf zeigt material oft auf beiden Seiten „keine“, weil Restquellen nicht aus denselben Knotencodes wie die Kanten berechnet werden. Trotzdem vergibt cases/play teils 2 Punkte. So hängt Vollwertung an fest codierter Wahl statt an sichtbarer Trennung.",
+    "Wissensmanager": "Kleinste belegte Ursache: Restquellen wurden nicht aus derselben Kantenlogik wie der Widerruf berechnet. Nach Schritt 1 zeigte material teils beidseitig „keine“, obwohl play/cases dennoch 2 Punkte gaben. Vollwertung hing damit an fest codierter Wahl statt an beobachteter Trennung. Offen bleibt: Nicht belegt ist, ob nach Reparatur für alle Seeds genau ein Seiten-Widerruf trennend ist und Stammkante stets max. 1 bleibt. Ebenfalls offen: ob Startmaterial über unbekannte Seeds fachlich genug variiert; ein Technikbefund meldet Wiederholungen schon bei Startzuständen."
+  },
+  "trace": [
+    {
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Die Halle bleibt zu. Rechts: Der Hof bleibt gesperrt. Mitte: schwarzes Brett.",
+      "choices": [
+        "Kiosk → schwarzes Brett",
+        "Sporthalle → schwarzes Brett",
+        "Marktstand → rechts",
+        "schwarzes Brett → rechts",
+        "schwarzes Brett → links"
+      ],
+      "choice": 3
+    },
+    {
+      "prompt": "Welche Meldung prüfst du jetzt zuerst?",
+      "material": "Widerrufen: schwarzes Brett → rechts. Übrig links: keine. Übrig rechts: keine.",
+      "choices": [
+        "Rechtsmeldung zuerst",
+        "Linksmeldung zuerst"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Folgere aus der veränderten Kette.",
+      "material": "Rechts zuerst: keine. Andere Meldung: keine.",
+      "choices": [
+        "Noch keine unabhängige Bestätigung",
+        "Jetzt unabhängig belegt"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Abgeschlossen.",
+      "material": "Links aus: keine. Rechts aus: keine.",
+      "choices": []
+    }
+  ],
+  "decision": "Gezielt überarbeiten",
+  "preview": true,
+  "basis": "M04-V01",
+  "codeHash": "3110c3541f4e289dee504c1e773c153ce811880e84339394f4122514b98835a3",
+  "approved": false
+}
