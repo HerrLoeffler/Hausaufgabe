@@ -5,14 +5,7 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": {
-    "key": "M05-V02/Testschüler-erstkontakt-1.json",
-    "request": "8204213cbd1e10e9e29e4022cc5d5b884935a16c017375600f12a79e9f27ea36",
-    "model": "gpt-5.4-mini-2026-03-17",
-    "hold": 19042,
-    "inputCap": 4855,
-    "outputCap": 1200
-  },
+  "pending": null,
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -3802,6 +3795,19 @@
       "usd": 759,
       "status": "completed",
       "responseHash": "bb77c725d30ea739cab8796cb6132c5e8dcd2403526d87e146cbc275ea75029e"
+    },
+    {
+      "key": "M05-V02/Testschüler-erstkontakt-1.json",
+      "request": "8204213cbd1e10e9e29e4022cc5d5b884935a16c017375600f12a79e9f27ea36",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "hold": 19042,
+      "inputCap": 4855,
+      "outputCap": 1200,
+      "input": 381,
+      "output": 74,
+      "usd": 619,
+      "status": "completed",
+      "responseHash": "80f1da6e860706ba23aff56dfb7cf7843eca4496cebd228cc4d16f629e3cf844"
     }
   ],
   "rounds": [
@@ -3844,7 +3850,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M05-V02/Testschüler-erstkontakt-1.json reserviert",
+  "phase": "M05-V02/Testschüler-erstkontakt-1.json abgerechnet",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
