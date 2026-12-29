@@ -1,0 +1,8 @@
+{
+  "ursache": "Vollwertung hing nicht an derselben Fachregel wie Eingriff und Beobachtung. Ein unergiebiger Ersteingriff konnte denselben Claim wie ein trennender Eingriff mit 2 Punkten tragen. Offen bleibt, ob der Seedraum belastbar Fälle mit nur A-trennend, nur M-trennend und keiner trennenden Probe enthält.",
+  "kleinsterFall": "Seed 0: [0,0] und [1,0] enden beide mit 2, obwohl die erste Beobachtung verschieden ist. Noch schärfer: seed 1161638, [1,0] ergibt 2, obwohl nach Entfernen von M bei B keine Änderung sichtbar ist und direkt vs. indirekt nicht getrennt wird.",
+  "bewahrt": "Früherer Erfolg, der bleiben muss: seed 339909, [1,1] wurde als trennender indirekter Nachweis mit 2 bewertet. Erneut zu prüfen ist genau dieser Weg nach dem Umbau; er darf nicht auf 1/0 fallen, wenn nur die unergiebigen Alternativen abgewertet werden.",
+  "grenze": "Nicht belegt ist bisher echte Breite der Bedingungen; viele Beispiele variieren nur Namen/Zahlen. Offen sind knappe Randfälle: korrektes 'nicht entscheidbar', zwei plausible Ersteingriffe mit 2 vs. 1, und Seeds, in denen keine Entfernung die Rivalenerklärungen trennt.",
+  "transfer": "Übertragbar auf Chemie/Physik: Eine Maßnahme zählt nur dann als Nachweis, wenn sie Rivalenerklärungen trennt. Beispiel Verdünnen/Filtern oder Pendel-Kontrollpaar: gleiche Endaussage, aber 2 Punkte nur bei trennender Intervention; bloß passende Prognose oder unergiebige Probe höchstens 1.",
+  "naechsterTest": "Eine gemeinsame Regel für Netz -> Entfernen -> Bestandsänderung -> trennend? -> zulässiger Claim -> cases/score. Pflichtläufe: seed 1161638 [1,0]<2; seed 339909 [1,1]=2 bleibt. Danach für denselben Seed gleicher Claim nach zwei Ersteingriffen: einmal 2, einmal 1/0."
+}
