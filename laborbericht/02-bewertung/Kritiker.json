@@ -1,0 +1,5 @@
+{
+  "befund": "Reproduzierbarer Fehler: Bei null in checks.* liefert der Adapter manual, die Tests erwarten hier block. Beispiel: revision=submitted identisch, checks.partial=true und checks.blank=null -> beobachtet manual statt block.",
+  "naechsterTest": "Den Null-Fall gezielt prüfen: {revision:'r',submitted:'r',checks:{solution:2,alternative:2,partial:true,wrong:0,blank:null}}. Erwartung laut Test: block. Danach prüfen, ob null irgendwo in checks immer block statt manual auslöst.",
+  "urteil": "reparieren"
+}
