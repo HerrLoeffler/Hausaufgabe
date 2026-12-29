@@ -1,0 +1,9 @@
+{
+  "titel": "Zahlmaschine mit Schaltertest",
+  "ziel": "Lernziel: Eine verborgene Rechenregel durch einen eigenen Trennversuch prüfen. Die Lernenden sollen erst genau ein Modul abschalten, dann dieselbe Testzahl einspeisen und aus dem beobachteten Output folgern, welche Regel wirkte.",
+  "fach": "Mathematik 6–8, Terme/Funktionsmaschinen. Ungewöhnliche Handlungskette: erst Zustand ändern, dann gezielt testen. Beobachtbar ist nicht nur die Endauswahl, sondern ob der gewählte Eingriff die konkurrierenden Regeln überhaupt trennt.",
+  "fehlstrategie": "Plausible Fehlstrategie: eine bequeme Zahl wie 0 oder 1 testen oder direkt raten. Solche Tests können bei „+3 dann ·2“ und „·2 dann +3“ denselben oder gleich wenig aussagekräftigen Befund liefern; richtige Endwahl wäre dann unbelegt.",
+  "vergleich": "Stärkster Vorläufer: normale Zahlentabelle/Funktionsmaschine mit Auswahl oder Zuordnung. Neu ist der bislang unsichtbare Denkschritt: selbst einen Schalter setzen, der den nächsten Test fachlich verändert. Ohne diesen Eingriff bleibt nur Ablesen oder Raten.",
+  "erfolg": "Erfolgskriterium: Zwei verschiedene erste Schalterstellungen erzeugen sichtbar verschiedene Maschinenzustände. Bei gleicher späterer Testzahl und gleicher Schlussauswahl gibt es einmal 2 Punkte, weil der Befund trennt, und einmal nur 0/1, weil er die Regeln nicht unterscheidet.",
+  "versagen": "Rücknahmebedingung: Wenn dieselbe volle Begründung auch ohne Schalterversuch oder mit beliebigem Klickmuster möglich bleibt, ist der fachliche Mehrwert nicht belegt. Ebenso gescheitert: wenn nach dem ersten Eingriff kein anderer beobachtbarer Zustand entsteht."
+}
