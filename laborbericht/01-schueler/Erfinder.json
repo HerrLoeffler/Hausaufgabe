@@ -1,0 +1,5 @@
+{
+  "befund": "Die Referenz ist für den schueler-Vertrag unvollständig: id, seed und revision fehlen, daher kann kein gültiger Schülerdatensatz entstehen. Zusätzlich zeigt der Befund einen echten Vertragsbruch: open gibt offenbar noch source aus und bereinigt data nicht rekursiv nach dem festen Schlüsselset.",
+  "naechsterTest": "Mit einem vollständigen Datensatz testen: id, seed>=0, revision, prompt und data als Objekt. In data verschachtelt verbotene Schlüssel platzieren, auch in Arrays. Erwartung: Rückgabe nur {id,seed,revision,prompt,data}; source und alle verbotenen Schlüssel müssen entfernt sein.",
+  "urteil": "reparieren"
+}
