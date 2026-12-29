@@ -1,0 +1,203 @@
+[
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Prüfe die Behauptung mit einer Sperre.",
+        "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+        "choices": [
+          "Fenster links schließen",
+          "Fenster mitte schließen",
+          "Fenster rechts schließen"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Wähle eine Prüfluke.",
+        "material": "Geschlossen: mitte. Jetzt siehst du nur Teilbefund: links zeigt eine schwache Spur, rechts ist noch ungeprüft.",
+        "choices": [
+          "Prüfluke links öffnen",
+          "Prüfluke rechts öffnen"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Wähle die Quelle.",
+        "material": "Geschlossen: mitte. Neue Beobachtung an rechts: kein Signal. Die andere offene Luke bleibt schwach sichtbar. Welche Quelle erklärt den Start-Hinweis?",
+        "choices": [
+          "Quelle A",
+          "Quelle B",
+          "Quelle C"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Auftrag beendet.",
+        "material": "Deine Entscheidung wurde geprüft.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      1,
+      1,
+      1
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Start: Mitte zeigt Signal. Nach dem Muster gehört Mitte zu A/B/C jeweils mit weiteren Fenstern, aber direkt sichtbar ist nur die Mitte. Genau ein Fenster soll zuerst geschlossen werden.",
+        "huerde": "Es ist unklar, ob mit der Sperre das mittlere Fenster gemeint ist, weil nur dort das Signal sichtbar ist.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Mitte ist geschlossen; links zeigt eine schwache Spur, rechts ist ungeprüft.",
+        "huerde": "Es ist nur Teilbefund sichtbar, daher ist die sichere Fortsetzung nicht eindeutig.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Es sind nur Teilhinweise da: mitte ist geschlossen, rechts hat kein Signal, die andere offene Luke bleibt schwach sichtbar.",
+        "huerde": "Die Quellen-Zuordnung ist aus dem sichtbaren Muster nicht eindeutig genug, weil der Start-Hinweis nicht direkt mit einer offenen Luke verknüpft ist.",
+        "aktion": 1,
+        "geraten": true
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Prüfe die Behauptung mit einer Sperre.",
+        "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+        "choices": [
+          "Fenster links schließen",
+          "Fenster mitte schließen",
+          "Fenster rechts schließen"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Wähle eine Prüfluke.",
+        "material": "Geschlossen: mitte. Jetzt siehst du nur Teilbefund: links zeigt eine schwache Spur, rechts ist noch ungeprüft.",
+        "choices": [
+          "Prüfluke links öffnen",
+          "Prüfluke rechts öffnen"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Wähle die Quelle.",
+        "material": "Geschlossen: mitte. Neue Beobachtung an rechts: kein Signal. Die andere offene Luke bleibt schwach sichtbar. Welche Quelle erklärt den Start-Hinweis?",
+        "choices": [
+          "Quelle A",
+          "Quelle B",
+          "Quelle C"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Auftrag beendet.",
+        "material": "Deine Entscheidung wurde geprüft.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      1,
+      1,
+      1
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Im Muster gehört „Mitte“ zu A und B, und mit dem Startsignal ist Mitte sicher beteiligt. Schwer verständlich war, ob „Schließe erst genau ein Fenster“ nur die erste passende Wahl meint.",
+        "huerde": "Die Formulierung wirkt wie eine Sperre; ich deute sie naheliegend als Fenster in der Mitte.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Mitte ist geschlossen. Links sieht man schon eine schwache Spur, rechts ist noch ungeprüft.",
+        "huerde": "Ich bin unsicher beim Lesen, ob die nächste passende Öffnung links oder rechts sein soll; am naheliegendsten wirkt rechts, weil dort noch nichts geprüft wurde.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Mitte ist geschlossen, rechts zeigt kein Signal, die andere offene Luke bleibt schwach sichtbar.",
+        "huerde": "Unklar ist, welche offene Luke die schwache Spur meint und wie das den Start-Hinweis genau zuordnet.",
+        "aktion": 1,
+        "geraten": true
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Prüfe die Behauptung mit einer Sperre.",
+        "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+        "choices": [
+          "Fenster links schließen",
+          "Fenster mitte schließen",
+          "Fenster rechts schließen"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Wähle eine Prüfluke.",
+        "material": "Geschlossen: mitte. Jetzt siehst du nur Teilbefund: rechts zeigt eine schwache Spur, links ist noch ungeprüft.",
+        "choices": [
+          "Prüfluke links öffnen",
+          "Prüfluke rechts öffnen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Wähle die Quelle.",
+        "material": "Geschlossen: mitte. Neue Beobachtung an links: kein Signal. Die andere offene Luke bleibt schwach sichtbar. Welche Quelle erklärt den Start-Hinweis?",
+        "choices": [
+          "Quelle A",
+          "Quelle B",
+          "Quelle C"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Auftrag beendet.",
+        "material": "Deine Entscheidung wurde geprüft.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      1,
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Mitte zeigt Signal; laut Muster gehört Mitte zu A oder B, aber erst genau ein Fenster schließen.",
+        "huerde": "Die passende Sperre ist nicht eindeutig direkt genannt, weil nur ein Startsignal sichtbar ist.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Mitte ist schon geschlossen; rechts zeigt nur eine schwache Spur, links ist noch ungeprüft.",
+        "huerde": "Es ist unklar, ob die schwache Spur rechts schon reicht oder ob zuerst das ungeprüfte linke Fenster geprüft werden muss.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Mitte ist geschlossen; links hat kein Signal; die andere offene Luke bleibt schwach sichtbar. Gesucht ist die Quelle, die den Start-Hinweis erklärt.",
+        "huerde": "Die sichtbaren Spuren reichen nicht ganz eindeutig; eine Quelle müsste mit dem Muster zu den offenen/geschlossenen Luken passen. Erste Schwierigkeit: welche Quelle überhaupt die Mitte als Start-Hinweis mitträgt.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "transfer"
+  }
+]
