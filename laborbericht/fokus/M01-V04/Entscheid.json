@@ -1,0 +1,8 @@
+{
+  "befund": "Größte belegte Hürde: Vollpunkte sind weiter ohne exklusive Prüfhandlung erreichbar. Nach Trennung 1 steht der ganze Lampenzustand schon im material; Schritt 2 bestätigt nur Ablesbares. Damit ist das Werkzeug teilweise entfernbar. Zusätzlich werden gleich starke Parallel-Belege ungleich bewertet.",
+  "auftrag": "Baue Schritt 2 so um, dass er neue Beobachtung erzeugt: Nach Schritt 1 nur Teilzustand/Prüfangebot, nicht alle Lampenzustände. Erst die gewählte Lampenprüfung zeigt genau diesen Status. Vergib 2 nur bei Kontrollpaar: gleiche Deutung, aber je nach Ersttrennung 2 vs 0/1. Gleichwertige weiter-leuchtende Lampen gleich werten.",
+  "gegenprobe": "Pflicht mit gleichem Seed 395450: zwei verschiedene erste Trennungen mit sichtbar verschiedener Erstwirkung, danach gleiche Prüfwahl + gleiche Deutung; einmal 2, einmal 0/1. Prüfe ferner, dass aus Schritt-1-material allein kein sicherer Vollnachweis mehr möglich ist. Parallel-Fall: beide fachlich gleichwertigen Beleglampen müssen gleich punkten.",
+  "ruecknahme": "Zurücknehmen, wenn nach Entfernen von Schritt 2 derselbe Vollnachweis weiter möglich bleibt oder wenn ein bisher fachlich korrekter Reihen-/Parallelweg nur wegen anderer Beleglampe von 2 auf 1/0 fällt.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
