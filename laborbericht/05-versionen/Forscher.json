@@ -1,0 +1,5 @@
+{
+  "befund": "Der Wechsel zurück ist noch nicht vollständig abgesichert: Ein undo darf nur von der aktuellen Revision auf den direkten Vorgänger gehen und keine früher einmal gültige Revision erneut aktivieren. Realistischer Gegenfall: draft r0, edit r1, edit r2, undo(base=r2) zu r1, danach edit(base=r1, revision=r2) muss wegen wiederverwendeter Revision ignoriert werden.",
+  "naechsterTest": "Historie r0→r1→r2 aufbauen, dann undo(base=r2) prüfen: Ergebnis muss exakt r1 sein. Danach ein edit mit bereits früher gültiger Revision r2 und korrekt gesetzter base r1 senden: es darf keine neue Revision entstehen. Zusätzlich ein undo mit falscher base testen; es muss ignoriert werden.",
+  "urteil": "offen"
+}
