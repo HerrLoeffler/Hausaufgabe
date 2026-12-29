@@ -1,0 +1,746 @@
+{
+  "ok": false,
+  "passed": 5,
+  "total": 22,
+  "defects": [
+    {
+      "seed": 2440482,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "also": 1612857
+    }
+  ],
+  "public": [
+    {
+      "seed": 144193,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 1612857,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +3 dann ·4 oder B: ·4 dann +3.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 2440482,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +3 dann ·4 oder B: ·4 dann +3.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 3135341,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +2 dann ·3 oder B: ·3 dann +2.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 4795954,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +5 dann ·6 oder B: ·6 dann +5.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 5009138,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 6113318,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 7215418,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 8130613,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 9084813,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 10014143,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 11262194,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +5 dann ·6 oder B: ·6 dann +5.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 12184475,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +1 dann ·2 oder B: ·2 dann +1.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 13085706,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +2 dann ·3 oder B: ·3 dann +2.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 14398209,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +5 dann ·6 oder B: ·6 dann +5.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 15132663,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 16360093,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +4 dann ·5 oder B: ·5 dann +4.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 17163022,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +3 dann ·4 oder B: ·4 dann +3.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 18334897,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +3 dann ·4 oder B: ·4 dann +3.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 19834725,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +1 dann ·2 oder B: ·2 dann +1.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 32393346,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +2 dann ·3 oder B: ·3 dann +2.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    },
+    {
+      "seed": 53635805,
+      "prompt": "Schalte genau ein Modul ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: +1 dann ·2 oder B: ·2 dann +1.",
+      "choices": [
+        "erstes Modul aus",
+        "zweites Modul aus"
+      ]
+    }
+  ],
+  "private": [
+    {
+      "seed": 144193,
+      "solution": [
+        0,
+        1,
+        0
+      ],
+      "alternative": [
+        0,
+        2,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1612857,
+      "solution": [
+        0,
+        1,
+        1
+      ],
+      "alternative": [
+        0,
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 2440482,
+      "solution": [
+        1,
+        1,
+        0
+      ],
+      "alternative": [
+        1,
+        2,
+        0
+      ],
+      "partial": [
+        1,
+        0,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3135341,
+      "solution": [
+        0,
+        1,
+        1
+      ],
+      "alternative": [
+        0,
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 4795954,
+      "solution": [
+        1,
+        1,
+        0
+      ],
+      "alternative": [
+        1,
+        2,
+        0
+      ],
+      "partial": [
+        1,
+        0,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 5009138,
+      "solution": [
+        1,
+        1,
+        0
+      ],
+      "alternative": [
+        1,
+        2,
+        0
+      ],
+      "partial": [
+        1,
+        0,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 6113318,
+      "solution": [
+        1,
+        1,
+        0
+      ],
+      "alternative": [
+        1,
+        2,
+        0
+      ],
+      "partial": [
+        1,
+        0,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 7215418,
+      "solution": [
+        1,
+        1,
+        1
+      ],
+      "alternative": [
+        1,
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        0,
+        1
+      ],
+      "wrong": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 8130613,
+      "solution": [
+        0,
+        1,
+        0
+      ],
+      "alternative": [
+        0,
+        2,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 9084813,
+      "solution": [
+        0,
+        1,
+        1
+      ],
+      "alternative": [
+        0,
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 10014143,
+      "solution": [
+        0,
+        1,
+        1
+      ],
+      "alternative": [
+        0,
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 11262194,
+      "solution": [
+        1,
+        1,
+        0
+      ],
+      "alternative": [
+        1,
+        2,
+        0
+      ],
+      "partial": [
+        1,
+        0,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 12184475,
+      "solution": [
+        0,
+        1,
+        1
+      ],
+      "alternative": [
+        0,
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 13085706,
+      "solution": [
+        1,
+        1,
+        1
+      ],
+      "alternative": [
+        1,
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        0,
+        1
+      ],
+      "wrong": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 14398209,
+      "solution": [
+        0,
+        1,
+        0
+      ],
+      "alternative": [
+        0,
+        2,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 15132663,
+      "solution": [
+        0,
+        1,
+        0
+      ],
+      "alternative": [
+        0,
+        2,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 16360093,
+      "solution": [
+        0,
+        1,
+        1
+      ],
+      "alternative": [
+        0,
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 17163022,
+      "solution": [
+        1,
+        1,
+        1
+      ],
+      "alternative": [
+        1,
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        0,
+        1
+      ],
+      "wrong": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 18334897,
+      "solution": [
+        0,
+        1,
+        0
+      ],
+      "alternative": [
+        0,
+        2,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 19834725,
+      "solution": [
+        0,
+        1,
+        0
+      ],
+      "alternative": [
+        0,
+        2,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 32393346,
+      "solution": [
+        1,
+        1,
+        0
+      ],
+      "alternative": [
+        1,
+        2,
+        0
+      ],
+      "partial": [
+        1,
+        0,
+        0
+      ],
+      "wrong": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 53635805,
+      "solution": [
+        0,
+        1,
+        1
+      ],
+      "alternative": [
+        0,
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "guess": {
+    "attempts": 528,
+    "full": 90,
+    "firstFull": 0,
+    "lastFull": 3
+  },
+  "failedSeeds": [
+    2440482,
+    5009138,
+    6113318,
+    7215418,
+    8130613,
+    9084813,
+    10014143,
+    11262194,
+    13085706,
+    14398209,
+    15132663,
+    16360093,
+    17163022,
+    18334897,
+    19834725,
+    32393346,
+    53635805
+  ]
+}
