@@ -1,0 +1,6 @@
+{
+  "erwartung": "2",
+  "begruendung": "Die sichtbare Leistung ist fachlich schlüssig. Aus dem Muster gilt: A→links+mitte, B→mitte+rechts, C→links+rechts. Der Startbefund „Mitte zeigt Signal“ ist mit A oder B vereinbar. Die gewählte Sperre „Fenster mitte schließen“ ist als Prüfhandlung geeignet, weil danach A nur links, B nur rechts und C links+rechts liefern würde. Der anschließend sichtbare Befund „links Signal, mitte gesperrt, rechts kein Signal“ passt damit eindeutig zu A. Die Wahl „Quelle A“ ist daher korrekt. Die gewählte Prüfluke links ist mit dem richtigen Prüfweg vereinbar; ein fachlicher Fehler ist nicht sichtbar.",
+  "fehlannahme": "Keine fachlich relevante Fehlannahme erkennbar.",
+  "punkte": "2"
+}
