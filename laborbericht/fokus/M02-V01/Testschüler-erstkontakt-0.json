@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Start: Mitte zeigt Signal. Nach dem Muster gehört Mitte zu A/B/C jeweils mit weiteren Fenstern, aber direkt sichtbar ist nur die Mitte. Genau ein Fenster soll zuerst geschlossen werden.",
+  "huerde": "Es ist unklar, ob mit der Sperre das mittlere Fenster gemeint ist, weil nur dort das Signal sichtbar ist.",
+  "aktion": 1,
+  "geraten": true
+}
