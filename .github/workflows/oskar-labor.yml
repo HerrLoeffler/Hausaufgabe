@@ -10,10 +10,20 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
-      - name: Zugang vorhanden (kein API-Aufruf)
+      - name: Modellzugriff ohne Inferenz prüfen
         env:
-          LAB: ${{ secrets.OSKAR_OPENAI_API_KEY != '' }}
-          TESTIFY: ${{ secrets.TESTIFY_OPENAI_API_KEY != '' }}
-          WORKER: ${{ secrets.CODEX_WORKER_API_KEY != '' }}
-          OPENAI: ${{ secrets.OPENAI_API_KEY != '' }}
-        run: echo "LAB=$LAB TESTIFY=$TESTIFY WORKER=$WORKER OPENAI=$OPENAI"
+          TOKEN: ${{ secrets.TESTIFY_OPENAI_API_KEY || secrets.OSKAR_OPENAI_API_KEY || secrets.CODEX_WORKER_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import os, urllib.request, urllib.error, json
+          for name,project in [('Testify','proj_31HKapundYZhfvPMPdaVXlWn'),('Worker',None)]:
+              headers={'Authorization':'Bearer '+os.environ['TOKEN']}
+              if project: headers['OpenAI-Project']=project
+              try:
+                  req=urllib.request.Request('https://api.openai.com/v1/models/gpt-5.4-mini-2026-03-17',headers=headers)
+                  with urllib.request.urlopen(req,timeout=15) as result:
+                      print('MODEL',name,result.status,json.load(result).get('id')=='gpt-5.4-mini-2026-03-17')
+                  break
+              except urllib.error.HTTPError as error:
+                  print('MODEL',name,error.code)
+          PY
