@@ -1081,7 +1081,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M01-V03/Wissensmanager.json abgerechnet",
+  "phase": "M01-V03 · Gezielt überarbeiten",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -1226,6 +1226,79 @@
       "basis": "M01-V01",
       "codeHash": "f25bee1117222a2ec46539fc77c725e735579fe9186c198edd8b8b665d89becb",
       "approved": false
+    },
+    {
+      "id": "M01-V03",
+      "title": "Stromkreis prüfen durch gezieltes Trennen",
+      "goal": "Die Lernenden sollen in einem einfachen Stromnetz den störenden Zweig isolieren: erst genau eine Verbindung trennen, dann aus der geänderten Lampenbeobachtung folgern, welcher Teil in Reihe oder parallel wirkte.",
+      "mechanism": "2 Punkte bei korrekter Beobachtung plus passender Deutung; 1 Punkt nur bei korrekter Beobachtung plus vorsichtiger Teildeutung; sonst 0.",
+      "change": "Beobachtung als eigenen Schritt zwischen Trennung und Deutung eingefügt; Vollpunkte nur für stimmige Kette aus Trennstelle, passender Beobachtung und Deutung.",
+      "next": "Baue 2 Punkte nur noch über ein Kontrollpaar: Nach Trennung 1 muss zwingend eine zweite feste Prüfhandlung mit gleicher Schlussdeutung folgen, die je nach Erstbeobachtung verschieden zählt. Die Beobachtung darf nicht im material vorgesagt werden, sondern muss aus dem Zustand gewählt/abgelesen werden. Prüfe erneut: Pflicht: gleicher Seed, zwei verschiedene erste Trennungen, danach gleiche Folgeantwort; einmal 2, einmal 0/1, bei sichtbar verschiedener Erstwirkung. Seed-übergreifend [0,1],[1,1],[2,1] neu prüfen: Volltreffer klar <1/3. Alter Fall 395450 nur behalten, falls echter Nachweis vorliegt. Kontrollfall: Früherer Erfolg, der fachlich bleiben darf: Seed 395450, alter Kontrollweg [0,1] bzw. als Einzelzweig-Fall „parallel/eigener Weg“ ist sachlich richtig. Nach neuer Regel ist genau das offen neu zu prüfen: Er darf nur 2 bleiben, wenn der Nachweis an eigener Beobachtung oder Kontrollpaar hängt, nicht am Wortlaut.",
+      "passed": 22,
+      "total": 22,
+      "ok": true,
+      "defects": [
+        "Kritiker · Kontrollweg bleibt fachlich richtig: Seed 395450, [2,0,1] beschreibt einen Einzelzweig, Beobachtung „Nur gelb ist aus …“, Deutung „eigener Weg“; das ist sachlich korrekt. Der Einwand ist nicht Fachfehler, sondern dass dieselbe Vollwertung ohne echte Trennleistung/Nachweis zustande kommt. Kürzester Widerlegungsfall: seed 395450, Aktionen [2,0,1]. Wenn dieser Weg 2 Punkte gibt, obwohl Beobachtung 2 nur aus dem eingeblendeten Satz kopiert wird, ist der Leistungsnachweis nicht erbracht. Die vorgelegte Änderung löst nur den Altweg [3,0,1]→0, nicht den Lesetrick für branch cuts allgemein.",
+        "Lehrkraft · Kleinstfall seed 395450: [2,1,1] gibt 2 Punkte. Getrennt wird nur der gelb-Zweig; beobachtet „nur gelb aus“; danach „nur eigener Weg abgetrennt“. Das zeigt richtige Einordnung, aber keinen Vergleich gleicher Folgehandlung nach zwei verschiedenen Ersttrennungen. Für 2 Punkte muss nach der ersten Trennung eine zweite, feste Prüfhandlung folgen, die bei zwei verschiedenen Ersttrennungen unterschiedlich ausfällt und gleich weiter beantwortet wird. Sonst nur 1 Punkt. Zusätzlich Rücknahme/Wiederöffnung/Tastatur eigens nachweisen; im Code fehlt das.",
+        "Didaktik · Didaktischer Widerspruch: Schritt 2 prüft keine eigene Beobachtung, weil das Material die Lösung schon nennt („Nach dem Trennen siehst du …“). Damit ist die Interaktion teilweise entfernbar. Zudem sind „vor der Gabelung“ und „nach dem Zusammenführen“ fachlich derselbe Fall, kein echter Randfall. Beobachtung nicht vorsagen, sondern aus zwei sichtbar verschiedenen Trennungen ein echtes Vergleichspaar machen. Volle Punkte nur, wenn dieselbe Deutung bei anderem Ersteingriff anders ausfällt und die Beobachtung aus dem erzeugten Zustand stammt, nicht aus einem eingeblendeten Satz.",
+        "Oskar · Wenn nach Entfernen der Beobachtungsstufe oder des Kontrollpaars derselbe Vollnachweis weiter möglich ist, Änderung zurücknehmen. Ebenfalls zurücknehmen, wenn ein bisher korrekter Parallel- oder Reihenfall ohne fachlichen Grund von 2 auf 1/0 fällt."
+      ],
+      "reviews": {
+        "Forscher": "Die fehlende fachliche Entscheidung ist nicht „Reihe oder parallel?“, sondern: War die zuerst gewählte Trennstelle als Nachweis nötig? Dafür muss dieselbe Zweitwahl nach zwei verschiedenen Ersttrennungen verschieden bewertet werden. In V2 ist das laut Gegenfällen nicht gesichert; [0,1] bleibt Volltreffer.",
+        "Erfinder": "Ich wähle A. Es ändert am wenigsten: freie erste Trennung bleibt, nur zwischen Beobachtung und Deutung wird sauber getrennt. Damit wird der blinde Weg [0,1] gebrochen, ohne den Grundkern umzubauen. B wäre didaktisch stärker, aber schwerer und weiter weg vom bisherigen 2-Schritt-Modell.",
+        "Entwickler": "Beobachtung als eigenen Schritt zwischen Trennung und Deutung eingefügt; Vollpunkte nur für stimmige Kette aus Trennstelle, passender Beobachtung und Deutung.",
+        "Testschüler · erstkontakt": "Weg [1, 2, 0] · Simulierte Wertung 2/2 · Gesucht ist genau eine Trennstelle. Die Formulierung „Trenne zuerst genau eine Verbindung“ spricht am ehesten für den gemeinsamen Weg vor der Gabelung. Nach dem Trennen ist das Licht bei blau, gelb und rot dunkel; das passt nur dazu, dass die Trennung vor der Gabelung liegt. Die genaue Bedeutung der getrennten Stelle bleibt aus dem Bild allein nicht sicher genug erkennbar.",
+        "Testschüler · unsicher": "Weg [1, 2, 0] · Simulierte Wertung 2/2 · Unklar, ob \"genau eine Stelle\" die Stelle vor der Gabelung oder im gemeinsamen Abschnitt meint. Die Formulierung „Nach dem Trennen siehst du: blau, gelb und rot sind dunkel“ ist direkt, aber die Zuordnung zu den Antwortmöglichkeiten war erst kurz zu prüfen. Schwer war für mich, ob die Trennung vor der Gabelung oder im gemeinsamen Weg liegt.",
+        "Testschüler · transfer": "Weg [0, 2, 2] · Simulierte Wertung 1/2 · Die sichtbaren Angaben zeigen mehrere mögliche Stellen, aber nur eine soll zuerst getrennt werden. Ich sehe nur, dass nach dem Trennen alles dunkel ist; die passende Wahl ist daher die mit allen drei aus. Aus dem Lampenbild allein ist noch nicht sicher, ob die getrennte Stelle im gemeinsamen Weg oder nur auf einem eigenen Zweig lag.",
+        "Kritiker": "widerspruch · Vollpunkte bleiben per Lesetrick erreichbar: Bei seed 395450 liefert [2,0,1] 2 Punkte. Schritt 2 ist nur Abschreiben des schon im material stehenden Lampenbilds; Schritt 3 folgt direkt aus der Schnittstellen-Beschriftung „im Weg bei gelb trennen“, nicht aus einem eigenständigen Nachweis. Kontrollweg bleibt fachlich richtig: Seed 395450, [2,0,1] beschreibt einen Einzelzweig, Beobachtung „Nur gelb ist aus …“, Deutung „eigener Weg“; das ist sachlich korrekt. Der Einwand ist nicht Fachfehler, sondern dass dieselbe Vollwertung ohne echte Trennleistung/Nachweis zustande kommt.",
+        "Lehrkraft": "widerspruch · Der neue Nachweis wird nicht erbracht. Volle 2 Punkte sind schon nach einer einzigen Trennung plus passender Deutung erreichbar; dieselbe Folgehandlung wird nicht für zwei erste Eingriffe gegeneinander geprüft. Damit bleibt der behauptete Unterschied zum Standard „Schaltbild lesen/MC“ unbelegt. Kleinstfall seed 395450: [2,1,1] gibt 2 Punkte. Getrennt wird nur der gelb-Zweig; beobachtet „nur gelb aus“; danach „nur eigener Weg abgetrennt“. Das zeigt richtige Einordnung, aber keinen Vergleich gleicher Folgehandlung nach zwei verschiedenen Ersttrennungen.",
+        "Didaktik": "widerspruch · Mein Fachurteil zum gezeigten Weg [1,2,0] stimmt mit der Bewertung 2 überein: Trennung im gemeinsamen Weg, danach alle drei aus, Deutung fachlich passend. Fachlogik des Stromkreises ist hier konsistent. Der Beleg reicht aber nur für diesen Einzelfall. Didaktischer Widerspruch: Schritt 2 prüft keine eigene Beobachtung, weil das Material die Lösung schon nennt („Nach dem Trennen siehst du …“). Damit ist die Interaktion teilweise entfernbar. Zudem sind „vor der Gabelung“ und „nach dem Zusammenführen“ fachlich derselbe Fall, kein echter Randfall.",
+        "Oskar": "Größte belegte Hürde: Die 2-Punkte-Regel misst die Isolierhandlung noch nicht. Volle Punkte bleiben mit einer Trennung plus abgeschriebener Beobachtung erreichbar; dieselbe Schlussdeutung wird nicht gegen zwei verschiedene Ersttrennungen geprüft. Der freie Ersteingriff ist damit didaktisch entfernbar.",
+        "Wissensmanager": "Vollpunkte hingen noch nicht an der nötigen Isolierhandlung. Nach einer Trennung reichte oft das Abschreiben der eingeblendeten Beobachtung plus passende Deutung. So blieb der freie Ersteingriff didaktisch entfernbar; gleiche Schlussdeutung wurde nicht gegen zwei Ersttrennungen geprüft. Noch nicht belegt sind Rücknahme, Wiederöffnung, Tastatur und die geforderte seedgleiche Gegenprobe mit gleicher Folgeantwort und unterschiedlicher Wertung. Auch die Streuung der Startdaten ist offen; ein Beleg meldet wiederholtes Startmaterial. Daher keine neue Fähigkeit gesichert, nur ein klarerer Fehlertyp."
+      },
+      "trace": [
+        {
+          "prompt": "Trenne zuerst genau eine Verbindung.",
+          "material": "Zu Beginn leuchten alle drei Lampen. blau liegt im gemeinsamen Weg. Danach teilen sich zwei Wege mit gelb und rot. Trenne genau eine Stelle und beobachte.",
+          "choices": [
+            "Stelle δ: nach dem Zusammenführen trennen",
+            "Stelle γ: vor der Gabelung trennen",
+            "Stelle α: im Weg bei gelb trennen",
+            "Stelle ε: im Weg bei rot trennen"
+          ],
+          "choice": 1
+        },
+        {
+          "prompt": "Wähle das beobachtete Lampenbild.",
+          "material": "Nach dem Trennen siehst du: blau, gelb und rot sind dunkel.",
+          "choices": [
+            "Nur gelb ist aus. blau und rot leuchten weiter.",
+            "Nur rot ist aus. blau und gelb leuchten weiter.",
+            "Alle drei Lampen sind aus."
+          ],
+          "choice": 2
+        },
+        {
+          "prompt": "Deute jetzt deine Beobachtung.",
+          "material": "Beobachtet wurde: Alle drei Lampen sind aus.",
+          "choices": [
+            "Die getrennte Stelle lag im gemeinsamen Weg aller Lampen.",
+            "Die getrennte Stelle trennte nur einen eigenen Weg ab.",
+            "Ich sehe ein Lampenbild, aber der Nachweis bleibt für mich offen."
+          ],
+          "choice": 0
+        },
+        {
+          "prompt": "Fertig.",
+          "material": "Beobachtet wurde: Alle drei Lampen sind aus.",
+          "choices": []
+        }
+      ],
+      "decision": "Gezielt überarbeiten",
+      "preview": true,
+      "basis": "M01-V01",
+      "codeHash": "00cb47b233eb5529ce1f6729c0f824f09be2bd5c29e414f77eaf0eaddff9e01e",
+      "approved": false
     }
   ],
   "focusCount": 1,
@@ -1244,6 +1317,13 @@
       "gegenfall": "Kleinster Gegenfall: Seed 395450, Aktionen [0,1] => 2. Damit reicht ein festes Klickmuster ohne gesicherten Beobachtungsnachweis. Weiterer Beleg: 3 Trennstellen × 3 Deutungen, davon 3 Volltreffer; Zufall ergab 183/528 volle Treffer.",
       "test": "Nächste prüfbare Änderung: dieselbe Folgeantwort muss bei zwei verschiedenen ersten Trennungen mit sichtbar verschiedener Erstbeobachtung unterschiedlich gewertet werden, oder es braucht eine zusätzliche Vergleichsbeobachtung. Danach Festmuster [0,1],[1,1],[2,1] seed-übergreifend erneut prüfen.",
       "belegt": false
+    },
+    {
+      "id": "M01-V03",
+      "ursache": "Vollpunkte hingen noch nicht an der nötigen Isolierhandlung. Nach einer Trennung reichte oft das Abschreiben der eingeblendeten Beobachtung plus passende Deutung. So blieb der freie Ersteingriff didaktisch entfernbar; gleiche Schlussdeutung wurde nicht gegen zwei Ersttrennungen geprüft.",
+      "gegenfall": "Seed 395450: [2,1,1] gab 2 Punkte für Einzelzweig+„eigener Weg“, ohne Vergleich mit anderer Ersttrennung. Weiterer Kurzfall: [2,0,1] blieb als Lesetrick vollwertig, weil die Beobachtung im Material schon verraten war. Offen: belastbarer Gegenfall mit gleicher Folgeantwort nach zwei Ersttrennungen fehlt noch.",
+      "test": "Nächste prüfbare Änderung: 2 Punkte nur mit Kontrollpaar. Erst Trennung A oder B, dann dieselbe feste Schlussantwort; sie muss bei gleichem Seed einmal 2 und einmal 0/1 ergeben, sichtbar gestützt durch verschiedene Erstbeobachtungen. Danach Festmuster [0,1],[1,1],[2,1] seed-übergreifend erneut messen.",
+      "belegt": false
     }
   ],
   "dismissed": [],
@@ -1260,12 +1340,12 @@
     },
     "turn": 3,
     "best": "M01-V01",
-    "last": "M01-V02",
+    "last": "M01-V03",
     "failed": {
       "technik": 1
     },
     "open": [],
-    "phase": "Baue die 2-Punkte-Regel auf beobachtungsgebundene Unterscheidung um: Nach der Trennung muss eine zweite Auswahl dieselbe Deutung je nach Erstbeobachtung verschieden bewerten oder zusätzlich eine Vergleichsbeobachtung verlangen. Vollpunkt nur, wenn der erste Eingriff fachlich nötig war; bloßes „parallel“ nach Einzelzweig reicht nicht. Prüfe erneut: Pflicht: gleicher seed, zwei verschiedene erste Trennungen, danach gleiche Folgeantwort. Diese Antwort muss einmal 2 und einmal 0/1 geben, aber nur bei sichtbar verschiedener Erstbeobachtung. Zusätzlich seed-übergreifend Festmuster [0,1],[1,1],[2,1] prüfen: Volltreffer deutlich unter 1/3; alter Kontrollweg [0,1] bei seed 395450 darf nur bleiben, wenn er echten Nachweis trägt. Kontrollfall: Früherer Erfolg, der bleiben muss: Nach Trennung eines einzelnen Zweigs führt die Deutung „parallel“ fachlich richtig zu 2, z. B. Seed 395450 mit [0,1]. Nach der Reparatur ist genau dieser Weg noch einmal gegen die neue Regel zu prüfen und darf nur bleiben, wenn er echten Beobachtungsnachweis trägt.",
+    "phase": "Baue 2 Punkte nur noch über ein Kontrollpaar: Nach Trennung 1 muss zwingend eine zweite feste Prüfhandlung mit gleicher Schlussdeutung folgen, die je nach Erstbeobachtung verschieden zählt. Die Beobachtung darf nicht im material vorgesagt werden, sondern muss aus dem Zustand gewählt/abgelesen werden. Prüfe erneut: Pflicht: gleicher Seed, zwei verschiedene erste Trennungen, danach gleiche Folgeantwort; einmal 2, einmal 0/1, bei sichtbar verschiedener Erstwirkung. Seed-übergreifend [0,1],[1,1],[2,1] neu prüfen: Volltreffer klar <1/3. Alter Fall 395450 nur behalten, falls echter Nachweis vorliegt. Kontrollfall: Früherer Erfolg, der fachlich bleiben darf: Seed 395450, alter Kontrollweg [0,1] bzw. als Einzelzweig-Fall „parallel/eigener Weg“ ist sachlich richtig. Nach neuer Regel ist genau das offen neu zu prüfen: Er darf nur 2 bleiben, wenn der Nachweis an eigener Beobachtung oder Kontrollpaar hängt, nicht am Wortlaut.",
     "seeds": [
       395450,
       1010232,
@@ -1288,7 +1368,7 @@
       18282972,
       19607772
     ],
-    "cause": "technik"
+    "cause": "bewertung"
   },
   "focusImage": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }
