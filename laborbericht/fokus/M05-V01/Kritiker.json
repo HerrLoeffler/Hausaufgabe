@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Widerlegung gelungen: Volle Punkte sind per Ratetrick häufig. Es gibt 8 mögliche Zwei-Klick-Wege; genau 2 geben 2 Punkte: [si,0] und [si,2]. Das sind 25%, passend zu 131/528≈24,8%. Zudem verrät die Zahlendarstellung den guten Erstklick: kleineres Glas wählen macht danach immer gleiche ml-Zahlen.",
+  "gegenfall": "Kürzester Gegenfall: seed 374981. [1,0] ergibt 2, [0,0] ergibt 1. Endaussage 0 ist gleich, nur der erste Eingriff unterscheidet. Leak: Start 110/90 ml, Zugabe 20 ml. Wer das kleinere Glas wählt, sieht danach 110/110 ml; das markiert systematisch den Vollpunktweg.",
+  "eingriff": "Vorliegender Einwand ist nicht gelöst. Nötig wäre: d nicht stets = Volumendifferenz; kein sichtbares Gleichziehen als Signal; weniger als 2 von 8 Pfaden mit 2 Punkten; Beobachtung aus Fachregel statt Mustertext ableiten. Sonst bleibt Klickheuristik 'kleineres Glas, dann 0 oder 2'.",
+  "kontrolle": "Prüfe erneut Seeds mit ungleichen Volumina. Zähle alle 8 Pfade: Vollpunkte dürfen nicht bei 25% liegen. Gegenprobe: gleicher Schluss bei zwei Erstklicks muss verschieden bewertet bleiben, aber ohne Zahlentrick erkennbar sein. Speziell testen, ob 'kleineres Glas wählen' seedübergreifend nicht mehr bevorzugt.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
