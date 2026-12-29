@@ -1,0 +1,5 @@
+{
+  "befund": "Der Adapter verletzt den Vertrag im Null-Fall weiter: Bei identischer nichtleerer Revision und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} wird block statt manual geliefert. Fehlende Felder und falsche Zahlen werden korrekt blockiert, aber der explizit manuell zu prüfende Grenzfall ist noch nicht getrennt.",
+  "naechsterTest": "Die Null-Prüfung gezielt umstellen und nur den Gegenfall testen: revision=submitted, alle Pflichtfelder vorhanden, Werte 2,2,1,0,0 und genau ein null in checks.*. Erwartet manual. Danach separat Fall ohne Pflichtfeld und Fall mit falscher Zahl prüfen: beide müssen block bleiben.",
+  "urteil": "reparieren"
+}
