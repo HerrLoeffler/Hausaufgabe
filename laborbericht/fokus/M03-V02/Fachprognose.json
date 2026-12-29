@@ -1,0 +1,6 @@
+{
+  "erwartung": "Fachlich richtig wäre: ein Modul abschalten, dann eine Testzahl wählen, die die sichtbaren Restoperationen unterscheidet. Bei „erstes Modul aus“ bleibt bei A nur „·5“ und bei B nur „+4“. Mit der Testzahl 0 ergäbe sich bei A: 0·5=0, bei B: 0+4=4. Zum Befund „ergibt 0“ passt daher A: „+4 dann ·5“.",
+  "begruendung": "Die sichtbare Leistung zeigt einen grundsätzlich passenden Ansatz: Es wurde genau ein Modul abgeschaltet und mit 0 eine passende Testzahl gewählt, die die beiden verbleibenden Operationen klar unterscheidet. Der entscheidende Auswertungsschritt ist jedoch falsch, denn aus dem Ergebnis 0 hätte A statt B gefolgert werden müssen. Damit ist die Strategie teilweise korrekt, die Entscheidung aber fachlich falsch.",
+  "fehlannahme": "Wahrscheinlich wurde der Befund 0 dem falschen verbleibenden Modul zugeordnet; die Zuordnung „0 entsteht bei +4“ ist fachlich falsch, denn bei ausgeschaltetem ersten Modul liefert nur „·5“ aus 0 wieder 0.",
+  "punkte": "1"
+}
