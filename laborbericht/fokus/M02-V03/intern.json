@@ -1,0 +1,68 @@
+{
+  "code": "export function run(x){\n  function end0(t){return {prompt:'Auftrag beendet.',material:t,choices:[],score:0};}\n  function bad(){return end0('Ungültige Folge.');}\n  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}\n  function src(i){return 'Quelle '+String.fromCharCode(65+i);}\n  function data(seed){\n    var w=['links','mitte','rechts'];\n    var p=[[1,1,0],[0,1,1],[1,0,1]];\n    var g=seed%3,i,c=[];\n    for(i=0;i<3;i++) if(p[i][g]) c.push(i);\n    var a=c[Math.floor(seed/3)%2];\n    var other=[]; for(i=0;i<3;i++) if(i!==g) other.push(i);\n    var t1=other[Math.floor(seed/6)%2];\n    var alt=(g+2)%3, t2=g;\n    return {w:w,p:p,g:g,a:a,c:c,t1:t1,alt:alt,t2:t2};\n  }\n  function start(d){\n    var m='Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: '+cap(d.w[d.g])+' zeigt Signal. Schließe erst genau ein Fenster.';\n    return {prompt:'Prüfe die Behauptung mit einer Sperre.',material:m,choices:['Fenster links schließen','Fenster mitte schließen','Fenster rechts schließen'],score:0};\n  }\n  function infoClose(d,cl){\n    var open=[],i; for(i=0;i<3;i++) if(i!==cl) open.push(i);\n    var fresh=(cl===d.g?d.t1:(cl===d.alt?d.t2:open[0]===d.g?open[1]:open[0]));\n    var weak=open[0]===fresh?open[1]:open[0];\n    var m='Geschlossen: '+d.w[cl]+'. Jetzt siehst du nur Teilbefund: '+d.w[weak]+' zeigt eine schwache Spur, '+d.w[fresh]+' ist noch ungeprüft.';\n    return {prompt:'Wähle eine Prüfluke.',material:m,choices:['Prüfluke '+d.w[open[0]]+' öffnen','Prüfluke '+d.w[open[1]]+' öffnen'],score:0,open:open,fresh:fresh};\n  }\n  function infoInspect(d,cl,op,fresh){\n    var val=d.p[d.a][op]?'Signal':'kein Signal';\n    var m='Geschlossen: '+d.w[cl]+'. Neue Beobachtung an '+d.w[op]+': '+val+'. Die andere offene Luke bleibt '+(fresh===op?'schwach sichtbar':'ungeprüft')+'. Welche Quelle erklärt den Start-Hinweis?';\n    return {prompt:'Wähle die Quelle.',material:m,choices:[src(0),src(1),src(2)],score:0};\n  }\n  function score(d,cl,op,ch){\n    if(ch!==d.a) return 0;\n    if((cl===d.g&&op===d.t1)||(cl===d.alt&&op===d.t2)) return 2;\n    return 1;\n  }\n  function cases(seed){\n    var d=data(seed),i,o1=[],o2=[],badc=(d.g+1)%3;\n    for(i=0;i<3;i++){if(i!==d.g)o1.push(i); if(i!==d.alt)o2.push(i);}\n    var s=[d.g,o1[0]===d.t1?0:1,d.a];\n    var a=[d.alt,o2[0]===d.t2?0:1,d.a];\n    var ob=[]; for(i=0;i<3;i++) if(i!==badc) ob.push(i);\n    var po=ob[0]===d.g?0:1;\n    var w=(d.a+1)%3;\n    return {solution:s,alternative:a,partial:[badc,po,d.a],wrong:[badc,po,w]};\n  }\n  if(!x||typeof x!=='object'||typeof x.seed!=='number'||x.seed<0||x.seed%1||!Array.isArray(x.actions)) return bad();\n  if(x.op==='cases') return cases(x.seed);\n  if(x.op!=='play') return bad();\n  var d=data(x.seed),a=x.actions,s0=start(d),c1,s1,op,s2;\n  if(a.length===0) return s0;\n  if(typeof a[0]!=='number'||a[0]%1||a[0]<0||a[0]>=3) return bad();\n  c1=a[0]; s1=infoClose(d,c1);\n  if(a.length===1) return {prompt:s1.prompt,material:s1.material,choices:s1.choices,score:0};\n  if(typeof a[1]!=='number'||a[1]%1||a[1]<0||a[1]>=s1.choices.length) return bad();\n  op=s1.open[a[1]]; s2=infoInspect(d,c1,op,s1.fresh);\n  if(a.length===2) return {prompt:s2.prompt,material:s2.material,choices:s2.choices,score:0};\n  if(typeof a[2]!=='number'||a[2]%1||a[2]<0||a[2]>=3) return bad();\n  if(a.length>3) return bad();\n  return {prompt:'Auftrag beendet.',material:'Deine Entscheidung wurde geprüft.',choices:[],score:score(d,c1,op,a[2])};\n}",
+  "rule": "2 Punkte nur bei richtiger Quelle und trennender Prüfroute. 1 Punkt bei richtiger Quelle ohne trennenden Nachweis. 0 sonst. Verschiedene erste Sperren erzeugen sofort verschiedenes Material; nach guter Sperre bleibt die Quelle vor der Prüfluke noch offen.",
+  "rank": [
+    0,
+    0,
+    3,
+    -3,
+    -7
+  ],
+  "failed": [
+    1669048,
+    2048314,
+    4882030,
+    6564053,
+    7652739,
+    8552034,
+    9184558,
+    10439983,
+    11590296,
+    12352043,
+    13893530,
+    14714481,
+    15322839,
+    16662888,
+    17060281,
+    18582407,
+    19587853,
+    30580378,
+    53938816
+  ],
+  "examples": [
+    {
+      "seed": 1669048,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich"
+    },
+    {
+      "seed": 322579,
+      "actions": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Alter blinder Weg"
+    },
+    {
+      "seed": 322579,
+      "actions": [
+        2,
+        1,
+        0
+      ],
+      "reason": "Anderer erster Eingriff"
+    }
+  ],
+  "issues": [
+    "Startmaterial wiederholt sich",
+    "Unabhängige Erwartung 1 gegenüber 0/2. Aus dem Startbefund „Mitte zeigt Signal“ kommen nur A (links+mitte) oder B (mitte+rechts) in Frage; C passt dazu nicht. Das Schließen der Mitte ist daher die passende Sperre, weil A und B dann unterscheidbar werden. Die Wahl der rechten Prüfluke ist ebenfalls brauchbar: Wäre B richtig, müsste rechts ein Signal erscheinen; beobachtet wird aber „kein Signal“. Damit bleibt A. Die sichtbaren Handlungen zeigen also einen fachlich sinnvollen Prüfweg, aber die Schlussentscheidung zur Quelle ist falsch.",
+    "Keine blinde Probe erreichte eine vollständige Lösung.",
+    "Kritiker · Zum selben Seed ist [1,0,0] nur 1 Punkt. Dort wird nach Sperre mitte links geprüft; diese Beobachtung trennt A/B sehr wohl. Die Bewertung kehrt also fachlich sinnvolle und unsinnige Prüfschritte teils um. Vollpunkte aus der Fachregel ableiten: Nach Start sind genau zwei Quellen Kandidaten. 2 Punkte nur, wenn die gewählte Sperre+Prüfluke bei diesen zwei Kandidaten verschiedene Vorhersagen erzeugt und die Quellenwahl dazu passt. Fälle wie [0,0,0] müssen auf 1 fallen.",
+    "Lehrkraft · Kleinstfall seed 322579. Start Mitte. Folge [1,0,0] gibt 1 Punkt, [2,0,0] ebenfalls 1 oder 0 je Quelle; die sichtbaren Texte begründen den Unterschied zur Standard-Auswahl kaum fachlich. Nimmt man Bild/Material weg und fragt nur Quelle nach einer Sperre, bleibt fast dieselbe Kompetenzbehauptung: richtige Quelle raten/ablesen. Vergleiche mit dem besten Vorläufer „Kontrollpaar wählen“. Dort ist die Leistung schon sichtbar, wenn zwei Eingriffe dieselbe Endquelle, aber verschieden trennende Belege liefern. Hier sollte jede Anzeige strikt aus p[d.a][…] und offener/gesperrter Sicht berechnet werden; keine frei gesetzte „schwache Spur“. Dann erst ist die Sperre fachlich nötig.",
+    "Didaktik · Referenz „alternative“ bei Seed 322579: [0,0,0] erhält 2. Fachlich trennt das nicht: Start „Mitte Signal“ lässt A/B offen; nach Sperre links und Prüfung Mitte hätten A und B beide weiter Signal. Die Bedingung ändert sich also nicht fachlich trennend. Gleiches Problem bei analogen Referenzen anderer Seeds. Volle Punkte nur für Wege, deren neue Beobachtung die verbliebenen Quellen tatsächlich unterscheidet. Teilpunkte für korrekte Sperre oder sinnvolle, aber falsch ausgewertete Beobachtung getrennt vergeben. Die Beobachtung nach Schritt 1/2 aus derselben Fachregel ableiten; „schwache Spur“ darf kein bloßes Drehbuchsignal sein.",
+    "Oskar · Zurücknehmen, wenn irgendein Weg weiter 2 Punkte erhält, obwohl die Prüfluke die nach Start+Sperre offenen Kandidaten nicht trennt, oder wenn Teilbefunde wie „schwache Spur“ nicht eindeutig aus derselben Quellenlogik berechnet sind. Startmaterial-Varianz erst nach dieser Reparatur weiterverfolgen.",
+    "Rückschritt gegenüber der gesicherten Bezugsfassung."
+  ],
+  "technical": false
+}
