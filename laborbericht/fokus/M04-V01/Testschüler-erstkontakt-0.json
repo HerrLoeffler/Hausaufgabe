@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Links ist Ankündigung B an der Halle, rechts Ankündigung A am Markt. Die Kette geht vom Büro zum Zettel und von dort zu beiden Meldungen; zusätzlich führt Kiosk nur nach links und die Sporthalle nur nach rechts.",
+  "huerde": "Es soll genau ein Weitergabeschritt widerrufen werden. Am ehesten betrifft das den Schritt vom Zettel zu Ankündigung B, weil dadurch die linke Meldung nicht mehr über den Zettel abgesichert wäre.",
+  "aktion": 4,
+  "geraten": true
+}
