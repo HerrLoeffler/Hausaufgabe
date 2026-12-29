@@ -1,6 +1,6 @@
 # GradeCrew – gemeinsame To-do-Liste
 
-- [ ] **GC-BILLING-PLAN-01** · [Stripe-Prüfung und Live-Branding](workstreams/stripe-20261229.md) geprüft, SEPA und Überweisung nur in der Sandbox aktiviert. Offen bleibt die getrennte Testzustellung vor dem ersten neuen Testkauf. Kein Verkaufsstart.
+- [ ] **GC-BILLING-PLAN-01** · [Stripe und Hetzner](workstreams/stripe-20261229.md) · Ein 9,99-€-Monatsabo wurde in der Sandbox per Testkarte bezahlt. Pro, Wiederholschutz und geschützter PDF-Download geprüft. Offen sind die automatische Zustellung an genau einen Dienst und der reguläre Anmeldeweg. Kein Verkaufsstart.
 
 - [x] **GC-PEDAGOGY-KB-01 · Automatische Wilma-Vorschläge Live und angenommen:** Quelle694/Hosting69a993a0, beide Origins215/215 Hashes,213 Dateien/Config und Tutorial ec7 erhalten; exakte CI40959952965 grün. Martin bestätigt Vorschläge ohne KI-Start; C1/2 per KI und D2/2 ohne API sind bestätigt gespeichert. Nur A/C haben Providerbelege: insgesamt2, konservativ2178MikroEUR, Reserve0. Neue Freitexte bleiben lehrerpflichtig. Weiterführende Qualitätstests und physische Geräteabnahme sind separat offen. [Beleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md).
 
