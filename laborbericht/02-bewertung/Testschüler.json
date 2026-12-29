@@ -1,0 +1,5 @@
+{
+  "befund": "Erster Schritt: 7 − 13 = -6. Dann die zweite Änderung: -6 + 3 = -3. Mögliche Verwechslung: Die Reihenfolge kann auch andersherum gerechnet werden, das Endergebnis bleibt trotzdem -3.",
+  "naechsterTest": "Zuerst -13, dann +3; Zwischentemperatur -6, Endtemperatur -3.",
+  "urteil": "ok"
+}
