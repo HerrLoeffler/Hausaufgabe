@@ -1,0 +1,6 @@
+{
+  "erwartung": "Fachlich richtig ist: Zuerst muss das mittlere Fenster geschlossen werden, weil das Startsignal in der Mitte nur von A oder B stammen kann und die Sperre diese beiden Fälle unterscheiden soll. Danach ist eine der beiden Prüfluken ausreichend. Bei geschlossener Mitte gilt: Zeigt die linke Prüfluke ein Signal, ist nur A möglich; zeigt die rechte Prüfluke ein Signal, ist nur B möglich. C scheidet bereits wegen des Startsignals in der Mitte aus.",
+  "begruendung": "Die sichtbaren Handlungen sind konsistent und korrekt. Schritt 1: „Fenster mitte schließen“ ist die richtige Sperre, denn nur so werden die beiden noch möglichen Quellen A und B unterscheidbar. Schritt 2: „Prüfluke links öffnen“ ist ein zulässiger Prüfschritt. Schritt 3: Beobachtung „links: Signal“ führt bei geschlossener Mitte eindeutig zu A, denn A sendet nach links+mitte, B nach mitte+rechts. Mit gesperrter Mitte bleibt bei A links sichtbar, bei B nicht. Die Wahl „Quelle A“ ist daher richtig.",
+  "fehlannahme": "Keine fachliche Fehlannahme erkennbar. Aus dem sichtbaren Weg fehlt kein notwendiger Schritt.",
+  "punkte": "2"
+}
