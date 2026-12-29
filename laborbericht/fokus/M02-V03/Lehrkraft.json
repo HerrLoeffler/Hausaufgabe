@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Der neue Nachweis ist nur teilweise neu. Gegenüber bloßer Auswahl erzwingt die Fassung zwar Sperre→Prüfluke→Quellenwahl. Aber die Fachregel nutzt teils künstliche Zustände: infoClose/infoInspect zeigen nicht durchgängig aus derselben Quellenlogik abgeleitete Beobachtungen, sondern Hilfsbefunde wie „schwache Spur/ungeprüft“.",
+  "gegenfall": "Kleinstfall seed 322579. Start Mitte. Folge [1,0,0] gibt 1 Punkt, [2,0,0] ebenfalls 1 oder 0 je Quelle; die sichtbaren Texte begründen den Unterschied zur Standard-Auswahl kaum fachlich. Nimmt man Bild/Material weg und fragt nur Quelle nach einer Sperre, bleibt fast dieselbe Kompetenzbehauptung: richtige Quelle raten/ablesen.",
+  "eingriff": "Vergleiche mit dem besten Vorläufer „Kontrollpaar wählen“. Dort ist die Leistung schon sichtbar, wenn zwei Eingriffe dieselbe Endquelle, aber verschieden trennende Belege liefern. Hier sollte jede Anzeige strikt aus p[d.a][…] und offener/gesperrter Sicht berechnet werden; keine frei gesetzte „schwache Spur“. Dann erst ist die Sperre fachlich nötig.",
+  "kontrolle": "Gedankliche Änderung: andere Zahlen/Klasse/Text/Bild weg darf den Bewertungsweg nicht ändern. Prüffall: seed 322579 und 11590296, gleiche Aktionsform, aber alle angezeigten Befunde müssen aus derselben Quellenmatrix neu berechnet sein. Derzeit variieren Seeds inhaltlich nur in 3 Startlagen/2 Quellen; Startmaterial wiederholt sich stark.",
+  "ursache": "fachlogik",
+  "urteil": "offen"
+}
