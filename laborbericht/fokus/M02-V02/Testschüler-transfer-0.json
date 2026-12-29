@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Start: Ost zeigt Signal. Muster nennt für A nord+ost, für B ost+sued, für C nord+sued. Es soll erst genau ein Fenster geschlossen werden.",
+  "huerde": "Es ist unklar, welches Fenster die Sperre sinnvoll erfüllt; ich muss aus den sichtbaren Richtungen das passende einzelne Fenster wählen.",
+  "aktion": 2,
+  "geraten": true
+}
