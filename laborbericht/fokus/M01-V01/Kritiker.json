@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Volle Punkte sind ohne Beobachtungsnutzung erreichbar: Schon Starttext und Trennoption verraten „Hauptweg/Zweig“. Bei Seed 395450 liefert [0,1] 2 Punkte; dafür reicht „oberen Zweig ... trennen“ + „parallel“. Die Zwischenbeobachtung muss nicht ausgewertet werden.",
+  "gegenfall": "Kürzester Gegenfall: Seed 395450, Aktionen [0,1] => 2. Gleiches Muster bei jedem Seed mit einer Option „... Zweig ... trennen“. Damit ist der Leistungsnachweis nicht an die geänderte Lampenbeobachtung gebunden, sondern an Wortlaut der Optionen.",
+  "eingriff": "Blindprobe verlangen: Startmaterial ohne Reihen/Parallel-Wörter und Trennlabels ohne „Zweig/Hauptweg“. Erst die Beobachtung soll die Deutung tragen. Danach Gegenprobe: gleicher zweiter Klick, aber voller Punkt nur, wenn die erste Trennung die Beobachtung fachlich trennend macht.",
+  "kontrolle": "Prüfen, ob derselbe Volltreffer [P?,1] nach Entfernen der verräterischen Wörter noch gelingt. Zusätzlich Ratecheck: derzeit 2 von 12 Endpfaden geben 2 Punkte (=16,7%); das ist als Ratetrick zu hoch. Nach Reparatur alter Alternativweg P1/P2 + passende Deutung weiter gültig halten.",
+  "ursache": "bewertung",
+  "urteil": "widerspruch"
+}
