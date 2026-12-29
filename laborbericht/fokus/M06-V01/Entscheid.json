@@ -1,0 +1,8 @@
+{
+  "befund": "Größter belegter Mangel: cases und play widersprechen sich. Seed 759226: alternative=[1,0] wird als 2-Punkte-Weg behauptet, derselbe Weg endet in play mit 0. Damit ist der zweite volle Nachweis nicht ausführbar; die Aufgabe prüft den Ausschlussweg nur scheinbar.",
+  "auftrag": "Baue Referenzwege und score aus EINER Fachregel: aus seed -> Trägerfarbe, aus erstem Filter -> beobachtbarer Rest, daraus zulässige Folgerungen. cases darf nur Wege ausgeben, die play identisch vollzieht. Wenn [1,0] fachlich voll gilt, score=2; sonst alternative neu berechnen.",
+  "gegenprobe": "Pflichtfälle: seed 759226 solution, alternative, partial, wrong erst aus cases lesen, dann jeden Weg in play nachspielen; Punkte müssen exakt übereinstimmen. Zusätzlich gleiche Endwahl nach anderem Erstfilter prüfen: ein trennender Weg 2, nicht trennender <2.",
+  "ruecknahme": "Zurücknehmen, wenn die Reparatur den bisherigen Kontrollfall seed 759226 [0,0]=2 entwertet, Vollpunkte weiter per festem Muster erreichbar bleiben oder der Starttext die Trägerfarbe schon ohne Filter entscheidet.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
