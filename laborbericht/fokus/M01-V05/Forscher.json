@@ -1,0 +1,6 @@
+{
+  "vorlaeufer": "Stärkster Vorläufer ist das bekannte Kontrollpaar/gezielte Sperren: erst Eingriff, dann zweite Beobachtung, gleiche Folgeantwort wird je nach Erstzustand anders bewertet. Gegenüber bloßem MC/Schaltbildlesen wäre das nur neu, wenn Schritt 2 exklusiv neuen Befund erzeugt und nicht schon Schritt 1 alles verrät.",
+  "luecke": "Es fehlt die fachliche Entscheidung, welche Beobachtung den gemeinsamen Weg belegt: Reicht irgendeine weiter leuchtende Lampe, oder muss genau die gewählte Prüflampe neue Information liefern? Solange der Vollzustand nach Schritt 1 lesbar ist, entscheidet nicht die Prüfhandlung, sondern nur das Ablesen des Endbilds.",
+  "widerlegung": "Widerlegungsversuch gegen die Neuheit: Bei seed 395450 war [0,2,1] schon voll lösbar, weil Schritt 1 den Lampenzustand ausschreibt; Schritt 2 bestätigt nur. Dann ist das Werkzeug entfernbar und kein neuer Leistungsnachweis. Neuheit wäre erst belegt, wenn dieselbe Deutung ohne exklusive Prüfung nicht sicher erreichbar ist.",
+  "messung": "Änderung ggü. V04 ist nur dann wirksam, wenn nach Schritt 1 bloß Teilzustand/Prüfangebot sichtbar bleibt. Pflichtprobe: seed 395450, zwei verschiedene Ersttrennungen, gleiche Prüfwahl + gleiche Deutung, einmal 2 und einmal 0/1. Zusätzlich Parallelfall: beide gleichwertigen Beleglampen müssen gleich punkten."
+}
