@@ -1,0 +1,8 @@
+{
+  "befund": "Größte belegte Hürde: Die Ausgangslage verrät die Lösung. „Beide wirken anfangs gleich salzig“ bedeutet gleiche Konzentration; damit ist „nur gleich viel Salz“ bei verschiedenen Volumina schon vor dem Erstklick ausgeschlossen. Die Gegenprobe prüft daher nicht erst die trennende Verdünnung.",
+  "auftrag": "Baue die Aufgabe fachlich neu auf: Anfangsbeobachtung darf beide Deutungen offenlassen. Zeige vor Schritt 1 keinen Befund, der gleiche Konzentration festlegt. Berechne für beide Hypothesen die Nachbeobachtung nach jeder Verdünnung aus derselben Regel; 2 Punkte nur bei trennender Probe + passender Folgerung.",
+  "gegenprobe": "Pflicht: Für seed 374981 muss ohne Erstklick keine Deutung eindeutig sein. Nach beiden möglichen Verdünnungen die Vorhersagen unter Hypothese I/II getrennt ableiten. Nur wenn die gewählte Verdünnung verschiedene Vorhersagen erzeugt, darf eine Schlussoption 2 geben; ungeeignete Probe höchstens 1.",
+  "ruecknahme": "Zurücknehmen, wenn weiter Formulierungen wie „anfangs gleich salzig“ oder äquivalente Sichtlecks vorkommen, oder wenn dieselbe volle Folgerung schon aus dem Startmaterial bzw. nach ungeeigneter Verdünnung möglich bleibt. Dann alte Fassung verwerfen, auch falls Einzelfälle grün sind.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
