@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Fester 2-Klick-Weg bleibt stark: dieselbe Folge [0,0] erzielt bei 4/12 Wegen und bei 2 von 6 Moden volle 2 Punkte, also auf rund 33% aller Seeds. Ebenso [1,1] und [2,1]. Das widerlegt „kein festes Klickmuster/selten volle Punkte“. Kürzester Beleg: seed 0, actions [0,0] => 2; seed 2, actions [0,0] => 2.",
+  "gegenfall": "Der alte Einwand „gleicher Claim nach zwei Ersteingriffen gleich gut“ ist teils gelöst: seed 1161638 hat right=0, [0,0] gibt 2, aber [1,0] nur 1. Auch cases/play wirken dort konsistent. Der neue Gegenfall betrifft nicht diese Reparatur, sondern die weiterhin hohe Trefferquote starrer Muster über viele Seeds.",
+  "eingriff": "Nicht nur 2 informative Erstentfernungen pro Seed erzeugen. Ergänze Fälle, in denen derselbe Claim nach jedem festen Ersteingriff teils 0/1/2 wird, und variiere die richtige Schlusswahl stärker. Ziel: Ein starres Paar wie [0,0] darf seedübergreifend nur selten 2 geben; grob deutlich unter 1/4.",
+  "kontrolle": "Pflichttest über alle 6 Moden bzw. viele Seeds: Häufigkeit voller Punkte für feste Muster [0,0],[0,1],[1,0],[1,1],[2,0],[2,1] messen. Rücknahme, wenn ein Muster noch in >=25% der Seeds 2 erreicht. Beibehalten: seed 1161638 muss [0,0]=2 und [1,0]<2 bleiben; seed 339909 [1,1]=2.",
+  "ursache": "bewertung",
+  "urteil": "widerspruch"
+}
