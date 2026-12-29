@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Bluff bleibt möglich: Mit festem Muster [0,1] gibt es je Seed oft 2 Punkte ohne Beobachtung zu nutzen. Grund: Jede erste Wahl trifft mit 2/3 Wahrscheinlichkeit einen Teilweg; danach liefert „paralleler Teilweg“ volle Punktzahl. Eure Messung 183/528≈34,7% zeigt zudem, dass Zufall weiter oft voll trifft.",
+  "gegenfall": "Kürzester Gegenfall: seed 395450, actions [0,1] => 2 Punkte. Dasselbe Klickmuster ohne Deutung der Beobachtung ist also erfolgreich. Zweiter Kurztest: beliebiger Seed, actions [1,2] => immer 1 Punkt; Teilwissen ist nicht von bloßem Ausweichen getrennt.",
+  "eingriff": "Widerlegung der Reparatur: Der frühere Einwand „Raten/Festmuster“ ist nicht gelöst. Prüft feste Muster seed-übergreifend, besonders [0,1], [1,1], [2,1]. Voll darf nicht mit 2/3-Wahrscheinlichkeit an einer beliebigen ersten Trennung hängen. Nötig wäre eine echte Begründungsauswahl, die die konkrete Beobachtung nutzt.",
+  "kontrolle": "Gelöster Teil: Reihen-Fall wird nun korrekt gewertet, z.B. bei seed 395450 ist [2,0] = 2 und [0,0] = 0. Der Kontrollweg „Zweig trennen, dann parallel“ bleibt 2. Aber der alte Hauptmangel Volltreffer durch Raten bleibt bestehen; daher keine tragfähige Freigabe.",
+  "ursache": "bewertung",
+  "urteil": "widerspruch"
+}
