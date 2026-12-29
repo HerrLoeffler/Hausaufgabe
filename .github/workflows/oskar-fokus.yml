@@ -13,6 +13,8 @@ jobs:
     if: github.repository == 'HerrLoeffler/Hausaufgabe' && github.ref == 'refs/heads/feature/oskar-actions-0b9f576c'
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      start: ${{ steps.guard.outputs.start }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
@@ -22,3 +24,18 @@ jobs:
         env:
           LAB_KEY: ${{ secrets.TESTIFY_OPENAI_API_KEY || secrets.OSKAR_OPENAI_API_KEY || secrets.CODEX_WORKER_API_KEY }}
         run: python3 -B tools/oskar-fokus/zugang.py
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 7aa9065662a4d3cc8906adc0a8d2d91f68a00e87
+          path: baseline
+          persist-credentials: false
+      - run: python3 -B tools/oskar-fokus/test_probe.py -v
+      - name: Gezielte Fortsetzung erkennen
+        id: guard
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -eu
+          if [[ "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD^)" == "$BEFORE" && "$(git diff --name-status HEAD^ HEAD)" == $'A\ttools/oskar-fokus/fortsetzung.json' ]]; then
+            echo "start=yes" >> "$GITHUB_OUTPUT"
+          fi
