@@ -4383,7 +4383,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M06-V01/Wissensmanager.json abgerechnet",
+  "phase": "M06-V01 · Gezielt überarbeiten",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -5598,6 +5598,72 @@
       "basis": "M05-V01",
       "codeHash": "07dd7853a12282d4f8e528915fabc9adcf013ab3bcd62b4821fd68774f68da05",
       "approved": false
+    },
+    {
+      "id": "M06-V01",
+      "title": "Mikroskopbild durch Filtertest prüfen",
+      "goal": "SuS sollen einen Bildhinweis durch eigenen Filtertest absichern: erst genau einen Farbfilter auf ein Mischbild legen, dann dieselbe Struktur erneut prüfen und folgern, welche Markierung den Fleck wirklich trägt. Beobachtbarer Erfolg: einen Störeinfluss gezielt ausblenden und die Deutung mit der veränderten Sicht begründen.",
+      "mechanism": "2 Punkte nur bei trennendem Filterbefund plus passender Folgerung; 1 Punkt für vorsichtiges 'nicht entscheidbar'; 0 sonst. Sicht und Score stammen aus derselben Beobachtungskategorie.",
+      "change": "Erstaufbau M06 als 2-Schritt-Filtertest mit gemeinsamer Fachregel für Startbild, Filterrest und Bewertung.",
+      "next": "Baue Referenzwege und score aus EINER Fachregel: aus seed -> Trägerfarbe, aus erstem Filter -> beobachtbarer Rest, daraus zulässige Folgerungen. cases darf nur Wege ausgeben, die play identisch vollzieht. Wenn [1,0] fachlich voll gilt, score=2; sonst alternative neu berechnen. Prüfe erneut: Pflichtfälle: seed 759226 solution, alternative, partial, wrong erst aus cases lesen, dann jeden Weg in play nachspielen; Punkte müssen exakt übereinstimmen. Zusätzlich gleiche Endwahl nach anderem Erstfilter prüfen: ein trennender Weg 2, nicht trennender <2. Kontrollfall: Früher Erfolg, erneut zu prüfen: seed 759226 [0,0] endet mit vollem Nachweis und score 2. Dieser trennende Kontrollfall darf durch die Reparatur nicht verloren gehen. Sichtbar verschiedenes Material nach erstem Klick ist bereits belegt und soll erhalten bleiben.",
+      "passed": 0,
+      "total": 22,
+      "ok": false,
+      "defects": [
+        "Startmaterial wiederholt sich",
+        "Referenzweg falsch gewertet oder nicht abgeschlossen",
+        "Immer erste oder letzte Wahl erzielt zu oft volle Punkte",
+        "Volle Punktzahl trotz vollständig geratenem Weg.",
+        "Kritiker · Kontrollweg bleibt: seed 759226, [0,0] endet mit „Mit Rotfilter ... störende Schicht fällt weg“ und score 2. Der Unterschied zeigt sich schon nach dem ersten Klick: [0] und [1] erzeugen verschiedenes Material, aber nur einer davon trägt die volle Wertung. Kürzester Widerlegungsfall: seed 759226 zuerst op='cases' lesen: alternative=[1,0]. Danach op='play' mit actions [1,0] ausführen. Beobachtung: Abschluss score 0 statt 2. Reparaturbedarf: alternative aus derselben score-Regel ableiten wie solution, nicht hart gegensinnig eintragen.",
+        "Lehrkraft · Kleinstfall: Seed 759226. Weg A [0,0] gibt 2. Weg B [1,0] soll laut cases ein fachlich begründeter zweiter Volltreffer sein, gibt aber 0. Unterrichtlich: Wer erst Grün zum Ausschluss nutzt und dann korrekt „Rot trägt“ folgert, scheitert trotz passender Deutung. Vorläufer prüfen: Das beste Standardformat „Welche Markierung trägt?“ kann dieselbe Endwahl schon erheben. Neu wäre nur, wenn auch ein Ausschlussweg voll zählt. Dafür muss die Bewertung aus beiden Filterbeobachtungen ableitbar sein: direkter Nachweis und Widerlegung der Konkurrenz als getrennt gültige Begründungen.",
+        "Didaktik · Seed 759226: Start [1] zeigt anderes Material als [0]; die Interaktion erzeugt also eine prüfbare Beobachtung. Aber [1,0] muss nach Referenz 2 geben und gibt 0. Kontrollfall [0,0] gibt 2. Damit sind gleiche Schlusswahlen je nach Filter unterscheidbar, aber inkonsistent dokumentiert. Bewertungsregel und Referenzfälle auf dieselbe Fachregel bringen: Entweder alternative-Fall streichen/ändern oder score so anpassen, dass die begründete Gegendeutung aus dem trennenden Filter konsistent 2 Punkte erhält. Danach alte Kontrollfälle und [1,2] erneut prüfen.",
+        "Oskar · Zurücknehmen, wenn die Reparatur den bisherigen Kontrollfall seed 759226 [0,0]=2 entwertet, Vollpunkte weiter per festem Muster erreichbar bleiben oder der Starttext die Trägerfarbe schon ohne Filter entscheidet."
+      ],
+      "reviews": {
+        "Forscher": "Die fachliche Entscheidung ist noch unbestimmt: Welcher Filter blendet die konkurrierende Zweitfärbung so aus, dass die gleiche Struktur danach nur noch mit genau einer Markierung vereinbar ist? Dafür braucht es zwei plausible Deutungen des Startbilds und je Filter einen berechneten Restbefund; das liegt noch nicht vor.",
+        "Erfinder": "Ich wähle A. Prüfbare Differenz: Zwei erste Filter führen bei gleicher Schlusswahl zu verschiedenem score, weil nur einer einen eindeutigen Restbefund erzeugt. Das stützt direkt das Ziel „Störeinfluss ausblenden und Deutung mit veränderter Sicht begründen“; B belegt die Filterlogik schwächer.",
+        "Entwickler": "Erstaufbau M06 als 2-Schritt-Filtertest mit gemeinsamer Fachregel für Startbild, Filterrest und Bewertung.",
+        "Testschüler · erstkontakt": "Weg [1, 2] · Simulierte Wertung 1/2 · Es ist nur ein Mischbild sichtbar, daher bleibt unklar, ob der Grünanteil oder eine Überlagerung den Fleck wirklich trägt. Die Sicht sagt nicht eindeutig, ob Rot oder Grün den Fleck trägt, weil nur die Überlagerung hervorgehoben wird.",
+        "Testschüler · unsicher": "Weg [1, 1] · Simulierte Wertung 2/2 · Schwer verständlich ist, welcher Anteil wirklich gemeint ist und ob der Filter die Störung ausblenden soll. Unklar ist, ob der Fleck dadurch wirklich auf Grün liegt oder nur verdeckt wird.",
+        "Testschüler · transfer": "Weg [1, 1] · Simulierte Wertung 2/2 · Die sichtbare Schwierigkeit ist, dass nur das Mischbild zu sehen ist und unklar bleibt, welcher Filter den oberen Schleier am besten trennt. Es ist nur ein Filter genannt; daraus folgt noch nicht sicher, welche Markierung den Fleck trägt.",
+        "Kritiker": "widerspruch · Widerspruch im eigenen Nachweis: Für seed 759226 liefert op='cases' alternative [1,0] als 2-Punkte-Weg. Derselbe Weg ergibt in op='play' nach Grünfilter den Text „überlagernde Schicht“ und am Ende score 0. Damit ist die behauptete zweite richtige Lösung nicht ausführbar. Kontrollweg bleibt: seed 759226, [0,0] endet mit „Mit Rotfilter ... störende Schicht fällt weg“ und score 2. Der Unterschied zeigt sich schon nach dem ersten Klick: [0] und [1] erzeugen verschiedenes Material, aber nur einer davon trägt die volle Wertung.",
+        "Lehrkraft": "widerspruch · Der neue Nachweis ist nur teilweise belegt. Sichtbar neu ist: erster Filter erzeugt anderes Material. Nicht belegt ist der behauptete zweite volle Weg. Laut Technikfall liefert Seed 759226 für „alternative“ [1,0] erwartet 2, beobachtet 0. Damit bleibt die Kompetenz teils nur behauptet. Kleinstfall: Seed 759226. Weg A [0,0] gibt 2. Weg B [1,0] soll laut cases ein fachlich begründeter zweiter Volltreffer sein, gibt aber 0. Unterrichtlich: Wer erst Grün zum Ausschluss nutzt und dann korrekt „Rot trägt“ folgert, scheitert trotz passender Deutung.",
+        "Didaktik": "widerspruch · Bewertungswiderspruch belegt: Für Seed 759226 nennt cases die Folge [1,0] als alternative mit 2 Punkten, play bewertet dieselbe Folge mit 0. Zudem widerspricht die Fachlogik dem Voraburteil: Aus „unter Grün bleibt die Überlagerung“ folgt eher Rot, nicht Grün. Seed 759226: Start [1] zeigt anderes Material als [0]; die Interaktion erzeugt also eine prüfbare Beobachtung. Aber [1,0] muss nach Referenz 2 geben und gibt 0. Kontrollfall [0,0] gibt 2. Damit sind gleiche Schlusswahlen je nach Filter unterscheidbar, aber inkonsistent dokumentiert.",
+        "Oskar": "Größter belegter Mangel: cases und play widersprechen sich. Seed 759226: alternative=[1,0] wird als 2-Punkte-Weg behauptet, derselbe Weg endet in play mit 0. Damit ist der zweite volle Nachweis nicht ausführbar; die Aufgabe prüft den Ausschlussweg nur scheinbar.",
+        "Wissensmanager": "Kleinste belegte Ursache: Referenzwege und Bewertung stammen nicht aus derselben Fachregel. Bei seed 759226 meldet cases den Weg [1,0] als 2-Punkte-Alternative, play bewertet denselben ausführbaren Weg mit 0. Der Ausschlussweg ist damit nur behauptet, nicht geprüft. Offen bleibt, ob [1,0] fachlich wirklich ein zweiter Vollweg sein soll oder ob cases falsch ist. Ebenfalls offen: Wie oft Vollpunkte noch per Muster/Raten erreichbar sind; belegt ist nur, dass 136/528 Volltreffer zu häufig sind, nicht welche Seeds das systematisch tragen."
+      },
+      "trace": [
+        {
+          "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+          "material": "Mischbild: Ein langer Fleck mittig wirkt graugrün; eine Nebenfärbung stört den Blick.",
+          "choices": [
+            "Rotfilter auflegen",
+            "Grünfilter auflegen",
+            "Blaufilter auflegen"
+          ],
+          "choice": 1
+        },
+        {
+          "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+          "material": "Mit Grünfilter wird die Fleckstelle unauffällig, sichtbar bleibt vor allem die überlagernde Schicht.",
+          "choices": [
+            "Rot trägt den Fleck",
+            "Grün trägt den Fleck",
+            "mit diesem Filter nicht entscheidbar"
+          ],
+          "choice": 2
+        },
+        {
+          "prompt": "Lege genau einen Farbfilter auf das Mischbild und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+          "material": "Mit Grünfilter wird die Fleckstelle unauffällig, sichtbar bleibt vor allem die überlagernde Schicht.",
+          "choices": []
+        }
+      ],
+      "decision": "Gezielt überarbeiten",
+      "preview": true,
+      "basis": "M06-V01",
+      "codeHash": "3b6b57db5ee4dedfdca92c205235ce07318f19540796778a08ea9542760c3056",
+      "approved": false
     }
   ],
   "focusCount": 6,
@@ -5721,6 +5787,13 @@
       "gegenfall": "Seed 374981. Das Schema „kleineres Glas wählen, dann Schluss 0“ liefert Vollpunkte. Zugleich ist strittig, welcher Erstklick fachlich trennend ist. Damit zeigt schon dieser Fall: sichtbarer Befund, Fachregel und Bewertung sind noch nicht belastbar aus einer gemeinsamen Regel abgeleitet.",
       "test": "Nächste Änderung: Seedraum mit drei Trennlagen bauen: nur A trennend, nur B trennend, keine trennend. Bewertung: 1 Punkt für trennende Erstwahl, 2 nur mit passender Folgerung. Prüfen: kein starres Schema mehr, Ratetreffer klar <25%, und Material/Score aus derselben Konzentrationsregel.",
       "belegt": false
+    },
+    {
+      "id": "M06-V01",
+      "ursache": "Kleinste belegte Ursache: Referenzwege und Bewertung stammen nicht aus derselben Fachregel. Bei seed 759226 meldet cases den Weg [1,0] als 2-Punkte-Alternative, play bewertet denselben ausführbaren Weg mit 0. Der Ausschlussweg ist damit nur behauptet, nicht geprüft.",
+      "gegenfall": "Seed 759226. Erst op='cases': alternative=[1,0]. Dann op='play' mit [1,0]. Beobachtung: nach anderem ersten Filter anderer Materialzustand, Abschluss aber score 0 statt 2. Gegenprobe im selben Seed: [0,0] bleibt ein 2-Punkte-Kontrollweg.",
+      "test": "Nächste Änderung: carrier, Filterrest, zulässige Folgerung und cases aus einer gemeinsamen Regel berechnen. Pflichttest seed 759226: solution/alternative/partial/wrong aus cases lesen und jeweils in play exakt nachspielen; dazu gleiche Endwahl nach anderem Erstfilter: trennend=2, nicht trennend<2.",
+      "belegt": false
     }
   ],
   "dismissed": [
@@ -5787,11 +5860,11 @@
       "versagen": "Gescheitert ist die Fassung, wenn die richtige Markierung schon im Startbild eindeutig ist, wenn jeder Filter zur selben Deutung führt, wenn Vollpunkte über ein festes Klickmuster erreichbar sind oder wenn eine Reparatur einen bisher trennenden Kontrollfall entwertet."
     },
     "turn": 1,
-    "best": null,
-    "last": null,
+    "best": "M06-V01",
+    "last": "M06-V01",
     "failed": {},
     "open": [],
-    "phase": "Erstversuch",
+    "phase": "Baue Referenzwege und score aus EINER Fachregel: aus seed -> Trägerfarbe, aus erstem Filter -> beobachtbarer Rest, daraus zulässige Folgerungen. cases darf nur Wege ausgeben, die play identisch vollzieht. Wenn [1,0] fachlich voll gilt, score=2; sonst alternative neu berechnen. Prüfe erneut: Pflichtfälle: seed 759226 solution, alternative, partial, wrong erst aus cases lesen, dann jeden Weg in play nachspielen; Punkte müssen exakt übereinstimmen. Zusätzlich gleiche Endwahl nach anderem Erstfilter prüfen: ein trennender Weg 2, nicht trennender <2. Kontrollfall: Früher Erfolg, erneut zu prüfen: seed 759226 [0,0] endet mit vollem Nachweis und score 2. Dieser trennende Kontrollfall darf durch die Reparatur nicht verloren gehen. Sichtbar verschiedenes Material nach erstem Klick ist bereits belegt und soll erhalten bleiben.",
     "seeds": [
       759226,
       1408779,
@@ -5813,7 +5886,8 @@
       17043112,
       18441869,
       19491788
-    ]
+    ],
+    "cause": "technik"
   },
   "focusImage": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "reused": [
