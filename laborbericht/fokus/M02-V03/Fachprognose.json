@@ -1,0 +1,6 @@
+{
+  "erwartung": "Fachlich richtig wäre: zuerst das mittlere Fenster schließen. Danach genügt es, genau eine Prüfluke zu öffnen, links oder rechts. Bei der sichtbaren Beobachtung „rechts: kein Signal“ folgt als Quelle A, nicht B.",
+  "begruendung": "Aus dem Startbefund „Mitte zeigt Signal“ kommen nur A (links+mitte) oder B (mitte+rechts) in Frage; C passt dazu nicht. Das Schließen der Mitte ist daher die passende Sperre, weil A und B dann unterscheidbar werden. Die Wahl der rechten Prüfluke ist ebenfalls brauchbar: Wäre B richtig, müsste rechts ein Signal erscheinen; beobachtet wird aber „kein Signal“. Damit bleibt A. Die sichtbaren Handlungen zeigen also einen fachlich sinnvollen Prüfweg, aber die Schlussentscheidung zur Quelle ist falsch.",
+  "fehlannahme": "Die Lernhandlung deutet auf die Fehlannahme hin, dass aus „rechts kein Signal“ trotzdem B folgen könne. Tatsächlich widerlegt dieser Befund B und spricht für A.",
+  "punkte": "1"
+}
