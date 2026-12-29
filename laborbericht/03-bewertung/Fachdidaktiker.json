@@ -1,0 +1,5 @@
+{
+  "befund": "Der Adapter verletzt den Vertrag beim Null-Fall: Sobald in checks.* ein null steht, gibt der Code block zurück. Gefordert ist hier manual, solange die übrigen Pflichtfelder korrekt sind und nur die Null-Prüfung offen bleibt. Identische nichtleere Revisionen und die exakten Zahlen 2,2,1,0,0 sind sonst korrekt geprüft.",
+  "naechsterTest": "Mit revision=submitted und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} prüfen. Erwartung manual, nicht block. Danach denselben Fall mit partial=null und mit zwei nulls testen, um die Manual-Regel abzusichern.",
+  "urteil": "reparieren"
+}
