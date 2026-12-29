@@ -1,0 +1,66 @@
+{
+  "code": "export function run(x){\n  function bad(){return {prompt:'Ungültiger Verlauf.',material:'Die Eingaben passen nicht zu dieser Aufgabe.',choices:[],score:0};}\n  function perm(a,s){a=a.slice();for(var i=a.length-1;i>0;i--){var j=(s+i*7)%(i+1),t=a[i];a[i]=a[j];a[j]=t;s=((s/3)|0)+i;}return a}\n  function cfg(seed){\n    seed=seed>>>0;\n    var names=[['L1','L2','L3'],['A','B','C'],['rot','gelb','blau'],['1','2','3'],['oben','mitte','unten']][seed%5];\n    var m=names[0],a=names[1],b=names[2];\n    var form=[\n      'Alle drei Lampen leuchten. Eine Lampe liegt im gemeinsamen Weg, zwei liegen in zwei Teilwegen.',\n      'Alle drei Lampen leuchten. Zwei Teilwege treffen sich wieder zu einem gemeinsamen Weg mit einer weiteren Lampe.',\n      'Alle drei Lampen leuchten. Ein gemeinsamer Weg speist zwei Teilwege mit je einer Lampe.',\n      'Alle drei Lampen leuchten. Vor dem Aufteilen liegt eine Lampe, in jedem Teilweg liegt eine weitere.',\n      'Alle drei Lampen leuchten. Eine Lampe ist gemeinsam, die beiden anderen liegen in getrennten Teilwegen.'\n    ][(seed/5|0)%5];\n    var cuts=[\n      {k:'S',l:'Stelle X trennen',m:'Nach dem Trennen: '+m+', '+a+' und '+b+' sind aus.'},\n      {k:'P1',l:'Stelle Y trennen',m:'Nach dem Trennen: '+a+' ist aus, '+m+' und '+b+' leuchten weiter.'},\n      {k:'P2',l:'Stelle Z trennen',m:'Nach dem Trennen: '+b+' ist aus, '+m+' und '+a+' leuchten weiter.'}\n    ];\n    cuts=perm(cuts,seed+11);\n    var map={};\n    for(var i=0;i<cuts.length;i++)map[cuts[i].k]=i;\n    return {\n      start:form+' Trenne genau eine Verbindung und beobachte die Lampen.',\n      cuts:cuts,\n      map:map,\n      deut:['Der getrennte Teil lag in Reihe.','Der getrennte Teil war ein paralleler Teilweg.','Ich kann das aus dieser Beobachtung nicht sicher folgern.']\n    };\n  }\n  function scoreOf(k,d){\n    if(k==='S') return d===0?2:d===2?1:0;\n    if(k==='P1'||k==='P2') return d===1?2:d===2?1:0;\n    return 0;\n  }\n  function validIndex(v,n){return typeof v==='number'&&v===Math.floor(v)&&v>=0&&v<n;}\n  function cases(seed){\n    var c=cfg(seed);\n    return {\n      solution:[c.map.S,0],\n      alternative:[c.map.P1,1],\n      partial:[c.map.P2,2],\n      wrong:[c.map.P1,0]\n    };\n  }\n  if(!x||typeof x!=='object')return bad();\n  var seed=(typeof x.seed==='number'&&x.seed>=0&&x.seed===Math.floor(x.seed))?x.seed:0;\n  if(x.op==='cases'){\n    if(!Array.isArray(x.actions)||x.actions.length!==0)return {solution:[0,0],alternative:[1,1],partial:[2,2],wrong:[2,0]};\n    return cases(seed);\n  }\n  if(x.op!=='play'||!Array.isArray(x.actions))return bad();\n  var c=cfg(seed),acts=x.actions;\n  if(acts.length===0)return {prompt:'Trenne zuerst genau eine Verbindung.',material:c.start,choices:c.cuts.map(function(v){return v.l;}),score:0};\n  if(!validIndex(acts[0],c.cuts.length))return bad();\n  var first=c.cuts[acts[0]];\n  if(acts.length===1)return {prompt:'Deute jetzt diese Beobachtung.',material:first.m,choices:c.deut.slice(),score:0};\n  if(!validIndex(acts[1],c.deut.length))return bad();\n  if(acts.length>2)return bad();\n  return {prompt:'Fertig.',material:first.m,choices:[],score:scoreOf(first.k,acts[1])};\n}",
+  "rule": "Zwei Schritte. Schritt 1: eine von drei fachlich verschiedenen Trennstellen wählen. Schritt 2: Beobachtung deuten. Volle Punktzahl nur aus erster Trennung + sichtbarer Beobachtung + passender Deutung. Ungültige oder zu lange Verläufe geben 0.",
+  "rank": [
+    0,
+    0,
+    0,
+    -3,
+    -7
+  ],
+  "failed": [
+    395450,
+    1010232,
+    2694489,
+    3283212,
+    4633764,
+    5694644,
+    6759606,
+    7797855,
+    8308720,
+    9057775,
+    10307080,
+    11793320,
+    12754890,
+    13158253,
+    14429662,
+    15053563,
+    16845848,
+    17325210,
+    18282972,
+    19607772,
+    31652485,
+    53637949
+  ],
+  "examples": [
+    {
+      "seed": 3283212,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich"
+    },
+    {
+      "seed": 395450,
+      "actions": [],
+      "reason": "Mehr als ein Drittel der Zufallsversuche mit voller Punktzahl"
+    },
+    {
+      "seed": 395450,
+      "actions": [
+        0,
+        1
+      ],
+      "reason": "Alter blinder Weg"
+    }
+  ],
+  "issues": [
+    "Startmaterial wiederholt sich",
+    "Mehr als ein Drittel der Zufallsversuche mit voller Punktzahl",
+    "Volle Punktzahl trotz vollständig geratenem Weg.",
+    "Kritiker · Kürzester Gegenfall: seed 395450, actions [0,1] => 2 Punkte. Dasselbe Klickmuster ohne Deutung der Beobachtung ist also erfolgreich. Zweiter Kurztest: beliebiger Seed, actions [1,2] => immer 1 Punkt; Teilwissen ist nicht von bloßem Ausweichen getrennt. Widerlegung der Reparatur: Der frühere Einwand „Raten/Festmuster“ ist nicht gelöst. Prüft feste Muster seed-übergreifend, besonders [0,1], [1,1], [2,1]. Voll darf nicht mit 2/3-Wahrscheinlichkeit an einer beliebigen ersten Trennung hängen. Nötig wäre eine echte Begründungsauswahl, die die konkrete Beobachtung nutzt.",
+    "Lehrkraft · Kleinster Unterrichtsgegenfall: Seed 395450, Aktion [0,1] oder [1,1]. Beide enden mit derselben Deutung „paralleler Teilweg“ und 2 Punkten; verlangt ist laut Ziel erst ein Fall, in dem gleiche Folgeeingabe je nach erster Trennung verschieden zu bewerten ist. Dieser Beleg fehlt im gezeigten Modell. Vergleich mit bestem Standard: Kontrollpaar-Aufgabe ohne freie Trennung. Zwei vorgegebene Trennbeobachtungen zeigen, dann gleiche Deutung abfragen. Wenn das dieselbe Unterscheidung leistet, ist die freie Wahl didaktisch entbehrlich. Hier daher gezielt prüfen, ob freie Erstwahl gegenüber einem festen Kontrollpaar wirklich mehr trennt.",
+    "Didaktik · Bewertungswiderspruch: Bei seed 395450 ist [0,1] mit Beobachtung „L3 aus, L1 und L2 weiter an“ fachlich 2 Punkte; das stimmt. Aber Raten bleibt zu stark: 3 Trennstellen × 3 Deutungen, davon 3 volle Treffer = 1/3 Volltrefferchance. Das ist kein tragfähiger Nachweis der isolierenden Handlung. Interaktion muss unentfernbar werden: zweite Entscheidung an die erste Beobachtung koppeln, sodass gleiche Folgeantworten je nach erster Trennung verschieden begründet werden müssen, oder zusätzlich eine Vergleichsbeobachtung verlangen. Zudem mehr als drei reine Standardmuster; bloße Umbenennung X/Y/Z und Permutation genügt nicht.",
+    "Oskar · Zurücknehmen, wenn man den Trennschritt gedanklich entfernen und dieselbe volle Leistung als gelesenen Fall/MC erhalten kann, wenn Festmuster weiter oft 2 geben oder wenn der belegte Alternativweg P-Zweig→parallel aus der Beobachtung heraus verschlechtert wird.",
+    "Rückschritt gegenüber der gesicherten Bezugsfassung."
+  ],
+  "technical": false
+}

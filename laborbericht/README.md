@@ -1,6 +1,6 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M01-V02/Wissensmanager.json abgerechnet
+**In Arbeit** · M01-V02 · Rücknahme und Reparatur
 
 67 API-Belege · 0.786752 USD inkl. Vorverbrauch · 2.185 von 30 EUR mit Puffer und Reservierungen
 
@@ -10,6 +10,7 @@ Jede Zeile gehört zu einer bestimmten Fassung. Gleicher Buchstabe und gleiche M
 
 | Fassung | Technik | Entscheidung | Ausprobieren |
 |---|---:|---|---|
+| [M01-V02](fokus/M01-V02/beleg.json) | 0/22 | Rücknahme und Reparatur | [Versuch](fokus/M01-V02/Ausprobieren.html) |
 | [M01-V01](fokus/M01-V01/beleg.json) | 15/22 | Gezielt überarbeiten | [Versuch](fokus/M01-V01/Ausprobieren.html) |
 
 Die früheren zehn Modelle sind Vergleichsmaterial. Zwei der acht früheren Infrastrukturmodule waren isoliert bestätigt. Die übrigen sind offen. Die Bewertung des neuen Verfahrens bleibt getrennt davon. Kein Modell erhält automatisch Lehrerzugang, eine Note oder eine Freigabe.
