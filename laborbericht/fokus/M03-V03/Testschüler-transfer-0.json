@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Es gibt zwei Kandidatenfolgen: A (+4 dann ·3) und B (·5 dann +2).",
+  "huerde": "Ich soll genau ein Modul abschalten, aber aus der sichtbaren Angabe ist nicht klar, welches der beiden Einzelschritte als erstes oder zweites Modul gemeint ist. Die erste Schwierigkeit ist also die Zuordnung der Schaltaktion zu A oder B.",
+  "aktion": 0,
+  "geraten": true
+}
