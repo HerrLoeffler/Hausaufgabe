@@ -1,0 +1,8 @@
+{
+  "befund": "Größte belegte Hürde: Die 2-Punkte-Regel misst die Isolierhandlung noch nicht. Volle Punkte bleiben mit einer Trennung plus abgeschriebener Beobachtung erreichbar; dieselbe Schlussdeutung wird nicht gegen zwei verschiedene Ersttrennungen geprüft. Der freie Ersteingriff ist damit didaktisch entfernbar.",
+  "auftrag": "Baue 2 Punkte nur noch über ein Kontrollpaar: Nach Trennung 1 muss zwingend eine zweite feste Prüfhandlung mit gleicher Schlussdeutung folgen, die je nach Erstbeobachtung verschieden zählt. Die Beobachtung darf nicht im material vorgesagt werden, sondern muss aus dem Zustand gewählt/abgelesen werden.",
+  "gegenprobe": "Pflicht: gleicher Seed, zwei verschiedene erste Trennungen, danach gleiche Folgeantwort; einmal 2, einmal 0/1, bei sichtbar verschiedener Erstwirkung. Seed-übergreifend [0,1],[1,1],[2,1] neu prüfen: Volltreffer klar <1/3. Alter Fall 395450 nur behalten, falls echter Nachweis vorliegt.",
+  "ruecknahme": "Wenn nach Entfernen der Beobachtungsstufe oder des Kontrollpaars derselbe Vollnachweis weiter möglich ist, Änderung zurücknehmen. Ebenfalls zurücknehmen, wenn ein bisher korrekter Parallel- oder Reihenfall ohne fachlichen Grund von 2 auf 1/0 fällt.",
+  "ursache": "bewertung",
+  "behalten": false
+}
