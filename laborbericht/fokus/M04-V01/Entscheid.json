@@ -1,0 +1,8 @@
+{
+  "befund": "Größte belegte Hürde: 2 Punkte sind nicht an genau einen trennenden Widerruf gebunden. Bei seed 220641 führen mehrere erste Eingriffe zur Vollwertung, u. a. Stammkante und Seitenkante. Damit bleibt der Widerruf fachlich entbehrlich; Raten trifft zu oft voll.",
+  "auftrag": "Baue die Struktur so um, dass pro Seed genau ein Widerruf die gemeinsame Herkunft fachlich trennt. 2 Punkte nur, wenn genau dieser Widerruf gewählt wird und die Schlussaussage passt. Stammkanten-Widerruf höchstens 1. Gleiche Endaussage nach anderem Erstklick darf nie 2 sein.",
+  "gegenprobe": "Pflichtfälle: seed 220641 [Widerruf Stammkante, unabhängig] ≠2, [trennende Seitenkante, unabhängig] =2. Zusätzlich je Seed: mindestens ein anderer erster Eingriff mit gleicher Schlusswahl ergibt 0/1. Zufallspfadquote auf Vollwertung deutlich unter bisher 27%.",
+  "ruecknahme": "Wenn derselbe volle Leistungsnachweis weiter ohne den einzigartigen Widerruf möglich bleibt oder mehrere Erstklicks 2 Punkte liefern, Fassung zurücknehmen. Dann ist es weiter nur Quellenlesen mit Zustandswechsel, nicht der geforderte Trennnachweis.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
