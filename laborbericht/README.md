@@ -1,8 +1,8 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M02-V03/Wissensmanager.json reserviert
+**In Arbeit** · M02-V03/Wissensmanager.json abgerechnet
 
-172 API-Belege · 2.624750 USD inkl. Vorverbrauch · 6.777 von 30 EUR mit Puffer und Reservierungen
+173 API-Belege · 2.656970 USD inkl. Vorverbrauch · 6.580 von 30 EUR mit Puffer und Reservierungen
 
 [Ansicht mit Versionsvergleich herunterladen](Labor.html) · [Konto](konto.json) · [Vorherige Modulprüfung](fokus/Vorher.md) · [Rückmeldungen](https://github.com/HerrLoeffler/Hausaufgabe/pull/486)
 

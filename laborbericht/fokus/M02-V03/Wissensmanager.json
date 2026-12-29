@@ -1,0 +1,8 @@
+{
+  "ursache": "Vollpunkte hingen noch nicht sicher an einer trennenden Prüfluke. Belegt: Nichttrennende Wege erhielten 2 Punkte, weil die Bewertung nicht strikt aus Kandidaten nach Start+Sperre und deren Vorhersagen an der gewählten Prüfluke abgeleitet wurde.",
+  "kleinsterFall": "Seed 322579: Start „Mitte Signal“. Weg [0,0,0] erhielt 2, obwohl nach Sperre links und Prüfung Mitte A und B beide weiter Signal vorhersagen; die Prüfluke trennt also nicht. Offener Punkt: Startmaterial-Varianz über Seeds ist damit noch nicht gelöst.",
+  "bewahrt": "Kontrollfall bleibt tragfähig: gleiche spätere Folge kann je nach erster Sperre verschieden bewertet werden. Belegt erneut: Seed 322579 [1,0,0]→2, aber [2,0,0]→1; Seed 1669048 [1,0,1]→2, aber [2,0,1]→1.",
+  "grenze": "Noch offen ist, ob verschiedene Seeds echte neue Fachstrukturen erzeugen oder teils nur Wiederholungen desselben Startmaterials. Diese Erfahrung belegt nur die Reparaturregel für trennende Gegenprobe, nicht schon ausreichende Fallvielfalt oder editorische Einsatzreife.",
+  "transfer": "Übertragbar auf andere Fächer mit Kontrollpaaren: z. B. Pendel/Experiment. 2 Punkte nur, wenn die gewählte Zusatzmessung die nach dem Erstbefund verbleibenden Erklärungen unterschiedlich vorhersagen lässt; gleiche Prognose ohne trennende Messung bleibt höchstens 1 Punkt.",
+  "naechsterTest": "Bewertung auf Kandidatenlogik umstellen. Pflicht: Seed 322579 [0,0,0] darf nur 0/1 sein; ein trennender Weg mit gleicher Endquelle bleibt 2. Zusätzlich je Seed prüfen: gleiche gute Sperre, zwei Prüfluken → mindestens einmal 2 vs 0/1; nach guter Sperre allein noch keine eindeutige Quelle."
+}
