@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Erstes Modul aus, Testzahl 1 ergibt 2. Bei B gilt 1·2+1=3, bei A gilt (1+1)·2=4; das passt nicht zu 2. Mit dem sichtbaren Befund wirkt der andere Weg nur dann passend, wenn die Zuordnung anders gemeint ist. Erste Schwierigkeit: die Angabe 'Erstes Modul aus' und das Testergebnis lassen sich hier nicht eindeutig mit den beiden Kandidaten verbinden.",
+  "huerde": "Unklare Zuordnung der Module zum Rechenweg; der Befund allein reicht nicht sicher für A oder B.",
+  "aktion": 1,
+  "geraten": true
+}
