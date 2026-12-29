@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Bewertungswiderspruch: [0,0] wird mit 1 Punkt bewertet. Fachlich ist die Folgerung „Vorher gleiche Konzentration“ nach Verdünnung des größeren Glases nicht belegt; diese Probe trennt die Hypothesen nicht. Dafür müsste 0 gelten oder Auswahl 3 als Teilwissen anerkannt werden.",
+  "gegenfall": "Seed 374981: A 110 ml, B 90 ml. Nach [0] wird A verdünnt, A ist weniger salzig. Das passt sowohl zu „anfangs gleiche Konzentration“ als auch zu „gleich viel Salz“. Damit widerlegt die beobachtete Wirkung die 1-Punkt-Wertung für [0,0].",
+  "eingriff": "Bewertungsregel ändern: Teilpunkt nur für korrektes Erkennen der ungeeigneten Probe, also eher [großes Glas,3]. [großes Glas,0] nicht belohnen. Zudem Schlussoptionen so formulieren, dass zwischen Urteil und Aussage über die Aussagekraft der Probe klar getrennt wird.",
+  "kontrolle": "Alten Fehler nachprüfen: Seed 374981, [0,0] muss 0 liefern. Kontrollfall: [1,2] oder [1,0] je nach gewollter Bepunktung konsistent prüfen. Zusätzlich Seed mit vertauschten Gläsern testen. Interaktion bleibt nötig, wenn nur Verdünnung des kleineren Glases eine andere Beobachtung erzeugt.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
