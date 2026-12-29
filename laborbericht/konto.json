@@ -4175,7 +4175,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M05-V03/Wissensmanager.json abgerechnet",
+  "phase": "M05-V03 · Offen zurückgestellt",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -5325,6 +5325,71 @@
       "basis": "M05-V01",
       "codeHash": "154c9b36ad81c42e2c1cde254de9876d153b247d8a3a2d7b2faa785decbc4d8e",
       "approved": false
+    },
+    {
+      "id": "M05-V03",
+      "title": "Salzprobe durch Verdünnen statt Ablesen",
+      "goal": "Lernziel: Eine Stoffmenge über eine Gegenprobe prüfen. SuS sollen erst eines von zwei Gläsern gezielt mit Wasser verdünnen und dann aus der veränderten Geschmacks-/Leitfähigkeitsbeobachtung folgern, ob beide vorher gleich konzentriert waren oder nur gleich viel Salz enthielten.",
+      "mechanism": "2 Punkte nur bei trennender Verdünnung des kleineren Glases und passender Folgerung; ungeeignete Verdünnung gibt höchstens 1 für 'nicht trennbar'.",
+      "change": "Startleck entfernt. Nach Schritt 1 werden Vorhersagen unter Hypothese I und II sowie die Beobachtung aus derselben Konzentrationsregel berechnet.",
+      "next": "Baue die Trennkraft so um, dass sie nicht allgemein am kleineren Startvolumen hängt. Erzeuge fachlich verschiedene Seeds mit drei Lagen: nur A trennend, nur B trennend, beide trennend/keine trennend. Score aus EINER Konzentrationsregel: 1 Punkt für trennende Erstwahl, 2 nur mit passender Folgerung; ungeeignete Probe höchstens 1. Prüfe erneut: Pflichttest über mehrere Seeds statt Einzelfall: Für mindestens je einen Seed muss [A,...]=2 und [B,...]<2, für einen anderen [B,...]=2 und [A,...]<2; zusätzlich ein Seed mit keiner trennenden Verdünnung, dort nie 2. Danach alle Endwege zählen: kein starres Schema und Volltreffer durch Raten klar unter 25%. Kontrollfall: Erneut bestätigt blieb nur die Aufgabenidentität: erst ein Glas verändern, dann folgern; verschiedene Erstklicks ändern das Material. Der frühere Erfolg bleibt also erhalten, aber er reicht nicht: Die Sichtänderung allein belegt noch keine fachliche Trennkraft derselben Regel wie die Bewertung.",
+      "passed": 21,
+      "total": 22,
+      "ok": false,
+      "defects": [
+        "Startmaterial wiederholt sich",
+        "Unabhängige Erwartung 1 gegenüber 0/2. Die Wahl von Glas A ist fachlich richtig: Durch Zugabe von 20 ml werden beide Gläser auf 140 ml gebracht und die beiden Deutungen liefern unterschiedliche Vorhersagen. Bei gleicher Anfangskonzentration wird A durch das zusätzliche Wasser schwächer als B. Bei nur gleicher Salzmenge wären nach dem Auffüllen beide gleich stark. Die sichtbare Beobachtung „A wirkt schwächer als B“ trennt die Deutungen also eindeutig. Der Lernende hat den ersten Schritt korrekt ausgeführt, aber im zweiten Schritt fälschlich behauptet, man könne die Deutungen nicht trennen.",
+        "Kritiker · Die Reparatur loest den alten Einwand nicht tragfaehig. Zwar ist nicht mehr immer der erste/letzte Klick richtig, aber ein neues festes Schema funktioniert seed-uebergreifend: kleineres Glas waehlen. Beispiel seed 11366149: A160,B110, [1,0] => 2 ohne Fachbegruendung. Kuerzeste Widerlegung: seed 374981, Aktionen [0,0]. Vollpunkte entstehen rein aus Mengenvergleich der Startvolumina. Fuer eine echte Gegenprobe muss die trennende Wahl nicht als 'kleineres Glas' durchgehend aus den Zahlen ablesbar sein oder es braucht mehr als zwei Vollpunkt-Endoptionen bei 10 Pfaden.",
+        "Lehrkraft · Kleinster Gegenfall: seed 374981, gleiche Schlusswahl 0. Nach [0,0] gibt es 2 Punkte, nach [1,0] 0 Punkte. Das zeigt die gewünschte Trennung. Aber ohne die eingeblendeten Sätze „Wenn I gilt / Wenn II gilt“ wäre der Nachweis aus eigener Beobachtung nicht mehr sichtbar; dann bliebe nur Behauptung von Kompetenz. Als Vergleichsmaßstab genügt das bekannte Format „trennende Gegenprobe wählen“. Prüfen sollte man daher eine Fassung mit leichterem Text, ohne Probe-Namen oder in anderer Klasse: Die bewertete Handlung bleibt gleich. Bild weg ändert hier nichts, da kein Bild trägt. Neuheit liegt also nicht in der Mechanik, nur im Transfer auf Konzentration.",
+        "Didaktik · Seed 374981: Nach A+20 ml stehen 140 ml/140 ml. I sagt: A schwächer. II sagt: gleich stark. Beobachtung: A schwächer. Damit ist II ausgeschlossen. [0,2] erhält 2, [0,3] aber 0 statt eines Teilpunkts. Ohne Interaktion als eigener Denkschritt bliebe fast nur Textauswahl zwischen vorgegebenen Deutungen. Teilpunkte getrennt vergeben: 1 Punkt für trennende Erstwahl, weiterer Punkt für passende Folgerung. Schritt 2 nicht beide Vorhersagen fertig vorsagen; stattdessen nur neue Beobachtung zeigen. Dann muss die Lernhandlung die Vorhersage selbst erzeugen. Zusätzlich Randfälle prüfen, in denen beide Verdünnungen trennen bzw. keine trennen.",
+        "Oskar · Wenn die Trennlage weiter immer aus „kleineres Glas“ folgt oder 2 Punkte ohne echte Unterscheidung der Hypothesen erreichbar bleiben, diese Fassung zurücknehmen. Ebenso zurücknehmen, wenn nur Text umformuliert wird, aber die Seed-Verteilung die Abkürzung nicht bricht."
+      ],
+      "reviews": {
+        "Forscher": "Die fachliche Entscheidung fehlt genau hier: Welche Verdünnung erzeugt unter Hypothese I/II verschiedene Vorhersagen, und welche Schlussoption passt zu dieser beobachteten Abweichung? Solange das Startmaterial gleiche Konzentration schon verrät oder beide Verdünnungen gleich beschrieben werden, wird nicht Trennkraft, sondern Endauswahl geprüft.",
+        "Erfinder": "Ich wähle A. Sie hält die Aufgabenidentität stabil: erst Zustand ändern, dann denselben Vergleich auswerten. Gegenüber B ändert sie weniger, bleibt in 2–3 Handlungen und erfüllt dennoch die Fachregel, wenn Nachbeobachtung und Bewertung aus derselben Konzentrationsregel kommen.",
+        "Entwickler": "Startleck entfernt. Nach Schritt 1 werden Vorhersagen unter Hypothese I und II sowie die Beobachtung aus derselben Konzentrationsregel berechnet.",
+        "Testschüler · erstkontakt": "Weg [0, 3] · Simulierte Wertung 0/2 · Die offene Schwierigkeit ist, welche Deutung gemeint ist: gleiche Anfangskonzentration oder nur gleich viel Salz. Dafür ist aus der Angabe kein sicheres Kriterium ersichtlich. Die Probe passt sowohl zu I als auch zu II nicht eindeutig genug, weil nur der Vergleich A gegen B vorliegt.",
+        "Testschüler · unsicher": "Weg [0, 2] · Simulierte Wertung 2/2 · Es ist schwer verständlich, welche Deutung gemeint ist: gleiche Anfangskonzentration oder nur gleich viel Salz. Ich nehme die naheliegende Deutung mit der kleineren Menge, damit sich die Konzentration stärker ändert. Schwer verständlich war, was genau mit den zwei Deutungen nach der Vergleichsprobe unterschieden werden soll.",
+        "Testschüler · transfer": "Weg [0, 4] · Simulierte Wertung 0/2 · Ohne weitere Angabe ist nicht klar, welches Glas fachlich sicher die passendere Wahl ist. Der andere Weg ist, das größere Volumen zu verdünnen, damit die Änderung meist kleiner und vergleichbarer bleibt. Die Angaben trennen die Deutungen nicht eindeutig, weil die gleiche Probe bei I und II möglich bleibt.",
+        "Kritiker": "widerspruch · Ratetrick bleibt stark: Pro Seed gibt es 10 moegliche 2-Klick-Wege, davon 2 mit 2 Punkten. Also 20% Volltreffer durch Zufall. Zudem reicht ein starres Muster: immer das kleinere Startglas verduennen, dann Antwort 0. Beispiel seed 374981: [0,0] => 2. Die Reparatur loest den alten Einwand nicht tragfaehig. Zwar ist nicht mehr immer der erste/letzte Klick richtig, aber ein neues festes Schema funktioniert seed-uebergreifend: kleineres Glas waehlen. Beispiel seed 11366149: A160,B110, [1,0] => 2 ohne Fachbegruendung.",
+        "Lehrkraft": "offen · Die Kernhandlung ist nicht neu belegt. Im Bestand stehen schon „Kontrollpaar wählen“ und das Pendel-Beispiel: erst eine trennende Änderung wählen, dann gleiche Schlussantwort je nach Eignung anders bewerten. Hier ist nur der Fachkontext Salz/Verdünnen neu gezeigt. Kleinster Gegenfall: seed 374981, gleiche Schlusswahl 0. Nach [0,0] gibt es 2 Punkte, nach [1,0] 0 Punkte. Das zeigt die gewünschte Trennung. Aber ohne die eingeblendeten Sätze „Wenn I gilt / Wenn II gilt“ wäre der Nachweis aus eigener Beobachtung nicht mehr sichtbar; dann bliebe nur Behauptung von Kompetenz.",
+        "Didaktik": "widerspruch · Bewertungswiderspruch belegt: Für seed 374981 ist [0,3] fachlich als Teilerfolg plausibel, tatsächlich aber 0. Der Erstschritt wählt die trennende Verdünnung korrekt; nur die Schlussfolgerung ist falsch. Zudem liefert Schritt 2 die Hypothesenfolgen schon ausformuliert, statt sie aus der Handlung ableiten zu lassen. Seed 374981: Nach A+20 ml stehen 140 ml/140 ml. I sagt: A schwächer. II sagt: gleich stark. Beobachtung: A schwächer. Damit ist II ausgeschlossen. [0,2] erhält 2, [0,3] aber 0 statt eines Teilpunkts. Ohne Interaktion als eigener Denkschritt bliebe fast nur Textauswahl zwischen vorgegebenen Deutungen.",
+        "Oskar": "Größte belegte Hürde: Vollwertung ist weiter über eine Abkürzung erreichbar. Kritiker belegt ein seed-übergreifendes Schema „kleineres Startglas wählen, dann Schluss 0“; zudem 20% Volltreffer durch Raten. Damit zeigt die Aufgabe nicht zuverlässig die beabsichtigte Gegenprobe, sondern oft nur Volumenheuristik.",
+        "Wissensmanager": "Vollwertung hing nicht stabil an einer aus Beobachtung berechneten Trennung, sondern oft an der Heuristik „kleineres Startglas wählen“. Dadurch prüfte die Aufgabe teils Volumenablesen statt Gegenprobe durch Verdünnen. Offen bleibt, ob es Seeds mit A-trennend, B-trennend und keiner trennenden Probe gibt. Nicht belegt ist echte Methoden-Neuheit gegenüber dem bekannten Muster „trennende Gegenprobe wählen“. Solange ein seed-übergreifendes Klickschema reicht oder die Hypothesen schon im Text vorentschieden werden, wäre der Transfer in Chemie nur Kontextwechsel, kein neuer Leistungsnachweis."
+      },
+      "trace": [
+        {
+          "prompt": "Waehle ein Glas fuer die Wasserzugabe.",
+          "material": "Glas A: 120 ml. Glas B: 140 ml. Zwei Deutungen sind offen: I gleiche Anfangskonzentration, II nur gleich viel Salz. Du gibst genau 20 ml Wasser in ein Glas und vergleichst dann erneut per Vergleichsprobe.",
+          "choices": [
+            "Glas A verduennen",
+            "Glas B verduennen"
+          ],
+          "choice": 0
+        },
+        {
+          "prompt": "Ziehe die beste Folgerung aus dieser Gegenprobe.",
+          "material": "Du hast Glas A verduennt. Jetzt: A 140 ml, B 140 ml. Wenn I gilt: A wirkt schwaecher als B. Wenn II gilt: Beide wirken gleich stark. Die Vergleichsprobe zeigt: A wirkt schwaecher als B.",
+          "choices": [
+            "Das spricht fuer gleiche Anfangskonzentration.",
+            "Das spricht fuer nur gleich viel Salz.",
+            "Die Probe spricht gegen nur gleich viel Salz.",
+            "Mit dieser Probe kann man die Deutungen nicht trennen.",
+            "Beide Deutungen bleiben gleich gut moeglich."
+          ],
+          "choice": 3
+        },
+        {
+          "prompt": "Die Abgabe ist abgeschlossen.",
+          "material": "A 140 ml, B 140 ml. Wenn I: A wirkt schwaecher als B. Wenn II: Beide wirken gleich stark. Beobachtung: A wirkt schwaecher als B.",
+          "choices": []
+        }
+      ],
+      "decision": "Offen zurückgestellt",
+      "preview": true,
+      "basis": "M05-V01",
+      "codeHash": "07dd7853a12282d4f8e528915fabc9adcf013ab3bcd62b4821fd68774f68da05",
+      "approved": false
     }
   ],
   "focusCount": 5,
@@ -5441,6 +5506,13 @@
       "gegenfall": "Seed 374981: A 110 ml, B 90 ml. Nach [1,0]=2 und [0,0]=0 bleibt dieselbe Schlusswahl unterschiedlich bewertet, obwohl der sichtbare Befund den Unterschied nicht trägt. Noch kleiner: Schon ohne Klick macht „anfangs gleich salzig“ die Deutung „nur gleich viel Salz“ unhaltbar.",
       "test": "Nächste prüfbare Änderung: Starttext ohne Konzentrationsleck bauen. Für beide Hypothesen die Nachbeobachtung nach jeder Verdünnung aus EINER Regel berechnen. Pflicht: seed 374981 ohne Vorfestlegung; ungeeignete Verdünnung + Urteil =0, nur „Probe taugt nicht“ =1, trennende Probe + passende Folgerung =2.",
       "belegt": false
+    },
+    {
+      "id": "M05-V03",
+      "ursache": "Vollwertung hing nicht stabil an einer aus Beobachtung berechneten Trennung, sondern oft an der Heuristik „kleineres Startglas wählen“. Dadurch prüfte die Aufgabe teils Volumenablesen statt Gegenprobe durch Verdünnen. Offen bleibt, ob es Seeds mit A-trennend, B-trennend und keiner trennenden Probe gibt.",
+      "gegenfall": "Seed 374981. Das Schema „kleineres Glas wählen, dann Schluss 0“ liefert Vollpunkte. Zugleich ist strittig, welcher Erstklick fachlich trennend ist. Damit zeigt schon dieser Fall: sichtbarer Befund, Fachregel und Bewertung sind noch nicht belastbar aus einer gemeinsamen Regel abgeleitet.",
+      "test": "Nächste Änderung: Seedraum mit drei Trennlagen bauen: nur A trennend, nur B trennend, keine trennend. Bewertung: 1 Punkt für trennende Erstwahl, 2 nur mit passender Folgerung. Prüfen: kein starres Schema mehr, Ratetreffer klar <25%, und Material/Score aus derselben Konzentrationsregel.",
+      "belegt": false
     }
   ],
   "dismissed": [
@@ -5483,51 +5555,19 @@
         "Startmaterial wiederholt sich"
       ],
       "stand": "M04-V01"
-    }
-  ],
-  "active": {
-    "tag": "M05",
-    "target": {
+    },
+    {
       "titel": "Salzprobe durch Verdünnen statt Ablesen",
       "ziel": "Lernziel: Eine Stoffmenge über eine Gegenprobe prüfen. SuS sollen erst eines von zwei Gläsern gezielt mit Wasser verdünnen und dann aus der veränderten Geschmacks-/Leitfähigkeitsbeobachtung folgern, ob beide vorher gleich konzentriert waren oder nur gleich viel Salz enthielten.",
-      "fach": "Chemie/Naturwissenschaft 7–9. Ungewöhnliche Handlungskette: erst Zustand selbst verändern, dann denselben Vergleich erneut auswerten. Beobachtbar ist nicht bloß ein Urteil, sondern ob die gewählte Verdünnung den Unterschied zwischen „gleiche Konzentration“ und „gleiche Salzmenge“ tatsächlich sichtbar macht.",
-      "fehlstrategie": "Zentrale Fehlstrategie: Nur Anfangswerte oder gleiches Aussehen vergleichen und „gleich salzig“ mit „gleich viel Salz“ verwechseln. Typisch auch: das größere Glas verdünnen, weil es auffälliger ist, ohne zu prüfen, ob genau diese Änderung die konkurrierenden Erklärungen trennt.",
-      "vergleich": "Nächster vorhandener Standard wäre Tabelle/Quiz zu Konzentration. Neu sichtbar wird hier der Denkschritt „trennende Änderung wählen“. Gleiches Endurteil nach derselben Schlussauswahl kann je nach erstem Eingriff verschieden bewertet werden, weil nur eine Verdünnung eine fachlich aussagekräftige Gegenprobe erzeugt.",
-      "erfolg": "Vollerfolg: Die erste Aktion erzeugt zwei unterscheidbare Zustände; danach führt dieselbe Schlusswahl einmal zu 2 und einmal nur zu 0/1. 2 Punkte nur, wenn die Verdünnung eine der beiden Erklärungen ausschließt und die Begründung zu diesem beobachteten Unterschied passt. 1 Punkt für richtiges Urteil ohne trennenden Nachweis.",
-      "versagen": "Gescheitert wäre die Idee, wenn dieselbe volle Begründung auch ohne Verdünnung oder nach beliebiger Verdünnung möglich bleibt. Ebenfalls Scheitern: Der erste Eingriff ändert nur Zahlenoptik, nicht die fachlich prüfbare Lage; oder zufälliges Klicken erreicht häufig 2 Punkte, weil die Schlusswahl die Hauptarbeit übernimmt."
-    },
-    "turn": 3,
-    "best": "M05-V01",
-    "last": "M05-V02",
-    "failed": {
-      "technik": 1
-    },
-    "open": [],
-    "phase": "Baue die Aufgabe fachlich neu auf: Anfangsbeobachtung darf beide Deutungen offenlassen. Zeige vor Schritt 1 keinen Befund, der gleiche Konzentration festlegt. Berechne für beide Hypothesen die Nachbeobachtung nach jeder Verdünnung aus derselben Regel; 2 Punkte nur bei trennender Probe + passender Folgerung. Prüfe erneut: Pflicht: Für seed 374981 muss ohne Erstklick keine Deutung eindeutig sein. Nach beiden möglichen Verdünnungen die Vorhersagen unter Hypothese I/II getrennt ableiten. Nur wenn die gewählte Verdünnung verschiedene Vorhersagen erzeugt, darf eine Schlussoption 2 geben; ungeeignete Probe höchstens 1. Kontrollfall: Früherer Erfolg, erneut geprüft: Die Aufgabenidentität bleibt erhalten: erst eingreifen, dann folgern; verschiedene Erstklicks erzeugen verschiedenes Material. Erneuter Ausgang: Das genügt nicht. Die Sichtänderung belegt die Trennkraft nicht aus derselben Fachregel wie die Bewertung.",
-    "seeds": [
-      374981,
-      1303484,
-      2808734,
-      3337814,
-      4422052,
-      5551664,
-      6167956,
-      7231882,
-      8818924,
-      9186305,
-      10049686,
-      11366149,
-      12008276,
-      13118880,
-      14542840,
-      15224704,
-      16383149,
-      17505483,
-      18453640,
-      19591190
-    ],
-    "cause": "technik"
-  },
+      "mechanik": "2 Punkte nur bei trennender Verdünnung des kleineren Glases und passender Folgerung; ungeeignete Verdünnung gibt höchstens 1 für 'nicht trennbar'.",
+      "entscheidung": "Offen zurückgestellt",
+      "grund": [
+        "Startmaterial wiederholt sich"
+      ],
+      "stand": "M05-V01"
+    }
+  ],
+  "active": null,
   "focusImage": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "reused": [
     {
