@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Der neue Nachweis ist gegenüber Auswahl/Zuordnung nur dann echt, wenn gleiche Endwahl nach verschiedenem Erstfilter anders gewertet wird. Das leistet V03 formal. Aber der sichtbare Zustand hängt nur von carrier=seed%2 ab; Form, Ort, Farbwort und Schleiertext ändern die Fachlage nicht. Startbilder sind daher oft nur Varianten derselben Aufgabe.",
+  "gegenfall": "Kleinstmöglicher Unterrichtsgegenfall: Lehrkraft macht nur „leichterer Text“ oder „Bild weg“. Dann bleibt derselbe Leistungsnachweis als reine Zweischritt-Auswahl [passender Filter → passende Aussage] möglich; das Mischbild trägt die Entscheidung fachlich kaum. Ebenso bei anderer Klasse: gleiche Regel, keine neue beobachtbare Kompetenz.",
+  "eingriff": "Vergleiche mit dem besten Standardformat „Welcher Farbstoff markiert?“. Prüfe eine Fassung ohne Startbild-Details: Nur drei Filter, danach die vier Aussagen. Wenn damit dieselbe Bewertung möglich bleibt, fehlt Mehrwert. Zusätzlich alle abhängigen Daten aus mehr als seed%2 ableiten; sonst ändern Lehrerparameter nur Oberfläche, nicht Fachfall.",
+  "kontrolle": "Positiv bleibt: seed 759226 trennt [0,0]=2 von [1,0]=0 und [1,2]=1. Zu prüfen ist aber eine Lehreränderung: andere Zahlen/Wörter/Bild weg. Erwartung: Fachlage und cases müssen neu aus denselben Parametern berechnet werden. Bisher ist nur die Trägerfarbe neu; andere Seed-Details sind dekorativ und nicht bewertungsrelevant.",
+  "ursache": "bewertung",
+  "urteil": "offen"
+}
