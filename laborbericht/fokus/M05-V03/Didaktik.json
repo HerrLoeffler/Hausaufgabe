@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Bewertungswiderspruch belegt: Für seed 374981 ist [0,3] fachlich als Teilerfolg plausibel, tatsächlich aber 0. Der Erstschritt wählt die trennende Verdünnung korrekt; nur die Schlussfolgerung ist falsch. Zudem liefert Schritt 2 die Hypothesenfolgen schon ausformuliert, statt sie aus der Handlung ableiten zu lassen.",
+  "gegenfall": "Seed 374981: Nach A+20 ml stehen 140 ml/140 ml. I sagt: A schwächer. II sagt: gleich stark. Beobachtung: A schwächer. Damit ist II ausgeschlossen. [0,2] erhält 2, [0,3] aber 0 statt eines Teilpunkts. Ohne Interaktion als eigener Denkschritt bliebe fast nur Textauswahl zwischen vorgegebenen Deutungen.",
+  "eingriff": "Teilpunkte getrennt vergeben: 1 Punkt für trennende Erstwahl, weiterer Punkt für passende Folgerung. Schritt 2 nicht beide Vorhersagen fertig vorsagen; stattdessen nur neue Beobachtung zeigen. Dann muss die Lernhandlung die Vorhersage selbst erzeugen. Zusätzlich Randfälle prüfen, in denen beide Verdünnungen trennen bzw. keine trennen.",
+  "kontrolle": "Altfehler nachprüfen: seed 374981, [0,3] muss 1 geben. [0,2] bleibt 2. Ungeeignete Erstwahl mit richtiger Endaussage höchstens 1. Prüfen, ob Beispiele fachlich wirklich variieren: nicht nur Volumina tauschen, sondern Fälle mit anderer Trennlage. Wenn Interaktion entfernt wird und volle Leistung bleibt, ist das Modell nicht tragfähig.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
