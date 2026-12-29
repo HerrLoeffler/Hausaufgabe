@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Widerlegung gelungen: Die mitgelieferte Referenz „alternative“ ist fachlich nicht gleichwertig bewertet. Bei seed 220641 liefert actions [4,1] nur 1 Punkt. Nach Schritt 1 bleibt links Büro/Bibliothek, rechts Büro; das ist derselbe Trennfall wie spiegelbildlich bei [1,0], aber score bleibt <2.",
+  "gegenfall": "Kürzester konkrete Unterschied: seed 220641. Weg A [1,0] ⇒ 2 Punkte. Weg B [4,1] ⇒ 1 Punkt. Beide erzeugen verschiedene Restmengen auf links/rechts, also unabhängige Belege nach Widerruf eines Seitenastes. Die neue Fassung löst den alten Einwand daher nicht vollständig.",
+  "eingriff": "Bewertung an der Fachregel statt an side===3 festmachen: 2 Punkte für jeden genau einen Seiten-Widerruf, nach dem eine Seite einen Ursprung verliert und die andere ihn behält, plus passende Schlusswahl „Unabhängig belegt“. cases.alternative dann aus derselben Regel ableiten, nicht hart codieren.",
+  "kontrolle": "Pflichttest: seed 220641 mit [1,0] und [4,0] bzw. [4,1] je nach Schlussbedeutung symmetrisch prüfen. Zusätzlich einen Seed, bei dem der andere Seitenast vorne steht. Rücknahmebedingung: Wenn nur ein festes Label oder nur linksseitiger Widerruf 2 Punkte gibt, bleibt der Fehler bestehen.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
