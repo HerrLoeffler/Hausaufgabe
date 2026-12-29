@@ -1,6 +1,6 @@
 # GC-TIKTOK-01 · GradeCrew auf TikTok
 
-Stand 2026-12-29T12:33:15Z · ausführender Fachchat TikTok im Auftrag Martins · Chatlink unbekannt · Profil gespeichert, gemeinsame Kontoadresse blockiert. Keine Übernahme.
+Stand 2026-12-29T12:42:54Z · ausführender Fachchat TikTok im Auftrag Martins · Chatlink unbekannt · Profil gespeichert, gemeinsame Kontoadresse blockiert. Keine Übernahme.
 
 ## Ziel und Abnahme
 
@@ -32,7 +32,7 @@ Nach dem Zwischenstand `4747543af412c4049b337f786ab3c0cd53079e61` hat Martin die
 - [TikTok @grade_crew](https://www.tiktok.com/@grade_crew) über die eigene Profilnavigation und „Profil bearbeiten“ identifiziert. [Instagram](https://www.instagram.com/grade_crew/) ebenfalls als eigenes gleichnamiges Profil geprüft. Dasselbe Logo mit identischer PNG-Prüfsumme und derselbe Anzeigename „GradeCrew | Digitale Tests“. Nur der TikTok-Spitzname wurde geändert. Der Benutzername und die Profiladresse blieben gleich. Erneute Spitznamenänderung laut Dialog erst nach sieben Tagen.
 - [Hootsuite zur Profilgestaltung](https://blog.hootsuite.com/tiktok-for-business/) empfiehlt ein wiedererkennbares Logo und ein konkretes Ziel in der Bio. Die [TikTok-Beispiele für Bildung](https://newsroom.tiktok.com/die-community-bildet-sich-weiter-lernenmittiktok-geht-in-die-zweite-runde?lang=de-DE) zeigen kurze Erklärformate. Daraus folgen ein einheitlicher Auftritt und der Verweis auf die direkt ausprobierbare Testvorschau. Keine unbestätigten Kontingente oder Leistungsversprechen.
 - Name, Kreisbeschnitt und dreizeilige Bio (77/80) vor dem Speichern geprüft. TikTok meldete „Profil wurde aktualisiert“. Kurzzeitig alte Werte, danach Profiladresse separat geladen, Logo visuell und Text auch nach erneutem Laden im deutschen Tab bestätigt. Keine Doppeländerung. Die Webmaske bietet kein Website-Feld, die Domain steht als Text. Keine Videos hochgeladen, keine Anzeigen, keine Änderungen am Kontotyp.
-- Profiltext auf TikTok
+- Erste Profilfassung vor der Präzisierung
 
 > Für Lehrkräfte 🐧<br>
 > Tests erstellen & auswerten<br>
@@ -48,6 +48,16 @@ Nach dem Zwischenstand `4747543af412c4049b337f786ab3c0cd53079e61` hat Martin die
 ## Lokaler Clip
 
 Unter `outputs/GradeCrew-TikTok` liegen `GradeCrew-Mathe.mp4`, `Titelbild.png`, `Beitrag.txt`, `Profil.txt` und das Logo. Die Frage zum Punkt A greift die erste der zehn Aufgaben auf der öffentlichen Website auf. Eigene Koordinatenanimation mit vertauschten Werten, Auflösung und den vorhandenen Projektfiguren. Nur selbst erzeugte Geräusche. Gestaltung nach [TikToks Hinweisen zu kurzen, vertikalen Clips](https://ads.tiktok.com/resources/help/article/creative-best-practices?lang=de). Vollständiger lokaler Durchlauf mit FFmpeg über 450 Frames, 15 Sekunden, H.264, 1080 × 1920, 30 fps und AAC. Zwölf Einzelbilder und Koordinatenfolge geprüft. Weder hochgeladen noch veröffentlicht. Keine Freigabe zur Veröffentlichung, keine Produkt- oder Releaseänderung.
+
+## Martins Schwerpunkt „Digitale Tests“
+
+Nach `c935487b9444d8b0175269e834c59d59f357fee5` den Produktbegriff direkt an den Anfang gesetzt. Profilname, Benutzername und Logo bleiben unverändert. Der Verweis auf zehn Aufgaben bezieht sich auf die öffentliche Demo. TikTok hat die Bio mit 80/80 Zeichen als aktualisiert bestätigt. Direkt nach dem Speichern war vorübergehend noch der alte Text sichtbar. Nach dem Neuladen stimmten alle drei sichtbaren Zeilen mit dem vorbereiteten Text überein. Kein zweiter Speicherversuch.
+
+> Digitale Tests für Lehrkräfte 🐧<br>
+> Demo mit 10 Aufgaben & Impressum<br>
+> → gradecrew.de
+
+Neue lokale Fassung `GradeCrew-Digitale-Tests.mp4` mit `Titelbild-Digitale-Tests.png` im bisherigen Ausgabeordner. Der Einstieg benennt digitale Tests, die Schlusskarte nennt Erstellen und Auswerten mit GradeCrew. Beitrag und Profiltext sind aktualisiert. FFmpeg hat 450 Frames vollständig dekodiert, 15 Sekunden bei 1080 × 1920 und 30 fps. Beginn, Auflösung und Schlusskarte visuell geprüft. Keine Veröffentlichung des Videos oder Änderung am Instagram-Konto. Die bisherigen E-Mail-Grenzen bleiben bestehen.
 
 ## Nächster Schritt
 
