@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Die volle Wertung hängt nur am Widerruf einer Seitenkante. Der 2. Klick („welche Meldung zuerst?“) ändert die Bewertung nicht fachlich; in cases sind Lösung und Alternative beide mit 2 Punkten. Damit ist der neue Nachweis nicht stärker als Quellen zurückverfolgen plus Schlussauswahl im bekannten Format.",
+  "gegenfall": "Kleinstfall seed 220641: [4,0,1] und [4,1,1] geben beide 2 Punkte. Gleicher Widerruf, gleiche Schlussaussage, nur andere Prüf-Reihenfolge. Also wird nicht belegt, dass die zuerst veränderte Kette die Folgerung fachlich steuert. Der Zusatzschritt ist für die Bestnote entbehrlich.",
+  "eingriff": "Vergleich mit Standard „Quellen markieren/zuordnen“: Wenn man den Reihenfolgeklick entfernt und direkt nach dem Widerruf urteilen lässt, bleibt derselbe Leistungsnachweis erhalten. Nötig wäre stattdessen eine Bewertung, bei der zwei verschiedene erste Widerrufe bei gleicher Schlusswahl verschieden abschneiden und der Unterschied im Material sichtbar ist.",
+  "kontrolle": "Abhängige Daten werden teils neu berechnet: Nach Widerruf ändern sich „Übrig links/rechts“ aus roots(). Aber Fachdaten variieren zu wenig: Startmaterial wiederholt sich schon laut Technikbefund; andere Zahlen/leichterer Text/Bild weg ändern die Methode nicht. Für andere Klassen bleibt es dieselbe Kettenlese-Aufgabe.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
