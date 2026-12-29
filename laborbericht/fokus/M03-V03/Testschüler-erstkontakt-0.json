@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Es gibt zwei Kandidaten-Reihenfolgen: A und B. Ich soll genau ein Modul abschalten und dann eine Zahl testen, aber die Zahl fehlt noch.",
+  "huerde": "Unklar, welche Zahl getestet werden soll; ohne die Zahl kann ich nur ein Modul wählen. Ich wähle das erste Modul als naheliegende erste Aktion.",
+  "aktion": 0,
+  "geraten": true
+}
