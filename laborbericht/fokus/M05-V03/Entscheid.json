@@ -1,0 +1,8 @@
+{
+  "befund": "Größte belegte Hürde: Vollwertung ist weiter über eine Abkürzung erreichbar. Kritiker belegt ein seed-übergreifendes Schema „kleineres Startglas wählen, dann Schluss 0“; zudem 20% Volltreffer durch Raten. Damit zeigt die Aufgabe nicht zuverlässig die beabsichtigte Gegenprobe, sondern oft nur Volumenheuristik.",
+  "auftrag": "Baue die Trennkraft so um, dass sie nicht allgemein am kleineren Startvolumen hängt. Erzeuge fachlich verschiedene Seeds mit drei Lagen: nur A trennend, nur B trennend, beide trennend/keine trennend. Score aus EINER Konzentrationsregel: 1 Punkt für trennende Erstwahl, 2 nur mit passender Folgerung; ungeeignete Probe höchstens 1.",
+  "gegenprobe": "Pflichttest über mehrere Seeds statt Einzelfall: Für mindestens je einen Seed muss [A,...]=2 und [B,...]<2, für einen anderen [B,...]=2 und [A,...]<2; zusätzlich ein Seed mit keiner trennenden Verdünnung, dort nie 2. Danach alle Endwege zählen: kein starres Schema und Volltreffer durch Raten klar unter 25%.",
+  "ruecknahme": "Wenn die Trennlage weiter immer aus „kleineres Glas“ folgt oder 2 Punkte ohne echte Unterscheidung der Hypothesen erreichbar bleiben, diese Fassung zurücknehmen. Ebenso zurücknehmen, wenn nur Text umformuliert wird, aber die Seed-Verteilung die Abkürzung nicht bricht.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
