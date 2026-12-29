@@ -1,0 +1,6 @@
+{
+  "vorlaeufer": "Stärkster Vorläufer ist das frühere Kontrollpaar/Quellenbeleg: gezielt eingreifen, dann gleiche Folgeantwort je nach erstem Eingriff verschieden bewerten. Neu behauptet ist nur: Die Sperre erzeugt schon in Schritt 1 einen beobachtbaren Zustand. Genau dieser Sofortbefund fehlt in M02-V01 noch.",
+  "luecke": "Die fachliche Entscheidung fehlt direkt nach der Erstsperre: Welche Sperre trennt die Quellen wirklich, weil sie sofort ein anderes Signal/kein-Signal-Muster erzeugt? Bisher wird nur benannt, was geschlossen ist. So bleibt die Isolierhandlung gegen bloßes Ablesen zu schwach belegt.",
+  "widerlegung": "Widerlegung der Neuheit: Wenn play nach [0] und [2] nur im Fensternamen anders ist, ist es keine neue Methode, sondern der alte Kontrollpaar-Fall mit verspäteter Beobachtung. Dann trägt nicht die selbst erzeugte Sperre den Nachweis, sondern weiter erst die spätere Auswahl/Deutung.",
+  "messung": "Gegen Vorgänger ist nur dann etwas verbessert, wenn nach actions=[i] material fachlich verschieden wird und dieselbe Folge Prüfluke+Quellenwahl einmal 2, einmal 0/1 ergibt. Vorliegende Belege sichern erst die zweite Forderung ([1,0,0] vs [2,0,0]; [1,0,1] vs [2,0,1]), nicht den Sofortbefund."
+}
