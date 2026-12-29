@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Es gibt zwei Kandidatenfolgen: A ist +4 dann ·5, B ist ·5 dann +4. Ich schalte zuerst das erste Modul aus.",
+  "huerde": "Unklar bleibt, ob mit dem Ausschalten genau A oder nur ein Teil der Folge gemeint ist; ich nehme die erste sichtbare Option.",
+  "aktion": 0,
+  "geraten": true
+}
