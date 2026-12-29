@@ -1,6 +1,6 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M04-V03/Entwickler.json abgerechnet
+**In Arbeit** · M04-V03 · 20 Varianten und zwei verdeckte Proben
 
 265 API-Belege · 4.347636 USD inkl. Vorverbrauch · 10.496 von 30 EUR mit Puffer und Reservierungen
 

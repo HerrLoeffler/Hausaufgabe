@@ -1,0 +1,740 @@
+{
+  "ok": false,
+  "passed": 0,
+  "total": 22,
+  "defects": [
+    {
+      "seed": 3199761,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "also": 220641
+    },
+    {
+      "seed": 220641,
+      "actions": [
+        4,
+        1
+      ],
+      "reason": "Referenzweg falsch gewertet oder nicht abgeschlossen",
+      "case": "alternative",
+      "expected": 2,
+      "observed": 1
+    }
+  ],
+  "public": [
+    {
+      "seed": 220641,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Probe startet heute. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Bibliothek.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Probe startet heute“",
+        "Bibliothek → Linke Meldung zu „Probe startet heute“",
+        "Büro → Schwarzes Brett",
+        "Schwarzes Brett → Linke Meldung zu „Probe startet heute“",
+        "Bibliothek → Rechte Meldung zu „Probe startet heute“"
+      ]
+    },
+    {
+      "seed": 1340015,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Brücke bleibt offen. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Sporthalle.",
+      "choices": [
+        "Café → Schwarzes Brett",
+        "Sporthalle → Linke Meldung zu „Brücke bleibt offen“",
+        "Sporthalle → Rechte Meldung zu „Brücke bleibt offen“",
+        "Schwarzes Brett → Linke Meldung zu „Brücke bleibt offen“",
+        "Schwarzes Brett → Rechte Meldung zu „Brücke bleibt offen“"
+      ]
+    },
+    {
+      "seed": 2865302,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Halle bleibt zu. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Busdepot.",
+      "choices": [
+        "Schwarzes Brett → Linke Meldung zu „Halle bleibt zu“",
+        "Werkstatt → Schwarzes Brett",
+        "Busdepot → Rechte Meldung zu „Halle bleibt zu“",
+        "Busdepot → Linke Meldung zu „Halle bleibt zu“",
+        "Schwarzes Brett → Rechte Meldung zu „Halle bleibt zu“"
+      ]
+    },
+    {
+      "seed": 3199761,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Probe startet heute. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Bibliothek.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Probe startet heute“",
+        "Bibliothek → Linke Meldung zu „Probe startet heute“",
+        "Büro → Schwarzes Brett",
+        "Schwarzes Brett → Linke Meldung zu „Probe startet heute“",
+        "Bibliothek → Rechte Meldung zu „Probe startet heute“"
+      ]
+    },
+    {
+      "seed": 4365926,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Halle bleibt zu. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Hauswart.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Halle bleibt zu“",
+        "Hauswart → Linke Meldung zu „Halle bleibt zu“",
+        "Sporthalle → Schwarzes Brett",
+        "Schwarzes Brett → Linke Meldung zu „Halle bleibt zu“",
+        "Hauswart → Rechte Meldung zu „Halle bleibt zu“"
+      ]
+    },
+    {
+      "seed": 5897253,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Probe startet heute. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Archiv.",
+      "choices": [
+        "Schwarzes Brett → Linke Meldung zu „Probe startet heute“",
+        "Kiosk → Schwarzes Brett",
+        "Schwarzes Brett → Rechte Meldung zu „Probe startet heute“",
+        "Archiv → Rechte Meldung zu „Probe startet heute“",
+        "Archiv → Linke Meldung zu „Probe startet heute“"
+      ]
+    },
+    {
+      "seed": 6455251,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Bus kommt später. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Bibliothek.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Bus kommt später“",
+        "Bibliothek → Linke Meldung zu „Bus kommt später“",
+        "Büro → Schwarzes Brett",
+        "Schwarzes Brett → Linke Meldung zu „Bus kommt später“",
+        "Bibliothek → Rechte Meldung zu „Bus kommt später“"
+      ]
+    },
+    {
+      "seed": 7132788,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Markt fällt aus. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Café.",
+      "choices": [
+        "Schwarzes Brett → Linke Meldung zu „Markt fällt aus“",
+        "Verein → Schwarzes Brett",
+        "Schwarzes Brett → Rechte Meldung zu „Markt fällt aus“",
+        "Café → Rechte Meldung zu „Markt fällt aus“",
+        "Café → Linke Meldung zu „Markt fällt aus“"
+      ]
+    },
+    {
+      "seed": 8564534,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Halle bleibt zu. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Kiosk.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Halle bleibt zu“",
+        "Schwarzes Brett → Linke Meldung zu „Halle bleibt zu“",
+        "Bibliothek → Schwarzes Brett",
+        "Kiosk → Rechte Meldung zu „Halle bleibt zu“",
+        "Kiosk → Linke Meldung zu „Halle bleibt zu“"
+      ]
+    },
+    {
+      "seed": 9576723,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Probe startet heute. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Archiv.",
+      "choices": [
+        "Schwarzes Brett → Linke Meldung zu „Probe startet heute“",
+        "Kiosk → Schwarzes Brett",
+        "Schwarzes Brett → Rechte Meldung zu „Probe startet heute“",
+        "Archiv → Rechte Meldung zu „Probe startet heute“",
+        "Archiv → Linke Meldung zu „Probe startet heute“"
+      ]
+    },
+    {
+      "seed": 10610706,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Markt fällt aus. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Hauswart.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Markt fällt aus“",
+        "Hauswart → Linke Meldung zu „Markt fällt aus“",
+        "Sporthalle → Schwarzes Brett",
+        "Schwarzes Brett → Linke Meldung zu „Markt fällt aus“",
+        "Hauswart → Rechte Meldung zu „Markt fällt aus“"
+      ]
+    },
+    {
+      "seed": 11822167,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Bus kommt später. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Werkstatt.",
+      "choices": [
+        "Schwarzes Brett → Linke Meldung zu „Bus kommt später“",
+        "Busdepot → Schwarzes Brett",
+        "Werkstatt → Rechte Meldung zu „Bus kommt später“",
+        "Werkstatt → Linke Meldung zu „Bus kommt später“",
+        "Schwarzes Brett → Rechte Meldung zu „Bus kommt später“"
+      ]
+    },
+    {
+      "seed": 12170297,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Brücke bleibt offen. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Werkstatt.",
+      "choices": [
+        "Schwarzes Brett → Linke Meldung zu „Brücke bleibt offen“",
+        "Busdepot → Schwarzes Brett",
+        "Werkstatt → Rechte Meldung zu „Brücke bleibt offen“",
+        "Werkstatt → Linke Meldung zu „Brücke bleibt offen“",
+        "Schwarzes Brett → Rechte Meldung zu „Brücke bleibt offen“"
+      ]
+    },
+    {
+      "seed": 13790204,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Halle bleibt zu. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Kiosk.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Halle bleibt zu“",
+        "Schwarzes Brett → Linke Meldung zu „Halle bleibt zu“",
+        "Bibliothek → Schwarzes Brett",
+        "Kiosk → Rechte Meldung zu „Halle bleibt zu“",
+        "Kiosk → Linke Meldung zu „Halle bleibt zu“"
+      ]
+    },
+    {
+      "seed": 14512138,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Fest beginnt früher. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Café.",
+      "choices": [
+        "Schwarzes Brett → Linke Meldung zu „Fest beginnt früher“",
+        "Verein → Schwarzes Brett",
+        "Schwarzes Brett → Rechte Meldung zu „Fest beginnt früher“",
+        "Café → Rechte Meldung zu „Fest beginnt früher“",
+        "Café → Linke Meldung zu „Fest beginnt früher“"
+      ]
+    },
+    {
+      "seed": 15040726,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Fest beginnt früher. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Hauswart.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Fest beginnt früher“",
+        "Hauswart → Linke Meldung zu „Fest beginnt früher“",
+        "Sporthalle → Schwarzes Brett",
+        "Schwarzes Brett → Linke Meldung zu „Fest beginnt früher“",
+        "Hauswart → Rechte Meldung zu „Fest beginnt früher“"
+      ]
+    },
+    {
+      "seed": 16867354,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Fest beginnt früher. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Kiosk.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Fest beginnt früher“",
+        "Schwarzes Brett → Linke Meldung zu „Fest beginnt früher“",
+        "Bibliothek → Schwarzes Brett",
+        "Kiosk → Rechte Meldung zu „Fest beginnt früher“",
+        "Kiosk → Linke Meldung zu „Fest beginnt früher“"
+      ]
+    },
+    {
+      "seed": 17276584,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Fest beginnt früher. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Kiosk.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Fest beginnt früher“",
+        "Schwarzes Brett → Linke Meldung zu „Fest beginnt früher“",
+        "Bibliothek → Schwarzes Brett",
+        "Kiosk → Rechte Meldung zu „Fest beginnt früher“",
+        "Kiosk → Linke Meldung zu „Fest beginnt früher“"
+      ]
+    },
+    {
+      "seed": 18062216,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Halle bleibt zu. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Hauswart.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Halle bleibt zu“",
+        "Hauswart → Linke Meldung zu „Halle bleibt zu“",
+        "Sporthalle → Schwarzes Brett",
+        "Schwarzes Brett → Linke Meldung zu „Halle bleibt zu“",
+        "Hauswart → Rechte Meldung zu „Halle bleibt zu“"
+      ]
+    },
+    {
+      "seed": 19504794,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Markt fällt aus. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Kiosk.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Markt fällt aus“",
+        "Schwarzes Brett → Linke Meldung zu „Markt fällt aus“",
+        "Bibliothek → Schwarzes Brett",
+        "Kiosk → Rechte Meldung zu „Markt fällt aus“",
+        "Kiosk → Linke Meldung zu „Markt fällt aus“"
+      ]
+    },
+    {
+      "seed": 30356014,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Fest beginnt früher. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Kiosk.",
+      "choices": [
+        "Schwarzes Brett → Rechte Meldung zu „Fest beginnt früher“",
+        "Schwarzes Brett → Linke Meldung zu „Fest beginnt früher“",
+        "Bibliothek → Schwarzes Brett",
+        "Kiosk → Rechte Meldung zu „Fest beginnt früher“",
+        "Kiosk → Linke Meldung zu „Fest beginnt früher“"
+      ]
+    },
+    {
+      "seed": 53000005,
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen noch unabhängig belegt sind oder nur dieselbe Quelle doppelt zählen.",
+      "material": "Zwei Meldungen melden: Bus kommt später. Das Schwarze Brett gibt beide weiter. Zusätzlich gibt es direkte Hinweise von Sporthalle.",
+      "choices": [
+        "Café → Schwarzes Brett",
+        "Sporthalle → Linke Meldung zu „Bus kommt später“",
+        "Sporthalle → Rechte Meldung zu „Bus kommt später“",
+        "Schwarzes Brett → Linke Meldung zu „Bus kommt später“",
+        "Schwarzes Brett → Rechte Meldung zu „Bus kommt später“"
+      ]
+    }
+  ],
+  "private": [
+    {
+      "seed": 220641,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        4,
+        1
+      ],
+      "partial": [
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 1340015,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2865302,
+      "solution": [
+        3,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        1
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 3199761,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        4,
+        1
+      ],
+      "partial": [
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 4365926,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        4,
+        1
+      ],
+      "partial": [
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 5897253,
+      "solution": [
+        4,
+        0
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        1,
+        1
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 6455251,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        4,
+        1
+      ],
+      "partial": [
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 7132788,
+      "solution": [
+        4,
+        0
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        1,
+        1
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 8564534,
+      "solution": [
+        4,
+        0
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 9576723,
+      "solution": [
+        4,
+        0
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        1,
+        1
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 10610706,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        4,
+        1
+      ],
+      "partial": [
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 11822167,
+      "solution": [
+        3,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        1
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 12170297,
+      "solution": [
+        3,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        1
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 13790204,
+      "solution": [
+        4,
+        0
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 14512138,
+      "solution": [
+        4,
+        0
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        1,
+        1
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 15040726,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        4,
+        1
+      ],
+      "partial": [
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 16867354,
+      "solution": [
+        4,
+        0
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 17276584,
+      "solution": [
+        4,
+        0
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 18062216,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        4,
+        1
+      ],
+      "partial": [
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 19504794,
+      "solution": [
+        4,
+        0
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 30356014,
+      "solution": [
+        4,
+        0
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        2,
+        1
+      ],
+      "wrong": [
+        2,
+        0
+      ]
+    },
+    {
+      "seed": 53000005,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    }
+  ],
+  "guess": {
+    "attempts": 528,
+    "full": 54,
+    "firstFull": 0,
+    "lastFull": 0
+  },
+  "failedSeeds": [
+    220641,
+    1340015,
+    2865302,
+    3199761,
+    4365926,
+    5897253,
+    6455251,
+    7132788,
+    8564534,
+    9576723,
+    10610706,
+    11822167,
+    12170297,
+    13790204,
+    14512138,
+    15040726,
+    16867354,
+    17276584,
+    18062216,
+    19504794,
+    30356014,
+    53000005
+  ]
+}
