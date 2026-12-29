@@ -1,0 +1,8 @@
+{
+  "befund": "Groesste belegte Huerde: Die 2 Punkte belegen den neuen Nachweis noch nicht. Feste Muster treffen zu oft voll, und mindestens ein Vollweg ist auch als Standardsperre lesbar. Beleg: [0,0] erzielt ueber viele Seeds haeufig 2; seed 1161638 trennt zwar [1,0]<2, aber der Mehrwert der Methode bleibt seeduebergreifend offen.",
+  "auftrag": "Baue seed-Erzeugung und score aus EINER Netzregel so um, dass fuer denselben Claim je Seed genau ein trennender Ersteingriff 2 tragen kann und mindestens ein plausibler Ersteingriff nur 1/0. Variiere richtigen Claim und trennenden Ersteingriff ueber Seeds. Pflicht: 1161638 [1,0]<2, 339909 [1,1]=2, starre Muster [0,0],[1,1],[2,1] je <25% Volltreffer.",
+  "gegenprobe": "Pruefe fuer viele Seeds denselben Claim nach zwei Ersteingriffen: einmal 2, einmal <2. Spiele jeweils cases.solution/alternative/partial/wrong in play nach. Ruecknahme, wenn ein starres 2-Klick-Muster weiter haeufig 2 gibt oder Vollpunkte ohne unterscheidbaren Trennbefund bleiben.",
+  "ruecknahme": "Letzte Fassung nicht als belegt behalten, wenn die Volltrefferquote fester Muster hoch bleibt oder der angebliche Trennnachweis weiter wie eine einfache Sperraufgabe funktioniert. Dann Ansatz offen sichern und Seed-/Netzlogik statt nur Text oder Labels aendern.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
