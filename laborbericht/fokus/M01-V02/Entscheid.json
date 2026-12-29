@@ -1,0 +1,8 @@
+{
+  "befund": "Größte belegte Hürde: Volle 2 Punkte bleiben durch Raten/Festmuster erreichbar. Bei 3 Trennstellen × 3 Deutungen sind 3 Volltreffer möglich; seed 395450 zeigt [0,1]=>2 ohne nötigen Nachweis. Damit ist die erste Handlung nicht unentbehrlich, der Zusatznutzen gegenüber einem gelesenen Kontrollpaar unbewiesen.",
+  "auftrag": "Baue die 2-Punkte-Regel auf beobachtungsgebundene Unterscheidung um: Nach der Trennung muss eine zweite Auswahl dieselbe Deutung je nach Erstbeobachtung verschieden bewerten oder zusätzlich eine Vergleichsbeobachtung verlangen. Vollpunkt nur, wenn der erste Eingriff fachlich nötig war; bloßes „parallel“ nach Einzelzweig reicht nicht.",
+  "gegenprobe": "Pflicht: gleicher seed, zwei verschiedene erste Trennungen, danach gleiche Folgeantwort. Diese Antwort muss einmal 2 und einmal 0/1 geben, aber nur bei sichtbar verschiedener Erstbeobachtung. Zusätzlich seed-übergreifend Festmuster [0,1],[1,1],[2,1] prüfen: Volltreffer deutlich unter 1/3; alter Kontrollweg [0,1] bei seed 395450 darf nur bleiben, wenn er echten Nachweis trägt.",
+  "ruecknahme": "Zurücknehmen, wenn man den Trennschritt gedanklich entfernen und dieselbe volle Leistung als gelesenen Fall/MC erhalten kann, wenn Festmuster weiter oft 2 geben oder wenn der belegte Alternativweg P-Zweig→parallel aus der Beobachtung heraus verschlechtert wird.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
