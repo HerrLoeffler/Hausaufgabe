@@ -1,5 +1,7 @@
 # GradeCrew – gemeinsame To-do-Liste
 
+- [ ] **GC-EXTENDED-QUESTION-TYPES-01 / OSKAR-0b9f576c · Labor-Infrastruktur**. [Entwicklungsserie #486](https://github.com/HerrLoeffler/Hausaufgabe/pull/486) mit acht Testify-Rollen auf GitHub Actions läuft. 30 EUR einmalig einschließlich Vorverbrauch. [Stand und Kosten](https://github.com/HerrLoeffler/Hausaufgabe/tree/automation/oskar-results-0b9f576c/laborbericht) und [Übergabe](workstreams/OSKAR-0b9f576c-actions.md) vor jeder Fortsetzung prüfen. Keine Parallelstarts. Abnahme und Übergabe an Lehrkräfte bleiben offen.
+
 - [x] **GC-PEDAGOGY-KB-01 · Automatische Wilma-Vorschläge Live und angenommen:** Quelle694/Hosting69a993a0, beide Origins215/215 Hashes,213 Dateien/Config und Tutorial ec7 erhalten; exakte CI40959952965 grün. Martin bestätigt Vorschläge ohne KI-Start; C1/2 per KI und D2/2 ohne API sind bestätigt gespeichert. Nur A/C haben Providerbelege: insgesamt2, konservativ2178MikroEUR, Reserve0. Neue Freitexte bleiben lehrerpflichtig. Weiterführende Qualitätstests und physische Geräteabnahme sind separat offen. [Beleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md).
 
 - [x] **GC-PEDAGOGY-KB-01 · Wilma Server-Präzisierung:** Backend54f ist veröffentlicht und durch den angenommenen Frontendstand694 ergänzt. Früherer Zwischenstand wird durch den aktuellen [Productionbeleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md) abgelöst.
