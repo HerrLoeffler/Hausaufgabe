@@ -25,6 +25,15 @@
   ],
   "workstreams": [
     {
+      "id": "gc-instagram-01",
+      "title": "GC-INSTAGRAM-01 · Instagram-Profil für Lehrkräfte",
+      "primaryBranch": "docs/gc-instagram-01",
+      "integrationTarget": "main",
+      "state": "active",
+      "handoff": "workstreams/gc-instagram-01.md",
+      "relatedBranches": []
+    },
+    {
       "id": "gc-pilot-funding-20261028",
       "title": "GC-PILOT-FUNDING-20261028: Pilotschulen und öffentliche Finanzierung (Recherche)",
       "primaryBranch": "docs/gc-pilot-funding-20261028",
