@@ -5,7 +5,14 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": null,
+  "pending": {
+    "key": "M07-V01/Forscher.json",
+    "request": "4b72674bacf4ff2dc8b298db1fcbbf2d27f5b2aea18f0ad700a314af3eb2e209",
+    "model": "gpt-5.4-2026-03-05",
+    "hold": 151303,
+    "inputCap": 37321,
+    "outputCap": 3200
+  },
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -4786,7 +4793,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M07 · Ziel fixiert",
+  "phase": "M07-V01/Forscher.json reserviert",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -6415,7 +6422,7 @@
       "erfolg": "2 Punkte nur, wenn die zuerst entfernte Art einen unterscheidbaren Bestandszustand erzeugt, der direkte und indirekte Erklärung trennt, und die Folgerung dazu passt. 1 Punkt für fachlich passende, aber nicht trennende Probe oder korrektes 'nicht entscheidbar'. 0 sonst.",
       "versagen": "Rücknahme, wenn dieselbe volle Deutung ohne das Entfernen möglich bleibt, wenn ein festes Klickmuster oft reicht oder wenn verschiedene erste Entfernungen keinen klar verschiedenen beobachtbaren Zustand erzeugen. Dann wäre die Handlung kein echter Leistungsnachweis."
     },
-    "turn": 0,
+    "turn": 1,
     "best": null,
     "last": null,
     "failed": {},
