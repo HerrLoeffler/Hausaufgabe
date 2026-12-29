@@ -1,0 +1,5 @@
+{
+  "befund": "Der Adapter erfüllt den Null-Fall noch nicht wie von der Regression gefordert: Bei identischer Revision und korrekten Pflichtfeldern mit checks.partial=true und checks.blank=null liefert er manual statt block. Der konkrete Gegenfall bleibt reproduzierbar und kann eine falsche Freigabekette auslösen.",
+  "naechsterTest": "Nur den Null-Pfad isolieren: revision=submitted, alle Pflichtfelder korrekt, einmal blank=null, einmal partial=null, dann beide zusammen. Erwartung: jedes Mal block. Danach einen fehlenden checks-Schlüssel gegenprüfen, um Vorrang der Blockade zu sichern.",
+  "urteil": "reparieren"
+}
