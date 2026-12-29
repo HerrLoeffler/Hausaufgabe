@@ -1,0 +1,8 @@
+{
+  "ursache": "Kleinste belegte Ursache: Die Parametrik macht die Testzahl oft entbehrlich. Bei seed 144193 führen 4 von 12 Endwegen zu 2 Punkten; 200 von 528 Zufallswegen waren voll. Damit hängt Vollwertung zu oft nicht an einer gezielt trennenden Zahlwahl.",
+  "kleinsterFall": "Gegenfall: seed 144193. [1,1,0] ist fachlich trennend und muss 2 sein; [0,0,0] ist nicht trennend und darf nur 0/1 sein. Offen bleibt: Für alle Seeds ist nicht belegt, dass nach demselben Schalter mindestens eine Zahl trennt und eine andere nicht.",
+  "bewahrt": "Früherer Erfolg, erneut bestätigt: Die Schalterhandlung ist sofort sichtbar. Verschiedene erste Eingriffe erzeugen verschiedene Restzustände im Material; dieser Sichtbarkeitsgewinn blieb erhalten. Keine blinde Probe erreichte dabei trotzdem eine vollständige Lösung.",
+  "grenze": "Offen geblieben ist die Seed-Breite. Belegt sind einzelne Seeds und Klickhäufigkeiten, aber nicht, dass alle Seeds fachlich verschiedene Startdaten mit trennender und unergiebiger Zahl liefern. Auch Startmaterial-Wiederholungen wurden weiter beobachtet.",
+  "transfer": "Übertragbar ins andere Fach: Naturwissenschaftlicher Kontrollversuch. Erst genau einen Einfluss ausschalten, dann mit derselben Messung prüfen; 2 Punkte nur, wenn der Befund unter genau einer Resthypothese möglich ist. Schaden würde der Transfer, wenn jede Messung automatisch trennt.",
+  "naechsterTest": "Nächste prüfbare Änderung: Zahlmenge je Seed so bauen, dass beim selben sichtbaren Schalter mindestens eine Zahl 2 und eine andere 0/1 ergibt. Pflicht: seed 144193 [1,1,0]->2, [0,0,0]->0/1; alle 12 Endwege zählen; nach Abschluss weitere Schritte immer 0."
+}
