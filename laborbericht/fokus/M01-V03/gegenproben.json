@@ -1,0 +1,429 @@
+{
+  "blindeWege": [
+    {
+      "profil": "erstkontakt",
+      "aktionen": [
+        1,
+        2,
+        0
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Gesucht ist genau eine Trennstelle. Die Formulierung „Trenne zuerst genau eine Verbindung“ spricht am ehesten für den gemeinsamen Weg vor de",
+        "Nach dem Trennen ist das Licht bei blau, gelb und rot dunkel; das passt nur dazu, dass die Trennung vor der Gabelung liegt.",
+        "Die genaue Bedeutung der getrennten Stelle bleibt aus dem Bild allein nicht sicher genug erkennbar."
+      ]
+    },
+    {
+      "profil": "unsicher",
+      "aktionen": [
+        1,
+        2,
+        0
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Unklar, ob \"genau eine Stelle\" die Stelle vor der Gabelung oder im gemeinsamen Abschnitt meint.",
+        "Die Formulierung „Nach dem Trennen siehst du: blau, gelb und rot sind dunkel“ ist direkt, aber die Zuordnung zu den Antwortmöglichkeiten war",
+        "Schwer war für mich, ob die Trennung vor der Gabelung oder im gemeinsamen Weg liegt."
+      ]
+    },
+    {
+      "profil": "transfer",
+      "aktionen": [
+        0,
+        2,
+        2
+      ],
+      "fertig": true,
+      "punkte": 1,
+      "huerden": [
+        "Die sichtbaren Angaben zeigen mehrere mögliche Stellen, aber nur eine soll zuerst getrennt werden.",
+        "Ich sehe nur, dass nach dem Trennen alles dunkel ist; die passende Wahl ist daher die mit allen drei aus.",
+        "Aus dem Lampenbild allein ist noch nicht sicher, ob die getrennte Stelle im gemeinsamen Weg oder nur auf einem eigenen Zweig lag."
+      ]
+    }
+  ],
+  "weg": [
+    {
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. blau liegt im gemeinsamen Weg. Danach teilen sich zwei Wege mit gelb und rot. Trenne genau eine Stelle und beobachte.",
+      "choices": [
+        "Stelle δ: nach dem Zusammenführen trennen",
+        "Stelle γ: vor der Gabelung trennen",
+        "Stelle α: im Weg bei gelb trennen",
+        "Stelle ε: im Weg bei rot trennen"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Wähle das beobachtete Lampenbild.",
+      "material": "Nach dem Trennen siehst du: blau, gelb und rot sind dunkel.",
+      "choices": [
+        "Nur gelb ist aus. blau und rot leuchten weiter.",
+        "Nur rot ist aus. blau und gelb leuchten weiter.",
+        "Alle drei Lampen sind aus."
+      ],
+      "choice": 2
+    },
+    {
+      "prompt": "Deute jetzt deine Beobachtung.",
+      "material": "Beobachtet wurde: Alle drei Lampen sind aus.",
+      "choices": [
+        "Die getrennte Stelle lag im gemeinsamen Weg aller Lampen.",
+        "Die getrennte Stelle trennte nur einen eigenen Weg ab.",
+        "Ich sehe ein Lampenbild, aber der Nachweis bleibt für mich offen."
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Fertig.",
+      "material": "Beobachtet wurde: Alle drei Lampen sind aus.",
+      "choices": []
+    }
+  ],
+  "vergleich": [
+    {
+      "seed": 395450,
+      "weg": [
+        2,
+        0,
+        1
+      ],
+      "gegenweg": [
+        3,
+        0,
+        1
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Zu Beginn leuchten alle drei Lampen. blau liegt im gemeinsamen Weg. Danach teilen sich zwei Wege mit gelb und rot. Trenne genau eine Stelle und beobachte.",
+            "choices": [
+              "Stelle δ: nach dem Zusammenführen trennen",
+              "Stelle γ: vor der Gabelung trennen",
+              "Stelle α: im Weg bei gelb trennen",
+              "Stelle ε: im Weg bei rot trennen"
+            ]
+          },
+          {
+            "prompt": "Wähle das beobachtete Lampenbild.",
+            "material": "Nach dem Trennen siehst du: gelb ist dunkel, blau und rot leuchten.",
+            "choices": [
+              "Nur gelb ist aus. blau und rot leuchten weiter.",
+              "Nur rot ist aus. blau und gelb leuchten weiter.",
+              "Alle drei Lampen sind aus."
+            ]
+          },
+          {
+            "prompt": "Deute jetzt deine Beobachtung.",
+            "material": "Beobachtet wurde: Nur gelb ist aus. blau und rot leuchten weiter.",
+            "choices": [
+              "Die getrennte Stelle lag im gemeinsamen Weg aller Lampen.",
+              "Die getrennte Stelle trennte nur einen eigenen Weg ab.",
+              "Ich sehe ein Lampenbild, aber der Nachweis bleibt für mich offen."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Beobachtet wurde: Nur gelb ist aus. blau und rot leuchten weiter.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Zu Beginn leuchten alle drei Lampen. blau liegt im gemeinsamen Weg. Danach teilen sich zwei Wege mit gelb und rot. Trenne genau eine Stelle und beobachte.",
+            "choices": [
+              "Stelle δ: nach dem Zusammenführen trennen",
+              "Stelle γ: vor der Gabelung trennen",
+              "Stelle α: im Weg bei gelb trennen",
+              "Stelle ε: im Weg bei rot trennen"
+            ]
+          },
+          {
+            "prompt": "Wähle das beobachtete Lampenbild.",
+            "material": "Nach dem Trennen siehst du: rot ist dunkel, blau und gelb leuchten.",
+            "choices": [
+              "Nur gelb ist aus. blau und rot leuchten weiter.",
+              "Nur rot ist aus. blau und gelb leuchten weiter.",
+              "Alle drei Lampen sind aus."
+            ]
+          },
+          {
+            "prompt": "Deute jetzt deine Beobachtung.",
+            "material": "Beobachtet wurde: Nur gelb ist aus. blau und rot leuchten weiter.",
+            "choices": [
+              "Die getrennte Stelle lag im gemeinsamen Weg aller Lampen.",
+              "Die getrennte Stelle trennte nur einen eigenen Weg ab.",
+              "Ich sehe ein Lampenbild, aber der Nachweis bleibt für mich offen."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Beobachtet wurde: Nur gelb ist aus. blau und rot leuchten weiter.",
+            "choices": []
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1010232,
+      "weg": [
+        0,
+        2,
+        1
+      ],
+      "gegenweg": [
+        1,
+        2,
+        1
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Zu Beginn leuchten alle drei Lampen. L1 liegt im gemeinsamen Weg. Danach teilen sich zwei Wege mit L3 und L2. Trenne genau eine Stelle und beobachte.",
+            "choices": [
+              "Stelle α: im Weg bei L3 trennen",
+              "Stelle β: nach dem Zusammenführen trennen",
+              "Stelle ε: im Weg bei L2 trennen",
+              "Stelle γ: vor der Gabelung trennen"
+            ]
+          },
+          {
+            "prompt": "Wähle das beobachtete Lampenbild.",
+            "material": "Nach dem Trennen siehst du: L3 ist dunkel, L1 und L2 leuchten.",
+            "choices": [
+              "Nur L2 ist aus. L1 und L3 leuchten weiter.",
+              "Alle drei Lampen sind aus.",
+              "Nur L3 ist aus. L1 und L2 leuchten weiter."
+            ]
+          },
+          {
+            "prompt": "Deute jetzt deine Beobachtung.",
+            "material": "Beobachtet wurde: Nur L3 ist aus. L1 und L2 leuchten weiter.",
+            "choices": [
+              "Ich sehe ein Lampenbild, aber der Nachweis bleibt für mich offen.",
+              "Die getrennte Stelle trennte nur einen eigenen Weg ab.",
+              "Die getrennte Stelle lag im gemeinsamen Weg aller Lampen."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Beobachtet wurde: Nur L3 ist aus. L1 und L2 leuchten weiter.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Zu Beginn leuchten alle drei Lampen. L1 liegt im gemeinsamen Weg. Danach teilen sich zwei Wege mit L3 und L2. Trenne genau eine Stelle und beobachte.",
+            "choices": [
+              "Stelle α: im Weg bei L3 trennen",
+              "Stelle β: nach dem Zusammenführen trennen",
+              "Stelle ε: im Weg bei L2 trennen",
+              "Stelle γ: vor der Gabelung trennen"
+            ]
+          },
+          {
+            "prompt": "Wähle das beobachtete Lampenbild.",
+            "material": "Nach dem Trennen siehst du: L1, L3 und L2 sind dunkel.",
+            "choices": [
+              "Nur L2 ist aus. L1 und L3 leuchten weiter.",
+              "Alle drei Lampen sind aus.",
+              "Nur L3 ist aus. L1 und L2 leuchten weiter."
+            ]
+          },
+          {
+            "prompt": "Deute jetzt deine Beobachtung.",
+            "material": "Beobachtet wurde: Nur L3 ist aus. L1 und L2 leuchten weiter.",
+            "choices": [
+              "Ich sehe ein Lampenbild, aber der Nachweis bleibt für mich offen.",
+              "Die getrennte Stelle trennte nur einen eigenen Weg ab.",
+              "Die getrennte Stelle lag im gemeinsamen Weg aller Lampen."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Beobachtet wurde: Nur L3 ist aus. L1 und L2 leuchten weiter.",
+            "choices": []
+          }
+        ]
+      }
+    }
+  ],
+  "fruehereFehler": [
+    {
+      "seed": 3283212,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "vorher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Alle drei Lampen leuchten. Ein gemeinsamer Weg speist zwei Teilwege mit je einer Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+            "choices": [
+              "Stelle Z trennen",
+              "Stelle X trennen",
+              "Stelle Y trennen"
+            ]
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Zu Beginn leuchten alle drei Lampen. L1 liegt im gemeinsamen Weg. Danach teilen sich zwei Wege mit L3 und L2. Trenne genau eine Stelle und beobachte.",
+            "choices": [
+              "Stelle α: nach dem Zusammenführen trennen",
+              "Stelle β: im Weg bei L3 trennen",
+              "Stelle γ: im Weg bei L2 trennen",
+              "Stelle ε: vor der Gabelung trennen"
+            ]
+          }
+        ]
+      },
+      "gleicheBedienfolge": true
+    },
+    {
+      "seed": 395450,
+      "actions": [],
+      "reason": "Mehr als ein Drittel der Zufallsversuche mit voller Punktzahl",
+      "vorher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Alle drei Lampen leuchten. Eine Lampe liegt im gemeinsamen Weg, zwei liegen in zwei Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+            "choices": [
+              "Stelle Z trennen",
+              "Stelle Y trennen",
+              "Stelle X trennen"
+            ]
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Zu Beginn leuchten alle drei Lampen. blau liegt im gemeinsamen Weg. Danach teilen sich zwei Wege mit gelb und rot. Trenne genau eine Stelle und beobachte.",
+            "choices": [
+              "Stelle δ: nach dem Zusammenführen trennen",
+              "Stelle γ: vor der Gabelung trennen",
+              "Stelle α: im Weg bei gelb trennen",
+              "Stelle ε: im Weg bei rot trennen"
+            ]
+          }
+        ]
+      },
+      "gleicheBedienfolge": true
+    },
+    {
+      "seed": 395450,
+      "actions": [
+        0,
+        1
+      ],
+      "reason": "Alter blinder Weg",
+      "vorher": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Alle drei Lampen leuchten. Eine Lampe liegt im gemeinsamen Weg, zwei liegen in zwei Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+            "choices": [
+              "Stelle Z trennen",
+              "Stelle Y trennen",
+              "Stelle X trennen"
+            ]
+          },
+          {
+            "prompt": "Deute jetzt diese Beobachtung.",
+            "material": "Nach dem Trennen: L3 ist aus, L1 und L2 leuchten weiter.",
+            "choices": [
+              "Der getrennte Teil lag in Reihe.",
+              "Der getrennte Teil war ein paralleler Teilweg.",
+              "Ich kann das aus dieser Beobachtung nicht sicher folgern."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Nach dem Trennen: L3 ist aus, L1 und L2 leuchten weiter.",
+            "choices": []
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Zu Beginn leuchten alle drei Lampen. blau liegt im gemeinsamen Weg. Danach teilen sich zwei Wege mit gelb und rot. Trenne genau eine Stelle und beobachte.",
+            "choices": [
+              "Stelle δ: nach dem Zusammenführen trennen",
+              "Stelle γ: vor der Gabelung trennen",
+              "Stelle α: im Weg bei gelb trennen",
+              "Stelle ε: im Weg bei rot trennen"
+            ]
+          },
+          {
+            "prompt": "Wähle das beobachtete Lampenbild.",
+            "material": "Nach dem Trennen siehst du: blau, gelb und rot sind dunkel.",
+            "choices": [
+              "Nur gelb ist aus. blau und rot leuchten weiter.",
+              "Nur rot ist aus. blau und gelb leuchten weiter.",
+              "Alle drei Lampen sind aus."
+            ]
+          },
+          {
+            "prompt": "Deute jetzt deine Beobachtung.",
+            "material": "Beobachtet wurde: Nur rot ist aus. blau und gelb leuchten weiter.",
+            "choices": [
+              "Die getrennte Stelle lag im gemeinsamen Weg aller Lampen.",
+              "Die getrennte Stelle trennte nur einen eigenen Weg ab.",
+              "Ich sehe ein Lampenbild, aber der Nachweis bleibt für mich offen."
+            ]
+          }
+        ]
+      },
+      "gleicheBedienfolge": false
+    }
+  ]
+}
