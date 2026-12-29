@@ -5,14 +5,7 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": {
-    "key": "M02-V01/Wissensmanager.json",
-    "request": "964600549d258e60496a85deaea9507122a968fd8b5b9f2a74ec2244e5bc8a83",
-    "model": "gpt-5.4-2026-03-05",
-    "hold": 153513,
-    "inputCap": 38205,
-    "outputCap": 3200
-  },
+  "pending": null,
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -1748,6 +1741,19 @@
       "usd": 25155,
       "status": "completed",
       "responseHash": "88c53ae3bfe80f164ce7d22f0588172a5457201c67f7e8b2596140c1f966bd5e"
+    },
+    {
+      "key": "M02-V01/Wissensmanager.json",
+      "request": "964600549d258e60496a85deaea9507122a968fd8b5b9f2a74ec2244e5bc8a83",
+      "model": "gpt-5.4-2026-03-05",
+      "hold": 153513,
+      "inputCap": 38205,
+      "outputCap": 3200,
+      "input": 7882,
+      "output": 519,
+      "usd": 27490,
+      "status": "completed",
+      "responseHash": "87f0f5084902bbceac96d8365466a60b2d32082fd593a235d7fbc04167e54938"
     }
   ],
   "rounds": [
@@ -1790,7 +1796,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M02-V01/Wissensmanager.json reserviert",
+  "phase": "M02-V01/Wissensmanager.json abgerechnet",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
