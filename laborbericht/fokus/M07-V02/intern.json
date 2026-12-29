@@ -1,0 +1,38 @@
+{
+  "code": "export function run(x){\nfunction bad(){return{prompt:'Ungueltige Eingabe.',material:'Der Verlauf ist ungueltig.',choices:[],score:0};}\nif(!x||typeof x!=='object')return bad();\nvar op=x.op,seed=(x.seed>>>0),acts=x.actions;\nif(!Array.isArray(acts))acts=[];\nvar names=['Fuchs','Maus','Eule','Kaefer','Frosch','Grille','Luchs','Hase','Hecht','Barsch','Reiher','Schnecke'];\nfunction pick(s,n){var a=[],u={},k=0,i;while(a.length<n&&k<40){i=(s+7*k+k*k)%names.length;if(!u[i]){u[i]=1;a.push(names[i]);}k++;}return a;}\nvar p=pick(seed,4),A=p[0],B=p[1],M=p[2],S=p[3];\nvar ca=3+seed%5,cb=3+((seed/5)|0)%5,cm=3+((seed/25)|0)%5,cs=3+((seed/125)|0)%5;\nvar r=seed%6;\nvar mode=(r===1||r===3||r===5)?1:0; // 0 direkt, 1 indirekt\nvar inf=[0,0,0];\nif(r===0){inf=[1,1,0];}\nif(r===1){inf=[1,1,0];}\nif(r===2){inf=[1,0,1];}\nif(r===3){inf=[0,1,1];}\nif(r===4){inf=[0,1,1];}\nif(r===5){inf=[1,0,1];}\nfunction remName(i){return i===0?A:i===1?M:S;}\nfunction obs(rem){\nvar t=[A+' gleich',B+' gleich',M+' gleich',S+' gleich'];\nt[rem===0?0:rem===1?2:3]=remName(rem)+' fehlt';\nif(!inf[rem])return t;\nif(rem===0){if(mode===0){t[1]=B+' mehr';}else{t[1]=B+' weniger';t[2]=M+' mehr';}}\nif(rem===1){if(mode===0){}else{t[0]=A+' weniger';t[1]=B+' mehr';}}\nif(rem===2){t[0]=A+' mehr';if(mode===0){t[1]=B+' weniger';}else{t[1]=B+' mehr';t[2]=M+' weniger';}}\nreturn t;\n}\nfunction score(rem,claim){\nvar right=mode===0?0:1;\nif(inf[rem])return claim===right?2:0;\nif(claim===2)return 1;\nif(claim===right)return 1;\nreturn 0;\n}\nfunction mat0(){\nreturn 'Arten: '+A+' '+ca+', '+B+' '+cb+', '+M+' '+cm+', '+S+' '+cs+'. Pruefe, ob '+A+' die Art '+B+' direkt frisst oder nur ueber '+M+' wirkt.';\n}\nfunction mat1(rem){var t=obs(rem);return 'Nach Entfernen von '+remName(rem)+': '+t[0]+', '+t[1]+', '+t[2]+', '+t[3]+'.';}\nvar c0=[A+' entfernen',M+' entfernen',S+' entfernen'];\nvar c1=[A+' frisst '+B+' direkt',A+' wirkt auf '+B+' nur ueber '+M,'mit dieser Probe nicht entscheidbar',A+' hat keinen Einfluss auf '+B];\nfunction bests(v){var z=[];for(var i=0;i<3;i++)if(inf[i])z.push(i);return z;}\nif(op==='cases'){\nvar b=bests(),right=mode===0?0:1,unin=inf[0]?inf[1]?2:1:0;\nreturn{solution:[b[0],right],alternative:[b[1],right],partial:[unin,2],wrong:[unin,right===0?1:0]};\n}\nif(op!=='play')return bad();\nfor(var i=0;i<acts.length;i++)if(typeof acts[i]!=='number'||acts[i]!==((acts[i]|0))||acts[i]<0)return bad();\nif(acts.length===0)return{prompt:'Entferne zuerst genau eine Art.',material:mat0(),choices:c0,score:0};\nvar rem=acts[0];\nif(rem>2)return bad();\nif(acts.length===1)return{prompt:'Waehle jetzt die beste Deutung.',material:mat1(rem),choices:c1,score:0};\nvar cl=acts[1];\nif(cl>3)return bad();\nif(acts.length>2)return{prompt:'Abgeschlossen.',material:mat1(rem),choices:[],score:0};\nreturn{prompt:'Abgeschlossen.',material:mat1(rem),choices:[],score:score(rem,cl)};\n}",
+  "rule": "Netztyp r=seed%6. Daraus folgen Modus direkt/indirekt und zwei informative Ersteingriffe unter A,M,S. Die beobachtete Bestandsanzeige nach dem Entfernen wird aus demselben Typ berechnet. cases liest genau diese Regel aus und gibt zwei 2er-Wege, einen 1er- und einen 0er-Weg zurück.",
+  "rank": [
+    1,
+    0,
+    22,
+    -3,
+    -5
+  ],
+  "failed": [],
+  "examples": [
+    {
+      "seed": 339909,
+      "actions": [
+        0,
+        2
+      ],
+      "reason": "Alter blinder Weg"
+    },
+    {
+      "seed": 339909,
+      "actions": [
+        2,
+        1
+      ],
+      "reason": "Anderer erster Eingriff"
+    }
+  ],
+  "issues": [
+    "Keine blinde Probe erreichte eine vollständige Lösung.",
+    "Kritiker · Der alte Einwand „gleicher Claim nach zwei Ersteingriffen gleich gut“ ist teils gelöst: seed 1161638 hat right=0, [0,0] gibt 2, aber [1,0] nur 1. Auch cases/play wirken dort konsistent. Der neue Gegenfall betrifft nicht diese Reparatur, sondern die weiterhin hohe Trefferquote starrer Muster über viele Seeds. Nicht nur 2 informative Erstentfernungen pro Seed erzeugen. Ergänze Fälle, in denen derselbe Claim nach jedem festen Ersteingriff teils 0/1/2 wird, und variiere die richtige Schlusswahl stärker. Ziel: Ein starres Paar wie [0,0] darf seedübergreifend nur selten 2 geben; grob deutlich unter 1/4.",
+    "Lehrkraft · Kleinstmöglicher Unterrichtsgegenfall: seed 1161638, Aktionen [0,0]. Nach Entfernen von Eule steht nur „Reiher mehr“. Das trägt die Deutung „direkt“ bereits allein; dieselbe volle Aussage gelingt ohne Trennung gegen die indirekte Erklärung. Dann zeigt die Handlung keinen Mehrwert gegenüber dem Standardformat. Vergleichsmaßstab: Für 2 Punkte muss mindestens ein erster Eingriff die Zielart sichtbar anders verändern als ein anderer erster Eingriff bei gleicher Schlussauswahl. Zusätzlich braucht es einen Fall, in dem dieselbe Claim-Wahl nach zwei ersten Entfernungen 2 vs. <2 ergibt. Sonst bleibt es Standard-Sperre mit neuer Oberfläche.",
+    "Didaktik · Interaktion ist nicht nötig: Bei jedem Start ist die Frage nur „direkt oder nur über M“. Die Auswertung hängt allein von internem inf/mode ab; ein echtes Nahrungsnetz fehlt. Entfernen erzeugt nur vorgefertigte Zustandslabels, kein aus einem Netz abgeleiteter beobachtbarer Trennversuch. Fachregel schärfen: Wenn nach Entfernen von A weder B noch M reagieren, muss Claim „kein Einfluss“ statt „nicht entscheidbar“ den Teilpunkt tragen. Zudem ein sichtbares Netz/Beziehungsmodell angeben, aus dem die Bestandsänderung folgt; sonst ist das Entfernen didaktisch entbehrlich.",
+    "Oskar · Letzte Fassung nicht als belegt behalten, wenn die Volltrefferquote fester Muster hoch bleibt oder der angebliche Trennnachweis weiter wie eine einfache Sperraufgabe funktioniert. Dann Ansatz offen sichern und Seed-/Netzlogik statt nur Text oder Labels aendern."
+  ],
+  "technical": true
+}

@@ -1,0 +1,64 @@
+{
+  "id": "M07-V02",
+  "title": "Nahrungsnetz: Störfaktor durch gezieltes Entfernen trennen",
+  "goal": "Lernende sollen in einem einfachen Nahrungsnetz einen direkten von einem indirekten Einfluss unterscheiden: erst genau eine Art entfernen, dann aus der veränderten Bestandsanzeige folgern, ob Art A Art B selbst frisst oder nur über eine Zwischenart beeinflusst.",
+  "mechanism": "Netztyp r=seed%6. Daraus folgen Modus direkt/indirekt und zwei informative Ersteingriffe unter A,M,S. Die beobachtete Bestandsanzeige nach dem Entfernen wird aus demselben Typ berechnet. cases liest genau diese Regel aus und gibt zwei 2er-Wege, einen 1er- und einen 0er-Weg zurück.",
+  "change": "Bewertung, Sicht und Referenzwege kommen aus einer Regel: seed bestimmt Netztyp, richtige Deutung und welche zwei Entfernungen trennend sind. 2 Punkte nur bei trennender Entfernung plus passender Deutung, 1 bei passender aber nicht trennender Probe oder korrektem „nicht entscheidbar“.",
+  "next": "Baue seed-Erzeugung und score aus EINER Netzregel so um, dass fuer denselben Claim je Seed genau ein trennender Ersteingriff 2 tragen kann und mindestens ein plausibler Ersteingriff nur 1/0. Variiere richtigen Claim und trennenden Ersteingriff ueber Seeds. Pflicht: 1161638 [1,0]<2, 339909 [1,1]=2, starre Muster [0,0],[1,1],[2,1] je <25% Volltreffer. Prüfe erneut: Pruefe fuer viele Seeds denselben Claim nach zwei Ersteingriffen: einmal 2, einmal <2. Spiele jeweils cases.solution/alternative/partial/wrong in play nach. Ruecknahme, wenn ein starres 2-Klick-Muster weiter haeufig 2 gibt oder Vollpunkte ohne unterscheidbaren Trennbefund bleiben. Kontrollfall: Früherer Erfolg bleibt als Kontrollfall wichtig: seed 339909, [1,1] wurde als trennender indirekter Nachweis mit 2 gefordert und muss nach erneutem Prüfen 2 bleiben. Ebenso zeigt 1161638: [1,0] darf nicht mehr 2 sein. Dieser Vorher-Nachher-Kontrast bleibt als Regression erhalten.",
+  "passed": 22,
+  "total": 22,
+  "ok": true,
+  "defects": [
+    "Keine blinde Probe erreichte eine vollständige Lösung.",
+    "Kritiker · Der alte Einwand „gleicher Claim nach zwei Ersteingriffen gleich gut“ ist teils gelöst: seed 1161638 hat right=0, [0,0] gibt 2, aber [1,0] nur 1. Auch cases/play wirken dort konsistent. Der neue Gegenfall betrifft nicht diese Reparatur, sondern die weiterhin hohe Trefferquote starrer Muster über viele Seeds. Nicht nur 2 informative Erstentfernungen pro Seed erzeugen. Ergänze Fälle, in denen derselbe Claim nach jedem festen Ersteingriff teils 0/1/2 wird, und variiere die richtige Schlusswahl stärker. Ziel: Ein starres Paar wie [0,0] darf seedübergreifend nur selten 2 geben; grob deutlich unter 1/4.",
+    "Lehrkraft · Kleinstmöglicher Unterrichtsgegenfall: seed 1161638, Aktionen [0,0]. Nach Entfernen von Eule steht nur „Reiher mehr“. Das trägt die Deutung „direkt“ bereits allein; dieselbe volle Aussage gelingt ohne Trennung gegen die indirekte Erklärung. Dann zeigt die Handlung keinen Mehrwert gegenüber dem Standardformat. Vergleichsmaßstab: Für 2 Punkte muss mindestens ein erster Eingriff die Zielart sichtbar anders verändern als ein anderer erster Eingriff bei gleicher Schlussauswahl. Zusätzlich braucht es einen Fall, in dem dieselbe Claim-Wahl nach zwei ersten Entfernungen 2 vs. <2 ergibt. Sonst bleibt es Standard-Sperre mit neuer Oberfläche.",
+    "Didaktik · Interaktion ist nicht nötig: Bei jedem Start ist die Frage nur „direkt oder nur über M“. Die Auswertung hängt allein von internem inf/mode ab; ein echtes Nahrungsnetz fehlt. Entfernen erzeugt nur vorgefertigte Zustandslabels, kein aus einem Netz abgeleiteter beobachtbarer Trennversuch. Fachregel schärfen: Wenn nach Entfernen von A weder B noch M reagieren, muss Claim „kein Einfluss“ statt „nicht entscheidbar“ den Teilpunkt tragen. Zudem ein sichtbares Netz/Beziehungsmodell angeben, aus dem die Bestandsänderung folgt; sonst ist das Entfernen didaktisch entbehrlich.",
+    "Oskar · Letzte Fassung nicht als belegt behalten, wenn die Volltrefferquote fester Muster hoch bleibt oder der angebliche Trennnachweis weiter wie eine einfache Sperraufgabe funktioniert. Dann Ansatz offen sichern und Seed-/Netzlogik statt nur Text oder Labels aendern."
+  ],
+  "reviews": {
+    "Forscher": "Die fachliche Entscheidung ist noch nicht gesichert: Wann ist eine Entfernung trennend, wann nur plausibel? Dafür fehlt ein durchgehender Nachweis aus einer Regel Netz→Entfernung→Bestandsänderung von Zielart und Zwischenart→zulässiger Claim. Offen ist auch der Seedraum mit Fällen nur A-trennend, nur M-trennend, keiner trennend.",
+    "Erfinder": "Wähle A. Gleiches Lernziel mit weniger Bedienlast und näher am bisherigen Modell. Die Trennung liegt schon in der ersten Entfernung plus sichtbarer Bestandsanzeige. Entscheidend prüfbar: derselbe Claim muss je nach erster Entfernung 2 vs <2 geben. B wäre aussagekräftiger, verändert aber die Aufgabenidentität stärker.",
+    "Entwickler": "Bewertung, Sicht und Referenzwege kommen aus einer Regel: seed bestimmt Netztyp, richtige Deutung und welche zwei Entfernungen trennend sind. 2 Punkte nur bei trennender Entfernung plus passender Deutung, 1 bei passender aber nicht trennender Probe oder korrektem „nicht entscheidbar“.",
+    "Testschüler · erstkontakt": "Weg [0, 2] · Simulierte Wertung 1/2 · Ich soll prüfen, ob Barsch die Grille direkt frisst oder nur über Kaefer wirkt; das ist aus den sichtbaren Angaben nicht eindeutig als Kette ablesbar. Es ist nur ein Einzelschritt sichtbar, daher ist unklar, ob ein indirekter Effekt später noch auftaucht.",
+    "Testschüler · unsicher": "Weg [0, 2] · Simulierte Wertung 1/2 · Ich soll zuerst genau eine Art entfernen und danach die Wirkung von Barsch auf Grille prüfen. Aus den sichtbaren Angaben fehlt ein Unterschied bei Grille, daher ist die Wirkung auf Grille nicht eindeutig.",
+    "Testschüler · transfer": "Weg [1, 2] · Simulierte Wertung 0/2 · Zuerst genau eine Art entfernen; dafür wirkt Barsch als der fachlich passende Zwischenschritt. Aus diesen sichtbaren Angaben lässt sich nicht sicher entscheiden, ob der Käfer die Schnecke direkt frisst oder nur über den Barsch wirkt.",
+    "Kritiker": "widerspruch · Fester 2-Klick-Weg bleibt stark: dieselbe Folge [0,0] erzielt bei 4/12 Wegen und bei 2 von 6 Moden volle 2 Punkte, also auf rund 33% aller Seeds. Ebenso [1,1] und [2,1]. Das widerlegt „kein festes Klickmuster/selten volle Punkte“. Kürzester Beleg: seed 0, actions [0,0] => 2; seed 2, actions [0,0] => 2. Der alte Einwand „gleicher Claim nach zwei Ersteingriffen gleich gut“ ist teils gelöst: seed 1161638 hat right=0, [0,0] gibt 2, aber [1,0] nur 1. Auch cases/play wirken dort konsistent. Der neue Gegenfall betrifft nicht diese Reparatur, sondern die weiterhin hohe Trefferquote starrer Muster über viele Seeds.",
+    "Lehrkraft": "widerspruch · Die Kernhandlung ist schon im bekannten Format „Pfad/Leitung mit Sperre“ angelegt: erst Kante/Teil sperren, dann aus dem veränderten Zustand folgern. Neu wäre nur, wenn genau das Entfernen einer Art zwingend zwischen direktem und indirektem Einfluss trennt. Das ist hier nicht durchgehend belegt. Kleinstmöglicher Unterrichtsgegenfall: seed 1161638, Aktionen [0,0]. Nach Entfernen von Eule steht nur „Reiher mehr“. Das trägt die Deutung „direkt“ bereits allein; dieselbe volle Aussage gelingt ohne Trennung gegen die indirekte Erklärung. Dann zeigt die Handlung keinen Mehrwert gegenüber dem Standardformat.",
+    "Didaktik": "widerspruch · Bewertungswiderspruch belegt: Für seed 339909 gibt play([0,2]) 1 Punkt. Sichtbar ist nach Entfernen von Barsch: Grille gleich, Käfer gleich. Das stützt eher „kein Einfluss“ als „nicht entscheidbar“. Die tatsächliche Bewertung vergibt Teilpunkt für eine fachlich schwächere Deutung. Interaktion ist nicht nötig: Bei jedem Start ist die Frage nur „direkt oder nur über M“. Die Auswertung hängt allein von internem inf/mode ab; ein echtes Nahrungsnetz fehlt. Entfernen erzeugt nur vorgefertigte Zustandslabels, kein aus einem Netz abgeleiteter beobachtbarer Trennversuch.",
+    "Oskar": "Groesste belegte Huerde: Die 2 Punkte belegen den neuen Nachweis noch nicht. Feste Muster treffen zu oft voll, und mindestens ein Vollweg ist auch als Standardsperre lesbar. Beleg: [0,0] erzielt ueber viele Seeds haeufig 2; seed 1161638 trennt zwar [1,0]<2, aber der Mehrwert der Methode bleibt seeduebergreifend offen.",
+    "Wissensmanager": "Kleinste belegte Ursache: Vollwertung ist noch nicht robust an einen wirklich trennenden Ersteingriff gebunden. Feste 2-Klick-Muster treffen seedübergreifend oft 2, und mindestens ein Vollweg ist auch als einfache Sperre lesbar statt als Nachweis direct vs. indirect. Offen bleibt, ob der Seedraum belastbar Fälle mit nur A-trennend, nur M-trennend und keiner trennenden Probe enthält. Ebenfalls offen: sichtbares Netz statt bloßer Zustandslabels. Ohne diese Belege ist der fachliche Mehrwert gegenüber Standard-Sperre nicht nachgewiesen."
+  },
+  "trace": [
+    {
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Barsch 7, Grille 4, Kaefer 4, Schnecke 7. Pruefe, ob Barsch die Art Grille direkt frisst oder nur ueber Kaefer wirkt.",
+      "choices": [
+        "Barsch entfernen",
+        "Kaefer entfernen",
+        "Schnecke entfernen"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Waehle jetzt die beste Deutung.",
+      "material": "Nach Entfernen von Barsch: Barsch fehlt, Grille gleich, Kaefer gleich, Schnecke gleich.",
+      "choices": [
+        "Barsch frisst Grille direkt",
+        "Barsch wirkt auf Grille nur ueber Kaefer",
+        "mit dieser Probe nicht entscheidbar",
+        "Barsch hat keinen Einfluss auf Grille"
+      ],
+      "choice": 2
+    },
+    {
+      "prompt": "Abgeschlossen.",
+      "material": "Nach Entfernen von Barsch: Barsch fehlt, Grille gleich, Kaefer gleich, Schnecke gleich.",
+      "choices": []
+    }
+  ],
+  "decision": "Gezielt überarbeiten",
+  "preview": true,
+  "basis": "M07-V01",
+  "codeHash": "c062b9985415ab70bbc82663cf6d1bddfe58b71a6c096115d4b681a738fc2ebf",
+  "approved": false
+}
