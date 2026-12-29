@@ -1,0 +1,5 @@
+{
+  "befund": "Der Testfall prüft nicht den bewertung-Vertrag: Es fehlen revision, submitted und checks mit solution, alternative, partial, wrong, blank. Stattdessen liegt ein anderer Aufgabenvertrag vor. Damit ist keine exakte Prüfung von Revisionsgleichheit und Zielzahlen möglich.",
+  "naechsterTest": "Mit exakt {revision,submitted,checks:{solution,alternative,partial,wrong,blank}} testen. Erwartung: nur identische nichtleere Revision und Zahlen 2,2,1,0,0 führen zu pass; fehlender Wert, Typfehler, leere Revision, null oder Abweichung sofort block oder manual.",
+  "urteil": "reparieren"
+}

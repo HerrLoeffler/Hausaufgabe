@@ -5,11 +5,7 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": {
-    "key": "02-bewertung/Erfinder",
-    "request": "b9fc43a989605f4e2328577847c698c1d687fa81fb027ad84b3ca8beaebbc974",
-    "hold": 55000
-  },
+  "pending": null,
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -120,6 +116,17 @@
       "usd": 3768,
       "responseHash": "bb96c37b8a8650e72936f29657761bfd00f2a3f9ce89dfa31fecc5ead7d178ba",
       "status": "completed"
+    },
+    {
+      "key": "02-bewertung/Erfinder",
+      "request": "b9fc43a989605f4e2328577847c698c1d687fa81fb027ad84b3ca8beaebbc974",
+      "hold": 55000,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "input": 1886,
+      "output": 191,
+      "usd": 2274,
+      "responseHash": "96fa60875103e65d27b1dac0434d8981de0d72748a6c3580daffd9181dbeb253",
+      "status": "completed"
     }
   ],
   "rounds": [
@@ -135,7 +142,7 @@
   "lessons": [
     "schueler · Die Funktion erfüllt den schueler-Vertrag: Sie lehnt null, Arrays und nichtobjektartige Eingaben ab, prüft id/seed/revision/prompt sowie data korrekt und gibt nur {id,seed,revision,prompt,data} zurück. Verbotene Schlüssel werden rekursiv auch in Arrays, unabhängig von Groß-/Kleinschreibung, entfernt; andere Felder bleiben unverändert."
   ],
-  "phase": "02-bewertung/Erfinder reserviert",
+  "phase": "02-bewertung/Erfinder abgerechnet",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }
