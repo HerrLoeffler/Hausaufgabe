@@ -1,0 +1,6 @@
+{
+  "vorlaeufer": "Stärkster Vorläufer im Fundus ist „Kontrollpaar wählen“: erst Eingriff, dann gleiche Folgeantwort, je nach erzeugtem Zustand anders bewertet. Gegenüber MC/Schaltbildlesen fehlt hier nur die fachliche Entscheidung, welche Trennstelle den Unterschied sichtbar macht; bloßes Benennen von Reihe/parallel ist schon bekannt.",
+  "luecke": "In V02/V03 fehlte die fachliche Zweitentscheidung: Nach Trennung 1 musste keine feste zweite Prüfhandlung folgen, deren gleiche Deutung bei anderem Ersteingriff anders zählt. Dadurch blieb Volltreffer über Lesetrick/Festmuster möglich; die Isolierhandlung war didaktisch entfernbar.",
+  "widerlegung": "Behauptete Neuheit scheitert, falls nur „erst klicken, dann zuordnen“ aus dem Kontrollpaar-Fundus auf Stromkreisbilder übertragen wurde. Widerlegungsversuch: Seed 395450 mit zwei Ersttrennungen und gleicher Folgeantwort prüfen. Wenn Material die Beobachtung sprachlich verrät oder ein fester Branch-Cut weiter 2 gibt, ist es keine neue Methode.",
+  "messung": "Konkrete Änderung ggü. V03 muss zeigen: gleicher Seed, zwei verschiedene erste Trennungen, sichtbar verschiedene Erstwirkung, danach gleiche Folgeantwort; einmal 2, einmal 0/1. Zusätzlich Festmuster [0,1],[1,1],[2,1] seed-übergreifend <1/3 Volltreffer. Dafür liegt hier noch kein neuer Nachweis vor."
+}
