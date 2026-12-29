@@ -1,0 +1,8 @@
+{
+  "befund": "Größte belegte Hürde: Die Fachregel vergibt 2 Punkte weiter für nicht trennende Prüfschritte. Belegt ist Seed 322579 mit [0,0,0]→2, obwohl nach Start „Mitte Signal“ und Sperre links die Prüfung Mitte A und B nicht unterscheidet. Der Vollnachweis hängt also noch nicht verlässlich an trennender Gegenprobe+Beobachtung.",
+  "auftrag": "Baue die Bewertung strikt aus der Quellenmatrix: Nach Start Kandidatenmenge bilden, nach Sperre verbleibende Kandidaten bestimmen, dann prüfen, ob die gewählte Prüfluke unter dieser Sperre für diese Kandidaten verschiedene Vorhersagen liefert. 2 Punkte nur dann und nur bei passender Quellenwahl; sonst höchstens 1.",
+  "gegenprobe": "Pflichtfälle mit gleichem Seed 322579: [0,0,0] muss auf 1/0 fallen; ein fachlich trennender Weg mit gleicher Endquelle muss 2 bleiben. Zusätzlich für denselben Seed zwei Erstsperren mit gleicher Prüfluke+gleicher Quelle: einmal 2, einmal 0/1. Alle sichtbaren Befunde aus derselben Matrix ableiten.",
+  "ruecknahme": "Zurücknehmen, wenn irgendein Weg weiter 2 Punkte erhält, obwohl die Prüfluke die nach Start+Sperre offenen Kandidaten nicht trennt, oder wenn Teilbefunde wie „schwache Spur“ nicht eindeutig aus derselben Quellenlogik berechnet sind. Startmaterial-Varianz erst nach dieser Reparatur weiterverfolgen.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
