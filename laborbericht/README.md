@@ -1,8 +1,8 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M05-V01/Testschüler-erstkontakt-0.json reserviert
+**In Arbeit** · M05-V01/Testschüler-erstkontakt-0.json abgerechnet
 
-281 API-Belege · 4.660575 USD inkl. Vorverbrauch · 11.234 von 30 EUR mit Puffer und Reservierungen
+282 API-Belege · 4.661172 USD inkl. Vorverbrauch · 11.222 von 30 EUR mit Puffer und Reservierungen
 
 [Ansicht mit Versionsvergleich herunterladen](Labor.html) · [Konto](konto.json) · [Vorherige Modulprüfung](fokus/Vorher.md) · [Rückmeldungen](https://github.com/HerrLoeffler/Hausaufgabe/pull/486)
 
