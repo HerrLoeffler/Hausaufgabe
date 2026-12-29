@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Ich lese: Zuerst gibt es zwei Kandidaten für die Rechenregel, danach soll genau ein Schritt ausgeschaltet werden und dann eine Zahl getestet werden. Schwer verständlich ist, ob mit \"ersten\" oder \"zweiten\" Schritt das Rechnen im Kandidaten oder das Auswählen gemeint ist.",
+  "huerde": "Die Formulierung \"Schalte genau einen Schritt ab\" ist unklar, weil nicht sicher ist, ob der erste oder der zweite Rechenschritt gemeint ist.",
+  "aktion": 0,
+  "geraten": true
+}
