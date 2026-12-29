@@ -1,0 +1,220 @@
+{
+  "blindeWege": [
+    {
+      "profil": "erstkontakt",
+      "aktionen": [
+        1,
+        0
+      ],
+      "fertig": true,
+      "punkte": 1,
+      "huerden": [
+        "Es ist nicht ganz klar, ob mit \"Verbindung vor der Verzweigung\" die gemeinsame Leitung direkt vor dem Aufteilen gemeint ist.",
+        "Nur das Endbild ist sichtbar; daraus muss ich die Lage der Trennung erschließen."
+      ]
+    },
+    {
+      "profil": "unsicher",
+      "aktionen": [
+        1,
+        0
+      ],
+      "fertig": true,
+      "punkte": 1,
+      "huerden": [
+        "Ich deute naheliegend, dass mit der Verbindung die Leitung vor der Verzweigung gemeint ist.",
+        "Die Formulierung „nach dem Trennen“ war etwas schwer, weil ich nur das Endbild sehe und nicht sicher bin, welche Verbindung genau offen ist."
+      ]
+    },
+    {
+      "profil": "transfer",
+      "aktionen": [
+        0,
+        1
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Ich soll genau eine Verbindung trennen; der naheliegende fachlich passende Weg ist, eine der beiden Teilverbindungen zu den Lampen zu trenne",
+        "Ich muss aus dem Endbild auf die Art der Trennung schließen; nur die sichtbaren Angaben helfen, aber die erste Schwierigkeit ist, ob gelb de"
+      ]
+    }
+  ],
+  "weg": [
+    {
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. L1 liegt im Hauptweg, danach teilen sich L2 und L3 in zwei Zweige. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "oberen Zweig bei L2 trennen",
+        "Verbindung vor der Verzweigung trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "unteren Zweig bei L3 trennen"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Deute jetzt deine Beobachtung.",
+      "material": "Nach dem Trennen: L1, L2 und L3 sind aus.",
+      "choices": [
+        "Der getrennte Teil lag in Reihe.",
+        "Der getrennte Zweig war parallel.",
+        "Ich habe nur das Endbild gelesen."
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Fertig.",
+      "material": "Nach dem Trennen: L1, L2 und L3 sind aus.",
+      "choices": []
+    }
+  ],
+  "vergleich": [
+    {
+      "seed": 395450,
+      "weg": [
+        0,
+        1
+      ],
+      "gegenweg": [
+        1,
+        1
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Zu Beginn leuchten alle drei Lampen. L1 liegt im Hauptweg, danach teilen sich L2 und L3 in zwei Zweige. Trenne genau eine Verbindung und beobachte.",
+            "choices": [
+              "oberen Zweig bei L2 trennen",
+              "Verbindung vor der Verzweigung trennen",
+              "Rückweg nach dem Zusammenführen trennen",
+              "unteren Zweig bei L3 trennen"
+            ]
+          },
+          {
+            "prompt": "Deute jetzt deine Beobachtung.",
+            "material": "Nach dem Trennen: L2 ist aus, L1 und L3 leuchten weiter.",
+            "choices": [
+              "Der getrennte Teil lag in Reihe.",
+              "Der getrennte Zweig war parallel.",
+              "Ich habe nur das Endbild gelesen."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Nach dem Trennen: L2 ist aus, L1 und L3 leuchten weiter.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Zu Beginn leuchten alle drei Lampen. L1 liegt im Hauptweg, danach teilen sich L2 und L3 in zwei Zweige. Trenne genau eine Verbindung und beobachte.",
+            "choices": [
+              "oberen Zweig bei L2 trennen",
+              "Verbindung vor der Verzweigung trennen",
+              "Rückweg nach dem Zusammenführen trennen",
+              "unteren Zweig bei L3 trennen"
+            ]
+          },
+          {
+            "prompt": "Deute jetzt deine Beobachtung.",
+            "material": "Nach dem Trennen: L1, L2 und L3 sind aus.",
+            "choices": [
+              "Der getrennte Teil lag in Reihe.",
+              "Der getrennte Zweig war parallel.",
+              "Ich habe nur das Endbild gelesen."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Nach dem Trennen: L1, L2 und L3 sind aus.",
+            "choices": []
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1010232,
+      "weg": [
+        1,
+        1
+      ],
+      "gegenweg": [
+        2,
+        1
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Zu Beginn leuchten alle drei Lampen. gelb und blau liegen in zwei Zweigen, danach liegt rot im gemeinsamen Rückweg. Trenne genau eine Verbindung und beobachte.",
+            "choices": [
+              "Rückweg nach dem Zusammenführen trennen",
+              "oberen Zweig bei gelb trennen",
+              "unteren Zweig bei blau trennen",
+              "Verbindung vor der Verzweigung trennen"
+            ]
+          },
+          {
+            "prompt": "Deute jetzt deine Beobachtung.",
+            "material": "Nach dem Trennen: gelb ist aus, rot und blau leuchten weiter.",
+            "choices": [
+              "Der getrennte Teil lag in Reihe.",
+              "Der getrennte Zweig war parallel.",
+              "Ich habe nur das Endbild gelesen."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Nach dem Trennen: gelb ist aus, rot und blau leuchten weiter.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Zu Beginn leuchten alle drei Lampen. gelb und blau liegen in zwei Zweigen, danach liegt rot im gemeinsamen Rückweg. Trenne genau eine Verbindung und beobachte.",
+            "choices": [
+              "Rückweg nach dem Zusammenführen trennen",
+              "oberen Zweig bei gelb trennen",
+              "unteren Zweig bei blau trennen",
+              "Verbindung vor der Verzweigung trennen"
+            ]
+          },
+          {
+            "prompt": "Deute jetzt deine Beobachtung.",
+            "material": "Nach dem Trennen: blau ist aus, rot und gelb leuchten weiter.",
+            "choices": [
+              "Der getrennte Teil lag in Reihe.",
+              "Der getrennte Zweig war parallel.",
+              "Ich habe nur das Endbild gelesen."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Nach dem Trennen: blau ist aus, rot und gelb leuchten weiter.",
+            "choices": []
+          }
+        ]
+      }
+    }
+  ],
+  "fruehereFehler": []
+}
