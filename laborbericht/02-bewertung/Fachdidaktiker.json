@@ -1,0 +1,5 @@
+{
+  "befund": "Der Adapter hält den Vertrag im Kern ein: Er verlangt die Felder revision, submitted und checks, prüft identische nichtleere Revisionen und akzeptiert nur die exakten Zahlen 2,2,1,0,0. Nullwerte in checks oder bei revision/submitted werden manuell markiert, fehlende oder falsche Werte blockiert.",
+  "naechsterTest": "Gezielt den Grenzfall prüfen: {revision:'r1',submitted:'r1',checks:{solution:2,alternative:null,partial:1,wrong:0,blank:0}} muss manual ergeben. Danach ein vollständiger Treffer mit {2,2,1,0,0} und ein Typfehler, etwa partial:true, jeweils separat testen.",
+  "urteil": "ok"
+}
