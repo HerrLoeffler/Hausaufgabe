@@ -1,6 +1,6 @@
 # GC-INSTAGRAM-01 · Instagram für GradeCrew
 
-Stand 29.12.2026, 16:50 UTC · Fachchat Instagram · Chatlink intern im Projekt · Profil und Strategieplanung abgeschlossen. Einrichtung der Marketing-Zentrale in Arbeit.
+Stand 29.12.2026, 16:55 UTC · Fachchat Instagram · Chatlinks intern im Projekt · Marketing-Zentrale eingerichtet. Automatischer Erstlauf ausstehend.
 
 Aufgabenbranch `docs/gc-instagram-01` ab `main` bei `4e09043cecda`, Profilstand `84edb8a5`. Ziel ist main. Kein PR. Die Übergabe liegt auf dem Dokumentationsbranch. Keine Produktänderung, kein CI- oder Deployauftrag und kein Wechsel im Release Train.
 
@@ -82,4 +82,12 @@ Martin beauftragt die Koordination im bestehenden Projekt inklusive der Fachchat
 
 Geprüft sind aktuelles main `4e09043c`, Vertrag, Registry, Entwicklungsstatus und bestehende Übergaben. Die eigenen Dateien sind TODO.md und diese Übergabe auf `docs/gc-instagram-01`. Andere Änderungen an TODO.md und der Registry bleiben auf ihren Branches. Kein PR oder Release. SEC05 und PRIV07 gelten für sparsame interne Übergaben, PRIV12 für belegbare Produktangaben. Kontaktdaten, Rohdaten und Zugangsdaten sind für den Abgleich unnötig. Der lokale Chatstatus meldet für den bestehenden Fachchat Astra 6.3/max, in diesem Turn kein Modellwechsel. Für die mehrstufige Koordination ist Sol 6.1/medium vorgesehen.
 
-Nächster Schritt ist der Abgleich der Fachchats über die neue Koordination, einschließlich einer Rückmeldung zu einem konkreten ersten Thema.
+### Bestätigte Einrichtung
+
+Die interne Koordination ist ab dem gesicherten Stand `b561de22` eingerichtet. Im bestehenden Codex-Projekt liegen die neue Marketing-Zentrale und die beiden ursprünglichen Fachchats zusammen im Bereich GC · Marketing. Chatzuordnung mit Projekt-ID und Reihenfolge geprüft. Die Zentrale las beide Verläufe und erstellte das erste gemeinsame Briefing. Beide Fachchats lasen es und meldeten den jeweiligen Entwurfsstand im eigenen Verlauf zurück. Die Zentrale konnte anschließend beide Ergebnisse unterscheiden und enthält den gemeinsamen Wegweiser. Es gibt keinen fortlaufenden Nachrichtenabgleich.
+
+Zwei lokale Wochentermine für Planung und Auswertung sind aktiv. Geprüft sind Zielchat, beide Quellchats, Wochenrhythmus, Uhrzeiten und Status. Ein zunächst im falschen Chat angelegter Eintrag wurde vor dem ersten Lauf entfernt. Die beiden gültigen Termine wurden im Zentralenchat angelegt. Noch kein zeitgesteuerter Lauf nachgewiesen. Interne Ablage im Projekt unter `outputs/GradeCrew-Marketing/Marketing-Zentrale.md`, SHA-256 `94ca1bfde4fdb52152f3cb3618217fdb446d8ceed3a36f005860c5ed7f513f52`. Prüfdaten unter `artifacts/gc-instagram-01/zentrale-nachweis.json`. Lokale Dateien und IDs nicht im Repository. Die internen Abläufe verwenden keine Anmeldedaten oder Daten von Lernenden. PRIV12 bleibt hinsichtlich der Aussage zum Neukontingent offen.
+
+Für Startbriefing und Terminkoordination Sol 6.1/medium angefordert und in der App beobachtet. Für die routinemäßige TikTok-Rückmeldung und den abschließenden Wegweiser Luna/medium angefordert und beobachtet. Tatsächlicher Verbrauch unbekannt. Die laufende Arbeit betrifft nur die lokalen Termine. Keine Kontoveränderungen, Kontaktaufnahmen außerhalb der Fachchats, Veröffentlichungen oder Kampagnenausgaben. Keine neue Integration, keine Produkt-CI, kein Staging, kein Nutzertest oder Production-Release. Projektübergabe und eigene TODO-Zeile auf `docs/gc-instagram-01`, kein PR.
+
+**Nächster Schritt** · Bei der ersten automatischen Bilanz den tatsächlichen Eingang in der Marketing-Zentrale mit den Rückmeldungen beider Kanäle abgleichen. Vor Kampagnen bleibt der oben genannte Produktbeleg erforderlich.
