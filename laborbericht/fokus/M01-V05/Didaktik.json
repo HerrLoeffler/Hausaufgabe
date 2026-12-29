@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Die Änderung erzeugt nun eine prüfbare neue Beobachtung: Nach Trennung sieht man nur eine lokale Wirkung, erst die gewählte Lampenprüfung zeigt „an/aus“. Damit ist Schritt 2 fachlich relevant. Ein nachgewiesener Bewertungswiderspruch liegt in den vorgelegten Fällen nicht vor; [0,0,0] wird jetzt korrekt mit 0 bewertet.",
+  "gegenfall": "Die vorgelegten Seeds variieren kaum fachlich: stets dieselbe Topologie, nur Namen/Text/Anordnung wechseln. Das belegt keine Randfälle. Ohne Skizze bleiben K1–K3 und „gemeinsamer Weg“ sprachlastig; schwache Leser können an Sprache statt an Stromkreislogik scheitern. Das ist kein Bewertungswiderspruch, aber ein Fairnessrisiko.",
+  "eingriff": "Für die Fachaussage tragfähig ist die Sperre gegen Ablesen des Gesamtzustands nach Schritt 1. Behalten. Nachbessern sollte man die Darstellung: eine einfache sichtbare Schaltung oder neutrale Probe, damit die erste Trennwahl beobachtbar am Modell und nicht nur im Text erfolgt. Zusätzlich echte Fachvarianten prüfen, nicht bloß Umbenennungen.",
+  "kontrolle": "Neu prüfen: zwei verschiedene Ersttrennungen, gleiche Prüfwahl, gleiche Deutung, einmal 2 und einmal 0/1. Außerdem Seeds mit vertauschter Lage des gemeinsamen Stücks bzw. anderer prüfrelevanter Struktur; derzeit fehlt das. Wenn dieselbe Leistung dann auch ohne Interaktion als bloße Auswahl lösbar bleibt, Einwand wieder öffnen.",
+  "ursache": "bewertung",
+  "urteil": "offen"
+}
