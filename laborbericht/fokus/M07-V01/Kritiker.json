@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Volle Punkte sind ohne trennenden Nachweis erreichbar. In Direkt-Fällen bewertet die Regel auch das Entfernen von M mit 2, obwohl danach bei B keine Änderung sichtbar ist und direkt vs. indirekt nicht getrennt wird.",
+  "gegenfall": "seed 1161638. Kürzester Gegenfall: [1,0]. Beobachtung: „Nach Entfernen von Hecht: Hecht fehlt, Eule gleich, Reiher gleich, Frosch gleich.“ Trotzdem score 2 für „Eule frisst Reiher direkt“. Das ist Bluff per unergiebiger Probe.",
+  "eingriff": "2 Punkte nur für wirklich trennende Erstentfernung. Bewertungsregel an beobachtete Änderung von B und M koppeln; unergiebige oder nicht trennende Proben max. 1 Punkt. cases dann nicht pauschal [1,claim] als Alternative ausgeben.",
+  "kontrolle": "Alten Fehler nachprüfen: seed 1161638, [1,0] muss von 2 auf 1 oder 0 fallen. Kontrollfall behalten: seed 339909, [1,1] darf 2 bleiben, wenn die Beobachtung indirekten Einfluss tatsächlich von direktem trennt.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
