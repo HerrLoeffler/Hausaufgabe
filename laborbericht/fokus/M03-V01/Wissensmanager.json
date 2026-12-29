@@ -1,0 +1,8 @@
+{
+  "ursache": "Belegt ist: Die Testzahl ist fachlich entfernbar. Nach einem sinnvollen Schalter trennen im aktuellen Modell alle angebotenen Zahlen; 2 Punkte hängen fast nur noch an Schalter+Endauswahl. So wird die beabsichtigte Denkhandlung „gezielt prüfen“ nicht nachgewiesen.",
+  "kleinsterFall": "Kleinster Gegenfall: seed 144193, Weg [0,0,0]. Trotz bequemer Testzahl 0 gibt es 2 Punkte. Unter demselben Schalter wären auch die anderen angebotenen Testzahlen vollwertig. Damit unterscheidet die Aufgabe trennende und unergiebige Zahlwahl nicht.",
+  "bewahrt": "Früherer Erfolg, der erhalten blieb: Die Schalterhandlung ist jetzt sofort sichtbar. Verschiedene erste Eingriffe erzeugen verschiedene Restzustände im Material. Dieser Teil wurde erneut positiv bestätigt; offen bleibt nur, ob die zweite Handlung fachlich wirklich nötig ist.",
+  "grenze": "Offen ist weiter die fachliche Varianz über Seeds. Es gibt Hinweise auf wiederholtes Startmaterial; damit ist noch nicht belegt, dass verschiedene Seeds echte andere fachliche Fälle erzeugen statt nur Umbenennungen oder Parameterwechsel derselben Struktur.",
+  "transfer": "Übertragbar in Naturwissenschaft: erst genau einen Einflussfaktor abschalten, dann mit derselben Messung prüfen, ob zwei Erklärungen getrennt werden. Schaden würde der Transfer dort, wo das Abschalten allein schon alles entscheidet; dann wäre die Messwahl wieder nur Scheinhandlung.",
+  "naechsterTest": "Nächste prüfbare Änderung: Regelpaar+Zahlangebot so bauen, dass beim selben guten Schalter mindestens eine Zahl trennt und mindestens eine nicht. Pflicht: gleicher Schalter, gleiche Endauswahl, zwei Testzahlen => einmal 2, einmal 0/1. Alter Fall seed 144193 [0,0,0] muss fallen."
+}
