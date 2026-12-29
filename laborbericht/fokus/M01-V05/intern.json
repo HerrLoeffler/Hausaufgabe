@@ -1,0 +1,55 @@
+{
+  "code": "export function run(x){\n  function done(p,m,s){return {prompt:p,material:m,choices:[],score:s};}\n  function bad(){return done('Ungültiger Verlauf.','Die Eingaben passen nicht zu dieser Aufgabe.',0);}\n  function perm(a,s){a=a.slice();for(var i=a.length-1;i>0;i--){var j=(s+i*13)%(i+1),t=a[i];a[i]=a[j];a[j]=t;s=((s/7)|0)+i+3;}return a}\n  function cfg(seed){\n    seed=seed>>>0;\n    var lampSets=[['rot','gelb','blau'],['A','B','C'],['1','2','3'],['oben','mitte','unten'],['Nord','Mitte','Süd'],['links','Mitte','rechts']];\n    var ls=lampSets[seed%lampSets.length], main=ls[0], b1=ls[1], b2=ls[2];\n    var texts=[\n      main+' liegt im gemeinsamen Stück; danach teilen sich zwei Wege mit '+b1+' und '+b2+'.',\n      'Zwei Teilwege mit '+b1+' und '+b2+' treffen sich wieder; im gemeinsamen Stück liegt '+main+'.',\n      'Ein einfacher Kreis verzweigt sich in zwei Wege: einer mit '+b1+', einer mit '+b2+'; '+main+' liegt im Stück, das beide gemeinsam nutzen.',\n      main+' wird von beiden Teilwegen gemeinsam genutzt. In den zwei eigenen Wegen liegen '+b1+' und '+b2+'.'\n    ][(seed/6|0)%4];\n    var cutCore=[\n      {k:'S', id:'K1', l:'Stelle K1 trennen', near:main, local:'An der getrennten Stelle fällt '+main+' sofort aus.'},\n      {k:'P1',id:'K2', l:'Stelle K2 trennen', near:b1, local:'An der getrennten Stelle fällt '+b1+' sofort aus.'},\n      {k:'P2',id:'K3', l:'Stelle K3 trennen', near:b2, local:'An der getrennten Stelle fällt '+b2+' sofort aus.'}\n    ];\n    var cuts=perm(cutCore,seed+11);\n    var probes=perm([{lamp:main},{lamp:b1},{lamp:b2}],seed+23);\n    return {\n      start:'Zu Beginn leuchten alle drei Lampen. '+texts+' Trenne genau eine Stelle und prüfe danach genau eine Lampe.',\n      cuts:cuts,\n      probes:probes,\n      deut:[\n        'Der getrennte Teil lag im gemeinsamen Weg.',\n        'Nur ein eigener Weg wurde abgetrennt.',\n        'Dafür reicht meine Prüfung noch nicht.'\n      ],\n      map:{main:main,b1:b1,b2:b2}\n    };\n  }\n  function status(kind,map,l){\n    if(kind==='S')return 'aus';\n    if(kind==='P1')return l===map.b1?'aus':'an';\n    return l===map.b2?'aus':'an';\n  }\n  function score(kind,probeLamp,deut,map){\n    if(deut===1){\n      if(kind==='P1'&&(probeLamp===map.main||probeLamp===map.b2))return 2;\n      if(kind==='P2'&&(probeLamp===map.main||probeLamp===map.b1))return 2;\n      if(kind==='P1'||kind==='P2')return 1;\n      return 0;\n    }\n    if(deut===0)return kind==='S'?1:0;\n    return 0;\n  }\n  function find(c,pred){for(var i=0;i<c.length;i++)if(pred(c[i],i))return i;return -1}\n  function cases(seed){\n    var c=cfg(seed), ciP1=find(c.cuts,function(v){return v.k==='P1'}), ciS=find(c.cuts,function(v){return v.k==='S'});\n    var piMain=find(c.probes,function(v){return v.lamp===c.map.main});\n    var piOther=find(c.probes,function(v){return v.lamp===c.map.b2});\n    if(piOther<0||status('P1',c.map,c.probes[piOther].lamp)!=='an')piOther=find(c.probes,function(v){return v.lamp!==c.map.b1});\n    return {\n      solution:[ciP1,piMain,1],\n      alternative:[ciP1,piOther,1],\n      partial:[ciS,piMain,0],\n      wrong:[ciS,piMain,1]\n    };\n  }\n  if(!x||typeof x!=='object')return bad();\n  var seed=(typeof x.seed==='number'&&x.seed>=0&&x.seed===Math.floor(x.seed))?x.seed:0;\n  if(x.op==='cases')return cases(seed);\n  if(x.op!=='play'||!Array.isArray(x.actions))return bad();\n  var c=cfg(seed), a=x.actions;\n  function idx(v,n){return typeof v==='number'&&v===Math.floor(v)&&v>=0&&v<n}\n  if(a.length===0)return {prompt:'Trenne zuerst genau eine Stelle.',material:c.start,choices:c.cuts.map(function(v){return v.l;}),score:0};\n  if(!idx(a[0],c.cuts.length))return bad();\n  var cut=c.cuts[a[0]];\n  if(a.length===1)return {prompt:'Prüfe jetzt genau eine Lampe.',material:cut.local+' Mehr siehst du noch nicht sicher.',choices:c.probes.map(function(v){return v.lamp+' prüfen';}),score:0};\n  if(!idx(a[1],c.probes.length))return bad();\n  var probe=c.probes[a[1]].lamp, st=status(cut.k,c.map,probe);\n  if(a.length===2)return {prompt:'Deute nun deine Trennung mit dieser Prüfung.',material:'Prüfung: '+probe+' ist '+st+'.',choices:c.deut.slice(),score:0};\n  if(!idx(a[2],c.deut.length)||a.length>3)return bad();\n  return done('Fertig.','Prüfung: '+probe+' ist '+st+'.',score(cut.k,probe,a[2],c.map));\n}",
+  "rule": "2 Punkte nur bei Seitenzweig-Trennung mit Deutung „eigener Weg“ und Prüfung einer Lampe, die danach weiter leuchtet. 1 Punkt bei richtiger Deutung ohne trennenden Nachweis. 0 sonst. Damit gibt dieselbe Prüfwahl+Deutung je nach erster Trennung 2 oder 0/1.",
+  "rank": [
+    0,
+    0,
+    14,
+    -3,
+    -5
+  ],
+  "failed": [
+    4633764,
+    10307080,
+    16845848,
+    17325210,
+    18282972,
+    19607772,
+    31045255,
+    53168856
+  ],
+  "examples": [
+    {
+      "seed": 4633764,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich"
+    },
+    {
+      "seed": 395450,
+      "actions": [
+        0,
+        0,
+        0
+      ],
+      "reason": "Alter blinder Weg"
+    },
+    {
+      "seed": 395450,
+      "actions": [
+        1,
+        2,
+        1
+      ],
+      "reason": "Anderer erster Eingriff"
+    }
+  ],
+  "issues": [
+    "Startmaterial wiederholt sich",
+    "Keine blinde Probe erreichte eine vollständige Lösung.",
+    "Kritiker · Kürzester Gegenfall, seed 395450: [0,1,1] ergibt 2. Nach Klick 1 steht schon „2 fällt sofort aus“. Klick 2 auf „3 prüfen“ liefert nur das erwartbare „3 ist an“. Dasselbe gelingt mit [0,2,1]. Zwei verschiedene Prüfungen geben gleich vollen Punkt trotz gleicher Begründung aus Schritt 1. Für 2 Punkte darf Schritt 1 die Einordnung nicht schon preisgeben. Zeige nach dem Trennen nur eine neutrale Änderung am Netz, nicht welche Lampe lokal ausfällt; oder bewerte 2 nur, wenn zwei fachlich trennbare Ersttrennungen bei gleicher Deutung verschieden ausfallen und die Zusatzprüfung dafür nötig ist.",
+    "Lehrkraft · Kleinster Gegenfall: seed 395450. Trenne K1, prüfe 1, deute „gemeinsamer Weg“: 1 Punkt. Die Aussage kann ohne trennenden Nachweis geraten werden. Entfernt man das Werkzeug und fragt nur nach der Einordnung des gemeinsamen Stücks, bleibt dieselbe fachliche Auswahlleistung weitgehend erhalten. Vergleiche gegen das beste Vorformat „Kontrollpaar wählen“: Gib zwei mögliche Prüfungen nach derselben ersten Trennung und bewerte nur die trennende. Zusätzlich braucht es eine Darstellung, in der andere Zahlen, Bild weg oder andere Klasse alle abhängigen Texte, Lampenrollen und richtigen Fälle neu aus seed berechnen.",
+    "Didaktik · Die vorgelegten Seeds variieren kaum fachlich: stets dieselbe Topologie, nur Namen/Text/Anordnung wechseln. Das belegt keine Randfälle. Ohne Skizze bleiben K1–K3 und „gemeinsamer Weg“ sprachlastig; schwache Leser können an Sprache statt an Stromkreislogik scheitern. Das ist kein Bewertungswiderspruch, aber ein Fairnessrisiko. Für die Fachaussage tragfähig ist die Sperre gegen Ablesen des Gesamtzustands nach Schritt 1. Behalten. Nachbessern sollte man die Darstellung: eine einfache sichtbare Schaltung oder neutrale Probe, damit die erste Trennwahl beobachtbar am Modell und nicht nur im Text erfolgt. Zusätzlich echte Fachvarianten prüfen, nicht bloß Umbenennungen.",
+    "Rückschritt gegenüber der gesicherten Bezugsfassung."
+  ],
+  "technical": false
+}

@@ -1549,7 +1549,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M01-V05/Wissensmanager.json abgerechnet",
+  "phase": "M01-V05 · Offen zurückgestellt",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -1843,6 +1843,80 @@
       "basis": "M01-V01",
       "codeHash": "fd152cd4266919ff83245b57f9554b5f11930c71b69f91fd52aceeafd5fec500",
       "approved": false
+    },
+    {
+      "id": "M01-V05",
+      "title": "Stromkreis prüfen durch gezieltes Trennen",
+      "goal": "Die Lernenden sollen in einem einfachen Stromnetz den störenden Zweig isolieren: erst genau eine Verbindung trennen, dann aus der geänderten Lampenbeobachtung folgern, welcher Teil in Reihe oder parallel wirkte.",
+      "mechanism": "2 Punkte nur bei Seitenzweig-Trennung mit Deutung „eigener Weg“ und Prüfung einer Lampe, die danach weiter leuchtet. 1 Punkt bei richtiger Deutung ohne trennenden Nachweis. 0 sonst. Damit gibt dieselbe Prüfwahl+Deutung je nach erster Trennung 2 oder 0/1.",
+      "change": "Schritt 2 erzeugt jetzt die neue Beobachtung erst durch Lampenprüfung. Nach Schritt 1 steht nur die gewählte Trennstelle mit lokaler Sofortbeobachtung, nicht der volle Lampenzustand. Volle Punkte gibt es nur für Ersttrennung+Prüflampe+Deutung als Kontrollpaar; gleichwertige weiter leuchtende Lampen im Parallelfall zählen gleich.",
+      "next": "Baue aus seed mindestens zwei fachlich verschiedene Netzstrukturen, nicht nur neue Namen/Reihenfolgen: z.B. gemeinsames Stück vor der Verzweigung und gemeinsames Stück nach Zusammenführung. Leite Trennstellen, lokale Erstwirkung, prüfbare Lampen und Wertung vollständig aus derselben Struktur ab. Prüfe erneut: Pflicht: gleicher Bewertungsweg in beiden Strukturen. Je Struktur ein Seed mit gleicher Deutung, aber zwei Ersttrennungen + gleicher Prüfwahl: einmal 2, einmal 0/1. Zusätzlich zwei Seeds mit verschiedenem Startmaterial und verschiedenem korrekten Vollweg; bloßes Umbenennen zählt nicht. Kontrollfall: Früherer Erfolg, erneut geprüft: seed 395450, Seitenzweig trennen, andere weiter leuchtende Lampe prüfen, dann „eigener Weg“ deuten. Ausgang nun: Schritt 2 erzeugt den Beleg erst durch Prüfung; der alte reine Lesetrick ist gebrochen, der fachlich gleichwertige Parallel-Beleg bleibt zulässig.",
+      "passed": 14,
+      "total": 22,
+      "ok": false,
+      "defects": [
+        "Startmaterial wiederholt sich",
+        "Keine blinde Probe erreichte eine vollständige Lösung.",
+        "Kritiker · Kürzester Gegenfall, seed 395450: [0,1,1] ergibt 2. Nach Klick 1 steht schon „2 fällt sofort aus“. Klick 2 auf „3 prüfen“ liefert nur das erwartbare „3 ist an“. Dasselbe gelingt mit [0,2,1]. Zwei verschiedene Prüfungen geben gleich vollen Punkt trotz gleicher Begründung aus Schritt 1. Für 2 Punkte darf Schritt 1 die Einordnung nicht schon preisgeben. Zeige nach dem Trennen nur eine neutrale Änderung am Netz, nicht welche Lampe lokal ausfällt; oder bewerte 2 nur, wenn zwei fachlich trennbare Ersttrennungen bei gleicher Deutung verschieden ausfallen und die Zusatzprüfung dafür nötig ist.",
+        "Lehrkraft · Kleinster Gegenfall: seed 395450. Trenne K1, prüfe 1, deute „gemeinsamer Weg“: 1 Punkt. Die Aussage kann ohne trennenden Nachweis geraten werden. Entfernt man das Werkzeug und fragt nur nach der Einordnung des gemeinsamen Stücks, bleibt dieselbe fachliche Auswahlleistung weitgehend erhalten. Vergleiche gegen das beste Vorformat „Kontrollpaar wählen“: Gib zwei mögliche Prüfungen nach derselben ersten Trennung und bewerte nur die trennende. Zusätzlich braucht es eine Darstellung, in der andere Zahlen, Bild weg oder andere Klasse alle abhängigen Texte, Lampenrollen und richtigen Fälle neu aus seed berechnen.",
+        "Didaktik · Die vorgelegten Seeds variieren kaum fachlich: stets dieselbe Topologie, nur Namen/Text/Anordnung wechseln. Das belegt keine Randfälle. Ohne Skizze bleiben K1–K3 und „gemeinsamer Weg“ sprachlastig; schwache Leser können an Sprache statt an Stromkreislogik scheitern. Das ist kein Bewertungswiderspruch, aber ein Fairnessrisiko. Für die Fachaussage tragfähig ist die Sperre gegen Ablesen des Gesamtzustands nach Schritt 1. Behalten. Nachbessern sollte man die Darstellung: eine einfache sichtbare Schaltung oder neutrale Probe, damit die erste Trennwahl beobachtbar am Modell und nicht nur im Text erfolgt. Zusätzlich echte Fachvarianten prüfen, nicht bloß Umbenennungen.",
+        "Rückschritt gegenüber der gesicherten Bezugsfassung."
+      ],
+      "reviews": {
+        "Forscher": "Es fehlt die fachliche Entscheidung, welche Beobachtung den gemeinsamen Weg belegt: Reicht irgendeine weiter leuchtende Lampe, oder muss genau die gewählte Prüflampe neue Information liefern? Solange der Vollzustand nach Schritt 1 lesbar ist, entscheidet nicht die Prüfhandlung, sondern nur das Ablesen des Endbilds.",
+        "Erfinder": "Ich wähle A. Kleinster Eingriff: Die vorhandene Lampenwahl bleibt, aber Schritt 2 erzeugt erstmals exklusive Beobachtung statt Bestätigung. Das trifft genau den offenen Mangel aus V04 und erhält den bisherigen Aufgabenkern: gezielt trennen, dann aus einer gewählten Lampenprüfung folgern.",
+        "Entwickler": "Schritt 2 erzeugt jetzt die neue Beobachtung erst durch Lampenprüfung. Nach Schritt 1 steht nur die gewählte Trennstelle mit lokaler Sofortbeobachtung, nicht der volle Lampenzustand. Volle Punkte gibt es nur für Ersttrennung+Prüflampe+Deutung als Kontrollpaar; gleichwertige weiter leuchtende Lampen im Parallelfall zählen gleich.",
+        "Testschüler · erstkontakt": "Weg [0, 0, 0] · Simulierte Wertung 0/2 · Es ist unklar, welche Stelle die einzige gemeinsame Stelle vor der Aufteilung ist. Es ist nur diese Beobachtung sichtbar; die passende Lampe scheint zuerst 2 zu sein. Es ist noch nicht sicher, ob der getrennte Teil im gemeinsamen Weg lag oder nur ein eigener Weg abgetrennt wurde.",
+        "Testschüler · unsicher": "Weg [0, 0, 0] · Simulierte Wertung 0/2 · Ich bin unsicher, weil „genau eine Stelle“ nur indirekt sagt, welche Lampe danach sicher geprüft werden soll. Unklar ist, welche Lampen genau direkt betroffen sind; ich gehe nach der naheliegenden Deutung. Die erste Schwierigkeit war, ob „gemeinsamer Weg“ oder „eigener Weg“ gemeint ist.",
+        "Testschüler · transfer": "Weg [1, 0, 2] · Simulierte Wertung 0/2 · Ohne weitere Skizze ist nicht sicher, welche der drei Stellen direkt vor dem gemeinsamen Stück liegt. Ich wähle die Stelle, die den gemeinsamen Anfang am ehesten betrifft. Ich soll jetzt genau eine Lampe prüfen; rot ist schon auffällig, aber ich wähle eine andere sichtbare Lampe als nächsten fachlichen Schritt. Ich sehe nur die Prüfung von blau nach einer Trennung bei K1; daraus lässt sich nicht sicher nur eine der Deutungen beweisen.",
+        "Kritiker": "widerspruch · Voller Punkt ist per Bluff erreichbar: Nach Klick 1 verrät „… fällt X sofort aus“, ob ein Seitenzweig oder der gemeinsame Weg getrennt wurde. Dann reicht Regel: Wenn nicht die gemeinsame Lampe ausfällt, irgendeine andere Lampe prüfen und „Nur ein eigener Weg…“ wählen. Das nutzt keine neue Beobachtung aus Schritt 2. Kürzester Gegenfall, seed 395450: [0,1,1] ergibt 2. Nach Klick 1 steht schon „2 fällt sofort aus“. Klick 2 auf „3 prüfen“ liefert nur das erwartbare „3 ist an“. Dasselbe gelingt mit [0,2,1]. Zwei verschiedene Prüfungen geben gleich vollen Punkt trotz gleicher Begründung aus Schritt 1.",
+        "Lehrkraft": "offen · Der Nachweis entsteht erst durch die Folge: Trennstelle wählen, dann genau eine Lampe prüfen, dann deuten. Das ist mehr als MC. Aber im gezeigten Code bleibt das Stromnetz nur sprachlich beschrieben; die beobachtete Handlung ist Auswahl in drei Menüs, kein stärkerer Vollzug als im bekannten Kontrollpaar-Format. Kleinster Gegenfall: seed 395450. Trenne K1, prüfe 1, deute „gemeinsamer Weg“: 1 Punkt. Die Aussage kann ohne trennenden Nachweis geraten werden. Entfernt man das Werkzeug und fragt nur nach der Einordnung des gemeinsamen Stücks, bleibt dieselbe fachliche Auswahlleistung weitgehend erhalten.",
+        "Didaktik": "offen · Die Änderung erzeugt nun eine prüfbare neue Beobachtung: Nach Trennung sieht man nur eine lokale Wirkung, erst die gewählte Lampenprüfung zeigt „an/aus“. Damit ist Schritt 2 fachlich relevant. Ein nachgewiesener Bewertungswiderspruch liegt in den vorgelegten Fällen nicht vor; [0,0,0] wird jetzt korrekt mit 0 bewertet. Die vorgelegten Seeds variieren kaum fachlich: stets dieselbe Topologie, nur Namen/Text/Anordnung wechseln. Das belegt keine Randfälle. Ohne Skizze bleiben K1–K3 und „gemeinsamer Weg“ sprachlastig; schwache Leser können an Sprache statt an Stromkreislogik scheitern. Das ist kein Bewertungswiderspruch, aber ein Fairnessrisiko.",
+        "Oskar": "Größte belegte Hürde ist weiter fachliche Varianz statt reiner Benennung: Es liegt nur dieselbe Topologie mit umbenannten Rollen vor. Damit ist der neue Leistungsnachweis nicht gegen den Standard gesichert; Startmaterial wiederholt sich bereits seed-übergreifend.",
+        "Wissensmanager": "Kleinste belegte Ursache: Der Umbau reparierte das Ablesen nach Schritt 1, aber noch nicht die fachliche Varianz. Vorliegende Seeds zeigen weiter dieselbe Netzstruktur mit umbenannten Rollen; damit ist der Mehrwert gegenüber dem Standardformat noch nicht gesichert. Offen: zweite echte Struktur aus seed. Offen geblieben ist die Grenze der Übertragung innerhalb des Modells: Es ist nicht belegt, dass dieselbe Bewertungsregel auch bei einer zweiten Topologie trägt. Solange nur eine Struktur vorkommt, bleibt unklar, ob der Nachweis Werkzeug oder nur Fallroutine misst."
+      },
+      "trace": [
+        {
+          "prompt": "Trenne zuerst genau eine Stelle.",
+          "material": "Zu Beginn leuchten alle drei Lampen. 1 liegt im gemeinsamen Stück; danach teilen sich zwei Wege mit 2 und 3. Trenne genau eine Stelle und prüfe danach genau eine Lampe.",
+          "choices": [
+            "Stelle K2 trennen",
+            "Stelle K3 trennen",
+            "Stelle K1 trennen"
+          ],
+          "choice": 0
+        },
+        {
+          "prompt": "Prüfe jetzt genau eine Lampe.",
+          "material": "An der getrennten Stelle fällt 2 sofort aus. Mehr siehst du noch nicht sicher.",
+          "choices": [
+            "2 prüfen",
+            "3 prüfen",
+            "1 prüfen"
+          ],
+          "choice": 0
+        },
+        {
+          "prompt": "Deute nun deine Trennung mit dieser Prüfung.",
+          "material": "Prüfung: 2 ist aus.",
+          "choices": [
+            "Der getrennte Teil lag im gemeinsamen Weg.",
+            "Nur ein eigener Weg wurde abgetrennt.",
+            "Dafür reicht meine Prüfung noch nicht."
+          ],
+          "choice": 0
+        },
+        {
+          "prompt": "Fertig.",
+          "material": "Prüfung: 2 ist aus.",
+          "choices": []
+        }
+      ],
+      "decision": "Offen zurückgestellt",
+      "preview": true,
+      "basis": "M01-V01",
+      "codeHash": "87c773608cbf14a9868fe5fd3888726b7d5918d6f0581dfc827fe33543aa6912",
+      "approved": false
     }
   ],
   "focusCount": 1,
@@ -1875,52 +1949,27 @@
       "gegenfall": "Seed 395450: [0,2,1] → 2. Nach erstem Schnitt ist „rot an, gelb an, blau aus“ schon sichtbar; Lampe prüfen liefert keinen neuen Befund. Gegenpaar: [1,2,1] → 1 bei gleicher Folgeantwort, aber anderer Erstwirkung.",
       "test": "Schritt 2 umbauen: Nach Trennung 1 nur Teilzustand oder Prüfangebot zeigen; erst Lampenwahl deckt genau diesen Status auf. Pflichttest Seed 395450: zwei erste Trennungen, dann gleiche Prüfwahl+gleiche Deutung; einmal 2, einmal 0/1. Parallel: beide weiter leuchtenden Beleglampen gleich werten.",
       "belegt": false
+    },
+    {
+      "id": "M01-V05",
+      "ursache": "Kleinste belegte Ursache: Der Umbau reparierte das Ablesen nach Schritt 1, aber noch nicht die fachliche Varianz. Vorliegende Seeds zeigen weiter dieselbe Netzstruktur mit umbenannten Rollen; damit ist der Mehrwert gegenüber dem Standardformat noch nicht gesichert. Offen: zweite echte Struktur aus seed.",
+      "gegenfall": "Kleinster Gegenfall: seed 4633764 mit actions=[] zeigt inhaltlich wieder dasselbe Startmaterial wie ein anderer Seed. Damit fehlt ein nachweisbar anderer fachlicher Fall; die seed-Variation trägt die Methode noch nicht über bloße Benennung hinaus.",
+      "test": "Nächste prüfbare Änderung: Aus seed mindestens zwei echte Netzstrukturen ableiten. Pflicht je Struktur: gleiche Deutung + gleiche Prüfwahl, aber zwei Ersttrennungen mit sichtbar verschiedener Erstwirkung; einmal 2, einmal 0/1. Zusatz: zwei Seeds mit verschiedenem Startmaterial, nicht nur anderen Namen.",
+      "belegt": false
     }
   ],
-  "dismissed": [],
-  "active": {
-    "tag": "M01",
-    "target": {
+  "dismissed": [
+    {
       "titel": "Stromkreis prüfen durch gezieltes Trennen",
       "ziel": "Die Lernenden sollen in einem einfachen Stromnetz den störenden Zweig isolieren: erst genau eine Verbindung trennen, dann aus der geänderten Lampenbeobachtung folgern, welcher Teil in Reihe oder parallel wirkte.",
-      "fach": "Physik 7/8 · einfache Stromkreise",
-      "fehlstrategie": "Nur auf das Endbild oder die hellste Lampe schauen: „Mehr Kabel = mehr Strom“ bzw. „Wenn nach dem Trennen noch etwas leuchtet, war die getrennte Stelle unwichtig“. So wird nicht zwischen Reihen- und Parallelzweig unterschieden.",
-      "vergleich": "Nächster guter Standard: Schaltbild lesen oder MC zur Reihen/Parallelschaltung. Neu sichtbar wird hier der Denkschritt: selbst eine Trennstelle wählen und dieselbe zweite Beobachtung je nach erstem Eingriff verschieden deuten. Ohne Trennen bleibt dieser Nachweis unsichtbar.",
-      "erfolg": "Erfolg, wenn zwei erste Trennungen zu erkennbar verschiedenen Zuständen führen und dieselbe Folgehandlung danach verschieden bewertet wird. 2 Punkte: trennende Wahl + passende Begründung. 1 Punkt: richtige Einordnung ohne hinreichenden Nachweis. Rücknahme, Tastatur und Wiederöffnung müssen gehen.",
-      "versagen": "Gescheitert, wenn volle Punktzahl durch bloßes Raten, festes Klickmuster oder Endzustand ohne Begründungsnachweis erreichbar ist; wenn das Werkzeug entfernbar ist und dieselbe Leistung als bloße Auswahl bleibt; oder wenn eine Reparatur einen zuvor korrekten Alternativweg entwertet."
-    },
-    "turn": 5,
-    "best": "M01-V01",
-    "last": "M01-V04",
-    "failed": {
-      "technik": 1,
-      "bewertung": 1
-    },
-    "open": [],
-    "phase": "Baue Schritt 2 so um, dass er neue Beobachtung erzeugt: Nach Schritt 1 nur Teilzustand/Prüfangebot, nicht alle Lampenzustände. Erst die gewählte Lampenprüfung zeigt genau diesen Status. Vergib 2 nur bei Kontrollpaar: gleiche Deutung, aber je nach Ersttrennung 2 vs 0/1. Gleichwertige weiter-leuchtende Lampen gleich werten. Prüfe erneut: Pflicht mit gleichem Seed 395450: zwei verschiedene erste Trennungen mit sichtbar verschiedener Erstwirkung, danach gleiche Prüfwahl + gleiche Deutung; einmal 2, einmal 0/1. Prüfe ferner, dass aus Schritt-1-material allein kein sicherer Vollnachweis mehr möglich ist. Parallel-Fall: beide fachlich gleichwertigen Beleglampen müssen gleich punkten. Kontrollfall: Früher fachlich richtiger Kontrollweg bleibt sachlich zulässig: Seed 395450, Seitenzweig trennen und „eigener Weg“ deuten. Neu geprüft ergab derselbe Typ aber nur dann 2, wenn der Nachweis nicht bloß aus dem ausgeschriebenen Zustand ablesbar ist; genau das blieb offen.",
-    "seeds": [
-      395450,
-      1010232,
-      2694489,
-      3283212,
-      4633764,
-      5694644,
-      6759606,
-      7797855,
-      8308720,
-      9057775,
-      10307080,
-      11793320,
-      12754890,
-      13158253,
-      14429662,
-      15053563,
-      16845848,
-      17325210,
-      18282972,
-      19607772
-    ],
-    "cause": "technik"
-  },
+      "mechanik": "2 Punkte nur bei Seitenzweig-Trennung mit Deutung „eigener Weg“ und Prüfung einer Lampe, die danach weiter leuchtet. 1 Punkt bei richtiger Deutung ohne trennenden Nachweis. 0 sonst. Damit gibt dieselbe Prüfwahl+Deutung je nach erster Trennung 2 oder 0/1.",
+      "entscheidung": "Offen zurückgestellt",
+      "grund": [
+        "Startmaterial wiederholt sich"
+      ],
+      "stand": "M01-V01"
+    }
+  ],
+  "active": null,
   "focusImage": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }
