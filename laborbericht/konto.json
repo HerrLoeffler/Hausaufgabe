@@ -5,7 +5,11 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": null,
+  "pending": {
+    "key": "01-schueler/Entwickler",
+    "request": "e109363ef0b35701ec1f9d0cd0709f9e33ba5ef2244dead623355790bcc4b74a",
+    "hold": 55000
+  },
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -43,7 +47,7 @@
   ],
   "rounds": [],
   "lessons": [],
-  "phase": "01-schueler/Erfinder abgerechnet",
+  "phase": "01-schueler/Entwickler reserviert",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }
