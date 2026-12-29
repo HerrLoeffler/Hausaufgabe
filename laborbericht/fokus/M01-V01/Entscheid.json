@@ -1,0 +1,8 @@
+{
+  "befund": "Größter belegter Mangel: Eine fachlich tragfähige Reihen-Trennung wird entwertet. Für seed 395450 gibt [1,0] die Beobachtung „alle aus“ plus passende Deutung „in Reihe“, run vergibt aber nur 1 statt 2. Damit ist ein korrekter Alternativweg beschädigt; die Fassung scheitert unabhängig von weiteren Lecks.",
+  "auftrag": "Bewertungsregel am Ziel festziehen: 2 Punkte für jede trennende erste Wahl, deren Beobachtung die Deutung trägt. Also mindestens S→„in Reihe“ = 2 und Zweig→„parallel“ = 2. Zugleich nur dann 2, wenn die erste Trennung die Beobachtung wirklich unterscheidet; identische Beobachtungen dürfen nicht als verschiedene Nachweise zählen.",
+  "gegenprobe": "Pflichtfälle mit gleichem seed: [S,Reihe]=>2, [P1,parallel]=>2, [P2,parallel]=>2, [S,parallel]=>0, [P1,Reihe]=>0. Zusätzlich zwei erste Eingriffe mit gleicher Folgeantwort verschieden bewerten nur, wenn material nach dem ersten Schritt sichtbar verschieden ist. Sonst Rücknahme.",
+  "ruecknahme": "Zurücknehmen, falls nach der Reparatur ein zuvor korrekter Weg weiter 1 statt 2 erhält oder volle Punkte noch ohne Beobachtungsnutzung erreichbar bleiben.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
