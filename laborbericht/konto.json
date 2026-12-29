@@ -5,14 +5,7 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": {
-    "key": "M06-V03/Testschüler-transfer-1.json",
-    "request": "19c688fe75457b1fcba198aa2a2fab25d5568d502f278ffffab45e2984a2bc4b",
-    "model": "gpt-5.4-mini-2026-03-17",
-    "hold": 18982,
-    "inputCap": 4776,
-    "outputCap": 1200
-  },
+  "pending": null,
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -4647,6 +4640,19 @@
       "usd": 580,
       "status": "completed",
       "responseHash": "e0bc53634e4b7eafbe49763bc91b90ad808c0524e7e9b386cd6fc78eef569c8f"
+    },
+    {
+      "key": "M06-V03/Testschüler-transfer-1.json",
+      "request": "19c688fe75457b1fcba198aa2a2fab25d5568d502f278ffffab45e2984a2bc4b",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "hold": 18982,
+      "inputCap": 4776,
+      "outputCap": 1200,
+      "input": 346,
+      "output": 84,
+      "usd": 638,
+      "status": "completed",
+      "responseHash": "4523b30e2588c4277e4b3ca07e9a59e79d455948db44fb8f6cb59322794becc4"
     }
   ],
   "rounds": [
@@ -4689,7 +4695,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M06-V03/Testschüler-transfer-1.json reserviert",
+  "phase": "M06-V03/Testschüler-transfer-1.json abgerechnet",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
