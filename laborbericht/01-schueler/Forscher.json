@@ -1,0 +1,5 @@
+{
+  "befund": "Die Werkbank kann beim Öffnen noch verbotene Inhalte durchreichen: data wird nur geklont, nicht nach dem schueler-Vertrag bereinigt. Enthält ein Modell z.B. data:{items:[{answer:'x',keep:1}]}, bleibt answer sichtbar. Zusätzlich liefert open noch source, obwohl der Zielvertrag nur {id,seed,revision,prompt,data} vorsieht.",
+  "naechsterTest": "Ein Modell mit verschachteltem data testen, z.B. {a:[{answer:'x',target:1}],b:{__proto__:1}}. Erwartung: open gibt nur {id,seed,revision,prompt,data} zurück und entfernt die verbotenen Schlüssel rekursiv auch in Arrays. Danach prüfen, ob source und andere Zusatzfelder sicher nicht mehr erscheinen.",
+  "urteil": "offen"
+}

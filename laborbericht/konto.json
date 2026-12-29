@@ -5,11 +5,7 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": {
-    "key": "01-schueler/Forscher",
-    "request": "a0c9a3a1555aa7a19cd293bed38f2daabce16853e7a69100b16c6db91310e474",
-    "hold": 55000
-  },
+  "pending": null,
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -21,11 +17,22 @@
       "usd": 4190,
       "responseHash": "ee6bcffff7b20238f0ea481bd8b12966719f7c5834d2dc063ec48e75d1901cc4",
       "status": "completed"
+    },
+    {
+      "key": "01-schueler/Forscher",
+      "request": "a0c9a3a1555aa7a19cd293bed38f2daabce16853e7a69100b16c6db91310e474",
+      "hold": 55000,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "input": 2594,
+      "output": 500,
+      "usd": 4196,
+      "responseHash": "aabef26b324a39a5124fb793efef0564eeb85aa92de41410855eb9805d521ab8",
+      "status": "completed"
     }
   ],
   "rounds": [],
   "lessons": [],
-  "phase": "01-schueler/Forscher reserviert",
+  "phase": "01-schueler/Forscher abgerechnet",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }
