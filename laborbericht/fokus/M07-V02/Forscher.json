@@ -1,0 +1,6 @@
+{
+  "vorlaeufer": "Stärkster Vorläufer ist M06: gleicher Kern „Störfaktor gezielt ausblenden, dann Folgerung bewerten“. Neu wäre hier nur, dass im Nahrungsnetz die erste Entfernung direkte vs. indirekte Wirkung trennt. Gegen den Standard „Pfad mit Sperre“ fehlt noch der Beleg, dass nicht bloß Erreichbarkeit, sondern ein echter Trennversuch bewertet wird.",
+  "luecke": "Die fachliche Entscheidung ist noch nicht gesichert: Wann ist eine Entfernung trennend, wann nur plausibel? Dafür fehlt ein durchgehender Nachweis aus einer Regel Netz→Entfernung→Bestandsänderung von Zielart und Zwischenart→zulässiger Claim. Offen ist auch der Seedraum mit Fällen nur A-trennend, nur M-trennend, keiner trennend.",
+  "widerlegung": "Neuheit widerlegt, falls dieselbe Enddeutung ohne informative Entfernung volle Punkte bekommt. Das ist für den Vorgänger belegt und für M07 als Risiko offen: seed 1161638 [1,0] durfte nicht 2 sein; seed 0 zeigte gleicher Claim nach zwei Ersteingriffen beide 2. Dann bleibt nur alte Sperr-/Ausschlusslogik mit neuem Thema.",
+  "messung": "Gegenüber M07-V01 ist die geforderte Änderung konkret: cases und play aus einer Fachregel; Pflichtprobe 1161638 [1,0]<2, Kontrollfall 339909 [1,1]=2 bleibt. Maßstab ist derselbe Claim nach zwei Ersteingriffen mit 2 vs <2. Beleg der Umsetzung fehlt hier noch; vorgelegt ist nur der Prüfauftrag, kein Nachweislauf."
+}
