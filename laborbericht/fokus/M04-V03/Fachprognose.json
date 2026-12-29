@@ -1,0 +1,6 @@
+{
+  "erwartung": "Fachlich richtig wäre, den gemeinsamen Schritt „Büro → Schwarzes Brett“ zu widerrufen. Dann blieben links und rechts nur noch die direkten Hinweise der Bibliothek; die zwei Meldungen wären also nicht unabhängig belegt, sondern würden nur noch auf dieselbe Herkunft zurückgehen. Dafür kann man 1 Punkt für den passenden Widerruf und 1 Punkt für die richtige Folgerung vergeben.",
+  "begruendung": "Sichtbar gewählt wurde jedoch „Schwarzes Brett → Linke Meldung“. Danach ist links weiterhin durch „Bibliothek“ gestützt, rechts aber noch durch „Büro“ über das Schwarze Brett und zusätzlich durch „Bibliothek“. Damit gibt es noch zwei mögliche unabhängige Herkünfte (Bibliothek und Büro). Die gezogene Folgerung „Nur dieselbe Herkunft oder zu schwach“ passt daher nicht zum selbst hergestellten Restnetz. Weder der widerrufene Schritt noch die Schlussentscheidung sind fachlich richtig.",
+  "fehlannahme": "Es wurde offenbar angenommen, dass schon das Streichen eines Weitergabeschritts von Schwarzem Brett zu einer Meldung die Unabhängigkeit zerstört. Tatsächlich bleibt rechts noch die Herkunft über das Büro erhalten; doppelte Zählung entsteht erst, wenn der gemeinsame Zubringer zum Schwarzen Brett entfernt wird.",
+  "punkte": "0"
+}
