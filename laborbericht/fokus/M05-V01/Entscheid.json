@@ -1,0 +1,8 @@
+{
+  "befund": "Hauptmangel: Die Gegenprobe ist fachlich nicht trennend. Seed 374981 zeigt: [1,0]=2, aber [0,0]=1 bei gleicher Schlussaussage. Der erste Klick wird über Zahlentrick „kleineres Glas→gleiche ml“ heuristisch erratbar; damit hängt Vollwertung nicht sauber am beobachteten Nachweis.",
+  "auftrag": "Baue die Fachregel neu: Nur der trennende Erstklick darf 2 ermöglichen. Verdünnung des größeren Glases darf dieselbe Urteilsaussage nicht belohnen; Teilpunkt nur für korrektes Erkennen „Probe ungeeignet“. Zugabemenge nicht als Volumendifferenz wählen; kein sichtbares Gleichziehen als Signal.",
+  "gegenprobe": "Pflichtfälle: seed 374981 [1,0]=2, [0,0]=0, [0,3]=1 falls Option 3 „Probe taugt nicht“ ist. Zähle alle 8 Zwei-Klick-Wege: Vollpunkte <25%, gleicher Schluss nach zwei Erstklicks verschieden bewertet, aber ohne Zahlenleck. Zusätzlich Seed mit vertauschten Glasgrößen prüfen.",
+  "ruecknahme": "Zurücknehmen, wenn dasselbe richtige Urteil ohne trennende Verdünnung weiter 2 erreicht, wenn das kleinere Glas seedübergreifend heuristisch bevorzugt bleibt oder wenn Material nach Schritt 1 die Trennkraft nicht aus derselben Fachregel wie die Bewertung zeigt.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
