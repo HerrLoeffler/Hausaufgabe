@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Widerlegung belegt: Die 2. Handlung ist fuer 2 Punkte wirkungslos. Bei Seed 322579 liefern [1,0,0] und [1,1,0] beide 2 Punkte. Der Unterschied der Pruefluke aendert nur die Markierung im Text; scoreEnd nutzt nur closed===amb und Quellenwahl. Volltreffer per Klickmuster bleiben damit moeglich.",
+  "gegenfall": "Kuerzester Gegenfall 1: Seed 322579, [1,0,0]=>2 und [1,1,0]=>2. Kuerzester Gegenfall 2: Seed 322579, schon nach [1] steht in material links Signal, mitte gesperrt, rechts kein Signal; damit ist A bereits vor der Pruefluke bestimmbar. Gegenfall 3: actions=[] bei Seeds 1669048 und 322579 zeigen denselben Startinhalt.",
+  "eingriff": "Nicht nur score, sondern die beobachtbare Evidenz an die 2. Handlung binden: Nach Schritt 1 darf material die trennende Restbeobachtung noch nicht voll verraten. Erst die gewaehlte Pruefluke soll genau eine neue Beobachtung erzeugen, und die Bewertung muss von opened mit abhaengen. Zusaetzlich mehr als 6 Startlagen ueber seed erzeugen.",
+  "kontrolle": "Pflichttest: gleicher Seed, gleiche Sperre, verschiedene Pruefluken muessen mindestens einmal verschieden bewertet werden. Gegenprobe: Nach [amb] allein darf die Quelle noch nicht eindeutig sein. Seed-Varianz: zwei unbekannte Seeds mit actions=[] muessen fachlich verschiedene Startdaten liefern, nicht nur andere Namen.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
