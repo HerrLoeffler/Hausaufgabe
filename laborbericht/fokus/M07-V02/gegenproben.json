@@ -1,0 +1,434 @@
+{
+  "blindeWege": [
+    {
+      "profil": "erstkontakt",
+      "aktionen": [
+        0,
+        2
+      ],
+      "fertig": true,
+      "punkte": 1,
+      "huerden": [
+        "Ich soll prüfen, ob Barsch die Grille direkt frisst oder nur über Kaefer wirkt; das ist aus den sichtbaren Angaben nicht eindeutig als Kette",
+        "Es ist nur ein Einzelschritt sichtbar, daher ist unklar, ob ein indirekter Effekt später noch auftaucht."
+      ]
+    },
+    {
+      "profil": "unsicher",
+      "aktionen": [
+        0,
+        2
+      ],
+      "fertig": true,
+      "punkte": 1,
+      "huerden": [
+        "Ich soll zuerst genau eine Art entfernen und danach die Wirkung von Barsch auf Grille prüfen.",
+        "Aus den sichtbaren Angaben fehlt ein Unterschied bei Grille, daher ist die Wirkung auf Grille nicht eindeutig."
+      ]
+    },
+    {
+      "profil": "transfer",
+      "aktionen": [
+        1,
+        2
+      ],
+      "fertig": true,
+      "punkte": 0,
+      "huerden": [
+        "Zuerst genau eine Art entfernen; dafür wirkt Barsch als der fachlich passende Zwischenschritt.",
+        "Aus diesen sichtbaren Angaben lässt sich nicht sicher entscheiden, ob der Käfer die Schnecke direkt frisst oder nur über den Barsch wirkt."
+      ]
+    }
+  ],
+  "weg": [
+    {
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Barsch 7, Grille 4, Kaefer 4, Schnecke 7. Pruefe, ob Barsch die Art Grille direkt frisst oder nur ueber Kaefer wirkt.",
+      "choices": [
+        "Barsch entfernen",
+        "Kaefer entfernen",
+        "Schnecke entfernen"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Waehle jetzt die beste Deutung.",
+      "material": "Nach Entfernen von Barsch: Barsch fehlt, Grille gleich, Kaefer gleich, Schnecke gleich.",
+      "choices": [
+        "Barsch frisst Grille direkt",
+        "Barsch wirkt auf Grille nur ueber Kaefer",
+        "mit dieser Probe nicht entscheidbar",
+        "Barsch hat keinen Einfluss auf Grille"
+      ],
+      "choice": 2
+    },
+    {
+      "prompt": "Abgeschlossen.",
+      "material": "Nach Entfernen von Barsch: Barsch fehlt, Grille gleich, Kaefer gleich, Schnecke gleich.",
+      "choices": []
+    }
+  ],
+  "vergleich": [
+    {
+      "seed": 339909,
+      "weg": [
+        1,
+        1
+      ],
+      "gegenweg": [
+        2,
+        1
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Entferne zuerst genau eine Art.",
+            "material": "Arten: Barsch 7, Grille 4, Kaefer 4, Schnecke 7. Pruefe, ob Barsch die Art Grille direkt frisst oder nur ueber Kaefer wirkt.",
+            "choices": [
+              "Barsch entfernen",
+              "Kaefer entfernen",
+              "Schnecke entfernen"
+            ]
+          },
+          {
+            "prompt": "Waehle jetzt die beste Deutung.",
+            "material": "Nach Entfernen von Kaefer: Barsch weniger, Grille mehr, Kaefer fehlt, Schnecke gleich.",
+            "choices": [
+              "Barsch frisst Grille direkt",
+              "Barsch wirkt auf Grille nur ueber Kaefer",
+              "mit dieser Probe nicht entscheidbar",
+              "Barsch hat keinen Einfluss auf Grille"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Nach Entfernen von Kaefer: Barsch weniger, Grille mehr, Kaefer fehlt, Schnecke gleich.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Entferne zuerst genau eine Art.",
+            "material": "Arten: Barsch 7, Grille 4, Kaefer 4, Schnecke 7. Pruefe, ob Barsch die Art Grille direkt frisst oder nur ueber Kaefer wirkt.",
+            "choices": [
+              "Barsch entfernen",
+              "Kaefer entfernen",
+              "Schnecke entfernen"
+            ]
+          },
+          {
+            "prompt": "Waehle jetzt die beste Deutung.",
+            "material": "Nach Entfernen von Schnecke: Barsch mehr, Grille mehr, Kaefer weniger, Schnecke fehlt.",
+            "choices": [
+              "Barsch frisst Grille direkt",
+              "Barsch wirkt auf Grille nur ueber Kaefer",
+              "mit dieser Probe nicht entscheidbar",
+              "Barsch hat keinen Einfluss auf Grille"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Nach Entfernen von Schnecke: Barsch mehr, Grille mehr, Kaefer weniger, Schnecke fehlt.",
+            "choices": []
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1161638,
+      "weg": [
+        0,
+        0
+      ],
+      "gegenweg": [
+        1,
+        0
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Entferne zuerst genau eine Art.",
+            "material": "Arten: Eule 6, Reiher 5, Hecht 3, Frosch 6. Pruefe, ob Eule die Art Reiher direkt frisst oder nur ueber Hecht wirkt.",
+            "choices": [
+              "Eule entfernen",
+              "Hecht entfernen",
+              "Frosch entfernen"
+            ]
+          },
+          {
+            "prompt": "Waehle jetzt die beste Deutung.",
+            "material": "Nach Entfernen von Eule: Eule fehlt, Reiher mehr, Hecht gleich, Frosch gleich.",
+            "choices": [
+              "Eule frisst Reiher direkt",
+              "Eule wirkt auf Reiher nur ueber Hecht",
+              "mit dieser Probe nicht entscheidbar",
+              "Eule hat keinen Einfluss auf Reiher"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Nach Entfernen von Eule: Eule fehlt, Reiher mehr, Hecht gleich, Frosch gleich.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Entferne zuerst genau eine Art.",
+            "material": "Arten: Eule 6, Reiher 5, Hecht 3, Frosch 6. Pruefe, ob Eule die Art Reiher direkt frisst oder nur ueber Hecht wirkt.",
+            "choices": [
+              "Eule entfernen",
+              "Hecht entfernen",
+              "Frosch entfernen"
+            ]
+          },
+          {
+            "prompt": "Waehle jetzt die beste Deutung.",
+            "material": "Nach Entfernen von Hecht: Eule gleich, Reiher gleich, Hecht fehlt, Frosch gleich.",
+            "choices": [
+              "Eule frisst Reiher direkt",
+              "Eule wirkt auf Reiher nur ueber Hecht",
+              "mit dieser Probe nicht entscheidbar",
+              "Eule hat keinen Einfluss auf Reiher"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Nach Entfernen von Hecht: Eule gleich, Reiher gleich, Hecht fehlt, Frosch gleich.",
+            "choices": []
+          }
+        ]
+      }
+    }
+  ],
+  "fruehereFehler": [
+    {
+      "seed": 1161638,
+      "actions": [
+        0,
+        0
+      ],
+      "reason": "Immer erste oder letzte Wahl erzielt zu oft volle Punkte",
+      "vorher": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Entferne zuerst genau eine Art.",
+            "material": "Arten: Eule 6, Reiher 5, Hecht 3, Frosch 6. Pruefe: frisst Eule die Art Reiher direkt oder wirkt Eule nur ueber Hecht?",
+            "choices": [
+              "Eule entfernen",
+              "Hecht entfernen",
+              "Frosch entfernen"
+            ]
+          },
+          {
+            "prompt": "Waehle jetzt die beste Deutung.",
+            "material": "Nach Entfernen von Eule: Eule fehlt, Reiher mehr, Hecht gleich, Frosch gleich.",
+            "choices": [
+              "Eule frisst Reiher direkt",
+              "Eule beeinflusst Reiher nur ueber Hecht",
+              "nicht entscheidbar",
+              "Eule hat keinen Einfluss auf Reiher"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Nach Entfernen von Eule: Eule fehlt, Reiher mehr, Hecht gleich, Frosch gleich.",
+            "choices": []
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Entferne zuerst genau eine Art.",
+            "material": "Arten: Eule 6, Reiher 5, Hecht 3, Frosch 6. Pruefe, ob Eule die Art Reiher direkt frisst oder nur ueber Hecht wirkt.",
+            "choices": [
+              "Eule entfernen",
+              "Hecht entfernen",
+              "Frosch entfernen"
+            ]
+          },
+          {
+            "prompt": "Waehle jetzt die beste Deutung.",
+            "material": "Nach Entfernen von Eule: Eule fehlt, Reiher mehr, Hecht gleich, Frosch gleich.",
+            "choices": [
+              "Eule frisst Reiher direkt",
+              "Eule wirkt auf Reiher nur ueber Hecht",
+              "mit dieser Probe nicht entscheidbar",
+              "Eule hat keinen Einfluss auf Reiher"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Nach Entfernen von Eule: Eule fehlt, Reiher mehr, Hecht gleich, Frosch gleich.",
+            "choices": []
+          }
+        ]
+      },
+      "gleicheBedienfolge": true
+    },
+    {
+      "seed": 339909,
+      "actions": [
+        1,
+        2
+      ],
+      "reason": "Alter blinder Weg",
+      "vorher": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Entferne zuerst genau eine Art.",
+            "material": "Arten: Barsch 7, Grille 4, Kaefer 4, Schnecke 7. Pruefe: frisst Barsch die Art Grille direkt oder wirkt Barsch nur ueber Kaefer?",
+            "choices": [
+              "Barsch entfernen",
+              "Kaefer entfernen",
+              "Schnecke entfernen"
+            ]
+          },
+          {
+            "prompt": "Waehle jetzt die beste Deutung.",
+            "material": "Nach Entfernen von Kaefer: Kaefer fehlt, Barsch weniger, Grille mehr, Schnecke gleich.",
+            "choices": [
+              "Barsch frisst Grille direkt",
+              "Barsch beeinflusst Grille nur ueber Kaefer",
+              "nicht entscheidbar",
+              "Barsch hat keinen Einfluss auf Grille"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Nach Entfernen von Kaefer: Kaefer fehlt, Barsch weniger, Grille mehr, Schnecke gleich.",
+            "choices": []
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Entferne zuerst genau eine Art.",
+            "material": "Arten: Barsch 7, Grille 4, Kaefer 4, Schnecke 7. Pruefe, ob Barsch die Art Grille direkt frisst oder nur ueber Kaefer wirkt.",
+            "choices": [
+              "Barsch entfernen",
+              "Kaefer entfernen",
+              "Schnecke entfernen"
+            ]
+          },
+          {
+            "prompt": "Waehle jetzt die beste Deutung.",
+            "material": "Nach Entfernen von Kaefer: Barsch weniger, Grille mehr, Kaefer fehlt, Schnecke gleich.",
+            "choices": [
+              "Barsch frisst Grille direkt",
+              "Barsch wirkt auf Grille nur ueber Kaefer",
+              "mit dieser Probe nicht entscheidbar",
+              "Barsch hat keinen Einfluss auf Grille"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Nach Entfernen von Kaefer: Barsch weniger, Grille mehr, Kaefer fehlt, Schnecke gleich.",
+            "choices": []
+          }
+        ]
+      },
+      "gleicheBedienfolge": false
+    },
+    {
+      "seed": 339909,
+      "actions": [
+        1,
+        1
+      ],
+      "reason": "Anderer erster Eingriff",
+      "vorher": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Entferne zuerst genau eine Art.",
+            "material": "Arten: Barsch 7, Grille 4, Kaefer 4, Schnecke 7. Pruefe: frisst Barsch die Art Grille direkt oder wirkt Barsch nur ueber Kaefer?",
+            "choices": [
+              "Barsch entfernen",
+              "Kaefer entfernen",
+              "Schnecke entfernen"
+            ]
+          },
+          {
+            "prompt": "Waehle jetzt die beste Deutung.",
+            "material": "Nach Entfernen von Kaefer: Kaefer fehlt, Barsch weniger, Grille mehr, Schnecke gleich.",
+            "choices": [
+              "Barsch frisst Grille direkt",
+              "Barsch beeinflusst Grille nur ueber Kaefer",
+              "nicht entscheidbar",
+              "Barsch hat keinen Einfluss auf Grille"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Nach Entfernen von Kaefer: Kaefer fehlt, Barsch weniger, Grille mehr, Schnecke gleich.",
+            "choices": []
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Entferne zuerst genau eine Art.",
+            "material": "Arten: Barsch 7, Grille 4, Kaefer 4, Schnecke 7. Pruefe, ob Barsch die Art Grille direkt frisst oder nur ueber Kaefer wirkt.",
+            "choices": [
+              "Barsch entfernen",
+              "Kaefer entfernen",
+              "Schnecke entfernen"
+            ]
+          },
+          {
+            "prompt": "Waehle jetzt die beste Deutung.",
+            "material": "Nach Entfernen von Kaefer: Barsch weniger, Grille mehr, Kaefer fehlt, Schnecke gleich.",
+            "choices": [
+              "Barsch frisst Grille direkt",
+              "Barsch wirkt auf Grille nur ueber Kaefer",
+              "mit dieser Probe nicht entscheidbar",
+              "Barsch hat keinen Einfluss auf Grille"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Nach Entfernen von Kaefer: Barsch weniger, Grille mehr, Kaefer fehlt, Schnecke gleich.",
+            "choices": []
+          }
+        ]
+      },
+      "gleicheBedienfolge": false
+    }
+  ]
+}

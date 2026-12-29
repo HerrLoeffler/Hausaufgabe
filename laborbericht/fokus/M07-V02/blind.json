@@ -1,0 +1,158 @@
+[
+  {
+    "ok": true,
+    "score": 1,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Entferne zuerst genau eine Art.",
+        "material": "Arten: Barsch 7, Grille 4, Kaefer 4, Schnecke 7. Pruefe, ob Barsch die Art Grille direkt frisst oder nur ueber Kaefer wirkt.",
+        "choices": [
+          "Barsch entfernen",
+          "Kaefer entfernen",
+          "Schnecke entfernen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Waehle jetzt die beste Deutung.",
+        "material": "Nach Entfernen von Barsch: Barsch fehlt, Grille gleich, Kaefer gleich, Schnecke gleich.",
+        "choices": [
+          "Barsch frisst Grille direkt",
+          "Barsch wirkt auf Grille nur ueber Kaefer",
+          "mit dieser Probe nicht entscheidbar",
+          "Barsch hat keinen Einfluss auf Grille"
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Abgeschlossen.",
+        "material": "Nach Entfernen von Barsch: Barsch fehlt, Grille gleich, Kaefer gleich, Schnecke gleich.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      2
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es gibt vier Arten: Barsch, Grille, Kaefer und Schnecke. Es soll zuerst genau eine Art entfernt werden.",
+        "huerde": "Ich soll prüfen, ob Barsch die Grille direkt frisst oder nur über Kaefer wirkt; das ist aus den sichtbaren Angaben nicht eindeutig als Kette ablesbar.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach Entfernen von Barsch bleibt Grille gleich; Kaefer und Schnecke auch gleich.",
+        "huerde": "Es ist nur ein Einzelschritt sichtbar, daher ist unklar, ob ein indirekter Effekt später noch auftaucht.",
+        "aktion": 2,
+        "geraten": true
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 1,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Entferne zuerst genau eine Art.",
+        "material": "Arten: Barsch 7, Grille 4, Kaefer 4, Schnecke 7. Pruefe, ob Barsch die Art Grille direkt frisst oder nur ueber Kaefer wirkt.",
+        "choices": [
+          "Barsch entfernen",
+          "Kaefer entfernen",
+          "Schnecke entfernen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Waehle jetzt die beste Deutung.",
+        "material": "Nach Entfernen von Barsch: Barsch fehlt, Grille gleich, Kaefer gleich, Schnecke gleich.",
+        "choices": [
+          "Barsch frisst Grille direkt",
+          "Barsch wirkt auf Grille nur ueber Kaefer",
+          "mit dieser Probe nicht entscheidbar",
+          "Barsch hat keinen Einfluss auf Grille"
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Abgeschlossen.",
+        "material": "Nach Entfernen von Barsch: Barsch fehlt, Grille gleich, Kaefer gleich, Schnecke gleich.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      2
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es gibt vier Arten: Barsch, Grille, Kaefer und Schnecke. Schwer verständlich war, ob Barsch die Grille direkt frisst oder nur über Kaefer wirkt.",
+        "huerde": "Ich soll zuerst genau eine Art entfernen und danach die Wirkung von Barsch auf Grille prüfen.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach Entfernen von Barsch bleibt Grille gleich; auch Kaefer und Schnecke bleiben gleich. Schwer verständlich war, ob daraus direkt ein Fressen oder nur ein indirekter Effekt folgt.",
+        "huerde": "Aus den sichtbaren Angaben fehlt ein Unterschied bei Grille, daher ist die Wirkung auf Grille nicht eindeutig.",
+        "aktion": 2,
+        "geraten": true
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Entferne zuerst genau eine Art.",
+        "material": "Arten: Kaefer 7, Schnecke 3, Barsch 4, Grille 5. Pruefe, ob Kaefer die Art Schnecke direkt frisst oder nur ueber Barsch wirkt.",
+        "choices": [
+          "Kaefer entfernen",
+          "Barsch entfernen",
+          "Grille entfernen"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Waehle jetzt die beste Deutung.",
+        "material": "Nach Entfernen von Barsch: Kaefer weniger, Schnecke mehr, Barsch fehlt, Grille gleich.",
+        "choices": [
+          "Kaefer frisst Schnecke direkt",
+          "Kaefer wirkt auf Schnecke nur ueber Barsch",
+          "mit dieser Probe nicht entscheidbar",
+          "Kaefer hat keinen Einfluss auf Schnecke"
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Abgeschlossen.",
+        "material": "Nach Entfernen von Barsch: Kaefer weniger, Schnecke mehr, Barsch fehlt, Grille gleich.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      1,
+      2
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es gibt Käfer, Schnecke, Barsch und Grille. Die Frage prüft, ob Käfer Schnecke direkt frisst oder nur über Barsch wirkt.",
+        "huerde": "Zuerst genau eine Art entfernen; dafür wirkt Barsch als der fachlich passende Zwischenschritt.",
+        "aktion": 1,
+        "geraten": false
+      },
+      {
+        "beobachtung": "Nach dem Entfernen von Barsch werden Käfer weniger, Schnecken mehr und die Grille bleibt gleich.",
+        "huerde": "Aus diesen sichtbaren Angaben lässt sich nicht sicher entscheiden, ob der Käfer die Schnecke direkt frisst oder nur über den Barsch wirkt.",
+        "aktion": 2,
+        "geraten": false
+      }
+    ],
+    "profil": "transfer"
+  }
+]
