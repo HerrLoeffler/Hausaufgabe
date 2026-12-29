@@ -347,7 +347,7 @@
     "bewertung · Der Adapter prüft die richtigen Pflichtfelder und die Zielwerte 2,2,1,0,0, aber er markiert null in checks.* als manual. Die vorliegenden Regressionen erwarten dafür block. Damit ist der konkrete Gegenfall identifiziert: identische Revision, korrektes Grundschema, aber partial=true und blank=null.",
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert."
   ],
-  "phase": "04-bewertung/Entwickler abgerechnet",
+  "phase": "04-bewertung Tests protokolliert",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }
