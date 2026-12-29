@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Mein Urteil widerspricht der implementierten Bewertung: Ein trennender Schalter+Test ohne richtige Schlusswahl verdient laut vorab 1 Punkt, pts() gibt dann 0. Beispiel seed 144193, [0,1,1]: fachlich sinnvolle Trennung, aber falsche Auswertung; Code vergibt 0 statt Teilpunkt.",
+  "gegenfall": "Auch strategisches Raten bleibt zu erfolgreich: angegeben sind 200 volle Treffer bei 528 Zufallsversuchen. Damit ist voller Nachweis zu oft ohne gesicherte Begründung erreichbar. Das verletzt die Rücknahmebedingung und schwächt die Aussagekraft der 2 Punkte deutlich.",
+  "eingriff": "Bewertung in zwei Stufen trennen: 1 Punkt für nachweislich trennenden Versuch, 1 weiterer für korrekte Schlusswahl. Zusätzlich Testzahlen/Regeln so wählen, dass blindes Klicken selten 2 Punkte erreicht. Die erste Schalterhandlung ist sichtbar und sollte erhalten bleiben.",
+  "kontrolle": "Die erste Interaktion erzeugt beobachtbar verschiedene Zustände: nach Schalter 0 bzw. 1 werden andere Restregeln im Material gezeigt. Die Beispiele variieren Randwerte (a,q,r), nicht nur Labels. Aber ohne stimmige Teilpunkte ist der Fachnachweis noch nicht tragfähig.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
