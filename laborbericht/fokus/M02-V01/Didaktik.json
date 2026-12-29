@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Der vorgelegte Weg [1,0,0] ist für den gezeigten Fall fachlich korrekt und die 2 Punkte passen. Aber die erste Sperre erzeugt noch keine überprüfbare Beobachtung im Material; sichtbar ist nur „Geschlossen: ...“. Der Nachweis entsteht erst mit der zusätzlichen Prüfluke.",
+  "gegenfall": "Die Forderung „verschiedene erste Eingriffe an verschiedenen Beobachtungen erkennbar“ ist mit play nach 1 Schritt nicht erfüllt: Bei [0] und [2] ändert sich nur der Text zur gewählten Sperre, nicht ein fachlicher Anzeigezustand. Damit bleibt offen, ob die Sperre selbst als Gegenprobe beobachtbar ist.",
+  "eingriff": "Nach dem Schließen sofort die veränderte Anzeige zeigen, z. B. welche Fenster jetzt Signal/kein Signal zeigen. Dann erst Quelle wählen oder gezielt eine Vergleichsbeobachtung anfordern. Bewertung an die tatsächlich erzeugte Beobachtung koppeln, nicht nur an closed===amb.",
+  "kontrolle": "Prüfen: zwei verschiedene erste Sperren mit gleicher Folgeauswahl müssen zu verschiedenem sichtbarem Material führen. Zudem ein Fall, in dem richtige Endquelle nach untrennender Sperre nur 1 Punkt gibt, und ein Fall, in dem ohne nutzbare Beobachtung keine 2 Punkte möglich sind.",
+  "ursache": "fachlogik",
+  "urteil": "offen"
+}
