@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Es soll genau ein Weitergabeschritt widerrufen werden. Sichtbar sind Links/Hof/Halle sowie ein Aushang in der Mitte.",
+  "huerde": "Es ist unklar, welcher der sichtbaren Wege der gemeinte Weitergabeschritt ist; am naheliegendsten ist der Schritt vom Aushang weiter nach rechts, weil dort ebenfalls ein Ziel genannt wird.",
+  "aktion": 4,
+  "geraten": true
+}
