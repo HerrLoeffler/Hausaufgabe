@@ -1,0 +1,8 @@
+{
+  "ursache": "Belegte Hauptursache: 2 Punkte hingen nicht an einem eindeutig trennenden Widerruf. In seed 220641 führten mehrere erste Eingriffe zur Vollwertung, auch der Stammkanten-Widerruf. So blieb die neue Handlung fachlich entbehrlich; gleiche Schlusswahl war über verschiedene Erstklicks voll möglich.",
+  "kleinsterFall": "Kleinster Gegenfall: seed 220641. [2,1] und [3,1] ergeben beide 2 Punkte; laut Gutachten auch [A→H, unabhängig] war voll richtig. Damit trennt nicht genau ein Widerruf die gemeinsame Herkunft. Zufall traf oft voll (ca. 27%).",
+  "bewahrt": "Früherer Erfolg, erneut bestätigt: Der Zustand nach einem Widerruf wird aus denselben Kanten neu berechnet; die Restquellen im material ändern sich nachvollziehbar. Nach Schritt 1 zeigt die Fassung also tatsächlich eine veränderte Kette, nicht nur eine umbenannte Auswahl.",
+  "grenze": "Offen bleibt: Startmaterial wiederholt sich über Seeds, und nicht belegt ist eine Struktur, in der pro Seed genau ein Widerruf 2 Punkte rechtfertigt. Ebenfalls offen: belastbare Seed-Breite mit fachlich verschiedenen Fällen statt bloßer Wortvariation.",
+  "transfer": "Übertragbar ins andere Fach: Naturwissenschaft/Versuchsplanung. Nicht jede Mess- oder Eingriffsentscheidung darf volle Evidenz geben; 2 Punkte nur, wenn genau der Eingriff konkurrierende Erklärungen trennt. Reines richtiges Endurteil ohne trennenden Nachweis bleibt Teilwert.",
+  "naechsterTest": "Nächste prüfbare Änderung: Kette so bauen und bewerten, dass pro Seed genau ein Seiten-Widerruf die Abhängigkeit trennt; Stammkante höchstens 1. Pflicht: seed 220641 [Stammkante, unabhängig]≠2, [trennende Seitenkante, unabhängig]=2, anderer Erstklick mit gleicher Schlusswahl 0/1."
+}
