@@ -1,0 +1,266 @@
+{
+  "blindeWege": [
+    {
+      "profil": "erstkontakt",
+      "aktionen": [
+        1,
+        0,
+        0
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Es ist unklar, ob mit der Sperre das mittlere Fenster gemeint ist, weil nur dort das Signal sichtbar ist.",
+        "Es soll genau eine Prüfluke geöffnet werden, links oder rechts sind möglich.",
+        "Es ist nicht direkt angegeben, welche Quelle zu diesem Start-Hinweis passt; ich nutze das sichtbare Muster als beste Zuordnung."
+      ]
+    },
+    {
+      "profil": "unsicher",
+      "aktionen": [
+        1,
+        0,
+        0
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Die Formulierung wirkt wie eine Sperre; ich deute sie naheliegend als Fenster in der Mitte.",
+        "Unklar war nur, welche Prüfluke gemeint ist; ich nehme die naheliegende freie Seite.",
+        "Aus den sichtbaren Angaben wirkt Quelle A naheliegend, weil links ein Signal sichtbar ist und zuvor links als Prüfluke geöffnet wurde."
+      ]
+    },
+    {
+      "profil": "transfer",
+      "aktionen": [
+        1,
+        0,
+        0
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Die passende Sperre ist nicht eindeutig direkt genannt, weil nur ein Startsignal sichtbar ist.",
+        "Es ist unklar, ob links oder rechts die passendere nächste Öffnung ist, weil nur die sichtbaren Angaben da sind.",
+        "Die sichtbaren Angaben nennen nur die aktuellen Hinweise und die drei Quellen, aber keinen direkten eindeutigen Schlüssel ohne weiteren Verg"
+      ]
+    }
+  ],
+  "weg": [
+    {
+      "prompt": "Prüfe die Behauptung mit einer Sperre.",
+      "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+      "choices": [
+        "Fenster links schließen",
+        "Fenster mitte schließen",
+        "Fenster rechts schließen"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Wähle eine Prüfluke.",
+      "material": "Geschlossen: mitte. Öffne nun genau eine Prüfluke.",
+      "choices": [
+        "Prüfluke links öffnen",
+        "Prüfluke rechts öffnen"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Wähle die Quelle.",
+      "material": "Geschlossen: mitte. Prüfblick links: Signal. Welche Quelle erzeugt den Start-Hinweis?",
+      "choices": [
+        "Quelle A",
+        "Quelle B",
+        "Quelle C"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Auftrag beendet.",
+      "material": "Deine Entscheidung wurde geprüft.",
+      "choices": []
+    }
+  ],
+  "vergleich": [
+    {
+      "seed": 322579,
+      "weg": [
+        1,
+        0,
+        0
+      ],
+      "gegenweg": [
+        2,
+        0,
+        0
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Prüfe die Behauptung mit einer Sperre.",
+            "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+            "choices": [
+              "Fenster links schließen",
+              "Fenster mitte schließen",
+              "Fenster rechts schließen"
+            ]
+          },
+          {
+            "prompt": "Wähle eine Prüfluke.",
+            "material": "Geschlossen: mitte. Öffne nun genau eine Prüfluke.",
+            "choices": [
+              "Prüfluke links öffnen",
+              "Prüfluke rechts öffnen"
+            ]
+          },
+          {
+            "prompt": "Wähle die Quelle.",
+            "material": "Geschlossen: mitte. Prüfblick links: Signal. Welche Quelle erzeugt den Start-Hinweis?",
+            "choices": [
+              "Quelle A",
+              "Quelle B",
+              "Quelle C"
+            ]
+          },
+          {
+            "prompt": "Auftrag beendet.",
+            "material": "Deine Entscheidung wurde geprüft.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Prüfe die Behauptung mit einer Sperre.",
+            "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+            "choices": [
+              "Fenster links schließen",
+              "Fenster mitte schließen",
+              "Fenster rechts schließen"
+            ]
+          },
+          {
+            "prompt": "Wähle eine Prüfluke.",
+            "material": "Geschlossen: rechts. Öffne nun genau eine Prüfluke.",
+            "choices": [
+              "Prüfluke links öffnen",
+              "Prüfluke mitte öffnen"
+            ]
+          },
+          {
+            "prompt": "Wähle die Quelle.",
+            "material": "Geschlossen: rechts. Prüfblick links: Signal. Welche Quelle erzeugt den Start-Hinweis?",
+            "choices": [
+              "Quelle A",
+              "Quelle B",
+              "Quelle C"
+            ]
+          },
+          {
+            "prompt": "Auftrag beendet.",
+            "material": "Deine Entscheidung wurde geprüft.",
+            "choices": []
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1669048,
+      "weg": [
+        1,
+        0,
+        1
+      ],
+      "gegenweg": [
+        2,
+        0,
+        1
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Prüfe die Behauptung mit einer Sperre.",
+            "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+            "choices": [
+              "Fenster links schließen",
+              "Fenster mitte schließen",
+              "Fenster rechts schließen"
+            ]
+          },
+          {
+            "prompt": "Wähle eine Prüfluke.",
+            "material": "Geschlossen: mitte. Öffne nun genau eine Prüfluke.",
+            "choices": [
+              "Prüfluke links öffnen",
+              "Prüfluke rechts öffnen"
+            ]
+          },
+          {
+            "prompt": "Wähle die Quelle.",
+            "material": "Geschlossen: mitte. Prüfblick links: kein Signal. Welche Quelle erzeugt den Start-Hinweis?",
+            "choices": [
+              "Quelle A",
+              "Quelle B",
+              "Quelle C"
+            ]
+          },
+          {
+            "prompt": "Auftrag beendet.",
+            "material": "Deine Entscheidung wurde geprüft.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Prüfe die Behauptung mit einer Sperre.",
+            "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+            "choices": [
+              "Fenster links schließen",
+              "Fenster mitte schließen",
+              "Fenster rechts schließen"
+            ]
+          },
+          {
+            "prompt": "Wähle eine Prüfluke.",
+            "material": "Geschlossen: rechts. Öffne nun genau eine Prüfluke.",
+            "choices": [
+              "Prüfluke links öffnen",
+              "Prüfluke mitte öffnen"
+            ]
+          },
+          {
+            "prompt": "Wähle die Quelle.",
+            "material": "Geschlossen: rechts. Prüfblick links: kein Signal. Welche Quelle erzeugt den Start-Hinweis?",
+            "choices": [
+              "Quelle A",
+              "Quelle B",
+              "Quelle C"
+            ]
+          },
+          {
+            "prompt": "Auftrag beendet.",
+            "material": "Deine Entscheidung wurde geprüft.",
+            "choices": []
+          }
+        ]
+      }
+    }
+  ],
+  "fruehereFehler": []
+}

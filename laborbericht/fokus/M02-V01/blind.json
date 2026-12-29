@@ -1,0 +1,203 @@
+[
+  {
+    "ok": true,
+    "score": 2,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Prüfe die Behauptung mit einer Sperre.",
+        "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+        "choices": [
+          "Fenster links schließen",
+          "Fenster mitte schließen",
+          "Fenster rechts schließen"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Wähle eine Prüfluke.",
+        "material": "Geschlossen: mitte. Öffne nun genau eine Prüfluke.",
+        "choices": [
+          "Prüfluke links öffnen",
+          "Prüfluke rechts öffnen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Wähle die Quelle.",
+        "material": "Geschlossen: mitte. Prüfblick links: Signal. Welche Quelle erzeugt den Start-Hinweis?",
+        "choices": [
+          "Quelle A",
+          "Quelle B",
+          "Quelle C"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Auftrag beendet.",
+        "material": "Deine Entscheidung wurde geprüft.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      1,
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Start: Mitte zeigt Signal. Nach dem Muster gehört Mitte zu A/B/C jeweils mit weiteren Fenstern, aber direkt sichtbar ist nur die Mitte. Genau ein Fenster soll zuerst geschlossen werden.",
+        "huerde": "Es ist unklar, ob mit der Sperre das mittlere Fenster gemeint ist, weil nur dort das Signal sichtbar ist.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Die mittlere Prüfluke ist geschlossen.",
+        "huerde": "Es soll genau eine Prüfluke geöffnet werden, links oder rechts sind möglich.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Mitte ist geschlossen, links zeigt das Signal.",
+        "huerde": "Es ist nicht direkt angegeben, welche Quelle zu diesem Start-Hinweis passt; ich nutze das sichtbare Muster als beste Zuordnung.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 2,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Prüfe die Behauptung mit einer Sperre.",
+        "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+        "choices": [
+          "Fenster links schließen",
+          "Fenster mitte schließen",
+          "Fenster rechts schließen"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Wähle eine Prüfluke.",
+        "material": "Geschlossen: mitte. Öffne nun genau eine Prüfluke.",
+        "choices": [
+          "Prüfluke links öffnen",
+          "Prüfluke rechts öffnen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Wähle die Quelle.",
+        "material": "Geschlossen: mitte. Prüfblick links: Signal. Welche Quelle erzeugt den Start-Hinweis?",
+        "choices": [
+          "Quelle A",
+          "Quelle B",
+          "Quelle C"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Auftrag beendet.",
+        "material": "Deine Entscheidung wurde geprüft.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      1,
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Im Muster gehört „Mitte“ zu A und B, und mit dem Startsignal ist Mitte sicher beteiligt. Schwer verständlich war, ob „Schließe erst genau ein Fenster“ nur die erste passende Wahl meint.",
+        "huerde": "Die Formulierung wirkt wie eine Sperre; ich deute sie naheliegend als Fenster in der Mitte.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Ich sehe: „Geschlossen: mitte. Öffne nun genau eine Prüfluke.“ Es gibt links oder rechts.",
+        "huerde": "Unklar war nur, welche Prüfluke gemeint ist; ich nehme die naheliegende freie Seite.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Mitte ist geschlossen, links zeigt ein Signal. Die erste Schwierigkeit: Ich muss die Quelle aus dem Muster ableiten, ohne sicher zu sein, wie die geschlossenen Fenster genau wirken.",
+        "huerde": "Aus den sichtbaren Angaben wirkt Quelle A naheliegend, weil links ein Signal sichtbar ist und zuvor links als Prüfluke geöffnet wurde.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 2,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Prüfe die Behauptung mit einer Sperre.",
+        "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schließe erst genau ein Fenster.",
+        "choices": [
+          "Fenster links schließen",
+          "Fenster mitte schließen",
+          "Fenster rechts schließen"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Wähle eine Prüfluke.",
+        "material": "Geschlossen: mitte. Öffne nun genau eine Prüfluke.",
+        "choices": [
+          "Prüfluke links öffnen",
+          "Prüfluke rechts öffnen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Wähle die Quelle.",
+        "material": "Geschlossen: mitte. Prüfblick links: Signal. Welche Quelle erzeugt den Start-Hinweis?",
+        "choices": [
+          "Quelle A",
+          "Quelle B",
+          "Quelle C"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Auftrag beendet.",
+        "material": "Deine Entscheidung wurde geprüft.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      1,
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Mitte zeigt Signal; laut Muster gehört Mitte zu A oder B, aber erst genau ein Fenster schließen.",
+        "huerde": "Die passende Sperre ist nicht eindeutig direkt genannt, weil nur ein Startsignal sichtbar ist.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Die Mitte ist schon geschlossen; sichtbar sind nur links und rechts als mögliche Prüfluken.",
+        "huerde": "Es ist unklar, ob links oder rechts die passendere nächste Öffnung ist, weil nur die sichtbaren Angaben da sind.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Geschlossen: mitte. Prüfblick links: Signal. Es wird eine Quelle gesucht, die den Start-Hinweis erzeugt.",
+        "huerde": "Die sichtbaren Angaben nennen nur die aktuellen Hinweise und die drei Quellen, aber keinen direkten eindeutigen Schlüssel ohne weiteren Vergleich.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "transfer"
+  }
+]
