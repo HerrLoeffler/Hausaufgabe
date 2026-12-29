@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Der neue Nachweis ist nur teilweise neu. Gegenüber MC wird die erste Trennwahl sichtbar. Aber in dieser Fassung reicht schon eine einzelne Beobachtung für 2 Punkte; dieselbe Folgeantwort muss nicht an zwei verschieden gedeuteten Erstzuständen geprüft werden. Damit ist der behauptete Zusatznachweis nicht vollständig belegt.",
+  "gegenfall": "Kleinster Unterrichtsgegenfall: Seed 395450, Aktion [0,1] oder [1,1]. Beide enden mit derselben Deutung „paralleler Teilweg“ und 2 Punkten; verlangt ist laut Ziel erst ein Fall, in dem gleiche Folgeeingabe je nach erster Trennung verschieden zu bewerten ist. Dieser Beleg fehlt im gezeigten Modell.",
+  "eingriff": "Vergleich mit bestem Standard: Kontrollpaar-Aufgabe ohne freie Trennung. Zwei vorgegebene Trennbeobachtungen zeigen, dann gleiche Deutung abfragen. Wenn das dieselbe Unterscheidung leistet, ist die freie Wahl didaktisch entbehrlich. Hier daher gezielt prüfen, ob freie Erstwahl gegenüber einem festen Kontrollpaar wirklich mehr trennt.",
+  "kontrolle": "Abhängige Daten wirken konsistent neu berechnet: cases nutzt cfg(seed), Permutation verändert Zuordnung, score folgt k statt Index. Aber Textänderungen/andere Klasse/Bild weg ändern die Fachlogik nicht. Bleibt ohne Schaltbild nur Sprachvariante eines Kontrollpaars, ist die Kompetenz eher behauptet als zusätzlich nachgewiesen.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
