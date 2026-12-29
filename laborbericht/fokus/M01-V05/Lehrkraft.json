@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Der Nachweis entsteht erst durch die Folge: Trennstelle wählen, dann genau eine Lampe prüfen, dann deuten. Das ist mehr als MC. Aber im gezeigten Code bleibt das Stromnetz nur sprachlich beschrieben; die beobachtete Handlung ist Auswahl in drei Menüs, kein stärkerer Vollzug als im bekannten Kontrollpaar-Format.",
+  "gegenfall": "Kleinster Gegenfall: seed 395450. Trenne K1, prüfe 1, deute „gemeinsamer Weg“: 1 Punkt. Die Aussage kann ohne trennenden Nachweis geraten werden. Entfernt man das Werkzeug und fragt nur nach der Einordnung des gemeinsamen Stücks, bleibt dieselbe fachliche Auswahlleistung weitgehend erhalten.",
+  "eingriff": "Vergleiche gegen das beste Vorformat „Kontrollpaar wählen“: Gib zwei mögliche Prüfungen nach derselben ersten Trennung und bewerte nur die trennende. Zusätzlich braucht es eine Darstellung, in der andere Zahlen, Bild weg oder andere Klasse alle abhängigen Texte, Lampenrollen und richtigen Fälle neu aus seed berechnen.",
+  "kontrolle": "Neuberechnung ist nur teilweise belegt. Rollen, Texte, Reihenfolge und Falllisten hängen am seed. Nicht belegt ist Rücknahme/Wiederöffnung im Modul. Der Technikhinweis zeigt zudem identisches Startmaterial für verschiedene seeds; inhaltliche Varianz ist begrenzt, daher Neuerung gegen Standard noch nicht sauber abgesichert.",
+  "ursache": "bewertung",
+  "urteil": "offen"
+}
