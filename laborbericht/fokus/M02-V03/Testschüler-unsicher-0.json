@@ -1,0 +1,10 @@
+{
+  "reused": "M02-V01/Testschüler-unsicher-0.json",
+  "evidence": "Keine neue Beobachtung",
+  "answer": {
+    "beobachtung": "Im Muster gehört „Mitte“ zu A und B, und mit dem Startsignal ist Mitte sicher beteiligt. Schwer verständlich war, ob „Schließe erst genau ein Fenster“ nur die erste passende Wahl meint.",
+    "huerde": "Die Formulierung wirkt wie eine Sperre; ich deute sie naheliegend als Fenster in der Mitte.",
+    "aktion": 1,
+    "geraten": true
+  }
+}
