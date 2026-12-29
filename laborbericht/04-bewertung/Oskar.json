@@ -1,0 +1,5 @@
+{
+  "befund": "Der Null-Fall ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} liefert der Code block, der Vertrag verlangt manual. Die harte Blockade auf values.some(v => v === null) verhindert die geforderte manuelle Prüfung.",
+  "naechsterTest": "Nur diesen Gegenfall prüfen: revision=submitted als gleicher nichtleerer String, checks mit exakt 2,2,1,0 und genau einem null. Erwartet manual, nicht block. Danach zusätzlich einen Fall mit fehlendem Feld und einen mit falscher Zahl prüfen, damit diese weiter blocken.",
+  "urteil": "reparieren"
+}
