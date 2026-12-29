@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Fachlich trägt die Beobachtung nur die Deutung des getrennten Abschnitts: Geht nur eine Zweiglampe aus, ist „paralleler Teilweg“ richtig; gehen alle aus, ist „gemeinsamer Reihenweg“ richtig. Die Beispiele variieren aber teils nur Wortlaut/Permutation; Randfälle des Netztyps ändern nicht erkennbar die Fachbedingung.",
+  "gegenfall": "Bewertungswiderspruch: Bei seed 395450 ist [0,1] mit Beobachtung „L3 aus, L1 und L2 weiter an“ fachlich 2 Punkte; das stimmt. Aber Raten bleibt zu stark: 3 Trennstellen × 3 Deutungen, davon 3 volle Treffer = 1/3 Volltrefferchance. Das ist kein tragfähiger Nachweis der isolierenden Handlung.",
+  "eingriff": "Interaktion muss unentfernbar werden: zweite Entscheidung an die erste Beobachtung koppeln, sodass gleiche Folgeantworten je nach erster Trennung verschieden begründet werden müssen, oder zusätzlich eine Vergleichsbeobachtung verlangen. Zudem mehr als drei reine Standardmuster; bloße Umbenennung X/Y/Z und Permutation genügt nicht.",
+  "kontrolle": "Prüfen: (1) [S,Reihe]=2, [P1,parallel]=2, [P2,parallel]=2, Gegenpaare 0. (2) Zufallsklicken deutlich unter Volltreffer, nicht 1/3. (3) Zwei Seeds müssen fachlich verschiedene Startlagen liefern, nicht nur Textvarianten. (4) Entfernt man den Trennschritt, darf derselbe Nachweis nicht als MC erhalten bleiben.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
