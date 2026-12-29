@@ -984,3 +984,13 @@ Quelle: koordinierte Fachübergaben 09:49–09:50 UTC; keine neuen Produktprüfu
 - [x] **GC-CLASSROOM-01** · Inzwischen ausgeführte isolierte Klassen-Persistenzprobe laut koordinierter Nachmeldung: Arbeitsstand und Frist 600+120+300 Sekunden über PostgreSQL-Verbindungsneustart erhalten. Die frühere Ausführungsgrenze von 09:50 UTC ist nur in diesem Teilumfang geschlossen; vollständige Browser-/Geräte-/Anmeldeabnahme bleibt separat.
 
 Andere Stufen unverändert. Kein neuer CI-, PR-, Modell-, Konto- oder Deploymentstart durch diese Dokumentation. [Belegter aktueller Nachtrag](workstreams/gc-brain-project-handoff-20261228.md).
+
+### 29.12.2026 · Privater 536-Dateien-Stand / Oskar-Kandidat
+
+- [x] **GC-RELEASE-06** · Private deutsche Installation 8ac3b218 am 29.12. um 09:56:09 UTC mit 536/536 bestätigten Dateien dokumentiert; PostgreSQL/Supabase-Anmeldung und Abmeldung, Gerätebindung, Tunneltest und Starter c26ed28 laut Betreiber geprüft. Zeitlich begrenzte isolierte QA, keine Production-Promotion.
+- [x] **GC-EXTENDED-QUESTION-TYPES-01 / OSKAR-0b9f576c** · PR485@1bd4e432 unabhängig auf exakt den 536-Dateien-Stand gesetzt. Oskar-Kandidat mit 550 Dateien, 200 Varianten bestehender Reihe und 25 Zusatzfällen geprüft; kein KI-/Neuheits- oder zusätzlicher Auslieferungsnachweis.
+- [ ] **GC-RELEASE-06** · Separaten privaten 535-Dateien-Zugang mit dauerhafter Speicherung fertigstellen und eigenständig abnehmen; bislang im Aufbau, nicht live.
+- [ ] **GC-AI-ROUTING-02** · Dauerhaften deutschen KI-Betrieb getrennt nachweisen. Deaktivierter KI-Socket und früherer begrenzter Stagingversuch ersetzen diesen Nachweis nicht.
+- [ ] **GC-RELEASE-06 / GC-LAUNCH-CONTROLS-01-PRIVACY** · Selektiven Abgleich geänderter Quellbestände und sieben alter Leselücken gesondert abschließen. Neue Objekte ausschließlich verschlüsselt extrahieren; kein aktueller Vollmigrationsbeleg. Keine Datenübertragungsinhalte oder Personen-/Kontokennungen in der Dokumentation.
+
+Nur koordinierte Metadatenfortschreibung; tatsächliche spätere Einsätze erst mit eigener Bestätigung ergänzen. [Umfang und Grenzen](workstreams/gc-brain-project-handoff-20261228.md).

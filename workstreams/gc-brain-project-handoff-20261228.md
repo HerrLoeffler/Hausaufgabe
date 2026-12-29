@@ -64,3 +64,19 @@ Diese Fortschreibung aktualisiert ausschließlich Staging-Design und die isolier
 - **GC-CLASSROOM-01:** Die zuvor getrennt bereitgestellte isolierte Klassenprobe wurde laut koordinierter Nachmeldung inzwischen ausgeführt: Arbeitsstand und Frist aus 600 Sekunden Grundzeit + 120 Sekunden Vorgabe + 300 Sekunden manueller Zusatzzeit bleiben über PostgreSQL-Verbindungsneustart erhalten. Der begrenzte Persistenznachweis ersetzt keine vollständige Browser-/Geräte-/Anmelde- oder reale Klassenbetriebsabnahme.
 
 Hostingbelege: artifacts/gc-release-gradecrew-web-20261228/staging-ui-release-20261229/RELEASE-RECEIPT.json (SHA256 fb674198a7e3f478ed44ca9ad7addd6fed198504035c687e8adcb094a1165c1d) und VERIFIED.json (SHA256 3b9702a1ec39f7822cebc55b1fccc8745f0fb49c1ddcd0b5c61881c386d46082). Beide Metadaten wurden für diese Fortschreibung lokal gelesen. Die Klassenprobe wird als koordinierter Nachbeleg geführt; kein zusätzlicher Testlauf durch diesen Dokumentationsauftrag. Keine Zugangsinformationen, Identitäten oder Codes aufgenommen. Kein main-, CI-, PR- oder Deploymentstart durch den Dokumentationswriter.
+
+## 29.12.2026 · Privater Betriebsstand und begrenzte Oskar-Prüfung
+
+Koordinierte Fortschreibung auf dem bestehenden Dokumentationsstand 09050d3c. Bezugsstand bleibt main 4e09043c; der gemeldete Devstatus 52470836435 ist grün. Dieser Nachtrag ergänzt nur die folgenden Metadaten. Die Fachprüfungen wurden durch den Dokumentationswriter nicht erneut ausgeführt; bestätigte spätere Einsätze werden gesondert fortgeschrieben.
+
+| Task | Gesicherter Teilstand | Ausdrückliche Grenze |
+|---|---|---|
+| GC-RELEASE-06 | Privater deutscher Stand 8ac3b218e60c7618dd151adc5c85f6b23717427a um 09:56:09 UTC installiert, 536/536 Dateien bestätigt. PostgreSQL-/Supabase-Anmeldung und Abmeldung, Gerätebindung sowie Tunneltest laut Betreiber geprüft; Starter c26ed28. | Zeitlich begrenzte QA in isolierter Umgebung, keine Produktionsumschaltung oder neue allgemeine Betriebsfreigabe. |
+| GC-EXTENDED-QUESTION-TYPES-01 / OSKAR-0b9f576c | PR485 auf 1bd4e432 wurde unabhängig auf exakt diesen 536-Dateien-Stand gesetzt. Der Oskar-Prüfstand umfasst 550 Dateien, 200 Varianten einer bestehenden Reihe und 25 Zusatzfälle. | Separater geprüfter Kandidat; die 550 Dateien sind kein Beleg einer zusätzlichen Auslieferung. Kein KI- oder Neuheitsnachweis aus den Varianten und Zusatzfällen. |
+| GC-AI-ROUTING-02 | Der zuvor dokumentierte echte reguläre Stagingversuch bleibt in seinem begrenzten Umfang gültig. Im privaten 536-Dateien-Stand sind Belegabruf mit fiktiven Zahlungsdaten, Rechenpunkt-Prüfwerkzeug und deaktivierter KI-Socket enthalten. | Kein neuer Modellstart und kein KI-Dauerbetriebsnachweis für Deutschland; der deaktivierte Socket belegt keinen verfügbaren KI-Betrieb. |
+
+Ein separater Privatzugang mit dauerhafter Speicherung auf einem 535-Dateien-Stand befindet sich im Aufbau und ist noch nicht live. Er ist weder mit dem installierten 536-Dateien-Stand noch mit dem Oskar-Kandidaten gleichzusetzen.
+
+Der selektive Abgleich mit geänderten Quellbeständen und sieben alten Leselücken ist weiter gesondert zu führen. Eine Extraktion neuer Objekte ist ausschließlich verschlüsselt vorgesehen; daraus folgt kein aktueller vollständiger Migrationsbeleg. Keine Lehrer-/Schülerdaten, Konto- oder Testkennungen, internen Serverpfade oder Inhalte einer Datenübertragung werden hier aufgenommen. Keine Echtzahlungen, neuen OCR-Tabellenimporte, Kontenmigrationen oder Produktionsfreigaben aus diesen Teilständen ableiten.
+
+Nächste Stufen: den tatsächlichen Einsatz des Oskar-Kandidaten separat belegen, den Aufbau des 535-Dateien-Zugangs erst nach eigenem Betriebsnachweis umstufen und den Bestandsabgleich einschließlich der sieben Leselücken mit einem eigenen vollständigen Nachweis abschließen. Bestehende Zuständigkeiten und frühere Belege bleiben erhalten. Nur Dokumentation; keine Main-, PR-, CI- oder Deploymentaktion.
