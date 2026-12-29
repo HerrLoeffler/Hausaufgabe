@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Gegenfall: Seed 322579, Aktionen [0,0,0] → 2 Punkte. Ablauf: links schließen, dann mitte prüfen, dann Quelle A. Die Beobachtung „mitte: Signal“ trennt A und B aber nicht, weil beide dort Signal hätten. Vollpunkte ohne trennenden Nachweis.",
+  "gegenfall": "Zum selben Seed ist [1,0,0] nur 1 Punkt. Dort wird nach Sperre mitte links geprüft; diese Beobachtung trennt A/B sehr wohl. Die Bewertung kehrt also fachlich sinnvolle und unsinnige Prüfschritte teils um.",
+  "eingriff": "Vollpunkte aus der Fachregel ableiten: Nach Start sind genau zwei Quellen Kandidaten. 2 Punkte nur, wenn die gewählte Sperre+Prüfluke bei diesen zwei Kandidaten verschiedene Vorhersagen erzeugt und die Quellenwahl dazu passt. Fälle wie [0,0,0] müssen auf 1 fallen.",
+  "kontrolle": "Pflichttest: Seed 322579: [0,0,0] muss 1, nicht 2 sein; [1,0,0] und [1,1,0] müssen fachlich geprüft werden, beide sind trennend. Allgemein für alle Seeds: Vergleiche je erster Sperre, ob die gewählte Prüfluke Kandidaten wirklich unterscheidet.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
