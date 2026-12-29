@@ -994,3 +994,13 @@ Andere Stufen unverändert. Kein neuer CI-, PR-, Modell-, Konto- oder Deployment
 - [ ] **GC-RELEASE-06 / GC-LAUNCH-CONTROLS-01-PRIVACY** · Selektiven Abgleich geänderter Quellbestände und sieben alter Leselücken gesondert abschließen. Neue Objekte ausschließlich verschlüsselt extrahieren; kein aktueller Vollmigrationsbeleg. Keine Datenübertragungsinhalte oder Personen-/Kontokennungen in der Dokumentation.
 
 Nur koordinierte Metadatenfortschreibung; tatsächliche spätere Einsätze erst mit eigener Bestätigung ergänzen. [Umfang und Grenzen](workstreams/gc-brain-project-handoff-20261228.md).
+
+### 29.12.2026 · Private Teilstufen 10:19–10:20 UTC
+
+- [x] **GC-RELEASE-06** · Dauerhafte Privatversion c26905652a57 mit 535 Dateien/137 Funktionen installiert, Supabase-Loginseite im geschützten Zugang um 10:19:08 UTC erreichbar. Nur dieser private Installationsstand ist gegenüber „im Aufbau“ fortgeschrieben; keine allgemeine Registrierung, tatsächliche Anmeldung oder Altentwurfsübernahme daraus ableiten.
+- [x] **GC-LAUNCH-CONTROLS-01-PRIVACY** · Gesperrte Ablage 10:20:08 UTC: 544 Dokumentänderungen, 35 neue Dateien, 21 Entfallvermerke nach Einspielen unabhängig gelesen. Zum Quellstand 10:11:34 UTC 120/127 Dateien vorhanden oder versiegelt, sieben Staging-Scans weiter geschützt. Keine allgemeine Freischaltung oder vollständige zugängliche Migration behaupten.
+- [x] **GC-EXTENDED-QUESTION-TYPES-01 / OSKAR-0b9f576c** · Installation des getrennten PR485-QA-Stands mit 550/550 Dateien um 10:20:22 UTC bestätigt.
+- [ ] **GC-EXTENDED-QUESTION-TYPES-01 / GC-RELEASE-06** · Aktiven Betriebstest für diesen QA-Stand gesondert belegen; noch nicht bestätigt.
+- [ ] **GC-PEDAGOGY-KB-01 / GC-AI-ROUTING-02** · Zwölf separat gesicherte pädagogische Regeln besitzen keine Laufzeitanbindung. KI-/Stripe-Dauerbetrieb und öffentliche Umschaltung bleiben unbelegt.
+
+Nur bestätigte Metadaten; alte Bestände und Belege getrennt bewahren. [Aktueller Umfang und Grenzen](workstreams/gc-brain-project-handoff-20261228.md).
