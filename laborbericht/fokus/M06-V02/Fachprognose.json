@@ -1,0 +1,6 @@
+{
+  "erwartung": "Fachlich richtig wäre: einen geeigneten Farbfilter so wählen, dass sich Fleck und Umgebung im Helligkeitskontrast unterscheiden, und daraus anschließend die tatsächlich flecktragende Markierung bestimmen. Wenn mit dem gewählten Filter Fleck und Umgebung nahezu gleich dunkel erscheinen, ist mit genau diesem Filter keine Entscheidung möglich.",
+  "begruendung": "Die sichtbare Leistung zeigt zweierlei: Der Blaufilter wurde gewählt, und die anschließende Deutung ist fachlich stimmig, denn bei nahezu gleicher Dunkelheit von Fleck und Umgebung ist die Stelle damit nicht trennbar. Das ist als korrekte Teilhandlung zu werten. Nicht geleistet wurde aber der entscheidende Schritt der Aufgabe: einen geeigneten Filter zu nutzen, mit dem die flecktragende Markierung tatsächlich bestimmt werden kann. Daher nur Teilerfolg.",
+  "fehlannahme": "Die Wahl des Blaufilters führt hier nicht zur Lösung. Der Fehler liegt nicht in der Auswertung des beobachteten Effekts, sondern darin, dass kein lösungsgeeigneter Filter eingesetzt und deshalb keine Markierung bestimmt wurde.",
+  "punkte": "1"
+}
