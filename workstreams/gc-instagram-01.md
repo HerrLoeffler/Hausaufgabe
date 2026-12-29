@@ -1,6 +1,6 @@
 # GC-INSTAGRAM-01 · Instagram für GradeCrew
 
-Stand 29.12.2026, 13:14 UTC · Fachchat Instagram · Chatlink unbekannt · Profileinrichtung abgeschlossen. Anschlussauftrag zur Marketingplanung abgeschlossen.
+Stand 29.12.2026, 16:50 UTC · Fachchat Instagram · Chatlink intern im Projekt · Profil und Strategieplanung abgeschlossen. Einrichtung der Marketing-Zentrale in Arbeit.
 
 Aufgabenbranch `docs/gc-instagram-01` ab `main` bei `4e09043cecda`, Profilstand `84edb8a5`. Ziel ist main. Kein PR. Die Übergabe liegt auf dem Dokumentationsbranch. Keine Produktänderung, kein CI- oder Deployauftrag und kein Wechsel im Release Train.
 
@@ -75,3 +75,11 @@ Lokale Dateien im Projekt unter `outputs/GradeCrew-Marketing/`. Private Planung,
 Nur Dokumentationsbranch, kein Produktcode, kein PR, kein CI-Lauf für das lokale Material. Keine Integration in main, keine Änderung von Staging-Hosting, Functions, Rules, Production oder Releasezustand. Lokale Testvorschau beendet. Keine laufenden Vorgänge, Kontenänderungen, Nachrichten, Einladungen, Automatisierungen oder Ausgaben aus dieser Planung.
 
 **Nächster Schritt vor einer Kampagne** · Den tatsächlichen Erstzugang für neue Konten mit dem zuständigen Produktchat abgleichen, insbesondere die Aussage „10 Tests“. Die belegbare öffentliche Vorschau zeigt zehn Aufgaben.
+
+## Einrichtung der Marketing-Zentrale
+
+Martin beauftragt die Koordination im bestehenden Projekt inklusive der Fachchats Instagram und TikTok. Fortsetzung von GC-INSTAGRAM-01 ab `44b51a78`, ohne zusätzlichen Produktauftrag. Zuständig für diese Einrichtung und die Dokumentation ist der Instagram-Fachchat. Fachchat TikTok bleibt bei GC-TIKTOK-01, zuletzt `a190bf86`. Gemeinsame Angaben zu den Chats und interne Entwürfe verbleiben im Projekt. Die Zentrale koordiniert ausschließlich über die verfügbaren Schnittstellen, ohne Shell, Dateiänderungen, Veröffentlichung oder Kontoverwaltung. Die Fachchats arbeiten weiter getrennt. Keine Änderungen an Logins, öffentlichem Auftritt, Kostengrenzen oder Produkt.
+
+Geprüft sind aktuelles main `4e09043c`, Vertrag, Registry, Entwicklungsstatus und bestehende Übergaben. Die eigenen Dateien sind TODO.md und diese Übergabe auf `docs/gc-instagram-01`. Andere Änderungen an TODO.md und der Registry bleiben auf ihren Branches. Kein PR oder Release. SEC05 und PRIV07 gelten für sparsame interne Übergaben, PRIV12 für belegbare Produktangaben. Kontaktdaten, Rohdaten und Zugangsdaten sind für den Abgleich unnötig. Der lokale Chatstatus meldet für den bestehenden Fachchat Astra 6.3/max, in diesem Turn kein Modellwechsel. Für die mehrstufige Koordination ist Sol 6.1/medium vorgesehen.
+
+Nächster Schritt ist der Abgleich der Fachchats über die neue Koordination, einschließlich einer Rückmeldung zu einem konkreten ersten Thema.
