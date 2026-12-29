@@ -1983,6 +1983,18 @@
   },
   "workstreams": [
     {
+      "id": "oskar-werkbank-20261228",
+      "task_id": "GC-EXTENDED-QUESTION-TYPES-01",
+      "branch": "feature/oskar-werkbank-20261228",
+      "stage": "branch_only",
+      "pull_request": 484,
+      "observed_head": "17f894e3af050e288ff9313edad369fe15c70954",
+      "handoff": "workstreams/GC-EXTENDED-QUESTION-TYPES-01-labor-20261228.md",
+      "scope": "OSKAR-0b9f576c. Zehnerreihe als Neuheitsbeleg abgelehnt. V2 privat vorbereitet. 0,083788 USD aus drei Inhaltsreihen auf Staging. Kein neuer API-Teamstart oder Rollout.",
+      "local_validation": "29.12.2026 · 120 lokale Tests und elf simulierte Bedienwege. Neue Rollenobergrenze mit Abrechnungspuffer geprüft. Um 10:49 Uhr Hosting mit 929 Dateien unverändert. Kein neuer API-Start.",
+      "next_action": "Betreiberverbindung, aktive Dienst- und Hostingversion, Auftragsbindung und einmalige 30-EUR-Deckung abgleichen. Enges Staging-Paket prüfen. Echten Teamablauf, Geräte, Remy, Emmi und Abgabe mit Wilma belegen."
+    },
+    {
       "id": "launch-controls-20261010",
       "task_id": "GC-LAUNCH-CONTROLS-01",
       "branch": "docs/gc-launch-controls-integration-20261010",

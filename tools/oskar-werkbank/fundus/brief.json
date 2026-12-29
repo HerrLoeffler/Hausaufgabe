@@ -1,0 +1,15 @@
+{
+  "bekannt": [
+    "Wort markieren, ordnen, zuordnen, gruppieren, Auswahl, Text, Lücken, Zahlen, Bilderfolge, Audio, Hotspot, Tabellen und Quellenbeleg",
+    "Koordinate setzen, Weg verschieben, Flächen färben oder teilen, Balken und Skala einstellen, Zeitfolge, Winkel, Anteile, Brüche, Zahlentabelle, gekoppelte Zeiger",
+    "Kurvenparameter, Pendel, Kontrollpaar wählen, Garten, Licht umschalten, Verteilungsfairness, Entscheidungsbaum, Mehrheiten, Tarif- und Fahrplangrenze",
+    "Verdeckte Würfel aus Ansichten, Quellenketten zurückverfolgen, irreführendes Diagramm, Kasse und Gewinn, Schleifenfehler, Zufall, Planänderung, Rechenfehler, Energiebudget, unzureichende Daten, Passiv, Endzeiten und Angebote",
+    "Pluralprobe, Temperaturverlauf, Gegenbeispiele, Kartentausch, Reisewort und Beleg sind Vorarbeiten"
+  ],
+  "werkzeuge": [
+    "124 dokumentierte Handy-Minispiele als Technikinspiration. Leitungsteile drehen, Strahlen umlenken, Sichtfelder mit Hindernissen, Falten und Entfalten, Ebenen überlagern, Packstücke verankern",
+    "Nachlauf beim Dosieren, Gewicht und Hebelarm, Flugbahn, Abprallen, kürzester Weg im gewichteten Netz, mehrere Regler koppeln, Informationen schrittweise aufdecken",
+    "Erst vorhersagen, dann gezielt eingreifen und an einem Gegenfall prüfen. Mit HTML/SVG, p5.js oder GeoGebra nur umsetzen, wenn die Darstellung für den Nachweis nötig und die Nutzung geklärt ist"
+  ],
+  "pruefauftrag": "Entwickle eine echte Schulprüfung. Benenne Lernziel, nächste vorhandene Mechanik und den bislang unsichtbaren Denkschritt. Verknüpfe Handlungen fachlich. Wie verändert der erste selbst erzeugte Zustand die nächste zulässige Handlung und Wilmas Bewertung? Belege dies mit zwei unterscheidbaren Zuständen, gleicher Folgeeingabe und daraus unterschiedlich begründeten Urteilen. Entferne das Werkzeug probeweise. Ist dieselbe Lösung ohne es möglich, überarbeite. Andere Themen, Zahlen, Medien oder dekorative Simulationen zählen als Varianten. Bewerte weder Tempo noch Geschicklichkeit. Biete Tippen und Tastatur, Rücknahme, neutrale Probe und eine kurze Schüleranweisung. Prüfe Alternativen, typische Fehler, Teilpunkte, Emmis Änderung mit neu berechnetem Ergebnis, Remys Wiederöffnung und echte Abgabe. Nie selbst freigeben."
+}
