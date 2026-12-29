@@ -2030,7 +2030,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M02-V02/Wissensmanager.json abgerechnet",
+  "phase": "M02-V02 · Gezielt überarbeiten",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -2471,6 +2471,79 @@
       "basis": "M02-V01",
       "codeHash": "2283c2c71d3ec03aefd76d9b7ca5752bbccf850f741092ac73c163b3dcc7f985",
       "approved": false
+    },
+    {
+      "id": "M02-V02",
+      "title": "Sichtfeld mit Sperre: Quelle durch Gegenprobe identifizieren",
+      "goal": "Die Lernenden sollen eine Behauptung durch eigenen Gegenversuch prüfen: erst genau ein Sichtfenster schließen, dann aus der veränderten Anzeige folgern, welche Quelle den beobachteten Hinweis tatsächlich erzeugt. Beobachtbarer Erfolg: einen Störfaktor gezielt isolieren und den Schluss begründen.",
+      "mechanism": "2 Punkte nur bei trennender Erstsperre und richtiger Quellenwahl; richtige Endquelle nach nicht trennender Sperre gibt 1 Punkt; sonst 0.",
+      "change": "Schritt 1 zeigt nach der Sperre sofort das fachliche Signalbild aller drei Sichten unter der geänderten Lage; damit unterscheiden sich erste Eingriffe beobachtbar im Material, nicht nur im Namen der Sperre.",
+      "next": "Baue Schritt 2 in die Fachregel ein. Nach Schritt 1 nur teilweisen Sofortbefund zeigen: verschiedene Sperren müssen sichtbar verschieden sein, aber die Quelle noch nicht eindeutig machen. Erst die gewählte Prüfluke erzeugt genau eine neue Signal/kein-Signal-Beobachtung. 2 Punkte nur aus Sperre+Prüfluke+Beobachtung+Quellenwahl. Prüfe erneut: Pflichttests je Struktur: 1) gleicher Seed, gleiche gute Sperre, zwei Prüfluken: mindestens einmal 2 vs 0/1. 2) nach [i] für zwei Sperren verschiedenes Material. 3) nach guter Sperre allein darf keine Quelle eindeutig sein. 4) gleiches Endziel nach zwei Erstsperren weiter einmal 2, einmal 0/1. Kontrollfall: Früherer Erfolg bleibt: gleiche spätere Folge kann je nach Erstsperre verschieden bewertet werden. Belegt: Seed 322579 [1,0,0]→2, aber [2,0,0]→1; Seed 1669048 [1,0,1]→2, aber [2,0,1]→1. Diese Kontrollpaar-Idee erneut bestätigt.",
+      "passed": 6,
+      "total": 22,
+      "ok": false,
+      "defects": [
+        "Startmaterial wiederholt sich",
+        "Volle Punktzahl trotz vollständig geratenem Weg.",
+        "Kritiker · Kuerzester Gegenfall 1: Seed 322579, [1,0,0]=>2 und [1,1,0]=>2. Kuerzester Gegenfall 2: Seed 322579, schon nach [1] steht in material links Signal, mitte gesperrt, rechts kein Signal; damit ist A bereits vor der Pruefluke bestimmbar. Gegenfall 3: actions=[] bei Seeds 1669048 und 322579 zeigen denselben Startinhalt. Nicht nur score, sondern die beobachtbare Evidenz an die 2. Handlung binden: Nach Schritt 1 darf material die trennende Restbeobachtung noch nicht voll verraten. Erst die gewaehlte Pruefluke soll genau eine neue Beobachtung erzeugen, und die Bewertung muss von opened mit abhaengen. Zusaetzlich mehr als 6 Startlagen ueber seed erzeugen.",
+        "Lehrkraft · Kleinster Gegenfall: Seed 322579. [1,0,0] und [1,1,0] geben beide 2 Punkte. Die zwei verschiedenen Prüfluken führen also trotz verschiedener Beobachtung zur selben Vollwertung. Damit war die gezeigte Handlung im besseren Standardformat schon ersetzbar: Endquelle nach trennender Sperre wählen. Für echte Neuerung muss die 2. Handlung in die Fachregel eingehen: Vollpunkt nur, wenn die gewählte Prüfluke unter der gesetzten Sperre die Kandidaten trennt und die Quellenwahl genau zu dieser Beobachtung passt. Entfernt man die Prüfluke gedanklich, darf derselbe volle Nachweis nicht mehr möglich sein.",
+        "Didaktik · Die Interaktion ist entfernbar: Nach [1] steht schon „links Signal, rechts kein Signal“. Damit ist A eindeutig, ohne zweite Handlung. Zudem geben [1,0,0] und [1,1,0] beide 2 Punkte, obwohl die Prüfluke verschieden ist. Der behauptete prüfende Zweitschritt wird also nicht bewertet. Für volle Punkte muss die zweite Handlung eine neue Beobachtung erst erzeugen. Nach der Sperre dürfen offene Fenster nicht schon komplett ausgewiesen sein; die gewählte Prüfluke muss erst Signal/kein Signal sichtbar machen. Bewertung dann aus Sperre + tatsächlich erzeugter Beobachtung + Quellenwahl ableiten.",
+        "Oskar · Zurücknehmen, wenn nach Schritt 1 wieder die Quelle eindeutig ablesbar ist oder wenn opened im Endscore faktisch wirkungslos bleibt. Ebenfalls zurücknehmen, wenn Unterschiede nach [0] und [2] nur Benennung sind oder volle Punkte weiter mit festem Muster ohne Auswertung der Prüfluke erreichbar bleiben."
+      ],
+      "reviews": {
+        "Forscher": "Die fachliche Entscheidung fehlt direkt nach der Erstsperre: Welche Sperre trennt die Quellen wirklich, weil sie sofort ein anderes Signal/kein-Signal-Muster erzeugt? Bisher wird nur benannt, was geschlossen ist. So bleibt die Isolierhandlung gegen bloßes Ablesen zu schwach belegt.",
+        "Erfinder": "Ich wähle A. Sie erhält die bisherige Struktur „Sperre, dann gleiche Prüfluke, dann Quelle“ und ändert nur den fehlenden Sofortbefund. So bleibt der belegte Kontrollgedanke erhalten, aber Schritt 1 wird endlich fachlich sichtbar statt nur benannt.",
+        "Entwickler": "Schritt 1 zeigt nach der Sperre sofort das fachliche Signalbild aller drei Sichten unter der geänderten Lage; damit unterscheiden sich erste Eingriffe beobachtbar im Material, nicht nur im Namen der Sperre.",
+        "Testschüler · erstkontakt": "Weg [1, 0, 0] · Simulierte Wertung 2/2 · Ich sehe noch keine eindeutige Zuordnung zu A, B oder C, daher ist die erste Schwierigkeit die Musterwahl. Es gibt zwei Möglichkeiten; passend zur aktuellen Sicht wirkt links als die naheliegende Wahl, aber ich bin nicht ganz sicher, weil nur die Sperre und das Signalmuster gegeben sind. Die Zuordnung der Quellen zu den Signalmustern ist nur indirekt sichtbar; die erste Schwierigkeit ist, die verbleibende Quelle aus der bisherigen Folge abzuleiten.",
+        "Testschüler · unsicher": "Weg [1, 0, 0] · Simulierte Wertung 2/2 · Unklar war, was mit \"Sperre\" genau gemeint ist; das Muster ist aber sichtbar genug. Ich muss nun genau eine von zwei Pruefluken oeffnen; naheliegend ist links, weil dort Signal steht. Etwas schwer war, dass die frühere Sperre und die neue Quelle miteinander verglichen werden mussten.",
+        "Testschüler · transfer": "Weg [2, 0, 0] · Simulierte Wertung 1/2 · Es ist unklar, welches Fenster die Sperre sinnvoll erfüllt; ich muss aus den sichtbaren Richtungen das passende einzelne Fenster wählen. Beide sichtbaren Pruefluken passen zu Signal; ohne weitere Regel ist die Wahl nicht eindeutig. Es ist nicht eindeutig, welche der beiden übrigen Quellen den Start-Hinweis erzeugt.",
+        "Kritiker": "widerspruch · Widerlegung belegt: Die 2. Handlung ist fuer 2 Punkte wirkungslos. Bei Seed 322579 liefern [1,0,0] und [1,1,0] beide 2 Punkte. Der Unterschied der Pruefluke aendert nur die Markierung im Text; scoreEnd nutzt nur closed===amb und Quellenwahl. Volltreffer per Klickmuster bleiben damit moeglich. Kuerzester Gegenfall 1: Seed 322579, [1,0,0]=>2 und [1,1,0]=>2. Kuerzester Gegenfall 2: Seed 322579, schon nach [1] steht in material links Signal, mitte gesperrt, rechts kein Signal; damit ist A bereits vor der Pruefluke bestimmbar. Gegenfall 3: actions=[] bei Seeds 1669048 und 322579 zeigen denselben Startinhalt.",
+        "Lehrkraft": "widerspruch · Der behauptete neue Nachweis ist so nicht belegt. Im Code wirkt die 2. Handlung fachlich nicht auf die Bewertung: scoreEnd(d,closed,chosen) nutzt nur 1. Sperre und Endquelle. Damit ist „dieselbe zweite Prüfhandlung unter verändertem Sichtfeld auswerten“ nicht das bewertete Können. Kleinster Gegenfall: Seed 322579. [1,0,0] und [1,1,0] geben beide 2 Punkte. Die zwei verschiedenen Prüfluken führen also trotz verschiedener Beobachtung zur selben Vollwertung. Damit war die gezeigte Handlung im besseren Standardformat schon ersetzbar: Endquelle nach trennender Sperre wählen.",
+        "Didaktik": "widerspruch · Unabhängig geprüft ist [1,0,0] bei Seed 322579 fachlich 2 Punkte wert: Mitte sperren trennt A/B, danach passt nur A. Aber die Bewertung stützt sich fast nur auf die erste Sperre. Die zweite Handlung erzeugt keine neue fachliche Information; sie markiert nur eine schon sichtbare Lupe. Die Interaktion ist entfernbar: Nach [1] steht schon „links Signal, rechts kein Signal“. Damit ist A eindeutig, ohne zweite Handlung. Zudem geben [1,0,0] und [1,1,0] beide 2 Punkte, obwohl die Prüfluke verschieden ist. Der behauptete prüfende Zweitschritt wird also nicht bewertet.",
+        "Oskar": "Größte belegte Hürde: Die 2. Handlung ist fachlich entfernbar. Seed 322579: [1,0,0] und [1,1,0] geben beide 2. Nach [1] ist A schon aus dem Material ableitbar. Damit misst die Aufgabe weiter nur Sperre+Endwahl, nicht den geforderten Gegenversuch mit erzeugter Folgebeobachtung.",
+        "Wissensmanager": "Kleinste belegte Ursache: Die 2. Handlung ist fachlich entfernbar. Bei Seed 322579 geben [1,0,0] und [1,1,0] beide 2 Punkte; nach [1] ist A schon aus dem Material ableitbar. Schritt 2 markiert nur noch, statt neue Evidenz zu erzeugen. Offen bleibt, wie Schritt 1 sofort fachlich verschieden sein kann, ohne die Quelle schon zu verraten. Der letzte Umbau zeigt zwar nach [i] unterschiedliche Materialien, macht bei guter Sperre aber die Quelle bereits eindeutig. Auch echte seed-Varianz über bloße Wiederholung hinaus ist weiter offen."
+      },
+      "trace": [
+        {
+          "prompt": "Pruefe die Behauptung mit einer Sperre.",
+          "material": "Muster: A→links+mitte, B→mitte+rechts, C→links+rechts. Start: Mitte zeigt Signal. Schliesse erst genau ein Fenster.",
+          "choices": [
+            "Fenster links schliessen",
+            "Fenster mitte schliessen",
+            "Fenster rechts schliessen"
+          ],
+          "choice": 1
+        },
+        {
+          "prompt": "Waehle eine Pruefluke.",
+          "material": "Nach der Sperre: links Signal, mitte gesperrt, rechts kein Signal. Oeffne nun genau eine Pruefluke.",
+          "choices": [
+            "Pruefluke links oeffnen",
+            "Pruefluke rechts oeffnen"
+          ],
+          "choice": 0
+        },
+        {
+          "prompt": "Waehle die Quelle.",
+          "material": "Beobachtung unter derselben Sperre: [links Signal], mitte gesperrt, rechts kein Signal. Welche Quelle erzeugt den Start-Hinweis?",
+          "choices": [
+            "Quelle A",
+            "Quelle B",
+            "Quelle C"
+          ],
+          "choice": 0
+        },
+        {
+          "prompt": "Auftrag beendet.",
+          "material": "Deine Entscheidung wurde geprueft.",
+          "choices": []
+        }
+      ],
+      "decision": "Gezielt überarbeiten",
+      "preview": true,
+      "basis": "M02-V01",
+      "codeHash": "a3694abe67b3e71fdcb4050490eb107c72b345527f4a80e74f92d6b3bf2132c8",
+      "approved": false
     }
   ],
   "focusCount": 2,
@@ -2517,6 +2590,13 @@
       "gegenfall": "Kleinster Gegenfall: play nach actions=[0] und nach [2] liefert keinen fachlich verschiedenen Sichtzustand, nur andere Benennung der geschlossenen Luke. So ist die geforderte Gegenprobe nach dem ersten Eingriff nicht beobachtbar, obwohl genau sie den 2-Punkte-Nachweis tragen soll.",
       "test": "Nächste prüfbare Änderung: Nach actions=[i] muss material sofort fachlich verschieden zeigen, welche Sicht jetzt Signal/kein Signal liefert. Pflichttest: zwei Erstsperren, dann gleiche Prüfluke + gleiche Quellenwahl; einmal 2, einmal 0/1. Zusatz: [0] vs [2] darf nicht nur im Namen verschieden sein.",
       "belegt": false
+    },
+    {
+      "id": "M02-V02",
+      "ursache": "Kleinste belegte Ursache: Die 2. Handlung ist fachlich entfernbar. Bei Seed 322579 geben [1,0,0] und [1,1,0] beide 2 Punkte; nach [1] ist A schon aus dem Material ableitbar. Schritt 2 markiert nur noch, statt neue Evidenz zu erzeugen.",
+      "gegenfall": "Gegenfall: Seed 322579. [1] zeigt schon „links Signal, mitte gesperrt, rechts kein Signal“. Danach [1,0,0]→2 und [1,1,0]→2. Gleiche Quelle, verschiedene Prüfluke, gleiche Vollwertung. Die Prüfluke trägt den Nachweis also nicht.",
+      "test": "Nächste Änderung: Nach Schritt 1 nur teilweisen Sofortbefund zeigen; erst die Prüfluke erzeugt Signal/kein Signal. Pflichttest je Seed: gleiche gute Sperre, zwei Prüfluken → mindestens einmal 2 vs 0/1; nach guter Sperre allein darf noch keine Quelle eindeutig sein.",
+      "belegt": false
     }
   ],
   "dismissed": [
@@ -2544,10 +2624,12 @@
     },
     "turn": 2,
     "best": "M02-V01",
-    "last": "M02-V01",
-    "failed": {},
+    "last": "M02-V02",
+    "failed": {
+      "technik": 1
+    },
     "open": [],
-    "phase": "Baue Schritt 1 so um, dass die Sperre sofort eine fachliche Anzeige ändert. Nach actions=[i] muss material für verschiedene i verschieden zeigen, welche Sicht nun Signal/kein Signal liefert. Schritt 2 darf erst diese neue Beobachtung präzisieren; 2 Punkte nur mit trennender Erstsperre plus passender Deutung. Prüfe erneut: Pflichttest je Seed: zwei verschiedene Erstsperren, danach gleiche Prüfluke und gleiche Quellenwahl. Erwartung: einmal 2, einmal 0/1; schon nach Schritt 1 verschiedenes material. Zusatz: play nach [0] und [2] darf nicht nur im Fensternamen verschieden sein. Kontrollfall: Früherer Erfolg, erneut bestätigt: gleiche spätere Folge kann je nach Erstsperre verschieden bewertet werden. Beleg aus den vorliegenden Proben: Seed 322579, [1,0,0]→2, aber [2,0,0]→1. Auch Seed 1669048: [1,0,1]→2, [2,0,1]→1. Das bleibt als wirksame Bewertungsidee erhalten.",
+    "phase": "Baue Schritt 2 in die Fachregel ein. Nach Schritt 1 nur teilweisen Sofortbefund zeigen: verschiedene Sperren müssen sichtbar verschieden sein, aber die Quelle noch nicht eindeutig machen. Erst die gewählte Prüfluke erzeugt genau eine neue Signal/kein-Signal-Beobachtung. 2 Punkte nur aus Sperre+Prüfluke+Beobachtung+Quellenwahl. Prüfe erneut: Pflichttests je Struktur: 1) gleicher Seed, gleiche gute Sperre, zwei Prüfluken: mindestens einmal 2 vs 0/1. 2) nach [i] für zwei Sperren verschiedenes Material. 3) nach guter Sperre allein darf keine Quelle eindeutig sein. 4) gleiches Endziel nach zwei Erstsperren weiter einmal 2, einmal 0/1. Kontrollfall: Früherer Erfolg bleibt: gleiche spätere Folge kann je nach Erstsperre verschieden bewertet werden. Belegt: Seed 322579 [1,0,0]→2, aber [2,0,0]→1; Seed 1669048 [1,0,1]→2, aber [2,0,1]→1. Diese Kontrollpaar-Idee erneut bestätigt.",
     "seeds": [
       322579,
       1669048,
