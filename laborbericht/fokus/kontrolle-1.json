@@ -1,0 +1,14 @@
+{
+  "schueler": {
+    "ok": true,
+    "total": 604,
+    "passed": 604,
+    "examples": []
+  },
+  "bewertung": {
+    "ok": true,
+    "total": 1004,
+    "passed": 1004,
+    "examples": []
+  }
+}
