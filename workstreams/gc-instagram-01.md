@@ -1,12 +1,12 @@
 # GC-INSTAGRAM-01 · Instagram für GradeCrew
 
-Stand 29.12.2026, 12:59 UTC · Fachchat Instagram · Chatlink unbekannt · Profileinrichtung abgeschlossen. Anschlussauftrag zur Marketingstrategie in Arbeit.
+Stand 29.12.2026, 13:14 UTC · Fachchat Instagram · Chatlink unbekannt · Profileinrichtung abgeschlossen. Anschlussauftrag zur Marketingplanung abgeschlossen.
 
 Aufgabenbranch `docs/gc-instagram-01` ab `main` bei `4e09043cecda`, Profilstand `84edb8a5`. Ziel ist main. Kein PR. Die Übergabe liegt auf dem Dokumentationsbranch. Keine Produktänderung, kein CI- oder Deployauftrag und kein Wechsel im Release Train.
 
 ## Erledigter Auftrag
 
-Martin hat das Hauptlogo und die Einrichtung des Markenprofils beauftragt. Die Bio hat er mit der Änderung „10 Tests ausprobieren“ freigegeben. Keine Beiträge, Nachrichten, Kosten oder Änderungen an anderen Profilen. Benutzername und Login unverändert. Strategie folgt separat.
+Martin hat das Hauptlogo und die Einrichtung des Markenprofils beauftragt. Die Bio hat er mit der Änderung „10 Tests ausprobieren“ freigegeben. Keine Beiträge, Nachrichten, Kosten oder Änderungen an anderen Profilen. Benutzername und Login unverändert. Die spätere Marketingplanung ist separat dokumentiert.
 
 [Instagram @grade_crew](https://www.instagram.com/grade_crew/) zeigt das offizielle Hauptlogo und den Anzeigenamen **GradeCrew | Digitale Tests**. Nach dem Speichern neu aufgerufen und visuell kontrolliert. Der Hut und beide Buchstaben sind im runden Ausschnitt vollständig zu sehen.
 
@@ -61,4 +61,17 @@ Vor dem ersten Kampagnenbeitrag die Freischaltung von zehn eigenen Tests für ne
 
 Martin möchte die vorhandenen Kanäle mit weiteren Vertriebswegen vergleichen und die Organisation der Fachchats klären. Der bestehende Fachchat arbeitet ab `89b4c8f5` weiter. Abgleich mit der TikTok-Übergabe `a190bf86`, der Messkonzeption aus PR 263 und dem vorhandenen VIDIS-Prüfbogen. Die vorliegende Planung ändert weder Konten noch den Produktstand. Keine Ansprache, Kontaktimporte, Werbeausgaben, Freigaben, laufenden Kampagnen oder neuen Chat-Aufträge. Betroffen sind die eigene TODO-Ergänzung und diese Übergabe.
 
-Die längere [Hausordnung von r/lehrerzimmer](https://www.reddit.com/r/lehrerzimmer/wiki/regeln/) schließt Eigenwerbung und Umfragen aus. [Lehrerforen](https://www.lehrerforen.de/wcf/nutzungsbedingungen/) verlangt für Werbung schriftliche Erlaubnis. Die Regeln vor jedem konkreten Vorhaben erneut prüfen. Keine Vermischung von Newsletter-Einwilligung und Antworten auf Fragen. Die Details des Entwurfs bleiben bei Martin im Projekt. Nächster Schritt ist der Abgleich der zehn Handlungsoptionen mit Primärquellen und Gegenbeispielen.
+Die längere [Hausordnung von r/lehrerzimmer](https://www.reddit.com/r/lehrerzimmer/wiki/regeln/) schließt Eigenwerbung und Umfragen aus. [Lehrerforen](https://www.lehrerforen.de/wcf/nutzungsbedingungen/) verlangt für Werbung schriftliche Erlaubnis. Die Regeln vor jedem konkreten Vorhaben erneut prüfen. Keine Vermischung von Newsletter-Einwilligung und Antworten auf Fragen. Die Details des Entwurfs bleiben bei Martin im Projekt.
+
+### Ergebnis der Planung
+
+Im Fachchat ab dem gesicherten Zwischenstand `0cf7896b` auf `docs/gc-instagram-01` Zielgruppen, Quellen und Gegenargumente geprüft. Komplexe Recherche mit Quellenauswertung, angefordertes Profil nach Projektvorgabe Sol/medium, tatsächliche Laufzeitwerte `unknown`. Kein zusätzlicher Agent. Die Ergebnisse sind Empfehlungen. Eine Validierung mit Lehrkräften steht aus.
+
+Lokale Dateien im Projekt unter `outputs/GradeCrew-Marketing/`. Private Planung, Medien und Generator bleiben außerhalb des öffentlichen Repositorys.
+
+- `GradeCrew-Strategie.html` · SHA-256 `62f6af4397aa3422e7c615724bae624124a7cc62d205e93db3406f317a01d6df`. 38 Quellenverweise, 100 begründete Einzelurteile, 100 Gewichtungen derselben Noten. Keine empirischen Ergebnisse. Lokale Rechen- und Eingabeprüfungen, Navigation auf schmalem und breitem Bildschirm, Schieberegler, Kanalwechsel, Video, Beispieldaten und Rücksetzen im integrierten Browser geprüft.
+- `Koordinaten-Gegenprobe.html` · SHA-256 `86e04be4aa6443f2f7609aad4c3c420af7459b8e0dba90fe6424d3f5cef05e90`. Eigenes Papierbeispiel nach VIS08 und VIS13 mit Originalmotiv. Einheiten, Grafik und Musterlösung kontrolliert. Lösung ein- und ausgeblendet. Enthält die Lösung lokal, ohne Bewertungslogik, Abgabe oder Testpool. Kein Druck- oder Unterrichtsnachweis.
+
+Nur Dokumentationsbranch, kein Produktcode, kein PR, kein CI-Lauf für das lokale Material. Keine Integration in main, keine Änderung von Staging-Hosting, Functions, Rules, Production oder Releasezustand. Lokale Testvorschau beendet. Keine laufenden Vorgänge, Kontenänderungen, Nachrichten, Einladungen, Automatisierungen oder Ausgaben aus dieser Planung.
+
+**Nächster Schritt vor einer Kampagne** · Den tatsächlichen Erstzugang für neue Konten mit dem zuständigen Produktchat abgleichen, insbesondere die Aussage „10 Tests“. Die belegbare öffentliche Vorschau zeigt zehn Aufgaben.
