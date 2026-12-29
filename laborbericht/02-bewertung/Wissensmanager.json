@@ -1,0 +1,5 @@
+{
+  "befund": "Der Adapter prüft die richtigen Pflichtfelder und die Zielwerte 2,2,1,0,0, aber er markiert null in checks.* als manual. Die vorliegenden Regressionen erwarten dafür block. Damit ist der konkrete Gegenfall identifiziert: identische Revision, korrektes Grundschema, aber partial=true und blank=null.",
+  "naechsterTest": "Den Null-Gegenfall separat gegen den Vertrag und die Regression prüfen: {revision:'r',submitted:'r',checks:{solution:2,alternative:2,partial:true,wrong:0,blank:null}}. Danach mit blank:0 und danach mit all 2,2,1,0,0 verifizieren, ob block/manual/pass trennscharf bleiben.",
+  "urteil": "reparieren"
+}
