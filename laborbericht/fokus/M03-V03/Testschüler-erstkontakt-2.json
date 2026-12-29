@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Bei Testzahl 0 ergibt sich 0; mit ausgeschaltetem erstem Modul bleibt bei A nur ·2, bei B nur +1. Das passt zu B, weil 0 bei ·5 dann +1 ebenfalls 0 ergibt.",
+  "huerde": "Erstes Modul ist aus, daher ist die Wirkung nur teilweise sichtbar.",
+  "aktion": 1,
+  "geraten": false
+}
