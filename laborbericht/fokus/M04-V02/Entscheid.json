@@ -1,0 +1,8 @@
+{
+  "befund": "Hauptmangel: Die beobachtete Kette ist fachlich leer. Nach Widerruf zeigt material oft auf beiden Seiten „keine“, weil Restquellen nicht aus denselben Knotencodes wie die Kanten berechnet werden. Trotzdem vergibt cases/play teils 2 Punkte. So hängt Vollwertung an fest codierter Wahl statt an sichtbarer Trennung.",
+  "auftrag": "Baue Restquellen und Bewertung nur aus einer gemeinsamen Kantenrepräsentation. Nach Schritt 1 müssen links/rechts sichtbar verschiedene, nichtleere Ursprünge oder derselbe Ursprung erscheinen. 2 Punkte nur, wenn genau ein Seiten-Widerruf diese Beobachtung erzeugt und die Schlusswahl dazu passt; Stammkante max. 1.",
+  "gegenprobe": "Pflicht: seed 220641. Trennender Seiten-Widerruf + passende Schlusswahl =2. Stammkanten-Widerruf + gleiche Schlusswahl ≠2. Mindestens ein weiterer erster Widerruf mit derselben Schlusswahl =0/1. Nach jedem Widerruf material neu prüfen: nie unbegründet beide Seiten „keine“ als Volltreffer.",
+  "ruecknahme": "Fassung zurücknehmen, wenn Restquellen weiter leer/falsch bleiben oder 2 Punkte noch ohne sichtbare Trennung erreichbar sind. Ebenfalls zurücknehmen, wenn cases.alternative erneut 2 hat oder die gleiche Schlusswahl nach anderem Erstklick voll bleibt.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
