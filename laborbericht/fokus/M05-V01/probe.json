@@ -1,0 +1,665 @@
+{
+  "ok": false,
+  "passed": 6,
+  "total": 22,
+  "defects": [
+    {
+      "seed": 6167956,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "also": 4422052
+    },
+    {
+      "seed": 1303484,
+      "actions": [
+        0,
+        0
+      ],
+      "reason": "Immer erste oder letzte Wahl erzielt zu oft volle Punkte"
+    }
+  ],
+  "public": [
+    {
+      "seed": 374981,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 110 ml. Glas B: 90 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 20 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 1303484,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 80 ml. Glas B: 150 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 70 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 2808734,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 100 ml. Glas B: 130 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 30 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 3337814,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 100 ml. Glas B: 160 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 60 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 4422052,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 80 ml. Glas B: 100 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 20 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 5551664,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 40 ml. Glas B: 100 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 60 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 6167956,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 80 ml. Glas B: 100 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 20 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 7231882,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 60 ml. Glas B: 90 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 30 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 8818924,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 80 ml. Glas B: 130 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 50 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 9186305,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 90 ml. Glas B: 50 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 40 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 10049686,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 100 ml. Glas B: 140 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 40 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 11366149,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 150 ml. Glas B: 90 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 60 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 12008276,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 80 ml. Glas B: 120 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 40 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 13118880,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 40 ml. Glas B: 60 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 20 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 14542840,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 40 ml. Glas B: 110 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 70 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 15224704,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 40 ml. Glas B: 80 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 40 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 16383149,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 140 ml. Glas B: 90 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 50 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 17505483,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 120 ml. Glas B: 70 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 50 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 18453640,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 40 ml. Glas B: 110 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 70 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 19591190,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 100 ml. Glas B: 160 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 60 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 32035722,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 60 ml. Glas B: 130 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 70 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    },
+    {
+      "seed": 53516491,
+      "prompt": "Waehle ein Glas, das mit Wasser verduennt werden soll.",
+      "material": "Glas A: 140 ml. Glas B: 70 ml. Beide wirken anfangs gleich salzig. Du darfst genau einem Glas 70 ml Wasser zugeben.",
+      "choices": [
+        "Glas A verduennen",
+        "Glas B verduennen"
+      ]
+    }
+  ],
+  "private": [
+    {
+      "seed": 374981,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        1,
+        2
+      ],
+      "partial": [
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 1303484,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 2808734,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3337814,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 4422052,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 5551664,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 6167956,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 7231882,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 8818924,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 9186305,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        1,
+        2
+      ],
+      "partial": [
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 10049686,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 11366149,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        1,
+        2
+      ],
+      "partial": [
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 12008276,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 13118880,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 14542840,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 15224704,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 16383149,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        1,
+        2
+      ],
+      "partial": [
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 17505483,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        1,
+        2
+      ],
+      "partial": [
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 18453640,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 19591190,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 32035722,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        2
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 53516491,
+      "solution": [
+        1,
+        0
+      ],
+      "alternative": [
+        1,
+        2
+      ],
+      "partial": [
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    }
+  ],
+  "guess": {
+    "attempts": 528,
+    "full": 131,
+    "firstFull": 16,
+    "lastFull": 0
+  },
+  "failedSeeds": [
+    1303484,
+    2808734,
+    3337814,
+    4422052,
+    5551664,
+    6167956,
+    7231882,
+    8818924,
+    10049686,
+    12008276,
+    13118880,
+    14542840,
+    15224704,
+    18453640,
+    19591190,
+    32035722
+  ]
+}
