@@ -1,0 +1,6 @@
+{
+  "erwartung": "Ein Punkt ist dafür zu vergeben, das geeignete Glas für die Gegenprobe zu wählen: Glas B (90 ml) muss verdünnt werden, weil nur diese Verdünnung die Hypothesen unterscheidet. Ein weiterer Punkt ist dafür zu vergeben, aus dem Ergebnis korrekt zu folgern: Bei Verdünnung von Glas B könnte man zwischen „vorher gleiche Konzentration“ und „vorher nur gleich viel Salz“ unterscheiden; bei Verdünnung von Glas A geht das nicht.",
+  "begruendung": "Sichtbar wurde Glas A verdünnt. Das ist fachlich nicht die geeignete Gegenprobe: Sowohl bei gleicher Anfangskonzentration als auch bei nur gleicher Salzmenge wäre Glas A nach Zugabe von 20 ml Wasser weniger salzig als Glas B. Daher ist die beobachtete Folge mit dieser Wahl nicht unterscheidungskräftig. Anschließend wurde dennoch die Folgerung gewählt, die Verdünnung spreche gegen „nur gleich viel Salz“. Das ist fachlich falsch; korrekt wäre hier: „Mit dieser Probe kann man das nicht unterscheiden.“ Damit wurde keiner der beiden punktwürdigen Teilschritte korrekt gezeigt.",
+  "fehlannahme": "Es wird offenbar angenommen, dass das Ergebnis „A ist nach dem Verdünnen weniger salzig“ gegen die Annahme gleicher Salzmenge spricht. Tatsächlich passt dieses Ergebnis aber zu beiden Möglichkeiten, wenn gerade Glas A verdünnt wurde.",
+  "punkte": "0"
+}
