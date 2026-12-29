@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Neu belegt ist nur: erster Klick erzeugt zwei sichtbare Restzustände. Nicht belegt ist, dass diese Schülerhandlung über das beste bekannte Format hinaus nötig ist. Nach dem Schalten werden die Restregeln direkt angezeigt; damit bleibt vor allem eine Auswahl einer trennenden Testzahl.",
+  "gegenfall": "Kleinstmöglicher Gegenfall: seed 144193, actions [0,0,0]. Erstes Modul aus, Testzahl 1 liefert 2; beide Restregeln passen, also kein Trennversuch. Wenn dieselbe Endwahl hier Teilpunkte erhält, ist nur richtige Auswahl bewertet. Zudem: 200/528 Zufallswege mit 2 Punkten widerlegen Trennschärfe.",
+  "eingriff": "Vergleich mit Vorläufer erzwingen: gleiche Kandidaten einmal mit Schalter, einmal ohne Schalter, aber mit vorgegebenen zwei Restzuständen. Nur wenn der Schalter eine andere fachliche Bewertung ermöglicht, ist die Methode neu. Außerdem volle Punkte nur für wenige, ausdrücklich trennende Testzahlen je Restzustand.",
+  "kontrolle": "Positiver Kontrollfall aus Beleg: gleicher Seed, gleiche spätere Testzahl, aber anderer erster Schalter muss zu anderem Material führen und verschieden bewertet werden. Nachweise für 'leichterer Text', andere Klasse, Bild weg oder Remy/Emmi fehlen; dazu liegt kein Beleg vor. Neuberechnung aus seed wirkt im Code gekoppelt.",
+  "ursache": "bewertung",
+  "urteil": "widerspruch"
+}

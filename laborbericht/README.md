@@ -1,8 +1,8 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M03-V03/Lehrkraft.json reserviert
+**In Arbeit** · M03-V03/Lehrkraft.json abgerechnet
 
-224 API-Belege · 3.443041 USD inkl. Vorverbrauch · 8.760 von 30 EUR mit Puffer und Reservierungen
+225 API-Belege · 3.477171 USD inkl. Vorverbrauch · 8.591 von 30 EUR mit Puffer und Reservierungen
 
 [Ansicht mit Versionsvergleich herunterladen](Labor.html) · [Konto](konto.json) · [Vorherige Modulprüfung](fokus/Vorher.md) · [Rückmeldungen](https://github.com/HerrLoeffler/Hausaufgabe/pull/486)
 
