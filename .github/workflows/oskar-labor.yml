@@ -1,0 +1,19 @@
+name: Oskar Labor
+on:
+  push:
+    branches: [feature/oskar-actions-0b9f576c]
+    paths: ['.github/workflows/oskar-labor.yml', 'tools/oskar-ci/**']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Zugang vorhanden (kein API-Aufruf)
+        env:
+          LAB: ${{ secrets.OSKAR_OPENAI_API_KEY != '' }}
+          TESTIFY: ${{ secrets.TESTIFY_OPENAI_API_KEY != '' }}
+          WORKER: ${{ secrets.CODEX_WORKER_API_KEY != '' }}
+          OPENAI: ${{ secrets.OPENAI_API_KEY != '' }}
+        run: echo "LAB=$LAB TESTIFY=$TESTIFY WORKER=$WORKER OPENAI=$OPENAI"
