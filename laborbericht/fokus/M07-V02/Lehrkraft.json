@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Die Kernhandlung ist schon im bekannten Format „Pfad/Leitung mit Sperre“ angelegt: erst Kante/Teil sperren, dann aus dem veränderten Zustand folgern. Neu wäre nur, wenn genau das Entfernen einer Art zwingend zwischen direktem und indirektem Einfluss trennt. Das ist hier nicht durchgehend belegt.",
+  "gegenfall": "Kleinstmöglicher Unterrichtsgegenfall: seed 1161638, Aktionen [0,0]. Nach Entfernen von Eule steht nur „Reiher mehr“. Das trägt die Deutung „direkt“ bereits allein; dieselbe volle Aussage gelingt ohne Trennung gegen die indirekte Erklärung. Dann zeigt die Handlung keinen Mehrwert gegenüber dem Standardformat.",
+  "eingriff": "Vergleichsmaßstab: Für 2 Punkte muss mindestens ein erster Eingriff die Zielart sichtbar anders verändern als ein anderer erster Eingriff bei gleicher Schlussauswahl. Zusätzlich braucht es einen Fall, in dem dieselbe Claim-Wahl nach zwei ersten Entfernungen 2 vs. <2 ergibt. Sonst bleibt es Standard-Sperre mit neuer Oberfläche.",
+  "kontrolle": "Neuberechnung ist nicht vollständig gesichert: Die Startzahlen ca/cb/cm/cs erscheinen nur im Anfangsmaterial; in obs/score wirken sie nicht mit. Änderungen wie „andere Zahlen“, „leichterer Text“ oder „Bild weg“ ändern nach Beleg die Bewertung nicht fachlich. Damit ist eher nur Umtextung als neue Abhängigkeit nachgewiesen.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
