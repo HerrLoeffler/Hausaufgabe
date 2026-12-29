@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Widerlegung: Die Testzahl trennt nie. Bei seed 144193 gibt [0,0,0] 2 Punkte; ebenso würden [0,1,0],[0,2,0],[0,3,0] 2 geben. Nach richtigem Schalter ist jede angebotene Zahl vollwertig, auch 0 und 1. Damit wird kein gezielter Trennversuch nachgewiesen.",
+  "gegenfall": "Ratetrick: Es gibt 2·n·2 Endpfade, davon n volle Treffer; bei n=4 also 4/16=25%, bei n=3 3/12=25%. Volltreffer per Zufall sind nicht selten. Kürzester Beleg: seed 144193, nur nach [0] sieht man schon, dass 0,1,3,5 alle gleich geeignet sind.",
+  "eingriff": "Vorheriger Einwand ist nicht gelöst. Der Schalter unterscheidet Zustände sichtbar, aber die zweite Denkhandlung bleibt bluffbar. Nötig wäre ein Fall, in dem unter demselben sinnvollen Schalter mindestens eine angebotene Testzahl nicht trennt und deshalb trotz richtiger Endwahl nur 0/1 ergibt.",
+  "kontrolle": "Nachrechnen: t=0 vergleicht bei gutem Schalter z+a mit z-a, t=1 vergleicht z+a mit z-a. Wegen a>0 gilt für jede angebotene Zahl stets Ungleichheit. Also hängt 2 Punkte nur vom Schalter und der Endauswahl ab, nie von der Testzahl.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
