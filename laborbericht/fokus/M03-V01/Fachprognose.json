@@ -1,0 +1,6 @@
+{
+  "erwartung": "Fachlich richtig ist: Einen Schritt so ausschalten, dass die beiden Regeln unterscheidbar werden, dann die Testzahl mit dem verbleibenden Schritt deuten. Hier sind beide Kandidaten im 1. Schritt gleich (·2), sie unterscheiden sich nur im 2. Schritt (+3 bzw. -3). Deshalb ist „ersten Schritt ausschalten“ sinnvoll. Wenn dann bei der Testzahl 5 das Ergebnis 8 herauskommt, wirkt nur noch Schritt 2, also muss 5 zu 8 durch +3 werden. Damit passt die volle Regel A: ·2 dann +3.",
+  "begruendung": "Der sichtbare Weg ist durchgehend korrekt. 1) Der erste Schritt wurde ausgeschaltet; dadurch bleibt genau der unterscheidende zweite Schritt sichtbar. 2) Die gewählte Testzahl 5 ist geeignet. 3) Aus dem angezeigten Testergebnis 8 wird korrekt geschlossen: 5 → 8 bedeutet +3, nicht -3. 4) Daher wird Regel A richtig ausgewählt. Die sichtbare Leistung zeigt sowohl passendes Vorgehen als auch richtige Entscheidung.",
+  "fehlannahme": "Keine fachliche Fehlannahme erkennbar. Es wurde nicht bloß geraten, sondern der entscheidende Unterschied der beiden Regeln über den ausgeschalteten ersten Schritt korrekt genutzt.",
+  "punkte": "2"
+}
