@@ -1011,3 +1011,10 @@ Nur bestätigte Metadaten; alte Bestände und Belege getrennt bewahren. [Aktuell
 - [ ] Angemeldete Bedienung und KI-Betrieb für diesen Stand weiterhin gesondert nachweisen. Fenstergebundene Oskar-Änderungen, dauerhaft geführte eigene Tests und getrennte Alttests nicht gleichsetzen.
 
 Nur gesicherte Metadatenfortschreibung; keine weitere Infrastruktur-, Rollen-, Daten- oder Produktaktion. [Einordnung](workstreams/gc-brain-project-handoff-20261228.md).
+
+### 29.12.2026 · Lesende Altansicht 10:41:38 UTC
+
+- [x] **GC-RELEASE-06** · Altansicht am bestehenden dauerhaften Privatdienst laut Abschlussbezug 18e836d2 bestätigt: eigene Titel, Fach, Status, Fragenanzahl und verfügbare Fragetexte lesbar; keine Medien, Optionen oder Bearbeitung. Belege owner32 und private31/transport-104138.json, keine tatsächlichen Inhalte im Repo.
+- [ ] Geschützte Grenze bewahren: sieben Scans nicht lesbar; keine Löschung oder vollständige Migration behaupten. Keine persönliche Anmeldung imitiert und keine KI-, Billing- oder Production-Aktivierung aus diesem Teilstand ableiten.
+
+Nur Dokumentationsnachtrag zur bestehenden [Übergabe](workstreams/gc-brain-project-handoff-20261228.md), keine Personen- oder Kontodaten.
