@@ -1,0 +1,9 @@
+{
+  "titel": "Sichtfeld mit Sperre: Quelle durch Gegenprobe identifizieren",
+  "ziel": "Die Lernenden sollen eine Behauptung durch eigenen Gegenversuch prüfen: erst genau ein Sichtfenster schließen, dann aus der veränderten Anzeige folgern, welche Quelle den beobachteten Hinweis tatsächlich erzeugt. Beobachtbarer Erfolg: einen Störfaktor gezielt isolieren und den Schluss begründen.",
+  "fach": "Naturwissenschaft/Informatische Grundbildung, Klassen 5–9. Fachkern: Ursache-Wirkung bei überlagerten Signalen unterscheiden. Ungewöhnliche Handlungskette: erst Zustand selbst verändern, dann dieselbe zweite Prüfhandlung unter verändertem Sichtfeld auswerten.",
+  "fehlstrategie": "Typische Fehlstrategie: nur den auffälligsten Startzustand lesen und die naheliegende Quelle wählen, ohne Sperre als Gegenprobe zu nutzen. Ebenso falsch: irgendein Fenster schließen und die sichtbare Änderung nur beschreiben, statt sie mit der Quellenbehauptung zu verknüpfen.",
+  "vergleich": "Nächster guter Standard: Zuordnungs- oder Auswahlaufgabe „Welche Quelle passt zum Hinweis?“. Unsichtbarer neuer Denkschritt hier: Der erste Eingriff erzeugt zwei unterscheidbare Zustände; dieselbe zweite Auswahl muss je nach vorheriger Sperre verschieden bewertet werden. Ohne Werkzeug wäre derselbe Nachweis nicht beobachtbar.",
+  "erfolg": "2 Punkte nur, wenn eine fachlich trennende Sperre gewählt wird und die Schlussaussage zur danach sichtbaren Änderung passt. 1 Punkt bei richtiger Endquelle ohne trennenden Nachweis oder bei sinnvoller Teilbeobachtung. Gleiche Folgeeingabe nach anderer erster Sperre muss einmal tragfähig und einmal unzureichend sein.",
+  "versagen": "Scheitert, wenn volle Punkte per festem Klickmuster, Ablesen des Startbilds oder bloßer Endauswahl erreichbar bleiben. Ebenfalls gescheitert, wenn das Werkzeug entfernbar ist, ohne den Leistungsnachweis zu verlieren, oder wenn unterschiedliche erste Eingriffe keine erkennbar verschiedenen Beobachtungen erzeugen."
+}
