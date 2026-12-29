@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Voraburteil und Bewertung widersprechen: Für seed 395450 wurde [1,0] fachlich als 2 Punkte begründet, run vergibt dafür nur 1. Fachlich ist „gemeinsame Leitung trennen → alle aus → Teil lag in Reihe“ ein tragfähiger Nachweis. Damit ist die aktuelle Bewertungslogik nicht stimmig.",
+  "gegenfall": "Bei [1,0] bzw. allgemein S+„in Reihe“ sagt die Fachlogik 2, der Code 1. Umgekehrt erhält P1/P2+„parallel“ 2, obwohl nur ein einzelner Zweig gewählt wurde. Außerdem sind „vor der Verzweigung“ und „nach dem Zusammenführen“ zwei Eingriffe mit identischer Beobachtung; sie trennen keinen Randfall.",
+  "eingriff": "Bewertung an Ziel anpassen: 2 Punkte für trennende Wahl plus passende Deutung, also auch S+Reihe. Falls Nachweis wirklich die Unterscheidung gemeinsamer Leitung vs Zweig sein soll, muss die Punktregel das explizit abbilden. Zusätzlich echte Fallvariation statt bloßer Umbenennung/Umstellung der Texte einführen.",
+  "kontrolle": "Prüfen: gleicher seed, Wege [S,Reihe] und [P1,parallel]/[P2,parallel] jeweils fachlich vorab bewerten und mit run vergleichen. Nachweisen, dass verschiedene erste Eingriffe verschiedene Beobachtungen erzeugen. Gegenprobe: Interaktion entfernen; bleibt dieselbe Leistung als reine Auswahl möglich, fehlt Mehrwert.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
