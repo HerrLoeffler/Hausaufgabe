@@ -1,0 +1,5 @@
+{
+  "befund": "Erster Schritt: von -10 um +16 auf 6. Zweiter Schritt: von 6 um -2 auf 4. Mögliche Verwechslung: Man kann die beiden Änderungen auch vertauschen; der Endwert bleibt 4, nur der Zwischenwert ist dann anders.",
+  "naechsterTest": "Prüfe die andere Reihenfolge: -10 -> -12 -> 4.",
+  "urteil": "ok"
+}
