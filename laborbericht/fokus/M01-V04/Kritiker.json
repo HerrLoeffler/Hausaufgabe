@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Bluff bleibt: 2 Punkte hängen nicht an einer echten zweiten Prüfhandlung. Nach Trennung zeigt material schon den ganzen Zustand aller Lampen. Der zweite Klick wählt nur eine Lampe, deren Status bereits dort steht. Kürzester Beleg seed 395450: [0,2,1] gibt 2; derselbe Nachweis geht ohne zusätzlichen Erkenntnisgewinn.",
+  "gegenfall": "Gleiche Folgeantwort, andere Ersttrennung: seed 395450: [0,2,1] → 2, aber [1,2,1] → 1. Unterschied ist sichtbar (gelb/blau vertauscht), also der alte Blindweg ist gebrochen. Doch voller Nachweis bleibt auf Endbild lesbar, nicht auf eigener Prüfhandlung.",
+  "eingriff": "Widerlegung: Werkzeug ist teilweise entfernbar. Wenn Schritt 2 dieselbe Information nur bestätigt, misst er nichts. Für 2 Punkte muss Schritt 2 exklusive Information liefern, z.B. Anfangsmaterial zeigt nur teilweise Beobachtung, und erst die Lampenwahl deckt den Status genau dieser Lampe auf. Dann alte Paare erneut prüfen.",
+  "kontrolle": "Nachprüfung nötig: gleicher Seed 395450 mit zwei ersten Trennungen und gleicher Folgeantwort muss weiter 2 vs 0/1 liefern; zusätzlich testen, ob aus Schritt-1-material allein schon sicher auf 'eigener Weg' geschlossen werden kann. Falls ja, darf [0,2,1] höchstens 1 sein.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
