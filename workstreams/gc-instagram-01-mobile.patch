@@ -1,0 +1,63 @@
+--- a/responsive-platform.css
++++ b/responsive-platform.css
+@@ -58,21 +58,49 @@
+   }
+   html[data-gc-surface="teacher"] #reviewPanel :is(h2,.meta) { min-width: 0; overflow-wrap: anywhere; }
+   html[data-gc-surface="home"] .site-header {
+-    display: grid; grid-template-columns: minmax(0,1fr) auto;
+-    grid-template-areas: "brand lang" "actions actions"; grid-template-rows: minmax(50px,auto) auto; height: auto; gap: 4px 8px;
+-    align-items: center; padding: max(5px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 6px max(12px,env(safe-area-inset-left));
++    display: grid;
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++    grid-template-areas: "brand language" "login register" "student student";
++    height: auto;
++    gap: 8px 10px;
++    align-items: center;
++    padding: max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 6px max(16px,env(safe-area-inset-left));
+   }
+-  html[data-gc-surface="home"] .stage { height: calc(100dvh - 103px); }
+-  html[data-gc-surface="home"] .site-header .brand { grid-area: brand; justify-self: start; min-height: 44px; }
+-  html[data-gc-surface="home"] .site-header .header-actions {
+-    display: grid; grid-area: actions; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; align-items: stretch;
+-  }
+-  html[data-gc-surface="home"] .site-header .language { position: absolute; inset: max(5px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) auto auto; }
++  html[data-gc-surface="home"] .site-header .brand { min-height: 44px; }
++  html[data-gc-surface="home"] .site-header .header-actions { display: contents; }
++  html[data-gc-surface="home"] .site-header .language { position: static; max-width: none; }
+   html[data-gc-surface="home"] .site-header .lang { min-width: 44px; min-height: 44px; }
+   html[data-gc-surface="home"] .site-header .header-actions > a {
+-    display: inline-flex; min-width: 0; min-height: 44px; align-items: center; justify-content: center;
+-    grid-area: auto; width: 100%; justify-self: stretch; padding: 4px; white-space: normal; text-align:center;
++    min-width: 0; min-height: 44px; padding: 4px 8px; white-space: normal; text-align: center;
+   }
++  html[data-gc-surface="home"] .site-header .student-entry {
++    justify-self: center; border: 0; background: transparent; color: #deedff;
++    text-decoration: underline; text-underline-offset: 4px;
++  }
++  /* The desktop shell sets inline top padding to center the hero. On phones the demo follows it. */
++  html[data-gc-surface="home"] .stage { height: auto; padding-top: 20px !important; }
++  html[data-gc-surface="home"] .hero {
++    display: flex; flex-direction: column; align-items: center; text-align: center;
++  }
++  html[data-gc-surface="home"] .hero h1 {
++    font-size: clamp(26px, 8vw, 36px); margin-top: 12px; text-wrap: balance;
++  }
++  html[data-gc-surface="home"] .hero .lead {
++    font-size: 15px; margin-top: 12px; max-width: 25em; text-wrap: balance;
++  }
++  html[data-gc-surface="home"] .hero .crew-wrap {
++    inset: auto; align-self: center; margin: 16px auto 0; width: min(100%, 300px); height: auto; aspect-ratio: 3/2;
++  }
++  html[data-gc-surface="home"] .hero .crew-photo { bottom: 0; }
++  html[data-gc-surface="home"] .hero .crew-names {
++    width: min(100%, 300px); margin-top: 6px; font-size: 12px;
++  }
++}
++@media (max-width: 290px) {
++  html[data-gc-surface="home"] .site-header .brand span { display: none; }
++  html[data-gc-surface="home"] .site-header .header-actions > a { overflow-wrap: anywhere; }
++}
++@media (max-width: 600px) {
+   html[data-gc-surface="learn"] .home-layout { grid-template-columns: minmax(0,1fr); }
+   html[data-gc-surface="learn"] .brain-stage { width: 100%; min-width: 0; height: clamp(245px,70vw,335px); min-height: 0; }
+   html[data-gc-surface="learn"] .for-you { min-width: 0; }

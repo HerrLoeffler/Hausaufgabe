@@ -1,6 +1,6 @@
 # GradeCrew – gemeinsame To-do-Liste
 
-- [ ] **GC-INSTAGRAM-01 · Instagram-Profil für Lehrkräfte.** Logo, Anzeigename und freigegebene Bio mit den vier Crew-Tieren auf @grade_crew gespeichert und geprüft. Klickbare Links zu GradeCrew und Impressum in der Instagram-App offen. [Übergabe](workstreams/gc-instagram-01.md).
+- [ ] **GC-INSTAGRAM-01 · Instagram-Profil für Lehrkräfte.** Logo, Profilname und Bio auf @grade_crew geprüft. Die interaktive Startseite bietet Anmeldung und Kontoerstellung. Der klickbare Profil-Link zu https://gradecrew.de/ muss noch in der Instagram-App gespeichert und getestet werden. Mobile Layoutkorrektur als lokale Vorschau geprüft. [Übergabe](workstreams/gc-instagram-01.md).
 
 - [x] **GC-PEDAGOGY-KB-01 · Automatische Wilma-Vorschläge Live und angenommen:** Quelle694/Hosting69a993a0, beide Origins215/215 Hashes,213 Dateien/Config und Tutorial ec7 erhalten; exakte CI40959952965 grün. Martin bestätigt Vorschläge ohne KI-Start; C1/2 per KI und D2/2 ohne API sind bestätigt gespeichert. Nur A/C haben Providerbelege: insgesamt2, konservativ2178MikroEUR, Reserve0. Neue Freitexte bleiben lehrerpflichtig. Weiterführende Qualitätstests und physische Geräteabnahme sind separat offen. [Beleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md).
 
