@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Ratetrick bleibt stark: Pro Seed gibt es 10 moegliche 2-Klick-Wege, davon 2 mit 2 Punkten. Also 20% Volltreffer durch Zufall. Zudem reicht ein starres Muster: immer das kleinere Startglas verduennen, dann Antwort 0. Beispiel seed 374981: [0,0] => 2.",
+  "gegenfall": "Die Reparatur loest den alten Einwand nicht tragfaehig. Zwar ist nicht mehr immer der erste/letzte Klick richtig, aber ein neues festes Schema funktioniert seed-uebergreifend: kleineres Glas waehlen. Beispiel seed 11366149: A160,B110, [1,0] => 2 ohne Fachbegruendung.",
+  "eingriff": "Kuerzeste Widerlegung: seed 374981, Aktionen [0,0]. Vollpunkte entstehen rein aus Mengenvergleich der Startvolumina. Fuer eine echte Gegenprobe muss die trennende Wahl nicht als 'kleineres Glas' durchgehend aus den Zahlen ablesbar sein oder es braucht mehr als zwei Vollpunkt-Endoptionen bei 10 Pfaden.",
+  "kontrolle": "Kontrollfall bestaetigt das Muster auch beim anderen Layout: seed 1303484, Start A110,B70. [1,0] gibt 2, [0,0] nicht. Also ist die Regel wieder schlicht 'kleineres Glas nehmen'. Das ist genau die gesuchte Abkuerzung.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
