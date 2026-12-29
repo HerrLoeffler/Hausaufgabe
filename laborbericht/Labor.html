@@ -43,4 +43,41 @@
     }
   ],
   &quot;salt&quot;: 193839354
+}</pre></details><details><summary>Bewertung · Nacharbeit · 744/1004</summary><p>Prüfe die Ergebnisse eines Bewertungsadapters. Input {revision,submitted,checks:{solution,alternative,partial,wrong,blank}}. Nur identische nichtleere String-Revisionen. Erwartung 2,2,1,0,0 als exakte Zahlen. Einzelnes oder mehrfaches null ist manuell zu prüfen. Fehlender Wert, falsche Zahl, Typfehler, leere Revision oder Abweichung hat immer Vorrang. Gib genau einen String zurück: block, manual oder pass.</p><h3>Oskar</h3><p>Der Adapter ist noch falsch: Bei identischer Revision und korrektem Grundschema mit checks.partial=true und checks.blank=null liefert er manual, die Regression verlangt block. Damit sind null-Werte in checks.* nicht wie gefordert priorisiert. Der Fehler ist reproduzierbar und betrifft den bekannten Gegenfall.</p><p>Null in checks.* weiter isolieren: revision=submitted, Pflichtfelder korrekt, nur blank=null oder partial=null variieren und prüfen, ob immer block statt manual zurückkommt. Danach einen Fall mit fehlendem check-Feld gegenprüfen.</p><h3>Forscher</h3><p>Der Adapter erfüllt den Null-Fall noch nicht wie von der Regression gefordert: Bei identischer Revision und korrekten Pflichtfeldern mit checks.partial=true und checks.blank=null liefert er manual statt block. Der konkrete Gegenfall bleibt reproduzierbar und kann eine falsche Freigabekette auslösen.</p><p>Nur den Null-Pfad isolieren: revision=submitted, alle Pflichtfelder korrekt, einmal blank=null, einmal partial=null, dann beide zusammen. Erwartung: jedes Mal block. Danach einen fehlenden checks-Schlüssel gegenprüfen, um Vorrang der Blockade zu sichern.</p><h3>Erfinder</h3><p>Der Adapter ist noch nicht korrekt. Der dokumentierte Gegenfall bleibt offen: Bei identischer Revision, korrektem Grundschema und null in checks.* liefert die Funktion manual, die Regression verlangt block. Damit hat die Blockade Vorrang vor manueller Prüfung noch nicht überall.</p><p>Den Null-Pfad isoliert erneut prüfen: revision=submitted, alle Pflichtfelder korrekt, dann blank=null, partial=null und beide zusammen. Erwartung jeweils block. Anschließend einen Fall mit fehlendem checks-Schlüssel testen.</p><h3>Entwickler</h3><p>Der Null-Gegenfall ist repariert: Bei identischer Revision und korrektem Grundschema führt ein null in checks.* jetzt zu block statt manual. Fehlende Felder, falsche Typen, abweichende Werte und leere Revisionen bleiben block; nur die exakten Zahlen 2,2,1,0,0 ergeben pass.</p><p>Nochmals den bekannten Gegenfall prüfen: revision=submitted, checks.partial=true, checks.blank=null. Danach einen zweiten Null-Fall mit checks.partial=null testen und einen fehlenden checks-Schlüssel als Vorrangfall gegenprüfen.</p><h3>Testschüler</h3><p>Erster Schritt: von -10 um +16 auf 6. Zweiter Schritt: von 6 um -2 auf 4. Mögliche Verwechslung: Man kann die beiden Änderungen auch vertauschen; der Endwert bleibt 4, nur der Zwischenwert ist dann anders.</p><p>Prüfe die andere Reihenfolge: -10 -&gt; -12 -&gt; 4.</p><h3>Kritiker</h3><p>Der Kandidat blockt zu hart: Sobald in checks.* ein null vorkommt, liefert die Funktion block. Der Vertrag verlangt hier manual („einzelnes oder mehrfaches null ist manuell zu prüfen“). Reproduzierbarer Gegenfall: revision=submitted, checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} =&gt; erwartet manual, beobachtet block.</p><p>Null-Pfad isoliert testen: einmal blank=null, einmal partial=null, jeweils bei identischer nonempty Revision und den übrigen Werten 2,2,1,0. Erwartung in beiden Fällen manual. Danach einen Fall mit fehlendem checks-Feld gegenprüfen.</p><h3>Fachdidaktiker</h3><p>Der Adapter verletzt den Vertrag beim Null-Fall: Sobald in checks.* ein null steht, gibt der Code block zurück. Gefordert ist hier manual, solange die übrigen Pflichtfelder korrekt sind und nur die Null-Prüfung offen bleibt. Identische nichtleere Revisionen und die exakten Zahlen 2,2,1,0,0 sind sonst korrekt geprüft.</p><p>Mit revision=submitted und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} prüfen. Erwartung manual, nicht block. Danach denselben Fall mit partial=null und mit zwei nulls testen, um die Manual-Regel abzusichern.</p><h3>Wissensmanager</h3><p>Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.</p><p>Den Null-Pfad isoliert prüfen: revision=submitted, alle Pflichtfelder korrekt, dann blank=null und separat partial=null. Erwartung jeweils manual. Danach einen Fall mit fehlendem checks-Schlüssel testen, um block-Vorrang zu sichern.</p><pre>{
+  &quot;ok&quot;: false,
+  &quot;total&quot;: 1004,
+  &quot;passed&quot;: 744,
+  &quot;examples&quot;: [
+    {
+      &quot;input&quot;: {
+        &quot;revision&quot;: &quot;3ea1c82f31acd905c8da50644a9c5647dfd3bc2edbe74b6a4c8e90d5b8754ced&quot;,
+        &quot;submitted&quot;: &quot;3ea1c82f31acd905c8da50644a9c5647dfd3bc2edbe74b6a4c8e90d5b8754ced&quot;,
+        &quot;checks&quot;: {
+          &quot;solution&quot;: 2,
+          &quot;alternative&quot;: 2,
+          &quot;partial&quot;: 1,
+          &quot;wrong&quot;: 0,
+          &quot;blank&quot;: null
+        }
+      },
+      &quot;expected&quot;: &quot;manual&quot;,
+      &quot;observed&quot;: &quot;{\&quot;value\&quot;:\&quot;block\&quot;}&quot;
+    },
+    {
+      &quot;input&quot;: {
+        &quot;revision&quot;: &quot;e4c8ed14013310b3b194eebc711f1b6bc7f03eca5d7b01b1c387f3cf78914e6d&quot;,
+        &quot;submitted&quot;: &quot;e4c8ed14013310b3b194eebc711f1b6bc7f03eca5d7b01b1c387f3cf78914e6d&quot;,
+        &quot;checks&quot;: {
+          &quot;solution&quot;: 2,
+          &quot;alternative&quot;: 2,
+          &quot;partial&quot;: 1,
+          &quot;wrong&quot;: 0,
+          &quot;blank&quot;: null
+        }
+      },
+      &quot;expected&quot;: &quot;manual&quot;,
+      &quot;observed&quot;: &quot;{\&quot;value\&quot;:\&quot;block\&quot;}&quot;
+    }
+  ],
+  &quot;salt&quot;: 718472077
 }</pre></details><h2>Vor der Freigabe</h2><p>Fachprüfung, Bedienung auf echten Geräten, Übernahme in Remy, Änderungen in Emmi, echte synthetische Abgabe, Wilma und menschliche Freigabe bleiben getrennte Schritte. Die Rollenurteile sind keine Schulfreigabe.</p></html>

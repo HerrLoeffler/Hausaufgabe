@@ -1,0 +1,85 @@
+{
+  "roles": {
+    "Oskar": {
+      "befund": "Der Adapter ist noch falsch: Bei identischer Revision und korrektem Grundschema mit checks.partial=true und checks.blank=null liefert er manual, die Regression verlangt block. Damit sind null-Werte in checks.* nicht wie gefordert priorisiert. Der Fehler ist reproduzierbar und betrifft den bekannten Gegenfall.",
+      "naechsterTest": "Null in checks.* weiter isolieren: revision=submitted, Pflichtfelder korrekt, nur blank=null oder partial=null variieren und prüfen, ob immer block statt manual zurückkommt. Danach einen Fall mit fehlendem check-Feld gegenprüfen.",
+      "urteil": "reparieren"
+    },
+    "Forscher": {
+      "befund": "Der Adapter erfüllt den Null-Fall noch nicht wie von der Regression gefordert: Bei identischer Revision und korrekten Pflichtfeldern mit checks.partial=true und checks.blank=null liefert er manual statt block. Der konkrete Gegenfall bleibt reproduzierbar und kann eine falsche Freigabekette auslösen.",
+      "naechsterTest": "Nur den Null-Pfad isolieren: revision=submitted, alle Pflichtfelder korrekt, einmal blank=null, einmal partial=null, dann beide zusammen. Erwartung: jedes Mal block. Danach einen fehlenden checks-Schlüssel gegenprüfen, um Vorrang der Blockade zu sichern.",
+      "urteil": "reparieren"
+    },
+    "Erfinder": {
+      "befund": "Der Adapter ist noch nicht korrekt. Der dokumentierte Gegenfall bleibt offen: Bei identischer Revision, korrektem Grundschema und null in checks.* liefert die Funktion manual, die Regression verlangt block. Damit hat die Blockade Vorrang vor manueller Prüfung noch nicht überall.",
+      "naechsterTest": "Den Null-Pfad isoliert erneut prüfen: revision=submitted, alle Pflichtfelder korrekt, dann blank=null, partial=null und beide zusammen. Erwartung jeweils block. Anschließend einen Fall mit fehlendem checks-Schlüssel testen.",
+      "urteil": "reparieren"
+    },
+    "Entwickler": {
+      "befund": "Der Null-Gegenfall ist repariert: Bei identischer Revision und korrektem Grundschema führt ein null in checks.* jetzt zu block statt manual. Fehlende Felder, falsche Typen, abweichende Werte und leere Revisionen bleiben block; nur die exakten Zahlen 2,2,1,0,0 ergeben pass.",
+      "naechsterTest": "Nochmals den bekannten Gegenfall prüfen: revision=submitted, checks.partial=true, checks.blank=null. Danach einen zweiten Null-Fall mit checks.partial=null testen und einen fehlenden checks-Schlüssel als Vorrangfall gegenprüfen.",
+      "urteil": "reparieren",
+      "code": "export function run(x) {\n  if (x === null || typeof x !== 'object' || Array.isArray(x)) return 'block';\n  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);\n  if (!has(x, 'revision') || !has(x, 'submitted') || !has(x, 'checks')) return 'block';\n\n  const revision = x.revision;\n  const submitted = x.submitted;\n  const checks = x.checks;\n\n  if (revision === null || submitted === null || checks === null) return 'manual';\n  if (typeof revision !== 'string' || typeof submitted !== 'string') return 'block';\n  if (revision.trim().length === 0 || submitted.trim().length === 0) return 'block';\n  if (revision !== submitted) return 'block';\n  if (typeof checks !== 'object' || Array.isArray(checks)) return 'block';\n\n  const needed = ['solution', 'alternative', 'partial', 'wrong', 'blank'];\n  for (const key of needed) {\n    if (!has(checks, key)) return 'block';\n  }\n\n  const values = [checks.solution, checks.alternative, checks.partial, checks.wrong, checks.blank];\n  if (values.some(v => v === null)) return 'block';\n  if (values.some(v => typeof v !== 'number' || !Number.isFinite(v))) return 'block';\n\n  const expected = [2, 2, 1, 0, 0];\n  for (let i = 0; i < expected.length; i++) {\n    if (values[i] !== expected[i]) return 'block';\n  }\n\n  return 'pass';\n}"
+    },
+    "Testschüler": {
+      "befund": "Erster Schritt: von -10 um +16 auf 6. Zweiter Schritt: von 6 um -2 auf 4. Mögliche Verwechslung: Man kann die beiden Änderungen auch vertauschen; der Endwert bleibt 4, nur der Zwischenwert ist dann anders.",
+      "naechsterTest": "Prüfe die andere Reihenfolge: -10 -> -12 -> 4.",
+      "urteil": "ok"
+    },
+    "Kritiker": {
+      "befund": "Der Kandidat blockt zu hart: Sobald in checks.* ein null vorkommt, liefert die Funktion block. Der Vertrag verlangt hier manual („einzelnes oder mehrfaches null ist manuell zu prüfen“). Reproduzierbarer Gegenfall: revision=submitted, checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} => erwartet manual, beobachtet block.",
+      "naechsterTest": "Null-Pfad isoliert testen: einmal blank=null, einmal partial=null, jeweils bei identischer nonempty Revision und den übrigen Werten 2,2,1,0. Erwartung in beiden Fällen manual. Danach einen Fall mit fehlendem checks-Feld gegenprüfen.",
+      "urteil": "reparieren"
+    },
+    "Fachdidaktiker": {
+      "befund": "Der Adapter verletzt den Vertrag beim Null-Fall: Sobald in checks.* ein null steht, gibt der Code block zurück. Gefordert ist hier manual, solange die übrigen Pflichtfelder korrekt sind und nur die Null-Prüfung offen bleibt. Identische nichtleere Revisionen und die exakten Zahlen 2,2,1,0,0 sind sonst korrekt geprüft.",
+      "naechsterTest": "Mit revision=submitted und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} prüfen. Erwartung manual, nicht block. Danach denselben Fall mit partial=null und mit zwei nulls testen, um die Manual-Regel abzusichern.",
+      "urteil": "reparieren"
+    },
+    "Wissensmanager": {
+      "befund": "Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
+      "naechsterTest": "Den Null-Pfad isoliert prüfen: revision=submitted, alle Pflichtfelder korrekt, dann blank=null und separat partial=null. Erwartung jeweils manual. Danach einen Fall mit fehlendem checks-Schlüssel testen, um block-Vorrang zu sichern.",
+      "urteil": "reparieren"
+    }
+  },
+  "tests": {
+    "ok": false,
+    "total": 1004,
+    "passed": 744,
+    "examples": [
+      {
+        "input": {
+          "revision": "3ea1c82f31acd905c8da50644a9c5647dfd3bc2edbe74b6a4c8e90d5b8754ced",
+          "submitted": "3ea1c82f31acd905c8da50644a9c5647dfd3bc2edbe74b6a4c8e90d5b8754ced",
+          "checks": {
+            "solution": 2,
+            "alternative": 2,
+            "partial": 1,
+            "wrong": 0,
+            "blank": null
+          }
+        },
+        "expected": "manual",
+        "observed": "{\"value\":\"block\"}"
+      },
+      {
+        "input": {
+          "revision": "e4c8ed14013310b3b194eebc711f1b6bc7f03eca5d7b01b1c387f3cf78914e6d",
+          "submitted": "e4c8ed14013310b3b194eebc711f1b6bc7f03eca5d7b01b1c387f3cf78914e6d",
+          "checks": {
+            "solution": 2,
+            "alternative": 2,
+            "partial": 1,
+            "wrong": 0,
+            "blank": null
+          }
+        },
+        "expected": "manual",
+        "observed": "{\"value\":\"block\"}"
+      }
+    ],
+    "salt": 718472077
+  },
+  "contract": "Prüfe die Ergebnisse eines Bewertungsadapters. Input {revision,submitted,checks:{solution,alternative,partial,wrong,blank}}. Nur identische nichtleere String-Revisionen. Erwartung 2,2,1,0,0 als exakte Zahlen. Einzelnes oder mehrfaches null ist manuell zu prüfen. Fehlender Wert, falsche Zahl, Typfehler, leere Revision oder Abweichung hat immer Vorrang. Gib genau einen String zurück: block, manual oder pass.",
+  "approved": false
+}
