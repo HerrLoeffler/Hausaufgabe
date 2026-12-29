@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Widerspruch im eigenen Nachweis: Für seed 759226 liefert op='cases' alternative [1,0] als 2-Punkte-Weg. Derselbe Weg ergibt in op='play' nach Grünfilter den Text „überlagernde Schicht“ und am Ende score 0. Damit ist die behauptete zweite richtige Lösung nicht ausführbar.",
+  "gegenfall": "Kontrollweg bleibt: seed 759226, [0,0] endet mit „Mit Rotfilter ... störende Schicht fällt weg“ und score 2. Der Unterschied zeigt sich schon nach dem ersten Klick: [0] und [1] erzeugen verschiedenes Material, aber nur einer davon trägt die volle Wertung.",
+  "eingriff": "Kürzester Widerlegungsfall: seed 759226 zuerst op='cases' lesen: alternative=[1,0]. Danach op='play' mit actions [1,0] ausführen. Beobachtung: Abschluss score 0 statt 2. Reparaturbedarf: alternative aus derselben score-Regel ableiten wie solution, nicht hart gegensinnig eintragen.",
+  "kontrolle": "Vorliegender Einwand ist nicht gelöst, sondern im Feld „technik“ schon erneut belegt: seed 759226, actions [1,0], expected 2, observed 0. Zusätzlich ist Raten zu stark: 136/528 Volltreffer, also nicht selten. Ein festes Muster je nach Seed-Parität reicht oft.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
