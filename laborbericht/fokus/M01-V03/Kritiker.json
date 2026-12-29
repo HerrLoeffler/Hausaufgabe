@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Vollpunkte bleiben per Lesetrick erreichbar: Bei seed 395450 liefert [2,0,1] 2 Punkte. Schritt 2 ist nur Abschreiben des schon im material stehenden Lampenbilds; Schritt 3 folgt direkt aus der Schnittstellen-Beschriftung „im Weg bei gelb trennen“, nicht aus einem eigenständigen Nachweis.",
+  "gegenfall": "Kontrollweg bleibt fachlich richtig: Seed 395450, [2,0,1] beschreibt einen Einzelzweig, Beobachtung „Nur gelb ist aus …“, Deutung „eigener Weg“; das ist sachlich korrekt. Der Einwand ist nicht Fachfehler, sondern dass dieselbe Vollwertung ohne echte Trennleistung/Nachweis zustande kommt.",
+  "eingriff": "Kürzester Widerlegungsfall: seed 395450, Aktionen [2,0,1]. Wenn dieser Weg 2 Punkte gibt, obwohl Beobachtung 2 nur aus dem eingeblendeten Satz kopiert wird, ist der Leistungsnachweis nicht erbracht. Die vorgelegte Änderung löst nur den Altweg [3,0,1]→0, nicht den Lesetrick für branch cuts allgemein.",
+  "kontrolle": "Prüfe je Seed: irgendeinen „im Weg bei …“-Schnitt wählen, dann das wortgleiche Beobachtungsbild aus material anklicken, dann stets „eigener Weg“. Gibt das weiter 2, ist der Bluff offen. Gegenprobe: Entfernt man Auswahlstufe 2 gedanklich, bleibt derselbe volle Weg fast unverändert möglich.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
