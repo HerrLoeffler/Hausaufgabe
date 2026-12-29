@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Der neue Nachweis wird nicht erbracht. Volle 2 Punkte sind schon nach einer einzigen Trennung plus passender Deutung erreichbar; dieselbe Folgehandlung wird nicht für zwei erste Eingriffe gegeneinander geprüft. Damit bleibt der behauptete Unterschied zum Standard „Schaltbild lesen/MC“ unbelegt.",
+  "gegenfall": "Kleinstfall seed 395450: [2,1,1] gibt 2 Punkte. Getrennt wird nur der gelb-Zweig; beobachtet „nur gelb aus“; danach „nur eigener Weg abgetrennt“. Das zeigt richtige Einordnung, aber keinen Vergleich gleicher Folgehandlung nach zwei verschiedenen Ersttrennungen.",
+  "eingriff": "Für 2 Punkte muss nach der ersten Trennung eine zweite, feste Prüfhandlung folgen, die bei zwei verschiedenen Ersttrennungen unterschiedlich ausfällt und gleich weiter beantwortet wird. Sonst nur 1 Punkt. Zusätzlich Rücknahme/Wiederöffnung/Tastatur eigens nachweisen; im Code fehlt das.",
+  "kontrolle": "Andere Zahlen, leichtere Sprache, Bild weg oder andere Klasse ändern die Methode nicht: Es bleibt Auswahl→Beobachtung→Deutung. Fachlich abhängige Daten wirken intern konsistent permutiert; ich sehe keinen Belegfehler bei Obs/Deutung. Aber die behauptete neue Kompetenz bleibt auch nach Textänderung dieselbe Behauptung.",
+  "ursache": "bewertung",
+  "urteil": "widerspruch"
+}
