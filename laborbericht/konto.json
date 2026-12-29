@@ -5,14 +5,7 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": {
-    "key": "M06-V01/Lehrkraft.json",
-    "request": "43f3f7b14774289ab4891d48d97255b66c3b3cb4fde88f383c719bf03096cb11",
-    "model": "gpt-5.4-2026-03-05",
-    "hold": 148480,
-    "inputCap": 36192,
-    "outputCap": 3200
-  },
+  "pending": null,
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -4296,6 +4289,19 @@
       "usd": 28770,
       "status": "completed",
       "responseHash": "303897440bd634e66c1c92c8ea038c24da86c221d4dbbc9c27daa042b0f86784"
+    },
+    {
+      "key": "M06-V01/Lehrkraft.json",
+      "request": "43f3f7b14774289ab4891d48d97255b66c3b3cb4fde88f383c719bf03096cb11",
+      "model": "gpt-5.4-2026-03-05",
+      "hold": 148480,
+      "inputCap": 36192,
+      "outputCap": 3200,
+      "input": 7580,
+      "output": 851,
+      "usd": 31715,
+      "status": "completed",
+      "responseHash": "13dc9e4dfc003675e834a3acd7a296b5f4aedaa6debffcbbcd23e3c50a67957e"
     }
   ],
   "rounds": [
@@ -4338,7 +4344,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M06-V01/Lehrkraft.json reserviert",
+  "phase": "M06-V01/Lehrkraft.json abgerechnet",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {

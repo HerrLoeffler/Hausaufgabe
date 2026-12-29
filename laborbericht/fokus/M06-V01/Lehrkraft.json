@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Der neue Nachweis ist nur teilweise belegt. Sichtbar neu ist: erster Filter erzeugt anderes Material. Nicht belegt ist der behauptete zweite volle Weg. Laut Technikfall liefert Seed 759226 für „alternative“ [1,0] erwartet 2, beobachtet 0. Damit bleibt die Kompetenz teils nur behauptet.",
+  "gegenfall": "Kleinstfall: Seed 759226. Weg A [0,0] gibt 2. Weg B [1,0] soll laut cases ein fachlich begründeter zweiter Volltreffer sein, gibt aber 0. Unterrichtlich: Wer erst Grün zum Ausschluss nutzt und dann korrekt „Rot trägt“ folgert, scheitert trotz passender Deutung.",
+  "eingriff": "Vorläufer prüfen: Das beste Standardformat „Welche Markierung trägt?“ kann dieselbe Endwahl schon erheben. Neu wäre nur, wenn auch ein Ausschlussweg voll zählt. Dafür muss die Bewertung aus beiden Filterbeobachtungen ableitbar sein: direkter Nachweis und Widerlegung der Konkurrenz als getrennt gültige Begründungen.",
+  "kontrolle": "Änderungen gedanklich: leichterer Text oder Bild weg ändern hier nichts Grundsätzliches, da nur Textzustände vorliegen. Fachlich neu berechnet wird im Kern nur carrier aus seed%2; Form, Ort, Eindruck sind Dekor. Prüfen: zwei Seeds mit gleichem Material dürfen nicht verschiedene richtige Wege nahelegen; Startbild darf nie schon entscheiden.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
