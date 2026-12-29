@@ -1,0 +1,6 @@
+{
+  "vorlaeufer": "Stärkster Vorläufer bleibt die Zahlentabelle/Funktionsmaschine mit vorgegebenem Kontrollwert. Dort ist die fachliche Entscheidung nur: Welche Regel passt zum beobachteten Paar? Hier fehlt noch der belegte Zusatz: Welche Testzahl ist unter demselben sinnvollen Schalter überhaupt trennend und welche nicht.",
+  "luecke": "Gegenüber M03-V01 fehlt die fachliche Auswahlentscheidung für Handlung 2. Belegt ist nur: Der Schalter ist sichtbar. Unbelegt bleibt, dass zwei Testzahlen bei gleichem guten Schalter und gleicher Endauswahl verschieden zu bewerten sind. Ohne diesen 2-vs-0/1-Fall ist die Zahlwahl weiter entfernbar.",
+  "widerlegung": "Widerlegungsversuch gegen die Neuheit: Wenn nach gutem Schalter jede angebotene Zahl trennt oder schon der Schalter allein die Regelpaare unterscheidet, ist das nur Vorläufer+Dekor. Dann reicht auch eine gewöhnliche Tabelle mit einem festen Kontrollwert; die behauptete neue Denkhandlung „gezielt Zahl wählen“ wird nicht geprüft.",
+  "messung": "Konkrete Änderung ggü. Vorgänger ist noch nicht belegt, nur gefordert: Seed 144193 [0,0,0] muss auf 0/1 fallen; gleicher Schalter + gleiche Endauswahl + andere Testzahl muss 2 bleiben. Zusätzlich prüfen: kein Volltreffer ohne Zahlwahl, kein Volltreffer mit bequemem 0/1-Wert, falls dieser nicht trennt."
+}
