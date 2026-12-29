@@ -5,11 +5,7 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": {
-    "key": "01-schueler/Fachdidaktiker",
-    "request": "4de42b383f20326d583c46ba7d12378245e2b19ace01db5a451f0148f4830be7",
-    "hold": 55000
-  },
+  "pending": null,
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -76,11 +72,22 @@
       "usd": 4815,
       "responseHash": "9882519c7bcd94874c56971a7c2fb40ff8ffc61e0352008c8a42790ec174d954",
       "status": "completed"
+    },
+    {
+      "key": "01-schueler/Fachdidaktiker",
+      "request": "4de42b383f20326d583c46ba7d12378245e2b19ace01db5a451f0148f4830be7",
+      "hold": 55000,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "input": 2741,
+      "output": 484,
+      "usd": 4234,
+      "responseHash": "4895947f3e788eacd2dff29d846e8f6058e42f989d54c21c167a44dc2e75d3ae",
+      "status": "completed"
     }
   ],
   "rounds": [],
   "lessons": [],
-  "phase": "01-schueler/Fachdidaktiker reserviert",
+  "phase": "01-schueler/Fachdidaktiker abgerechnet",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }

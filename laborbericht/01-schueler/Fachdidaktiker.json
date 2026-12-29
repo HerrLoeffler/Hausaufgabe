@@ -1,0 +1,5 @@
+{
+  "befund": "Kein konkreter Vertragsverstoß: Die Funktion prüft Pflichtfelder und Typen, lehnt null/Array/falsche Eingaben ab und gibt nur {id,seed,revision,prompt,data} zurück. Verbotene Schlüssel werden rekursiv auch in Arrays entfernt, Groß-/Kleinschreibung wird durch toLowerCase abgedeckt.",
+  "naechsterTest": "Grenzfall testen: data mit verschachtelten Arrays und gemischter Schreibweise, z.B. {id:'A',seed:0,revision:'r1',prompt:'p',data:{x:[{Answer:1,keep:2}],y:{constructor:3}}}. Erwartung: nur die verbotenen Schlüssel verschwinden; alle anderen Werte bleiben unverändert.",
+  "urteil": "ok"
+}
