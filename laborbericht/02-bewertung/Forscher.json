@@ -1,0 +1,5 @@
+{
+  "befund": "Der vorhandene Bewertungsweg prüft einen ganz anderen Vertrag: op/id/seed/answer statt revision/submitted/checks. Dadurch könnte ein falscher Adapter als gültig durchlaufen und sogar Punkte statt eines String-Status liefern. Gegenfall: eine Abgabe mit leerer Revision und checks.solution=3 würde nicht sicher auf block/manual fallen.",
+  "naechsterTest": "Mit exakt {revision,submitted,checks:{solution,alternative,partial,wrong,blank}} testen: identische nichtleere Revision, Zahlen 2,2,1,0,0. Dann Varianten mit leerer Revision, falscher Zahl, Typfehler und null in checks einzeln prüfen. Erwartung: sofort block oder manual, niemals pass bei Abweichung.",
+  "urteil": "reparieren"
+}
