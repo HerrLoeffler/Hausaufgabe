@@ -1,0 +1,5 @@
+{
+  "befund": "Der Prüfer blockt den Vertrags-Grenzfall zu hart: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} muss manual kommen, nicht block. So wird die geforderte menschliche Prüfung im Null-Fall abgeschnitten.",
+  "naechsterTest": "Nur den kleinsten Gegenfall ausführen: revision=submitted als gleicher nichtleerer String, checks exakt 2,2,1,0 und genau ein null. Erwartet manual. Danach einen Fall mit fehlendem Feld und einen mit falscher Zahl testen; die müssen weiter blocken.",
+  "urteil": "reparieren"
+}
