@@ -5,14 +5,7 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": {
-    "key": "M01-V03/Testschüler-erstkontakt-0.json",
-    "request": "9c344dd4dfad06ee2ae623bd170b36ddf5f0ddf31aea33380bfd2b7bcb013379",
-    "model": "gpt-5.4-mini-2026-03-17",
-    "hold": 18730,
-    "inputCap": 4439,
-    "outputCap": 1200
-  },
+  "pending": null,
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -851,6 +844,19 @@
       "usd": 77993,
       "status": "completed",
       "responseHash": "35096934f99db4e0e54a289e66e95d34ca2ff6c881566006be167edca838215f"
+    },
+    {
+      "key": "M01-V03/Testschüler-erstkontakt-0.json",
+      "request": "9c344dd4dfad06ee2ae623bd170b36ddf5f0ddf31aea33380bfd2b7bcb013379",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "hold": 18730,
+      "inputCap": 4439,
+      "outputCap": 1200,
+      "input": 273,
+      "output": 86,
+      "usd": 592,
+      "status": "completed",
+      "responseHash": "2a543e8a2ab57c7bf522495c7051a7917dd21ae99dde382b89887dece323632d"
     }
   ],
   "rounds": [
@@ -893,7 +899,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M01-V03/Testschüler-erstkontakt-0.json reserviert",
+  "phase": "M01-V03/Testschüler-erstkontakt-0.json abgerechnet",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
