@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Mein Fachurteil zum gezeigten Weg [1,2,0] stimmt mit der Bewertung 2 überein: Trennung im gemeinsamen Weg, danach alle drei aus, Deutung fachlich passend. Fachlogik des Stromkreises ist hier konsistent. Der Beleg reicht aber nur für diesen Einzelfall.",
+  "gegenfall": "Didaktischer Widerspruch: Schritt 2 prüft keine eigene Beobachtung, weil das Material die Lösung schon nennt („Nach dem Trennen siehst du …“). Damit ist die Interaktion teilweise entfernbar. Zudem sind „vor der Gabelung“ und „nach dem Zusammenführen“ fachlich derselbe Fall, kein echter Randfall.",
+  "eingriff": "Beobachtung nicht vorsagen, sondern aus zwei sichtbar verschiedenen Trennungen ein echtes Vergleichspaar machen. Volle Punkte nur, wenn dieselbe Deutung bei anderem Ersteingriff anders ausfällt und die Beobachtung aus dem erzeugten Zustand stammt, nicht aus einem eingeblendeten Satz.",
+  "kontrolle": "Pflichtprobe: gleicher Seed, zwei verschiedene erste Trennungen, gleiche Schlussdeutung; einmal 2, einmal 0/1. Zusatz: Entfernt man die Auswahl des Lampenbilds, darf kein gleicher Leistungsnachweis möglich bleiben. Prüfen, dass der bisher korrekte Parallel-Fall weiter 2 Punkte erhält.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
