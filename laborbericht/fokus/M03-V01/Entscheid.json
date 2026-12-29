@@ -1,0 +1,8 @@
+{
+  "befund": "Größte belegte Hürde: Die Testzahl ist fachlich entfernbar. Unter demselben sinnvollen Schalter trennen alle angebotenen Zahlen; volle 2 Punkte hängen damit fast nur an Schalter+Endwahl. Das verfehlt das Lernziel „gezielten Trennversuch wählen“ und lässt Zufallstreffer von ca. 25% zu.",
+  "auftrag": "Baue Regelpaare und Zahlenangebot so um, dass nach demselben guten Schalter mindestens eine Zahl trennt und mindestens eine nicht. 2 Punkte nur, wenn Schalter UND Testzahl trennen; gleiche Endauswahl mit unergiebiger Zahl nur 0/1. Die Trennlogik muss rein aus der Fachregel berechnet werden.",
+  "gegenprobe": "Pflichtfall mit gleichem Seed: gleicher guter Schalter, gleiche Endauswahl, aber zwei verschiedene Testzahlen -> einmal 2, einmal 0/1. Zusatz: ohne Testzahlwahl oder mit bloß bequemem 0/1-Wert darf kein voller Nachweis möglich sein. Alter Gegenfall seed 144193 [0,0,0] muss auf 0/1 fallen.",
+  "ruecknahme": "Zurücknehmen, wenn nach dem Umbau unter einem guten Schalter weiterhin jede angebotene Zahl voll trennend ist, wenn 2 Punkte weiter ohne echte Zahlwahl erreichbar bleiben oder wenn die Schalterwahl allein schon die Regeln eindeutig trennt.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
