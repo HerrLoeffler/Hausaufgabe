@@ -1,0 +1,685 @@
+{
+  "ok": false,
+  "passed": 8,
+  "total": 22,
+  "defects": [
+    {
+      "seed": 7118545,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "also": 5149665
+    },
+    {
+      "seed": 759226,
+      "actions": [
+        0,
+        0
+      ],
+      "reason": "Immer erste oder letzte Wahl erzielt zu oft volle Punkte"
+    }
+  ],
+  "public": [
+    {
+      "seed": 759226,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein langer Fleck mittig wirkt graugrün; eine Nebenfärbung stört den Blick.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 1408779,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein ovaler Fleck nahe der Mitte wirkt orange; eine Mischfärbung überlagert die Stelle.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 2639811,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein langer Fleck unten rechts wirkt gelblich; die Umgebung ist mitgefärbt.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 3684317,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein kleiner Fleck nahe der Mitte wirkt graugrün; um den Fleck liegt ein Farbsaum.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 4430344,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein ovaler Fleck mittig wirkt oliv; eine Nebenfärbung stört den Blick.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 5149665,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein runder Fleck mittig wirkt oliv; eine Nebenfärbung stört den Blick.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 6571558,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein sternförmiger Fleck nahe der Mitte wirkt orange; um den Fleck liegt ein Farbsaum.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 7118545,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein runder Fleck mittig wirkt oliv; eine Nebenfärbung stört den Blick.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 8215109,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein ovaler Fleck unten rechts wirkt orange; eine Nebenfärbung stört den Blick.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 9121238,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein sternförmiger Fleck nahe der Mitte wirkt orange; um den Fleck liegt ein Farbsaum.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 10379832,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein kleiner Fleck am Rand wirkt bräunlich; um den Fleck liegt ein Farbsaum.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 11669116,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein langer Fleck nahe der Mitte wirkt graugrün; um den Fleck liegt ein Farbsaum.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 12814238,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein sternförmiger Fleck nahe der Mitte wirkt orange; um den Fleck liegt ein Farbsaum.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 13499403,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein sternförmiger Fleck oben links wirkt bräunlich; ein zweiter Farbschleier liegt darüber.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 14866108,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein sternförmiger Fleck unten rechts wirkt orange; eine Nebenfärbung stört den Blick.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 15896085,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein runder Fleck mittig wirkt oliv; ein zweiter Farbschleier liegt darüber.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 16265424,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein ovaler Fleck mittig wirkt oliv; eine Nebenfärbung stört den Blick.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 17043112,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein kleiner Fleck am Rand wirkt bräunlich; um den Fleck liegt ein Farbsaum.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 18441869,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein ovaler Fleck unten rechts wirkt orange; eine Nebenfärbung stört den Blick.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 19491788,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein sternförmiger Fleck unten rechts wirkt orange; eine Nebenfärbung stört den Blick.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 30879586,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein langer Fleck mittig wirkt graugrün; eine Nebenfärbung stört den Blick.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    },
+    {
+      "seed": 52451861,
+      "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+      "material": "Mischbild: Ein langer Fleck oben links wirkt gelblich; eine Mischfärbung überlagert die Stelle.",
+      "choices": [
+        "Rotfilter auflegen",
+        "Grünfilter auflegen",
+        "Blaufilter auflegen"
+      ]
+    }
+  ],
+  "private": [
+    {
+      "seed": 759226,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        3
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 1408779,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        1,
+        3
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 2639811,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        1,
+        3
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 3684317,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        1,
+        3
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 4430344,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        3
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 5149665,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        1,
+        3
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 6571558,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        3
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 7118545,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        1,
+        3
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 8215109,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        1,
+        3
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 9121238,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        3
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 10379832,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        3
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 11669116,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        3
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 12814238,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        3
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 13499403,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        1,
+        3
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 14866108,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        3
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 15896085,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        1,
+        3
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 16265424,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        3
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 17043112,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        3
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 18441869,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        1,
+        3
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 19491788,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        3
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 30879586,
+      "solution": [
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        3
+      ],
+      "partial": [
+        1,
+        2
+      ],
+      "wrong": [
+        1,
+        0
+      ]
+    },
+    {
+      "seed": 52451861,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        1,
+        3
+      ],
+      "partial": [
+        0,
+        2
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    }
+  ],
+  "guess": {
+    "attempts": 528,
+    "full": 98,
+    "firstFull": 12,
+    "lastFull": 0
+  },
+  "failedSeeds": [
+    759226,
+    4430344,
+    6571558,
+    7118545,
+    9121238,
+    10379832,
+    11669116,
+    12814238,
+    14866108,
+    16265424,
+    17043112,
+    18441869,
+    19491788,
+    30879586
+  ]
+}
