@@ -1,0 +1,6 @@
+{
+  "erwartung": "1",
+  "begruendung": "Die Wahl, Glas B zu verdünnen, ist fachlich richtig und verdient einen Punkt: Nur wenn das kleinere Glas B verdünnt wird, lassen sich die beiden Deutungen unterscheiden. \n\nErwartete Fachlogik:\n- Deutung I (anfangs gleiche Konzentration): Nach Zugabe von 25 ml Wasser zu B muss B weniger salzig als A sein.\n- Deutung II (anfangs gleich viel Salz): Dann enthält B dieselbe Salzmenge wie A, aber nach Verdünnung auf 105 ml wäre B immer noch konzentrierter als A mit 110 ml; B dürfte also nicht weniger salzig als A werden.\n\nDie beobachtete Gegenprobe „B ist nun weniger salzig als A“ spricht daher für gleiche Anfangskonzentration und gegen gleich viel Salz. \n\nDie zweite gewählte Folgerung („Diese Probe taugt nicht, um die beiden Deutungen zu trennen“) ist deshalb sachlich falsch. Insgesamt ist damit genau eine wesentliche Teilhandlung richtig sichtbar.",
+  "fehlannahme": "Die Abgabe zeigt die Fehlannahme, dass die Verdünnung von Glas B keine unterscheidende Aussage liefere. Tatsächlich ist gerade diese Wahl trennscharf: Das Ergebnis „B danach weniger salzig“ kann nur zur Deutung gleicher Anfangskonzentration passen und widerspricht der Annahme gleicher Salzmenge.",
+  "punkte": "1"
+}
