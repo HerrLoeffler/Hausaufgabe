@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Widerlegt: Volle Punkte sind nicht selten. Bei seed 144193 gibt es 12 vollständige Wege; 4 davon geben 2 Punkte: [0,1,0], [0,2,0], [1,1,0], [1,2,0]. Das sind 33%. Kürzester Nachweis: seed 144193, [0,1,0] -> 2.",
+  "gegenfall": "Der alte Einwand ist nur teilweise gelöst: seed 144193, [0,0,0] gibt jetzt 1 statt vorher voller Wertung. Aber der Grundfehler bleibt, weil schon beliebiges Umschalten plus eine von mehreren Testzahlen oft trotzdem sicher trennt und 2 Punkte bringt.",
+  "eingriff": "Nicht nur einen schlechten Blindweg sperren. Für volle 2 Punkte muss die Testzahl aus einer kleineren, gezielt kritischen Menge kommen oder beide Schalter sollen mögliche Testzahlen enthalten, von denen nur wenige wirklich trennen. Danach denselben seed erneut auf Klickanteile prüfen.",
+  "kontrolle": "Pflichttest: Für seed 144193 alle 12 Endwege auszählen. Bestehen erst, wenn volle Punkte klar unter 25% liegen und [0,0,0] höchstens 1 bleibt. Zusatz: gleicher seed, gleiche Endwahl, aber [1,0,0] -> 1 und [1,1,0] -> 2 muss erhalten bleiben.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
