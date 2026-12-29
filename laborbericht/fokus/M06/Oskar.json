@@ -1,0 +1,9 @@
+{
+  "titel": "Mikroskopbild durch Filtertest prüfen",
+  "ziel": "SuS sollen einen Bildhinweis durch eigenen Filtertest absichern: erst genau einen Farbfilter auf ein Mischbild legen, dann dieselbe Struktur erneut prüfen und folgern, welche Markierung den Fleck wirklich trägt. Beobachtbarer Erfolg: einen Störeinfluss gezielt ausblenden und die Deutung mit der veränderten Sicht begründen.",
+  "fach": "Biologie/Naturwissenschaft 5–9: Beobachten, Modellieren, Störfaktoren trennen. Ungewöhnliche Handlung: nicht bloß benennen, sondern einen selbst erzeugten Sichtzustand herstellen, der die nächste fachliche Entscheidung verändert.",
+  "fehlstrategie": "Falsche Strategie: den auffälligsten Fleck direkt der hellsten Farbe zuschreiben oder alle Filter als bloße Ansichten behandeln. So kann die Endwahl geraten richtig sein, ohne gezeigt zu haben, dass eine überlagerte Zweitfärbung als Störung ausgeschlossen wurde.",
+  "vergleich": "Nächster guter Standard: Bild mit Auswahl oder Zuordnung „Welcher Farbstoff markiert?“. Neu hinzu kommt ein prüfbarer Nachweisweg: dieselbe Schlusswahl wird nach verschiedenem erstem Filter unterschiedlich bewertet, weil nur ein Filter die konkurrierenden Deutungen trennt. Ohne Filtertest wäre dieselbe Lösung voll möglich; dann ist das Modell gescheitert.",
+  "erfolg": "Vorab soll besser sein: Zwei erste Filter erzeugen sichtbar verschiedene Materialien; bei gleicher Folgeeingabe fällt die Bewertung verschieden aus. 2 Punkte nur bei trennendem Filter plus passender Folgerung, 1 bei sinnvoller Teildeutung oder „nicht entscheidbar“, 0 bei bloßem Raten. Kontrollfall: ein bereits guter trennender Weg bleibt voll gültig.",
+  "versagen": "Gescheitert ist die Fassung, wenn die richtige Markierung schon im Startbild eindeutig ist, wenn jeder Filter zur selben Deutung führt, wenn Vollpunkte über ein festes Klickmuster erreichbar sind oder wenn eine Reparatur einen bisher trennenden Kontrollfall entwertet."
+}
