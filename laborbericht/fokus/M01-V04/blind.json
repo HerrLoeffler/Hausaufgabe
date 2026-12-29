@@ -1,0 +1,206 @@
+[
+  {
+    "ok": true,
+    "score": 1,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Trenne zuerst genau eine markierte Stelle.",
+        "material": "Alle drei Lampen leuchten. rot liegt auf dem gemeinsamen Weg; danach teilt sich der Strom zu gelb und blau. Wähle eine Stelle und beobachte danach den Zustand.",
+        "choices": [
+          "Stelle oben",
+          "Stelle unten",
+          "Stelle links"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Welche Lampe prüfst du jetzt als Beleg?",
+        "material": "Aktueller Zustand: rot an, gelb aus, blau an.",
+        "choices": [
+          "gelb",
+          "blau",
+          "rot"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Welche Deutung passt zu deinem Nachweis?",
+        "material": "Aktueller Zustand: rot an, gelb aus, blau an. Geprüft wurde blau: an.",
+        "choices": [
+          "Ein gemeinsames Stück wurde unterbrochen.",
+          "Nur ein eigener Weg wurde abgetrennt.",
+          "Das reicht noch nicht als Nachweis."
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Aktueller Zustand: rot an, gelb aus, blau an. Geprüft wurde blau: an.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      1,
+      1
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Alle drei Lampen leuchten. Ich soll zuerst genau eine markierte Stelle trennen, aber aus dem Text ist nicht klar, welche Stelle zu welchem Weg gehört.",
+        "huerde": "Die genaue Zuordnung der markierten Stellen ist unklar; ich kann nur eine plausible Stelle wählen.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Ich prüfe die blaue Lampe als Beleg. Aktueller Zustand: rot an, gelb aus, blau an.",
+        "huerde": "Die Frage verlangt eine einzelne Lampe; der vorherige Schritt zeigt nur den Zustand nach der Trennung, daher muss ich die passende Lampe aus den sichtbaren Optionen wählen.",
+        "aktion": 1,
+        "geraten": false
+      },
+      {
+        "beobachtung": "Blau ist trotz der Trennung an, gelb aus und rot an. Das spricht dafür, dass nur ein eigener Weg abgetrennt wurde.",
+        "huerde": "Es ist nur ein geprüfter Zweig sichtbar; ganz sicher ist die Deutung noch nicht.",
+        "aktion": 1,
+        "geraten": true
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 1,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Trenne zuerst genau eine markierte Stelle.",
+        "material": "Alle drei Lampen leuchten. rot liegt auf dem gemeinsamen Weg; danach teilt sich der Strom zu gelb und blau. Wähle eine Stelle und beobachte danach den Zustand.",
+        "choices": [
+          "Stelle oben",
+          "Stelle unten",
+          "Stelle links"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Welche Lampe prüfst du jetzt als Beleg?",
+        "material": "Aktueller Zustand: rot an, gelb aus, blau an.",
+        "choices": [
+          "gelb",
+          "blau",
+          "rot"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Welche Deutung passt zu deinem Nachweis?",
+        "material": "Aktueller Zustand: rot an, gelb aus, blau an. Geprüft wurde blau: an.",
+        "choices": [
+          "Ein gemeinsames Stück wurde unterbrochen.",
+          "Nur ein eigener Weg wurde abgetrennt.",
+          "Das reicht noch nicht als Nachweis."
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Aktueller Zustand: rot an, gelb aus, blau an. Geprüft wurde blau: an.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      1,
+      1
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es gibt drei mögliche Stellen: oben, unten oder links. Ich nehme die naheliegende Deutung und trenne die Stelle oben.",
+        "huerde": "Schwer verständlich war, welche der drei Stellen genau markiert ist, weil keine Markierung sichtbar beschrieben wurde.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Ich prüfe jetzt blau. Schwer verständlich war, welche Lampe als Beleg gemeint ist.",
+        "huerde": "Die Formulierung „als Beleg“ war für mich nicht ganz klar.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Der Nachweis zeigt: rot an, gelb aus, blau an; geprüft wurde blau: an. Das wirkt wie nur ein eigener Weg ist betroffen, aber ich bin beim Lesen unsicher, weil die Formulierung mit dem Nachweis schwer verständlich ist.",
+        "huerde": "Die Frage meint offenbar, welche Deutung zum geprüften Zustand passt, aber der Zusammenhang von 'Nachweis' und 'Deutung' ist nicht ganz klar.",
+        "aktion": 1,
+        "geraten": true
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Trenne zuerst genau eine markierte Stelle.",
+        "material": "Alle drei Lampen leuchten. Vor der Teilung liegt 1; in den zwei Seitenwegen liegen 2 und 3. Wähle eine Stelle und beobachte danach den Zustand.",
+        "choices": [
+          "Stelle oben",
+          "Stelle links",
+          "Stelle unten"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Welche Lampe prüfst du jetzt als Beleg?",
+        "material": "Aktueller Zustand: 1 an, 2 aus, 3 an.",
+        "choices": [
+          "2",
+          "1",
+          "3"
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Welche Deutung passt zu deinem Nachweis?",
+        "material": "Aktueller Zustand: 1 an, 2 aus, 3 an. Geprüft wurde 3: an.",
+        "choices": [
+          "Das reicht noch nicht als Nachweis.",
+          "Nur ein eigener Weg wurde abgetrennt.",
+          "Ein gemeinsames Stück wurde unterbrochen."
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Aktueller Zustand: 1 an, 2 aus, 3 an. Geprüft wurde 3: an.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      2,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es leuchten drei Lampen; vor der Teilung liegt 1, in den Seitenwegen 2 und 3.",
+        "huerde": "Ich muss zuerst genau eine markierte Stelle trennen, aber die Aufgabe nennt nicht klar, welche Stelle fachlich nötig ist.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Aktuell leuchten 1 und 3, 2 ist aus.",
+        "huerde": "Es ist nicht eindeutig, welche Lampe als Beleg gemeint ist; die erste sichtbare Änderung betrifft aber die ausgehende Lampe 2.",
+        "aktion": 2,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Aktueller Zustand: 1 an, 2 aus, 3 an. Geprüft wurde 3: an.",
+        "huerde": "Es ist nur 3 geprüft; daraus folgt noch nicht sicher, welche Deutung passt. Erste Schwierigkeit: Es fehlt der Vergleich mit einem zweiten, getrennten Teil.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "transfer"
+  }
+]
