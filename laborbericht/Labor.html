@@ -6,4 +6,41 @@
   &quot;passed&quot;: 604,
   &quot;examples&quot;: [],
   &quot;salt&quot;: 333497483
+}</pre></details><details><summary>Bewertung · Nacharbeit · 944/1004</summary><p>Prüfe die Ergebnisse eines Bewertungsadapters. Input {revision,submitted,checks:{solution,alternative,partial,wrong,blank}}. Nur identische nichtleere String-Revisionen. Erwartung 2,2,1,0,0 als exakte Zahlen. Einzelnes oder mehrfaches null ist manuell zu prüfen. Fehlender Wert, falsche Zahl, Typfehler, leere Revision oder Abweichung hat immer Vorrang. Gib genau einen String zurück: block, manual oder pass.</p><h3>Oskar</h3><p>Falscher Eingang für den Bewertungsvertrag: Es fehlen revision, submitted und checks mit solution/alternative/partial/wrong/blank. Damit lässt sich keine exakte Prüfung der erwarteten Zahlen und der Revisionsgleichheit durchführen.</p><p>Erneut mit genau {revision,submitted,checks:{solution,alternative,partial,wrong,blank}} testen. Dann prüfen: identische nichtleere Revision, erwartete Zahlen 2,2,1,0,0. Bei null oder Typfehlern manuell, bei fehlender oder abweichender Vorgabe block.</p><h3>Forscher</h3><p>Der vorhandene Bewertungsweg prüft einen ganz anderen Vertrag: op/id/seed/answer statt revision/submitted/checks. Dadurch könnte ein falscher Adapter als gültig durchlaufen und sogar Punkte statt eines String-Status liefern. Gegenfall: eine Abgabe mit leerer Revision und checks.solution=3 würde nicht sicher auf block/manual fallen.</p><p>Mit exakt {revision,submitted,checks:{solution,alternative,partial,wrong,blank}} testen: identische nichtleere Revision, Zahlen 2,2,1,0,0. Dann Varianten mit leerer Revision, falscher Zahl, Typfehler und null in checks einzeln prüfen. Erwartung: sofort block oder manual, niemals pass bei Abweichung.</p><h3>Erfinder</h3><p>Der Testfall prüft nicht den bewertung-Vertrag: Es fehlen revision, submitted und checks mit solution, alternative, partial, wrong, blank. Stattdessen liegt ein anderer Aufgabenvertrag vor. Damit ist keine exakte Prüfung von Revisionsgleichheit und Zielzahlen möglich.</p><p>Mit exakt {revision,submitted,checks:{solution,alternative,partial,wrong,blank}} testen. Erwartung: nur identische nichtleere Revision und Zahlen 2,2,1,0,0 führen zu pass; fehlender Wert, Typfehler, leere Revision, null oder Abweichung sofort block oder manual.</p><h3>Entwickler</h3><p>Der Vertrag verlangt block/manual/pass nur aus revision, submitted und checks. Wichtigster neuer Gegenfall: revision und submitted sind identisch, aber checks.alternative ist null. Dann muss manual kommen; sonst würde ein Teil-null fälschlich als normaler Fehler blocken.</p><p>Mit {revision:&#x27;r1&#x27;,submitted:&#x27;r1&#x27;,checks:{solution:2,alternative:null,partial:1,wrong:0,blank:0}} muss manual kommen. Danach denselben Fall mit alternative:3 als block und den Volltreffer {2,2,1,0,0} als pass prüfen.</p><h3>Testschüler</h3><p>Erster Schritt: 7 − 13 = -6. Dann die zweite Änderung: -6 + 3 = -3. Mögliche Verwechslung: Die Reihenfolge kann auch andersherum gerechnet werden, das Endergebnis bleibt trotzdem -3.</p><p>Zuerst -13, dann +3; Zwischentemperatur -6, Endtemperatur -3.</p><h3>Kritiker</h3><p>Reproduzierbarer Fehler: Bei null in checks.* liefert der Adapter manual, die Tests erwarten hier block. Beispiel: revision=submitted identisch, checks.partial=true und checks.blank=null -&gt; beobachtet manual statt block.</p><p>Den Null-Fall gezielt prüfen: {revision:&#x27;r&#x27;,submitted:&#x27;r&#x27;,checks:{solution:2,alternative:2,partial:true,wrong:0,blank:null}}. Erwartung laut Test: block. Danach prüfen, ob null irgendwo in checks immer block statt manual auslöst.</p><h3>Fachdidaktiker</h3><p>Der Adapter hält den Vertrag im Kern ein: Er verlangt die Felder revision, submitted und checks, prüft identische nichtleere Revisionen und akzeptiert nur die exakten Zahlen 2,2,1,0,0. Nullwerte in checks oder bei revision/submitted werden manuell markiert, fehlende oder falsche Werte blockiert.</p><p>Gezielt den Grenzfall prüfen: {revision:&#x27;r1&#x27;,submitted:&#x27;r1&#x27;,checks:{solution:2,alternative:null,partial:1,wrong:0,blank:0}} muss manual ergeben. Danach ein vollständiger Treffer mit {2,2,1,0,0} und ein Typfehler, etwa partial:true, jeweils separat testen.</p><h3>Wissensmanager</h3><p>Der Adapter prüft die richtigen Pflichtfelder und die Zielwerte 2,2,1,0,0, aber er markiert null in checks.* als manual. Die vorliegenden Regressionen erwarten dafür block. Damit ist der konkrete Gegenfall identifiziert: identische Revision, korrektes Grundschema, aber partial=true und blank=null.</p><p>Den Null-Gegenfall separat gegen den Vertrag und die Regression prüfen: {revision:&#x27;r&#x27;,submitted:&#x27;r&#x27;,checks:{solution:2,alternative:2,partial:true,wrong:0,blank:null}}. Danach mit blank:0 und danach mit all 2,2,1,0,0 verifizieren, ob block/manual/pass trennscharf bleiben.</p><pre>{
+  &quot;ok&quot;: false,
+  &quot;total&quot;: 1004,
+  &quot;passed&quot;: 944,
+  &quot;examples&quot;: [
+    {
+      &quot;input&quot;: {
+        &quot;revision&quot;: &quot;e4c8ed14013310b3b194eebc711f1b6bc7f03eca5d7b01b1c387f3cf78914e6d&quot;,
+        &quot;submitted&quot;: &quot;e4c8ed14013310b3b194eebc711f1b6bc7f03eca5d7b01b1c387f3cf78914e6d&quot;,
+        &quot;checks&quot;: {
+          &quot;solution&quot;: 2,
+          &quot;alternative&quot;: 2,
+          &quot;partial&quot;: true,
+          &quot;wrong&quot;: 0,
+          &quot;blank&quot;: null
+        }
+      },
+      &quot;expected&quot;: &quot;block&quot;,
+      &quot;observed&quot;: &quot;{\&quot;value\&quot;:\&quot;manual\&quot;}&quot;
+    },
+    {
+      &quot;input&quot;: {
+        &quot;revision&quot;: &quot;3ea1c82f31acd905c8da50644a9c5647dfd3bc2edbe74b6a4c8e90d5b8754ced&quot;,
+        &quot;submitted&quot;: &quot;3ea1c82f31acd905c8da50644a9c5647dfd3bc2edbe74b6a4c8e90d5b8754ced&quot;,
+        &quot;checks&quot;: {
+          &quot;solution&quot;: 2,
+          &quot;alternative&quot;: 2,
+          &quot;partial&quot;: true,
+          &quot;wrong&quot;: 0,
+          &quot;blank&quot;: null
+        }
+      },
+      &quot;expected&quot;: &quot;block&quot;,
+      &quot;observed&quot;: &quot;{\&quot;value\&quot;:\&quot;manual\&quot;}&quot;
+    }
+  ],
+  &quot;salt&quot;: 193839354
 }</pre></details><h2>Vor der Freigabe</h2><p>Fachprüfung, Bedienung auf echten Geräten, Übernahme in Remy, Änderungen in Emmi, echte synthetische Abgabe, Wilma und menschliche Freigabe bleiben getrennte Schritte. Die Rollenurteile sind keine Schulfreigabe.</p></html>

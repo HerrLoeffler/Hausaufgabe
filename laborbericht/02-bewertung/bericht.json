@@ -1,0 +1,85 @@
+{
+  "roles": {
+    "Oskar": {
+      "befund": "Falscher Eingang für den Bewertungsvertrag: Es fehlen revision, submitted und checks mit solution/alternative/partial/wrong/blank. Damit lässt sich keine exakte Prüfung der erwarteten Zahlen und der Revisionsgleichheit durchführen.",
+      "naechsterTest": "Erneut mit genau {revision,submitted,checks:{solution,alternative,partial,wrong,blank}} testen. Dann prüfen: identische nichtleere Revision, erwartete Zahlen 2,2,1,0,0. Bei null oder Typfehlern manuell, bei fehlender oder abweichender Vorgabe block.",
+      "urteil": "offen"
+    },
+    "Forscher": {
+      "befund": "Der vorhandene Bewertungsweg prüft einen ganz anderen Vertrag: op/id/seed/answer statt revision/submitted/checks. Dadurch könnte ein falscher Adapter als gültig durchlaufen und sogar Punkte statt eines String-Status liefern. Gegenfall: eine Abgabe mit leerer Revision und checks.solution=3 würde nicht sicher auf block/manual fallen.",
+      "naechsterTest": "Mit exakt {revision,submitted,checks:{solution,alternative,partial,wrong,blank}} testen: identische nichtleere Revision, Zahlen 2,2,1,0,0. Dann Varianten mit leerer Revision, falscher Zahl, Typfehler und null in checks einzeln prüfen. Erwartung: sofort block oder manual, niemals pass bei Abweichung.",
+      "urteil": "reparieren"
+    },
+    "Erfinder": {
+      "befund": "Der Testfall prüft nicht den bewertung-Vertrag: Es fehlen revision, submitted und checks mit solution, alternative, partial, wrong, blank. Stattdessen liegt ein anderer Aufgabenvertrag vor. Damit ist keine exakte Prüfung von Revisionsgleichheit und Zielzahlen möglich.",
+      "naechsterTest": "Mit exakt {revision,submitted,checks:{solution,alternative,partial,wrong,blank}} testen. Erwartung: nur identische nichtleere Revision und Zahlen 2,2,1,0,0 führen zu pass; fehlender Wert, Typfehler, leere Revision, null oder Abweichung sofort block oder manual.",
+      "urteil": "reparieren"
+    },
+    "Entwickler": {
+      "befund": "Der Vertrag verlangt block/manual/pass nur aus revision, submitted und checks. Wichtigster neuer Gegenfall: revision und submitted sind identisch, aber checks.alternative ist null. Dann muss manual kommen; sonst würde ein Teil-null fälschlich als normaler Fehler blocken.",
+      "naechsterTest": "Mit {revision:'r1',submitted:'r1',checks:{solution:2,alternative:null,partial:1,wrong:0,blank:0}} muss manual kommen. Danach denselben Fall mit alternative:3 als block und den Volltreffer {2,2,1,0,0} als pass prüfen.",
+      "urteil": "ok",
+      "code": "export function run(x) {\n  if (x === null || typeof x !== 'object' || Array.isArray(x)) return 'block';\n  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);\n  if (!has(x, 'revision') || !has(x, 'submitted') || !has(x, 'checks')) return 'block';\n\n  const revision = x.revision;\n  const submitted = x.submitted;\n  const checks = x.checks;\n\n  if (revision === null || submitted === null || checks === null) return 'manual';\n  if (typeof revision !== 'string' || typeof submitted !== 'string') return 'block';\n  if (revision.trim().length === 0 || submitted.trim().length === 0) return 'block';\n  if (revision !== submitted) return 'block';\n  if (typeof checks !== 'object' || Array.isArray(checks)) return 'block';\n\n  const needed = ['solution', 'alternative', 'partial', 'wrong', 'blank'];\n  for (const key of needed) {\n    if (!has(checks, key)) return 'block';\n  }\n\n  const values = [checks.solution, checks.alternative, checks.partial, checks.wrong, checks.blank];\n  if (values.some(v => v === null)) return 'manual';\n  if (values.some(v => typeof v !== 'number' || !Number.isFinite(v))) return 'block';\n\n  const expected = [2, 2, 1, 0, 0];\n  for (let i = 0; i < expected.length; i++) {\n    if (values[i] !== expected[i]) return 'block';\n  }\n\n  return 'pass';\n}"
+    },
+    "Testschüler": {
+      "befund": "Erster Schritt: 7 − 13 = -6. Dann die zweite Änderung: -6 + 3 = -3. Mögliche Verwechslung: Die Reihenfolge kann auch andersherum gerechnet werden, das Endergebnis bleibt trotzdem -3.",
+      "naechsterTest": "Zuerst -13, dann +3; Zwischentemperatur -6, Endtemperatur -3.",
+      "urteil": "ok"
+    },
+    "Kritiker": {
+      "befund": "Reproduzierbarer Fehler: Bei null in checks.* liefert der Adapter manual, die Tests erwarten hier block. Beispiel: revision=submitted identisch, checks.partial=true und checks.blank=null -> beobachtet manual statt block.",
+      "naechsterTest": "Den Null-Fall gezielt prüfen: {revision:'r',submitted:'r',checks:{solution:2,alternative:2,partial:true,wrong:0,blank:null}}. Erwartung laut Test: block. Danach prüfen, ob null irgendwo in checks immer block statt manual auslöst.",
+      "urteil": "reparieren"
+    },
+    "Fachdidaktiker": {
+      "befund": "Der Adapter hält den Vertrag im Kern ein: Er verlangt die Felder revision, submitted und checks, prüft identische nichtleere Revisionen und akzeptiert nur die exakten Zahlen 2,2,1,0,0. Nullwerte in checks oder bei revision/submitted werden manuell markiert, fehlende oder falsche Werte blockiert.",
+      "naechsterTest": "Gezielt den Grenzfall prüfen: {revision:'r1',submitted:'r1',checks:{solution:2,alternative:null,partial:1,wrong:0,blank:0}} muss manual ergeben. Danach ein vollständiger Treffer mit {2,2,1,0,0} und ein Typfehler, etwa partial:true, jeweils separat testen.",
+      "urteil": "ok"
+    },
+    "Wissensmanager": {
+      "befund": "Der Adapter prüft die richtigen Pflichtfelder und die Zielwerte 2,2,1,0,0, aber er markiert null in checks.* als manual. Die vorliegenden Regressionen erwarten dafür block. Damit ist der konkrete Gegenfall identifiziert: identische Revision, korrektes Grundschema, aber partial=true und blank=null.",
+      "naechsterTest": "Den Null-Gegenfall separat gegen den Vertrag und die Regression prüfen: {revision:'r',submitted:'r',checks:{solution:2,alternative:2,partial:true,wrong:0,blank:null}}. Danach mit blank:0 und danach mit all 2,2,1,0,0 verifizieren, ob block/manual/pass trennscharf bleiben.",
+      "urteil": "reparieren"
+    }
+  },
+  "tests": {
+    "ok": false,
+    "total": 1004,
+    "passed": 944,
+    "examples": [
+      {
+        "input": {
+          "revision": "e4c8ed14013310b3b194eebc711f1b6bc7f03eca5d7b01b1c387f3cf78914e6d",
+          "submitted": "e4c8ed14013310b3b194eebc711f1b6bc7f03eca5d7b01b1c387f3cf78914e6d",
+          "checks": {
+            "solution": 2,
+            "alternative": 2,
+            "partial": true,
+            "wrong": 0,
+            "blank": null
+          }
+        },
+        "expected": "block",
+        "observed": "{\"value\":\"manual\"}"
+      },
+      {
+        "input": {
+          "revision": "3ea1c82f31acd905c8da50644a9c5647dfd3bc2edbe74b6a4c8e90d5b8754ced",
+          "submitted": "3ea1c82f31acd905c8da50644a9c5647dfd3bc2edbe74b6a4c8e90d5b8754ced",
+          "checks": {
+            "solution": 2,
+            "alternative": 2,
+            "partial": true,
+            "wrong": 0,
+            "blank": null
+          }
+        },
+        "expected": "block",
+        "observed": "{\"value\":\"manual\"}"
+      }
+    ],
+    "salt": 193839354
+  },
+  "contract": "Prüfe die Ergebnisse eines Bewertungsadapters. Input {revision,submitted,checks:{solution,alternative,partial,wrong,blank}}. Nur identische nichtleere String-Revisionen. Erwartung 2,2,1,0,0 als exakte Zahlen. Einzelnes oder mehrfaches null ist manuell zu prüfen. Fehlender Wert, falsche Zahl, Typfehler, leere Revision oder Abweichung hat immer Vorrang. Gib genau einen String zurück: block, manual oder pass.",
+  "approved": false
+}
