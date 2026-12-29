@@ -1,0 +1,158 @@
+[
+  {
+    "ok": true,
+    "score": 2,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen jetzt unabhängig belegt sind.",
+        "material": "Links: Ankündigung B zu „Halle bleibt zu“. Rechts: Ankündigung A zu „Markt fällt aus“. Kette: Büro → Zettel → beide Meldungen. Extra: Kiosk → links, Sporthalle → rechts.",
+        "choices": [
+          "Kiosk → Ankündigung B zu „Halle bleibt zu“",
+          "Sporthalle → Ankündigung A zu „Markt fällt aus“",
+          "Zettel → Ankündigung A zu „Markt fällt aus“",
+          "Büro → Zettel",
+          "Zettel → Ankündigung B zu „Halle bleibt zu“"
+        ],
+        "choice": 4
+      },
+      {
+        "prompt": "Folgere aus der veränderten Kette.",
+        "material": "Widerrufen: Zettel → Ankündigung B zu „Halle bleibt zu“. Übrig für links: B. Übrig für rechts: A/C.",
+        "choices": [
+          "Noch keine unabhängige Bestätigung",
+          "Jetzt unabhängig belegt"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Abgeschlossen.",
+        "material": "Links aus: B. Rechts aus: A/C.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      4,
+      1
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Links ist Ankündigung B an der Halle, rechts Ankündigung A am Markt. Die Kette geht vom Büro zum Zettel und von dort zu beiden Meldungen; zusätzlich führt Kiosk nur nach links und die Sporthalle nur nach rechts.",
+        "huerde": "Es soll genau ein Weitergabeschritt widerrufen werden. Am ehesten betrifft das den Schritt vom Zettel zu Ankündigung B, weil dadurch die linke Meldung nicht mehr über den Zettel abgesichert wäre.",
+        "aktion": 4,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Durch den Widerruf bleibt für links nur noch B übrig; rechts bleibt A/C übrig. Damit sind die beiden Meldungen nicht aus derselben Quelle und jetzt getrennt belegt.",
+        "huerde": "Die erste Schwierigkeit ist, dass nur die veränderte Kette sichtbar ist und ich daraus die Abhängigkeit der Meldungen ableiten muss.",
+        "aktion": 1,
+        "geraten": false
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen jetzt unabhängig belegt sind.",
+        "material": "Links: Ankündigung B zu „Halle bleibt zu“. Rechts: Ankündigung A zu „Markt fällt aus“. Kette: Büro → Zettel → beide Meldungen. Extra: Kiosk → links, Sporthalle → rechts.",
+        "choices": [
+          "Kiosk → Ankündigung B zu „Halle bleibt zu“",
+          "Sporthalle → Ankündigung A zu „Markt fällt aus“",
+          "Zettel → Ankündigung A zu „Markt fällt aus“",
+          "Büro → Zettel",
+          "Zettel → Ankündigung B zu „Halle bleibt zu“"
+        ],
+        "choice": 3
+      },
+      {
+        "prompt": "Folgere aus der veränderten Kette.",
+        "material": "Widerrufen: Büro → Zettel. Übrig für links: B. Übrig für rechts: C.",
+        "choices": [
+          "Noch keine unabhängige Bestätigung",
+          "Jetzt unabhängig belegt"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Abgeschlossen.",
+        "material": "Links aus: B. Rechts aus: C.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      3,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Links gehört zu Ankündigung B („Halle bleibt zu“), rechts zu Ankündigung A („Markt fällt aus“).",
+        "huerde": "Unklar war, welche Seite nach dem Widerruf noch unabhängig belegt ist.",
+        "aktion": 3,
+        "geraten": false
+      },
+      {
+        "beobachtung": "Es bleibt die Kette „Büro → Zettel“ mit „links: B“ und „rechts: C“. Das wirkt noch nicht wie zwei voneinander getrennte Belege, weil nur der Schritt zum Zettel genannt ist.",
+        "huerde": "Unklar war, ob aus der veränderten Kette schon echte Unabhängigkeit folgt. Ich nehme die naheliegende Deutung: noch nicht getrennt belegt.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen jetzt unabhängig belegt sind.",
+        "material": "Links: Ankündigung A zu „Bus kommt später“. Rechts: Ankündigung B zu „Probe startet heute“. Kette: Werkstatt → Chat → beide Meldungen. Extra: Verein → links, Café → rechts.",
+        "choices": [
+          "Werkstatt → Chat",
+          "Chat → Ankündigung B zu „Probe startet heute“",
+          "Chat → Ankündigung A zu „Bus kommt später“",
+          "Café → Ankündigung B zu „Probe startet heute“",
+          "Verein → Ankündigung A zu „Bus kommt später“"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Folgere aus der veränderten Kette.",
+        "material": "Widerrufen: Chat → Ankündigung B zu „Probe startet heute“. Übrig für links: A/B. Übrig für rechts: C.",
+        "choices": [
+          "Jetzt unabhängig belegt",
+          "Noch keine unabhängige Bestätigung"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Abgeschlossen.",
+        "material": "Links aus: A/B. Rechts aus: C.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      1,
+      1
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Links gehört zu A, rechts zu B; die Kette zeigt Werkstatt → Chat → beide Meldungen. Nach Widerruf von genau einem Schritt bleibt nur eine direkte Zuordnung übrig.",
+        "huerde": "Ich muss genau einen Weitergabeschritt wählen; unklar ist, ob der Widerruf bei der gemeinsamen Mitte oder bei einer der Seiten beginnt.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach dem Widerruf bleibt für links A/B übrig und für rechts C; damit ist die neue Kette für die rechten Meldungen nicht klar unabhängig belegt.",
+        "huerde": "Es fehlt eine sichtbare direkte Quelle für die rechte Meldung C nach dem Widerruf.",
+        "aktion": 1,
+        "geraten": true
+      }
+    ],
+    "profil": "transfer"
+  }
+]

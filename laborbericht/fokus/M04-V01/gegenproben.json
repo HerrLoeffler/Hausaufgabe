@@ -1,0 +1,220 @@
+{
+  "blindeWege": [
+    {
+      "profil": "erstkontakt",
+      "aktionen": [
+        4,
+        1
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Es soll genau ein Weitergabeschritt widerrufen werden. Am ehesten betrifft das den Schritt vom Zettel zu Ankündigung B, weil dadurch die lin",
+        "Die erste Schwierigkeit ist, dass nur die veränderte Kette sichtbar ist und ich daraus die Abhängigkeit der Meldungen ableiten muss."
+      ]
+    },
+    {
+      "profil": "unsicher",
+      "aktionen": [
+        3,
+        0
+      ],
+      "fertig": true,
+      "punkte": 0,
+      "huerden": [
+        "Unklar war, welche Seite nach dem Widerruf noch unabhängig belegt ist.",
+        "Unklar war, ob aus der veränderten Kette schon echte Unabhängigkeit folgt. Ich nehme die naheliegende Deutung: noch nicht getrennt belegt."
+      ]
+    },
+    {
+      "profil": "transfer",
+      "aktionen": [
+        1,
+        1
+      ],
+      "fertig": true,
+      "punkte": 0,
+      "huerden": [
+        "Ich muss genau einen Weitergabeschritt wählen; unklar ist, ob der Widerruf bei der gemeinsamen Mitte oder bei einer der Seiten beginnt.",
+        "Es fehlt eine sichtbare direkte Quelle für die rechte Meldung C nach dem Widerruf."
+      ]
+    }
+  ],
+  "weg": [
+    {
+      "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen jetzt unabhängig belegt sind.",
+      "material": "Links: Ankündigung B zu „Halle bleibt zu“. Rechts: Ankündigung A zu „Markt fällt aus“. Kette: Büro → Zettel → beide Meldungen. Extra: Kiosk → links, Sporthalle → rechts.",
+      "choices": [
+        "Kiosk → Ankündigung B zu „Halle bleibt zu“",
+        "Sporthalle → Ankündigung A zu „Markt fällt aus“",
+        "Zettel → Ankündigung A zu „Markt fällt aus“",
+        "Büro → Zettel",
+        "Zettel → Ankündigung B zu „Halle bleibt zu“"
+      ],
+      "choice": 4
+    },
+    {
+      "prompt": "Folgere aus der veränderten Kette.",
+      "material": "Widerrufen: Zettel → Ankündigung B zu „Halle bleibt zu“. Übrig für links: B. Übrig für rechts: A/C.",
+      "choices": [
+        "Noch keine unabhängige Bestätigung",
+        "Jetzt unabhängig belegt"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Abgeschlossen.",
+      "material": "Links aus: B. Rechts aus: A/C.",
+      "choices": []
+    }
+  ],
+  "vergleich": [
+    {
+      "seed": 220641,
+      "weg": [
+        2,
+        1
+      ],
+      "gegenweg": [
+        3,
+        1
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen jetzt unabhängig belegt sind.",
+            "material": "Links: Ankündigung B zu „Halle bleibt zu“. Rechts: Ankündigung A zu „Markt fällt aus“. Kette: Büro → Zettel → beide Meldungen. Extra: Kiosk → links, Sporthalle → rechts.",
+            "choices": [
+              "Kiosk → Ankündigung B zu „Halle bleibt zu“",
+              "Sporthalle → Ankündigung A zu „Markt fällt aus“",
+              "Zettel → Ankündigung A zu „Markt fällt aus“",
+              "Büro → Zettel",
+              "Zettel → Ankündigung B zu „Halle bleibt zu“"
+            ]
+          },
+          {
+            "prompt": "Folgere aus der veränderten Kette.",
+            "material": "Widerrufen: Zettel → Ankündigung A zu „Markt fällt aus“. Übrig für links: A/B. Übrig für rechts: C.",
+            "choices": [
+              "Noch keine unabhängige Bestätigung",
+              "Jetzt unabhängig belegt"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Links aus: A/B. Rechts aus: C.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen jetzt unabhängig belegt sind.",
+            "material": "Links: Ankündigung B zu „Halle bleibt zu“. Rechts: Ankündigung A zu „Markt fällt aus“. Kette: Büro → Zettel → beide Meldungen. Extra: Kiosk → links, Sporthalle → rechts.",
+            "choices": [
+              "Kiosk → Ankündigung B zu „Halle bleibt zu“",
+              "Sporthalle → Ankündigung A zu „Markt fällt aus“",
+              "Zettel → Ankündigung A zu „Markt fällt aus“",
+              "Büro → Zettel",
+              "Zettel → Ankündigung B zu „Halle bleibt zu“"
+            ]
+          },
+          {
+            "prompt": "Folgere aus der veränderten Kette.",
+            "material": "Widerrufen: Büro → Zettel. Übrig für links: B. Übrig für rechts: C.",
+            "choices": [
+              "Noch keine unabhängige Bestätigung",
+              "Jetzt unabhängig belegt"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Links aus: B. Rechts aus: C.",
+            "choices": []
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1340015,
+      "weg": [
+        0,
+        1
+      ],
+      "gegenweg": [
+        1,
+        1
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen jetzt unabhängig belegt sind.",
+            "material": "Links: Ankündigung B zu „Probe startet heute“. Rechts: Ankündigung A zu „Bus kommt später“. Kette: Sporthalle → Gruppe → beide Meldungen. Extra: Busfahrer → links, Lehrkraft → rechts.",
+            "choices": [
+              "Sporthalle → Gruppe",
+              "Gruppe → Ankündigung A zu „Bus kommt später“",
+              "Gruppe → Ankündigung B zu „Probe startet heute“",
+              "Lehrkraft → Ankündigung A zu „Bus kommt später“",
+              "Busfahrer → Ankündigung B zu „Probe startet heute“"
+            ]
+          },
+          {
+            "prompt": "Folgere aus der veränderten Kette.",
+            "material": "Widerrufen: Sporthalle → Gruppe. Übrig für links: B. Übrig für rechts: C.",
+            "choices": [
+              "Noch keine unabhängige Bestätigung",
+              "Jetzt unabhängig belegt"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Links aus: B. Rechts aus: C.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen jetzt unabhängig belegt sind.",
+            "material": "Links: Ankündigung B zu „Probe startet heute“. Rechts: Ankündigung A zu „Bus kommt später“. Kette: Sporthalle → Gruppe → beide Meldungen. Extra: Busfahrer → links, Lehrkraft → rechts.",
+            "choices": [
+              "Sporthalle → Gruppe",
+              "Gruppe → Ankündigung A zu „Bus kommt später“",
+              "Gruppe → Ankündigung B zu „Probe startet heute“",
+              "Lehrkraft → Ankündigung A zu „Bus kommt später“",
+              "Busfahrer → Ankündigung B zu „Probe startet heute“"
+            ]
+          },
+          {
+            "prompt": "Folgere aus der veränderten Kette.",
+            "material": "Widerrufen: Gruppe → Ankündigung A zu „Bus kommt später“. Übrig für links: A/B. Übrig für rechts: C.",
+            "choices": [
+              "Noch keine unabhängige Bestätigung",
+              "Jetzt unabhängig belegt"
+            ]
+          },
+          {
+            "prompt": "Abgeschlossen.",
+            "material": "Links aus: A/B. Rechts aus: C.",
+            "choices": []
+          }
+        ]
+      }
+    }
+  ],
+  "fruehereFehler": []
+}
