@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Neu gegenüber Zahlentabelle ist nur der sichtbare Zwischenzustand nach Schalterwahl: Bei gleichem Kandidatenpaar ändern sich die noch wirksamen Teilregeln. Das ist im Standardformat ohne Zustandswechsel nicht beobachtbar. Aber die Endentscheidung bleibt weiter eine 2er-Auswahl; der zusätzliche Nachweis hängt vollständig an Schalter+Testzahl.",
+  "gegenfall": "Kleinster Unterrichtsgegenfall: seed 53635805. A:+1 dann·2, B:·2 dann+1. Schalter 'erstes Modul aus', Testzahl 1 ergibt bei beiden 2. Wer danach A wählt, kann 1 Punkt bekommen, obwohl der Versuch nicht trennt. Damit ist die Kompetenz 'Trennversuch wählen' nicht vollständig nachgewiesen.",
+  "eingriff": "Prüfe dieselbe Fassung ohne Bild/mit leichterem Text/andere Klasse: Fachkern bleibt. Kritisch ist eher die Parametrik. Die Testzahlen werden neu aus seed berechnet; auch a,b, Wahrheit und guter Schalter stammen aus seed. Abhängigkeiten wirken konsistent. Nicht belegt ist nur, ob alle Seeds stets mindestens einen trennenden und einen nicht trennenden Test liefern.",
+  "kontrolle": "Bester Vorläufer bleibt die normale Funktionsmaschine mit vorgegebenen Ein-/Ausgaben. Dort kann man die richtige Regel ebenfalls wählen, aber nicht zeigen, ob man selbst einen trennenden Versuch konstruiert hat. Wenn die Lehrkraft nur richtige Regelzuordnung prüfen will, ist das einfachere Format vorzuziehen.",
+  "ursache": "fachlogik",
+  "urteil": "offen"
+}
