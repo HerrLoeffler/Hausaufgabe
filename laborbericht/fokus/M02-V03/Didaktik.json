@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Bewertungswiderspruch: Für Seed 322579 ist [1,1,1] nach vorgelegter Fachprüfung 1 Punkt (trennende Sperre, sinnvolle Prüfluke, falsche Quelle), im Code aber 0. Das verletzt die angekündigte Teilpunktlogik „sinnvolle Teilbeobachtung“. Zudem werden volle 2 Punkte nur bei exakt codierten Wegen vergeben, nicht nach Beleglage.",
+  "gegenfall": "Referenz „alternative“ bei Seed 322579: [0,0,0] erhält 2. Fachlich trennt das nicht: Start „Mitte Signal“ lässt A/B offen; nach Sperre links und Prüfung Mitte hätten A und B beide weiter Signal. Die Bedingung ändert sich also nicht fachlich trennend. Gleiches Problem bei analogen Referenzen anderer Seeds.",
+  "eingriff": "Volle Punkte nur für Wege, deren neue Beobachtung die verbliebenen Quellen tatsächlich unterscheidet. Teilpunkte für korrekte Sperre oder sinnvolle, aber falsch ausgewertete Beobachtung getrennt vergeben. Die Beobachtung nach Schritt 1/2 aus derselben Fachregel ableiten; „schwache Spur“ darf kein bloßes Drehbuchsignal sein.",
+  "kontrolle": "Neu prüfen: 1) [0,0,0] bei Seed 322579 darf nicht 2 sein. 2) [1,1,1] muss 1 erhalten, wenn Teilbeobachtung laut Rubrik zählt. 3) Für zwei verschiedene erste Sperren muss das Material sichtbar verschieden und fachlich relevant sein. 4) Entfernt man die Interaktion, darf kein voller Nachweis mehr möglich sein.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
