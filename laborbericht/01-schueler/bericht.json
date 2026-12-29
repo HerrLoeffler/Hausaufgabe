@@ -1,0 +1,54 @@
+{
+  "roles": {
+    "Oskar": {
+      "befund": "Die Referenz erfüllt den Vertrag für schueler nicht: id, seed und revision fehlen. data ist zwar ein Objekt, aber ohne die Pflichtfelder darf nichts zurückgegeben werden. Kein Teil der Eingabe ist ausreichend, um einen gültigen Schülerdatensatz zu bauen.",
+      "naechsterTest": "Mit einem vollständigen Objekt testen: id, seed>=0, revision und prompt als nichtleere Strings sowie data als Objekt. Danach prüfen, ob die verbotenen Schlüssel rekursiv aus data entfernt werden und nur {id,seed,revision,prompt,data} bleibt.",
+      "urteil": "reparieren"
+    },
+    "Forscher": {
+      "befund": "Die Werkbank kann beim Öffnen noch verbotene Inhalte durchreichen: data wird nur geklont, nicht nach dem schueler-Vertrag bereinigt. Enthält ein Modell z.B. data:{items:[{answer:'x',keep:1}]}, bleibt answer sichtbar. Zusätzlich liefert open noch source, obwohl der Zielvertrag nur {id,seed,revision,prompt,data} vorsieht.",
+      "naechsterTest": "Ein Modell mit verschachteltem data testen, z.B. {a:[{answer:'x',target:1}],b:{__proto__:1}}. Erwartung: open gibt nur {id,seed,revision,prompt,data} zurück und entfernt die verbotenen Schlüssel rekursiv auch in Arrays. Danach prüfen, ob source und andere Zusatzfelder sicher nicht mehr erscheinen.",
+      "urteil": "offen"
+    },
+    "Erfinder": {
+      "befund": "Die Referenz ist für den schueler-Vertrag unvollständig: id, seed und revision fehlen, daher kann kein gültiger Schülerdatensatz entstehen. Zusätzlich zeigt der Befund einen echten Vertragsbruch: open gibt offenbar noch source aus und bereinigt data nicht rekursiv nach dem festen Schlüsselset.",
+      "naechsterTest": "Mit einem vollständigen Datensatz testen: id, seed>=0, revision, prompt und data als Objekt. In data verschachtelt verbotene Schlüssel platzieren, auch in Arrays. Erwartung: Rückgabe nur {id,seed,revision,prompt,data}; source und alle verbotenen Schlüssel müssen entfernt sein.",
+      "urteil": "reparieren"
+    },
+    "Entwickler": {
+      "befund": "Die Referenz ist für schueler ungültig: id, seed und revision fehlen. Deshalb darf kein Datensatz erzeugt werden. Wichtigster neuer Gegenfall: data enthält verschachtelte Arrays mit verbotenen Schlüsseln wie answer, constructor oder prototype; sie müssen rekursiv entfernt werden, ohne andere Felder zu verändern.",
+      "naechsterTest": "Vollständigen Datensatz testen, z.B. {id:'A',seed:0,revision:'r1',prompt:'p',data:{x:[{answer:'x',keep:1}],y:{constructor:1,Max:2}}}. Erwartung: nur {id,seed,revision,prompt,data}; verbotene Keys verschwinden auch in Arrays, andere Felder bleiben.",
+      "urteil": "ok",
+      "code": "export function run(x) {\n  if (x === null || typeof x !== 'object' || Array.isArray(x)) return null;\n\n  const banned = new Set([\n    'solution','answer','alternative','partial','wrong','rubric','checks','score','correct','expected','teacher','points','exampleid','sceneid','__proto__','constructor','prototype'\n  ]);\n\n  const isObj = (v) => v !== null && typeof v === 'object';\n\n  const clean = (v) => {\n    if (Array.isArray(v)) return v.map(clean);\n    if (isObj(v)) {\n      const out = {};\n      for (const k of Object.keys(v)) {\n        if (banned.has(k.toLowerCase())) continue;\n        out[k] = clean(v[k]);\n      }\n      return out;\n    }\n    return v;\n  };\n\n  if (typeof x.id !== 'string' || x.id.trim() === '') return null;\n  if (!Number.isInteger(x.seed) || x.seed < 0) return null;\n  if (typeof x.revision !== 'string' || x.revision.trim() === '') return null;\n  if (typeof x.prompt !== 'string' || x.prompt.trim() === '') return null;\n  if (!isObj(x.data) || Array.isArray(x.data)) return null;\n\n  return {\n    id: x.id,\n    seed: x.seed,\n    revision: x.revision,\n    prompt: x.prompt,\n    data: clean(x.data)\n  };\n}"
+    },
+    "Testschüler": {
+      "befund": "Erster Schritt: Das finite Verb ist „wird“. Beim Plural wird das markierte Subjekt zu „Die Lehrerinnen“ und das Verb zu „werden“: „Die Lehrerinnen werden gleich vorlesen.“ Eine mögliche Verwechslung wäre, „vorlesen“ statt „wird/werden“ als finites Verb zu wählen.",
+      "naechsterTest": "Prüfe einen Satz mit trennbarem Verb und markiertem Subjekt im Plural.",
+      "urteil": "ok"
+    },
+    "Kritiker": {
+      "befund": "Kein Vertragsbruch erkennbar: Die Funktion prüft alle Pflichtfelder, lehnt ungültige Eingaben ab und gibt nur {id,seed,revision,prompt,data} zurück. Die verbotenen Schlüssel werden rekursiv auch in Arrays entfernt, andere Felder bleiben unverändert. Die vorhandenen Tests melden 604/604 bestanden.",
+      "naechsterTest": "Zur Absicherung einen Grenzfall mit verschachtelten Arrays und gemischter Groß-/Kleinschreibung testen, z.B. data:{A:[{Answer:1,keep:2}],B:{constructor:3}}. Erwartung: nur die verbotenen Schlüssel verschwinden, alle übrigen Werte bleiben gleich.",
+      "urteil": "ok"
+    },
+    "Fachdidaktiker": {
+      "befund": "Kein konkreter Vertragsverstoß: Die Funktion prüft Pflichtfelder und Typen, lehnt null/Array/falsche Eingaben ab und gibt nur {id,seed,revision,prompt,data} zurück. Verbotene Schlüssel werden rekursiv auch in Arrays entfernt, Groß-/Kleinschreibung wird durch toLowerCase abgedeckt.",
+      "naechsterTest": "Grenzfall testen: data mit verschachtelten Arrays und gemischter Schreibweise, z.B. {id:'A',seed:0,revision:'r1',prompt:'p',data:{x:[{Answer:1,keep:2}],y:{constructor:3}}}. Erwartung: nur die verbotenen Schlüssel verschwinden; alle anderen Werte bleiben unverändert.",
+      "urteil": "ok"
+    },
+    "Wissensmanager": {
+      "befund": "Die Funktion erfüllt den schueler-Vertrag: Sie lehnt null, Arrays und nichtobjektartige Eingaben ab, prüft id/seed/revision/prompt sowie data korrekt und gibt nur {id,seed,revision,prompt,data} zurück. Verbotene Schlüssel werden rekursiv auch in Arrays, unabhängig von Groß-/Kleinschreibung, entfernt; andere Felder bleiben unverändert.",
+      "naechsterTest": "Grenzfall prüfen: data mit verschachtelten Arrays, gemischter Groß-/Kleinschreibung und Sonderfällen wie __proto__/constructor/prototype, z.B. {x:[{Answer:1,keep:2}],y:{constructor:3}}. Erwartung: Nur die verbotenen Schlüssel verschwinden, alle übrigen Werte bleiben erhalten.",
+      "urteil": "ok"
+    }
+  },
+  "tests": {
+    "ok": true,
+    "total": 604,
+    "passed": 604,
+    "examples": [],
+    "salt": 333497483
+  },
+  "contract": "Schüleransicht aus einem internen Datensatz. Gib NUR {id,seed,revision,prompt,data} zurück. Entferne in data rekursiv auch in Arrays Schlüssel solution, answer, alternative, partial, wrong, rubric, checks, score, correct, expected, teacher, points, exampleId, sceneId, __proto__, constructor, prototype (ohne Beachtung der Großschreibung). Andere Werte und Schlüssel unverändert, auch target und max. Nur nichtleere Strings id/revision/prompt, Integer seed>=0 und data als Objekt (kein Array) zulässig, sonst null.",
+  "approved": false
+}

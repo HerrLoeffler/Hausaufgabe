@@ -96,9 +96,20 @@
       "status": "completed"
     }
   ],
-  "rounds": [],
-  "lessons": [],
-  "phase": "01-schueler/Wissensmanager abgerechnet",
+  "rounds": [
+    {
+      "name": "schueler",
+      "attempt": 1,
+      "ok": true,
+      "passed": 604,
+      "total": 604,
+      "path": "01-schueler"
+    }
+  ],
+  "lessons": [
+    "schueler · Die Funktion erfüllt den schueler-Vertrag: Sie lehnt null, Arrays und nichtobjektartige Eingaben ab, prüft id/seed/revision/prompt sowie data korrekt und gibt nur {id,seed,revision,prompt,data} zurück. Verbotene Schlüssel werden rekursiv auch in Arrays, unabhängig von Groß-/Kleinschreibung, entfernt; andere Felder bleiben unverändert."
+  ],
+  "phase": "01-schueler abgeschlossen",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }
