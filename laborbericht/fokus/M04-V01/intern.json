@@ -1,0 +1,55 @@
+{
+  "code": "export function run(x){const N=['Archiv','Lehrkraft','Hauswart','Verein','Kiosk','Bibliothek','Busfahrer','Chor','Werkstatt','Büro','Café','Sporthalle'];const H=['Forum','Aushang','Chat','Zettel','Kanal','Gruppe'];const L=['Markt fällt aus','Brücke bleibt offen','Bus kommt später','Halle bleibt zu','Fest beginnt früher','Probe startet heute'];const R=['Ankündigung A','Ankündigung B'];function pick(a,i){return a[i%a.length]}function uniq(seed){let u=[],i=0;while(u.length<5){let v=(seed+i*7)%N.length;if(!u.includes(v))u.push(v);i++}return u}function build(seed){seed=(seed>>>0);const u=uniq(seed),a=pick(N,u[0]),b=pick(N,u[1]),c=pick(N,u[2]),h=pick(H,seed),m1=pick(L,seed),m2=pick(L,seed+3);const left=R[seed%2]+' zu „'+m1+'“',right=R[(seed+1)%2]+' zu „'+m2+'“';const edges=[{f:a,t:h,l:a+' → '+h},{f:h,t:'L',l:h+' → '+left},{f:h,t:'R',l:h+' → '+right},{f:b,t:'L',l:b+' → '+left},{f:c,t:'R',l:c+' → '+right}];let order=[0,1,2,3,4];for(let i=0;i<5;i++){const j=(seed+i*3)%5;const tmp=order[i];order[i]=order[j];order[j]=tmp}const cOrder=seed%2?[1,0]:[0,1];return{a,b,c,h,left,right,edges,order,cOrder}}function sets(g,rev){const on=g.edges.map((_,i)=>i!==rev);const src=['A','B','C'],map={A:g.a,B:g.b,C:g.c,H:g.h,L:'L',R:'R'};const es=g.edges.map(e=>({f:Object.keys(map).find(k=>map[k]===e.f),t:Object.keys(map).find(k=>map[k]===e.t)}));function reach(s,t,seen){if(s===t)return true;seen=seen||{};if(seen[s])return false;seen[s]=1;for(let i=0;i<es.length;i++)if(on[i]&&es[i].f===s&&reach(es[i].t,t,Object.assign({},seen)))return true;return false}const Ls=src.filter(s=>reach(s,'L',{})),Rs=src.filter(s=>reach(s,'R',{}));return{L:Ls,R:Rs}}function state(seed,actions){const g=build(seed);let step=0,rev=null,bad=false,done=false;for(let i=0;i<actions.length;i++){if(done){bad=true;break}const act=actions[i];if(typeof act!=='number'||act!==Math.floor(act)){bad=true;break}if(step===0){if(act<0||act>=g.order.length){bad=true;break}rev=g.order[act];step=1}else{if(act<0||act>=2){bad=true;break}done=true;step=2}}let prompt='',material='',choices=[],score=0;if(step===0){prompt='Widerrufe genau einen Weitergabeschritt. Entscheide danach, ob die zwei Meldungen jetzt unabhängig belegt sind.';material='Links: '+g.left+'. Rechts: '+g.right+'. Kette: '+g.a+' → '+g.h+' → beide Meldungen. Extra: '+g.b+' → links, '+g.c+' → rechts.';choices=g.order.map(i=>g.edges[i].l)}else if(step===1){const s=sets(g,rev),l=s.L.join('/'),r=s.R.join('/');prompt='Folgere aus der veränderten Kette.';material='Widerrufen: '+g.edges[rev].l+'. Übrig für links: '+l+'. Übrig für rechts: '+r+'.';choices=g.cOrder.map(i=>i===0?'Jetzt unabhängig belegt':'Noch keine unabhängige Bestätigung')}else{const s=sets(g,rev),dis=s.L.length&&s.R.length&&!s.L.some(v=>s.R.includes(v));const chosen=g.cOrder[actions[1]];score=dis?(chosen===0?2:0):(chosen===1?1:0);prompt='Abgeschlossen.';material='Links aus: '+s.L.join('/')+'. Rechts aus: '+s.R.join('/')+'.';choices=[]}if(bad)score=0;return{prompt,material,choices,score,g}}if(!x||typeof x!=='object'||!Array.isArray(x.actions))return{prompt:'Ungültig.',material:'Eingaben fehlen.',choices:[],score:0};const op=x.op,seed=(typeof x.seed==='number'&&x.seed>=0&&x.seed===Math.floor(x.seed)?x.seed:0);if(op==='play'){const s=state(seed,x.actions);return{prompt:s.prompt,material:s.material,choices:s.choices,score:s.score}}if(op==='cases'){const g=build(seed);const indep=g.cOrder.indexOf(0),noti=g.cOrder.indexOf(1);const good=[];const part=[];for(let i=0;i<g.order.length;i++){const rev=g.order[i],s=sets(g,rev),dis=s.L.length&&s.R.length&&!s.L.some(v=>s.R.includes(v));(dis?good:part).push(i)}return{solution:[good[0],indep],alternative:[good[1]!==undefined?good[1]:good[0],indep],partial:[part[0],noti],wrong:[part[0],indep]}}return{prompt:'Unbekannter Auftrag.',material:'Nur play oder cases.',choices:[],score:0} }",
+  "rule": "2 Punkte: Nach dem Widerruf haben linke und rechte Meldung nicht überlappende Ursprungsquellen und die Schlusswahl lautet unabhängig. 1 Punkt: Die Restquellen überlappen noch, aber die vorsichtige Schlusswahl lautet keine unabhängige Bestätigung. Sonst 0.",
+  "rank": [
+    0,
+    0,
+    11,
+    -3,
+    -5
+  ],
+  "failed": [
+    3199761,
+    4365926,
+    5897253,
+    8564534,
+    11822167,
+    15040726,
+    16867354,
+    18062216,
+    19504794,
+    30902944,
+    54412700
+  ],
+  "examples": [
+    {
+      "seed": 3199761,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich"
+    },
+    {
+      "seed": 220641,
+      "actions": [
+        4,
+        1
+      ],
+      "reason": "Alter blinder Weg"
+    },
+    {
+      "seed": 220641,
+      "actions": [
+        3,
+        1
+      ],
+      "reason": "Anderer erster Eingriff"
+    }
+  ],
+  "issues": [
+    "Startmaterial wiederholt sich",
+    "Kritiker · Noch kürzer als Muster: In dieser Struktur liefern 3 von 5 ersten Klicks einen 2-Punkte-Weg, nämlich A→H, H→L oder H→R; nur B→L und C→R nicht. Das passt zu 142/528 Volltreffern durch Raten (~27%). Zufall liefert damit zu oft volle Punkte. Nötig wäre eine Kette, in der genau ein Widerruf die gemeinsame Herkunft sichtbar trennt. Hier erzeugen drei Widerrufe disjunkte Restquellenmengen. Solange das so bleibt, ist der Widerruf fachlich entbehrlich, weil mehrere auffällige Kanten denselben Vollpunktweg öffnen.",
+    "Lehrkraft · Kleinstfall: Widerruf „A→H“ statt „H→links“; danach ist dieselbe Endwahl „Jetzt unabhängig belegt“ voll richtig. Damit genügt schon das Entfernen der gemeinsamen Mitte. Wenn derselbe Vollpunkt mit bloßem Trennen der Hauptkante gelingt, ist die behauptete neue Kompetenz „genau einen trennenden Widerruf als Nachweis nutzen“ nicht scharf belegt. Vergleich mit Standard offenlegen: Was kann diese Fassung mehr als „gemeinsame Quelle markieren, dann Unabhängigkeit wählen“? Für 2 Punkte nur Widerrufe werten, die zwei gleichlautend plausible Endaussagen fachlich trennen. Sonst bleibt es beim alten Quellenformat mit umgeschaltetem Zustand. Lehreränderungen an Text/Bild/Klasse ändern die Fachlogik derzeit nicht.",
+    "Didaktik · Seed 220641: Wahl „Büro → Zettel“ und dann „Jetzt unabhängig belegt“ wird per cases als voll richtig geführt. Dabei wird keine Seitenabhängigkeit geprüft, nur die gemeinsame Zuführung gelöscht. Das ist ein Bewertungswiderspruch zum Ziel des trennenden Nachweises. Volle Punkte nur für Widerrufe, die genau eine Meldung vom gemeinsamen Pfad trennen (H→links oder H→rechts). Der Widerruf der Stammkante A→H darf höchstens Teilwert geben. In Schritt 2 Quellen wieder mit echten Namen statt A/B/C anzeigen; sonst ist die Beobachtung didaktisch unnötig erschwert.",
+    "Oskar · Wenn derselbe volle Leistungsnachweis weiter ohne den einzigartigen Widerruf möglich bleibt oder mehrere Erstklicks 2 Punkte liefern, Fassung zurücknehmen. Dann ist es weiter nur Quellenlesen mit Zustandswechsel, nicht der geforderte Trennnachweis."
+  ],
+  "technical": false
+}
