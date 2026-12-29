@@ -1,0 +1,155 @@
+[
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Verduenne genau eines der beiden Glaeser mit Wasser und entscheide erst danach, was die Probe zeigt.",
+        "material": "Glas A: 110 ml. Glas B: 80 ml. Beide wirken anfangs gleich salzig. Deutung I: anfangs gleiche Konzentration. Deutung II: anfangs gleich viel Salz. Du gibst genau 25 ml Wasser zu einem Glas.",
+        "choices": [
+          "Glas A verduennen",
+          "Glas B verduennen"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Welche Folgerung passt zu dieser Gegenprobe am besten?",
+        "material": "Glas A: 110 ml. Glas B: 105 ml. Nach der Wasserzugabe wirkt Glas B nun weniger salzig als Glas A.",
+        "choices": [
+          "Vorher hatten beide die gleiche Konzentration.",
+          "Vorher war nur gleich viel Salz enthalten.",
+          "Die Beobachtung spricht gegen gleich viel Salz.",
+          "Diese Probe taugt nicht, um die beiden Deutungen zu trennen."
+        ],
+        "choice": 3
+      },
+      {
+        "prompt": "Die Abgabe ist abgeschlossen.",
+        "material": "Glas A: 110 ml. Glas B: 105 ml. Nach der Wasserzugabe wirkt Glas B nun weniger salzig als Glas A.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      1,
+      3
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es gibt zwei mögliche Deutungen: gleich konzentriert oder gleich viel Salz. Beim Verdünnen mit 25 ml Wasser bleibt das größere Glas länger näher an der ursprünglichen Konzentration. Ich wähle deshalb Glas B, weil die Änderung dort stärker auffällt und die Probe eher unterscheidbar wird.",
+        "huerde": "Unklar ist, welche Deutung gemeint ist; beide Gläser wirken anfangs gleich salzig, aber das kann unterschiedliche Ursachen haben.",
+        "aktion": 1,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Glas B wirkt nach der Wasserzugabe weniger salzig als Glas A.",
+        "huerde": "Die Gegenprobe trennt die Deutungen nicht eindeutig; aus der beschriebenen Wahrnehmung folgt keine sichere Entscheidung zwischen gleicher Konzentration und gleicher Salzmenge.",
+        "aktion": 3,
+        "geraten": true
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Verduenne genau eines der beiden Glaeser mit Wasser und entscheide erst danach, was die Probe zeigt.",
+        "material": "Glas A: 110 ml. Glas B: 80 ml. Beide wirken anfangs gleich salzig. Deutung I: anfangs gleiche Konzentration. Deutung II: anfangs gleich viel Salz. Du gibst genau 25 ml Wasser zu einem Glas.",
+        "choices": [
+          "Glas A verduennen",
+          "Glas B verduennen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Welche Folgerung passt zu dieser Gegenprobe am besten?",
+        "material": "Glas A: 135 ml. Glas B: 80 ml. Nach der Wasserzugabe wirkt Glas A nun weniger salzig als Glas B.",
+        "choices": [
+          "Vorher hatten beide die gleiche Konzentration.",
+          "Vorher war nur gleich viel Salz enthalten.",
+          "Die Beobachtung spricht gegen gleich viel Salz.",
+          "Diese Probe taugt nicht, um die beiden Deutungen zu trennen."
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Die Abgabe ist abgeschlossen.",
+        "material": "Glas A: 135 ml. Glas B: 80 ml. Nach der Wasserzugabe wirkt Glas A nun weniger salzig als Glas B.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      2
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Beide Gläser wirken anfangs gleich salzig. Ich deute das naheliegend als gleiche Konzentration. Dann hat Glas A mehr Flüssigkeit und wahrscheinlich auch mehr Salz als Glas B.",
+        "huerde": "Die Formulierung \"gleich salzig\" ist schwer: Das kann gleiche Konzentration oder gleiche Salzmenge heißen. Ich nehme die naheliegende Deutung mit gleicher Konzentration.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach der Wasserzugabe wirkt Glas A weniger salzig als Glas B. Das passt eher dazu, dass vorher nicht gleich viel Salz drin war.",
+        "huerde": "Schwer verständlich war, ob die Probe beide Deutungen wirklich trennt oder nur eine davon stützt.",
+        "aktion": 2,
+        "geraten": true
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 2,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Verduenne genau eines der beiden Glaeser mit Wasser und entscheide erst danach, was die Probe zeigt.",
+        "material": "Glas A: 70 ml. Glas B: 100 ml. Beide wirken anfangs gleich salzig. Deutung I: anfangs gleiche Konzentration. Deutung II: anfangs gleich viel Salz. Du gibst genau 25 ml Wasser zu einem Glas.",
+        "choices": [
+          "Glas A verduennen",
+          "Glas B verduennen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Welche Folgerung passt zu dieser Gegenprobe am besten?",
+        "material": "Glas A: 95 ml. Glas B: 100 ml. Nach der Wasserzugabe wirkt Glas A nun weniger salzig als Glas B.",
+        "choices": [
+          "Vorher hatten beide die gleiche Konzentration.",
+          "Vorher war nur gleich viel Salz enthalten.",
+          "Die Beobachtung spricht gegen gleich viel Salz.",
+          "Diese Probe taugt nicht, um die beiden Deutungen zu trennen."
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Die Abgabe ist abgeschlossen.",
+        "material": "Glas A: 95 ml. Glas B: 100 ml. Nach der Wasserzugabe wirkt Glas A nun weniger salzig als Glas B.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Beide Gläser wirken anfangs gleich salzig, aber Glas A hat weniger Inhalt als Glas B.",
+        "huerde": "Es ist unklar, ob die gleiche Wirkung von gleicher Konzentration oder gleicher Salzmenge kommt. Ich suche einen Vergleich, bei dem die Verdünnung eine deutliche Änderung zeigt.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach der Wasserzugabe wirkt Glas A weniger salzig als Glas B.",
+        "huerde": "Es bleibt offen, ob das nur durch die Verdünnung oder durch unterschiedliche Ausgangsmenge Salz erklärt wird.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "transfer"
+  }
+]
