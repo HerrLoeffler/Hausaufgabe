@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Unabhängig geprüft ist [1,0,0] bei Seed 322579 fachlich 2 Punkte wert: Mitte sperren trennt A/B, danach passt nur A. Aber die Bewertung stützt sich fast nur auf die erste Sperre. Die zweite Handlung erzeugt keine neue fachliche Information; sie markiert nur eine schon sichtbare Lupe.",
+  "gegenfall": "Die Interaktion ist entfernbar: Nach [1] steht schon „links Signal, rechts kein Signal“. Damit ist A eindeutig, ohne zweite Handlung. Zudem geben [1,0,0] und [1,1,0] beide 2 Punkte, obwohl die Prüfluke verschieden ist. Der behauptete prüfende Zweitschritt wird also nicht bewertet.",
+  "eingriff": "Für volle Punkte muss die zweite Handlung eine neue Beobachtung erst erzeugen. Nach der Sperre dürfen offene Fenster nicht schon komplett ausgewiesen sein; die gewählte Prüfluke muss erst Signal/kein Signal sichtbar machen. Bewertung dann aus Sperre + tatsächlich erzeugter Beobachtung + Quellenwahl ableiten.",
+  "kontrolle": "Pflichttests: 1) Nach [i] für zwei Sperren verschiedenes material. 2) Gleiche Folgehandlungen nach anderer Sperre einmal 2, einmal 0/1. 3) Zwei verschiedene Prüfluken nach derselben guten Sperre dürfen nur dann gleich bewertet werden, wenn beide verschiedene, aber fachlich gleich starke Belege liefern.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
