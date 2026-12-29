@@ -1,8 +1,8 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M01-V04/Fachprognose.json reserviert
+**In Arbeit** · M01-V04/Fachprognose.json abgerechnet
 
-97 API-Belege · 1.201112 USD inkl. Vorverbrauch · 3.362 von 30 EUR mit Puffer und Reservierungen
+98 API-Belege · 1.207955 USD inkl. Vorverbrauch · 3.282 von 30 EUR mit Puffer und Reservierungen
 
 [Ansicht mit Versionsvergleich herunterladen](Labor.html) · [Konto](konto.json) · [Vorherige Modulprüfung](fokus/Vorher.md) · [Rückmeldungen](https://github.com/HerrLoeffler/Hausaufgabe/pull/486)
 
