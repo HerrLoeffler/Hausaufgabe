@@ -5,7 +5,14 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": null,
+  "pending": {
+    "key": "M04-V03/Forscher.json",
+    "request": "db75d77b62adc728f24663ff32734c2e6a9bcf8a380ccdc90f9dee57562054e7",
+    "model": "gpt-5.4-2026-03-05",
+    "hold": 154550,
+    "inputCap": 38620,
+    "outputCap": 3200
+  },
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -3382,7 +3389,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M04-V02 · Gezielt überarbeiten",
+  "phase": "M04-V03/Forscher.json reserviert",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -4472,7 +4479,7 @@
       "erfolg": "2 Punkte nur, wenn der gewählte Widerruf die gemeinsame Herkunft sichtbar trennt und die Schlussaussage dazu passt; 1 Punkt bei richtiger Endaussage ohne trennenden Nachweis; 0 bei bloßem Zählen oder falscher Deutung.",
       "versagen": "Wenn dieselbe Schlussaussage ohne den Widerruf oder nach beliebigem erstem Eingriff voll möglich bleibt, ist die neue Handlung fachlich entbehrlich. Dann wäre das nur Quellenlesen im alten Format, nicht neue Prüfmechanik."
     },
-    "turn": 2,
+    "turn": 3,
     "best": "M04-V01",
     "last": "M04-V02",
     "failed": {
