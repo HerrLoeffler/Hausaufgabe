@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Bewertungswiderspruch belegt: Für seed 220641 ist [4,1] als alternative mit 2 Punkten referenziert, der Code gibt 1. Fachlich sind Widerruf „b→L“ und „b→R“ symmetrisch; beide erzeugen beobachtbar verschiedene Restquellen und können dieselbe Schlussart „unabhängig belegt“ tragen.",
+  "gegenfall": "Seed 220641: Nach Widerruf „Bibliothek → Rechte Meldung“ bleibt links „Büro / Bibliothek“, rechts „Büro“. Das ist ebenso trennend wie bei „Bibliothek → Linke Meldung“. Trotzdem erhält nur [1,0] 2 Punkte; [4,1] ist im Code auf 1 festgelegt.",
+  "eingriff": "Bewertung aus derselben Fachregel für beide Seiten ableiten: 2 Punkte bei jedem Seiten-Widerruf, der genau eine gemeinsame Herkunft sichtbar trennt und zur passenden Schlusswahl führt; Stamm-Widerruf höchstens 1. Referenzfälle danach neu aus der Regel erzeugen, nicht hart auf side===3 zuschneiden.",
+  "kontrolle": "Pflichtfälle: seed 220641 [1,0]=2 und symmetrisch der andere Seiten-Widerruf ebenfalls 2; gemeinsamer Zubringer-Widerruf mit passender Folgerung <2. Zusätzlich prüfen, dass verschiedene erste Eingriffe im Material verschieden sichtbar werden. Die Seeds variieren bisher kaum fachlich, nur Namen/Nachricht.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
