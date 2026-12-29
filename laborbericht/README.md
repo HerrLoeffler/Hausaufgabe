@@ -1,0 +1,20 @@
+# Oskars Aufgabenlabor
+
+In Arbeit · 0/8 technische Modulprüfungen bestanden · 0 API-Belege · 0.083788 USD kalkuliert inkl. Vorverbrauch · 0.1257 EUR inkl. Sicherheitspuffer und Reservierungen / 30 EUR
+
+Das Labor entwickelt und prüft wiederverwendbare Software. Die zehn früheren Modelle dienen als Testdaten. Kein Modell ist für Lehrkräfte veröffentlicht.
+
+[GitHub-Lauf](https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/52525484854) · [Entwicklungsauftrag](https://github.com/HerrLoeffler/Hausaufgabe/pull/486) · [Kostenprotokoll](konto.json) · [Vorschau herunterladen](./Labor.html)
+
+Die Vorschau lässt sich nach dem Herunterladen offline öffnen. Die anklickbaren Berichte enthalten Testergebnisse und Gegenbeispiele.
+
+| Modul | Runde | Tests | Ergebnis | Belege |
+|---|---:|---:|---|---|
+
+## Was ist noch offen?
+
+Fachprüfung, Bedienung auf echten Geräten, Übernahme in Remy, Änderungen in Emmi, echte synthetische Abgabe, Wilma und menschliche Freigabe bleiben getrennte Schritte. Die Rollenurteile sind keine Schulfreigabe.
+
+Kalkulation in Mikro-USD aus dem Tokenverbrauch, inklusive 0,083788 USD aus dem bisherigen Auftrag. Für die Obergrenze rechnen wir vorsorglich 1 USD als 1,50 EUR und addieren 0,01 USD je Abruf. Kein Rechnungsbetrag. Offene Reservierungen sperren jeden weiteren Versand.
+
+Aktueller Schritt · Start mit 200 Gegenproben
