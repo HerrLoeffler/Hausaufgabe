@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Es gibt Käfer, Schnecke, Barsch und Grille. Die Frage prüft, ob Käfer Schnecke direkt frisst oder nur über Barsch wirkt.",
+  "huerde": "Zuerst genau eine Art entfernen; dafür wirkt Barsch als der fachlich passende Zwischenschritt.",
+  "aktion": 1,
+  "geraten": false
+}
