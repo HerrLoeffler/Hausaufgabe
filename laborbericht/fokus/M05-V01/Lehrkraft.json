@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Die Kernhandlung ist hier: erst ein Glas wählen, dann dieselbe Schlussauswahl bewerten. Das war im Bestand als „Kontrollpaar wählen“ und „erst eingreifen, dann am Gegenfall prüfen“ bereits prinzipiell möglich. Neu belegt wäre nur der Fachfall Salz/Konzentration, nicht sicher eine neue Methode.",
+  "gegenfall": "Kleinster Unterrichtsgegenfall: A 90 ml, B 110 ml, anfangs gleich salzig, +20 ml Wasser. Wer B verdünnt und dann „gleiche Konzentration“ wählt, bekommt 1. Fachlich müsste die Wahl des größeren Glases den Nachweis eher schwächen statt Teilpunkt für das richtige Endurteil tragen.",
+  "eingriff": "Vor einer Freigabe Vergleich mit Standardformat: gleiche Startdaten, aber ohne Wahlhandlung nur Urteil abfragen. Wenn dort dasselbe richtige Urteil erreichbar ist, fehlt Mehrwert. Zusätzlich Daten so bauen, dass nur eine Verdünnung die Hypothesen trennt; danach muss dieselbe Schlussoption verschieden bewertet werden.",
+  "kontrolle": "Abhängige Daten werden zwar aus seed berechnet, aber die Beobachtung nach Schritt 1 ist immer nur „verdünntes Glas weniger salzig“. Das hängt nicht sichtbar davon ab, ob die Wahl fachlich trennend war. Änderung wie leichtere Sprache oder Bild weg ändert daran nichts. Andere Zahlen werden neu berechnet, der Nachweis selbst kaum.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
