@@ -1,0 +1,65 @@
+{
+  "id": "M07-V01",
+  "title": "Nahrungsnetz: Störfaktor durch gezieltes Entfernen trennen",
+  "goal": "Lernende sollen in einem einfachen Nahrungsnetz einen direkten von einem indirekten Einfluss unterscheiden: erst genau eine Art entfernen, dann aus der veränderten Bestandsanzeige folgern, ob Art A Art B selbst frisst oder nur über eine Zwischenart beeinflusst.",
+  "mechanism": "Verdeckter Modus pro seed: direkt oder indirekt. Trennende Entfernungen sind Räuberart A oder Mittelart M; Störart S ist nicht trennend. Volle Punkte nur bei trennender Entfernung plus passender Deutung.",
+  "change": "Erstfassung M07 als gemeinsame Fachregel für Eingriff, Beobachtung, Deutung, cases und score.",
+  "next": "Baue Bewertung und cases aus einer Regel: Für jedes Netz aus erstem Entfernen berechnen, ob es direkte vs. indirekte Erklärung trennt. Nur trennender Ersteingriff + passende Folgerung => 2. Plausibel, aber nicht trennend oder korrektes 'nicht entscheidbar' => 1. Sonst 0. Pflichtprobe: gleicher Claim nach zwei Ersteingriffen muss 2 vs <2 ergeben. Prüfe erneut: Alten Fehler nachspielen: seed 1161638 [1,0] darf nicht mehr 2 sein. Kontrollfall halten: ein belegter trennender Weg bleibt 2. Zusätzlich für denselben seed cases.solution/alternative/partial/wrong jeweils in play exakt nachspielen; cases und play müssen identisch sein. Kontrollfall: Früherer Erfolg, der bleiben muss: seed 339909, [1,1] wurde als trennender indirekter Nachweis mit 2 bewertet. Erneut zu prüfen ist genau dieser Weg nach dem Umbau; er darf nicht auf 1/0 fallen, wenn nur die unergiebigen Alternativen abgewertet werden.",
+  "passed": 10,
+  "total": 22,
+  "ok": false,
+  "defects": [
+    "Immer erste oder letzte Wahl erzielt zu oft volle Punkte",
+    "Unabhängige Erwartung 1 gegenüber 0/2. Die sichtbare erste Handlung ist fachlich passend: Wenn geprüft werden soll, ob der Einfluss des Barschs auf die Grille direkt oder über den Käfer läuft, ist das Entfernen des Käfers die geeignete Intervention. Die anschließende Deutung ist jedoch nicht korrekt ausgewählt. Aus den beobachteten Änderungen folgt naheliegend: Ohne Käfer nimmt die Grille zu, also wirkt der Käfer gegen die Grille; zugleich nimmt der Barsch ohne Käfer ab, also hängt der Barsch vom Käfer ab. Das spricht für eine indirekte Wirkung des Barschs auf die Grille über den Käfer. Daher ist „nicht entscheidbar“ hier nicht passend.",
+    "Kritiker · seed 1161638. Kürzester Gegenfall: [1,0]. Beobachtung: „Nach Entfernen von Hecht: Hecht fehlt, Eule gleich, Reiher gleich, Frosch gleich.“ Trotzdem score 2 für „Eule frisst Reiher direkt“. Das ist Bluff per unergiebiger Probe. 2 Punkte nur für wirklich trennende Erstentfernung. Bewertungsregel an beobachtete Änderung von B und M koppeln; unergiebige oder nicht trennende Proben max. 1 Punkt. cases dann nicht pauschal [1,claim] als Alternative ausgeben.",
+    "Lehrkraft · Kleinster Gegenfall: seed 0. [0,0] und [1,0] enden beide mit score 2. Die erste Beobachtung ist verschieden, die gleiche Deutung „A frisst B direkt“ wird aber gleich bewertet. Damit wird kein trennender gegen einen nicht trennenden Versuch unterschieden. Nicht Artentausch oder andere Zahlen ändern, sondern die Fachregel: Für jeden Fall genau eine informative Entfernung festlegen, die Rivalenerklärungen trennt; eine zweite plausible, aber nicht trennende Entfernung muss bei gleicher Schlusswahl nur 1 Punkt geben. Trends und Punkte aus demselben Netz ableiten.",
+    "Didaktik · Die Beispiele wechseln vor allem Namen/Zahlen. Der fachliche Randfall ist nur Parität: direkt vs. indirekt. Bestände sind dekorativ. Ein echter Wechsel der Bedingungen ist kaum belegt. Außerdem zeigt die Referenz nur dieselbe Anspruchsstruktur, nicht knappe oder mehrdeutige Grenzfälle. Die erste Handlung erzeugt prüfbare Beobachtung: Entfernen von A oder M führt zu verschiedenen Bestandsmustern. Aber die Interaktion wäre didaktisch stärker, wenn nur trennende Entfernungen 2 Punkte tragen und uninformative Entfernungen gezielt als 1-Punkt-Fall begründet werden; das ist bisher nur für S belegt.",
+    "Oskar · Zurücknehmen, wenn weiter ein fester Ersteingriff oft 2 liefert, wenn ohne informative Zustandsänderung Vollpunkte möglich sind oder wenn gleicher Claim nach verschiedenem Ersteingriff nicht verschieden bewertet wird. Dann bleibt die neue Methode unbewiesen."
+  ],
+  "reviews": {
+    "Forscher": "Die fachliche Entscheidung fehlt noch als präzise Regel: Wann trennt das Entfernen einer Art direkte von indirekter Wirkung, wann ergibt es nur „nicht entscheidbar“? Gefordert sind Seeds mit nur A-trennend, nur B-trennend, keiner trennend. Für M07 ist kein belegter Fall mit diesen drei Lagen oder gleicher Folgeeingabe nach verschiedenem Erstschritt vorgelegt.",
+    "Erfinder": "Ich wähle Mechanik A. Sie ist näher am Ziel „genau eine Art entfernen“. Sie erlaubt Seeds mit nur A-trennend, nur B-trennend und keiner trennenden Probe, ohne die Bedienung zu verengen. Außerdem sind verschiedene erste Eingriffe klarer sichtbar, weil drei verschiedene Bestandsbilder möglich sind.",
+    "Entwickler": "Erstfassung M07 als gemeinsame Fachregel für Eingriff, Beobachtung, Deutung, cases und score.",
+    "Testschüler · erstkontakt": "Weg [1, 2] · Simulierte Wertung 0/2 · Unklar ist, ob Barsch die Grille direkt beeinflusst oder erst über Kaefer. Die Aufgabe verlangt aber zuerst genau eine Art zu entfernen. Die Änderung der Grille könnte direkt oder indirekt entstanden sein; nur aus den sichtbaren Effekten ist die Ursache nicht sicher.",
+    "Testschüler · unsicher": "Weg [1, 1] · Simulierte Wertung 2/2 · Schwer verständlich war, ob Barsch die Grille direkt frisst oder nur über den Kaefer wirkt. Schwer verständlich ist, ob die Änderung bei Grille direkt oder nur über Kaefer kommt.",
+    "Testschüler · transfer": "Weg [1, 2] · Simulierte Wertung 0/2 · Die erste Schwierigkeit ist, dass die Wirkung vom Luchs nicht eindeutig direkt ist. Es ist nicht direkt sichtbar, ob Luchs die Eule direkt frisst oder gar keinen Einfluss hat.",
+    "Kritiker": "widerspruch · Volle Punkte sind ohne trennenden Nachweis erreichbar. In Direkt-Fällen bewertet die Regel auch das Entfernen von M mit 2, obwohl danach bei B keine Änderung sichtbar ist und direkt vs. indirekt nicht getrennt wird. seed 1161638. Kürzester Gegenfall: [1,0]. Beobachtung: „Nach Entfernen von Hecht: Hecht fehlt, Eule gleich, Reiher gleich, Frosch gleich.“ Trotzdem score 2 für „Eule frisst Reiher direkt“. Das ist Bluff per unergiebiger Probe.",
+    "Lehrkraft": "widerspruch · Die gezeigte Handlung ist im bekannten Format „Kontrollpaar wählen“ bereits angelegt: eine Maßnahme wählen, Zustand lesen, Deutung bewerten. Neu wäre nur, wenn dieselbe Schlusswahl nach verschiedenem ersten Eingriff verschieden bewertet würde. Im Code erhalten aber Entfernen von A und M beide volle 2 Punkte. Kleinster Gegenfall: seed 0. [0,0] und [1,0] enden beide mit score 2. Die erste Beobachtung ist verschieden, die gleiche Deutung „A frisst B direkt“ wird aber gleich bewertet. Damit wird kein trennender gegen einen nicht trennenden Versuch unterschieden.",
+    "Didaktik": "offen · Bewertungswiderspruch belegt: Für seed 339909 wurde vorab [1,2] als fachlich passende, aber nicht entscheidende Probe mit 1 Punkt begründet; die tatsächliche Bewertung ist 0. Unabhängig neu geprüft ist [1,1] fachlich stimmig und mit 2 Punkten korrekt, [1,2] daher kein Tragfähigkeitsbeleg. Die Beispiele wechseln vor allem Namen/Zahlen. Der fachliche Randfall ist nur Parität: direkt vs. indirekt. Bestände sind dekorativ. Ein echter Wechsel der Bedingungen ist kaum belegt. Außerdem zeigt die Referenz nur dieselbe Anspruchsstruktur, nicht knappe oder mehrdeutige Grenzfälle.",
+    "Oskar": "Größte belegte Hürde: 2 Punkte sind ohne trennenden Nachweis erreichbar. Derselbe Claim wird nach informativem und unergiebigem Ersteingriff gleich voll bewertet, z.B. seed 1161638 [1,0] und seed 0 [1,0]. Damit misst die Aufgabe nicht die geforderte Isolation des Störfaktors.",
+    "Wissensmanager": "Vollwertung hing nicht an derselben Fachregel wie Eingriff und Beobachtung. Ein unergiebiger Ersteingriff konnte denselben Claim wie ein trennender Eingriff mit 2 Punkten tragen. Offen bleibt, ob der Seedraum belastbar Fälle mit nur A-trennend, nur M-trennend und keiner trennenden Probe enthält. Nicht belegt ist bisher echte Breite der Bedingungen; viele Beispiele variieren nur Namen/Zahlen. Offen sind knappe Randfälle: korrektes 'nicht entscheidbar', zwei plausible Ersteingriffe mit 2 vs. 1, und Seeds, in denen keine Entfernung die Rivalenerklärungen trennt."
+  },
+  "trace": [
+    {
+      "prompt": "Entferne zuerst genau eine Art.",
+      "material": "Arten: Barsch 7, Grille 4, Kaefer 4, Schnecke 7. Pruefe: frisst Barsch die Art Grille direkt oder wirkt Barsch nur ueber Kaefer?",
+      "choices": [
+        "Barsch entfernen",
+        "Kaefer entfernen",
+        "Schnecke entfernen"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Waehle jetzt die beste Deutung.",
+      "material": "Nach Entfernen von Kaefer: Kaefer fehlt, Barsch weniger, Grille mehr, Schnecke gleich.",
+      "choices": [
+        "Barsch frisst Grille direkt",
+        "Barsch beeinflusst Grille nur ueber Kaefer",
+        "nicht entscheidbar",
+        "Barsch hat keinen Einfluss auf Grille"
+      ],
+      "choice": 2
+    },
+    {
+      "prompt": "Abgeschlossen.",
+      "material": "Nach Entfernen von Kaefer: Kaefer fehlt, Barsch weniger, Grille mehr, Schnecke gleich.",
+      "choices": []
+    }
+  ],
+  "decision": "Gezielt überarbeiten",
+  "preview": true,
+  "basis": "M07-V01",
+  "codeHash": "bca6ab0f560cb46b704e55a50bb49d76b8d5fa1005f733b19ec3297c4329ba3f",
+  "approved": false
+}
