@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Widerlegung gelungen: Die 2 Punkte hängen an verborgenem good=s%2 statt am Beleg. Bei seed 144193 ist [1,1,0] nur 1 Punkt, obwohl „zweites Modul aus, Test 0 ergibt 4“ A eindeutig beweist. Kürzeste Stelle: nach Schritt 2 ist der Befund schon trennend, die Endwertung bestraft trotzdem.",
+  "gegenfall": "seed 144193: Schalter 2 aus → Testzahl 0 → Ausgabe 4. Unter den sichtbaren Regeln gilt dann A:+4, B:·5; nur A liefert 4. actions [1,1,0] ist daher fachlich voll begründet, Code gibt aber score 1. Gleiches Muster bei seed 1612857 mit [1,1,1].",
+  "eingriff": "Bewertung an Trennbarkeit binden, nicht an good. 2 Punkte für jede Schalter-Testzahl-Kombination, bei der der beobachtete Output unter genau einer Kandidatenregel möglich ist. Zusatztest: gleicher Seed, gleiche Zahl, beide Schalter; wenn beide Befunde eindeutig sind, müssen beide 2 Punkte geben.",
+  "kontrolle": "Alten Einwand separat prüfen: Teilwissen mit nicht trennender Zahl 1 bleibt 1 Punkt, z.B. seed 144193 [0,0,0]. Neue Fairnessprobe: seed 144193 [0,1,0] und [1,1,0] müssen beide 2 liefern, weil 0 unter beiden sichtbaren Restmaschinen eindeutig trennt.",
+  "ursache": "bewertung",
+  "urteil": "widerspruch"
+}
