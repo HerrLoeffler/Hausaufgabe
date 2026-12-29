@@ -1,0 +1,6 @@
+{
+  "erwartung": "Fachlich richtig ist: Ein gemeinsamer Belegungsweg muss so unterbrochen werden, dass die beiden Meldungen nicht mehr beide über denselben Pfad \"Büro → Zettel\" gestützt sind. Ein sinnvoller Widerruf ist daher z. B. \"Zettel → Ankündigung B zu ‚Halle bleibt zu‘\"; danach bleibt links nur der Kiosk-Beleg, rechts weiterhin ein anderer Belegungsweg. Dann sind die beiden Meldungen unabhängig belegt. Für diese Aufgabe verdienen die zwei sichtbaren Teilhandlungen je einen Punkt: (1) den gemeinsamen Zusammenhang passend durch einen geeigneten Widerruf auflösen; (2) die Unabhängigkeit danach korrekt folgern.",
+  "begruendung": "Die gewählte Kante \"Zettel → Ankündigung B\" ist ein geeigneter Widerruf, weil damit die linke Meldung nicht mehr über den gemeinsamen Zettel-Pfad läuft. Links bleibt nur der externe Beleg (Kiosk), rechts bleibt mindestens ein anderer Belegungsweg bestehen. Die anschließende Folgerung \"Jetzt unabhängig belegt\" passt damit zum dargestellten Netz. Der gezeigte Weg ist somit in beiden bewertbaren Schritten fachlich stimmig.",
+  "fehlannahme": "Keine relevante Fehlannahme im sichtbaren Vorgehen.",
+  "punkte": "2"
+}
