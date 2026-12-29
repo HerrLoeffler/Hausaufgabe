@@ -1,0 +1,6 @@
+{
+  "erwartung": "1 Punkt für eine fachlich sinnvolle Unterscheidungsstrategie: ein Modul so abschalten und eine Testzahl so wählen, dass sich A und B sicher unterscheiden lassen. 1 weiterer Punkt für die korrekte Auswertung des Befunds. Hier gilt bei ausgeschaltetem ersten Modul: A wirkt wie ·2, B wie +1; für die Testzahl 0 folgt A(0)=0 und B(0)=1, also passt A.",
+  "begruendung": "Sichtbar gelungen ist die Wahl einer tauglichen Testsituation: 'erstes Modul ausschalten' und danach die Testzahl 0 wählen, denn damit unterscheiden sich die Kandidaten eindeutig. Nicht gelungen ist die Entscheidung am Ende: Aus dem Befund '0 ergibt 0' hätte auf A: '+4 dann ·2' geschlossen werden müssen, gewählt wurde aber B. Daher ist die Strategie teilweise richtig, die Auswertung falsch.",
+  "fehlannahme": "Der Befund 0 wurde falsch der Regel B zugeordnet. Bei ausgeschaltetem ersten Modul würde B nur '+1' machen und aus 0 gerade 1 erzeugen, nicht 0.",
+  "punkte": "1"
+}
