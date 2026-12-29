@@ -1,8 +1,8 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M04-V01/Kritiker.json reserviert
+**In Arbeit** · M04-V01/Kritiker.json abgerechnet
 
-239 API-Belege · 3.777815 USD inkl. Vorverbrauch · 9.473 von 30 EUR mit Puffer und Reservierungen
+240 API-Belege · 3.809995 USD inkl. Vorverbrauch · 9.315 von 30 EUR mit Puffer und Reservierungen
 
 [Ansicht mit Versionsvergleich herunterladen](Labor.html) · [Konto](konto.json) · [Vorherige Modulprüfung](fokus/Vorher.md) · [Rückmeldungen](https://github.com/HerrLoeffler/Hausaufgabe/pull/486)
 

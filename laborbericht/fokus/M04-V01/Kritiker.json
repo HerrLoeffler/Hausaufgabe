@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Widerlegung belegt: Bei seed 220641 geben zwei verschiedene erste Eingriffe volle 2 Punkte: [2,1] widerruft „Zettel → A…“, [3,1] widerruft „Büro → Zettel“. Beide enden mit „Jetzt unabhängig belegt“. Der Nachweis ist also nicht auf genau einen trennenden Widerruf angewiesen.",
+  "gegenfall": "Noch kürzer als Muster: In dieser Struktur liefern 3 von 5 ersten Klicks einen 2-Punkte-Weg, nämlich A→H, H→L oder H→R; nur B→L und C→R nicht. Das passt zu 142/528 Volltreffern durch Raten (~27%). Zufall liefert damit zu oft volle Punkte.",
+  "eingriff": "Nötig wäre eine Kette, in der genau ein Widerruf die gemeinsame Herkunft sichtbar trennt. Hier erzeugen drei Widerrufe disjunkte Restquellenmengen. Solange das so bleibt, ist der Widerruf fachlich entbehrlich, weil mehrere auffällige Kanten denselben Vollpunktweg öffnen.",
+  "kontrolle": "Der vorgelegte Gegenbeleg zur Änderung zeigt das Problem selbst: seed 220641, weg [2,1] und gegenweg [3,1] beide score 2; ebenso seed 1340015, [0,1] und [1,1] beide score 2. Der vorherige Einwand ist also nicht gelöst, sondern reproduziert.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
