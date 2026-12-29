@@ -977,3 +977,10 @@ Quelle ist die Koordinationsübergabe vom 28.12.2026, 20:19 UTC mit begrenztem G
 Quelle: koordinierte Fachübergaben 09:49–09:50 UTC; keine neuen Produktprüfungen durch diesen Dokumentationspatch. Kein neuer PR, CI-, Zahlungs-, Modell- oder Deploymentstart.
 
 - Ergänzung 09:51:29 UTC, **GC-AI-ROUTING-02 / GC-PEDAGOGY-KB-01**: begrenzter echter Stagingweg Remy → Emmi/Freitext → sichere Schüleransicht mit einer fiktiven gespeicherten Lösung → Freigabe geschlossen → begründeter Wilma-Vorschlag 2/2 bestätigt. Keine Bewertung übernommen, Kosten unbelegt, kein KI-Betriebsnachweis Deutschland.
+
+### 29.12.2026 · Fortschreibung 09:53:48 UTC
+
+- [x] **GC-RELEASE-06** · Staging-Design 9772a635a3cf8b13 aus UI-Teilpin b022f5d2 bestätigt: 931 Map-Hashes und drei öffentliche Einzeldateien geprüft, 928 weitere Dateien einschließlich paper-check sowie Konfiguration/Initialisierung erhalten. Belege RELEASE-RECEIPT.json und VERIFIED.json unter artifacts/gc-release-gradecrew-web-20261228/staging-ui-release-20261229/. Vorgänger 716669b6909066a0; keine Production-Promotion.
+- [x] **GC-CLASSROOM-01** · Inzwischen ausgeführte isolierte Klassen-Persistenzprobe laut koordinierter Nachmeldung: Arbeitsstand und Frist 600+120+300 Sekunden über PostgreSQL-Verbindungsneustart erhalten. Die frühere Ausführungsgrenze von 09:50 UTC ist nur in diesem Teilumfang geschlossen; vollständige Browser-/Geräte-/Anmeldeabnahme bleibt separat.
+
+Andere Stufen unverändert. Kein neuer CI-, PR-, Modell-, Konto- oder Deploymentstart durch diese Dokumentation. [Belegter aktueller Nachtrag](workstreams/gc-brain-project-handoff-20261228.md).

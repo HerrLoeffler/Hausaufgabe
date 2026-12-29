@@ -55,3 +55,12 @@ Nächste Schritte bleiben taskgebunden: vollständige Klassen-/Geräte-/Persiste
 ### Ergänzung bis 09:51:29 UTC
 
 Regulärer echter Staging-Versuch: Remy erstellte eine fiktive Mathematikaufgabe, Emmi überarbeitete sie zu Freitext, die sichere Schüleransicht speicherte genau eine fiktive Lösung. Danach wurde die Freigabe wieder geschlossen. Wilma lieferte einen echten begründeten Vorschlag von 2/2. Kein tatsächlicher Bewertungseintrag wurde übernommen; Kosten sind nicht belegt. Dies ist ausdrücklich kein KI-Betriebsnachweis für Deutschland und ändert keinen Produktionsstatus.
+
+## 29.12.2026 · Bestätigter Stufenwechsel 09:53:48 UTC
+
+Diese Fortschreibung aktualisiert ausschließlich Staging-Design und die isolierte Klassen-Persistenzprobe. Die Angaben „vorbereitet / nicht ausgerollt“ zum Design sowie „Persistenzlauf offen“ in den Abschnitten von 09:50 UTC sind damit für genau diese Teilumfänge historisch; andere Stufen und Grenzen bleiben unverändert.
+
+- **GC-RELEASE-06:** Staging-Hosting 9772a635a3cf8b13 aus UI-Teilpin b022f5d2ea70cde42f68bd65f544f4793838f9d8 seit 09:53:48.098 UTC bestätigt. Alle 931 Map-Hashes und die drei öffentlichen Einzeldateihashes geprüft; 928 weitere Dateien einschließlich paper-check sowie Konfiguration und Initialisierung erhalten. Kein weiterer Dienst berührt. Vorgänger 716669b6909066a0 bleibt als Rückwegbezug dokumentiert. Dies ist ein Hosting-Stufenwechsel auf Staging, keine Production-Promotion.
+- **GC-CLASSROOM-01:** Die zuvor getrennt bereitgestellte isolierte Klassenprobe wurde laut koordinierter Nachmeldung inzwischen ausgeführt: Arbeitsstand und Frist aus 600 Sekunden Grundzeit + 120 Sekunden Vorgabe + 300 Sekunden manueller Zusatzzeit bleiben über PostgreSQL-Verbindungsneustart erhalten. Der begrenzte Persistenznachweis ersetzt keine vollständige Browser-/Geräte-/Anmelde- oder reale Klassenbetriebsabnahme.
+
+Hostingbelege: artifacts/gc-release-gradecrew-web-20261228/staging-ui-release-20261229/RELEASE-RECEIPT.json (SHA256 fb674198a7e3f478ed44ca9ad7addd6fed198504035c687e8adcb094a1165c1d) und VERIFIED.json (SHA256 3b9702a1ec39f7822cebc55b1fccc8745f0fb49c1ddcd0b5c61881c386d46082). Beide Metadaten wurden für diese Fortschreibung lokal gelesen. Die Klassenprobe wird als koordinierter Nachbeleg geführt; kein zusätzlicher Testlauf durch diesen Dokumentationsauftrag. Keine Zugangsinformationen, Identitäten oder Codes aufgenommen. Kein main-, CI-, PR- oder Deploymentstart durch den Dokumentationswriter.
