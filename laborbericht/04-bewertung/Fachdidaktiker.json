@@ -1,0 +1,5 @@
+{
+  "befund": "Der Adapter erfüllt den Vertrag: Nicht-Objekte, fehlende Pflichtfelder, leere oder ungleiche Revisionen, Typfehler und falsche Zahlen werden blockiert. Der explizite Null-Grenzfall bei sonst exakt 2,2,1,0,0 wird korrekt auf manual gesetzt. Keine konkrete Vertragsverletzung im Code sichtbar.",
+  "naechsterTest": "Einen letzten Randfall prüfen: revision und submitted als derselbe nichtleere String, checks mit exakt 2,2,1,0,0 und zwei null-Werten. Erwartung bleibt manual. Danach einen Fall mit einer einzigen falschen Zahl testen; der muss block bleiben.",
+  "urteil": "ok"
+}
