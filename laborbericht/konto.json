@@ -5,11 +5,7 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": {
-    "key": "01-schueler/Wissensmanager",
-    "request": "1bdd6d5d5b9f34b6eee1034e09f201f615e6df2d70de0a60aadae4fb6b5cb360",
-    "hold": 55000
-  },
+  "pending": null,
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -87,11 +83,22 @@
       "usd": 4234,
       "responseHash": "4895947f3e788eacd2dff29d846e8f6058e42f989d54c21c167a44dc2e75d3ae",
       "status": "completed"
+    },
+    {
+      "key": "01-schueler/Wissensmanager",
+      "request": "1bdd6d5d5b9f34b6eee1034e09f201f615e6df2d70de0a60aadae4fb6b5cb360",
+      "hold": 55000,
+      "model": "gpt-5.4-mini-2026-03-17",
+      "input": 2898,
+      "output": 473,
+      "usd": 4302,
+      "responseHash": "a3af89d3d17bf23cdc1ed37192caac2901a83217d0c3cef2ad8efab1ee85d096",
+      "status": "completed"
     }
   ],
   "rounds": [],
   "lessons": [],
-  "phase": "01-schueler/Wissensmanager reserviert",
+  "phase": "01-schueler/Wissensmanager abgerechnet",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f"
 }

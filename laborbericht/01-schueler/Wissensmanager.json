@@ -1,0 +1,5 @@
+{
+  "befund": "Die Funktion erfüllt den schueler-Vertrag: Sie lehnt null, Arrays und nichtobjektartige Eingaben ab, prüft id/seed/revision/prompt sowie data korrekt und gibt nur {id,seed,revision,prompt,data} zurück. Verbotene Schlüssel werden rekursiv auch in Arrays, unabhängig von Groß-/Kleinschreibung, entfernt; andere Felder bleiben unverändert.",
+  "naechsterTest": "Grenzfall prüfen: data mit verschachtelten Arrays, gemischter Groß-/Kleinschreibung und Sonderfällen wie __proto__/constructor/prototype, z.B. {x:[{Answer:1,keep:2}],y:{constructor:3}}. Erwartung: Nur die verbotenen Schlüssel verschwinden, alle übrigen Werte bleiben erhalten.",
+  "urteil": "ok"
+}
