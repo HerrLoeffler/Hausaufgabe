@@ -1,0 +1,395 @@
+{
+  "blindeWege": [
+    {
+      "profil": "erstkontakt",
+      "aktionen": [
+        0,
+        1
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Ohne Schaltbild ist nicht sicher, welche Stelle X/Y/Z der gemeinsame Weg ist.",
+        "Es ist nur eine einzelne Beobachtung nach dem Trennen gegeben; daraus soll die Schaltungslage des getrennten Teils erschlossen werden."
+      ]
+    },
+    {
+      "profil": "unsicher",
+      "aktionen": [
+        0,
+        0
+      ],
+      "fertig": true,
+      "punkte": 0,
+      "huerden": [
+        "Nicht ganz klar, welche Stelle im gemeinsamen Weg liegt.",
+        "Es ist schwer verständlich, ob L3 direkt im getrennten Teil lag oder nur anders verschaltet war."
+      ]
+    },
+    {
+      "profil": "transfer",
+      "aktionen": [
+        0,
+        2
+      ],
+      "fertig": true,
+      "punkte": 1,
+      "huerden": [
+        "Es ist nicht sichtbar, welche der drei Stellen X, Y oder Z die gemeinsame Verbindung ist.",
+        "Aus der sichtbaren Beobachtung allein ist nicht eindeutig, welcher Teilweg getrennt wurde."
+      ]
+    }
+  ],
+  "weg": [
+    {
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Alle drei Lampen leuchten. Eine Lampe liegt im gemeinsamen Weg, zwei liegen in zwei Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+      "choices": [
+        "Stelle Z trennen",
+        "Stelle Y trennen",
+        "Stelle X trennen"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Deute jetzt diese Beobachtung.",
+      "material": "Nach dem Trennen: L3 ist aus, L1 und L2 leuchten weiter.",
+      "choices": [
+        "Der getrennte Teil lag in Reihe.",
+        "Der getrennte Teil war ein paralleler Teilweg.",
+        "Ich kann das aus dieser Beobachtung nicht sicher folgern."
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Fertig.",
+      "material": "Nach dem Trennen: L3 ist aus, L1 und L2 leuchten weiter.",
+      "choices": []
+    }
+  ],
+  "vergleich": [
+    {
+      "seed": 395450,
+      "weg": [
+        2,
+        0
+      ],
+      "gegenweg": [
+        0,
+        0
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Alle drei Lampen leuchten. Eine Lampe liegt im gemeinsamen Weg, zwei liegen in zwei Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+            "choices": [
+              "Stelle Z trennen",
+              "Stelle Y trennen",
+              "Stelle X trennen"
+            ]
+          },
+          {
+            "prompt": "Deute jetzt diese Beobachtung.",
+            "material": "Nach dem Trennen: L1, L2 und L3 sind aus.",
+            "choices": [
+              "Der getrennte Teil lag in Reihe.",
+              "Der getrennte Teil war ein paralleler Teilweg.",
+              "Ich kann das aus dieser Beobachtung nicht sicher folgern."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Nach dem Trennen: L1, L2 und L3 sind aus.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Alle drei Lampen leuchten. Eine Lampe liegt im gemeinsamen Weg, zwei liegen in zwei Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+            "choices": [
+              "Stelle Z trennen",
+              "Stelle Y trennen",
+              "Stelle X trennen"
+            ]
+          },
+          {
+            "prompt": "Deute jetzt diese Beobachtung.",
+            "material": "Nach dem Trennen: L3 ist aus, L1 und L2 leuchten weiter.",
+            "choices": [
+              "Der getrennte Teil lag in Reihe.",
+              "Der getrennte Teil war ein paralleler Teilweg.",
+              "Ich kann das aus dieser Beobachtung nicht sicher folgern."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Nach dem Trennen: L3 ist aus, L1 und L2 leuchten weiter.",
+            "choices": []
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1010232,
+      "weg": [
+        1,
+        0
+      ],
+      "gegenweg": [
+        2,
+        0
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Alle drei Lampen leuchten. Zwei Teilwege treffen sich wieder zu einem gemeinsamen Weg mit einer weiteren Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+            "choices": [
+              "Stelle Z trennen",
+              "Stelle X trennen",
+              "Stelle Y trennen"
+            ]
+          },
+          {
+            "prompt": "Deute jetzt diese Beobachtung.",
+            "material": "Nach dem Trennen: rot, gelb und blau sind aus.",
+            "choices": [
+              "Der getrennte Teil lag in Reihe.",
+              "Der getrennte Teil war ein paralleler Teilweg.",
+              "Ich kann das aus dieser Beobachtung nicht sicher folgern."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Nach dem Trennen: rot, gelb und blau sind aus.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Alle drei Lampen leuchten. Zwei Teilwege treffen sich wieder zu einem gemeinsamen Weg mit einer weiteren Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+            "choices": [
+              "Stelle Z trennen",
+              "Stelle X trennen",
+              "Stelle Y trennen"
+            ]
+          },
+          {
+            "prompt": "Deute jetzt diese Beobachtung.",
+            "material": "Nach dem Trennen: gelb ist aus, rot und blau leuchten weiter.",
+            "choices": [
+              "Der getrennte Teil lag in Reihe.",
+              "Der getrennte Teil war ein paralleler Teilweg.",
+              "Ich kann das aus dieser Beobachtung nicht sicher folgern."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Nach dem Trennen: gelb ist aus, rot und blau leuchten weiter.",
+            "choices": []
+          }
+        ]
+      }
+    }
+  ],
+  "fruehereFehler": [
+    {
+      "seed": 4633764,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "vorher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Zu Beginn leuchten alle drei Lampen. Vor der Verzweigung liegt oben; im oberen Zweig mitte, im unteren unten. Trenne genau eine Verbindung und beobachte.",
+            "choices": [
+              "Rückweg nach dem Zusammenführen trennen",
+              "unteren Zweig bei unten trennen",
+              "oberen Zweig bei mitte trennen",
+              "Verbindung vor der Verzweigung trennen"
+            ]
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 0,
+        "done": false,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Alle drei Lampen leuchten. Ein gemeinsamer Weg speist zwei Teilwege mit je einer Lampe. Trenne genau eine Verbindung und beobachte die Lampen.",
+            "choices": [
+              "Stelle Z trennen",
+              "Stelle X trennen",
+              "Stelle Y trennen"
+            ]
+          }
+        ]
+      },
+      "gleicheBedienfolge": true
+    },
+    {
+      "seed": 395450,
+      "actions": [
+        1,
+        0
+      ],
+      "reason": "Alter blinder Weg",
+      "vorher": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Zu Beginn leuchten alle drei Lampen. L1 liegt im Hauptweg, danach teilen sich L2 und L3 in zwei Zweige. Trenne genau eine Verbindung und beobachte.",
+            "choices": [
+              "oberen Zweig bei L2 trennen",
+              "Verbindung vor der Verzweigung trennen",
+              "Rückweg nach dem Zusammenführen trennen",
+              "unteren Zweig bei L3 trennen"
+            ]
+          },
+          {
+            "prompt": "Deute jetzt deine Beobachtung.",
+            "material": "Nach dem Trennen: L1, L2 und L3 sind aus.",
+            "choices": [
+              "Der getrennte Teil lag in Reihe.",
+              "Der getrennte Zweig war parallel.",
+              "Ich habe nur das Endbild gelesen."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Nach dem Trennen: L1, L2 und L3 sind aus.",
+            "choices": []
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Alle drei Lampen leuchten. Eine Lampe liegt im gemeinsamen Weg, zwei liegen in zwei Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+            "choices": [
+              "Stelle Z trennen",
+              "Stelle Y trennen",
+              "Stelle X trennen"
+            ]
+          },
+          {
+            "prompt": "Deute jetzt diese Beobachtung.",
+            "material": "Nach dem Trennen: L2 ist aus, L1 und L3 leuchten weiter.",
+            "choices": [
+              "Der getrennte Teil lag in Reihe.",
+              "Der getrennte Teil war ein paralleler Teilweg.",
+              "Ich kann das aus dieser Beobachtung nicht sicher folgern."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Nach dem Trennen: L2 ist aus, L1 und L3 leuchten weiter.",
+            "choices": []
+          }
+        ]
+      },
+      "gleicheBedienfolge": false
+    },
+    {
+      "seed": 395450,
+      "actions": [
+        1,
+        1
+      ],
+      "reason": "Anderer erster Eingriff",
+      "vorher": {
+        "ok": true,
+        "score": 0,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Zu Beginn leuchten alle drei Lampen. L1 liegt im Hauptweg, danach teilen sich L2 und L3 in zwei Zweige. Trenne genau eine Verbindung und beobachte.",
+            "choices": [
+              "oberen Zweig bei L2 trennen",
+              "Verbindung vor der Verzweigung trennen",
+              "Rückweg nach dem Zusammenführen trennen",
+              "unteren Zweig bei L3 trennen"
+            ]
+          },
+          {
+            "prompt": "Deute jetzt deine Beobachtung.",
+            "material": "Nach dem Trennen: L1, L2 und L3 sind aus.",
+            "choices": [
+              "Der getrennte Teil lag in Reihe.",
+              "Der getrennte Zweig war parallel.",
+              "Ich habe nur das Endbild gelesen."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Nach dem Trennen: L1, L2 und L3 sind aus.",
+            "choices": []
+          }
+        ]
+      },
+      "nachher": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Trenne zuerst genau eine Verbindung.",
+            "material": "Alle drei Lampen leuchten. Eine Lampe liegt im gemeinsamen Weg, zwei liegen in zwei Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+            "choices": [
+              "Stelle Z trennen",
+              "Stelle Y trennen",
+              "Stelle X trennen"
+            ]
+          },
+          {
+            "prompt": "Deute jetzt diese Beobachtung.",
+            "material": "Nach dem Trennen: L2 ist aus, L1 und L3 leuchten weiter.",
+            "choices": [
+              "Der getrennte Teil lag in Reihe.",
+              "Der getrennte Teil war ein paralleler Teilweg.",
+              "Ich kann das aus dieser Beobachtung nicht sicher folgern."
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Nach dem Trennen: L2 ist aus, L1 und L3 leuchten weiter.",
+            "choices": []
+          }
+        ]
+      },
+      "gleicheBedienfolge": false
+    }
+  ]
+}

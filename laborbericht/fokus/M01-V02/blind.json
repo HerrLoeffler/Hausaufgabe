@@ -1,0 +1,155 @@
+[
+  {
+    "ok": true,
+    "score": 2,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Trenne zuerst genau eine Verbindung.",
+        "material": "Alle drei Lampen leuchten. Eine Lampe liegt im gemeinsamen Weg, zwei liegen in zwei Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+        "choices": [
+          "Stelle Z trennen",
+          "Stelle Y trennen",
+          "Stelle X trennen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Deute jetzt diese Beobachtung.",
+        "material": "Nach dem Trennen: L3 ist aus, L1 und L2 leuchten weiter.",
+        "choices": [
+          "Der getrennte Teil lag in Reihe.",
+          "Der getrennte Teil war ein paralleler Teilweg.",
+          "Ich kann das aus dieser Beobachtung nicht sicher folgern."
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Nach dem Trennen: L3 ist aus, L1 und L2 leuchten weiter.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      1
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Alle drei Lampen leuchten; eine liegt im gemeinsamen Weg, zwei in getrennten Teilwegen. Ich soll genau eine Verbindung trennen.",
+        "huerde": "Ohne Schaltbild ist nicht sicher, welche Stelle X/Y/Z der gemeinsame Weg ist.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach dem Trennen ist L3 aus, L1 und L2 leuchten weiter.",
+        "huerde": "Es ist nur eine einzelne Beobachtung nach dem Trennen gegeben; daraus soll die Schaltungslage des getrennten Teils erschlossen werden.",
+        "aktion": 1,
+        "geraten": true
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Trenne zuerst genau eine Verbindung.",
+        "material": "Alle drei Lampen leuchten. Eine Lampe liegt im gemeinsamen Weg, zwei liegen in zwei Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+        "choices": [
+          "Stelle Z trennen",
+          "Stelle Y trennen",
+          "Stelle X trennen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Deute jetzt diese Beobachtung.",
+        "material": "Nach dem Trennen: L3 ist aus, L1 und L2 leuchten weiter.",
+        "choices": [
+          "Der getrennte Teil lag in Reihe.",
+          "Der getrennte Teil war ein paralleler Teilweg.",
+          "Ich kann das aus dieser Beobachtung nicht sicher folgern."
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Nach dem Trennen: L3 ist aus, L1 und L2 leuchten weiter.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Alle drei Lampen leuchten; genau eine Verbindung soll getrennt werden.",
+        "huerde": "Nicht ganz klar, welche Stelle im gemeinsamen Weg liegt.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach dem Trennen ist L3 aus, L1 und L2 leuchten weiter.",
+        "huerde": "Es ist schwer verständlich, ob L3 direkt im getrennten Teil lag oder nur anders verschaltet war.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 1,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Trenne zuerst genau eine Verbindung.",
+        "material": "Alle drei Lampen leuchten. Eine Lampe ist gemeinsam, die beiden anderen liegen in getrennten Teilwegen. Trenne genau eine Verbindung und beobachte die Lampen.",
+        "choices": [
+          "Stelle X trennen",
+          "Stelle Y trennen",
+          "Stelle Z trennen"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Deute jetzt diese Beobachtung.",
+        "material": "Nach dem Trennen: oben, mitte und unten sind aus.",
+        "choices": [
+          "Der getrennte Teil lag in Reihe.",
+          "Der getrennte Teil war ein paralleler Teilweg.",
+          "Ich kann das aus dieser Beobachtung nicht sicher folgern."
+        ],
+        "choice": 2
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Nach dem Trennen: oben, mitte und unten sind aus.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      2
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Alle drei Lampen leuchten; eine ist gemeinsam, zwei liegen in getrennten Teilwegen.",
+        "huerde": "Es ist nicht sichtbar, welche der drei Stellen X, Y oder Z die gemeinsame Verbindung ist.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Nach dem Trennen sind oben, mitte und unten aus.",
+        "huerde": "Aus der sichtbaren Beobachtung allein ist nicht eindeutig, welcher Teilweg getrennt wurde.",
+        "aktion": 2,
+        "geraten": true
+      }
+    ],
+    "profil": "transfer"
+  }
+]
