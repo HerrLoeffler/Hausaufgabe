@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Erstes Modul aus; Testzahl 0 ergibt 0. Damit passt bei 0 nur die Reihenfolge ·5 dann +4, weil 0·5+4 = 4 und nicht 0.",
+  "huerde": "Die Angabe „Testzahl 0 ergibt 0“ passt nicht direkt zu den sichtbaren Kandidaten; ich nehme die sichtbare Struktur als entscheidend und folgere aus dem ausgeschalteten ersten Modul.",
+  "aktion": 1,
+  "geraten": true
+}
