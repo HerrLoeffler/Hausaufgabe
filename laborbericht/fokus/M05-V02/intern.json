@@ -1,0 +1,65 @@
+{
+  "code": "export function run(x){\n  function end(msg){return {prompt:'Die Abgabe ist abgeschlossen.',material:msg,choices:[],score:0};}\n  function nat(n){return typeof n==='number'&&n>=0&&n===Math.floor(n);}\n  function cfg(seed){\n    var base=70+10*(seed%5);\n    var gap=30+10*(Math.floor(seed/5)%4);\n    var d=15+10*(Math.floor(seed/20)%2);\n    var swap=seed%2;\n    var small=base,large=base+gap;\n    var va=swap?large:small;\n    var vb=swap?small:large;\n    var si=swap?1:0,li=1-si;\n    return {va:va,vb:vb,d:d,si:si,li:li,gap:gap};\n  }\n  function state1(c,first){\n    var va=c.va,vb=c.vb,glass=first===0?'A':'B',other=first===0?'B':'A';\n    if(first===0) va+=c.d; else vb+=c.d;\n    return {\n      va:va,vb:vb,\n      text:'Nach der Wasserzugabe wirkt Glas '+glass+' nun weniger salzig als Glas '+other+'.',\n      trennend:first===c.si\n    };\n  }\n  function grade(c,a){\n    if(a.length!==2) return 0;\n    var first=a[0],last=a[1];\n    if((first!==0&&first!==1)||(last<0||last>3)) return 0;\n    var s=state1(c,first);\n    if(s.trennend) return (last===0||last===2)?2:0;\n    return last===3?1:0;\n  }\n  function cases(seed){\n    var c=cfg(seed);\n    return {\n      solution:[c.si,0],\n      alternative:[c.si,2],\n      partial:[c.li,3],\n      wrong:[c.li,0]\n    };\n  }\n  if(!x||typeof x!=='object'||!nat(x.seed)||!Array.isArray(x.actions)) return end('Ungueltige Eingabe.');\n  if(x.op==='cases') return cases(x.seed);\n  if(x.op!=='play') return end('Ungueltige Eingabe.');\n  var c=cfg(x.seed),a=x.actions,i;\n  for(i=0;i<a.length;i++) if(!nat(a[i])) return end('Ungueltige Eingabe.');\n  if(a.length===0){\n    return {\n      prompt:'Verduenne genau eines der beiden Glaeser mit Wasser und entscheide erst danach, was die Probe zeigt.',\n      material:'Glas A: '+c.va+' ml. Glas B: '+c.vb+' ml. Beide wirken anfangs gleich salzig. Deutung I: anfangs gleiche Konzentration. Deutung II: anfangs gleich viel Salz. Du gibst genau '+c.d+' ml Wasser zu einem Glas.',\n      choices:['Glas A verduennen','Glas B verduennen'],\n      score:0\n    };\n  }\n  if(a[0]!==0&&a[0]!==1) return end('Ungueltige Eingabe.');\n  var s=state1(c,a[0]);\n  if(a.length===1){\n    return {\n      prompt:'Welche Folgerung passt zu dieser Gegenprobe am besten?',\n      material:'Glas A: '+s.va+' ml. Glas B: '+s.vb+' ml. '+s.text,\n      choices:[\n        'Vorher hatten beide die gleiche Konzentration.',\n        'Vorher war nur gleich viel Salz enthalten.',\n        'Die Beobachtung spricht gegen gleich viel Salz.',\n        'Diese Probe taugt nicht, um die beiden Deutungen zu trennen.'\n      ],\n      score:0\n    };\n  }\n  if(a.length!==2||a[1]<0||a[1]>3) return end('Ungueltige Eingabe.');\n  return {\n    prompt:'Die Abgabe ist abgeschlossen.',\n    material:'Glas A: '+s.va+' ml. Glas B: '+s.vb+' ml. '+s.text,\n    choices:[],\n    score:grade(c,a)\n  };\n}",
+  "rule": "Trennend ist genau der Erstklick auf das kleinere Glas. Dann widerspricht die Beobachtung „verdünntes Glas ist nun weniger salzig“ der Deutung „gleich viel Salz“, stützt aber „gleiche Konzentration“. Beim größeren Glas bleibt dieselbe Beobachtung mit beiden Deutungen vereinbar.",
+  "rank": [
+    0,
+    0,
+    5,
+    -3,
+    -8
+  ],
+  "failed": [
+    1303484,
+    2808734,
+    3337814,
+    4422052,
+    5551664,
+    6167956,
+    7231882,
+    8818924,
+    10049686,
+    12008276,
+    13118880,
+    14542840,
+    15224704,
+    16383149,
+    18453640,
+    19591190,
+    53947140
+  ],
+  "examples": [
+    {
+      "seed": 3337814,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich"
+    },
+    {
+      "seed": 1303484,
+      "actions": [
+        0,
+        0
+      ],
+      "reason": "Immer erste oder letzte Wahl erzielt zu oft volle Punkte"
+    },
+    {
+      "seed": 374981,
+      "actions": [
+        1,
+        3
+      ],
+      "reason": "Alter blinder Weg"
+    }
+  ],
+  "issues": [
+    "Startmaterial wiederholt sich",
+    "Immer erste oder letzte Wahl erzielt zu oft volle Punkte",
+    "Unabhängige Erwartung 1 gegenüber 0/2. Die Wahl, Glas B zu verdünnen, ist fachlich richtig und verdient einen Punkt: Nur wenn das kleinere Glas B verdünnt wird, lassen sich die beiden Deutungen unterscheiden. \n\nErwartete Fachlogik:\n- Deutung I (anfangs gleiche Konzentration): Nach Zugabe von 25 ml Wasser zu B muss B weniger salzig als A sein.\n- Deutung II (anfangs gleich viel Salz): Dann enthält B dieselbe Salzmenge wie A, aber nach Verdünnung auf 105 ml wäre B immer noch konzentrierter als A mit 110 ml; B dürfte also nicht weniger salzig als A werden.\n\nDie beobachtete Gegenprobe „B ist nun weniger salzig als A“ spricht daher für gleiche Anfangskonzentration und gegen gleich viel Salz. \n\nDie zweite gewählte Folgerung („Diese Probe taugt nicht, um die beiden Deutungen zu trennen“) ist deshalb sachlich falsch. Insgesamt ist damit genau eine wesentliche Teilhandlung richtig sichtbar.",
+    "Volle Punktzahl trotz vollständig geratenem Weg.",
+    "Kritiker · Gleiche Schlusswahl, anderer Erstklick: seed 374981 [1,0] => 2, aber [0,0] => 0. Der Unterschied wird nicht aus einer berechneten Beobachtung hergeleitet, sondern aus first===si. Zudem meldet raten 133/528 Volltreffer; das ist >25% und verfehlt das eigene Kriterium. Trennkraft aus beiden Deutungen berechnen, nicht aus 'kleineres Glas'. Die Beobachtung nach Verdünnung muss je Hypothese verschieden vorhergesagt werden; 2 Punkte nur, wenn gewählte Verdünnung diese Vorhersagen trennt und die Schlussoption genau dazu passt. Danach alle 8 Wege neu zählen.",
+    "Lehrkraft · Kleinstmöglicher Gegenfall: Seed 374981. Nach [1] und nach [0] steht jeweils nur: das verdünnte Glas wirkt nun weniger salzig. Dieselbe Schlusswahl 0 wird einmal mit 2, einmal mit 0 bewertet. Im sichtbaren Befund fehlt der fachliche Unterschied; die Trennkraft liegt nur im versteckten Startglas, nicht in neuer Beobachtung. Vergleich mit Standardformat: Eine Tabelle mit zwei Hypothesen und zwei Vorhersagen zur Verdünnung könnte denselben Denkschritt schon prüfen, wenn die Beobachtung je nach Hypothese verschieden berechnet und gezeigt wird. Neu wäre erst, wenn die Verdünnung eine andere beobachtbare Folge erzeugt als die Alternative und diese Folge aus denselben Daten stammt wie die Bewertung.",
+    "Didaktik · Seed 374981: A 110 ml, B 80 ml, anfangs gleich salzig. Dann kann nicht zugleich nur gleich viel Salz vorliegen. Auch ohne Interaktion ist \"gleiche Konzentration\" die einzige fachlich haltbare Deutung. [1,3] muss daher 0 bleiben; ein Teilpunkt waere fachlich falsch. Auftrag umstellen: Anfangsbeobachtung darf nicht schon Konzentration verraten. Statt \"gleich salzig\" braucht es eine unscharfe oder gleiche Endantwort bei zwei Hypothesen plus eine aus der Fachregel berechnete Nachbeobachtung. Die Beobachtung nach Verdünnung muss aus beiden Deutungen verschieden folgen, nicht nur behauptet werden.",
+    "Oskar · Zurücknehmen, wenn weiter Formulierungen wie „anfangs gleich salzig“ oder äquivalente Sichtlecks vorkommen, oder wenn dieselbe volle Folgerung schon aus dem Startmaterial bzw. nach ungeeigneter Verdünnung möglich bleibt. Dann alte Fassung verwerfen, auch falls Einzelfälle grün sind.",
+    "Rückschritt gegenüber der gesicherten Bezugsfassung."
+  ],
+  "technical": false
+}
