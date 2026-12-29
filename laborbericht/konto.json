@@ -4188,7 +4188,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M06/Oskar.json abgerechnet",
+  "phase": "M06 · Ziel fixiert",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -4200,7 +4200,7 @@
   "focusRun": 52569784484,
   "focusController": "ffec739f974c50d24a519b9542a956dc2ce57f23",
   "focusSlot": 1,
-  "focus": "Salzprobe durch Verdünnen statt Ablesen · Lernziel: Eine Stoffmenge über eine Gegenprobe prüfen. SuS sollen erst eines von zwei Gläsern gezielt mit Wasser verdünnen und dann aus der veränderten Geschmacks-/Leitfähigkeitsbeobachtung folgern, ob beide vorher gleich konzentriert waren oder nur gleich viel Salz enthielten.",
+  "focus": "Mikroskopbild durch Filtertest prüfen · SuS sollen einen Bildhinweis durch eigenen Filtertest absichern: erst genau einen Farbfilter auf ein Mischbild legen, dann dieselbe Struktur erneut prüfen und folgern, welche Markierung den Fleck wirklich trägt. Beobachtbarer Erfolg: einen Störeinfluss gezielt ausblenden und die Deutung mit der veränderten Sicht begründen.",
   "revisions": [
     {
       "id": "M01-V01",
@@ -5405,7 +5405,7 @@
       "approved": false
     }
   ],
-  "focusCount": 5,
+  "focusCount": 6,
   "continuation": false,
   "experience": [
     {
@@ -5580,7 +5580,46 @@
       "stand": "M05-V01"
     }
   ],
-  "active": null,
+  "active": {
+    "tag": "M06",
+    "target": {
+      "titel": "Mikroskopbild durch Filtertest prüfen",
+      "ziel": "SuS sollen einen Bildhinweis durch eigenen Filtertest absichern: erst genau einen Farbfilter auf ein Mischbild legen, dann dieselbe Struktur erneut prüfen und folgern, welche Markierung den Fleck wirklich trägt. Beobachtbarer Erfolg: einen Störeinfluss gezielt ausblenden und die Deutung mit der veränderten Sicht begründen.",
+      "fach": "Biologie/Naturwissenschaft 5–9: Beobachten, Modellieren, Störfaktoren trennen. Ungewöhnliche Handlung: nicht bloß benennen, sondern einen selbst erzeugten Sichtzustand herstellen, der die nächste fachliche Entscheidung verändert.",
+      "fehlstrategie": "Falsche Strategie: den auffälligsten Fleck direkt der hellsten Farbe zuschreiben oder alle Filter als bloße Ansichten behandeln. So kann die Endwahl geraten richtig sein, ohne gezeigt zu haben, dass eine überlagerte Zweitfärbung als Störung ausgeschlossen wurde.",
+      "vergleich": "Nächster guter Standard: Bild mit Auswahl oder Zuordnung „Welcher Farbstoff markiert?“. Neu hinzu kommt ein prüfbarer Nachweisweg: dieselbe Schlusswahl wird nach verschiedenem erstem Filter unterschiedlich bewertet, weil nur ein Filter die konkurrierenden Deutungen trennt. Ohne Filtertest wäre dieselbe Lösung voll möglich; dann ist das Modell gescheitert.",
+      "erfolg": "Vorab soll besser sein: Zwei erste Filter erzeugen sichtbar verschiedene Materialien; bei gleicher Folgeeingabe fällt die Bewertung verschieden aus. 2 Punkte nur bei trennendem Filter plus passender Folgerung, 1 bei sinnvoller Teildeutung oder „nicht entscheidbar“, 0 bei bloßem Raten. Kontrollfall: ein bereits guter trennender Weg bleibt voll gültig.",
+      "versagen": "Gescheitert ist die Fassung, wenn die richtige Markierung schon im Startbild eindeutig ist, wenn jeder Filter zur selben Deutung führt, wenn Vollpunkte über ein festes Klickmuster erreichbar sind oder wenn eine Reparatur einen bisher trennenden Kontrollfall entwertet."
+    },
+    "turn": 0,
+    "best": null,
+    "last": null,
+    "failed": {},
+    "open": [],
+    "phase": "Erstversuch",
+    "seeds": [
+      759226,
+      1408779,
+      2639811,
+      3684317,
+      4430344,
+      5149665,
+      6571558,
+      7118545,
+      8215109,
+      9121238,
+      10379832,
+      11669116,
+      12814238,
+      13499403,
+      14866108,
+      15896085,
+      16265424,
+      17043112,
+      18441869,
+      19491788
+    ]
+  },
   "focusImage": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "reused": [
     {
