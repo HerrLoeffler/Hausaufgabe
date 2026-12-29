@@ -1,0 +1,59 @@
+{
+  "code": "export function run(x){\n  function bad(){return {prompt:'Eingabe ungültig.',material:'Die Folge passt nicht zu einer gültigen Bearbeitung.',choices:[],score:0};}\n  if(!x||typeof x!=='object') return bad();\n  var op=x.op,seed=(x.seed>>>0),actions=x.actions;\n  if(!Array.isArray(actions)) return bad();\n  for(var i=0;i<actions.length;i++) if(typeof actions[i]!=='number'||actions[i]!==Math.floor(actions[i])) return bad();\n  var carrier=seed%2;\n  var forms=['runder','langer','kleiner','sternförmiger','ovaler'];\n  var looks=['gelblich','bräunlich','oliv','graugrün','orange'];\n  var places=['oben links','mittig','unten rechts','am Rand','nahe der Mitte'];\n  var veils=['ein zweiter Farbschleier liegt darüber','die Umgebung ist mitgefärbt','eine Mischfärbung überlagert die Stelle','eine Nebenfärbung stört den Blick','um den Fleck liegt ein Farbsaum'];\n  var f=forms[seed%forms.length],l=looks[(seed>>1)%looks.length],p=places[(seed>>2)%places.length],v=veils[(seed>>3)%veils.length];\n  var startMat='Mischbild: Ein '+f+' Fleck '+p+' wirkt '+l+'; '+v+'.';\n  var prompt='Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.';\n  var firstChoices=['Rotfilter auflegen','Grünfilter auflegen','Blaufilter auflegen'];\n  var secondChoices=['Rot trägt den Fleck','Grün trägt den Fleck','mit diesem Filter nicht entscheidbar','die andere Farbe ist nur Störung'];\n  function obs(filter){\n    if(filter===2) return 2;\n    return filter===carrier?0:1;\n  }\n  function matAfter(filter){\n    var o=obs(filter);\n    if(o===2) return 'Mit Blaufilter werden Fleck und Umgebung fast gleich dunkel. Die Stelle bleibt nicht trennbar.';\n    if(o===0){\n      return carrier===0\n        ? 'Mit Rotfilter bleibt die Fleckstelle klar sichtbar, der grüne Schleier wird schwach.'\n        : 'Mit Grünfilter bleibt die Fleckstelle klar sichtbar, der rote Schleier wird schwach.';\n    }\n    return carrier===0\n      ? 'Mit Grünfilter wird die Fleckstelle unauffällig; sichtbar bleibt vor allem die überlagernde Schicht.'\n      : 'Mit Rotfilter wird die Fleckstelle unauffällig; sichtbar bleibt vor allem die überlagernde Schicht.';\n  }\n  function score(filter,claim){\n    var o=obs(filter);\n    if(o===0){\n      if(claim===carrier) return 2;\n      if(claim===3) return 2;\n      return 0;\n    }\n    if(claim===2) return 1;\n    return 0;\n  }\n  function cases(){\n    var t=carrier;\n    var nt=carrier?0:1;\n    return {\n      solution:[t,t],\n      alternative:[t,3],\n      partial:[nt,2],\n      wrong:[nt,t]\n    };\n  }\n  if(op==='cases'){\n    if(actions.length!==0) return bad();\n    return cases();\n  }\n  if(op!=='play') return bad();\n  if(actions.length===0) return {prompt:prompt,material:startMat,choices:firstChoices,score:0};\n  var a0=actions[0];\n  if(a0<0||a0>=firstChoices.length) return bad();\n  if(actions.length===1) return {prompt:prompt,material:matAfter(a0),choices:secondChoices,score:0};\n  var a1=actions[1];\n  if(a1<0||a1>=secondChoices.length) return bad();\n  if(actions.length>2) return bad();\n  return {prompt:prompt,material:matAfter(a0),choices:[],score:score(a0,a1)};\n}",
+  "rule": "carrier→obs→claim: obs 0 = Fleck bleibt trennend sichtbar; passende Farbfolgerung oder gleichwertige Ausschlussfolgerung geben 2. obs 1 oder 2 = kein trennender Nachweis; direkte Farbbehauptung nie 2, nur „nicht entscheidbar“ gibt 1.",
+  "rank": [
+    0,
+    0,
+    8,
+    -3,
+    -6
+  ],
+  "failed": [
+    759226,
+    4430344,
+    6571558,
+    7118545,
+    9121238,
+    10379832,
+    11669116,
+    12814238,
+    14866108,
+    16265424,
+    17043112,
+    18441869,
+    19491788,
+    30879586
+  ],
+  "examples": [
+    {
+      "seed": 7118545,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich"
+    },
+    {
+      "seed": 759226,
+      "actions": [
+        0,
+        0
+      ],
+      "reason": "Immer erste oder letzte Wahl erzielt zu oft volle Punkte"
+    },
+    {
+      "seed": 759226,
+      "actions": [
+        1,
+        2
+      ],
+      "reason": "Alter blinder Weg"
+    }
+  ],
+  "issues": [
+    "Startmaterial wiederholt sich",
+    "Immer erste oder letzte Wahl erzielt zu oft volle Punkte",
+    "Kritiker · Der reparierte Unterschied der Erstfilter ist belegt: bei geradem seed [0,0] → 2, aber [1,0] → 0; ebenso gespiegelt für ungerade seeds. Der alte Einwand „gleiche Farbwahl trotz anderem Erstfilter gleich gut“ ist damit für diese Fälle gelöst. Vollpunkte nur für trennenden Filter plus explizite Farbzuordnung vergeben: bei obs===0 nur claim===carrier → 2. Aussage 3 höchstens 1 oder 0. Danach Gegenprobe mit [0,3] und [1,3]: beide dürfen nie 2 sein; Kontrollfall [0,0] bzw. [1,1] muss 2 bleiben.",
+    "Lehrkraft · Kleinstmöglicher Unterrichtsgegenfall: Lehrkraft macht nur „leichterer Text“ oder „Bild weg“. Dann bleibt derselbe Leistungsnachweis als reine Zweischritt-Auswahl [passender Filter → passende Aussage] möglich; das Mischbild trägt die Entscheidung fachlich kaum. Ebenso bei anderer Klasse: gleiche Regel, keine neue beobachtbare Kompetenz. Vergleiche mit dem besten Standardformat „Welcher Farbstoff markiert?“. Prüfe eine Fassung ohne Startbild-Details: Nur drei Filter, danach die vier Aussagen. Wenn damit dieselbe Bewertung möglich bleibt, fehlt Mehrwert. Zusätzlich alle abhängigen Daten aus mehr als seed%2 ableiten; sonst ändern Lehrerparameter nur Oberfläche, nicht Fachfall.",
+    "Didaktik · Seed 759226: [0,3] bekommt 2. Sichtbar ist nur: Rotfilter lässt die Fleckstelle klar, Grünschleier wird schwach. Daraus folgt höchstens „Rot trägt den Fleck, Grün ist Störung“. Die gewertete Antwort nennt den Träger nicht. So ist Vollpunkt ohne vollständige Folgerung möglich. Vollpunkte nur für eine farblich bestimmte Folgerung vergeben. Antwort 3 entweder entfernen oder auf 1 Punkt begrenzen. Prüfen: [0,0]=2 bleibt; [0,3]<2; gespiegelt bei ungeradem Seed [1,1]=2. Zusätzlich einen Fall sichern, in dem falscher Erstfilter + richtige Endfarbe weiter 0 bleibt.",
+    "Oskar · Zurücknehmen, wenn der Kontrollweg [0,0] seine 2 Punkte verliert, wenn Aussage 3 noch irgendwo 2 geben kann oder wenn cases erneut einen Vollweg ausgibt, der in play nicht dieselbe Wertung hat."
+  ],
+  "technical": false
+}

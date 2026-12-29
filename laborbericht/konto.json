@@ -4773,7 +4773,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M06-V03/Wissensmanager.json abgerechnet",
+  "phase": "M06-V03 · Offen zurückgestellt",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {
@@ -6118,6 +6118,71 @@
       "basis": "M06-V01",
       "codeHash": "7688104145bfbeb2d218af8682b8436c5cbcf584c88e0964f6ccfbb1c14c7071",
       "approved": false
+    },
+    {
+      "id": "M06-V03",
+      "title": "Mikroskopbild durch Filtertest prüfen",
+      "goal": "SuS sollen einen Bildhinweis durch eigenen Filtertest absichern: erst genau einen Farbfilter auf ein Mischbild legen, dann dieselbe Struktur erneut prüfen und folgern, welche Markierung den Fleck wirklich trägt. Beobachtbarer Erfolg: einen Störeinfluss gezielt ausblenden und die Deutung mit der veränderten Sicht begründen.",
+      "mechanism": "carrier→obs→claim: obs 0 = Fleck bleibt trennend sichtbar; passende Farbfolgerung oder gleichwertige Ausschlussfolgerung geben 2. obs 1 oder 2 = kein trennender Nachweis; direkte Farbbehauptung nie 2, nur „nicht entscheidbar“ gibt 1.",
+      "change": "Eine gemeinsame Fachregel steuert jetzt Beobachtung, zulässige Folgerung, score und cases. Vollpunkte gibt es nur nach trennendem Erstfilter. Beim nicht trennenden Filter ist nur „nicht entscheidbar“ teilrichtig.",
+      "next": "Baue Vollwertung strikt um: 2 Punkte nur bei trennendem Erstfilter UND expliziter Farbzuordnung claim===carrier. Aussage 3 entfernen oder auf max.1 begrenzen. cases aus derselben Regel neu ableiten. Pflicht: seed 759226/0/1 in cases lesen und exakt in play nachspielen; [0,0]=2, [0,3]<2, [1,0]<2, [1,2]≤1, gespiegelt [1,1]=2. Prüfe erneut: Kontrollfall muss bleiben: seed 759226 [0,0]=2. Gegenfälle: seed 0 [0,3]<2, [1,0]<2; seed 1 [1,3]<2, [0,1]<2. Zusätzlich prüfen: gleiche Endfarbe nach anderem Erstfilter bleibt verschieden bewertet und cases enthält keinen nicht voll spielbaren Vollweg. Kontrollfall: Bewahrter Kontrollfall: seed 759226, [0,0]. Der trennende Filter plus passende Farbzuordnung war schon vorher voll gültig und soll es bleiben. Erneut zu prüfen nach Umbau: derselbe Weg muss weiter 2 Punkte geben; fällt er ab, ist die Reparatur gescheitert.",
+      "passed": 8,
+      "total": 22,
+      "ok": false,
+      "defects": [
+        "Startmaterial wiederholt sich",
+        "Immer erste oder letzte Wahl erzielt zu oft volle Punkte",
+        "Kritiker · Der reparierte Unterschied der Erstfilter ist belegt: bei geradem seed [0,0] → 2, aber [1,0] → 0; ebenso gespiegelt für ungerade seeds. Der alte Einwand „gleiche Farbwahl trotz anderem Erstfilter gleich gut“ ist damit für diese Fälle gelöst. Vollpunkte nur für trennenden Filter plus explizite Farbzuordnung vergeben: bei obs===0 nur claim===carrier → 2. Aussage 3 höchstens 1 oder 0. Danach Gegenprobe mit [0,3] und [1,3]: beide dürfen nie 2 sein; Kontrollfall [0,0] bzw. [1,1] muss 2 bleiben.",
+        "Lehrkraft · Kleinstmöglicher Unterrichtsgegenfall: Lehrkraft macht nur „leichterer Text“ oder „Bild weg“. Dann bleibt derselbe Leistungsnachweis als reine Zweischritt-Auswahl [passender Filter → passende Aussage] möglich; das Mischbild trägt die Entscheidung fachlich kaum. Ebenso bei anderer Klasse: gleiche Regel, keine neue beobachtbare Kompetenz. Vergleiche mit dem besten Standardformat „Welcher Farbstoff markiert?“. Prüfe eine Fassung ohne Startbild-Details: Nur drei Filter, danach die vier Aussagen. Wenn damit dieselbe Bewertung möglich bleibt, fehlt Mehrwert. Zusätzlich alle abhängigen Daten aus mehr als seed%2 ableiten; sonst ändern Lehrerparameter nur Oberfläche, nicht Fachfall.",
+        "Didaktik · Seed 759226: [0,3] bekommt 2. Sichtbar ist nur: Rotfilter lässt die Fleckstelle klar, Grünschleier wird schwach. Daraus folgt höchstens „Rot trägt den Fleck, Grün ist Störung“. Die gewertete Antwort nennt den Träger nicht. So ist Vollpunkt ohne vollständige Folgerung möglich. Vollpunkte nur für eine farblich bestimmte Folgerung vergeben. Antwort 3 entweder entfernen oder auf 1 Punkt begrenzen. Prüfen: [0,0]=2 bleibt; [0,3]<2; gespiegelt bei ungeradem Seed [1,1]=2. Zusätzlich einen Fall sichern, in dem falscher Erstfilter + richtige Endfarbe weiter 0 bleibt.",
+        "Oskar · Zurücknehmen, wenn der Kontrollweg [0,0] seine 2 Punkte verliert, wenn Aussage 3 noch irgendwo 2 geben kann oder wenn cases erneut einen Vollweg ausgibt, der in play nicht dieselbe Wertung hat."
+      ],
+      "reviews": {
+        "Forscher": "Die fachlich fehlende Entscheidung ist nicht „rot oder grün?“, sondern: War der erste Filter trennend für die Fleckstelle oder zeigte er nur Störung? Davon muss abhängen, ob eine Farbbehauptung als Nachweis gilt, nur als Teilwissen zählt oder als Überdeutung 0 bekommt.",
+        "Erfinder": "Ich wähle A. Weniger Zustände, gleiche Fachlogik für material, score und cases. Der überprüfbare Unterschied: gleiche Endwahl nach anderem Erstfilter wird verschieden bewertet, weil nur der passende Filter die Fleckstelle selbst sichtbar hält. B braucht Zusatzobjekt und erhöht Leselast ohne stärkeren Beleg.",
+        "Entwickler": "Eine gemeinsame Fachregel steuert jetzt Beobachtung, zulässige Folgerung, score und cases. Vollpunkte gibt es nur nach trennendem Erstfilter. Beim nicht trennenden Filter ist nur „nicht entscheidbar“ teilrichtig.",
+        "Testschüler · erstkontakt": "Weg [1, 2] · Simulierte Wertung 1/2 · Ohne den richtigen Filter ist schwer zu sehen, welche Markierung wirklich zum Fleck gehört. Es ist nur klar, dass die Fleckstelle durch den Filter unauffällig wird; daraus folgt nicht sicher, welche Farbe den Fleck wirklich trägt.",
+        "Testschüler · unsicher": "Weg [1, 2] · Simulierte Wertung 1/2 · Unklar ist, welcher Farbfilter den störenden Nebenton am besten trennt. Schwer verständlich ist, ob die überlagernde Schicht oder der eigentliche Fleck gemeint ist.",
+        "Testschüler · transfer": "Weg [1, 1] · Simulierte Wertung 2/2 · Unklar ist, welcher Farbanteil der gelblichen Stelle die Markierung am besten sichtbar macht. Es ist sichtbar, dass der rote Schleier schwächer wird; daraus folgt am ehesten, dass Grün die tragende Markierung ist. Erste Schwierigkeit: Der Filter trennt nur teilweise.",
+        "Kritiker": "widerspruch · Widerlegung gefunden: Vollpunkte ohne verlangte Zuordnung. Bei passendem Erstfilter gibt Aussage 3 („die andere Farbe ist nur Störung“) 2 Punkte, obwohl keine Markierung benannt wird. Kürzester Fall: gerader seed, Aktionen [0,3] → score 2; ungerader seed, [1,3] → score 2. Der reparierte Unterschied der Erstfilter ist belegt: bei geradem seed [0,0] → 2, aber [1,0] → 0; ebenso gespiegelt für ungerade seeds. Der alte Einwand „gleiche Farbwahl trotz anderem Erstfilter gleich gut“ ist damit für diese Fälle gelöst.",
+        "Lehrkraft": "offen · Der neue Nachweis ist gegenüber Auswahl/Zuordnung nur dann echt, wenn gleiche Endwahl nach verschiedenem Erstfilter anders gewertet wird. Das leistet V03 formal. Aber der sichtbare Zustand hängt nur von carrier=seed%2 ab; Form, Ort, Farbwort und Schleiertext ändern die Fachlage nicht. Startbilder sind daher oft nur Varianten derselben Aufgabe. Kleinstmöglicher Unterrichtsgegenfall: Lehrkraft macht nur „leichterer Text“ oder „Bild weg“. Dann bleibt derselbe Leistungsnachweis als reine Zweischritt-Auswahl [passender Filter → passende Aussage] möglich; das Mischbild trägt die Entscheidung fachlich kaum. Ebenso bei anderer Klasse: gleiche Regel, keine neue beobachtbare Kompetenz.",
+        "Didaktik": "widerspruch · Die Interaktion erzeugt nach dem 1. Klick verschiedene Beobachtungen; gleiche Endwahl wird je nach Erstfilter anders bewertet, z.B. Seed 759226: [0,0]=2, [1,0]=0. Das stützt den Nachweisweg. Fachlich bleibt aber Antwort 3 zu unscharf: Auf trennendem Filter gibt sie die Markierung nicht an und erhält dennoch 2. Seed 759226: [0,3] bekommt 2. Sichtbar ist nur: Rotfilter lässt die Fleckstelle klar, Grünschleier wird schwach. Daraus folgt höchstens „Rot trägt den Fleck, Grün ist Störung“. Die gewertete Antwort nennt den Träger nicht. So ist Vollpunkt ohne vollständige Folgerung möglich.",
+        "Oskar": "Stärkster belegter Mangel: Vollpunkte sind noch ohne vollständige Folgerung erreichbar. Seed 759226: [0,3] gibt 2, obwohl nur ein trennender Filterbefund vorliegt und keine Markierungsfarbe benannt wird. Damit prüft die Aufgabe weiter nicht sicher die geforderte Deutung.",
+        "Wissensmanager": "Kleinste belegte Ursache: Vollwertung hing nicht strikt an derselben Fachregel wie Beobachtung und Schluss. Dadurch bekam seed 759226 der Weg [0,3] 2 Punkte, obwohl der trennende Filterbefund keine explizite Farbzuordnung enthält. Der Nachweisweg blieb damit unvollständig. Offen bleibt, ob das Modell mehr leistet als ein Zweischritt-Standardformat. Bisher wechselt die Fachlage im Kern nur mit carrier=seed%2; viele Seed-Unterschiede wirken dekorativ. Ungeprüft ist daher, ob Startbilddetails wirklich den Leistungsnachweis tragen oder nur Oberfläche sind."
+      },
+      "trace": [
+        {
+          "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+          "material": "Mischbild: Ein langer Fleck mittig wirkt graugrün; eine Nebenfärbung stört den Blick.",
+          "choices": [
+            "Rotfilter auflegen",
+            "Grünfilter auflegen",
+            "Blaufilter auflegen"
+          ],
+          "choice": 1
+        },
+        {
+          "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+          "material": "Mit Grünfilter wird die Fleckstelle unauffällig; sichtbar bleibt vor allem die überlagernde Schicht.",
+          "choices": [
+            "Rot trägt den Fleck",
+            "Grün trägt den Fleck",
+            "mit diesem Filter nicht entscheidbar",
+            "die andere Farbe ist nur Störung"
+          ],
+          "choice": 2
+        },
+        {
+          "prompt": "Lege genau einen Farbfilter auf und entscheide danach, welche Markierung den Fleck wirklich trägt.",
+          "material": "Mit Grünfilter wird die Fleckstelle unauffällig; sichtbar bleibt vor allem die überlagernde Schicht.",
+          "choices": []
+        }
+      ],
+      "decision": "Offen zurückgestellt",
+      "preview": true,
+      "basis": "M06-V01",
+      "codeHash": "fad77418a5a2eb7f0cb7fcc20d734b313a7f0b583b9af8c1ef2cac9982ba5fcf",
+      "approved": false
     }
   ],
   "focusCount": 6,
@@ -6255,6 +6320,13 @@
       "gegenfall": "Kleinster Gegenfall: seed 759226. Nach erstem Klick [1] lautet material sinngemäß: Grünfilter, Fleckstelle verschwindet im Hintergrund, sichtbar bleibt die überlagernde Schicht. Trotzdem wurde die direkte Farbbehauptung teils als Vollnachweis geführt. Das trennt die Hypothesen nicht.",
       "test": "Nächste prüfbare Änderung: Eine einzige Regel für carrier -> Filterrest -> zulässige Folgerung -> cases/score. Pflichttest: seed 759226 alle vier cases-Wege in play nachspielen; [0,0]=2 muss bleiben, [1,0]<2, [1,2] höchstens 1. Danach Spiegeltest mit Gegenfarbe und Musterquote prüfen.",
       "belegt": false
+    },
+    {
+      "id": "M06-V03",
+      "ursache": "Kleinste belegte Ursache: Vollwertung hing nicht strikt an derselben Fachregel wie Beobachtung und Schluss. Dadurch bekam seed 759226 der Weg [0,3] 2 Punkte, obwohl der trennende Filterbefund keine explizite Farbzuordnung enthält. Der Nachweisweg blieb damit unvollständig.",
+      "gegenfall": "Gegenfall: seed 759226. Erstfilter Rot, dann Aussage 3: [0,3] → 2. Beobachtung: Fleckstelle bleibt sichtbar, Grünschleier wird schwach. Das trägt nur „Rot trägt den Fleck“; die gewählte Aussage benennt keinen Träger. Früherer Erfolg bleibt: [0,0] → 2.",
+      "test": "Nächste prüfbare Änderung: Aussage 3 nie 2 Punkte; 2 nur bei trennendem Erstfilter und claim===carrier. Dann Pflichtlauf in cases und play für seeds 759226, 0, 1: [0,0]=2, [0,3]<2, [1,0]<2, [1,2]≤1, gespiegelt [1,1]=2 und cases=play.",
+      "belegt": false
     }
   ],
   "dismissed": [
@@ -6307,51 +6379,19 @@
         "Startmaterial wiederholt sich"
       ],
       "stand": "M05-V01"
-    }
-  ],
-  "active": {
-    "tag": "M06",
-    "target": {
+    },
+    {
       "titel": "Mikroskopbild durch Filtertest prüfen",
       "ziel": "SuS sollen einen Bildhinweis durch eigenen Filtertest absichern: erst genau einen Farbfilter auf ein Mischbild legen, dann dieselbe Struktur erneut prüfen und folgern, welche Markierung den Fleck wirklich trägt. Beobachtbarer Erfolg: einen Störeinfluss gezielt ausblenden und die Deutung mit der veränderten Sicht begründen.",
-      "fach": "Biologie/Naturwissenschaft 5–9: Beobachten, Modellieren, Störfaktoren trennen. Ungewöhnliche Handlung: nicht bloß benennen, sondern einen selbst erzeugten Sichtzustand herstellen, der die nächste fachliche Entscheidung verändert.",
-      "fehlstrategie": "Falsche Strategie: den auffälligsten Fleck direkt der hellsten Farbe zuschreiben oder alle Filter als bloße Ansichten behandeln. So kann die Endwahl geraten richtig sein, ohne gezeigt zu haben, dass eine überlagerte Zweitfärbung als Störung ausgeschlossen wurde.",
-      "vergleich": "Nächster guter Standard: Bild mit Auswahl oder Zuordnung „Welcher Farbstoff markiert?“. Neu hinzu kommt ein prüfbarer Nachweisweg: dieselbe Schlusswahl wird nach verschiedenem erstem Filter unterschiedlich bewertet, weil nur ein Filter die konkurrierenden Deutungen trennt. Ohne Filtertest wäre dieselbe Lösung voll möglich; dann ist das Modell gescheitert.",
-      "erfolg": "Vorab soll besser sein: Zwei erste Filter erzeugen sichtbar verschiedene Materialien; bei gleicher Folgeeingabe fällt die Bewertung verschieden aus. 2 Punkte nur bei trennendem Filter plus passender Folgerung, 1 bei sinnvoller Teildeutung oder „nicht entscheidbar“, 0 bei bloßem Raten. Kontrollfall: ein bereits guter trennender Weg bleibt voll gültig.",
-      "versagen": "Gescheitert ist die Fassung, wenn die richtige Markierung schon im Startbild eindeutig ist, wenn jeder Filter zur selben Deutung führt, wenn Vollpunkte über ein festes Klickmuster erreichbar sind oder wenn eine Reparatur einen bisher trennenden Kontrollfall entwertet."
-    },
-    "turn": 3,
-    "best": "M06-V01",
-    "last": "M06-V02",
-    "failed": {
-      "technik": 1
-    },
-    "open": [],
-    "phase": "Baue score und cases strikt aus einer Regel: 2 Punkte nur, wenn der Erstfilter die Fleckstelle als trennenden Sichtzustand erhält und die Folgerung dazu passt. Wenn die Fleckstelle verschwindet bzw. nur Störung bleibt: direkte Farbbehauptung nie 2, nur 'nicht entscheidbar' höchstens 1. Prüfe erneut: Pflicht: seed 759226 cases lesen, dann alle vier Wege in play nachspielen. [0,0]=2 muss bleiben. [1,0] muss unter 2 fallen, ideal 0; [1,2] höchstens 1. Zusätzlich gespiegelt für Gegenfarbe: bei passendem Seed [1,1]=2 und [0,1]<2. Gleiche Endwahl nach anderem Erstfilter muss verschieden bewertet werden. Kontrollfall: Früher Erfolg, erneut zu prüfen: seed 759226, [0,0]. Der Kontrollweg blieb als trennender Nachweis belegt und soll 2 Punkte behalten. Bereits belegt ist auch: verschiedene Erstfilter erzeugen verschiedenes Material nach dem ersten Klick; dieser Unterschied muss erhalten bleiben.",
-    "seeds": [
-      759226,
-      1408779,
-      2639811,
-      3684317,
-      4430344,
-      5149665,
-      6571558,
-      7118545,
-      8215109,
-      9121238,
-      10379832,
-      11669116,
-      12814238,
-      13499403,
-      14866108,
-      15896085,
-      16265424,
-      17043112,
-      18441869,
-      19491788
-    ],
-    "cause": "technik"
-  },
+      "mechanik": "carrier→obs→claim: obs 0 = Fleck bleibt trennend sichtbar; passende Farbfolgerung oder gleichwertige Ausschlussfolgerung geben 2. obs 1 oder 2 = kein trennender Nachweis; direkte Farbbehauptung nie 2, nur „nicht entscheidbar“ gibt 1.",
+      "entscheidung": "Offen zurückgestellt",
+      "grund": [
+        "Startmaterial wiederholt sich"
+      ],
+      "stand": "M06-V01"
+    }
+  ],
+  "active": null,
   "focusImage": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "reused": [
     {
