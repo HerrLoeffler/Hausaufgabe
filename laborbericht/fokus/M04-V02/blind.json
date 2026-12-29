@@ -1,0 +1,206 @@
+[
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Widerrufe genau einen Weitergabeschritt.",
+        "material": "Links: Die Halle bleibt zu. Rechts: Der Hof bleibt gesperrt. Mitte: schwarzes Brett.",
+        "choices": [
+          "Kiosk → schwarzes Brett",
+          "Sporthalle → schwarzes Brett",
+          "Marktstand → rechts",
+          "schwarzes Brett → rechts",
+          "schwarzes Brett → links"
+        ],
+        "choice": 3
+      },
+      {
+        "prompt": "Welche Meldung prüfst du jetzt zuerst?",
+        "material": "Widerrufen: schwarzes Brett → rechts. Übrig links: keine. Übrig rechts: keine.",
+        "choices": [
+          "Rechtsmeldung zuerst",
+          "Linksmeldung zuerst"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Folgere aus der veränderten Kette.",
+        "material": "Rechts zuerst: keine. Andere Meldung: keine.",
+        "choices": [
+          "Noch keine unabhängige Bestätigung",
+          "Jetzt unabhängig belegt"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Abgeschlossen.",
+        "material": "Links aus: keine. Rechts aus: keine.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      3,
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Ich sehe drei Orte: Links ist die Halle zu, rechts ist der Hof gesperrt, in der Mitte gibt es ein schwarzes Brett. Gefragt ist, genau einen Weitergabeschritt zu widerrufen.",
+        "huerde": "Es ist unklar, welcher einzelne Schritt vorher gemeint ist; ich wähle daher den naheliegendsten Schritt zum schwarzen Brett.",
+        "aktion": 3,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Es bleibt nur noch die Meldung rechts übrig, da bereits widerrufen wurde: schwarzes Brett → rechts. Daher prüfe ich rechts zuerst.",
+        "huerde": "Die Auswahl fragt nach zuerst, aber links gibt es laut Material keine übrig gebliebene Meldung.",
+        "aktion": 0,
+        "geraten": false
+      },
+      {
+        "beobachtung": "Rechts zuerst: keine. Andere Meldung: keine.",
+        "huerde": "Es gibt keine sichtbare unabhängige Bestätigung; die Kette bleibt leer.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 1,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Widerrufe genau einen Weitergabeschritt.",
+        "material": "Links: Die Halle bleibt zu. Rechts: Der Hof bleibt gesperrt. Mitte: schwarzes Brett.",
+        "choices": [
+          "Kiosk → schwarzes Brett",
+          "Sporthalle → schwarzes Brett",
+          "Marktstand → rechts",
+          "schwarzes Brett → rechts",
+          "schwarzes Brett → links"
+        ],
+        "choice": 4
+      },
+      {
+        "prompt": "Welche Meldung prüfst du jetzt zuerst?",
+        "material": "Widerrufen: schwarzes Brett → links. Übrig links: keine. Übrig rechts: keine.",
+        "choices": [
+          "Rechtsmeldung zuerst",
+          "Linksmeldung zuerst"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Folgere aus der veränderten Kette.",
+        "material": "Links zuerst: keine. Andere Meldung: keine.",
+        "choices": [
+          "Noch keine unabhängige Bestätigung",
+          "Jetzt unabhängig belegt"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Abgeschlossen.",
+        "material": "Links aus: keine. Rechts aus: keine.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      4,
+      1,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "In der Mitte steht ein schwarzes Brett. Ein Weitergabeschritt soll widerrufen werden, also passt am ehesten ein Schritt mit schwarzem Brett als Ziel oder Quelle.",
+        "huerde": "Unklar war, ob \"Weitergabeschritt\" eher eine Weiterleitung von links nach rechts oder umgekehrt meint.",
+        "aktion": 4,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Ich prüfe zuerst die Linksmeldung, weil nach dem Widerruf vom schwarzen Brett links nichts mehr übrig ist. Die rechte Meldung ist auch leer.",
+        "huerde": "Es war schwer verständlich, weil nach dem Widerruf beide Seiten als leer angegeben sind.",
+        "aktion": 1,
+        "geraten": false
+      },
+      {
+        "beobachtung": "Ich sehe links und andere Meldung jeweils: keine.",
+        "huerde": "Unklar war, dass beide Seiten keine Meldung haben; ich deute das als noch nicht unabhängig belegt.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Widerrufe genau einen Weitergabeschritt.",
+        "material": "Links: Die Halle bleibt zu. Rechts: Der Hof bleibt gesperrt. Mitte: Aushang.",
+        "choices": [
+          "Kiosk → Aushang",
+          "Bibliothek → Aushang",
+          "Aushang → links",
+          "Werkstatt → rechts",
+          "Aushang → rechts"
+        ],
+        "choice": 4
+      },
+      {
+        "prompt": "Welche Meldung prüfst du jetzt zuerst?",
+        "material": "Widerrufen: Aushang → rechts. Übrig links: keine. Übrig rechts: keine.",
+        "choices": [
+          "Rechtsmeldung zuerst",
+          "Linksmeldung zuerst"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Folgere aus der veränderten Kette.",
+        "material": "Rechts zuerst: keine. Andere Meldung: keine.",
+        "choices": [
+          "Jetzt unabhängig belegt",
+          "Noch keine unabhängige Bestätigung"
+        ],
+        "choice": 1
+      },
+      {
+        "prompt": "Abgeschlossen.",
+        "material": "Links aus: keine. Rechts aus: keine.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      4,
+      0,
+      1
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es soll genau ein Weitergabeschritt widerrufen werden. Sichtbar sind Links/Hof/Halle sowie ein Aushang in der Mitte.",
+        "huerde": "Es ist unklar, welcher der sichtbaren Wege der gemeinte Weitergabeschritt ist; am naheliegendsten ist der Schritt vom Aushang weiter nach rechts, weil dort ebenfalls ein Ziel genannt wird.",
+        "aktion": 4,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Es gibt jetzt keine übrig gebliebenen Meldungen links oder rechts; sichtbar ist nur: Widerrufen Aushang → rechts.",
+        "huerde": "Die Frage verlangt eine Prüf-Reihenfolge, aber links und rechts sind gleich leer. Die erste Schwierigkeit ist, dass aus dem Material keine echte Unterscheidung hervorgeht.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Rechts zuerst: keine. Andere Meldung: keine.",
+        "huerde": "Es ist nur sichtbar, dass beide Meldungen keine haben; damit fehlt noch eine unabhängige Bestätigung.",
+        "aktion": 1,
+        "geraten": false
+      }
+    ],
+    "profil": "transfer"
+  }
+]
