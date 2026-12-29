@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Ich prüfe die blaue Lampe als Beleg. Aktueller Zustand: rot an, gelb aus, blau an.",
+  "huerde": "Die Frage verlangt eine einzelne Lampe; der vorherige Schritt zeigt nur den Zustand nach der Trennung, daher muss ich die passende Lampe aus den sichtbaren Optionen wählen.",
+  "aktion": 1,
+  "geraten": false
+}
