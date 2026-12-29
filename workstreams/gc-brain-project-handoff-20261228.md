@@ -91,3 +91,9 @@ Diese Fortschreibung aktualisiert nur die nachfolgend bestätigten Teilumfänge.
 - **GC-PEDAGOGY-KB-01 / GC-AI-ROUTING-02:** Zwölf pädagogische Regeln sind separat gesichert, ohne Laufzeitanbindung. Kein KI- oder Stripe-Dauerbetrieb und keine öffentliche Umschaltung aus diesen Ständen ableiten.
 
 Quelle ist die koordinierte bestätigte Betreiberübergabe; kein neuer Betriebs-, Daten-, Anmelde-, Rollen- oder Modellvorgang durch diesen Dokumentationswriter. Die noch offenen aktiven Betriebs-/Zugangs- und vollständigen Migrationsnachweise bleiben eigenständige nächste Stufen. Frühere Belege und der Main-/Devstatus-Bezug bleiben unverändert.
+
+## 29.12.2026 · Begrenzte Oskar-Aktivierung 10:35:32 UTC
+
+**GC-EXTENDED-QUESTION-TYPES-01 / OSKAR-0b9f576c / GC-RELEASE-06:** Der koordinierte Betreiberbeleg oskar31/ACTIVE.json bestätigt die Aktivierung des 550-Dateien-Stands auf dem bestehenden dauerhaften Privatdienst um 10:35:32 UTC. Kein neuer Dienst wurde dafür eingerichtet. Die geschützte Route verweigert den abgemeldeten Zugriff; der bestehende Login bleibt der Zugangsweg. Dies belegt die Aktivierung und die anonyme Zugriffssperre, noch keine angemeldete Bedienung und keinen KI-Betrieb.
+
+Die Oskar-Änderungen sind fenstergebunden. Eigene Tests bleiben laut Übergabe dauerhaft; bisherige Alttests werden getrennt geführt. Eine neue angemeldete Bedien- oder Persistenzprüfung wurde durch diesen Dokumentationsnachtrag nicht ausgeführt. Andere offene Betriebs-/Migrationsgrenzen bleiben erhalten. Keine Kontodetails, Mailadressen, neue Infrastruktur oder Datenübertragung in dieser Fortschreibung; keine öffentliche Umschaltung.

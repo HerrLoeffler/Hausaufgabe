@@ -1004,3 +1004,10 @@ Nur koordinierte Metadatenfortschreibung; tatsächliche spätere Einsätze erst 
 - [ ] **GC-PEDAGOGY-KB-01 / GC-AI-ROUTING-02** · Zwölf separat gesicherte pädagogische Regeln besitzen keine Laufzeitanbindung. KI-/Stripe-Dauerbetrieb und öffentliche Umschaltung bleiben unbelegt.
 
 Nur bestätigte Metadaten; alte Bestände und Belege getrennt bewahren. [Aktueller Umfang und Grenzen](workstreams/gc-brain-project-handoff-20261228.md).
+
+### 29.12.2026 · Oskar-Aktivierung 10:35:32 UTC
+
+- [x] **GC-EXTENDED-QUESTION-TYPES-01 / OSKAR-0b9f576c / GC-RELEASE-06** · 550-Dateien-Stand laut Betreiberbeleg oskar31/ACTIVE.json auf bestehendem dauerhaften Privatdienst aktiviert; abgemeldete geschützte Route gesperrt, bestehender Login. Kein neuer Dienst.
+- [ ] Angemeldete Bedienung und KI-Betrieb für diesen Stand weiterhin gesondert nachweisen. Fenstergebundene Oskar-Änderungen, dauerhaft geführte eigene Tests und getrennte Alttests nicht gleichsetzen.
+
+Nur gesicherte Metadatenfortschreibung; keine weitere Infrastruktur-, Rollen-, Daten- oder Produktaktion. [Einordnung](workstreams/gc-brain-project-handoff-20261228.md).
