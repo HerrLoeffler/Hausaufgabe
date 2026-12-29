@@ -1,0 +1,6 @@
+{
+  "beobachtung": "Es gibt vier Arten: Barsch, Grille, Kaefer und Schnecke. Es soll zuerst genau eine Art entfernt werden.",
+  "huerde": "Ich soll prüfen, ob Barsch die Grille direkt frisst oder nur über Kaefer wirkt; das ist aus den sichtbaren Angaben nicht eindeutig als Kette ablesbar.",
+  "aktion": 0,
+  "geraten": true
+}
