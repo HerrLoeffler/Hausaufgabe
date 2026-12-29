@@ -1,0 +1,8 @@
+{
+  "befund": "Hauptmangel bleibt fachlogisch: Vollwertung ist nicht aus derselben Trennregel abgeleitet wie der sichtbare Restzustand. Belegt an seed 220641: fachlich symmetrische Seiten-Widerrufe werden ungleich bewertet; damit hängt 2 Punkte noch an Positionslogik statt an beobachteter Quellenabhängigkeit.",
+  "auftrag": "Baue Kanten, erreichbare Ursprünge je Meldung nach genau einem Widerruf und Score aus EINER Datenquelle. Definiere 2 Punkte nur dann, wenn der Widerruf genau auf einer Seite einen Ursprung entfernt, die andere Seite ihn behält und die Schlusswahl dazu passt. Symmetrische Seitenfälle gleich bewerten; Stammkante max. 1.",
+  "gegenprobe": "Pflicht: seed 220641. Ein trennender Seiten-Widerruf + passende Schlusswahl =2. Der symmetrische Gegen-Seitenwiderruf mit gleicher Fachlage ebenfalls =2. Stammkanten-Widerruf + gleiche Schlusswahl <2. Mindestens ein weiterer erster Widerruf mit derselben Schlusswahl =0/1. cases aus derselben Regel ableiten.",
+  "ruecknahme": "Zurücknehmen, falls 2 Punkte weiter über feste Kantenposition, links/rechts-Sonderfall oder hart codierte solution/alternative entstehen; ebenso wenn material nach Schritt 1 nicht genau die für die Bewertung genutzten Restursprünge zeigt.",
+  "ursache": "fachlogik",
+  "behalten": false
+}
