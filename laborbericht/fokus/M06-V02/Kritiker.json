@@ -1,0 +1,8 @@
+{
+  "beobachtung": "Vollpunkte hängen nicht am trennenden Filter. In score() gibt auch der Gegenfilter 2 Punkte, wenn danach die Trägerfarbe genannt wird. Damit ist der Nachweisweg nicht unterscheidbar; dieselbe Endwahl wird trotz anderer Beobachtung gleich bewertet.",
+  "gegenfall": "Kürzester Gegenfall: gerader seed, z.B. 759226. [0,0] => 2 und [1,0] => 2. Nach 1. Klick ist material verschieden, aber gleiche Schlusswahl erhält gleich viele Punkte. Das widerspricht dem Erfolgskriterium. Zufall bleibt hoch: 129/528 ≈ 24%, passend zu 2 Volltreffern unter 9 Endpfaden.",
+  "eingriff": "Für obs(filter)===1 darf die direkte Farbbehauptung nicht 2 geben. Dann nur 1 für „nicht entscheidbar“ oder 0 für falsche Überdeutung; 2 nur bei trennendem Filter obs===0 plus passender Folgerung. cases.alternative muss dann aus derselben Regel neu berechnet werden, nicht als zweiter Vollweg bestehen.",
+  "kontrolle": "Kontrollfall bleibt: seed 759226, [0,0] muss weiter 2 geben. Gegenprobe danach: derselbe seed, [1,0] muss <2 sein, ideal 0; [1,2] höchstens 1. Für ungeraden seed spiegeln: [1,1]=2, [0,1]<2. Erst dann ist gleicher Endsatz nach anderem Erstfilter wirklich verschieden bewertet.",
+  "ursache": "fachlogik",
+  "urteil": "widerspruch"
+}
