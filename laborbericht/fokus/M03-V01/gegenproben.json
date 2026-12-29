@@ -1,0 +1,266 @@
+{
+  "blindeWege": [
+    {
+      "profil": "erstkontakt",
+      "aktionen": [
+        0,
+        3,
+        0
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Unklar ist, welcher Schritt genau mit „abgeschaltet“ gemeint ist; ich nehme den ersten Schritt als naheliegend an.",
+        "Es ist nicht ganz klar, ob die Testzahl besonders gewählt werden soll, um A und B zu unterscheiden.",
+        "Der erste Schritt ist ausgeschaltet, deshalb entscheidet nur die Wirkung des zweiten Schritts."
+      ]
+    },
+    {
+      "profil": "unsicher",
+      "aktionen": [
+        0,
+        0,
+        0
+      ],
+      "fertig": true,
+      "punkte": 2,
+      "huerden": [
+        "Die Formulierung \"Schalte genau einen Schritt ab\" ist unklar, weil nicht sicher ist, ob der erste oder der zweite Rechenschritt gemeint ist.",
+        "Etwas schwer verständlich war, was mit „Der erste Schritt ist aus“ genau gemeint ist.",
+        "Die Formulierung „Erster Schritt aus“ war etwas schwer verständlich."
+      ]
+    },
+    {
+      "profil": "transfer",
+      "aktionen": [
+        0,
+        0,
+        0
+      ],
+      "fertig": true,
+      "punkte": 0,
+      "huerden": [
+        "Unklar ist, welcher Schritt als sinnvoller anderer Weg gemeint ist.",
+        "Die frühere Wahl schaltete den ersten Schritt ab, daher muss ich nur den verbleibenden Schritt als Test beachten. Ich nehme 0 als einfache T",
+        "Unklar ist, ob der ausgeschaltete erste Schritt zu A oder B gehört."
+      ]
+    }
+  ],
+  "weg": [
+    {
+      "prompt": "Schalte genau einen Schritt ab, teste dann eine Zahl und entscheide.",
+      "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3.",
+      "choices": [
+        "ersten Schritt ausschalten",
+        "zweiten Schritt ausschalten"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Wähle jetzt eine Testzahl.",
+      "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Der erste Schritt ist aus. Jetzt wirkt nur noch Schritt 2.",
+      "choices": [
+        "0",
+        "1",
+        "3",
+        "5"
+      ],
+      "choice": 3
+    },
+    {
+      "prompt": "Welche volle Regel passt dazu?",
+      "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Erster Schritt aus. Test 5 ergibt 8.",
+      "choices": [
+        "A: ·2 dann +3",
+        "B: ·2 dann -3"
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Fertig.",
+      "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Test 5 ergab 8.",
+      "choices": []
+    }
+  ],
+  "vergleich": [
+    {
+      "seed": 144193,
+      "weg": [
+        0,
+        0,
+        0
+      ],
+      "gegenweg": [
+        1,
+        0,
+        0
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Schalte genau einen Schritt ab, teste dann eine Zahl und entscheide.",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3.",
+            "choices": [
+              "ersten Schritt ausschalten",
+              "zweiten Schritt ausschalten"
+            ]
+          },
+          {
+            "prompt": "Wähle jetzt eine Testzahl.",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Der erste Schritt ist aus. Jetzt wirkt nur noch Schritt 2.",
+            "choices": [
+              "0",
+              "1",
+              "3",
+              "5"
+            ]
+          },
+          {
+            "prompt": "Welche volle Regel passt dazu?",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Erster Schritt aus. Test 0 ergibt 3.",
+            "choices": [
+              "A: ·2 dann +3",
+              "B: ·2 dann -3"
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Test 0 ergab 3.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Schalte genau einen Schritt ab, teste dann eine Zahl und entscheide.",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3.",
+            "choices": [
+              "ersten Schritt ausschalten",
+              "zweiten Schritt ausschalten"
+            ]
+          },
+          {
+            "prompt": "Wähle jetzt eine Testzahl.",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Der zweite Schritt ist aus. Jetzt wirkt nur noch Schritt 1.",
+            "choices": [
+              "0",
+              "1",
+              "3",
+              "5"
+            ]
+          },
+          {
+            "prompt": "Welche volle Regel passt dazu?",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Zweiter Schritt aus. Test 0 ergibt 0.",
+            "choices": [
+              "A: ·2 dann +3",
+              "B: ·2 dann -3"
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Test 0 ergab 0.",
+            "choices": []
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1612857,
+      "weg": [
+        0,
+        0,
+        0
+      ],
+      "gegenweg": [
+        1,
+        0,
+        0
+      ],
+      "ausgang": {
+        "ok": true,
+        "score": 2,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Schalte genau einen Schritt ab, teste dann eine Zahl und entscheide.",
+            "material": "Kandidaten: A: ·4 dann +3 oder B: ·4 dann -3.",
+            "choices": [
+              "ersten Schritt ausschalten",
+              "zweiten Schritt ausschalten"
+            ]
+          },
+          {
+            "prompt": "Wähle jetzt eine Testzahl.",
+            "material": "Kandidaten: A: ·4 dann +3 oder B: ·4 dann -3. Der erste Schritt ist aus. Jetzt wirkt nur noch Schritt 2.",
+            "choices": [
+              "0",
+              "1",
+              "2",
+              "5"
+            ]
+          },
+          {
+            "prompt": "Welche volle Regel passt dazu?",
+            "material": "Kandidaten: A: ·4 dann +3 oder B: ·4 dann -3. Erster Schritt aus. Test 0 ergibt 3.",
+            "choices": [
+              "A: ·4 dann +3",
+              "B: ·4 dann -3"
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Kandidaten: A: ·4 dann +3 oder B: ·4 dann -3. Test 0 ergab 3.",
+            "choices": []
+          }
+        ]
+      },
+      "geaendert": {
+        "ok": true,
+        "score": 1,
+        "done": true,
+        "trace": [
+          {
+            "prompt": "Schalte genau einen Schritt ab, teste dann eine Zahl und entscheide.",
+            "material": "Kandidaten: A: ·4 dann +3 oder B: ·4 dann -3.",
+            "choices": [
+              "ersten Schritt ausschalten",
+              "zweiten Schritt ausschalten"
+            ]
+          },
+          {
+            "prompt": "Wähle jetzt eine Testzahl.",
+            "material": "Kandidaten: A: ·4 dann +3 oder B: ·4 dann -3. Der zweite Schritt ist aus. Jetzt wirkt nur noch Schritt 1.",
+            "choices": [
+              "0",
+              "1",
+              "2",
+              "5"
+            ]
+          },
+          {
+            "prompt": "Welche volle Regel passt dazu?",
+            "material": "Kandidaten: A: ·4 dann +3 oder B: ·4 dann -3. Zweiter Schritt aus. Test 0 ergibt 0.",
+            "choices": [
+              "A: ·4 dann +3",
+              "B: ·4 dann -3"
+            ]
+          },
+          {
+            "prompt": "Fertig.",
+            "material": "Kandidaten: A: ·4 dann +3 oder B: ·4 dann -3. Test 0 ergab 0.",
+            "choices": []
+          }
+        ]
+      }
+    }
+  ],
+  "fruehereFehler": []
+}

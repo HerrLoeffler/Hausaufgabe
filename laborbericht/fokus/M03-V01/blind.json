@@ -1,0 +1,203 @@
+[
+  {
+    "ok": true,
+    "score": 2,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Schalte genau einen Schritt ab, teste dann eine Zahl und entscheide.",
+        "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3.",
+        "choices": [
+          "ersten Schritt ausschalten",
+          "zweiten Schritt ausschalten"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Wähle jetzt eine Testzahl.",
+        "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Der erste Schritt ist aus. Jetzt wirkt nur noch Schritt 2.",
+        "choices": [
+          "0",
+          "1",
+          "3",
+          "5"
+        ],
+        "choice": 3
+      },
+      {
+        "prompt": "Welche volle Regel passt dazu?",
+        "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Erster Schritt aus. Test 5 ergibt 8.",
+        "choices": [
+          "A: ·2 dann +3",
+          "B: ·2 dann -3"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Test 5 ergab 8.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      3,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es gibt zwei mögliche Schritte: erst ·2 dann +3 oder erst ·2 dann -3.",
+        "huerde": "Unklar ist, welcher Schritt genau mit „abgeschaltet“ gemeint ist; ich nehme den ersten Schritt als naheliegend an.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Es gibt vier Testzahlen: 0, 1, 3, 5. Der erste Schritt ist schon aus, also wirkt nur noch der zweite Schritt.",
+        "huerde": "Es ist nicht ganz klar, ob die Testzahl besonders gewählt werden soll, um A und B zu unterscheiden.",
+        "aktion": 3,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Mit dem ersten Schritt aus bleibt nur Schritt 2. Bei Test 5 ergibt sich 8, also passt +3.",
+        "huerde": "Der erste Schritt ist ausgeschaltet, deshalb entscheidet nur die Wirkung des zweiten Schritts.",
+        "aktion": 0,
+        "geraten": false
+      }
+    ],
+    "profil": "erstkontakt"
+  },
+  {
+    "ok": true,
+    "score": 2,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Schalte genau einen Schritt ab, teste dann eine Zahl und entscheide.",
+        "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3.",
+        "choices": [
+          "ersten Schritt ausschalten",
+          "zweiten Schritt ausschalten"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Wähle jetzt eine Testzahl.",
+        "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Der erste Schritt ist aus. Jetzt wirkt nur noch Schritt 2.",
+        "choices": [
+          "0",
+          "1",
+          "3",
+          "5"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Welche volle Regel passt dazu?",
+        "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Erster Schritt aus. Test 0 ergibt 3.",
+        "choices": [
+          "A: ·2 dann +3",
+          "B: ·2 dann -3"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Kandidaten: A: ·2 dann +3 oder B: ·2 dann -3. Test 0 ergab 3.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Ich lese: Zuerst gibt es zwei Kandidaten für die Rechenregel, danach soll genau ein Schritt ausgeschaltet werden und dann eine Zahl getestet werden. Schwer verständlich ist, ob mit \"ersten\" oder \"zweiten\" Schritt das Rechnen im Kandidaten oder das Auswählen gemeint ist.",
+        "huerde": "Die Formulierung \"Schalte genau einen Schritt ab\" ist unklar, weil nicht sicher ist, ob der erste oder der zweite Rechenschritt gemeint ist.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Ich nehme an, dass nur Schritt 2 wirkt. Bei A wird dann +3, bei B wird dann -3 gemacht.",
+        "huerde": "Etwas schwer verständlich war, was mit „Der erste Schritt ist aus“ genau gemeint ist.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Erster Schritt aus, Test 0 ergibt 3. Dann passt nach dem zweiten Schritt eher +3.",
+        "huerde": "Die Formulierung „Erster Schritt aus“ war etwas schwer verständlich.",
+        "aktion": 0,
+        "geraten": false
+      }
+    ],
+    "profil": "unsicher"
+  },
+  {
+    "ok": true,
+    "score": 0,
+    "done": true,
+    "trace": [
+      {
+        "prompt": "Schalte genau einen Schritt ab, teste dann eine Zahl und entscheide.",
+        "material": "Kandidaten: A: ·2 dann +5 oder B: ·2 dann -5.",
+        "choices": [
+          "ersten Schritt ausschalten",
+          "zweiten Schritt ausschalten"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Wähle jetzt eine Testzahl.",
+        "material": "Kandidaten: A: ·2 dann +5 oder B: ·2 dann -5. Der erste Schritt ist aus. Jetzt wirkt nur noch Schritt 2.",
+        "choices": [
+          "0",
+          "1",
+          "2",
+          "5"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Welche volle Regel passt dazu?",
+        "material": "Kandidaten: A: ·2 dann +5 oder B: ·2 dann -5. Erster Schritt aus. Test 0 ergibt -5.",
+        "choices": [
+          "A: ·2 dann +5",
+          "B: ·2 dann -5"
+        ],
+        "choice": 0
+      },
+      {
+        "prompt": "Fertig.",
+        "material": "Kandidaten: A: ·2 dann +5 oder B: ·2 dann -5. Test 0 ergab -5.",
+        "choices": []
+      }
+    ],
+    "aktionen": [
+      0,
+      0,
+      0
+    ],
+    "beobachtungen": [
+      {
+        "beobachtung": "Es gibt zwei mögliche Schritte: ·2 dann +5 oder ·2 dann -5.",
+        "huerde": "Unklar ist, welcher Schritt als sinnvoller anderer Weg gemeint ist.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Jetzt wirkt nur noch Schritt 2; sichtbar sind die Testzahlen 0, 1, 2, 5.",
+        "huerde": "Die frühere Wahl schaltete den ersten Schritt ab, daher muss ich nur den verbleibenden Schritt als Test beachten. Ich nehme 0 als einfache Testzahl.",
+        "aktion": 0,
+        "geraten": true
+      },
+      {
+        "beobachtung": "Der Test 0 ergibt -5, und nur Schritt 2 wirkt.",
+        "huerde": "Unklar ist, ob der ausgeschaltete erste Schritt zu A oder B gehört.",
+        "aktion": 0,
+        "geraten": true
+      }
+    ],
+    "profil": "transfer"
+  }
+]
