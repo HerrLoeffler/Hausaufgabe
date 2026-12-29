@@ -1,0 +1,802 @@
+{
+  "ok": false,
+  "passed": 15,
+  "total": 22,
+  "defects": [
+    {
+      "seed": 3199761,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "also": 220641
+    }
+  ],
+  "public": [
+    {
+      "seed": 220641,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Die Halle bleibt zu. Rechts: Der Hof bleibt gesperrt. Mitte: schwarzes Brett.",
+      "choices": [
+        "Kiosk → schwarzes Brett",
+        "Sporthalle → schwarzes Brett",
+        "Marktstand → rechts",
+        "schwarzes Brett → rechts",
+        "schwarzes Brett → links"
+      ]
+    },
+    {
+      "seed": 1340015,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Die Brücke bleibt offen. Rechts: Die Halle bleibt zu. Mitte: Aushang.",
+      "choices": [
+        "Aushang → links",
+        "Aushang → rechts",
+        "Marktstand → Aushang",
+        "Büro → Aushang",
+        "Sporthalle → rechts"
+      ]
+    },
+    {
+      "seed": 2865302,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Der Markt fällt aus. Rechts: Die Brücke bleibt offen. Mitte: Rundruf.",
+      "choices": [
+        "Chor → Rundruf",
+        "Verein → Rundruf",
+        "Rundruf → links",
+        "Archiv → links",
+        "Rundruf → rechts"
+      ]
+    },
+    {
+      "seed": 3199761,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Die Halle bleibt zu. Rechts: Der Hof bleibt gesperrt. Mitte: schwarzes Brett.",
+      "choices": [
+        "Kiosk → schwarzes Brett",
+        "Sporthalle → schwarzes Brett",
+        "Marktstand → rechts",
+        "schwarzes Brett → rechts",
+        "schwarzes Brett → links"
+      ]
+    },
+    {
+      "seed": 4365926,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Der Markt fällt aus. Rechts: Die Brücke bleibt offen. Mitte: Rundruf.",
+      "choices": [
+        "Chor → Rundruf",
+        "Verein → Rundruf",
+        "Archiv → links",
+        "Rundruf → rechts",
+        "Rundruf → links"
+      ]
+    },
+    {
+      "seed": 5897253,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Der Hof bleibt gesperrt. Rechts: Der Hof bleibt gesperrt. Mitte: schwarzes Brett.",
+      "choices": [
+        "schwarzes Brett → links",
+        "Kiosk → schwarzes Brett",
+        "Sporthalle → schwarzes Brett",
+        "Marktstand → rechts",
+        "schwarzes Brett → rechts"
+      ]
+    },
+    {
+      "seed": 6455251,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Die Probe startet heute. Rechts: Die Halle bleibt zu. Mitte: Gruppe.",
+      "choices": [
+        "Büro → Gruppe",
+        "Chor → Gruppe",
+        "Sekretariat → rechts",
+        "Gruppe → rechts",
+        "Gruppe → links"
+      ]
+    },
+    {
+      "seed": 7132788,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Der Termin wechselt. Rechts: Die Probe startet heute. Mitte: Zettel.",
+      "choices": [
+        "Zettel → links",
+        "Sekretariat → Zettel",
+        "Archiv → Zettel",
+        "Verein → links",
+        "Zettel → rechts"
+      ]
+    },
+    {
+      "seed": 8564534,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Der Markt fällt aus. Rechts: Die Brücke bleibt offen. Mitte: Rundruf.",
+      "choices": [
+        "Verein → Rundruf",
+        "Rundruf → rechts",
+        "Archiv → links",
+        "Chor → Rundruf",
+        "Rundruf → links"
+      ]
+    },
+    {
+      "seed": 9576723,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Die Probe startet heute. Rechts: Die Halle bleibt zu. Mitte: schwarzes Brett.",
+      "choices": [
+        "schwarzes Brett → links",
+        "Büro → schwarzes Brett",
+        "Werkstatt → schwarzes Brett",
+        "Bibliothek → rechts",
+        "schwarzes Brett → rechts"
+      ]
+    },
+    {
+      "seed": 10610706,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Das Fest beginnt früher. Rechts: Die Brücke bleibt offen. Mitte: Zettel.",
+      "choices": [
+        "Chor → Zettel",
+        "Busfahrer → Zettel",
+        "Café → links",
+        "Zettel → rechts",
+        "Zettel → links"
+      ]
+    },
+    {
+      "seed": 11822167,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Die Brücke bleibt offen. Rechts: Die Halle bleibt zu. Mitte: Gruppe.",
+      "choices": [
+        "Büro → Gruppe",
+        "Chor → Gruppe",
+        "Gruppe → links",
+        "Sekretariat → rechts",
+        "Gruppe → rechts"
+      ]
+    },
+    {
+      "seed": 12170297,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Die Halle bleibt zu. Rechts: Der Hof bleibt gesperrt. Mitte: Aushang.",
+      "choices": [
+        "Kiosk → Aushang",
+        "Bibliothek → Aushang",
+        "Aushang → links",
+        "Werkstatt → rechts",
+        "Aushang → rechts"
+      ]
+    },
+    {
+      "seed": 13790204,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Der Termin wechselt. Rechts: Die Probe startet heute. Mitte: Rundruf.",
+      "choices": [
+        "Café → Rundruf",
+        "Rundruf → rechts",
+        "Busfahrer → links",
+        "Sekretariat → Rundruf",
+        "Rundruf → links"
+      ]
+    },
+    {
+      "seed": 14512138,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Das Fest beginnt früher. Rechts: Die Brücke bleibt offen. Mitte: Chatkanal.",
+      "choices": [
+        "Chatkanal → links",
+        "Chor → Chatkanal",
+        "Büro → Chatkanal",
+        "Kiosk → links",
+        "Chatkanal → rechts"
+      ]
+    },
+    {
+      "seed": 15040726,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Der Markt fällt aus. Rechts: Die Brücke bleibt offen. Mitte: Chatkanal.",
+      "choices": [
+        "Chor → Chatkanal",
+        "Büro → Chatkanal",
+        "Kiosk → links",
+        "Chatkanal → rechts",
+        "Chatkanal → links"
+      ]
+    },
+    {
+      "seed": 16867354,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Das Fest beginnt früher. Rechts: Die Brücke bleibt offen. Mitte: Chatkanal.",
+      "choices": [
+        "Büro → Chatkanal",
+        "Chatkanal → rechts",
+        "Kiosk → links",
+        "Chor → Chatkanal",
+        "Chatkanal → links"
+      ]
+    },
+    {
+      "seed": 17276584,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Der Bus kommt später. Rechts: Die Probe startet heute. Mitte: Chatkanal.",
+      "choices": [
+        "Kiosk → Chatkanal",
+        "Chatkanal → rechts",
+        "Büro → links",
+        "Sekretariat → Chatkanal",
+        "Chatkanal → links"
+      ]
+    },
+    {
+      "seed": 18062216,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Der Bus kommt später. Rechts: Die Probe startet heute. Mitte: Rundruf.",
+      "choices": [
+        "Sekretariat → Rundruf",
+        "Café → Rundruf",
+        "Busfahrer → links",
+        "Rundruf → rechts",
+        "Rundruf → links"
+      ]
+    },
+    {
+      "seed": 19504794,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Das Fest beginnt früher. Rechts: Die Brücke bleibt offen. Mitte: Zettel.",
+      "choices": [
+        "Busfahrer → Zettel",
+        "Zettel → rechts",
+        "Café → links",
+        "Chor → Zettel",
+        "Zettel → links"
+      ]
+    },
+    {
+      "seed": 31993905,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Die Halle bleibt zu. Rechts: Der Hof bleibt gesperrt. Mitte: schwarzes Brett.",
+      "choices": [
+        "schwarzes Brett → links",
+        "schwarzes Brett → rechts",
+        "Sporthalle → schwarzes Brett",
+        "Kiosk → schwarzes Brett",
+        "Marktstand → rechts"
+      ]
+    },
+    {
+      "seed": 54719057,
+      "prompt": "Widerrufe genau einen Weitergabeschritt.",
+      "material": "Links: Die Halle bleibt zu. Rechts: Der Hof bleibt gesperrt. Mitte: Aushang.",
+      "choices": [
+        "Kiosk → Aushang",
+        "Bibliothek → Aushang",
+        "Aushang → links",
+        "Werkstatt → rechts",
+        "Aushang → rechts"
+      ]
+    }
+  ],
+  "private": [
+    {
+      "seed": 220641,
+      "solution": [
+        3,
+        0,
+        1
+      ],
+      "alternative": [
+        3,
+        1,
+        1
+      ],
+      "partial": [
+        4,
+        0,
+        0
+      ],
+      "wrong": [
+        4,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 1340015,
+      "solution": [
+        1,
+        0,
+        0
+      ],
+      "alternative": [
+        1,
+        1,
+        0
+      ],
+      "partial": [
+        0,
+        0,
+        1
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 2865302,
+      "solution": [
+        2,
+        0,
+        0
+      ],
+      "alternative": [
+        2,
+        1,
+        0
+      ],
+      "partial": [
+        4,
+        0,
+        1
+      ],
+      "wrong": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 3199761,
+      "solution": [
+        3,
+        0,
+        1
+      ],
+      "alternative": [
+        3,
+        1,
+        1
+      ],
+      "partial": [
+        4,
+        0,
+        0
+      ],
+      "wrong": [
+        4,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 4365926,
+      "solution": [
+        4,
+        0,
+        0
+      ],
+      "alternative": [
+        4,
+        1,
+        0
+      ],
+      "partial": [
+        3,
+        0,
+        1
+      ],
+      "wrong": [
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 5897253,
+      "solution": [
+        4,
+        0,
+        1
+      ],
+      "alternative": [
+        4,
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 6455251,
+      "solution": [
+        3,
+        0,
+        0
+      ],
+      "alternative": [
+        3,
+        1,
+        0
+      ],
+      "partial": [
+        4,
+        0,
+        1
+      ],
+      "wrong": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 7132788,
+      "solution": [
+        0,
+        0,
+        1
+      ],
+      "alternative": [
+        0,
+        1,
+        1
+      ],
+      "partial": [
+        4,
+        0,
+        0
+      ],
+      "wrong": [
+        4,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 8564534,
+      "solution": [
+        4,
+        0,
+        0
+      ],
+      "alternative": [
+        4,
+        1,
+        0
+      ],
+      "partial": [
+        1,
+        0,
+        1
+      ],
+      "wrong": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 9576723,
+      "solution": [
+        4,
+        0,
+        1
+      ],
+      "alternative": [
+        4,
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 10610706,
+      "solution": [
+        4,
+        0,
+        1
+      ],
+      "alternative": [
+        4,
+        1,
+        1
+      ],
+      "partial": [
+        3,
+        0,
+        0
+      ],
+      "wrong": [
+        3,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 11822167,
+      "solution": [
+        4,
+        0,
+        0
+      ],
+      "alternative": [
+        4,
+        1,
+        0
+      ],
+      "partial": [
+        2,
+        0,
+        1
+      ],
+      "wrong": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 12170297,
+      "solution": [
+        4,
+        0,
+        0
+      ],
+      "alternative": [
+        4,
+        1,
+        0
+      ],
+      "partial": [
+        2,
+        0,
+        1
+      ],
+      "wrong": [
+        2,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 13790204,
+      "solution": [
+        4,
+        0,
+        0
+      ],
+      "alternative": [
+        4,
+        1,
+        0
+      ],
+      "partial": [
+        1,
+        0,
+        1
+      ],
+      "wrong": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 14512138,
+      "solution": [
+        0,
+        0,
+        0
+      ],
+      "alternative": [
+        0,
+        1,
+        0
+      ],
+      "partial": [
+        4,
+        0,
+        1
+      ],
+      "wrong": [
+        4,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 15040726,
+      "solution": [
+        4,
+        0,
+        0
+      ],
+      "alternative": [
+        4,
+        1,
+        0
+      ],
+      "partial": [
+        3,
+        0,
+        1
+      ],
+      "wrong": [
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 16867354,
+      "solution": [
+        4,
+        0,
+        0
+      ],
+      "alternative": [
+        4,
+        1,
+        0
+      ],
+      "partial": [
+        1,
+        0,
+        1
+      ],
+      "wrong": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 17276584,
+      "solution": [
+        4,
+        0,
+        0
+      ],
+      "alternative": [
+        4,
+        1,
+        0
+      ],
+      "partial": [
+        1,
+        0,
+        1
+      ],
+      "wrong": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 18062216,
+      "solution": [
+        4,
+        0,
+        0
+      ],
+      "alternative": [
+        4,
+        1,
+        0
+      ],
+      "partial": [
+        3,
+        0,
+        1
+      ],
+      "wrong": [
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "seed": 19504794,
+      "solution": [
+        4,
+        0,
+        1
+      ],
+      "alternative": [
+        4,
+        1,
+        1
+      ],
+      "partial": [
+        1,
+        0,
+        0
+      ],
+      "wrong": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 31993905,
+      "solution": [
+        1,
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 54719057,
+      "solution": [
+        4,
+        0,
+        0
+      ],
+      "alternative": [
+        4,
+        1,
+        0
+      ],
+      "partial": [
+        2,
+        0,
+        1
+      ],
+      "wrong": [
+        2,
+        0,
+        0
+      ]
+    }
+  ],
+  "guess": {
+    "attempts": 528,
+    "full": 53,
+    "firstFull": 1,
+    "lastFull": 4
+  },
+  "failedSeeds": [
+    3199761,
+    4365926,
+    8564534,
+    16867354,
+    19504794,
+    31993905,
+    54719057
+  ]
+}
