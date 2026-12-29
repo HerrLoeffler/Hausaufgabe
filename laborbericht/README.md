@@ -1,8 +1,8 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M06-V03/Testschüler-transfer-0.json reserviert
+**In Arbeit** · M06-V03/Testschüler-transfer-0.json abgerechnet
 
-361 API-Belege · 6.070651 USD inkl. Vorverbrauch · 14.549 von 30 EUR mit Puffer und Reservierungen
+362 API-Belege · 6.071231 USD inkl. Vorverbrauch · 14.537 von 30 EUR mit Puffer und Reservierungen
 
 [Ansicht mit Versionsvergleich herunterladen](Labor.html) · [Konto](konto.json) · [Vorherige Modulprüfung](fokus/Vorher.md) · [Rückmeldungen](https://github.com/HerrLoeffler/Hausaufgabe/pull/486)
 
