@@ -1,0 +1,66 @@
+{
+  "id": "M01-V01",
+  "title": "Stromkreis prüfen durch gezieltes Trennen",
+  "goal": "Die Lernenden sollen in einem einfachen Stromnetz den störenden Zweig isolieren: erst genau eine Verbindung trennen, dann aus der geänderten Lampenbeobachtung folgern, welcher Teil in Reihe oder parallel wirkte.",
+  "mechanism": "Punkte nur aus dem Paar {erste Trennung, sichtbare Beobachtung, Deutung}. Parallelzweig + Deutung „parallel“ = 2. Reihenstelle + Deutung „Reihe“ = 1. Sonst 0. Alle Zwischenstände 0 Punkte, Abschluss nach genau 2 gültigen Handlungen.",
+  "change": "Erstfassung mit gemeinsamer Deutungsstufe nach jeder Trennung. Zwei erste Trennungen an Parallelzweigen führen zur selben zweiten Deutung und geben 2 Punkte; eine Reihen-Trennung mit passender Deutung gibt 1 Punkt; dieselbe zweite Deutung nach Reihen-Trennung gibt 0.",
+  "next": "Bewertungsregel am Ziel festziehen: 2 Punkte für jede trennende erste Wahl, deren Beobachtung die Deutung trägt. Also mindestens S→„in Reihe“ = 2 und Zweig→„parallel“ = 2. Zugleich nur dann 2, wenn die erste Trennung die Beobachtung wirklich unterscheidet; identische Beobachtungen dürfen nicht als verschiedene Nachweise zählen. Prüfe erneut: Pflichtfälle mit gleichem seed: [S,Reihe]=>2, [P1,parallel]=>2, [P2,parallel]=>2, [S,parallel]=>0, [P1,Reihe]=>0. Zusätzlich zwei erste Eingriffe mit gleicher Folgeantwort verschieden bewerten nur, wenn material nach dem ersten Schritt sichtbar verschieden ist. Sonst Rücknahme. Kontrollfall: Früher belegter Erfolg, der bewahrt werden muss: Nach Trennung eines einzelnen Zweigs führt die Deutung „parallel“ fachlich richtig zu 2 Punkten, z. B. Seed 395450 mit [0,1]. Dieser Weg muss nach der Reparatur erneut 2 ergeben; er darf nicht durch die Korrektur der Reihen-Wertung entwertet werden.",
+  "passed": 15,
+  "total": 22,
+  "ok": false,
+  "defects": [
+    "Startmaterial wiederholt sich",
+    "Unabhängige Erwartung 2 gegenüber 1/2. Die sichtbare Handlung ist fachlich korrekt: Gewählt wurde die Verbindung vor der Verzweigung. Dadurch wird der gesamte Stromkreis unterbrochen; deshalb gehen L1, L2 und L3 aus. Die anschließende Deutung „Der getrennte Teil lag in Reihe“ passt zur Beobachtung, weil eine Unterbrechung im gemeinsamen Hauptweg alle nachfolgenden Teile des Stromkreises betrifft. Damit sind sowohl Handlung als auch Auswertung richtig.",
+    "Volle Punktzahl trotz vollständig geratenem Weg.",
+    "Kritiker · Kürzester Gegenfall: Seed 395450, Aktionen [0,1] => 2. Gleiches Muster bei jedem Seed mit einer Option „... Zweig ... trennen“. Damit ist der Leistungsnachweis nicht an die geänderte Lampenbeobachtung gebunden, sondern an Wortlaut der Optionen. Blindprobe verlangen: Startmaterial ohne Reihen/Parallel-Wörter und Trennlabels ohne „Zweig/Hauptweg“. Erst die Beobachtung soll die Deutung tragen. Danach Gegenprobe: gleicher zweiter Klick, aber voller Punkt nur, wenn die erste Trennung die Beobachtung fachlich trennend macht.",
+    "Lehrkraft · Kleinstmöglicher Unterrichtsgegenfall: Gib nur die Beobachtung „Nach dem Trennen ist L2 aus, L1 und L3 leuchten weiter“ und frage nach der Deutung. Dieselbe volle Fachaussage wie nach Klick [P1,parallel] ist möglich. Dann war die erste Schülerhandlung nicht nötig, sondern nur eine vorgelagerte Auswahl derselben Information. Vergleich mit bestem Vorläufer verlangen: identische zwei Beobachtungen einmal als gelesener Fall, einmal nach eigener Trennwahl. Volle Punkte nur, wenn dieselbe Folgeeingabe je nach erster Trennung verschieden bewertet werden kann. Außerdem Zahlen/Text/Bildwechsel so prüfen, dass alle abhängigen Bezeichnungen und Beobachtungen aus einer Quelle neu berechnet bleiben.",
+    "Didaktik · Bei [1,0] bzw. allgemein S+„in Reihe“ sagt die Fachlogik 2, der Code 1. Umgekehrt erhält P1/P2+„parallel“ 2, obwohl nur ein einzelner Zweig gewählt wurde. Außerdem sind „vor der Verzweigung“ und „nach dem Zusammenführen“ zwei Eingriffe mit identischer Beobachtung; sie trennen keinen Randfall. Bewertung an Ziel anpassen: 2 Punkte für trennende Wahl plus passende Deutung, also auch S+Reihe. Falls Nachweis wirklich die Unterscheidung gemeinsamer Leitung vs Zweig sein soll, muss die Punktregel das explizit abbilden. Zusätzlich echte Fallvariation statt bloßer Umbenennung/Umstellung der Texte einführen.",
+    "Oskar · Zurücknehmen, falls nach der Reparatur ein zuvor korrekter Weg weiter 1 statt 2 erhält oder volle Punkte noch ohne Beobachtungsnutzung erreichbar bleiben."
+  ],
+  "reviews": {
+    "Forscher": "Die fachliche Schlüsselfrage ist noch unentschieden: Welche zwei konkreten Trennstellen erzeugen bei gleicher Folgehandlung sichtbar verschiedene Lampenbilder, sodass genau daran Reihe vs. Parallel begründet wird? Ohne festes Gegenpaar fehlt der belegte Unterschied zwischen richtiger Einordnung und echtem Isolieren des Störzweigs.",
+    "Erfinder": "Ich wähle A. Es ist kleiner, bleibt bei 2 Handlungen und erfüllt direkt den Kern: dieselbe zweite Eingabe wird nach verschiedener erster Trennung verschieden bewertet. So ist der selbst erzeugte Zustand kausal für die Bewertung; bloßes Endbildlesen reicht nicht.",
+    "Entwickler": "Erstfassung mit gemeinsamer Deutungsstufe nach jeder Trennung. Zwei erste Trennungen an Parallelzweigen führen zur selben zweiten Deutung und geben 2 Punkte; eine Reihen-Trennung mit passender Deutung gibt 1 Punkt; dieselbe zweite Deutung nach Reihen-Trennung gibt 0.",
+    "Testschüler · erstkontakt": "Weg [1, 0] · Simulierte Wertung 1/2 · Es ist nicht ganz klar, ob mit \"Verbindung vor der Verzweigung\" die gemeinsame Leitung direkt vor dem Aufteilen gemeint ist. Nur das Endbild ist sichtbar; daraus muss ich die Lage der Trennung erschließen.",
+    "Testschüler · unsicher": "Weg [1, 0] · Simulierte Wertung 1/2 · Ich deute naheliegend, dass mit der Verbindung die Leitung vor der Verzweigung gemeint ist. Die Formulierung „nach dem Trennen“ war etwas schwer, weil ich nur das Endbild sehe und nicht sicher bin, welche Verbindung genau offen ist.",
+    "Testschüler · transfer": "Weg [0, 1] · Simulierte Wertung 2/2 · Ich soll genau eine Verbindung trennen; der naheliegende fachlich passende Weg ist, eine der beiden Teilverbindungen zu den Lampen zu trennen. Der erste Unsicherheitsmoment ist, ob gelb oder blau gemeint ist. Ich muss aus dem Endbild auf die Art der Trennung schließen; nur die sichtbaren Angaben helfen, aber die erste Schwierigkeit ist, ob gelb der getrennte Teil oder nur der unterbrochene Zweig war.",
+    "Kritiker": "widerspruch · Volle Punkte sind ohne Beobachtungsnutzung erreichbar: Schon Starttext und Trennoption verraten „Hauptweg/Zweig“. Bei Seed 395450 liefert [0,1] 2 Punkte; dafür reicht „oberen Zweig ... trennen“ + „parallel“. Die Zwischenbeobachtung muss nicht ausgewertet werden. Kürzester Gegenfall: Seed 395450, Aktionen [0,1] => 2. Gleiches Muster bei jedem Seed mit einer Option „... Zweig ... trennen“. Damit ist der Leistungsnachweis nicht an die geänderte Lampenbeobachtung gebunden, sondern an Wortlaut der Optionen.",
+    "Lehrkraft": "offen · Der neue Nachweis ist nur teilweise neu. Zwei erste Trennungen führen zu verschiedenen Beobachtungen, aber die zweite Handlung ist bloß eine Auswahlbegründung. Dasselbe fachliche Urteil wäre schon als Standardformat möglich: Schaltbild + vorgegebene Beobachtung + Auswahl „Reihe/parallel“. Das selbst gewählte Trennen erzeugt keinen unersetzlichen weiteren Beleg. Kleinstmöglicher Unterrichtsgegenfall: Gib nur die Beobachtung „Nach dem Trennen ist L2 aus, L1 und L3 leuchten weiter“ und frage nach der Deutung. Dieselbe volle Fachaussage wie nach Klick [P1,parallel] ist möglich. Dann war die erste Schülerhandlung nicht nötig, sondern nur eine vorgelagerte Auswahl derselben Information.",
+    "Didaktik": "widerspruch · Voraburteil und Bewertung widersprechen: Für seed 395450 wurde [1,0] fachlich als 2 Punkte begründet, run vergibt dafür nur 1. Fachlich ist „gemeinsame Leitung trennen → alle aus → Teil lag in Reihe“ ein tragfähiger Nachweis. Damit ist die aktuelle Bewertungslogik nicht stimmig. Bei [1,0] bzw. allgemein S+„in Reihe“ sagt die Fachlogik 2, der Code 1. Umgekehrt erhält P1/P2+„parallel“ 2, obwohl nur ein einzelner Zweig gewählt wurde. Außerdem sind „vor der Verzweigung“ und „nach dem Zusammenführen“ zwei Eingriffe mit identischer Beobachtung; sie trennen keinen Randfall.",
+    "Oskar": "Größter belegter Mangel: Eine fachlich tragfähige Reihen-Trennung wird entwertet. Für seed 395450 gibt [1,0] die Beobachtung „alle aus“ plus passende Deutung „in Reihe“, run vergibt aber nur 1 statt 2. Damit ist ein korrekter Alternativweg beschädigt; die Fassung scheitert unabhängig von weiteren Lecks.",
+    "Wissensmanager": "Kleinste nachgewiesene Ursache: Die Bewertungsregel passt nicht zum Lernziel. Eine fachlich trennende Reihen-Trennung mit passender Deutung wird nur teilgewertet. Zusätzlich tragen verräterische Labels die Deutung, sodass Beobachtung nicht nötig ist. Offen bleibt, ob die Eigenwahl der Trennstelle überhaupt mehr zeigt als ein gelesener Fall. Grenze der bisherigen Einsicht: Belegt sind Fachlogikfehler und Wortlaut-Lecks, aber nicht Rücknahme, Tastatur, Wiederöffnung oder ein echter Mehrwert gegenüber Standard-MC. Ungeklärt ist auch, ob zwei verschiedene erste Eingriffe stets sichtbar verschiedene Materialien erzeugen oder teils nur umbenannt sind."
+  },
+  "trace": [
+    {
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. L1 liegt im Hauptweg, danach teilen sich L2 und L3 in zwei Zweige. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "oberen Zweig bei L2 trennen",
+        "Verbindung vor der Verzweigung trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "unteren Zweig bei L3 trennen"
+      ],
+      "choice": 1
+    },
+    {
+      "prompt": "Deute jetzt deine Beobachtung.",
+      "material": "Nach dem Trennen: L1, L2 und L3 sind aus.",
+      "choices": [
+        "Der getrennte Teil lag in Reihe.",
+        "Der getrennte Zweig war parallel.",
+        "Ich habe nur das Endbild gelesen."
+      ],
+      "choice": 0
+    },
+    {
+      "prompt": "Fertig.",
+      "material": "Nach dem Trennen: L1, L2 und L3 sind aus.",
+      "choices": []
+    }
+  ],
+  "decision": "Gezielt überarbeiten",
+  "preview": true,
+  "basis": "M01-V01",
+  "codeHash": "f9dc1abce75c1e72062242de35c21207b8fa8206a09c5e92ba93077c27fe182a",
+  "approved": false
+}

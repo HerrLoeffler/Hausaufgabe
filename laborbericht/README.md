@@ -1,6 +1,6 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M01-V01/Wissensmanager.json abgerechnet
+**In Arbeit** · M01-V01 · Gezielt überarbeiten
 
 52 API-Belege · 0.532449 USD inkl. Vorverbrauch · 1.579 von 30 EUR mit Puffer und Reservierungen
 
@@ -10,6 +10,7 @@ Jede Zeile gehört zu einer bestimmten Fassung. Gleicher Buchstabe und gleiche M
 
 | Fassung | Technik | Entscheidung | Ausprobieren |
 |---|---:|---|---|
+| [M01-V01](fokus/M01-V01/beleg.json) | 15/22 | Gezielt überarbeiten | [Versuch](fokus/M01-V01/Ausprobieren.html) |
 
 Die früheren zehn Modelle sind Vergleichsmaterial. Zwei der acht früheren Infrastrukturmodule waren isoliert bestätigt. Die übrigen sind offen. Die Bewertung des neuen Verfahrens bleibt getrennt davon. Kein Modell erhält automatisch Lehrerzugang, eine Note oder eine Freigabe.
 

@@ -1,0 +1,53 @@
+{
+  "code": "export function run(x){\n  function bad(){return {prompt:'Ungültiger Verlauf.',material:'Die Eingaben passen nicht zu dieser Aufgabe.',choices:[],score:0};}\n  function perm(a,s){a=a.slice();for(var i=a.length-1;i>0;i--){var j=(s+i*7)%(i+1),t=a[i];a[i]=a[j];a[j]=t;s=((s/3)|0)+i;}return a}\n  function cfg(seed){\n    seed=seed>>>0;\n    var sets=[['L1','L2','L3'],['A','B','C'],['rot','gelb','blau'],['1','2','3'],['oben','mitte','unten']][seed%5];\n    var main=sets[0],b1=sets[1],b2=sets[2];\n    var forms=[\n      main+' liegt im Hauptweg, danach teilen sich '+b1+' und '+b2+' in zwei Zweige.',\n      b1+' und '+b2+' liegen in zwei Zweigen, danach liegt '+main+' im gemeinsamen Rückweg.',\n      'Vor der Verzweigung liegt '+main+'; im oberen Zweig '+b1+', im unteren '+b2+'.',\n      'Ein gemeinsamer Weg mit '+main+' speist zwei Teilwege mit '+b1+' und '+b2+'.',\n      main+' ist gemeinsam, '+b1+' und '+b2+' liegen nebeneinander in zwei Zweigen.'\n    ][(seed/5|0)%5];\n    var cuts=[\n      {k:'S',l:'Verbindung vor der Verzweigung trennen',m:'Nach dem Trennen: '+main+', '+b1+' und '+b2+' sind aus.'},\n      {k:'P1',l:'oberen Zweig bei '+b1+' trennen',m:'Nach dem Trennen: '+b1+' ist aus, '+main+' und '+b2+' leuchten weiter.'},\n      {k:'P2',l:'unteren Zweig bei '+b2+' trennen',m:'Nach dem Trennen: '+b2+' ist aus, '+main+' und '+b1+' leuchten weiter.'},\n      {k:'S',l:'Rückweg nach dem Zusammenführen trennen',m:'Nach dem Trennen: '+main+', '+b1+' und '+b2+' sind aus.'}\n    ];\n    cuts=perm(cuts,seed+11);\n    return {text:forms,start:'Zu Beginn leuchten alle drei Lampen. '+forms+' Trenne genau eine Verbindung und beobachte.',cuts:cuts,deut:['Der getrennte Teil lag in Reihe.','Der getrennte Zweig war parallel.','Ich habe nur das Endbild gelesen.']};\n  }\n  function evalScore(kind,d){return kind==='P1'||kind==='P2'?d===1?2:0:kind==='S'&&d===0?1:0}\n  function cases(seed){\n    var c=cfg(seed),iS=-1,iP1=-1,iP2=-1;\n    for(var i=0;i<c.cuts.length;i++){if(c.cuts[i].k==='S'&&iS<0)iS=i;else if(c.cuts[i].k==='P1')iP1=i;else if(c.cuts[i].k==='P2')iP2=i;}\n    return {solution:[iP1,1],alternative:[iP2,1],partial:[iS,0],wrong:[iS,1]};\n  }\n  if(!x||typeof x!=='object')return bad();\n  var seed=(typeof x.seed==='number'&&x.seed>=0&&x.seed===Math.floor(x.seed))?x.seed:0;\n  if(x.op==='cases')return cases(seed);\n  if(x.op!=='play')return bad();\n  if(!Array.isArray(x.actions))return bad();\n  var c=cfg(seed),a=x.actions;\n  if(a.length===0)return {prompt:'Trenne zuerst genau eine Verbindung.',material:c.start,choices:c.cuts.map(function(v){return v.l;}),score:0};\n  if(typeof a[0]!=='number'||a[0]!==Math.floor(a[0])||a[0]<0||a[0]>=c.cuts.length)return bad();\n  var first=c.cuts[a[0]];\n  if(a.length===1)return {prompt:'Deute jetzt deine Beobachtung.',material:first.m,choices:c.deut.slice(),score:0};\n  if(typeof a[1]!=='number'||a[1]!==Math.floor(a[1])||a[1]<0||a[1]>=c.deut.length)return bad();\n  if(a.length>2)return bad();\n  return {prompt:'Fertig.',material:first.m,choices:[],score:evalScore(first.k,a[1])};\n}",
+  "rule": "Punkte nur aus dem Paar {erste Trennung, sichtbare Beobachtung, Deutung}. Parallelzweig + Deutung „parallel“ = 2. Reihenstelle + Deutung „Reihe“ = 1. Sonst 0. Alle Zwischenstände 0 Punkte, Abschluss nach genau 2 gültigen Handlungen.",
+  "rank": [
+    0,
+    0,
+    15,
+    -3,
+    -7
+  ],
+  "failed": [
+    4633764,
+    9057775,
+    10307080,
+    11793320,
+    14429662,
+    19607772,
+    32818205
+  ],
+  "examples": [
+    {
+      "seed": 4633764,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich"
+    },
+    {
+      "seed": 395450,
+      "actions": [
+        1,
+        0
+      ],
+      "reason": "Alter blinder Weg"
+    },
+    {
+      "seed": 395450,
+      "actions": [
+        1,
+        1
+      ],
+      "reason": "Anderer erster Eingriff"
+    }
+  ],
+  "issues": [
+    "Startmaterial wiederholt sich",
+    "Unabhängige Erwartung 2 gegenüber 1/2. Die sichtbare Handlung ist fachlich korrekt: Gewählt wurde die Verbindung vor der Verzweigung. Dadurch wird der gesamte Stromkreis unterbrochen; deshalb gehen L1, L2 und L3 aus. Die anschließende Deutung „Der getrennte Teil lag in Reihe“ passt zur Beobachtung, weil eine Unterbrechung im gemeinsamen Hauptweg alle nachfolgenden Teile des Stromkreises betrifft. Damit sind sowohl Handlung als auch Auswertung richtig.",
+    "Volle Punktzahl trotz vollständig geratenem Weg.",
+    "Kritiker · Kürzester Gegenfall: Seed 395450, Aktionen [0,1] => 2. Gleiches Muster bei jedem Seed mit einer Option „... Zweig ... trennen“. Damit ist der Leistungsnachweis nicht an die geänderte Lampenbeobachtung gebunden, sondern an Wortlaut der Optionen. Blindprobe verlangen: Startmaterial ohne Reihen/Parallel-Wörter und Trennlabels ohne „Zweig/Hauptweg“. Erst die Beobachtung soll die Deutung tragen. Danach Gegenprobe: gleicher zweiter Klick, aber voller Punkt nur, wenn die erste Trennung die Beobachtung fachlich trennend macht.",
+    "Lehrkraft · Kleinstmöglicher Unterrichtsgegenfall: Gib nur die Beobachtung „Nach dem Trennen ist L2 aus, L1 und L3 leuchten weiter“ und frage nach der Deutung. Dieselbe volle Fachaussage wie nach Klick [P1,parallel] ist möglich. Dann war die erste Schülerhandlung nicht nötig, sondern nur eine vorgelagerte Auswahl derselben Information. Vergleich mit bestem Vorläufer verlangen: identische zwei Beobachtungen einmal als gelesener Fall, einmal nach eigener Trennwahl. Volle Punkte nur, wenn dieselbe Folgeeingabe je nach erster Trennung verschieden bewertet werden kann. Außerdem Zahlen/Text/Bildwechsel so prüfen, dass alle abhängigen Bezeichnungen und Beobachtungen aus einer Quelle neu berechnet bleiben.",
+    "Didaktik · Bei [1,0] bzw. allgemein S+„in Reihe“ sagt die Fachlogik 2, der Code 1. Umgekehrt erhält P1/P2+„parallel“ 2, obwohl nur ein einzelner Zweig gewählt wurde. Außerdem sind „vor der Verzweigung“ und „nach dem Zusammenführen“ zwei Eingriffe mit identischer Beobachtung; sie trennen keinen Randfall. Bewertung an Ziel anpassen: 2 Punkte für trennende Wahl plus passende Deutung, also auch S+Reihe. Falls Nachweis wirklich die Unterscheidung gemeinsamer Leitung vs Zweig sein soll, muss die Punktregel das explizit abbilden. Zusätzlich echte Fallvariation statt bloßer Umbenennung/Umstellung der Texte einführen.",
+    "Oskar · Zurücknehmen, falls nach der Reparatur ein zuvor korrekter Weg weiter 1 statt 2 erhält oder volle Punkte noch ohne Beobachtungsnutzung erreichbar bleiben."
+  ],
+  "technical": false
+}
