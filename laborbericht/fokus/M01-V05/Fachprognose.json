@@ -1,0 +1,6 @@
+{
+  "erwartung": "Fachlich richtig wäre: Nach dem Trennen von K2 müsste man eine andere Lampe prüfen, also 1 oder 3. Nur dann kann man unterscheiden: Ist 1 oder 3 noch an, wurde nur der eigene Zweig von 2 getrennt; sind sie auch aus, lag die Trennung im gemeinsamen Weg. Die Prüfung von 2 allein reicht nicht zur Deutung.",
+  "begruendung": "Sichtbar ist: Es wurde K2 getrennt, danach Lampe 2 geprüft und aus dem Ergebnis „2 ist aus“ geschlossen, die Trennung liege im gemeinsamen Weg. Diese Deutung ist fachlich falsch. Denn Lampe 2 wäre sowohl dann aus, wenn der gemeinsame Weg unterbrochen ist, als auch dann, wenn nur ihr eigener Zweig getrennt wurde. Die gewählte Prüfung liefert also keine entscheidende Information. Eine auswertbare Teilhandlung ist hier nicht erkennbar, weil die entscheidende Prüfauswahl und die Deutung nicht tragen.",
+  "fehlannahme": "Die Antwort setzt fälschlich voraus, dass „Lampe 2 ist aus“ schon zeigt, dass die Unterbrechung im gemeinsamen Stück liegt. Tatsächlich ist dieses Ergebnis mehrdeutig.",
+  "punkte": "0"
+}
