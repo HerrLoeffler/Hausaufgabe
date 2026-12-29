@@ -1,0 +1,8 @@
+{
+  "ursache": "Kleinste belegte Ursache: Vollwertung ist noch nicht robust an einen wirklich trennenden Ersteingriff gebunden. Feste 2-Klick-Muster treffen seedübergreifend oft 2, und mindestens ein Vollweg ist auch als einfache Sperre lesbar statt als Nachweis direct vs. indirect.",
+  "kleinsterFall": "Gegenfall: seed 1161638. [1,0] ist nun zwar <2 und der alte Bluff teils behoben, aber seed 0 zeigt weiter: gleicher Claim kann ohne echten Mehrwert voll wirken; zudem trifft [0,0] über viele Seeds auffällig oft 2. Damit ist die Methode noch nicht als neuer Leistungsnachweis gesichert.",
+  "bewahrt": "Früherer Erfolg bleibt als Kontrollfall wichtig: seed 339909, [1,1] wurde als trennender indirekter Nachweis mit 2 gefordert und muss nach erneutem Prüfen 2 bleiben. Ebenso zeigt 1161638: [1,0] darf nicht mehr 2 sein. Dieser Vorher-Nachher-Kontrast bleibt als Regression erhalten.",
+  "grenze": "Offen bleibt, ob der Seedraum belastbar Fälle mit nur A-trennend, nur M-trennend und keiner trennenden Probe enthält. Ebenfalls offen: sichtbares Netz statt bloßer Zustandslabels. Ohne diese Belege ist der fachliche Mehrwert gegenüber Standard-Sperre nicht nachgewiesen.",
+  "transfer": "Übertragbar ins andere Fach: Quellenkette/Geschichte. Nicht jede zuerst entfernte Quelle darf denselben Claim voll tragen; 2 Punkte erst, wenn das Entfernen einer Quelle konkurrierende Erklärungen trennt, 1 Punkt für plausible, aber nicht trennende Probe oder korrektes 'nicht entscheidbar'.",
+  "naechsterTest": "Nächste prüfbare Änderung: Seed-/Netzregel so ändern, dass je Seed genau ein trennender Ersteingriff für den jeweiligen Claim 2 tragen kann. Pflicht: 1161638 [1,0]<2, 339909 [1,1]=2, cases=play, und starre Muster [0,0],[1,1],[2,1] je unter 25% Volltreffer."
+}
