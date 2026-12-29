@@ -1,6 +1,6 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M01-V01/Entwickler.json abgerechnet
+**In Arbeit** · M01-V01 · 20 Varianten und zwei verdeckte Proben
 
 40 API-Belege · 0.390935 USD inkl. Vorverbrauch · 1.186 von 30 EUR mit Puffer und Reservierungen
 

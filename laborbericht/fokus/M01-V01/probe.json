@@ -1,0 +1,692 @@
+{
+  "ok": false,
+  "passed": 15,
+  "total": 22,
+  "defects": [
+    {
+      "seed": 4633764,
+      "actions": [],
+      "reason": "Startmaterial wiederholt sich",
+      "also": 2694489
+    }
+  ],
+  "public": [
+    {
+      "seed": 395450,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. L1 liegt im Hauptweg, danach teilen sich L2 und L3 in zwei Zweige. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "oberen Zweig bei L2 trennen",
+        "Verbindung vor der Verzweigung trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "unteren Zweig bei L3 trennen"
+      ]
+    },
+    {
+      "seed": 1010232,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. gelb und blau liegen in zwei Zweigen, danach liegt rot im gemeinsamen Rückweg. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "Rückweg nach dem Zusammenführen trennen",
+        "oberen Zweig bei gelb trennen",
+        "unteren Zweig bei blau trennen",
+        "Verbindung vor der Verzweigung trennen"
+      ]
+    },
+    {
+      "seed": 2694489,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Vor der Verzweigung liegt oben; im oberen Zweig mitte, im unteren unten. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "unteren Zweig bei unten trennen",
+        "Verbindung vor der Verzweigung trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "oberen Zweig bei mitte trennen"
+      ]
+    },
+    {
+      "seed": 3283212,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Vor der Verzweigung liegt rot; im oberen Zweig gelb, im unteren blau. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "oberen Zweig bei gelb trennen",
+        "unteren Zweig bei blau trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "Verbindung vor der Verzweigung trennen"
+      ]
+    },
+    {
+      "seed": 4633764,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Vor der Verzweigung liegt oben; im oberen Zweig mitte, im unteren unten. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "Rückweg nach dem Zusammenführen trennen",
+        "unteren Zweig bei unten trennen",
+        "oberen Zweig bei mitte trennen",
+        "Verbindung vor der Verzweigung trennen"
+      ]
+    },
+    {
+      "seed": 5694644,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Ein gemeinsamer Weg mit oben speist zwei Teilwege mit mitte und unten. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "unteren Zweig bei unten trennen",
+        "oberen Zweig bei mitte trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "Verbindung vor der Verzweigung trennen"
+      ]
+    },
+    {
+      "seed": 6759606,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. B und C liegen in zwei Zweigen, danach liegt A im gemeinsamen Rückweg. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "oberen Zweig bei B trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "Verbindung vor der Verzweigung trennen",
+        "unteren Zweig bei C trennen"
+      ]
+    },
+    {
+      "seed": 7797855,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. L2 und L3 liegen in zwei Zweigen, danach liegt L1 im gemeinsamen Rückweg. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "unteren Zweig bei L3 trennen",
+        "oberen Zweig bei L2 trennen",
+        "Verbindung vor der Verzweigung trennen",
+        "Rückweg nach dem Zusammenführen trennen"
+      ]
+    },
+    {
+      "seed": 8308720,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. L1 ist gemeinsam, L2 und L3 liegen nebeneinander in zwei Zweigen. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "oberen Zweig bei L2 trennen",
+        "unteren Zweig bei L3 trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "Verbindung vor der Verzweigung trennen"
+      ]
+    },
+    {
+      "seed": 9057775,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. L1 liegt im Hauptweg, danach teilen sich L2 und L3 in zwei Zweige. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "unteren Zweig bei L3 trennen",
+        "Verbindung vor der Verzweigung trennen",
+        "oberen Zweig bei L2 trennen",
+        "Rückweg nach dem Zusammenführen trennen"
+      ]
+    },
+    {
+      "seed": 10307080,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. L2 und L3 liegen in zwei Zweigen, danach liegt L1 im gemeinsamen Rückweg. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "oberen Zweig bei L2 trennen",
+        "unteren Zweig bei L3 trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "Verbindung vor der Verzweigung trennen"
+      ]
+    },
+    {
+      "seed": 11793320,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. L1 ist gemeinsam, L2 und L3 liegen nebeneinander in zwei Zweigen. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "oberen Zweig bei L2 trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "unteren Zweig bei L3 trennen",
+        "Verbindung vor der Verzweigung trennen"
+      ]
+    },
+    {
+      "seed": 12754890,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Ein gemeinsamer Weg mit L1 speist zwei Teilwege mit L2 und L3. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "Verbindung vor der Verzweigung trennen",
+        "oberen Zweig bei L2 trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "unteren Zweig bei L3 trennen"
+      ]
+    },
+    {
+      "seed": 13158253,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. 1 liegt im Hauptweg, danach teilen sich 2 und 3 in zwei Zweige. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "unteren Zweig bei 3 trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "Verbindung vor der Verzweigung trennen",
+        "oberen Zweig bei 2 trennen"
+      ]
+    },
+    {
+      "seed": 14429662,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Vor der Verzweigung liegt rot; im oberen Zweig gelb, im unteren blau. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "Verbindung vor der Verzweigung trennen",
+        "oberen Zweig bei gelb trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "unteren Zweig bei blau trennen"
+      ]
+    },
+    {
+      "seed": 15053563,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Vor der Verzweigung liegt 1; im oberen Zweig 2, im unteren 3. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "unteren Zweig bei 3 trennen",
+        "oberen Zweig bei 2 trennen",
+        "Verbindung vor der Verzweigung trennen",
+        "Rückweg nach dem Zusammenführen trennen"
+      ]
+    },
+    {
+      "seed": 16845848,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. 1 ist gemeinsam, 2 und 3 liegen nebeneinander in zwei Zweigen. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "oberen Zweig bei 2 trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "unteren Zweig bei 3 trennen",
+        "Verbindung vor der Verzweigung trennen"
+      ]
+    },
+    {
+      "seed": 17325210,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Vor der Verzweigung liegt L1; im oberen Zweig L2, im unteren L3. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "oberen Zweig bei L2 trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "Verbindung vor der Verzweigung trennen",
+        "unteren Zweig bei L3 trennen"
+      ]
+    },
+    {
+      "seed": 18282972,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. rot ist gemeinsam, gelb und blau liegen nebeneinander in zwei Zweigen. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "oberen Zweig bei gelb trennen",
+        "unteren Zweig bei blau trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "Verbindung vor der Verzweigung trennen"
+      ]
+    },
+    {
+      "seed": 19607772,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. rot ist gemeinsam, gelb und blau liegen nebeneinander in zwei Zweigen. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "oberen Zweig bei gelb trennen",
+        "unteren Zweig bei blau trennen",
+        "Rückweg nach dem Zusammenführen trennen",
+        "Verbindung vor der Verzweigung trennen"
+      ]
+    },
+    {
+      "seed": 32818205,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. L2 und L3 liegen in zwei Zweigen, danach liegt L1 im gemeinsamen Rückweg. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "Rückweg nach dem Zusammenführen trennen",
+        "unteren Zweig bei L3 trennen",
+        "Verbindung vor der Verzweigung trennen",
+        "oberen Zweig bei L2 trennen"
+      ]
+    },
+    {
+      "seed": 52606267,
+      "prompt": "Trenne zuerst genau eine Verbindung.",
+      "material": "Zu Beginn leuchten alle drei Lampen. Ein gemeinsamer Weg mit rot speist zwei Teilwege mit gelb und blau. Trenne genau eine Verbindung und beobachte.",
+      "choices": [
+        "oberen Zweig bei gelb trennen",
+        "Verbindung vor der Verzweigung trennen",
+        "unteren Zweig bei blau trennen",
+        "Rückweg nach dem Zusammenführen trennen"
+      ]
+    }
+  ],
+  "private": [
+    {
+      "seed": 395450,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 1010232,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 2694489,
+      "solution": [
+        3,
+        1
+      ],
+      "alternative": [
+        0,
+        1
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 3283212,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        2,
+        0
+      ],
+      "wrong": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 4633764,
+      "solution": [
+        2,
+        1
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 5694644,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        0,
+        1
+      ],
+      "partial": [
+        2,
+        0
+      ],
+      "wrong": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 6759606,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 7797855,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        0,
+        1
+      ],
+      "partial": [
+        2,
+        0
+      ],
+      "wrong": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 8308720,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        2,
+        0
+      ],
+      "wrong": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 9057775,
+      "solution": [
+        2,
+        1
+      ],
+      "alternative": [
+        0,
+        1
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 10307080,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        2,
+        0
+      ],
+      "wrong": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 11793320,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 12754890,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 13158253,
+      "solution": [
+        3,
+        1
+      ],
+      "alternative": [
+        0,
+        1
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 14429662,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 15053563,
+      "solution": [
+        1,
+        1
+      ],
+      "alternative": [
+        0,
+        1
+      ],
+      "partial": [
+        2,
+        0
+      ],
+      "wrong": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 16845848,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 17325210,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        3,
+        1
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    },
+    {
+      "seed": 18282972,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        2,
+        0
+      ],
+      "wrong": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 19607772,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        2,
+        0
+      ],
+      "wrong": [
+        2,
+        1
+      ]
+    },
+    {
+      "seed": 32818205,
+      "solution": [
+        3,
+        1
+      ],
+      "alternative": [
+        1,
+        1
+      ],
+      "partial": [
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        1
+      ]
+    },
+    {
+      "seed": 52606267,
+      "solution": [
+        0,
+        1
+      ],
+      "alternative": [
+        2,
+        1
+      ],
+      "partial": [
+        1,
+        0
+      ],
+      "wrong": [
+        1,
+        1
+      ]
+    }
+  ],
+  "guess": {
+    "attempts": 528,
+    "full": 88,
+    "firstFull": 0,
+    "lastFull": 0
+  },
+  "failedSeeds": [
+    4633764,
+    9057775,
+    10307080,
+    11793320,
+    14429662,
+    19607772,
+    32818205
+  ]
+}
