@@ -1,6 +1,6 @@
 # Oskars Aufgabenlabor
 
-**In Arbeit** · M07-V03/Entwickler.json reserviert
+**Blockiert · TimeoutError · Reservierung offen** · Abschnitt 1 · M07-V03/Entwickler.json reserviert
 
 402 API-Belege · 6.952298 USD inkl. Vorverbrauch · 16.895 von 30 EUR mit Puffer und Reservierungen
 
