@@ -1,6 +1,6 @@
 # GC-INSTAGRAM-01 · Instagram für GradeCrew
 
-Stand 29.12.2026, 12:50 UTC · Fachchat Instagram · Chatlink unbekannt · Profileinrichtung und Kontrolle abgeschlossen. Kampagnen und E-Mail-Umstellung sind getrennt.
+Stand 29.12.2026, 12:59 UTC · Fachchat Instagram · Chatlink unbekannt · Profileinrichtung abgeschlossen. Anschlussauftrag zur Marketingstrategie in Arbeit.
 
 Aufgabenbranch `docs/gc-instagram-01` ab `main` bei `4e09043cecda`, Profilstand `84edb8a5`. Ziel ist main. Kein PR. Die Übergabe liegt auf dem Dokumentationsbranch. Keine Produktänderung, kein CI- oder Deployauftrag und kein Wechsel im Release Train.
 
@@ -56,3 +56,9 @@ Martin hat die Optimierung aller Profileinstellungen beauftragt. Das bereits öf
 GC-INSTAGRAM-01 ist für die beauftragte Profileinrichtung abgeschlossen. Dokumentiert auf `docs/gc-instagram-01` ab Zwischenstand `ecc8a72d` für das Business-Profil. Der Aufgabenbranch ist nicht integriert. Keine offenen externen Vorgänge oder Kostenreservierungen. Keine Änderung der Website oder am Release Train. Die Sicherung enthält nur die Übergabe und die zugehörige TODO-Zeile. Die Einstellungen sind direkt bei Instagram gespeichert.
 
 Vor dem ersten Kampagnenbeitrag die Freischaltung von zehn eigenen Tests für neue Konten vom zuständigen Produktchat belegen lassen. Der geprüfte lokale Stand zum Probemonat ist als unveröffentlicht ausgewiesen. Die öffentliche Testvorschau enthält zehn Aufgaben.
+
+## Anschlussauftrag zur Marketingstrategie
+
+Martin möchte die vorhandenen Kanäle mit weiteren Vertriebswegen vergleichen und die Organisation der Fachchats klären. Der bestehende Fachchat arbeitet ab `89b4c8f5` weiter. Abgleich mit der TikTok-Übergabe `a190bf86`, der Messkonzeption aus PR 263 und dem vorhandenen VIDIS-Prüfbogen. Die vorliegende Planung ändert weder Konten noch den Produktstand. Keine Ansprache, Kontaktimporte, Werbeausgaben, Freigaben, laufenden Kampagnen oder neuen Chat-Aufträge. Betroffen sind die eigene TODO-Ergänzung und diese Übergabe.
+
+Die längere [Hausordnung von r/lehrerzimmer](https://www.reddit.com/r/lehrerzimmer/wiki/regeln/) schließt Eigenwerbung und Umfragen aus. [Lehrerforen](https://www.lehrerforen.de/wcf/nutzungsbedingungen/) verlangt für Werbung schriftliche Erlaubnis. Die Regeln vor jedem konkreten Vorhaben erneut prüfen. Keine Vermischung von Newsletter-Einwilligung und Antworten auf Fragen. Die Details des Entwurfs bleiben bei Martin im Projekt. Nächster Schritt ist der Abgleich der zehn Handlungsoptionen mit Primärquellen und Gegenbeispielen.
