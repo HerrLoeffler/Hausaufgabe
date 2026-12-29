@@ -5,14 +5,7 @@
   "base": "7aa9065662a4d3cc8906adc0a8d2d91f68a00e87",
   "run": 52525484854,
   "controller": "16b7fab160a6af2e4dce776abc11bfd589f4924b",
-  "pending": {
-    "key": "M01/Oskar.json",
-    "request": "d8b068f66160bac5c2fbcc6ee26e90e8ac95fb3cc156c0bcb6fdd5d180516b5c",
-    "model": "gpt-5.4-2026-03-05",
-    "hold": 129210,
-    "inputCap": 28484,
-    "outputCap": 3200
-  },
+  "pending": null,
   "receipts": [
     {
       "key": "01-schueler/Oskar",
@@ -409,6 +402,19 @@
       "usd": 24216,
       "responseHash": "c13b05c63aa1e57271387d7c471e592141a1d214aad8bab4459a41ce7b185ab7",
       "status": "incomplete"
+    },
+    {
+      "key": "M01/Oskar.json",
+      "request": "d8b068f66160bac5c2fbcc6ee26e90e8ac95fb3cc156c0bcb6fdd5d180516b5c",
+      "model": "gpt-5.4-2026-03-05",
+      "hold": 129210,
+      "inputCap": 28484,
+      "outputCap": 3200,
+      "input": 5542,
+      "output": 425,
+      "usd": 20230,
+      "status": "completed",
+      "responseHash": "66f40a9703ef66d7c447a2d8e0068a55720f45bd4614574703858aca66438ee6"
     }
   ],
   "rounds": [
@@ -451,7 +457,7 @@
     "bewertung · Der Adapter ist noch falsch: Bei identischer nichtleerer Revision, korrekten Pflichtfeldern und genau einem null in checks.* liefert er block statt manual. Der aussagekräftigste Gegenfall bleibt revision=submitted mit checks={solution:2,alternative:2,partial:1,wrong:0,blank:null}. Fehlende Felder und falsche Zahlen werden zwar blockiert.",
     "bewertung · Belegt: Der Adapter trennt den Sonderfall korrekt. Bei gleicher nichtleerer Revision, vorhandenen Pflichtfeldern und checks={solution:2,alternative:2,partial:1,wrong:0,blank:null} kommt manual statt block. Damit ist die menschliche Prüfung im Null-Fall nicht mehr abgeschnitten; fehlende Felder und Zahlenfehler bleiben Vorrangfälle."
   ],
-  "phase": "M01/Oskar.json reserviert",
+  "phase": "M01/Oskar.json abgerechnet",
   "status": "In Arbeit",
   "image": "sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f",
   "previous": {

@@ -1,0 +1,9 @@
+{
+  "titel": "Stromkreis prüfen durch gezieltes Trennen",
+  "ziel": "Die Lernenden sollen in einem einfachen Stromnetz den störenden Zweig isolieren: erst genau eine Verbindung trennen, dann aus der geänderten Lampenbeobachtung folgern, welcher Teil in Reihe oder parallel wirkte.",
+  "fach": "Physik 7/8 · einfache Stromkreise",
+  "fehlstrategie": "Nur auf das Endbild oder die hellste Lampe schauen: „Mehr Kabel = mehr Strom“ bzw. „Wenn nach dem Trennen noch etwas leuchtet, war die getrennte Stelle unwichtig“. So wird nicht zwischen Reihen- und Parallelzweig unterschieden.",
+  "vergleich": "Nächster guter Standard: Schaltbild lesen oder MC zur Reihen/Parallelschaltung. Neu sichtbar wird hier der Denkschritt: selbst eine Trennstelle wählen und dieselbe zweite Beobachtung je nach erstem Eingriff verschieden deuten. Ohne Trennen bleibt dieser Nachweis unsichtbar.",
+  "erfolg": "Erfolg, wenn zwei erste Trennungen zu erkennbar verschiedenen Zuständen führen und dieselbe Folgehandlung danach verschieden bewertet wird. 2 Punkte: trennende Wahl + passende Begründung. 1 Punkt: richtige Einordnung ohne hinreichenden Nachweis. Rücknahme, Tastatur und Wiederöffnung müssen gehen.",
+  "versagen": "Gescheitert, wenn volle Punktzahl durch bloßes Raten, festes Klickmuster oder Endzustand ohne Begründungsnachweis erreichbar ist; wenn das Werkzeug entfernbar ist und dieselbe Leistung als bloße Auswahl bleibt; oder wenn eine Reparatur einen zuvor korrekten Alternativweg entwertet."
+}
