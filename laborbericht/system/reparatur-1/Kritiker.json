@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Probe aus der Werkbank ergibt nach Vertrag voraussichtlich 'repair'; der Kandidat wahrt diesen Kontrollfall. Ein nachweislicher Vertragsbruch der inspect-Logik ist am vorliegenden Material nicht belegt.",
+    "annahme": "Ich bewerte nur den beauftragten Schritt inspect(input) gegen den angegebenen String-Vertrag für JSON-Eingaben. Fehlende Praxisnachweise aus Werkbankfamilien wie restore oder teacher sind hier keine Beobachtung über diese Funktion.",
+    "gegenfall": "Kein reproduzierbarer Gegenfall aus den übergebenen JSON-Daten belegt derzeit einen falschen Rückgabewert. Die Probe mit einem fehlgeschlagenen Revisionsstand desselben issue und control=true verlangt 'repair' und der Kandidat liefert dies.",
+    "naechsterSchritt": "Mit derselben Funktion die unbekannten Gegenfälle für Reihenfolge, Wiederholung, anderes Fach und Revisionsverwechslung als reine JSON-Fälle gegentesten. Zuerst einen Fall suchen, der 'park' oder 'rollback' verlangen müsste und am Kontrollfall keinen Rückfall auslöst.",
+    "offen": "Es fehlt ein Controller-Beleg über alle zehn Familien mal zwanzig Startwerte sowie die zwei unbekannten Grenzfälle. Sichtbare Schnittstellen für Revisionsbindung über Entwurf, Antwort, Abgabe, Korrektur und Nachweise sind im Material nur teilweise beschrieben, nicht nachgewiesen."
+  },
+  "request": "c0116c6ac20110850043a95b9fb19f73e5b2ed9dee3a8f1179031f06a97565e1",
+  "status": "completed"
+}
