@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die aktuelle Prüfung trennt korrekt zwischen invalid, stale, recheck, lost und restored und bindet Belege an dieselbe Revision. Als sichtbarer Vorher-Nachher-Unterschied gilt: Eine Textänderung darf nicht die alte Bewertung behalten.",
+    "annahme": "Die zu enge Objektprüfung scheint der Infrastrukturfehler zu sein. Annahme: Ein gültiges Objekt mit eigenem Prototyp wurde fälschlich als invalid verworfen.",
+    "gegenfall": "Ein gültiges base-Objekt mit eigenem Prototyp, dazu edit und undo mit denselben vier Pflichtfeldern, muss restored oder fachlich geprüft werden. Wenn derselbe Fall weiterhin invalid wird, ist die Reparatur nicht gelungen.",
+    "naechsterSchritt": "Die Objektprüfung nur auf 'kein Array' beschränken und den minimalen Änderungs-und-Rücknahme-Fall erneut prüfen. Danach den kleinsten Emmi-Fall mit Textänderung und Rücknahme gegen base testen.",
+    "offen": "Es fehlt der ausgeführte Controller-Nachweis für den minimalen Fall und die bestätigte Rücknahme bei geänderter Textfassung. Offen bleiben auch die Schnittstellen für Remy-Übernahme, Emmi-Änderung, Speichern und Wiederöffnen auf anderem Gerät."
+  },
+  "request": "a702f6e90916542706488428ae08712f6adeb806679302dbf7891039ec242896",
+  "status": "completed"
+}
