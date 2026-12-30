@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Bewährt ist die Trennung von invalid, ambiguous, necessary und simplify auf derselben Revision. Der stärkste Widerspruch ist, dass die Prüfung als JSON akzeptierte Objekte wie Date fälschlich durchlässt.",
+    "annahme": "Die Ursache liegt in der Wertprüfung für Arrays und Objekte, nicht in der Fachlogik selbst. Für das Entwicklungsziel reicht eine saubere Typprüfung, wenn Zusatzfelder weiterhin ignoriert werden.",
+    "gegenfall": "EINWAND Eingabe: {\"variant\":{\"id\":\"v\",\"seed\":0,\"revision\":\"r\"},\"action\":\"a\",\"withAction\":{\"good\":[{}],\"bad\":[{\"a\":1}]},\"withoutAction\":{\"good\":[{\"b\":1}],\"bad\":[{\"c\":1}]}} mit {} als Date-Objekt. Soll: \"invalid\", weil keine echte JSON-Struktur; Ist: die Implementierung kann \"simplify\" liefern.",
+    "naechsterSchritt": "Die Wertprüfung auf echte JSON-Werte ohne fremde Objektprototypen begrenzen und denselben Gegenfall erneut prüfen. Danach den bisherigen Kontrollfall mit reinem Pflichtfeldsatz noch einmal auswerten.",
+    "offen": "Ein Vorher-Nachher-Beleg derselben Revision fehlt. Die getrennten Praxisnachweise für Remy, Emmi, Lehrkraft und Wilma sind weiterhin offen."
+  },
+  "request": "e46374e3a605bc831508b1d8673835ecfb04a116e03e4cf9bbd33210665ef1aa",
+  "status": "completed"
+}
