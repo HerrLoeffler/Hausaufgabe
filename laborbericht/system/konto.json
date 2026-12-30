@@ -7735,6 +7735,35 @@
       ],
       "recovered": false,
       "revision": "2e1d6ef844780a50d38d49bd515c4cd179e64fbe58de695b3121e4db04f0370f"
+    },
+    {
+      "id": "anpassung",
+      "title": "Folgen einer Anpassung",
+      "version": "anpassung-1",
+      "nonce": "ba4ec813153fca4d15cbcfbe",
+      "passed": 1222,
+      "total": 1222,
+      "repeat": 1222,
+      "technical": true,
+      "reason": "Unabhängige Belege bleiben offen",
+      "example": null,
+      "decision": "Technisch geprüft",
+      "objections": [],
+      "observation": "Die vorliegende Probe erfüllt den beauftragten Prüfschritt: Aus der Änderung an „data-2696186751948944“ bleiben nach Abzug von „checked“ die Felder „Punkte“ und „Text“ erneut prüfpflichtig. Das ist ein nachvollziehbarer Beleg für den Revisionsabgleich an diesem JSON.",
+      "next": "Die aktuelle Revision an den Controller anschließen und dieselbe Prüflogik auf die nächste unbekannte Gegenprobe anwenden. Offen bleiben dabei die Praxisnachweise für Remy-Übernahme, Emmi-Änderung, Speichern und Wiederöffnen, Touch und Tastatur sowie Wilma.",
+      "risks": "Offen sind die fehlenden Schnittstellen zur Lehrkraftansicht, zur getrennten privaten Remy-Übernahme und zur späteren Freigabe für alle. Ebenfalls fehlt ein Ausführungsbeleg über die zehn Familien mit je zwanzig Startwerten und den zwei unbekannten Grenzfällen.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "recovered": false,
+      "revision": "b19605a00cac384b18ba338db2eeecf871c2fab7a692c9ac75fb505bd74801dc"
     }
   ],
   "orders": [
@@ -7751,7 +7780,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/anpassung-1/Wissensmanager verbucht",
+  "stage": "anpassung-1 · Technisch geprüft",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
