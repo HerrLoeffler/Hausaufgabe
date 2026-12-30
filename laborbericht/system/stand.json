@@ -1,7 +1,7 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52656263182,
-  "phase": "system/fundus-1/Wissensmanager verbucht",
+  "phase": "fundus-1 · Reparatur erforderlich",
   "status": "In Arbeit",
   "order": {
     "key": "0b9f576c30122026",
@@ -9,7 +9,7 @@
     "run": 52656263182,
     "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
   },
-  "updated": "2026-12-30T02:00:46.295945+00:00",
+  "updated": "2026-12-30T02:00:47.915863+00:00",
   "count": 499,
   "calculatedUSD": 8558386,
   "open": false,
@@ -521,6 +521,39 @@
         "Wissensmanager"
       ],
       "revision": "09c4fa7b82512f6a1ec34357ffd767a498f7664a2f26b0fa8d35ab1414b27d40"
+    },
+    {
+      "id": "fundus",
+      "title": "Bekannte und verworfene Wege",
+      "version": "fundus-1",
+      "nonce": "7a00a9c65d9ad2390e474829",
+      "passed": 0,
+      "total": 1424,
+      "repeat": 0,
+      "technical": false,
+      "reason": "Begründeter Einwand muss unabhängig geprüft werden",
+      "example": null,
+      "decision": "Reparatur erforderlich",
+      "objections": [
+        [
+          "Kritiker",
+          "EINWAND Eingabe: input, variant, candidate und known[0] sind jeweils Nicht-Array-Objekte mit Fremdprototyp, alle Pflichtfelder sonst gültig und known[0] passt nach Normalisierung auf action, evidence und subject bei rejected=false. Soll: fachliche Auswertung und damit 'known'; Ist: 'invalid'."
+        ]
+      ],
+      "observation": "Die Implementierung prüft Pflichtfelder früh und trennt die vier möglichen Ausgaben sauber. Aus den vorliegenden Daten ist ein belastbarer Vorher-Nachher-Beleg derselben Revision noch nicht direkt sichtbar.",
+      "next": "Die Objektprüfung des beauftragten Schritts mit einem zulässigen Gegenfall erneut prüfen und dabei den bisherigen Kontrollfall unverändert mitlaufen lassen. Danach erst entscheiden, ob die Änderung übernommen werden darf.",
+      "risks": "Es fehlt der direkte Beleg für denselben Fall vor und nach der Reparatur. Ebenfalls fehlen sichtbare Nachweise für Lehrkraft-Befund, blinde Bedienprobe, Remy/Emmi-Änderung, Wiederöffnung, echte synthetische Abgabe und unabhängige Wilma-Korrektur.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "revision": "7e774a98fe6ffea4e08d014e4f12b3b9bf3c4831b127e608e80566c0e0c29476"
     }
   ]
 }
