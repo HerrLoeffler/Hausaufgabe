@@ -7745,7 +7745,14 @@
       "responseHash": "3cb7609421cc7196577e989a8efacb0c4ced7778f551cdb3f3ea36b9b4f1bb1d"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/bedienung-3/Oskar",
+    "request": "dc1a21cf215cdf7ecb29e563c6085ca815a2e616f2ca4138673d315a86f4a511",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "hold": 33300,
+    "inputCap": 19666,
+    "outputCap": 1900
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -8817,7 +8824,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "korrektur-3 · Zurückgestellt",
+  "stage": "system/bedienung-3/Oskar reserviert",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
