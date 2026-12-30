@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Ich würde zuerst „hat“ als finites Verb markieren, weil es die gebeugte Verbform im Satz ist. Danach würde ich das markierte Subjekt und Verb in den Plural setzen.",
+    "annahme": "Ich nehme an, dass „das Kind“ zu „die Kinder“ wird und aus „hat“ im Plural „haben“ wird. Dabei musste ich die genaue Zielschreibung aus dem Satz erschließen.",
+    "gegenfall": "Falls nur die erste Markierung gemeint ist, könnte ich das Hilfsverb mit dem gesuchten finiten Verb verwechseln. Auch die Umformung könnte anders gemeint sein, wenn nur das Subjekt geändert werden soll.",
+    "naechsterSchritt": "Ich würde die Eingabe als „Heute haben die Kinder gespielt“ prüfen. Dann würde ich kontrollieren, ob das markierte Subjekt und das Verb beide im Plural stehen.",
+    "offen": "Ein direkter Bediennachweis fehlt, weil ich nur die sichtbaren Angaben habe."
+  },
+  "request": "ff3502d6292dec0aba29f449ae927e34e02fc0da87cff5903aed7dd7a50046dd",
+  "status": "completed"
+}
