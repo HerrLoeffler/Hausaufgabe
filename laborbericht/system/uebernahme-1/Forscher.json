@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Im Material ist für Remy beim Erstellen ein Vergleich über Felder vorgegeben; bei Abweichung soll der erste unterschiedliche Feldname kommen. Für identische Eingaben ist 'intact' der einfache bekannte Weg.",
+    "annahme": "Der gesuchte Fehler liegt an der Grenze zwischen Entwurf und Übernahme, nicht in der Fachaufgabe selbst. Ich nehme an, dass der Verlust zuerst bei einem abweichenden Feld sichtbar werden muss.",
+    "gegenfall": "Der stärkste vorhandene Gegenfall ist der identische Kontrollfall mit unverändertem Ausgangsstand. Wenn dort bereits ein Unterschied gemeldet würde, wäre der Vergleich fehlerhaft statt die Lücke behoben.",
+    "naechsterSchritt": "Den Import von Remy gegen die vorliegende Schnittstelle mit einer konkreten Feldabweichung prüfen. Danach denselben Fall beim Überarbeiten mit Emmi und der Rücknahme erneut vergleichen.",
+    "offen": "Es fehlt ein ausgeführter Prüfweg mit Beleg für den ersten Verlust beim Erstellen. Offen ist auch, ob der Fehler schon beim Import älterer Proben oder erst bei der späteren Überarbeitung auftritt."
+  },
+  "request": "a3f68ad1538e8706eaf58b6e3f4f10813ba89b16615589f6bcff19c866573a68",
+  "status": "completed"
+}
