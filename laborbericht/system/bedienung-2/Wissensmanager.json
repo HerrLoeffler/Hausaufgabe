@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die vorliegende inspect-Funktion prüft Pflichtaktionen in touch und keyboard nur auf Vorhandensein. Bei doppelten Anforderungen kann sie deshalb einen fehlenden Nachweis nicht erkennen.",
+    "annahme": "Der beauftragte Schritt ist die JSON-Prüfung der Hürden screen, color, speed, touch und keyboard. Dafür muss die Häufigkeit von required mitgezählt werden, nicht nur die Menge.",
+    "gegenfall": "EINWAND Eingabe: {\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"r\"},\"required\":[\"A\",\"A\"],\"touch\":[\"A\"],\"keyboard\":[\"A\",\"A\"],\"small\":true,\"colorOnly\":false,\"timed\":false}. Soll: \"touch\"; Ist: \"equivalent\".",
+    "naechsterSchritt": "hasAll auf Häufigkeiten umstellen und die gleiche Gegenprobe erneut ausführen. Danach den bestehenden Reihenfolgefall unverändert nachprüfen.",
+    "offen": "Ein Beleg für die reale Bedienbarkeit auf kleinen Geräten mit Touch und Tastatur fehlt noch. Ebenfalls offen sind die getrennte Remy-Übernahme, die Emmi-Änderung mit Rücknahme und die Lehrkraftsicht mit einem kurzen Befund."
+  },
+  "request": "3d4135bda8557b53d9a5b951a8f5cf3f6a5f21f2fcb1206463615062473207e0",
+  "status": "completed"
+}
