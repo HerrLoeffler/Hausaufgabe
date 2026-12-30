@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "EINWAND Eingabe: withAction.good enthält -0 und withAction.bad enthält 0, bei sonst gültigen Pflichtfeldern. Soll: 'ambiguous' wegen gleicher JSON-Zahl; Ist: nicht 'ambiguous', weil equalJson 0 und -0 trennt.",
+    "annahme": "Die Implementierung verletzt die geforderte JSON-Gleichheit bei Zahlen am kleinsten auslösenden Fall 0 gegen -0. Ursache ist die Sonderprüfung 1 / a === 1 / b trotz JSON-Kontext.",
+    "gegenfall": "EINWAND Eingabe: {variant:{id:\"v\",seed:0,revision:\"r\"},action:\"a\",withAction:{good:[-0],bad:[0]},withoutAction:{good:[1],bad:[2]}}. Soll: 'ambiguous'; Ist: 'simplify'.",
+    "naechsterSchritt": "Zahlenvergleich in equalJson auf normale Zahlengleichheit für endliche JSON-Zahlen umstellen und genau diesen Fall erneut prüfen. Übernahme erst, wenn kein Rückfall in den übrigen Überschneidungsfällen entsteht.",
+    "offen": "Es fehlt der Controller-Beleg der Gegenprüfung nach der Reparatur. Ebenfalls offen ist die externe Praxisabnahme der übrigen Pflichtprüfungen derselben Revision."
+  },
+  "request": "b7275fd91e7c73ab0bea530ab282de9860b0aecd1fe49b241c51b9300b93c9af",
+  "status": "completed"
+}
