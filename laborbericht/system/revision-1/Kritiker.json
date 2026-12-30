@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Ich kann aus dem gegebenen Vertrag und dem Quelltext keinen nachweislichen Regelbruch der inspect-Logik belegen. Die Reihenfolge invalid → stale → recheck → lost/restored und der Revisionsvergleich für base sind im Material abgedeckt.",
+    "annahme": "Die Implementierung zielt genau auf den beauftragten Schritt zur Verhinderung alter Bewertung nach Textänderung und zum Erkennen von Verlust beim Rückgängigmachen. Annahme: Werte in data sind als JSON gemeint, weil der Vertrag die Gleichheit von JSON definiert.",
+    "gegenfall": "Kein reproduzierbarer Gegenfall aus den übergebenen Daten belegbar. Für einen EINWAND fehlt ein nachweislich vertragswidriger Eingabe-Soll-Ist-Fall.",
+    "naechsterSchritt": "Gegenprüfung mit minimalen Vertragsfällen durchführen: Textänderung bei gleicher revision muss recheck liefern, identisches undo zu base muss restored liefern, jede Abweichung in undo muss lost liefern. Danach dieselbe Revision an Praxisnachweise der Steuerung binden; die dafür nötige Controller-Schnittstelle ist hier nicht belegt.",
+    "offen": "Es fehlt der externe Nachweis aus Controller/Belegen, dass genau diese Fassung im Labor eingebunden ist und keine alte Freigabe erbt. Es fehlen auch die ausdrücklich geforderten Praxisabnahmen und die sichtbaren Schnittstellen für getrennte Remy-Übernahme und spätere Freigabe."
+  },
+  "request": "db916465aceb397c0c22ec73c605df6ad74f6715ee86197c6a1be108f8efbc9b",
+  "status": "completed"
+}
