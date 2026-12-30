@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der aktuelle Weg trennt schon korrekt zwischen invalid, failed, missing, collision und covered. Er versagt aber bei Zusatzschlüsseln in variant und evidence.variant, obwohl Zusatzfelder in input selbst ignoriert werden sollen.",
+    "annahme": "Ich nehme an, dass genau diese zu strenge Variantenprüfung die gemeldete Lücke ist. Die stärkste vorhandene Methode bleibt der einfache bekannte Weg: Pflichtfelder prüfen, Zusatzfelder in den relevanten Varianten aber nicht als Fehler werten.",
+    "gegenfall": "Ein gültiger Fall mit Zusatzfeld in variant und einer passenden evidence-Variante müsste nach der Reparatur „covered“ liefern. Bleibt er „invalid“, ist die behauptete Lücke nicht geschlossen; fällt ein bisheriger Kontrollfall zurück, war die Änderung zu weit.",
+    "naechsterSchritt": "Die Prüfung von variant und evidence.variant auf die drei Pflichtfelder umstellen und danach denselben Belegfall erneut testen. Anschließend den unveränderten Kontrollfall erneut prüfen, damit keine neue Lücke entsteht.",
+    "offen": "Ein ausgeführter Vorher-Nachher-Nachweis fehlt. Ebenso fehlt ein belegter Test der getrennten Remy-Übernahme, Emmi-Änderung und der unabhängigen Wilma-Korrektur."
+  },
+  "request": "6d3301bfad5b4b987c27f55fc7fdecd7f527d76a431676760973227641b97185",
+  "status": "completed"
+}
