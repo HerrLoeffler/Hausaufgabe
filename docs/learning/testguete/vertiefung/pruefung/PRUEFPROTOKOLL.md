@@ -18,8 +18,10 @@ Die Ausgangsdateien sind mit SHA-256 festgehalten.
 
 | Datei | SHA-256 |
 |---|---|
-| unbekannt-eingaben.json | 3b8cc8fdf457f71b2e3a94f90d55a385aa6652d7ad70c61af93cf56c2519f3f3 |
-| unbekannt-schluessel.json | 9af7e6660e18c9b2f1f35962a964af592fffc61c2f8171d4f5d25598458be328 |
+| unbekannt-eingaben.json | dd67bacc399e7e422ff94f0e609949482ce88279503455714177e4fb7bd3b18c |
+| unbekannt-schluessel.json | 859c305f9bda75b7a75c578c00b6f6c6213e1d63203f764b6239aa84d34c4be6 |
+
+Diese Dateihashes berücksichtigen die abschließende Entfernung überzähliger Leerzeilen vor dem Start der Prüfer. Die zuvor im Checkpoint 2804567f gesicherten Inhalte sind semantisch identisch. Deren frühere Dateihashes begannen mit 3b8cc8fd und 9af7e666. Die Prüfer protokollieren den hier angegebenen tatsächlichen Eingabehash. Es wurde keine Aufgabe oder Erwartung nach einem Prüferurteil verändert.
 
 Nachträgliche Klärungen werden gesondert abgelegt. Die vorab festgehaltenen Daten und früheren Ergebnisse bleiben erhalten.
 
@@ -36,4 +38,3 @@ Verwandte Antworten derselben Aufgabe sind abhängig. Eine hohe Trefferzahl ist 
 Eine echte bewertungsrelevante Abweichung erhält einen Klärungseintrag. Zuerst wird geprüft, ob ein Eingabefehler, fehlender Kontext oder eine bereits eindeutig anwendbare Regel vorliegt. Nur ungelöste wichtige Fragen mit vollständigem Kontext gelangen zur selektiven Astra-Prüfung. Das Modell erhält Aufgabe, Rubrik, strittige Kurzurteile und passende Quellen. Eine kurze prüfbare Ergebnisbegründung genügt.
 
 Auch eine Stichprobe der unmarkierten Fälle wird erneut geprüft. Damit wird untersucht, ob beide Sol-Durchgänge denselben Fehler übersehen. Ein korrigierter Referenzentwurf darf keine nachträglich aufgeblähte ursprüngliche Trefferquote erzeugen.
-

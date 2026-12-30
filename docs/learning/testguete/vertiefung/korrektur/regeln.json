@@ -1,0 +1,399 @@
+[
+  {
+    "id": "KW01",
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Bedeutung und Punkte",
+    "frage": "Ist die semantische Fehlerklasse von der Punktregel getrennt?",
+    "handlung": "Unvollständig, falsch, widersprüchlich und fachfremd unterscheiden. Punkte erst anhand der aufgabenspezifischen Kriterien vergeben.",
+    "gegenprobe": "Eine widersprüchliche Aussage betrifft nur K2. K1 bleibt nach dem vorab festgelegten Raster eigenständig prüfbar.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "C01",
+      "W01"
+    ]
+  },
+  {
+    "id": "KW02",
+    "kriterium": "Objektivität",
+    "stufe": "Bedingt",
+    "thema": "Lokaler Widerspruch",
+    "frage": "Welche Aussage widerspricht welchem Kriterium?",
+    "handlung": "Negation, zeitlichen Bezug und ungestrichene Gegenbehauptung im ganzen Satz prüfen. Betroffene Kriterien offenhalten, wenn der gültige Punktevertrag die Lesart nicht entscheidet.",
+    "gegenprobe": "Die richtige Ursache wird anschließend ausdrücklich verneint. Kein Punkt allein wegen der Fachwörter und keine automatische Null für unabhängige Kriterien.",
+    "rollen": [
+      "Wilma"
+    ],
+    "quellen": [
+      "W18",
+      "W01"
+    ]
+  },
+  {
+    "id": "KW03",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Beziehungsrichtung",
+    "frage": "Sind Akteur, Vergleichsrichtung und Bezug korrekt zugeordnet?",
+    "handlung": "Gleiche Wörter mit vertauschten Rollen oder umgekehrter Kausalrichtung als eigene Gegenprobe behandeln.",
+    "gegenprobe": "Das Material sagt, X stützt Y. Die Antwort macht Y zum Grund für X. Wortüberschneidung belegt keine richtige Begründung.",
+    "rollen": [
+      "Wilma"
+    ],
+    "quellen": [
+      "A22",
+      "W18"
+    ]
+  },
+  {
+    "id": "KW04",
+    "kriterium": "Validität",
+    "stufe": "Kern",
+    "thema": "Alternativbeleg",
+    "frage": "Ist ein anderer Weg durch dieselbe Anforderung gedeckt?",
+    "handlung": "Jedes fachlich tragfähige Verfahren an denselben Kriterien prüfen. Ein bestimmter Weg zählt nur als Pflicht, wenn er im bearbeiteten Auftrag steht.",
+    "gegenprobe": "Ein Rückwärtstest weist das Ergebnis nach. Die Musterlösung enthält ausschließlich einen Dreisatz.",
+    "rollen": [
+      "Wilma",
+      "Emmi"
+    ],
+    "quellen": [
+      "W05",
+      "W07"
+    ]
+  },
+  {
+    "id": "KW05",
+    "kriterium": "Reliabilität",
+    "stufe": "Bedingt",
+    "thema": "Umfang des Rasters",
+    "frage": "Kann die Auswertung alle nötigen Kriterien zuverlässig auseinanderhalten?",
+    "handlung": "Fachlich nötige Kriterien erhalten und ihre Verarbeitung getrennt prüfen. Aufgabenweise Zerlegung nur bei erhaltenem Kontext und unverändertem Punktevertrag erwägen.",
+    "gegenprobe": "Eine kleinere Rubrik erzeugt weniger Formatfehler, übersieht aber einen Fehler in der Verbindung zweier Teilaufgaben.",
+    "rollen": [
+      "Wilma",
+      "Emmi"
+    ],
+    "quellen": [
+      "W13",
+      "W01"
+    ]
+  },
+  {
+    "id": "KW06",
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Zuordnung der Punkte",
+    "frage": "Ändert eine neue Information nur den fachlich betroffenen Punkt?",
+    "handlung": "Kriterienvektoren vor und nach einer gezielten Inhaltsänderung vergleichen. Für jede zusätzliche oder entfallende Wertung den Beleg zuordnen.",
+    "gegenprobe": "Eine ergänzte Einheit verbessert den Einheitenpunkt. Der unveränderte Rechenansatz erhält deshalb keinen zusätzlichen Punkt.",
+    "rollen": [
+      "Wilma"
+    ],
+    "quellen": [
+      "C11"
+    ]
+  },
+  {
+    "id": "KW07",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Kontext und Auslassung",
+    "frage": "Ist ein Bezug eindeutig oder wird Inhalt hinzuinterpretiert?",
+    "handlung": "Zulässige Verweise anhand des Materials auflösen. Nicht ausdrücklich oder eindeutig implizit nachgewiesene Erklärung nicht aus der Musterlösung ergänzen.",
+    "gegenprobe": "Bei einem einzigen benannten Stoff ist „er bleibt zurück“ eindeutig. Ohne Bezug im Material fehlt die nötige Zuordnung.",
+    "rollen": [
+      "Wilma"
+    ],
+    "quellen": [
+      "W18"
+    ]
+  },
+  {
+    "id": "KW08",
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Technische Ausgabefehler",
+    "frage": "Ist das Ergebnis vollständig und regelgerecht auswertbar?",
+    "handlung": "Fehlende, doppelte, unzulässige oder nicht lesbare Kriterienwerte als technischen Status sichern. Keine Punktzahl raten oder aus einer anderen Zahl im Text gewinnen.",
+    "gegenprobe": "Die Ausgabe nennt „zwei Fehler“ und keinen Punktwert. Die letzte Zahl wird nicht als Punktzahl übernommen.",
+    "rollen": [
+      "Wilma"
+    ],
+    "quellen": [
+      "C03"
+    ]
+  },
+  {
+    "id": "KW09",
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Original und Übertragung",
+    "frage": "Ist die benötigte Antwort wirklich leer oder fehlt ihre Übertragung?",
+    "handlung": "Bestätigt leere Abgabe von abgeschnittener, fehlender oder nicht lesbarer Übertragung trennen. Bei Übertragungsunsicherheit den betroffenen Punkt offenhalten.",
+    "gegenprobe": "Ein Foto fehlt. Der Zustand ist nicht dieselbe fachliche Antwort wie ein bewusst leeres Textfeld.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "D16",
+      "W01"
+    ]
+  },
+  {
+    "id": "KW10",
+    "kriterium": "Objektivität",
+    "stufe": "Bedingt",
+    "thema": "Folge eines Lesefehlers",
+    "frage": "Kann eine unsichere Lesart die Einzelpunkte verändern?",
+    "handlung": "Mehrdeutige Zeichen am Original prüfen. Wenn alle plausiblen Lesarten dasselbe Kriterium gleich erfüllen, diese begrenzte Robustheit dokumentieren. Sonst Klärung verlangen.",
+    "gegenprobe": "Ein unklarer Strich entscheidet zwischen + und − und ändert den Ansatzpunkt. Gute restliche Texterkennung ersetzt die Prüfung nicht.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "C04"
+    ]
+  },
+  {
+    "id": "KW11",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Wörtliche Transkription",
+    "frage": "Bleiben echte Sprachmerkmale vor der Bewertung erhalten?",
+    "handlung": "Original und wörtliche Transkription zuordnen. Eine normalisierte Hilfsfassung kenntlich machen und für Rechtschreibpunkte nicht an die Stelle des Originals setzen.",
+    "gegenprobe": "Die Handschrift enthält „Feler“, die Erkennung liefert „Fehler“. Aus der verbesserten Fassung folgt kein korrekter Originalbeleg.",
+    "rollen": [
+      "Wilma",
+      "Emmi"
+    ],
+    "quellen": [
+      "C05",
+      "D22"
+    ]
+  },
+  {
+    "id": "KW12",
+    "kriterium": "Reliabilität",
+    "stufe": "Vertiefung",
+    "thema": "Konfidenzkalibrierung",
+    "frage": "Passt ein Unsicherheitssignal zur aktuellen Aufgabe?",
+    "handlung": "Schwellen nur an getrennten Entwicklungsfällen festlegen und an unbekannten Aufgabenfamilien überprüfen. Eine selbst genannte Sicherheit nicht als Fehlerwahrscheinlichkeit ausgeben.",
+    "gegenprobe": "Eine an binären Medizinfragen gefundene Schwelle wird auf dreistufige GPG-Begründungen angewendet. Übertragung bleibt ungeprüft.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "C02"
+    ]
+  },
+  {
+    "id": "KW13",
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Abdeckung und Offenlassen",
+    "frage": "Welche Antworten fehlen in der berichteten Genauigkeit?",
+    "handlung": "Für alle eingegangenen Fälle technischen Status, Vorschlag oder Offenlassen ausweisen. Genauigkeit abgegebener Vorschläge mit der Abdeckung und den Klärungsgründen berichten.",
+    "gegenprobe": "Nur die einfachsten acht von zwanzig Antworten erhalten einen Vorschlag. Deren Trefferquote gilt nicht für alle zwanzig.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "C02"
+    ]
+  },
+  {
+    "id": "KW14",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Nicht zufällige offene Fälle",
+    "frage": "Verändert das Weglassen offener Antworten die Entscheidung?",
+    "handlung": "Offene Antworten weder aus der Testsumme entfernen noch pauschal als falsch werten. Endsumme bis zur vorgesehenen Klärung offenhalten.",
+    "gegenprobe": "Unbekannte Alternativlösungen bleiben häufiger offen. Ihr Ausschluss würde gerade diese Lernenden anders behandeln.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "C16",
+      "M01"
+    ]
+  },
+  {
+    "id": "KW15",
+    "kriterium": "Reliabilität",
+    "stufe": "Bedingt",
+    "thema": "Konsens und Fehler",
+    "frage": "Bleiben bei wiederholter Einigkeit trotzdem gemeinsame Fehler?",
+    "handlung": "Mehrheitsurteil, Streuung und fachliche Richtigkeit getrennt prüfen. Hohe Einigkeit ist ein mögliches Prüfsignal und kein eigenständiger Richtigkeitsnachweis.",
+    "gegenprobe": "Zwanzig Läufe übersehen denselben richtigen Lösungsweg. Mehrheitsbildung behebt den Fehler nicht.",
+    "rollen": [
+      "Wilma"
+    ],
+    "quellen": [
+      "C10",
+      "W15"
+    ]
+  },
+  {
+    "id": "KW16",
+    "kriterium": "Reliabilität",
+    "stufe": "Bedingt",
+    "thema": "Gemeinsamer Modellkontext",
+    "frage": "Ändern Reihenfolge oder Nachbarantworten die Einzelwertung?",
+    "handlung": "Bei gemeinsamem Prompt Position, Reihenfolge und Gruppenzusammensetzung getrennt variieren. Getrennte API-Anfragen nicht mit gemeinsamer Kontexteingabe gleichsetzen.",
+    "gegenprobe": "Die Einzelantwort bleibt unverändert, nach einer anderen Nachbarantwort ändert sich K2. Das ist keine neue Schülerleistung.",
+    "rollen": [
+      "Wilma",
+      "Emmi"
+    ],
+    "quellen": [
+      "C08"
+    ]
+  },
+  {
+    "id": "KW17",
+    "kriterium": "Reliabilität",
+    "stufe": "Bedingt",
+    "thema": "Version und Wiederholung",
+    "frage": "Welche Bestandteile sind zwischen zwei Bewertungen gleich?",
+    "handlung": "Unveränderte Wiederholungen getrennt von Modell-, Prompt-, Raster- oder Transkriptionsänderungen auswerten. Jede tatsächlich verwendete Fassung zuordnen.",
+    "gegenprobe": "Nach einem Anbieterupdate sinken Punkte bei denselben Originalantworten. Den Befund nicht als Leistungsänderung der Klasse ausgeben.",
+    "rollen": [
+      "Wilma"
+    ],
+    "quellen": [
+      "C07",
+      "W03",
+      "W28"
+    ]
+  },
+  {
+    "id": "KW18",
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Unabhängige Referenz",
+    "frage": "Entsteht die Referenz ohne Kenntnis des KI-Vorschlags?",
+    "handlung": "Erste Menschenurteile mit Kriterienbelegen vor dem Modellvergleich sichern. Abweichungen fachlich klären und ungeklärte Fälle als solche erhalten.",
+    "gegenprobe": "Die Referenzperson liest zuerst den Vorschlag. Das Urteil ist kein unabhängiger Vergleich mehr.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "W01",
+      "W12",
+      "W23"
+    ]
+  },
+  {
+    "id": "KW19",
+    "kriterium": "Objektivität",
+    "stufe": "Vertiefung",
+    "thema": "Unterschiedliche Menschenurteile",
+    "frage": "Ist eine zulässige Bandbreite fachlich begründet?",
+    "handlung": "Einzelurteile und spätere Klärung getrennt führen. Mehrheits-, Toleranz- und adjudizierte Referenzen ausdrücklich unterscheiden. Eine breite Bandbreite darf keinen mangelhaften Punktevertrag verdecken.",
+    "gegenprobe": "Die Werte 0 und 2 sind strittig. Die Wertung 1 wird nicht allein durch den Mittelwert zur richtigen Teilpunktlösung.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "W01"
+    ]
+  },
+  {
+    "id": "KW20",
+    "kriterium": "Validität",
+    "stufe": "Vertiefung",
+    "thema": "Prüfung der menschlichen Kontrolle",
+    "frage": "Wurde die gemeinsame Entscheidung tatsächlich beobachtet?",
+    "handlung": "Mensch allein, Modellvorschlag und Mensch nach Vorschlag separat untersuchen. Simulierte Ersetzung durch vorhandene Urteile nicht als beobachtete Fehlererkennung ausweisen.",
+    "gegenprobe": "Eine Studie ersetzt markierte Fälle rechnerisch. Damit ist nicht gemessen, ob Lehrkräfte falsche Vorschläge bemerken.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "C09",
+      "W23"
+    ]
+  },
+  {
+    "id": "KW21",
+    "kriterium": "Validität",
+    "stufe": "Vertiefung",
+    "thema": "Gruppen und Fehlerrichtung",
+    "frage": "Verbergen sich Teilgruppenfehler hinter ähnlichen Mittelwerten?",
+    "handlung": "Gerichtete und absolute Fehler je vorgesehenem relevanten Vergleich berichten, mit Fallzahlen und Unsicherheit. Vergleich bei gleicher Referenzleistung und mögliche Referenzverzerrung prüfen.",
+    "gegenprobe": "Plus eins und minus eins heben sich auf. Der Absolutfehler bleibt bestehen und kann eine Gruppe stärker treffen.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "W20",
+      "W21",
+      "C13"
+    ]
+  },
+  {
+    "id": "KW22",
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Kriterienvektor als Zielgröße",
+    "frage": "Ist die richtige Summe durch richtige Einzelpunkte entstanden?",
+    "handlung": "Exakte Gesamtpunkte und exakten Kriterienvektor getrennt zählen. Kompensierte Über- und Unterbewertungen sowie unbelegte Begründungen eigens erfassen.",
+    "gegenprobe": "Referenz [1,0] und Vorschlag [0,1] ergeben beide einen Punkt. Die analytische Bewertung ist trotzdem falsch.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "C11",
+      "C06",
+      "W26"
+    ]
+  },
+  {
+    "id": "KW23",
+    "kriterium": "Objektivität",
+    "stufe": "Bedingt",
+    "thema": "Rasteränderung",
+    "frage": "Folgt jeder Punkt der tatsächlich gültigen Gewichtung?",
+    "handlung": "Neue Kriteriengewichte als neue Bewertungsfassung behandeln. Betroffene Antworten anhand der neuen Regel erneut prüfen und unveränderte Kriterien gezielt kontrollieren.",
+    "gegenprobe": "Die Gesamtsumme bleibt zehn. Die Gewichtung von Begründung und Ergebnis wechselt. Alte Einzelpunkte bleiben nicht automatisch gültig.",
+    "rollen": [
+      "Wilma",
+      "Emmi"
+    ],
+    "quellen": [
+      "C12",
+      "W01"
+    ]
+  },
+  {
+    "id": "KW24",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Länge und Sprachform",
+    "frage": "Ist die veränderte Sprachform für das geprüfte Merkmal erheblich?",
+    "handlung": "Bei Fachpunkten bedeutungsgleiche knappe und ausführliche Fassungen vergleichen. Zusätzliche Argumente, unverständliche Form oder verlangte Sprachleistung gesondert beurteilen.",
+    "gegenprobe": "Zwei zusätzliche höfliche Sätze bringen keinen neuen Fachbeleg. Zwei neue tragfähige Argumente können dagegen relevant sein.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "W16",
+      "W22"
+    ]
+  }
+]

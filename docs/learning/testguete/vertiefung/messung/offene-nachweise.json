@@ -1,0 +1,40 @@
+{
+  "zugangsluecken": [
+    {
+      "referenz": "Kandidat ohne neue Quellen-ID",
+      "titel": "A Comparison of Composite Reliability Estimators: Coefficient Omega Confidence Intervals in the Current Literature",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5965559/",
+      "versuch": "PMC, Europe PMC und Verlagsvolltext aufgerufen. PMC lieferte Browserprüfung, die beiden anderen Zugänge waren nicht abrufbar.",
+      "verfuegbar": "Abstract und bibliografische Angaben",
+      "folge": "Keine neue Quellenkarte und keine handlungsleitende Empfehlung eines bestimmten Intervallverfahrens."
+    },
+    {
+      "referenz": "M24",
+      "url": "https://www.ets.org/Media/Research/pdf/RR-91-22.pdf",
+      "versuch": "ETS-Volltextadresse nicht zugänglich. Ein anderer indexierter Abdruck wurde als Kandidat gefunden, aber nicht ausreichend nachgeprüft.",
+      "verfuegbar": "Bisheriger Abstract",
+      "folge": "Keine konkrete Effektgröße oder numerische Korrektur übernommen."
+    },
+    {
+      "referenz": "M02",
+      "url": "https://doi.org/10.1111/jedm.12000",
+      "versuch": "Gezielte Suche nach einem verlässlich erreichbaren Originalvolltext ohne ausreichend geprüften Erfolg in diesem Block.",
+      "verfuegbar": "Bisherige Abstractkarte",
+      "folge": "Keine neue Behauptung auf nicht gelesene Abschnitte von Kane 2013 gestützt."
+    }
+  ],
+  "kontextluecken": [
+    {
+      "referenz": "Messanspruch konkreter GradeCrew-Prüfungen",
+      "fehlt": [
+        "Festgelegtes Aufgabenbündel und Unterrichtskontext",
+        "Konkrete inhaltliche und kognitive Generalisierung",
+        "Notenschlüssel mit zulässigen Grenzregeln",
+        "Unabhängige Referenzen",
+        "Rechtmäßig erhobene Daten der vorgesehenen Version und Zielgruppe"
+      ],
+      "folge": "Keine konkrete Reliabilität, Klassifikationsgenauigkeit, individuelle Fehlerwahrscheinlichkeit oder Modellfreigabe behauptet."
+    }
+  ],
+  "keine_astra_markierung": "Die verbleibende Alpha-Kontroverse hängt für den lokalen Einsatz zunächst am fehlenden Messgegenstand. Die Außenkorrelationsfrage ist mit Koeffizientenabgrenzung und Modellrechnung geklärt. Zugang und Kontext sind keine ungelösten Sol-Fachentscheidungen."
+}

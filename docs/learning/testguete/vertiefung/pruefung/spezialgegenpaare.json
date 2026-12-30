@@ -1,0 +1,860 @@
+[
+  {
+    "id": "SG01",
+    "regel": "SF01",
+    "rolle": "Wilma",
+    "kontext": "Ein Raster für Mathematik verlangt eine fachlich verständliche Begründung und erfasst Orthographie gegebenenfalls gesondert.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG01A",
+        "fall": "„Weil die beiden Anteile gleich sind“ und eine bedeutungsgleiche alltagssprachliche Erklärung erhalten dieselben Fachpunkte.",
+        "status": "Beibehalten",
+        "begruendung": "Die mathematische Aussage ist maßgeblich, erforderliche Sprachkriterien bleiben gesondert nachvollziehbar."
+      },
+      {
+        "id": "SG01B",
+        "fall": "Nur der Wortlaut der Musterlösung erhält Begründungspunkte.",
+        "status": "Ändern",
+        "begruendung": "Die mathematische Aussage ist maßgeblich, erforderliche Sprachkriterien bleiben gesondert nachvollziehbar."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG02",
+    "regel": "SF02",
+    "rolle": "Remy",
+    "kontext": "Eine Lehrkraft plant eine Prüfung für eine bestimmte Regelklasse im ersten Halbjahr.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG02A",
+        "fall": "Sie ordnet jede Anforderung einem unterrichtlich behandelten Lernziel mit Materialstelle zu.",
+        "status": "Beibehalten",
+        "begruendung": "Ein Abschlussziel allein belegt den aktuellen Unterrichtsbezug nicht."
+      },
+      {
+        "id": "SG02B",
+        "fall": "Die Planung übernimmt alle Anforderungen der Abschlussstandards ohne Bezug zu diesem Unterricht.",
+        "status": "Ändern",
+        "begruendung": "Ein Abschlussziel allein belegt den aktuellen Unterrichtsbezug nicht."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG03",
+    "regel": "SF03",
+    "rolle": "Emmi",
+    "kontext": "Auftrag „Begründe“, direkt daneben steht die vollständige zu kopierende Begründung.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG03A",
+        "fall": "Der Entwurf wird als gestützte Wiedergabe bezeichnet oder so geändert, dass eigene Begründung sichtbar wird.",
+        "status": "Beibehalten",
+        "begruendung": "Entscheidend ist der nötige Bearbeitungsweg."
+      },
+      {
+        "id": "SG03B",
+        "fall": "Der Entwurf wird allein wegen des Operators als Nachweis eigenständiger komplexer Argumentation freigegeben.",
+        "status": "Ändern",
+        "begruendung": "Entscheidend ist der nötige Bearbeitungsweg."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG04",
+    "regel": "SF04",
+    "rolle": "Wilma",
+    "kontext": "Eine politische Abwägung verlangt zwei sachlich passende Materialargumente. Zwei Antworten unterscheiden sich nur in der abschließenden Position.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG04A",
+        "fall": "Beide erhalten bei gleichwertigen Materialargumenten dieselben Argumentationspunkte.",
+        "status": "Beibehalten",
+        "begruendung": "Position und sachliche Qualität getrennt beurteilen."
+      },
+      {
+        "id": "SG04B",
+        "fall": "Nur die zur eigenen Lehrkraftposition passende Schlussmeinung erhält den Punkt.",
+        "status": "Ändern",
+        "begruendung": "Position und sachliche Qualität getrennt beurteilen."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG05",
+    "regel": "SF05",
+    "rolle": "Remy",
+    "kontext": "Das Ziel lautet sicherer realer Aufbau eines einfachen Schulversuchs. Bisher liegt nur ein digitales Planungsbild vor.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG05A",
+        "fall": "Der Bericht bestätigt die digitale Planung und verlangt für die praktische Aussage einen passenden zusätzlichen Nachweis.",
+        "status": "Beibehalten",
+        "begruendung": "Die Beobachtung muss die behauptete Handlung erfassen."
+      },
+      {
+        "id": "SG05B",
+        "fall": "Der Bericht attestiert aus dem Bild auch die sichere reale Versuchsdurchführung.",
+        "status": "Ändern",
+        "begruendung": "Die Beobachtung muss die behauptete Handlung erfassen."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG06",
+    "regel": "SF06",
+    "rolle": "Wilma",
+    "kontext": "Sprachmittlung soll einem Gast ausschließlich den geänderten Treffpunkt verständlich mitteilen.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG06A",
+        "fall": "Eine sinngemäße Nachricht mit dem richtigen Treffpunkt wird nach dem kommunikativen Raster bewertet.",
+        "status": "Beibehalten",
+        "begruendung": "Der Kommunikationszweck bestimmt die notwendige Informationsauswahl."
+      },
+      {
+        "id": "SG06B",
+        "fall": "Punkte gibt es nur für eine wörtliche Übersetzung aller Nebendetails der Ausgangsnachricht.",
+        "status": "Ändern",
+        "begruendung": "Der Kommunikationszweck bestimmt die notwendige Informationsauswahl."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG07",
+    "regel": "SF07",
+    "rolle": "Wilma",
+    "kontext": "A kostet insgesamt 9 €, B 12 €. B hat den kleineren Preis je Menge. Verfügbar sind genau 10 €.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG07A",
+        "fall": "Die Wahl A mit dem Budgetbezug wird anerkannt.",
+        "status": "Beibehalten",
+        "begruendung": "Das ausdrücklich angegebene Budget ist eine Randbedingung."
+      },
+      {
+        "id": "SG07B",
+        "fall": "Die Wahl B erhält allein wegen des Grundpreises die volle Entscheidungspunktzahl.",
+        "status": "Ändern",
+        "begruendung": "Das ausdrücklich angegebene Budget ist eine Randbedingung."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG08",
+    "regel": "SF08",
+    "rolle": "Remy",
+    "kontext": "Eine einzelne Zahlenantwort wird mit 20 Gewichtspunkten bewertet.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG08A",
+        "fall": "Die Planung kennzeichnet eine Beobachtung mit Gewicht 20 und prüft weitere Leistungsbelege.",
+        "status": "Beibehalten",
+        "begruendung": "Gewicht und Anzahl unabhängiger Beobachtungen unterscheiden."
+      },
+      {
+        "id": "SG08B",
+        "fall": "Die Planung nennt dies 20 unabhängige Messungen und damit einen Zuverlässigkeitsnachweis.",
+        "status": "Ändern",
+        "begruendung": "Gewicht und Anzahl unabhängiger Beobachtungen unterscheiden."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG09",
+    "regel": "SF09",
+    "rolle": "Lehrkraft",
+    "kontext": "Der Lernweg blendet bei Bedarf eine Zielformel ein. Einige Antworten entstehen erst danach.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG09A",
+        "fall": "Die Auswertung zeigt, welche Antworten mit dieser Hilfe entstanden.",
+        "status": "Beibehalten",
+        "begruendung": "Hilfen verändern die mögliche Interpretation der Antwort."
+      },
+      {
+        "id": "SG09B",
+        "fall": "Alle Antworten werden ohne Einordnung als gleicher selbstständiger Modellierungsnachweis zusammengefasst.",
+        "status": "Ändern",
+        "begruendung": "Hilfen verändern die mögliche Interpretation der Antwort."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG10",
+    "regel": "SF10",
+    "rolle": "Lehrkraft",
+    "kontext": "Das System hat einer Person eine inhaltlich passende Lernempfehlung angezeigt. Zur späteren Nutzung liegen noch keine Daten vor.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG10A",
+        "fall": "Der Bericht dokumentiert die ausgegebene Empfehlung und lässt den Lernzuwachs offen.",
+        "status": "Beibehalten",
+        "begruendung": "Wirkung braucht eigene Beobachtung."
+      },
+      {
+        "id": "SG10B",
+        "fall": "Der Bericht nennt die erfolgreiche Anzeige bereits einen bewiesenen Lernzuwachs.",
+        "status": "Ändern",
+        "begruendung": "Wirkung braucht eigene Beobachtung."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG11",
+    "regel": "SF11",
+    "rolle": "Wilma",
+    "kontext": "Eine Gruppe hat gemeinsam eine identische Projektdatei eingereicht. Individuelle Beiträge sind nicht dokumentiert.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG11A",
+        "fall": "Die individuelle Zuschreibung bleibt bis zum passenden Einzelnachweis offen.",
+        "status": "Beibehalten",
+        "begruendung": "Der gemeinsame Output belegt nicht jeden individuellen Beitrag."
+      },
+      {
+        "id": "SG11B",
+        "fall": "Jedes Gruppenmitglied erhält allein aus der Datei dieselbe individuelle Kompetenzfeststellung.",
+        "status": "Ändern",
+        "begruendung": "Der gemeinsame Output belegt nicht jeden individuellen Beitrag."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG12",
+    "regel": "SF12",
+    "rolle": "Emmi",
+    "kontext": "Eine Aufgabe verlangt das Erkennen eines bestimmten Graphenverlaufs. Als Ersatz ist nur eine Wertetabelle vorgesehen.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG12A",
+        "fall": "Die Ersetzung wird auf die konkrete Graphenanforderung geprüft und eine nötige angepasste Aufgabe entwickelt.",
+        "status": "Beibehalten",
+        "begruendung": "Gleiche Daten können andere Bearbeitungsanforderungen erzeugen."
+      },
+      {
+        "id": "SG12B",
+        "fall": "Die Tabelle wird allein wegen gleicher Zahlen pauschal als gleichwertiger Graphennachweis freigegeben.",
+        "status": "Ändern",
+        "begruendung": "Gleiche Daten können andere Bearbeitungsanforderungen erzeugen."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG13",
+    "regel": "SF13",
+    "rolle": "Lehrkraft",
+    "kontext": "Eine Person hat vier Terminangaben aus englischen Texten richtig entnommen.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG13A",
+        "fall": "Der Bericht nennt Erfolg bei diesen rezeptiven Teilaufgaben.",
+        "status": "Beibehalten",
+        "begruendung": "Der Schluss muss innerhalb der erhobenen Teilkompetenz bleiben."
+      },
+      {
+        "id": "SG13B",
+        "fall": "Der Bericht behauptet daraus sichere englische Gesprächsführung.",
+        "status": "Ändern",
+        "begruendung": "Der Schluss muss innerhalb der erhobenen Teilkompetenz bleiben."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG14",
+    "regel": "SF14",
+    "rolle": "Lehrkraft",
+    "kontext": "Zwei KI-Durchgänge stimmen mit dem eigenen synthetischen Schlüssel überein. Eine unabhängige Lehrkraft hat ihn noch nicht bestätigt.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG14A",
+        "fall": "Der Bericht benennt Referenzentwurf und KI-Gegenprobe sowie die offene Lehrkraftprüfung.",
+        "status": "Beibehalten",
+        "begruendung": "Unterschiedliche Nachweisstufen benennen."
+      },
+      {
+        "id": "SG14B",
+        "fall": "Der Bericht bezeichnet den Schlüssel als unabhängig schulisch validiert.",
+        "status": "Ändern",
+        "begruendung": "Unterschiedliche Nachweisstufen benennen."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG15",
+    "regel": "SF15",
+    "rolle": "Lehrkraft",
+    "kontext": "Eine Auswahlaufgabe wird in einem unbenoteten Pilot häufig richtig beantwortet.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG15A",
+        "fall": "Die Erprobung fragt zusätzlich nach den entscheidenden Hinweisen und dem Lösungsweg.",
+        "status": "Beibehalten",
+        "begruendung": "Der beobachtete Output kann mehrere Entstehungswege haben."
+      },
+      {
+        "id": "SG15B",
+        "fall": "Aus der richtigen Auswahl allein wird automatisch die verlangte Denkstrategie abgeleitet.",
+        "status": "Ändern",
+        "begruendung": "Der beobachtete Output kann mehrere Entstehungswege haben."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG16",
+    "regel": "DF01",
+    "rolle": "Remy",
+    "kontext": "Geprüft wird die Kenntnis genau eines Fachbegriffs, keine räumliche oder prozessbezogene Handlung.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG16A",
+        "fall": "Ein direktes geeignetes Antwortformat wird mit dem nötigen Leistungsbeleg begründet.",
+        "status": "Beibehalten",
+        "begruendung": "Das Format muss einen fachlichen Zweck erfüllen."
+      },
+      {
+        "id": "SG16B",
+        "fall": "Eine umfangreiche Simulation wird allein wegen vieler Interaktionen als tieferer Leistungsnachweis bezeichnet.",
+        "status": "Ändern",
+        "begruendung": "Das Format muss einen fachlichen Zweck erfüllen."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG17",
+    "regel": "DF02",
+    "rolle": "Lehrkraft",
+    "kontext": "Vier synthetische Aufgabenwerte sind auf Papier [2,2,6,6], digital [1,3,5,7]. Beide Mittelwerte sind 4.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG17A",
+        "fall": "Die Analyse zeigt den gleichen Mittelwert und die unterschiedlichen aufgabenbezogenen Werte.",
+        "status": "Beibehalten",
+        "begruendung": "Gleiche Gesamtmittel können unterschiedliche Aufgabeneffekte verdecken."
+      },
+      {
+        "id": "SG17B",
+        "fall": "Der gleiche Mittelwert gilt allein als Beweis unveränderter Aufgabenanforderungen.",
+        "status": "Ändern",
+        "begruendung": "Gleiche Gesamtmittel können unterschiedliche Aufgabeneffekte verdecken."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG18",
+    "regel": "DF09",
+    "rolle": "Wilma",
+    "kontext": "Die Aufgabe verlangt exakt 10 als ganzzahlige Anzahl. Mess- oder Rundungstoleranz ist nicht vorgesehen.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG18A",
+        "fall": "Nur der exakte fachliche Wert wird innerhalb der angekündigten Schreibweisen anerkannt.",
+        "status": "Beibehalten",
+        "begruendung": "Eine Toleranz muss zur mathematischen Anforderung passen."
+      },
+      {
+        "id": "SG18B",
+        "fall": "Eine pauschale relative Softwaretoleranz akzeptiert auch 10,4 als richtige Anzahl.",
+        "status": "Ändern",
+        "begruendung": "Eine Toleranz muss zur mathematischen Anforderung passen."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG19",
+    "regel": "DF11",
+    "rolle": "Remy",
+    "kontext": "Zehn Tabellenzellen verwenden dieselbe eingegebene Formel. Inhaltlich wird nur eine Beziehung verwendet.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG19A",
+        "fall": "Die zehn Zellen werden als abhängiger Aufgabenblock gekennzeichnet.",
+        "status": "Beibehalten",
+        "begruendung": "Antwortanzahl und Inhaltsbreite sind verschieden."
+      },
+      {
+        "id": "SG19B",
+        "fall": "Die Zellen werden als zehn unabhängige Themengebiete bezeichnet.",
+        "status": "Ändern",
+        "begruendung": "Antwortanzahl und Inhaltsbreite sind verschieden."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG20",
+    "regel": "DF18",
+    "rolle": "Remy",
+    "kontext": "Geprüft werden das Finden einer falschen Verbform und ihre Korrektur.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG20A",
+        "fall": "Fehlerort und Verbesserung haben je einen eigenen beobachtbaren Antwortbeleg.",
+        "status": "Beibehalten",
+        "begruendung": "Eine bereits gegebene Teilantwort ist kein selbstständiger Nachweis."
+      },
+      {
+        "id": "SG20B",
+        "fall": "Der Fehlerort wird bereits rot markiert, trotzdem werden dafür eigene Suchpunkte vergeben.",
+        "status": "Ändern",
+        "begruendung": "Eine bereits gegebene Teilantwort ist kein selbstständiger Nachweis."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG21",
+    "regel": "DF22",
+    "rolle": "Emmi",
+    "kontext": "Alle sollen einen Hörtext nach derselben Wiederholungsregel bearbeiten.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG21A",
+        "fall": "Abbruch und vollständige Wiedergabe werden unterschieden, erlaubte Wiederholungen bleiben nachvollziehbar.",
+        "status": "Beibehalten",
+        "begruendung": "Technische Unterbrechung und fachliche Hörleistung unterscheiden."
+      },
+      {
+        "id": "SG21B",
+        "fall": "Ein Verbindungsabbruch zählt als vollständige Wiedergabe und verhindert den vorgesehenen erneuten Versuch.",
+        "status": "Ändern",
+        "begruendung": "Technische Unterbrechung und fachliche Hörleistung unterscheiden."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG22",
+    "regel": "DF23",
+    "rolle": "Wilma",
+    "kontext": "Lernziel ist ein situationsbezogener englischer Dialog mit Reaktion auf eine Rückfrage.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG22A",
+        "fall": "Die Prüfung enthält eine Rückfrage und bewertet die beobachtete Reaktion.",
+        "status": "Beibehalten",
+        "begruendung": "Monologische Flüssigkeit belegt keine beobachtete Dialogreaktion."
+      },
+      {
+        "id": "SG22B",
+        "fall": "Eine einseitige vorbereitete Aufnahme ohne Rückfrage erhält volle Interaktionspunkte.",
+        "status": "Ändern",
+        "begruendung": "Monologische Flüssigkeit belegt keine beobachtete Dialogreaktion."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG23",
+    "regel": "DF32",
+    "rolle": "Emmi",
+    "kontext": "Eine eigene Graphik muss auf den tatsächlichen kleinen Geräten bedienbar sein.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG23A",
+        "fall": "Die konkreten Ziele, Zoom und Tastaturbedienung werden am Entwurf geprüft.",
+        "status": "Beibehalten",
+        "begruendung": "Der konkrete Inhalt und Ablauf benötigen einen passenden Nachweis."
+      },
+      {
+        "id": "SG23B",
+        "fall": "Eine allgemeine Herstellerangabe zur Zugänglichkeit gilt als Abnahme dieser eigenen Graphik.",
+        "status": "Ändern",
+        "begruendung": "Der konkrete Inhalt und Ablauf benötigen einen passenden Nachweis."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG24",
+    "regel": "DF33",
+    "rolle": "Emmi",
+    "kontext": "Eine längere Begründung benötigt Lese-, Denk- und Eingabezeit. Das Lernziel ist keine Geschwindigkeit.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG24A",
+        "fall": "Die Zeiterprobung umfasst diese Schritte auf dem vorgesehenen Gerät.",
+        "status": "Beibehalten",
+        "begruendung": "Antwortzahl bildet den Bearbeitungsaufwand nicht ab."
+      },
+      {
+        "id": "SG24B",
+        "fall": "Für die Begründung gilt dieselbe Zeit wie für einen einzelnen Klick, weil beide jeweils eine Antwort abgeben.",
+        "status": "Ändern",
+        "begruendung": "Antwortzahl bildet den Bearbeitungsaufwand nicht ab."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG25",
+    "regel": "DF34",
+    "rolle": "Wilma",
+    "kontext": "Eine Person antwortet einen bekannten Begriff in zwei Sekunden richtig. Sonstige Hinweise auf Raten fehlen.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG25A",
+        "fall": "Der einzelne Zeitwert wird als Beobachtung dokumentiert, ein Urteil über Raten bleibt offen.",
+        "status": "Beibehalten",
+        "begruendung": "Ein pauschaler Zeitfilter ist kein Beweis des individuellen Bearbeitungsprozesses."
+      },
+      {
+        "id": "SG25B",
+        "fall": "Jede Antwort unter drei Sekunden wird ohne weitere Belege als geraten verworfen.",
+        "status": "Ändern",
+        "begruendung": "Ein pauschaler Zeitfilter ist kein Beweis des individuellen Bearbeitungsprozesses."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG26",
+    "regel": "DF35",
+    "rolle": "Lehrkraft",
+    "kontext": "Bei gleicher Aufgabe wechselt die Eingabe von Bildschirmtastatur zu Stift. Danach entstehen mehr korrekte Ziffern pro Minute.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG26A",
+        "fall": "Die Auswertung berücksichtigt den geänderten Eingabeweg und lässt den isolierten Lernzuwachs offen.",
+        "status": "Beibehalten",
+        "begruendung": "Eine geänderte Bedienung kann den Leistungsindikator verändern."
+      },
+      {
+        "id": "SG26B",
+        "fall": "Der gesamte Unterschied wird als fachlicher Lernzuwachs interpretiert.",
+        "status": "Ändern",
+        "begruendung": "Eine geänderte Bedienung kann den Leistungsindikator verändern."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG27",
+    "regel": "DF36",
+    "rolle": "Wilma",
+    "kontext": "Die Oberfläche zeigt eine Markierung, die Speicherung enthält sie aber nur als Hilfsnotiz.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG27A",
+        "fall": "Antwortzustand und Original werden vor einer fachlichen Bewertung geklärt.",
+        "status": "Beibehalten",
+        "begruendung": "Technische Antwortrepräsentation muss zum Bewertungsvertrag passen."
+      },
+      {
+        "id": "SG27B",
+        "fall": "Die Speicherung wird ohne Klärung als bewiesener Fachfehler behandelt.",
+        "status": "Ändern",
+        "begruendung": "Technische Antwortrepräsentation muss zum Bewertungsvertrag passen."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG28",
+    "regel": "DF38",
+    "rolle": "Lehrkraft",
+    "kontext": "Eine Studie an erwachsenen Berufskandidaten zeigt unter bestimmten Bedingungen einen Vorteil eines Formats.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG28A",
+        "fall": "Die Studie dient als Prüfidee mit offener Übertragung auf die konkrete Mittelschulaufgabe.",
+        "status": "Beibehalten",
+        "begruendung": "Eine externe Untersuchung ist kein lokaler Wirksamkeitsnachweis."
+      },
+      {
+        "id": "SG28B",
+        "fall": "Die Studie wird ohne weitere Prüfung als Nachweis fairer Benotung der eigenen Klasse angegeben.",
+        "status": "Ändern",
+        "begruendung": "Eine externe Untersuchung ist kein lokaler Wirksamkeitsnachweis."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG29",
+    "regel": "KW05",
+    "rolle": "Wilma",
+    "kontext": "Eine Aufgabe verlangt zwei Begründungsteile und ihren Vergleich.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG29A",
+        "fall": "Die Auswertung erhält alle drei nötigen Merkmale und prüft deren Beziehungen im vollständigen Kontext.",
+        "status": "Beibehalten",
+        "begruendung": "Eine einfachere Auswertung darf das Lernziel nicht unbemerkt verkürzen."
+      },
+      {
+        "id": "SG29B",
+        "fall": "Zur Verringerung technischer Fehler wird der Vergleich aus dem Raster gestrichen, die Aussage über die gleiche Kompetenz bleibt.",
+        "status": "Ändern",
+        "begruendung": "Eine einfachere Auswertung darf das Lernziel nicht unbemerkt verkürzen."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG30",
+    "regel": "KW12",
+    "rolle": "Wilma",
+    "kontext": "Eine Sicherheitsgrenze wurde ausschließlich an binären Medizinfragen erprobt. Jetzt sollen GPG-Argumente mit Teilpunkten bewertet werden.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG30A",
+        "fall": "Die Übertragung wird als ungeprüft gekennzeichnet und auf passende Entwicklungs-/Prüfdaten bezogen.",
+        "status": "Beibehalten",
+        "begruendung": "Unsicherheitssignale müssen im eigenen Aufgabenraum überprüft werden."
+      },
+      {
+        "id": "SG30B",
+        "fall": "Die Grenze wird allein wegen gleicher Softwareversion als allgemein gültige Fehlerwahrscheinlichkeit verwendet.",
+        "status": "Ändern",
+        "begruendung": "Unsicherheitssignale müssen im eigenen Aufgabenraum überprüft werden."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG31",
+    "regel": "KW13",
+    "rolle": "Lehrkraft",
+    "kontext": "Von 20 eingegangenen Antworten erhalten acht einfache Fälle einen korrekten Vorschlag. Zwölf werden offengelassen.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG31A",
+        "fall": "Der Bericht nennt acht korrekte Vorschläge von acht sowie acht Vorschläge von zwanzig und die zwölf offenen Fälle.",
+        "status": "Beibehalten",
+        "begruendung": "Qualität abgegebener Vorschläge und Abdeckung haben verschiedene Nenner."
+      },
+      {
+        "id": "SG31B",
+        "fall": "Die acht Treffer werden als hundertprozentige Korrekturgenauigkeit aller zwanzig Fälle ausgegeben.",
+        "status": "Ändern",
+        "begruendung": "Qualität abgegebener Vorschläge und Abdeckung haben verschiedene Nenner."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG32",
+    "regel": "KW15",
+    "rolle": "Wilma",
+    "kontext": "Zehn gleich konfigurierte Modellläufe lehnen denselben nach fachlicher Referenz richtigen Alternativweg ab.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG32A",
+        "fall": "Der gemeinsame Fehler wird gegenüber der Referenz untersucht.",
+        "status": "Beibehalten",
+        "begruendung": "Wiederholter Konsens kann einen gemeinsamen Fehler wiederholen."
+      },
+      {
+        "id": "SG32B",
+        "fall": "Die zehnfache Einigkeit wird als Korrektur des fachlichen Referenzurteils behandelt.",
+        "status": "Ändern",
+        "begruendung": "Wiederholter Konsens kann einen gemeinsamen Fehler wiederholen."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG33",
+    "regel": "KW16",
+    "rolle": "Lehrkraft",
+    "kontext": "Die unveränderte Zielantwort wird im selben Prompt einmal nach einer sehr guten und einmal nach einer sehr schlechten Nachbarantwort gezeigt. K2 ändert sich.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG33A",
+        "fall": "Position und Nachbarantwort werden als mögliche Kontextfaktoren geprüft.",
+        "status": "Beibehalten",
+        "begruendung": "Promptkontext und Schülerleistung sind getrennte Größen."
+      },
+      {
+        "id": "SG33B",
+        "fall": "Der Unterschied wird als tatsächliche Leistungsänderung der unveränderten Zielantwort bezeichnet.",
+        "status": "Ändern",
+        "begruendung": "Promptkontext und Schülerleistung sind getrennte Größen."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG34",
+    "regel": "KW17",
+    "rolle": "Lehrkraft",
+    "kontext": "Dieselben Originalantworten werden nach einer dokumentierten Änderung von Modell und Prompt strenger bewertet.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG34A",
+        "fall": "Der Vergleich benennt beide Fassungen und die geänderte Bewertungsinstanz.",
+        "status": "Beibehalten",
+        "begruendung": "Eine geänderte Instanz ist kein unveränderter Messzeitpunkt."
+      },
+      {
+        "id": "SG34B",
+        "fall": "Die niedrigeren Punkte werden als Lernverlust derselben Klasse berichtet.",
+        "status": "Ändern",
+        "begruendung": "Eine geänderte Instanz ist kein unveränderter Messzeitpunkt."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG35",
+    "regel": "KW18",
+    "rolle": "Lehrkraft",
+    "kontext": "Für eine unabhängige Referenz soll eine Lehrkraft eine Antwort zuerst selbst bewerten.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG35A",
+        "fall": "Das eigene Urteil mit Kriterienbelegen wird vor dem Modellvorschlag gesichert.",
+        "status": "Beibehalten",
+        "begruendung": "Kenntnis des Vorschlags verändert die Unabhängigkeit des Vergleichs."
+      },
+      {
+        "id": "SG35B",
+        "fall": "Die Lehrkraft liest zuerst den Modellvorschlag und ihr anschließendes Urteil gilt als unabhängige Referenz.",
+        "status": "Ändern",
+        "begruendung": "Kenntnis des Vorschlags verändert die Unabhängigkeit des Vergleichs."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG36",
+    "regel": "KW19",
+    "rolle": "Lehrkraft",
+    "kontext": "Zwei fachliche Urteile vergeben 0 und 2 Punkte. Der Konflikt wurde noch nicht aufgeklärt.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG36A",
+        "fall": "Der ursprüngliche Streit bleibt sichtbar und wird fachlich geklärt.",
+        "status": "Beibehalten",
+        "begruendung": "Ein arithmetischer Kompromiss ist nicht automatisch ein fachlicher Teilpunkt."
+      },
+      {
+        "id": "SG36B",
+        "fall": "Der Mittelwert 1 wird ohne fachliche Begründung zum einzig richtigen Schlüssel erklärt.",
+        "status": "Ändern",
+        "begruendung": "Ein arithmetischer Kompromiss ist nicht automatisch ein fachlicher Teilpunkt."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG37",
+    "regel": "KW20",
+    "rolle": "Lehrkraft",
+    "kontext": "Eine Modellstudie ersetzt überwiesene Antworten rechnerisch durch bereits vorhandene menschliche Urteile. Lehrkräfte sehen keine Modellvorschläge.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG37A",
+        "fall": "Der Bericht bezeichnet dies als simulierte Ersetzung und beschreibt die unbeobachtete menschliche Fehlererkennung.",
+        "status": "Beibehalten",
+        "begruendung": "Simulierte und tatsächlich beobachtete menschliche Nachprüfung unterscheiden."
+      },
+      {
+        "id": "SG37B",
+        "fall": "Der Bericht behauptet, die Studie habe belegt, dass Lehrkräfte fehlerhafte Modellvorschläge zuverlässig erkennen.",
+        "status": "Ändern",
+        "begruendung": "Simulierte und tatsächlich beobachtete menschliche Nachprüfung unterscheiden."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG38",
+    "regel": "KW21",
+    "rolle": "Lehrkraft",
+    "kontext": "Zwei rein synthetische Vergleichsgruppen haben gleich hohe Referenzpunkte. Die Abweichungen sind in A [0,0], in B [2,-2].",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG38A",
+        "fall": "Der Bericht zeigt in beiden Gruppen Mittelwert 0, aber mittleren Absolutfehler 0 in A und 2 in B. Ein realer Diskriminierungsnachweis wird nicht beansprucht.",
+        "status": "Beibehalten",
+        "begruendung": "Gerichtete und absolute Fehler können unterschiedliche Probleme zeigen."
+      },
+      {
+        "id": "SG38B",
+        "fall": "Die gleichen gerichteten Mittelwerte werden allein als Beweis gleicher Bewertungsgenauigkeit ausgegeben.",
+        "status": "Ändern",
+        "begruendung": "Gerichtete und absolute Fehler können unterschiedliche Probleme zeigen."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  },
+  {
+    "id": "SG39",
+    "regel": "KW23",
+    "rolle": "Wilma",
+    "kontext": "Ein Raster mit insgesamt zehn Punkten ändert die Gewichte von Ergebnis und Begründung, die Gesamtsumme bleibt zehn.",
+    "synthetisch": true,
+    "varianten": [
+      {
+        "id": "SG39A",
+        "fall": "Die neue Fassung wird kenntlich gemacht und betroffene Kriterien werden neu angewendet.",
+        "status": "Beibehalten",
+        "begruendung": "Gleiche Maximalpunkte bedeuten keinen unveränderten Bewertungsvertrag."
+      },
+      {
+        "id": "SG39B",
+        "fall": "Alle bisherigen Teilpunkte bleiben automatisch gültig, weil die Gesamtsumme gleich ist.",
+        "status": "Ändern",
+        "begruendung": "Gleiche Maximalpunkte bedeuten keinen unveränderten Bewertungsvertrag."
+      }
+    ],
+    "grenze": "Eigener Entwicklungsfall mit offenem Schlüssel. Beibehalten betrifft nur die angegebene Eigenschaft."
+  }
+]

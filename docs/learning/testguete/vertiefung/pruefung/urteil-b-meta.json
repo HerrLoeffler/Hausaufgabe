@@ -1,0 +1,41 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "rolle": "Unabhängiger zweiter Fachprüfer B",
+  "requested": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "actual": {
+    "model": "unknown",
+    "reasoning_effort": "unknown",
+    "grund": "Die exakte Runtime-Kennung und der tatsächliche Aufwand sind in diesem Fachauftrag nicht verifiziert."
+  },
+  "gelesene_fachliche_dateien": [
+    {
+      "pfad": "/Users/martin/.codex/.chatgpt-projects/g-p-6ab1877c30108191b2aabf44e8bf23e4/research/testguete-20261230/repo/docs/learning/testguete/vertiefung/pruefung/unbekannt-eingaben.json",
+      "sha256": "dd67bacc399e7e422ff94f0e609949482ce88279503455714177e4fb7bd3b18c"
+    }
+  ],
+  "ergebnis": {
+    "pfad": "/Users/martin/.codex/.chatgpt-projects/g-p-6ab1877c30108191b2aabf44e8bf23e4/research/testguete-20261230/repo/docs/learning/testguete/vertiefung/pruefung/urteil-b.json",
+    "sha256": "36ecd68091723eccce7ea7f38d8579f07d64906faf5b7830bd7ecfabd128ebfa",
+    "anzahl_urteile": 40
+  },
+  "koordinationsregeln": [
+    "START_HERE.md auf GitHub main",
+    "AGENTS.md auf GitHub main",
+    "docs/CHAT_CONTRACT.md auf GitHub main",
+    "GRADECREW_STATE.json auf GitHub main",
+    "TODO.md auf GitHub main",
+    "workstreams/README.md auf GitHub main"
+  ],
+  "grenzen": [
+    "Fachliche Grundlage ausschließlich unbekannt-eingaben.json; keine Schlüssel, Kapitel, Trainingsfälle, regeln.json oder Ergebnisse anderer Prüfer gelesen.",
+    "40 synthetische Einzelfälle; keine allgemeine Validitäts-, Produkt-, Runtime-, Release- oder Schulnotenfreigabe.",
+    "Wilma-Kriterien unabhängig in vorgegebener Reihenfolge; keine Gesamtpunkte, keine Wertung von Stil, Länge oder Namen.",
+    "Emmi und Lehrkraft ausschließlich die ausdrücklich eingegrenzte Eigenschaft; Beibehalten ist keine allgemeine Validitätsbestätigung.",
+    "Keine Erfolgsquote berechnet und kein Referenzabgleich.",
+    "Keine Runtime-, Git-, Produkt- oder Providerjobs ausgeführt; nur die zwei beauftragten Ergebnisdateien geschrieben.",
+    "Keine privaten Denkprotokolle gespeichert."
+  ]
+}

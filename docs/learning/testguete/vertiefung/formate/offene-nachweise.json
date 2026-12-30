@@ -1,0 +1,38 @@
+[
+  {
+    "id": "FO01",
+    "status": "volltext_fehlt",
+    "quellen": ["I03"],
+    "gegenstand": "Direkter vollständiger Zugang zum Methodenvergleich der Mehrfachantwortwertung",
+    "geprueft": "Verlagsabstract und umfangreiche indexierte Volltextpassagen zu Stichprobe, fünf Verfahren und Ergebnissen. Direkter PMC-Zugang blockiert.",
+    "grenze": "Kein vollständiger Volltextnachweis. Aus dem Befund wird kein optimaler schulischer Punktevertrag und keine Wirksamkeitszahl abgeleitet.",
+    "naechster_schritt": "Vor einer vertieften Übernahme der empirischen Verfahrensrangfolge einen regulär zugänglichen vollständigen Artikel prüfen. Kein Astra-Fall."
+  },
+  {
+    "id": "FO02",
+    "status": "volltext_fehlt",
+    "quellen": ["I05"],
+    "gegenstand": "Gerätestudie zu iPad und Desktop bei erfahrenen Achtklässlern",
+    "geprueft": "Verlagsabstract mit 403 Lernenden, Randomisierung, Vorerfahrung und nichtsignifikanten Abschnittsunterschieden.",
+    "grenze": "Keine Detailprüfung der Einzelaufgaben, Konfidenzintervalle oder Gleichwertigkeitsgrenzen möglich. Der Befund dient nur gegen eine pauschale Tablet-Behauptung.",
+    "naechster_schritt": "Falls für einen konkreten Gerätevergleich entscheidend, Volltext auf regulärem Weg beschaffen und Methode abgleichen. Kein Astra-Fall."
+  },
+  {
+    "id": "FO03",
+    "status": "produktnachweis_fehlt",
+    "quellen": ["D01", "D07", "I16"],
+    "gegenstand": "Tatsächliche GradeCrew-Bedienung und Vergleichbarkeit der 20 Formatprofile",
+    "geprueft": "Fachliche Dokumentation und synthetische Bewertungsverträge. Keine Produktänderung und keine Oberfläche bedient.",
+    "grenze": "Die Profile erteilen keine technische, schulische oder produktive Freigabe. Ein fremder Anbieterbericht ersetzt keine eigene Prüfung.",
+    "naechster_schritt": "Konkreten qualifizierten Aufgabenvertrag am tatsächlichen Produktstand und an den vorgesehenen Geräten prüfen."
+  },
+  {
+    "id": "FO04",
+    "status": "kontext_fehlt",
+    "quellen": ["M01", "D17", "D18", "D19", "D23"],
+    "gegenstand": "Individuelle Entscheidung über Zugangsmaßnahmen oder Ersatz in einem konkreten Leistungsnachweis",
+    "geprueft": "Allgemeine fachliche Konflikte zwischen Zielmerkmal und Veränderung durch Vorlesen, Transkript, andere Eingabe oder Zeit. Es liegt kein individueller Fall zur Entscheidung vor.",
+    "grenze": "Ohne Lernziel, individuellen Bewilligungsrahmen und konkreten Aufgabenbeleg kann keine Einzelfallentscheidung getroffen werden. Dies ist keine hier ungelöste Quellenkontroverse.",
+    "naechster_schritt": "Nur bei einem tatsächlichen Auftrag die erforderlichen Angaben im zuständigen schulischen Verfahren klären. Keine personenbezogenen Angaben für den Wissensfundus anfordern oder speichern."
+  }
+]

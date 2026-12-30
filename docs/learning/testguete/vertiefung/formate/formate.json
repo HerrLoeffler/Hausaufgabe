@@ -1,0 +1,581 @@
+[
+  {
+    "id": "F01",
+    "name": "Einfachauswahl mit genau einer besten Antwort",
+    "katalog_ids": [],
+    "lernziel": "Eine fachlich begründbare Unterscheidung an einem neuen Fall treffen. Eine gute Auswahl kann Anwendung erfordern, etwa welche zweier Rabattangebote bei gegebenen Preisen günstiger ist.",
+    "ungeeignet": "Das eigenständige Erzeugen eines Rechenwegs, eines Fachbegriffs oder einer Begründung allein durch die richtige Auswahl bescheinigen. Ein richtiges Kreuz zeigt nicht, welcher Lösungsweg benutzt wurde.",
+    "fremde_anforderungen": "Lesemenge und sprachliche Feinheiten der Optionen, Erinnern des Auftrags beim Scrollen und Unterscheiden ähnlich gestalteter Schaltflächen können das fachliche Urteil überlagern.",
+    "ratewege": "Bei k gleich plausiblen Optionen trifft gleichverteiltes blindes Wählen mit 1/k. Das ist eine mathematische Modellannahme und keine gemessene Ratewahrscheinlichkeit der Klasse. Länge, Grammatik, absolute Wörter oder ein anderer Aufgabenteil können den Schlüssel verraten.",
+    "punktevertrag": "Im Beispiel maximal 1 Punkt für die richtige Option, sonst 0. Unbeantwortet bleibt bis zur Abgabe ein eigener Zustand. Keine halben Begründungspunkte aus einem Kreuz ableiten. Falls zusätzlich ein Beleg gefordert ist, erhält er ein eigenes fachliches Kriterium.",
+    "barrierefreiheit": "Als zusammengehörige Gruppe mit zugänglichem Namen und verständlicher Auswahlbeschränkung zeigen. Fokus und ausgewählte Option müssen erkennbar sein. Bilder und Formeln dürfen eine Antwort nicht nur über Farbe unterscheiden.",
+    "geraete": "Lange Optionen und Bildschirmtastatur angrenzender Freifelder dürfen die Gruppe nicht verdecken. Auswahl muss nach Drehen, Zurückgehen und erneutem Öffnen dieselbe bleiben. Kein versehentliches Sofortweiterblättern im Prüfungsteil.",
+    "passendes_beispiel": "Zwei erfundene Läden bieten dasselbe Heftset an. A verlangt 24 Euro minus 25 Prozent, B verlangt 19 Euro. Die Optionen nennen A, B oder gleichen Preis. Ziel ist der Angebotsvergleich. A ist mit 18 Euro günstiger. Wer den Rechenweg zeigen soll, erhält ein zusätzliches Antwortfeld.",
+    "gegenbeispiel": "Auftrag Begründe die günstigere Wahl, aber alle 3 Punkte gibt es bereits für den Klick auf A. Die Aufgabe liefert keinen Beleg für das Begründen.",
+    "pruefschritte": [
+      "Remy löst den Fall ohne Optionen und prüft dann, ob genau eine Antwort nach dem Auftrag zutrifft.",
+      "Emmi sucht Hinweise aus Länge, Wortlaut, Reihenfolge und anderen Aufgaben. Plausible Fehleroptionen brauchen einen fachlichen Fehlweg.",
+      "Wilma prüft alle Optionen sowie leer, Auswahlwechsel und gespeicherte Wiederaufnahme. Derselbe Inhalt erhält bei jeder Bedienart denselben Punkt."
+    ],
+    "quellen": [
+      "A10",
+      "A11",
+      "M28",
+      "D07",
+      "I07"
+    ],
+    "nachweisgrenze": "Eigener Transfer aus Itemgestaltungsregeln und Antworttypologie. Keine Behauptung, Auswahlfragen prüften stets nur niedrige Anforderungen oder dieser Entwurf sei bereits mit Lernenden validiert."
+  },
+  {
+    "id": "F02",
+    "name": "Mehrfachauswahl mit mehreren möglichen richtigen Antworten",
+    "katalog_ids": [],
+    "lernziel": "Mehrere gleichzeitig zutreffende Merkmale identifizieren und unzutreffende Merkmale verwerfen, etwa welche Bedingungen einen fairen Vergleich ermöglichen.",
+    "ungeeignet": "Eigenständiges Aufzählen einer vollständigen Menge ohne Vorgaben oder das Begründen jeder Auswahl messen. Ein vorgegebener Merkmalskatalog stützt das Wiedererkennen.",
+    "fremde_anforderungen": "Der Auftrag muss klären, ob eine, mehrere oder eine feste Zahl von Antworten zulässig sind. Eine unbekannte Minuspunktregel kann Vorsicht und Risikoverhalten statt Sachwissen belohnen.",
+    "ratewege": "Nur richtige Häkchen positiv zählen erlaubt die Strategie alles ankreuzen. Bei Alles-oder-nichts kann ein einziger Zusatz sämtliches Teilwissen verdecken. Auch das Belohnen nicht gesetzter Häkchen kann ohne aktive Bestätigung Punkte für Nichtbearbeitung erzeugen.",
+    "punktevertrag": "Beispiel mit vier Optionen A und C richtig, B und D falsch. Maximal 2 Punkte nach der angekündigten Regel p=max(0, Anzahl richtig ausgewählter minus Anzahl falsch ausgewählter Optionen). A allein ergibt 1, A+C ergibt 2, A+B+C ergibt 1, alles ergibt 0, nichts ergibt 0. Dies ist ein konkreter Entwurfsvertrag und keine allgemein beste oder rechtlich freigegebene Minuspunktregel. Vor Einsatz muss die Lehrkraft diese Wertung bestätigen oder einen anderen vollständig geprüften Vertrag wählen.",
+    "barrierefreiheit": "Mehrfachwahl als beschriftete Checkboxgruppe zeigen. Die Information zur Wertung steht vor der Bearbeitung in verständlicher Sprache. Auswahlstatus und Rücknahme sind ohne Farbe und nur mit Tastatur wahrnehmbar.",
+    "geraete": "Abstände so prüfen, dass ein Tippen nicht zwei Optionen auslöst. Alle Optionen müssen auch mit großer Schrift erreichbar bleiben. Bildschirmwechsel darf keine Auswahl verstecken oder löschen.",
+    "passendes_beispiel": "Für einen Vergleich des Pflanzenwachstums wird nur die Lichtmenge verändert. A gleiche Pflanzenart, B gleichzeitig andere Wassermenge, C gleiche Beobachtungsdauer, D gleichzeitig anderer Boden. Gesucht sind die beiden kontrollierten Bedingungen A und C. Wertungsbeispiele werden vorab an einem inhaltsfremden Muster gezeigt.",
+    "gegenbeispiel": "Vier Häkchen liefern 2 Punkte, weil nur A und C ausgewertet werden und Fehlzusätze folgenlos bleiben. Wer sämtliche Optionen setzt, erhält denselben Wert wie eine zutreffende Abgrenzung.",
+    "pruefschritte": [
+      "Remy legt Lernziel, Auswahlauftrag und Fehlerfolgen gemeinsam fest. Aus mehreren Optionen entstehen keine unabhängigen Kompetenznachweise.",
+      "Emmi prüft alle 16 Auswahlmengen des Viererbeispiels und vergleicht mindestens Alles-oder-nichts mit dem gewählten Teilpunktevertrag.",
+      "Wilma speichert die konkrete Auswahl und den Kriteriumsvektor. Eine spätere Änderung des Schemas benötigt eine gemeinsame fachliche Entscheidung für alle betroffenen Antworten."
+    ],
+    "quellen": [
+      "I03",
+      "I04",
+      "D07",
+      "M01"
+    ],
+    "nachweisgrenze": "Empirische Vorteile bestimmter Verfahren stammen aus anderen Prüfungszwecken und Gruppen. Der hier gewählte Vertrag ist eine eigene prüfbare Regelidee, kein Wirksamkeits- oder schulrechtlicher Nachweis."
+  },
+  {
+    "id": "F03",
+    "name": "Aussagenmatrix mit ausdrücklichem Richtig- oder Falschurteil",
+    "katalog_ids": [],
+    "lernziel": "Mehrere fachliche Behauptungen einzeln beurteilen und ein gemischtes Verständnis sichtbar machen. Anders als F02 verlangt jede Zeile eine aktive Entscheidung, auch für falsch.",
+    "ungeeignet": "Aus einer hohen Summe schließen, alle Behauptungen seien verstanden, oder aus einem falschen Einzelurteil sofort eine stabile Fehlvorstellung diagnostizieren. Eine Erklärung braucht einen zusätzlichen Beleg.",
+    "fremde_anforderungen": "Doppelte Verneinungen, wechselnde Leserichtung und Verwechslung zwischen falsch und noch offen können die Wertung verändern. Zusammenhängende Aussagen sind nicht unabhängig.",
+    "ratewege": "Bei blindem binärem Entscheiden liegt der Erwartungswert je Zeile bei einem halben Punkt, wenn korrekt 1 und inkorrekt 0 zählen. Ein Muster nur richtig oder nur falsch kann bei unausgewogenen Schlüsseln viel erreichen. Leere Zeilen dürfen nicht als Falschurteile gelten.",
+    "punktevertrag": "Drei Zeilen, maximal 3 Punkte. Jede ausdrücklich richtig beurteilte Zeile erhält 1 Punkt. Eine falsche oder bei bestätigter Abgabe leere Zeile erhält 0. Schlüssel im Beispiel wahr, falsch, wahr. Alle auf wahr ergibt 2, alle auf falsch 1, drei leere Zeilen 0. Eine ganze nicht bestätigte Aufgabe bleibt als fehlender Nachweis erkennbar.",
+    "barrierefreiheit": "Jede Zeile enthält einen vollständigen zugänglichen Gruppennamen mit Aussage und den beiden Antwortmöglichkeiten. Screenreader müssen den aktuellen Zustand zuordnen können. Auf schmalen Displays kann jede Aussage als eigene Gruppe statt als breite Matrix erscheinen.",
+    "geraete": "Zeilenumbrüche dürfen die Zuordnung von Aussage und Antwort nicht verändern. Test mit Vergrößerung und Touch, vor allem bei dicht benachbarten Radioschaltern. Kein automatisch vorgewähltes Urteil.",
+    "passendes_beispiel": "Ein eigener Datensatz enthält 3 rote und 9 blaue Kugeln. Aussagen sind Ein Viertel ist rot, Die Hälfte ist blau, Rot und blau zusammen sind das Ganze. Alle drei Urteile werden einzeln verlangt. Der Bezug auf denselben Datensatz wird bei der Interpretation berücksichtigt.",
+    "gegenbeispiel": "Ein Raster startet überall mit falsch und vergibt dafür schon einen Punkt. Ein Kind kann die Aufgabe unverändert lassen und erhält eine fachliche Teilbewertung ohne aktive Entscheidung.",
+    "pruefschritte": [
+      "Remy prüft jede Aussage unabhängig gegen das Material und vermeidet sprachliche Fallen.",
+      "Emmi prüft die acht vollständigen Urteilsmuster sowie einzelne leere Zeilen. Sie vergleicht dieselben Aussagen mit einer Einzelauswahl, ohne Überlegenheit vorauszusetzen.",
+      "Wilma unterscheidet richtiges Falschurteil, falsches Richtigurteil und fehlendes Urteil. Diagnostische Rückmeldung nennt die konkrete Aussage statt ein allgemeines Wissensdefizit."
+    ],
+    "quellen": [
+      "I04",
+      "I03",
+      "D07",
+      "M24"
+    ],
+    "nachweisgrenze": "Die Profiltrennung von F02 beruht auf anderem Antwortauftrag und Leerzustand, nicht auf einem neuen allgemeinen Messprinzip. Hochschulbefunde zu gemischtem Verständnis sind keine Validierung für diese Kugelaufgabe."
+  },
+  {
+    "id": "F04",
+    "name": "Numerische Kurzantwort mit Einheit und Präzision",
+    "katalog_ids": [],
+    "lernziel": "Einen Zahlenwert selbst berechnen, schätzen oder aus Daten gewinnen. Geeigneter als Auswahl, wenn die vorgegebenen Optionen das Ergebnis nicht stützen sollen.",
+    "ungeeignet": "Den Lösungsweg, das Verständnis einer Größenbeziehung oder den richtigen Gebrauch einer Einheit aus einem einzelnen Zahlenfeld ableiten. Ein zufällig passender Wert kann aus einem falschen Weg entstehen.",
+    "fremde_anforderungen": "Dezimalkomma, Minuszeichen, Bruchschreibweise, Prozentzeichen und Bildschirmtastatur können fachlich gleichwertige Eingaben unterschiedlich erschweren. Eine ungeklärte Einheit verändert die Aufgabe.",
+    "ratewege": "Ein vorbelegter Wert oder eine Eingabegrenze kann die Antwort verraten. Übermäßig breite Toleranz akzeptiert fachlich falsche Werte. Eine fehlende obere Grenze für Wiederholungsversuche ermöglicht systematisches Ausprobieren.",
+    "punktevertrag": "Beispiel maximal 2 Punkte. 1 Punkt für den Wert 0,25 Liter oder einen gleichwertigen Wert bei ausdrücklicher Einheit, 1 Punkt für eine korrekte Umrechnung in 250 Milliliter im gesonderten Feld. Im Feld mit festem Einheitensuffix ml ist 250 richtig, 0,25 falsch. Wo exaktes Rechnen verlangt ist, keine beliebige Toleranz einsetzen. Mess- oder Rundungstoleranzen einschließlich ihrer Randwerte vorab begründen. Beide Punkte sind hier abhängig.",
+    "barrierefreiheit": "Auftrag, Eingabefeld und Einheit sind gemeinsam beschriftet. Die gelesene Form einer eingegebenen Zahl muss verständlich sein. Formatprobleme werden benannt, ohne die richtige Zahl zu verraten. Keine ausschließliche Farbrückmeldung.",
+    "geraete": "Mit der verwendeten Bildschirmtastatur Dezimaltrenner, negatives Vorzeichen und nötige Zeichen tatsächlich eingeben. Zahlenfelder können führende Nullen oder große Zahlen verändern. Eingegebener und interpretierter Wert müssen abgleichbar bleiben.",
+    "passendes_beispiel": "Eine Flasche enthält einen Liter. Ein Viertel wird abgefüllt. Gefragt sind zuerst der Anteil in Litern und anschließend dieselbe Menge in Millilitern. Beide Größen und die verlangte Genauigkeit sind genannt.",
+    "gegenbeispiel": "Das Feld zeigt ein festes ml, der Schlüssel akzeptiert aber die Zahl 0,25 als Viertelliter. Dadurch wird eine falsche Einheit stillschweigend als richtig bewertet.",
+    "pruefschritte": [
+      "Remy legt Größe, Einheit, Zahlenbereich, Darstellungsfreiheit und nötige Genauigkeit getrennt fest.",
+      "Emmi prüft 250, 250,0, 0,25, 1/4, negative Werte und Textzusätze jeweils im passenden Feldkontext. Sie prüft Werte direkt an beiden Toleranzgrenzen.",
+      "Wilma trennt unlesbare oder mehrdeutige Eingabe von eindeutig falscher Größe. Ein erkannter Einheitenfehler darf nicht durch heimliche Umrechnung verschwinden."
+    ],
+    "quellen": [
+      "I10",
+      "I11",
+      "A29",
+      "D01"
+    ],
+    "nachweisgrenze": "Technische Bewertungsquellen zeigen mögliche Vertragsunterschiede. Der Beispielschlüssel und seine Punktgewichte sind eigene Entwürfe. Kein Nachweis einer konkreten GradeCrew-Zahleneingabe."
+  },
+  {
+    "id": "F05",
+    "name": "Textliche Kurzantwort ohne vorgegebene Wörter",
+    "katalog_ids": [],
+    "lernziel": "Einen kurzen Fachbegriff oder einen eng begrenzten Sachverhalt selbst abrufen. Bei mehreren zulässigen Begriffen kann derselbe Inhalt verschieden ausgedrückt werden.",
+    "ungeeignet": "Offenes Erklären durch wenige exakte Musterzeichenfolgen bewerten. Ebenso ungeeignet ist tolerante Inhaltswertung, wenn gerade Rechtschreibung oder Großschreibung das ausdrücklich geprüfte Ziel ist.",
+    "fremde_anforderungen": "Tippgeschwindigkeit, Autokorrektur und Texteingabehilfen wirken mit. Sprachliche Gewandtheit kann die fachlich knappe Antwort erschweren, obwohl kein Satzbauziel vorliegt.",
+    "ratewege": "Wortstämme und Textfragmente im Auftrag können die Lösung nennen. Ein System, das nur ein Schlüsselwort sucht, akzeptiert auch Verneinungen oder widersprüchliche Sätze. Beliebige Fehlerkorrektur kann ein anderes Fachwort herstellen.",
+    "punktevertrag": "Beispiel maximal 1 Punkt für einen fachlich zutreffenden Begriff. Bei einer Rechnung in einem selbst formulierten Einkaufsbeleg wird nach dem Fachwort für die Abgabe an den Staat gefragt, wobei der Unterricht Umsatzsteuer und im Alltagsgebrauch Mehrwertsteuer zulässt. Beide Antworten sind zulässig. Leer und fachlich falscher Begriff erhalten 0. Schreibung wird nur gewertet, wenn sie eigenes angekündigtes Kriterium ist. Unbekannte plausible Alternative geht in fachliche Prüfung.",
+    "barrierefreiheit": "Kurzes Feld mit verständlichem zugänglichem Namen, sichtbarer Länge ohne künstlich enges Zeichenlimit und lesbarer Eingabeschrift. Der Auftrag klärt Wort, Wortgruppe oder Satz. Hilfsmittelentscheidung hängt vom Lernziel ab.",
+    "geraete": "Autokorrektur und Wortvorschläge prüfen. Auf dem Zielgerät Umlaute, Bindestrich und nötige Fachzeichen eingeben. Nach automatischer Korrektur muss der tatsächlich abgegebene Text für Lernende kontrollierbar sein.",
+    "passendes_beispiel": "Ein konstruierter Rechnungsbeleg weist Nettobetrag und einen zusätzlichen Steuerbetrag aus. Das Lernziel ist der im Unterricht behandelte Fachbegriff für diese Steuer, nicht das Formulieren einer Steuerdefinition.",
+    "gegenbeispiel": "Erkläre die Ursache der Preissteigerung, aber richtig ist nur der exakte Satz aus dem Schlüssel. Eine inhaltlich gleichwertige Erklärung wird wegen anderer Wortstellung verworfen.",
+    "pruefschritte": [
+      "Remy grenzt die verlangte Bedeutung und die Rolle der Schreibung ab. Er sammelt plausible echte Alternativen, ohne Vollständigkeit zu behaupten.",
+      "Emmi prüft bedeutungsgleiche, nur ähnlich geschriebene und verneinte Antworten getrennt.",
+      "Wilma erhält Originaltext und Kriterium. Wenn die Bedeutung unklar bleibt, markiert sie Klärungsbedarf statt automatisch ein bekanntes Wort einzusetzen."
+    ],
+    "quellen": [
+      "W15",
+      "W18",
+      "I11",
+      "D04"
+    ],
+    "nachweisgrenze": "Eigener Transfer zur kurzen Antwort. Weder ein vollständiges Wörterbuch zulässiger Lösungen noch der Nachweis, dass Wilma semantische Gleichwertigkeit in diesem Kontext zuverlässig erkennt."
+  },
+  {
+    "id": "F06",
+    "name": "Lückentext mit freier Eingabe oder Wortangebot",
+    "katalog_ids": [],
+    "lernziel": "Eine grammatische, begriffliche oder sachliche Beziehung im gegebenen Kontext ergänzen. Freie Lücke und Auswahl aus einem Wortangebot liefern unterschiedlich stark gestützte Nachweise.",
+    "ungeeignet": "Den unbeeinflussten Abruf eines Wortes behaupten, wenn es im Wortangebot steht. Viele Lücken in einem einzigen Satz als unabhängige Beherrschung eines Themengebiets zählen.",
+    "fremde_anforderungen": "Satzbau, Kasus, Lesefluss und die Bedienreihenfolge mehrerer Felder können das Ziel überlagern. Lückenlänge und automatische Flexion sind zusätzliche Hinweise.",
+    "ratewege": "Bei einem einmalig verwendbaren Wortangebot ergeben sich letzte Lösungen durch Ausschluss. Grammatisches Geschlecht oder feste Feldbreite können den Schlüssel verraten. Eine frühe Lösung kann weitere Felder vorwegnehmen.",
+    "punktevertrag": "Zwei freie Verbformen, maximal 2 Punkte. Der vollständige Auftrag lautet Setze zu den vorgegebenen Infinitiven gehen und schreiben die Präteritumsformen ein. Gestern ___ Mia nach Hause und ___ einen Brief. Pro richtig gebildeter Form ging beziehungsweise schrieb 1 Punkt, leer oder falsche Form 0. Weil hier die Formbildung dieser zwei Verben geprüft wird, ersetzen fuhr und las die geforderten Formen nicht. Ohne vorgegebene Verben wäre dieser Schlüssel zu eng. Für ein Wortangebot werden Punktgewicht und Aussagekraft neu geprüft, nicht unverändert aus der freien Fassung übernommen.",
+    "barrierefreiheit": "Jedes Feld hat eine auslesbare Nummer und genügend Satzkontext. Zusammenhängender Text bleibt auch mit Screenreader verständlich. Bei Dropdowns müssen alle Optionen erreichbar sein. Rückkehr zum Satzanfang darf Antworten nicht löschen.",
+    "geraete": "Bildschirmtastatur darf das nächste Feld und den nötigen Kontext nicht vollständig verdecken. Tabreihenfolge folgt der Leserichtung. Feldwechsel, Zoom und Rücknahme gesondert prüfen.",
+    "passendes_beispiel": "Die Stämme gehen und schreiben sind genannt. Ziel ist die im Unterricht geübte Präteritumbildung in einem verständlichen Zusammenhang. Genau diese Formen werden beurteilt.",
+    "gegenbeispiel": "Eine Sachprobe verlangt historische Fachwörter, aber für volle Punkte reicht das Verteilen von eindeutig passenden Artikeln und Wortlängen. Der Sachzusammenhang bleibt ungeprüft.",
+    "pruefschritte": [
+      "Remy entscheidet für jede Lücke, ob Formbildung, Bedeutung oder Auswahl das Ziel ist.",
+      "Emmi füllt nur mit Grammatik- und Ausschlusshinweisen aus und prüft, wie viele Sachpunkte so erreichbar werden.",
+      "Wilma prüft jede Lücke einzeln und dokumentiert gemeinsame Abhängigkeiten. Ein falsches erstes Feld darf nicht ungeplant alle folgenden Punkte löschen."
+    ],
+    "quellen": [
+      "I07",
+      "I11",
+      "M25",
+      "D07"
+    ],
+    "nachweisgrenze": "Eigenständiges Profil wegen kontextgestützter Ergänzung und abhängiger Bewertung. Kein Grund, freie und ausgewählte Lücken in einer Umfangszählung als zwei neue Formatfamilien auszugeben."
+  },
+  {
+    "id": "F07",
+    "name": "Zuordnung von Begriffen, Beispielen oder Beziehungen",
+    "katalog_ids": [
+      "VIS02",
+      "VIS09",
+      "MOD02"
+    ],
+    "lernziel": "Eine fachliche Relation herstellen, etwa Messgröße und Einheit oder Merkmal und Beispiel. Einfache Paarung, Mehrfachzuordnung und mehrdeutige Netze benötigen verschiedene Schlüssel innerhalb derselben Familie.",
+    "ungeeignet": "Eigenständiges Erzeugen der Begriffe oder Erklären der Beziehung aus einer richtigen Verbindung ableiten. Verdecktes Memory zusätzlich als Fachwissen werten, wenn die Zuordnung das eigentliche Ziel ist.",
+    "fremde_anforderungen": "Lange Verbindungslinien, visuelle Suche und Gedächtnis für verdeckte Karten können die Relation überdecken. Ein Eins-zu-eins-Zwang kann mehrere fachlich richtige Beziehungen ausschließen.",
+    "ratewege": "Bei gleich großen Gruppen und einmaliger Verwendung entsteht das letzte Paar durch Ausschluss. Farbgleiche Karten und nur am richtigen Ziel einrastende Linien verraten Lösungen. Doppelte Begriffe können eine Scheineindeutigkeit erzeugen.",
+    "punktevertrag": "Drei Größen und fünf angebotene Einheiten, maximal 3 Punkte. Länge zu m, Masse zu kg, Zeit zu s ergeben je 1 Punkt, falsches oder fehlendes Paar 0. Zwei zusätzliche Einheiten bleiben übrig. Einheiten dürfen mehrfach genutzt werden, falls die Fachaufgabe das verlangt. Der Schlüssel beschreibt zulässige Relationen statt nur Kartenpositionen. Die drei Punkte sind keine Begründungspunkte.",
+    "barrierefreiheit": "Quellkarte und Ziel nacheinander auswählbar machen. Aktuelle Partner und Rücknahme werden ausgelesen. Tastaturzugang und einfacher Zeigerweg funktionieren auch ohne Ziehen. Verbindungslinien allein reichen nicht als Status.",
+    "geraete": "Auf schmalen Displays müssen Bezeichnungen und vorhandene Paare erreichbar bleiben. Ein verschobenes Layout darf bestehende Verbindungen nicht ändern. Sichtbare Linien müssen nach Zoom an den richtigen Elementen enden.",
+    "passendes_beispiel": "Für drei im Unterricht behandelte Messgrößen werden passende Basiseinheiten aus einem größeren Angebot zugeordnet. Damit wird die Relation geprüft und der letzte automatische Restschluss verringert.",
+    "gegenbeispiel": "Drei Bilder und drei farbgleiche Beschriftungen, bei denen nur richtige Verbindungen technisch möglich sind. Das Ergebnis belegt vor allem das Erkennen der Oberflächenregel.",
+    "pruefschritte": [
+      "Remy klärt Anzahl und Richtung der Relationen, Mehrfachverwendung und sinnvolle Alternativen.",
+      "Emmi versucht eine Lösung über Farben, Restpaare und Feedback. Sie prüft einen korrekten alternativen Relationssatz.",
+      "Wilma bewertet identische Paare nach Karte-ID unabhängig von Bildschirmposition und Eingabeweg. Ein zurückgenommenes Paar zählt nicht weiter."
+    ],
+    "quellen": [
+      "I07",
+      "I08",
+      "A28",
+      "D07"
+    ],
+    "nachweisgrenze": "Vorhandene VIS- und MOD-Interaktionen sind Wiederverwendungshinweise. Die zusätzliche Ausgestaltung mit mehr Zieloptionen ist eine eigene Regelidee und kein empirisch bestimmtes Optimum."
+  },
+  {
+    "id": "F08",
+    "name": "Reihenfolge und partielle zeitliche Ordnung",
+    "katalog_ids": [
+      "VIS04"
+    ],
+    "lernziel": "Zeitliche oder logische Vorher-Nachher-Beziehungen herstellen. Eine vollständige Reihenfolge und eine nur teilweise bestimmbare Ordnung sind fachlich unterschiedliche Aufträge derselben Familie.",
+    "ungeeignet": "Aus Chronologie eine kausale Erklärung ableiten. Eine willkürliche Gesamtordnung verlangen, obwohl die Quelle nur einzelne Beziehungen festlegt.",
+    "fremde_anforderungen": "Merken einer langen Liste, feinmotorisches Ziehen und Orientierung in einer beweglichen Liste können zusätzlich beanspruchen. Der angezeigte Start kann als bereits abgegebene Lösung missverstanden werden.",
+    "ratewege": "Eine zufällig richtige Startreihenfolge kann ohne Bearbeitung Punkte erzeugen. Nummern im Kartentext können die Ordnung schon angeben. Einrasten nur an der richtigen Position erlaubt folgenloses Ausprobieren.",
+    "punktevertrag": "Die eigene Quelle sagt A vor B und A vor C, aber nichts zu B und C. Maximal 2 Punkte, 1 für A vor B und 1 für A vor C. A-B-C und A-C-B ergeben 2. B-A-C und C-A-B ergeben 1. B-C-A und C-B-A ergeben 0. Unveränderte Darstellung ohne aktive Bestätigung zählt nicht als abgegebene Ordnung. Die zwei Kriterien teilen dasselbe Ereignis und sind abhängig.",
+    "barrierefreiheit": "Eine Karte auswählen und über verständliche Nach-oben-/Nach-unten-Aktionen bewegen. Die neue Position und die benachbarten Karten sind auslesbar. Eine Alternative zu Ziehen muss dieselbe Ordnung erzeugen.",
+    "geraete": "Scrollen der Liste und Verschieben der Karte dürfen auf Touch nicht verwechselt werden. Karten mit langen Ereignistexten bleiben lesbar. Randpositionen und Rücknahme nach Wiederaufnahme prüfen.",
+    "passendes_beispiel": "Ein konstruierter Bericht nennt zuerst eine Messung, danach zwei Untersuchungen ohne Reihenfolge untereinander. Gefragt wird eine mit dem Bericht vereinbare Ordnung. Die Unbestimmtheit wird im Schlüssel erhalten.",
+    "gegenbeispiel": "Nur A-B-C wird akzeptiert, obwohl A-C-B dieselben belegten Beziehungen erfüllt. Die technisch gespeicherte Liste ersetzt die fachliche Ordnungsrelation.",
+    "pruefschritte": [
+      "Remy extrahiert ausschließlich belegte Beziehungen und benennt Gleichzeitigkeit oder Unbestimmtheit.",
+      "Emmi prüft alle sechs Permutationen des Beispiels, den unbestätigten Start und einen leeren Teil.",
+      "Wilma prüft Relationen statt identischer Positionen. Bei zusätzlicher Datumsverortung wird der Zeitabstand als eigenes Kriterium geführt."
+    ],
+    "quellen": [
+      "I07",
+      "D01",
+      "D07",
+      "A28"
+    ],
+    "nachweisgrenze": "Der vollständige Sechserfall ist ein eigener fachlicher Gegencheck aus digital.md. Er zeigt die Logik des Schlüssels, keine empirische Trennschärfe oder erprobte Notenverteilung."
+  },
+  {
+    "id": "F09",
+    "name": "Räumliches Legen und Konstruieren mit Drag-and-drop",
+    "katalog_ids": [
+      "VIS05",
+      "MOD07",
+      "EXP02"
+    ],
+    "lernziel": "Eine räumliche oder quantitative Struktur selbst herstellen, etwa eine Fläche mit vorgegebenen Teilen legen. Das Profil meint eine fachliche Anordnung, nicht das bloße Ziehen bei einer Zuordnung aus F07.",
+    "ungeeignet": "Rechnerisches Anteilswissen über Präzisionsgesten messen, wenn eine Zahl denselben Beleg liefern würde. Umgekehrt darf eine reine Zahleneingabe räumliches Konstruieren nicht ungeprüft ersetzen.",
+    "fremde_anforderungen": "Motorik, Bildschirmgröße, Objektdrehung und das Verständnis der Ablagezustände können Punkte kosten. Unterscheiden von Kopie und verschobenem Original muss geübt sein.",
+    "ratewege": "Passformen, Farbgleichheit, Magnetziele und nur bei richtiger Lage mögliche Ablage können eine fachliche Konstruktion ersetzen. Ein zufälliger Zielzustand erklärt die räumliche Beziehung nicht.",
+    "punktevertrag": "In einem gleichmäßig geteilten 4-mal-4-Raster sollen vier gleich große Zellen als ein Viertel gelegt oder markiert werden. Maximal 2 Punkte, 1 für genau vier bedeckte Zellen ohne Mehrfachzählung, 1 für die begründete Beziehung vier von sechzehn ist ein Viertel im gesonderten Feld. Beliebige zulässige Zellmuster zählen gleich, solange der Auftrag keine zusammenhängende Form verlangt. Doppelt abgelegte Teile, Objekte außerhalb und unbestätigter Start haben klare Zustände.",
+    "barrierefreiheit": "Neben Ziehen einen einfachen Zeigerweg anbieten, etwa Teil wählen und Zielzelle wählen, sowie Tastaturbedienung. Zustände und Mengen werden zugänglich mitgeteilt, ohne das gesuchte Verhältnis vorzugeben. Eine räumlich gleichwertige Alternative bedarf fachlicher Prüfung.",
+    "geraete": "Ablageziele dürfen beim Verkleinern nicht unbedienbar werden. Unter dem Finger bleibt das Ziel nachvollziehbar. Zoom und Bildschirmdrehen verändern die fachlich gespeicherte Zellenbelegung nicht.",
+    "passendes_beispiel": "Die Klasse hat gleich große Flächenanteile gelegt. Im neuen Raster sind mehrere richtige Anordnungen zulässig. Menge und Verhältnis werden getrennt belegt.",
+    "gegenbeispiel": "Ein Viertel darf nur in den vier bereits farbig umrissenen Zellen liegen, obwohl Lage kein Lernziel ist. Die Oberfläche verrät und verengt die Lösung zugleich.",
+    "pruefschritte": [
+      "Remy benennt, welche räumliche Eigenschaft zählt und welche Anordnungen gleichwertig sind.",
+      "Emmi prüft unterschiedliche richtige Muster, Überlappungen, leere Ablage und Bedienung ohne Ziehen.",
+      "Wilma wertet die fachliche Belegung nach Rasterzellen und den getrennten Begründungsbeleg. Pixelabstand und Mausweg erhalten keine Punkte."
+    ],
+    "quellen": [
+      "A28",
+      "D07",
+      "I07",
+      "I16",
+      "I15"
+    ],
+    "nachweisgrenze": "Eigener Entwurf mit bestehendem Raster als möglichem Träger. H5P-Ausnahmen begründen Prüfbedarf, aber keinen behaupteten Fehler in GradeCrew. Kein physischer Touchgerätetest in dieser Wissensarbeit."
+  },
+  {
+    "id": "F10",
+    "name": "Hotspot oder Bildbereich auswählen",
+    "katalog_ids": [
+      "VIS01"
+    ],
+    "lernziel": "Eine räumlich bestimmbare Struktur erkennen oder lokalisieren, etwa ein Bauteil in einer neutralen Schnittzeichnung. Auswahlregionen müssen die fachlich richtige Zone abbilden.",
+    "ungeeignet": "Eine Funktionsbeschreibung oder einen Zusammenhang allein aus dem Treffer einer Region ableiten. Sehr kleine Ziele prüfen ohne Anpassung eher Treffgenauigkeit als Erkennen.",
+    "fremde_anforderungen": "Sehen, visuelle Unterscheidung, Zoom und präzises Tippen sind zusätzlich beteiligt. Die fachliche Grenze eines Organs oder Kartenbereichs kann unscharf sein.",
+    "ratewege": "Sichtbare Umrisse ausschließlich richtiger Regionen, eine verräterische Bildbeschreibung und Farbe können den Treffer vorwegnehmen. Unbegrenzte Klicks mit sofortiger Richtigmeldung erlauben Suchraten.",
+    "punktevertrag": "Eine Auswahl, maximal 1 Punkt. Fachlich zulässige Region einschließlich ihrer vorab bestimmten Randregel erhält 1, andere Region 0. Rücknahme vor Abgabe ist erlaubt. Bei mehreren geforderten Treffern Fehlzusätze und Höchstzahl ausdrücklich regeln. Ein nicht erreichbarer oder wegen Technik verlorener Bereich ist kein fachlich falscher Treffer.",
+    "barrierefreiheit": "Grafik sinnvoll identifizieren und Bedienzustände zugänglich machen. Wenn vollständige textliche Beschreibung die gesuchte Lokalisierung vorwegnimmt, Testausnahme von WCAG 1.1.1 eng prüfen und einen fachlich geeigneten Ersatz mit Zuständigen klären. Eine Lösung im Alt-Text ist keine gleichwertige Zugangsmaßnahme.",
+    "geraete": "Die Bildregion wird in bildbezogenen Koordinaten gespeichert und nach Skalierung richtig getroffen. Auf kleinen Displays vergrößern können. Fingerkontakt darf nicht den entscheidenden Bildbereich dauerhaft verdecken.",
+    "passendes_beispiel": "Auf einer eigenen neutralen Zeichnung eines einfachen Stromkreises wird der Schalter lokalisiert. Soll zusätzlich seine Wirkung erklärt werden, gibt es dafür ein getrenntes Kriterium.",
+    "gegenbeispiel": "Die richtige Region ist unsichtbar nur drei Pixel breit. Ein fachlich korrektes Tippen knapp daneben erhält 0, während ein Alt-Text den Schalter bereits ausdrücklich als richtige Antwort nennt.",
+    "pruefschritte": [
+      "Remy stimmt Bildquelle, fachliche Region und den zulässigen Schluss aufeinander ab.",
+      "Emmi prüft Region, Grenzen, Leerantwort und Antwortverrat durch Labels und Beschreibungen.",
+      "Wilma vergleicht denselben fachlichen Treffer vor und nach Zoom sowie Wiederaufnahme. Sie trennt Trefferwertung und zusätzliche Funktionsfrage."
+    ],
+    "quellen": [
+      "D07",
+      "D08",
+      "D09",
+      "I16"
+    ],
+    "nachweisgrenze": "Ein zugängliches Hotspot-System garantiert keine für jede Person gleichwertige Lokalisierungsaufgabe. Ersatzdarstellung und individueller Prüfungsrahmen bleiben fachlich zu klären."
+  },
+  {
+    "id": "F11",
+    "name": "Textstellen markieren, annotieren oder korrigieren",
+    "katalog_ids": [
+      "VIS10",
+      "VIS13"
+    ],
+    "lernziel": "Einen tragfähigen Beleg, ein sprachliches Merkmal oder eine konkrete Fehlerstelle im Material identifizieren. Eine Annotation ergänzt eine begründete Zuordnung. Finden, Korrigieren und Begründen sind getrennte Nachweise innerhalb dieser Familie.",
+    "ungeeignet": "Verstehen aus beliebigem farbigem Hervorheben schließen. Eine komplette Passage ohne Auswahlbegrenzung als präzisen Beleg akzeptieren oder ein Korrekturziel schon im Auftrag benennen.",
+    "fremde_anforderungen": "Auswahlgrenzen mit Maus oder Finger, Umgang mit Zeilenumbrüchen und Unterscheiden eigener Lesemarken von abgegebenen Belegen können den Nachweis verändern.",
+    "ratewege": "Alles markieren enthält zwar die richtige Stelle, zeigt aber keine Abgrenzung. Wortgleichheit zwischen Behauptung und Text kann eine inhaltliche Prüfung ersetzen. Bereits farbige Suchwörter können die Fehlerstelle verraten.",
+    "punktevertrag": "Eigener Vier-Satz-Text. Satz 1 nennt eine Forderung, Satz 2 einen tatsächlich gefassten Beschluss, Satz 3 einen späteren Plan, Satz 4 eine offene Frage. Maximal 2 Punkte für die Frage Welcher Satz belegt einen Beschluss und warum. 1 Punkt für Satz 2 ohne unbegründete weitere Sätze, 1 für den Unterschied zwischen gefasster Entscheidung und bloßem Plan. Satz 1 bis 4 komplett markiert erhält den Auswahlpunkt nicht. Eine fachlich hinreichende Teilspanne von Satz 2 ist zulässig. Keine zusätzliche Strafe für eine minimale Zeichensetzung am Spanrand.",
+    "barrierefreiheit": "Text bleibt echter Text. Belege sind auch über Satzwahl oder tastaturbedienbare Spannen auswählbar. Jede Markierung hat einen auslesbaren Status, Rücknahme und bei mehreren Arten eine Textlegende. Farben ergänzen die Bedeutung.",
+    "geraete": "Textauswahl auf Touch kann ein Betriebssystemmenü öffnen. Satzweise Wahl ist eine mögliche Alternative, sofern die geforderte Genauigkeit gleich bleibt. Nach Umbruch oder Schriftvergrößerung muss derselbe Textbeleg gespeichert sein.",
+    "passendes_beispiel": "Der Auftrag verlangt einen Beschlussbeleg aus dem konstruierten Text und eine kurze Abgrenzung zum Vorhaben. Die Vorlage enthält alle nötigen Informationen und mehrere plausible, aber fachlich verschiedene Aussagen.",
+    "gegenbeispiel": "Markiere die Fehlerstelle bei dem falschen Verb ging. Die zu findende Stelle ist bereits genannt. Oder alle Wörter werden markiert und allein das Enthaltensein eines Schlüsselworts führt zu vollen Punkten.",
+    "pruefschritte": [
+      "Remy bestimmt fachlich hinreichende Belege und zulässige alternative Spannen vor der Darstellung.",
+      "Emmi prüft zu weite, zu kurze, inhaltlich falsche und alternative richtige Belege. Sie versucht die Aufgabe nur über Wortgleichheit zu lösen.",
+      "Wilma bewertet Fundstelle und Erklärung einzeln. Satz-ID oder Textanker bleiben nach Zeilenumbruch dieselben, eine bloße Lesemarkierung zählt nicht als endgültige Antwort."
+    ],
+    "quellen": [
+      "D07",
+      "D06",
+      "I07",
+      "A22"
+    ],
+    "nachweisgrenze": "Eigener Punktevertrag. Technische Funktionsnamen wie markieren oder annotieren belegen weder sinnerfassendes Lesen noch eine zuverlässige automatische Auswertung offener Kommentare."
+  },
+  {
+    "id": "F12",
+    "name": "Graph oder Diagramm ergänzen und auswerten",
+    "katalog_ids": [
+      "VIS03",
+      "VIS04",
+      "VIS06",
+      "VIS08",
+      "VIS11"
+    ],
+    "lernziel": "Daten in eine passende grafische Darstellung übertragen, Werte verorten und Beziehungen aus der Darstellung deuten. Ablesen, Konstruieren und Schlussfolgern werden im Schlüssel getrennt, auch wenn ein gemeinsames Diagramm benutzt wird.",
+    "ungeeignet": "Eine interpretierende Erklärung aus einem richtigen Balken ableiten oder bloßes Zahlenwissen durch pixelgenaues Zeichnen prüfen. Unterschiedliche Diagrammtypen sind kein beliebig austauschbarer Schmuck.",
+    "fremde_anforderungen": "Skalenlesen, visuelle Wahrnehmung, Zeigerpräzision und Bedienung von Achsen können zusätzliche Ansprüche stellen. Eine verdeckte Achsenskalierung verändert den fachlichen Auftrag.",
+    "ratewege": "Voreingestellte Zielwerte, Einrasten nur am Schlüssel oder sichtbare numerische Antworten an jedem richtigen Ziel können den geforderten Transfer übernehmen. Unpassend breite Toleranzen verwischen Unterschiede.",
+    "punktevertrag": "Für drei erfundene Kategorien sind die Werte 12, 18 und 30 gegeben. Maximal 4 Punkte. Je 1 für den korrekt dargestellten Wert pro Kategorie, 1 für eine richtige Vergleichsaussage mit Bezug auf zwei Werte. Der Eingabeschritt ist hier genau eine Einheit und alle Werte sind exakt erreichbar. Bewertet wird der fachliche Wert statt Bildschirmhöhe. Bei Messaufgaben muss eine andere, fachlich begründete Toleranz mit offenen oder geschlossenen Grenzen vereinbart werden. Ein korrektes Maximum allein ersetzt keine Vergleichsbegründung.",
+    "barrierefreiheit": "Achsen, Einheiten, Kategorien, Marker und aktuelle Werte sind zugänglich benannt. Eine Datenliste darf bei einem Vergleichsziel gleichwertig sein, aber bei gezielt geprüftem Graphlesen den Nachweis verändern. Rohdatenbeschreibung und fertige Schlussfolgerung unterscheiden.",
+    "geraete": "Sichtbares Raster und erreichbare Werte getrennt prüfen. Beschriftungen dürfen bei Zoom nicht überlappen. Skalenränder, negative Bereiche und verdeckende Bildschirmtastatur berücksichtigen. Werte bleiben bei Größenänderung gleich.",
+    "passendes_beispiel": "Die Lernenden erstellen aus einer kleinen eigenen Datentabelle ein Säulendiagramm und erklären anschließend den Unterschied zwischen zwei Kategorien. Die Skala passt zu den gegebenen Werten und trägt eine Einheit.",
+    "gegenbeispiel": "Die Achse endet bei 20, der Wert 30 wird technisch auf dieselbe Höhe wie 20 begrenzt. Oder der Alt-Text liefert bereits die geforderte Schlussfolgerung zur größten Zunahme.",
+    "pruefschritte": [
+      "Remy wählt Diagrammart und Skala aus dem Lernziel und nicht aus einem Themenwort.",
+      "Emmi stellt alle Grenzwerte und zwei fachlich verschiedene nahe Werte dar. Sie prüft, ob die sichtbare Zeichnung tatsächlich der gespeicherten Zahl entspricht.",
+      "Wilma prüft Werte, zulässige Darstellungen und Erklärung einzeln. Tastatur, Touch und Wiederaufnahme müssen denselben Wertevektor ergeben."
+    ],
+    "quellen": [
+      "D07",
+      "D08",
+      "I01",
+      "I10",
+      "I16"
+    ],
+    "nachweisgrenze": "Die fünf Katalog-IDs sind Träger unterschiedlicher grafischer Anforderungen, kein Beleg für fünf neue unabhängige Formatfamilien. Keine allgemeine Messtoleranz und keine aktuelle Funktionsfreigabe."
+  },
+  {
+    "id": "F13",
+    "name": "Tabelle ergänzen, ordnen und Beziehungen darstellen",
+    "katalog_ids": [
+      "VIS12",
+      "EXP03",
+      "EXP04"
+    ],
+    "lernziel": "Werte strukturiert zuordnen und eine mathematische oder sachliche Beziehung über mehrere Einträge anwenden. Eine Tabelle kann Antworten sammeln, aber auch selbst Gegenstand der Prüfung sein.",
+    "ungeeignet": "Aus allen ausgefüllten Zellen auf Verständnis der Beziehung schließen, wenn ein vorgegebenes Rechenmuster nur kopiert wird. Eine Datentabelle ist noch kein eigener Versuchsnachweis.",
+    "fremde_anforderungen": "Zeilen-/Spaltenorientierung, Tabellennavigation und Einheitenwechsel können belasten. Eine echte Tabellenkalkulation mit Formeln verlangt andere Fähigkeiten als ein Formularraster.",
+    "ratewege": "Automatisch fortgeführte Zahlenreihen oder verräterische Formeln lösen die Aufgabe ohne eigenes Anwenden. Folgefehler aus einem Startwert können unabsichtlich mehrfach bestraft werden. Ein zufällig passender Einzelwert ist kein Musterbeleg.",
+    "punktevertrag": "Eigener Preisvergleich mit konstantem Stückpreis 3 Euro. Für Mengen 2, 4 und 7 sind 6, 12 und 21 Euro einzutragen, je 1 Punkt, maximal 3. Ein zusätzlicher Punkt für die Erklärung konstanter Preis pro Stück ergibt maximal 4. Wenn ein anderes Anfangsergebnis als Grundlage weiterer eigener Rechnungen zugelassen werden soll, dies ausdrücklich als Folgefehlerregel mit eigenem Kriterienvektor festlegen. Es ist nicht automatisch dieselbe Wertung wie exakte Zellenrichtigkeit.",
+    "barrierefreiheit": "Jede Zelle ist mit Zeile, Spalte und Einheit verbunden. Auf schmalen Geräten ist eine Darstellung je Zeile möglich, solange Beziehungen erkennbar bleiben. Tastaturnavigation und Vorlesereihenfolge müssen das Raster erschließen.",
+    "geraete": "Keine verlorenen Eingaben beim Wechsel zwischen Zellen. Bildschirmtastatur verdeckt nicht das aktive Feld samt Bezugsangaben. Kopieren, automatische Summen und Betriebssystemhilfen nach Lernziel ausdrücklich klären.",
+    "passendes_beispiel": "Aus einem selbst erfundenen Stückpreis werden mehrere neue Gesamtpreise berechnet und die Proportionalität begründet. Die Preisannahme schließt Mengenrabatt ausdrücklich aus.",
+    "gegenbeispiel": "Die Tabelle mit einem Mengenrabatt wird nach direktem Dreisatz bewertet, obwohl die Preisbeziehung nicht proportional ist. Oder eine bereits eingebaute Formel erzeugt alle bewerteten Ergebnisse.",
+    "pruefschritte": [
+      "Remy beschreibt die tatsächliche Beziehung und entscheidet, ob Rechnen, Tabellenstruktur oder Softwarebedienung das Ziel ist.",
+      "Emmi rechnet unabhängig und prüft falschen Startwert, korrekt fortgeführten Weg, richtige Einzelwerte und leere Zellen.",
+      "Wilma liefert pro Zelle und Erklärung ein eigenes Ergebnis. Ein und dieselbe Beziehung wird bei der späteren Kompetenzdeutung nicht als vier unabhängige Nachweise ausgegeben."
+    ],
+    "quellen": [
+      "I10",
+      "I11",
+      "A04",
+      "M24",
+      "D07"
+    ],
+    "nachweisgrenze": "Eine Tabellenfamilie umfasst freie Zahlen, Zeichen und Rechenpfeile als Untervarianten. Deren technische Qualifikation und lernzielbezogene Eignung bleiben am konkreten Vertrag zu prüfen."
+  },
+  {
+    "id": "F14",
+    "name": "Hörverstehen mit anschließender Antwort",
+    "katalog_ids": [
+      "MOD01",
+      "MOD04"
+    ],
+    "lernziel": "Informationen aus gesprochener Sprache entnehmen, verknüpfen oder deuten. Der Nachweis hängt von Textschwierigkeit, Sprechermerkmalen, Darbietung und erlaubter Wiedergabe ab.",
+    "ungeeignet": "Ein richtig abgeschriebenes Transkript als Hörverstehen werten oder komplexe Rechtschreibung unbemerkt zum entscheidenden Hindernis einer reinen Hörinformation machen.",
+    "fremde_anforderungen": "Hörvermögen, Kopfhörer, Lautstärke, Raumgeräusche, Leselast der Fragen und Behalten über eine Pause wirken mit. Gleichzeitiges Tippen kann die weitere Wahrnehmung stören.",
+    "ratewege": "Fragen und Optionen können die hörbare Information vollständig vorwegnehmen. Ein sichtbarer Dateiname kann das Zielwort enthalten. Wortgleiche Optionen lassen sich eventuell ohne Verstehen heraushören.",
+    "punktevertrag": "Eigene Durchsage nennt einen Ausflug am Donnerstag um 8 Uhr ab Parkplatz West. Maximal 3 Punkte für Tag, Uhrzeit und Treffpunkt. Bei reinem Informationsziel zählen Donnerstag, 8 beziehungsweise 08:00 und Parkplatz West trotz nebensächlicher Schreibfehler. Vorab gelten zwei vollständige Durchgänge und keine individuelle Tempowahl. Unterbrechung wird als Störung geprüft und nicht still als vollständiger Durchgang gezählt. Die zwei Wiederholungen sind ein Entwurfsentscheid, kein empirisch allgemeines Optimum.",
+    "barrierefreiheit": "Player, Status und Bedienhinweise sind zugänglich. Ein Transkript kann die verlangte Hörleistung verändern. WCAG-Medienanforderungen, individueller Nachteilsausgleich und ein fachlich geeigneter Ersatz müssen zusammen geklärt werden. Die Testausnahme für Bilder ist keine pauschale Ausnahme für Audio.",
+    "geraete": "Vorher mit fremdem Testton Kopfhörer, Lautstärke, Start und Wiedergabe prüfen. Gerätesperre, Anruf, Audiowechsel und Netzunterbrechung dürfen keinen scheinbar vollständigen Durchgang erzeugen. Kein unbemerkter Lautsprecherbetrieb im Raum.",
+    "passendes_beispiel": "Eine kurze selbst verfasste Alltagsdurchsage enthält neue, klar unterscheidbare Informationen. Die Klasse kennt Aufgabenart und Bedienung, aber nicht die inhaltlichen Antworten.",
+    "gegenbeispiel": "Die Durchsage wird mit vollständigem Transkript gezeigt, trotzdem heißt das Ergebnis eigenständiges Hörverstehen. Oder Donnerstag verliert den Punkt wegen eines unbedeutenden Tippfehlers, obwohl Rechtschreibung nicht Ziel ist.",
+    "pruefschritte": [
+      "Remy legt Fragenvorschau, Wiedergaben, Pause, Tempo und Antwortform vor der Aufnahme fest.",
+      "Emmi prüft, ob sich Antworten ohne Hören gewinnen lassen und ob alle Informationen unter den genannten Bedingungen hörbar sind.",
+      "Wilma trennt Informationsfehler, Schreibform und dokumentierten Ausfall. Fehlender Ton wird nicht über eine Hochrechnung anderer Testteile kompensiert."
+    ],
+    "quellen": [
+      "D11",
+      "D12",
+      "D07",
+      "D17",
+      "D18",
+      "I12"
+    ],
+    "nachweisgrenze": "Eigener Entwurf. Die vorhandene Hörstudie mit älteren Lernenden bestimmt keine optimale Wiedergabezahl für eine bayerische Mittelschulklasse. Keine Audioerstellung und kein Hörgerätetest hier ausgeführt."
+  },
+  {
+    "id": "F15",
+    "name": "Gesprochene Antwort als Aufnahme oder Gespräch",
+    "katalog_ids": [
+      "MOD01",
+      "MOD07"
+    ],
+    "lernziel": "Eine mündliche Mitteilung verständlich und adressatengerecht produzieren. Vorlesen, freie Produktion und echte wechselseitige Interaktion benötigen verschiedene Kriterien innerhalb derselben Sprechfamilie.",
+    "ungeeignet": "Aussprache aus einem Transkript benoten oder aus einer einseitigen Aufnahme Gesprächsfähigkeit ableiten. Lautstärke und Ähnlichkeit mit einer idealisierten Stimme sind keine pauschalen Qualitätsmerkmale.",
+    "fremde_anforderungen": "Mikrofonbedienung, Aufnahmeangst, Nebengeräusche, Sprechbeeinträchtigung und fehlende Rückmeldung der Gesprächspartner können den Nachweis verändern. Ein Hörstimulus macht die Aufgabe zusätzlich rezeptiv.",
+    "ratewege": "Ein auswendig gelernter Standardsatz kann flüssig klingen und den Auftrag verfehlen. Ein Bewertungsmodell, das Sprechtempo oder Länge stark belohnt, kann inhaltlich leere Antworten bevorzugen.",
+    "punktevertrag": "Eigene Englischaufgabe Eine Sprachnachricht bittet einen Austauschpartner um Hilfe bei einem verlorenen Gegenstand. Maximal 4 Punkte. Je 1 für verständliche Beschreibung des Gegenstands, verständliche Ortsangabe, eine passende konkrete Bitte und insgesamt verständliche Realisierung der Nachricht. Akzent allein begründet keinen Abzug. Grammatik ist hier kein zusätzliches heimliches Kriterium. Eine unbrauchbare Tonaufnahme bleibt technisch ungeklärt, nicht automatisch fachlich 0. Bei dialogischem Ziel ist ein zusätzlicher Interaktionsnachweis nötig.",
+    "barrierefreiheit": "Aufnahmezustand, Restzeit und Abgabe sind visuell und auslesbar erkennbar. Testaufnahme und Wiedergabekontrolle mit inhaltsfremdem Material ermöglichen. Ob Schreiben ein geeigneter Ersatz ist, hängt vom beabsichtigten Sprechziel und der individuellen Regelung ab.",
+    "geraete": "Mikrofonberechtigung, Eingabegerät, Pegel, vollständige Dauer und Wiedergabe prüfen. Ein gesperrtes Gerät oder abgewiesene Berechtigung erzeugt keine angeblich leere fachliche Antwort. Originalton bleibt zur nachvollziehbaren Korrektur verfügbar, Aufbewahrung im verantworteten Verfahren.",
+    "passendes_beispiel": "Die Klasse hat kurze Bitten und Ortsangaben mündlich geübt. Eine neue Situation verlangt eine eigene verständliche Nachricht mit klar genannten Inhaltskriterien.",
+    "gegenbeispiel": "Die Aufnahme ist wegen eines defekten Mikrofons fast stumm und erhält ohne Prüfung 0. Oder ein gutes Transkript führt zu vollen Aussprachepunkten, obwohl nie der Originalton angehört wurde.",
+    "pruefschritte": [
+      "Remy entscheidet zwischen Vorlesen, freier Produktion und Interaktion und passt die Rubrik daran an.",
+      "Emmi vergleicht eine flüssige aber unpassende Antwort mit einer stockenden, inhaltlich passenden und verständlichen Antwort.",
+      "Wilma prüft technische Verwertbarkeit vor der Rubrik und bewertet Inhalt sowie Verständlichkeit am Originalton. Unklare automatische Auswertung geht zur zuständigen menschlichen Prüfung."
+    ],
+    "quellen": [
+      "I12",
+      "I13",
+      "W01",
+      "D01",
+      "D17",
+      "D18"
+    ],
+    "nachweisgrenze": "Fremde Sprachbewertungssysteme liefern keinen Genauigkeitsnachweis für Wilma oder Kinderstimmen. Die vier Kriterien sind ein eigener Entwurf, keine festgesetzte CEFR-Punkteskala."
+  },
+  {
+    "id": "F16",
+    "name": "Bild-, Karten- oder Quelleninterpretation",
+    "katalog_ids": [
+      "VIS01",
+      "VIS10",
+      "MOD08"
+    ],
+    "lernziel": "Eine Quelle beschreiben, eine Deutung am sichtbaren oder lesbaren Material begründen und ihre Aussagegrenze benennen. Materialauswahl und Hintergrundinformationen gehören zum Auftrag.",
+    "ungeeignet": "Unbelegtes Kontextwissen aus einer fremden Quelle erraten lassen oder aus einem einzigen Bild umfassende historische Tatsachen folgern. Eine passende Beobachtung ist noch keine tragfähige Interpretation.",
+    "fremde_anforderungen": "Bildqualität, Vorwissen über Darstellungsformen, Quelle und Entstehungskontext sowie Lesbarkeit kleiner Beschriftungen können dominieren. Fehlende Metadaten können die erwartete Deutung unmöglich machen.",
+    "ratewege": "Bildtitel oder Bildbeschreibung können bereits das gesuchte Urteil liefern. Ein Mustertext kann allgemeine Medienkritik belohnen, selbst wenn kein Bezug zur konkreten Quelle vorliegt.",
+    "punktevertrag": "Eigene fiktive Werbegrafik, eindeutig als erfunden markiert, zeigt eine Person mit Produkt und dem Satz Alle sind begeistert. Maximal 3 Punkte. 1 für eine zutreffende Bildbeobachtung, 1 für die begründete Deutung einer Verkaufsabsicht mit Materialbezug, 1 für die Grenze, dass die Grafik keine tatsächliche Begeisterung aller belegt. Alternative tragfähige Belege sind zulässig. Eine reine Abschrift ohne Schlussfolgerung bekommt nur das passende Beobachtungskriterium.",
+    "barrierefreiheit": "Text in der Grafik als lesbare Information anbieten. Die Beschreibung soll dieselben beobachtbaren Elemente enthalten und die Interpretation offenlassen. Bei einem spezifischen Ziel Bildsprache lesen ist ein reiner Textwechsel fachlich auf Gleichwertigkeit zu prüfen.",
+    "geraete": "Hohe genug aufgelöste Darstellung mit Zoom, erkennbare Legende und getrennt lesbarer Auftrag. Hin- und Herwechseln darf Annotationen, Quelle und Antwort nicht verlieren. Farbliche Unterschiede zusätzlich benennen.",
+    "passendes_beispiel": "Die selbst entwickelte Werbequelle enthält alle nötigen visuellen Elemente und einen klaren Kontext. Der Auftrag fordert Beobachtung, Schluss und Aussagegrenze getrennt.",
+    "gegenbeispiel": "Eine unbekannte historische Fotografie ohne Datum oder Herkunft soll den genauen Anlass beweisen. Der Schlüssel verlangt Informationen, die aus der Quelle und dem bereitgestellten Unterricht nicht ableitbar sind.",
+    "pruefschritte": [
+      "Remy verknüpft jede erwartete Aussage mit einer Materialstelle oder ausdrücklich gegebenem Kontext.",
+      "Emmi trennt Beobachtung, Interpretation und Zusatzwissen und prüft einen alternativen plausiblen Schluss.",
+      "Wilma bewertet den konkreten Materialbezug und darf eine richtige allgemeine Floskel nicht mit einer belegten Deutung gleichsetzen. Quellenlücken werden benannt statt durch erfundene Fakten geschlossen."
+    ],
+    "quellen": [
+      "A07",
+      "M23",
+      "D07",
+      "D08",
+      "M01"
+    ],
+    "nachweisgrenze": "Alle genannten Inhalte sind eigene fiktive Beispiele und keine Unterrichtsfakten. Das Profil ersetzt weder Quellenkritik durch die Lehrkraft noch eine lehrplanbezogene Materialprüfung."
+  },
+  {
+    "id": "F17",
+    "name": "Simulation oder virtueller Untersuchungsauftrag",
+    "katalog_ids": [
+      "EXP03",
+      "EXP04",
+      "EXP05"
+    ],
+    "lernziel": "Eine prüfbare Vermutung formulieren, Variablen kontrolliert verändern, Ergebnisse dokumentieren und im gegebenen Modell deuten. Ein virtueller Versuch kann einzelne Untersuchungspraktiken zeigen.",
+    "ungeeignet": "Aus einem zufällig erreichten Endzustand eine systematische Strategie ableiten oder manuelle Experimentierfähigkeit bescheinigen. Simulationsgesetze sind keine ungekennzeichneten Naturdaten.",
+    "fremde_anforderungen": "Erkunden der Bedienelemente, visuelle Dynamik, Vorwissen über das Modell und Arbeitsgedächtnis für Versuchsfolgen können das Untersuchungsziel überdecken. Ein zu enger Assistent kann den Plan vorgeben.",
+    "ratewege": "Alle Regler nacheinander verstellen kann einen gewünschten Effekt erzeugen, ohne Variablenkontrolle zu zeigen. Ein Feedback wie richtiges Experiment vor Abschluss nimmt das Kriterium vorweg. Eine feste Klickreihenfolge kann als versteckter Schlüssel dienen.",
+    "punktevertrag": "Eigene Simulation eines modellhaften Pflanzenwachstums. Maximal 4 Punkte. 1 für eine gerichtete prüfbare Vermutung zum Licht, 1 für einen Vergleich mit gleicher Art, Wassermenge und Dauer bei zwei Lichtwerten, 1 für nachvollziehbar dokumentierte Modellergebnisse, 1 für eine auf den Vergleich begrenzte Deutung. Fachlich gleichwertige Versuchspaare sind zulässig. Endhöhe allein und geringe Klickzahl ergeben keine Strategiepunkte. Ein Fehler im ersten Versuch löscht nicht automatisch eine später korrekt erläuterte Kontrollidee.",
+    "barrierefreiheit": "Bedienobjekte, Anfangszustand, aktuelle Variablen und relevante Änderungen müssen zugänglich sein. Tastatur und einfache Auswahlwege prüfen. Eine Datenliste kann Ergebnisdeutung ermöglichen, ersetzt aber nicht automatisch das Planen und Durchführen.",
+    "geraete": "Startzustand und Modellversion halten. Nach Unterbrechung müssen bestätigte Parameter und Ergebnisse nachvollziehbar sein. Animationstempo, Rechenleistung oder Bildrate dürfen nicht heimlich den fachlichen Ausgang verändern.",
+    "passendes_beispiel": "Die Funktionen wurden vorher an einem anderen Inhalt geübt. Die Aufgabe verlangt einen neuen kontrollierten Vergleich und eine eigenständige Aussage über das Modell.",
+    "gegenbeispiel": "Vier Punkte erhält, wer den höchsten Balken erreicht. Das gelingt durch zufälliges Verstellen aller Regler. Der Bericht bezeichnet dies trotzdem als Beherrschung naturwissenschaftlicher Untersuchungen.",
+    "pruefschritte": [
+      "Remy legt Modellannahmen und beobachtbare Kriterien vor der Interaktion offen.",
+      "Emmi erzeugt denselben Endzustand mit zufälligem und kontrolliertem Vorgehen. Sie prüft, ob der Schlüssel die fachlich entscheidenden Belege unterscheidet.",
+      "Wilma nutzt explizite Pläne, Ergebnisnotizen und Erklärungen. Zusätzliche Prozessindikatoren benötigen eine eigene Validierung, bevor sie Punkte beeinflussen."
+    ],
+    "quellen": [
+      "I14",
+      "I09",
+      "I08",
+      "A18",
+      "D01"
+    ],
+    "nachweisgrenze": "Die Simulation ist ein eigener Aufgabenentwurf. Kein Modell implementiert, kein PhET-Asset übernommen und keine Wirksamkeit oder reale Experimentierkompetenz nachgewiesen."
+  },
+  {
+    "id": "F18",
+    "name": "Längerer Freitext, Darstellung oder Stellungnahme",
+    "katalog_ids": [
+      "MOD08"
+    ],
+    "lernziel": "Informationen selbst ordnen, einen zusammenhängenden Text gestalten und eine begründete Position oder Darstellung entwickeln. Anforderungen an Inhalt, Aufbau und Sprache müssen zum Fachziel passen.",
+    "ungeeignet": "Mit einer globalen Schönheitsnote mehrere fachliche Merkmale unsichtbar vermischen. Textlänge, Handschrift oder Tippmenge als Ersatz für Argumentqualität werten. Fremdforschung rechtfertigt keine autonome KI-Note.",
+    "fremde_anforderungen": "Tastaturflüssigkeit, Planungswerkzeuge, Scrollen zwischen Quellen und Antwort, Ausdauer und Sprachbeherrschung können stark wirken. Unterschiedliche Autokorrektur und KI-Hilfen verändern die Bedingungen.",
+    "ratewege": "Lange allgemeine Floskeln oder wiederholte Aufgabentexte können ein oberflächliches Bewertungssystem täuschen. Ein automatisches Längenminimum kann Leerformeln belohnen und knappe hochwertige Texte benachteiligen.",
+    "punktevertrag": "Eine eigene Erörterung zur Gestaltung eines fiktiven Schulhofs nutzt zwei kurze Materialien. Maximal 6 Punkte. Je 1 für zwei sachlich passende Argumente, je 1 für deren nachvollziehbare Stützung am bereitgestellten Material, 1 für die begründete Abwägung und 1 für eine verständliche zusammenhängende Gliederung. Alternative Positionen sind gleichberechtigt. Sprache erhält nur das genannte Verständlichkeitskriterium, sofern kein zusätzlicher Sprachlernzweck vereinbart ist. Widersprüche werden nach Kriterien statt durch pauschalen Gesamtabzug behandelt.",
+    "barrierefreiheit": "Gut beschrifteter Editor, erkennbare Absätze, nutzbarer Fokus und erreichbare Quellen. Hilfsmittel und Nachteilsausgleich vorab bestimmen. Eine mündliche Antwort kann Inhalt zeigen, aber nicht ohne Prüfung dieselbe schriftliche Textkompetenz.",
+    "geraete": "Lange Antwort auf der tatsächlichen Tastatur erproben. Bildschirmtastatur, externe Tastatur, Zwischenablage, Rechtschreibhilfe und Wiederaufnahme prüfen. Speicherrückmeldung muss den tatsächlichen Textstand bestätigen.",
+    "passendes_beispiel": "Die Aufgabe bietet kurze verständliche Materialien und nennt Zweck, Adressat und die zu beurteilenden Leistungen. Verschiedene begründete Entscheidungen zum Schulhof sind zulässig.",
+    "gegenbeispiel": "Ein zusammenhängender knapper Text mit guten Belegen verliert gegen doppelt so viele leere Sätze, weil das Korrektursystem Länge und Schlüsselwörter statt der Einzelkriterien belohnt.",
+    "pruefschritte": [
+      "Remy erstellt Rubrik und verschiedene zulässige Positionen vor den Musterantworten.",
+      "Emmi vergleicht einen knappen guten, einen langen inhaltsarmen und einen anders argumentierenden guten Text.",
+      "Wilma berichtet die sechs Kriterien einzeln und legt unsichere Stellen der zuständigen Lehrkraft vor. Unterschiedliche Gesamtwerte brauchen eine inhaltliche Begründung je Kriterium."
+    ],
+    "quellen": [
+      "W01",
+      "W13",
+      "W22",
+      "A27",
+      "I01",
+      "I15"
+    ],
+    "nachweisgrenze": "Eigene analytische Rubrik. Keine gemessene Zuverlässigkeit, kein pauschal optimaler Punktumfang und keine Gleichwertigkeit von Handschrift und beliebiger Tastatureingabe behauptet."
+  },
+  {
+    "id": "F19",
+    "name": "Kurze Begründung mit Behauptung und Beleg",
+    "katalog_ids": [
+      "VIS10"
+    ],
+    "lernziel": "Einen einzelnen fachlichen Schluss mit einem passenden Grund oder Beleg verbinden. Die Kürze begrenzt die Schreibanforderung, ohne den Begründungsauftrag durch Auswahl zu ersetzen.",
+    "ungeeignet": "Bloßes Nennen eines Ergebnisses als vollständige Begründung zählen. Ein erzwungenes Satzmuster verlangen, obwohl mehrere fachlich tragfähige Formen möglich sind.",
+    "fremde_anforderungen": "Schriftsprachliche Formulierung kann den fachlichen Schluss überdecken. Ein zu kleines Antwortfeld kann einen fehlenden Beleg nahelegen. Unklares Warum führt zu verschiedenen vertretbaren Antworttiefen.",
+    "ratewege": "Weil wiederholt die Behauptung kann wie eine Erklärung aussehen. Auswahl von zwei richtigen Sätzen kann die gesuchte Verknüpfung schon vorgeben. Ein Schlüsselwort ohne sinnvolle Beziehung ist kein Begründungsbeleg.",
+    "punktevertrag": "Eigene Vergleichsaufgabe. In Gruppe A sind 8 von 20, in B 9 von 30 Personen beteiligt. Maximal 3 Punkte. 1 für den zutreffenden Anteil 40 Prozent in A, 1 für 30 Prozent in B, 1 für den ausdrücklich darauf gestützten Schluss, dass A den größeren Anteil hat. Auch Brüche 2/5 und 3/10 oder ein korrekter gemeinsamer Nenner zählen. Der Schluss über die absolute Personenzahl ist nicht derselbe Schluss. Eine nachvollziehbare Rechnung kann die Begründung tragen, wenn sie den Vergleich eindeutig ausdrückt.",
+    "barrierefreiheit": "Auftrag nennt, welche Art von Beleg verlangt ist. Eine symbolische Eingabe oder zugängliche Spracheingabe kann zulässig sein, sofern das Ziel fachliches Begründen und nicht Schreiben ist. Die Hilfe darf den Vergleich nicht bereits ausrechnen.",
+    "geraete": "Kurzer Text und mathematische Schreibweise müssen erreichbar eingabefähig sein. Wechsel zwischen Zahlen und Text auf kleinen Tastaturen darf die Erklärung nicht verhindern. Keine starre Einzeilenbox für mehrteilige Belege.",
+    "passendes_beispiel": "Der Auftrag lautet Vergleiche die Anteile und stütze deinen Schluss mit einer Rechnung. Damit ist klar, dass ein reiner Vergleich der absoluten Zahlen nicht genügt.",
+    "gegenbeispiel": "A hat mehr, weil A mehr hat erhält den Begründungspunkt. Oder eine korrekte Bruchrechnung wird abgewiesen, weil im Schlüssel nur zwei Prozentsätze als ganze Sätze stehen.",
+    "pruefschritte": [
+      "Remy benennt Behauptung, tragfähigen Beleg und erforderliche Verbindung.",
+      "Emmi prüft richtige Schlussfolgerung mit falschem Grund, falschen Schluss mit richtigen Zahlen und eine andere richtige Belegform.",
+      "Wilma unterscheidet den Ergebnis- vom Begründungsbeleg. Bei einem Rechenfehler wird eine ausdrücklich vereinbarte Folgefehlerregel statt spontaner Doppelbestrafung angewandt."
+    ],
+    "quellen": [
+      "A04",
+      "M23",
+      "W01",
+      "A29"
+    ],
+    "nachweisgrenze": "Das Profil unterscheidet sich vom längeren Freitext durch die begrenzte fachliche Schlussbeziehung. Es erzeugt keine Garantie, dass ein kurzer Antworttext automatisch sicher bewertet werden kann."
+  },
+  {
+    "id": "F20",
+    "name": "Symbolische Antwort und nachvollziehbarer Rechenweg",
+    "katalog_ids": [
+      "VIS09",
+      "VIS12"
+    ],
+    "lernziel": "Einen mathematischen Zusammenhang darstellen oder einen zulässigen Lösungsweg zeigen. Endwert, Gleichwertigkeit, geforderte Form und einzelne Umformungen sind verschiedene Kriterien innerhalb dieser Familie.",
+    "ungeeignet": "Nur den Text der Musterrechnung vergleichen oder aus einem richtigen Endwert die Beherrschung des Weges ableiten. Ein eingegebenes Minuszeichen ist keine selbstständige Begründung einer Operation.",
+    "fremde_anforderungen": "Formelsyntax, Bruchdarstellung, implizite Multiplikation und Editorbefehle können mathematisch richtige Antworten unlesbar machen. Ein vorgegebener Weg kann eine andere gültige Strategie unnötig ausschließen.",
+    "ratewege": "Ein automatischer Vereinfachungsknopf kann die verlangte Umformung übernehmen. Vorbelegte Zwischenschritte können das Verfahren bereits liefern. Ein symbolisch gleichwertiger Ausdruck erfüllt nicht automatisch das verlangte Formziel.",
+    "punktevertrag": "Der vollständige Auftrag lautet Löse 2(x+3)=14, zeige einen nachvollziehbaren Weg und prüfe dein Ergebnis durch Einsetzen. Maximal 3 Punkte. 1 für einen gültigen ersten Lösungsschritt wie 2x+6=14 oder x+3=7, 1 für eine weitere gültige Umformung bis x=4, 1 für eine richtige Probe 2(4+3)=14. Alternative Reihenfolgen sind zulässig. Ein falscher Zwischenschritt mit richtig geratenem Endwert bekommt keinen erfundenen Wegpunkt. Bei der anderen Aufgabe Faktorisiere x²−1 wäre x²−1 zwar gleichwertig, aber nicht in verlangter Produktform. Dort zählt (x−1)(x+1) als Formbeleg.",
+    "barrierefreiheit": "Formeln verständlich darstellen und eine geübte lineare Eingabe als Alternative anbieten. Eigene Eingabe vor Abgabe in lesbarer Interpretation zeigen, ohne sie fachlich zu korrigieren. Tastaturzugang zum Editor prüfen.",
+    "geraete": "Klammern, Exponenten und Brüche auf Zielgeräten eingeben. Ein Stiftbild braucht eine andere Lesbarkeitsprüfung als getippte Symbole. Erkannte und originale Antwort dürfen bei automatischer Lesung nicht verwechselt werden.",
+    "passendes_beispiel": "Die Gleichungsaufgabe erlaubt Auflösen der Klammer oder zuerst Teilen durch 2. Beides kann dieselben fachlichen Kriterien erfüllen. Die Probe prüft das Ergebnis gesondert.",
+    "gegenbeispiel": "Der Schlüssel akzeptiert nur die Zeile 2x+6=14. Ein Kind teilt zuerst korrekt durch 2 und verliert den ganzen Wegpunkt. Oder algebraische Gleichwertigkeit reicht trotz ausdrücklichem Faktorisierungsziel bereits für volle Punkte.",
+    "pruefschritte": [
+      "Remy entscheidet, ob freie Strategie oder ein ausdrücklich geübtes Verfahren verlangt ist, und beschreibt den Punktevertrag entsprechend.",
+      "Emmi rechnet mindestens zwei zulässige Wege und prüft gleichwertige Ausdrücke in passender und unpassender Form.",
+      "Wilma bewertet einzelne mathematische Beziehungen, nicht bloß Zeichenfolgen. Unklare Erkennung oder nicht unterstützte Notation wird geklärt, bevor sie als Fachfehler gilt."
+    ],
+    "quellen": [
+      "I10",
+      "I11",
+      "A29",
+      "W01",
+      "D01"
+    ],
+    "nachweisgrenze": "Technische Referenzsysteme belegen die Unterscheidung von Gleichwertigkeit und Form, nicht die GradeCrew-Implementierung. Die beiden Beispielaufgaben zeigen verschiedene Vertragsfälle und zählen als eine Formatfamilie."
+  }
+]

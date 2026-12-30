@@ -1,0 +1,122 @@
+{
+  "a": {
+    "status": {
+      "treffer": 40,
+      "anzahl": 40
+    },
+    "kriterienvektoren": {
+      "treffer": 24,
+      "anzahl": 24
+    },
+    "einzelkriterien": {
+      "treffer": 56,
+      "anzahl": 56
+    },
+    "gesamtpunkte": {
+      "numerisch_beurteilt": 24,
+      "mittlere_absolute_abweichung": 0.0,
+      "mittlere_gerichtete_abweichung": 0.0,
+      "gleiche_summe_falscher_vektor": 0
+    },
+    "verwechslungen": [
+      {
+        "rolle": "Emmi",
+        "referenz": "Beibehalten",
+        "urteil": "Beibehalten",
+        "anzahl": 4
+      },
+      {
+        "rolle": "Emmi",
+        "referenz": "Kontext fehlt",
+        "urteil": "Kontext fehlt",
+        "anzahl": 4
+      },
+      {
+        "rolle": "Emmi",
+        "referenz": "Ändern",
+        "urteil": "Ändern",
+        "anzahl": 4
+      },
+      {
+        "rolle": "Lehrkraft",
+        "referenz": "Beibehalten",
+        "urteil": "Beibehalten",
+        "anzahl": 2
+      },
+      {
+        "rolle": "Lehrkraft",
+        "referenz": "Ändern",
+        "urteil": "Ändern",
+        "anzahl": 2
+      },
+      {
+        "rolle": "Wilma",
+        "referenz": "Vorschlag",
+        "urteil": "Vorschlag",
+        "anzahl": 24
+      }
+    ],
+    "abweichungen": [],
+    "grenze": "Synthetische neue Einzelbeispiele mit verwandten Aufgabenfamilien und Referenzentwurf des Fachchats. Keine Produkt- oder Schulgenauigkeit."
+  },
+  "b": {
+    "status": {
+      "treffer": 40,
+      "anzahl": 40
+    },
+    "kriterienvektoren": {
+      "treffer": 24,
+      "anzahl": 24
+    },
+    "einzelkriterien": {
+      "treffer": 56,
+      "anzahl": 56
+    },
+    "gesamtpunkte": {
+      "numerisch_beurteilt": 24,
+      "mittlere_absolute_abweichung": 0.0,
+      "mittlere_gerichtete_abweichung": 0.0,
+      "gleiche_summe_falscher_vektor": 0
+    },
+    "verwechslungen": [
+      {
+        "rolle": "Emmi",
+        "referenz": "Beibehalten",
+        "urteil": "Beibehalten",
+        "anzahl": 4
+      },
+      {
+        "rolle": "Emmi",
+        "referenz": "Kontext fehlt",
+        "urteil": "Kontext fehlt",
+        "anzahl": 4
+      },
+      {
+        "rolle": "Emmi",
+        "referenz": "Ändern",
+        "urteil": "Ändern",
+        "anzahl": 4
+      },
+      {
+        "rolle": "Lehrkraft",
+        "referenz": "Beibehalten",
+        "urteil": "Beibehalten",
+        "anzahl": 2
+      },
+      {
+        "rolle": "Lehrkraft",
+        "referenz": "Ändern",
+        "urteil": "Ändern",
+        "anzahl": 2
+      },
+      {
+        "rolle": "Wilma",
+        "referenz": "Vorschlag",
+        "urteil": "Vorschlag",
+        "anzahl": 24
+      }
+    ],
+    "abweichungen": [],
+    "grenze": "Synthetische neue Einzelbeispiele mit verwandten Aufgabenfamilien und Referenzentwurf des Fachchats. Keine Produkt- oder Schulgenauigkeit."
+  }
+}

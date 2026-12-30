@@ -1,0 +1,219 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "geprueft_am": "2026-12-30T23:30:29Z",
+  "auftrag": "Unabhängige gezielte Quellen- und Bewertungsgegenprüfung",
+  "requested": {"modell": "gpt-6.1-sol", "aufwand": "high"},
+  "actual": {"modell": "unknown", "aufwand": "unknown"},
+  "branch_laut_auftrag": "docs/testguete-20261230",
+  "pr_laut_auftrag": 487,
+  "git_aktionen": "keine, gemeinsame Sicherung durch Hauptchat",
+  "status": "lokale Audit-Dokumentation",
+  "stichprobe": {
+    "auswahl": "Gezielt nach fachlicher Tragweite, keine Zufallsstichprobe",
+    "untersucht": ["MB19", "MB25", "MV02", "C02", "C03", "C09", "ausgewählte Verträge aller 20 Formatprofile", "sechs Fachprofile", "A04-Quellenidentität"],
+    "grenze": "Keine Vollprüfung aller 170 Quellen, aller Regeln, aller Kombinationen oder aller rechtlichen Voraussetzungen. Keine GradeCrew-Laufzeit-, Geräte- oder Schülerprüfung."
+  },
+  "befunde": [
+    {
+      "id": "AU01",
+      "gegenstand": "MB25/MV25 – Reliabilitätskoeffizient und Außenkorrelation",
+      "quellen": [{"id": "V11", "url": "https://link.springer.com/article/10.1007/s10648-025-10023-5", "locator": "How Can We Evaluate the Reliability of Knowledge Tests?, Absatz zu external criteria", "zugang": "Original-Volltext HTML"}],
+      "status": "bestätigte Grenze",
+      "befund": "Die Quelle formuliert die Schranke unscharf. MB25 übernimmt diese Formulierung nicht unbesehen. Eigene Rechnung bestätigt RelX=16/25=0,64 und rXY=0,80 für X=T+E, Y=T, Var(T)=16, Var(E)=9, Cov(T,E)=0.",
+      "folgerung": "Unter den genannten unabhängigen klassischen Fehlerannahmen gilt rXY² ≤ RelX·RelY. Die direkte Untergrenze RelX ≥ rXY ist falsch. Der Reliabilitätsindex sqrt(RelX) ist eine andere Größe.",
+      "grenze": "Modellbeziehung und gesetzte Illustration, keine harte Schranke aus einem endlichen Stichprobenschätzer ohne dessen Unsicherheit. Kein verbleibender Quellenkonflikt für die gespeicherte Regel."
+    },
+    {
+      "id": "AU02",
+      "gegenstand": "MB19 – modellgeschätzte Genauigkeit",
+      "quellen": [
+        {"id": "V06", "url": "https://education.uiowa.edu/sites/education.uiowa.edu/files/2026-04/casma-research-report-27-archived.pdf", "locator": "Druck-S. 1, 4–7, besonders S. 7 / PDF-S. 12, Abschnitt 4.1", "zugang": "Original-Volltext PDF"},
+        {"id": "M01", "url": "https://www.testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf", "locator": "Druck-S. 46 / PDF-S. 57, Standard 2.16 und Kommentar", "zugang": "Original-Volltext PDF"}
+      ],
+      "status": "bestätigte Grenze",
+      "befund": "Lee setzt illustrative Grenzen und behandelt beobachtete Grenzwerte zur Genauigkeitsrechnung als wahre Grenzen. Die Standards verlangen starke Zusatzannahmen zur Übersetzung des SEM in Entscheidungsquoten.",
+      "folgerung": "MB19 grenzt Modell, Referenz und Wahrheit angemessen ab.",
+      "grenze": "Kein unabhängig beobachteter fehlerfreier Status einzelner Kinder und keine bayerischen Notengrenzen."
+    },
+    {
+      "id": "AU03",
+      "gegenstand": "MV02/MB02 – absolute Grenze und Rangordnung",
+      "quellen": [
+        {"id": "V01", "url": "https://ncme.org/wp-content/uploads/2025/10/Module-14-Generalizability-Theory-Brennan-Winter-1.pdf", "locator": "Druck-S. 29–30, Error Variances und Coefficients; Gleichungen 7–12", "zugang": "Original-Volltext PDF"},
+        {"id": "V06", "url": "https://education.uiowa.edu/sites/education.uiowa.edu/files/2026-04/casma-research-report-27-archived.pdf", "locator": "Druck-S. 12–14, Abschnitt 5.3 und Abbildungen 1–2", "zugang": "Original-Volltext PDF"}
+      ],
+      "status": "bestätigte Grenze",
+      "befund": "Absolute und relative Fehlerdefinitionen unterscheiden sich. Lees bedingte Klassifikationswerte sind in Grenznähe ungünstig; globale Werte verdecken diese Lage.",
+      "folgerung": "Ein konstanter Punktversatz kann die Rangfolge erhalten und dennoch Grenzentscheidungen ändern. Der gespeicherte Gegenfall ist richtig.",
+      "grenze": "Kein pauschaler Mindestkoeffizient und keine garantierte einzelne Fehlentscheidungswahrscheinlichkeit."
+    },
+    {
+      "id": "AU04",
+      "gegenstand": "C02 – Abstention, Schwellen und Nenner",
+      "quellen": [{"id": "C02", "url": "https://aclanthology.org/2024.bea-1.11.pdf", "locator": "Druck-S. 120, Tabelle 1 und Abschnitt 4; S. 121, Abschnitt 5.2; S. 122–123", "zugang": "Original-Volltext PDF"}],
+      "status": "bestätigte Grenze",
+      "befund": "Die sieben deutschen Hochschulfragen und vier englischen Datensätze sind belegt. F1 wird bei der Schwellenanalyse nur für automatisch übernommene Antworten berechnet. An Menschen überwiesene Antworten werden ausgeschlossen und als definitionsgemäß richtig behandelt.",
+      "folgerung": "Abdeckung und Fehler der übernommenen Fälle gemeinsam berichten. Die Einschränkung im Fundus ist sachgerecht.",
+      "grenze": "Keine real gemessene Zuverlässigkeit der hier angenommenen Menschenprüfung und kein universeller Wilma-Konfidenzwert."
+    },
+    {
+      "id": "AU05",
+      "gegenstand": "C03 – Parserfehler und Zero-shot-Grenzen",
+      "quellen": [{"id": "C03", "url": "https://aclanthology.org/2024.bea-1.25.pdf", "locator": "Druck-S. 310, Abschnitt 3 vor 3.1 und Abschnitt 3.2; S. 311 Tabelle 1", "zugang": "Original-Volltext PDF"}],
+      "status": "bestätigte Grenze",
+      "befund": "Der Parser nimmt die letzte ganze Zahl; fehlt diese, wird eine Zufallszahl im Punktbereich eingesetzt. Aufgabeninformationen fehlen für bestimmte Zero-shot-Bedingungen. Die dokumentierte Vermischung von Fachurteil und technischer Verarbeitung besteht tatsächlich.",
+      "folgerung": "Technisch unbrauchbare Ausgaben gesondert erfassen. Keine heutige Modellrangfolge aus diesen älteren Bedingungen ableiten.",
+      "grenze": "Die Studie misst nicht, welcher Anteil der Gesamtfehler allein auf den Parser zurückgeht."
+    },
+    {
+      "id": "AU06",
+      "gegenstand": "C09 – simulierte menschliche Nachprüfung und Referenzabhängigkeit",
+      "quellen": [{"id": "C09", "url": "https://www.mdpi.com/2504-4990/8/3/74", "locator": "Abschnitte 3.1, 3.2.2, 3.4, 4.3 und Diskussion der simulierten Regrading-Grenze", "zugang": "Original-Volltext HTML"}],
+      "status": "bestätigte Grenze",
+      "befund": "46 Hochschulstudierende. Die Referenz besteht aus häufigsten Menschenurteilen; bei Gleichstand gelten alle gebundenen Werte. Simulierte Nachprüfung ersetzt markierte LLM-Urteile durch zufällig ausgewählte bereits vorhandene Menschenurteile, die auch die Referenz bilden. Entwicklung und Test erfolgen an verschiedenen Aufgaben desselben Kurses.",
+      "folgerung": "C09 begrenzt den Transfer angemessen. Mehrheitsstabilität bleibt ein zu validierendes Signal.",
+      "grenze": "Keine unabhängige Alltagserprobung eines Menschen mit sichtbarem KI-Vorschlag und kein externer Zielgruppentest."
+    },
+    {
+      "id": "AU07",
+      "gegenstand": "F01/F03 – Ratechance",
+      "quellen": [{"id": "formate/formate.json", "locator": "F01 und F03, ratewege und punktevertrag", "zugang": "Lokaler Fundus; eigene mathematische Kontrolle"}],
+      "status": "bestätigt",
+      "befund": "Bei gleichverteiltem blindem Wählen unter k Optionen gilt 1/k. Bei einer aktiv binär beantworteten Zeile mit 1/0-Wertung ist der Erwartungswert 0,5. F03 trennt eine unbeantwortete Zeile korrekt vom falschen Sachurteil.",
+      "folgerung": "Die Profile kennzeichnen Modellannahmen und behaupten keine gemessene Klassenrate.",
+      "grenze": "Hinweise, Ausschlusswissen, Schlüsselverteilung und Verhalten verändern reale Erfolgswahrscheinlichkeiten."
+    },
+    {
+      "id": "AU08",
+      "gegenstand": "F02 – Teilpunktevertrag",
+      "quellen": [
+        {"id": "I03", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8725057/", "locator": "Scoring Methods Evaluated, Plus/Minus; Method und Item Development and Deployment", "zugang": "Indexierte Original-Volltextabschnitte; Direktabruf blockiert"},
+        {"id": "formate/formate.json", "locator": "F02, punktevertrag", "zugang": "Lokaler Fundus; vollständige Enumeration der 16 Auswahlmengen"}
+      ],
+      "status": "Vertrag bestätigt; Volltextgrenze erhalten",
+      "befund": "Alle genannten Beispielwerte entsprechen max(0, richtige Auswahl minus falsche Auswahl). Vollauswahl und leere Auswahl ergeben null. Unter gleichverteilten 16 Teilmengen beträgt der eigene rechnerische Erwartungswert 0,375 von maximal 2 Punkten.",
+      "folgerung": "Kein arithmetischer Fehler. Der Vertrag beseitigt blindes Raten nicht vollständig; das behauptet F02 auch nicht.",
+      "grenze": "I03 untersucht eine berufliche Zulassungsprüfung. Daraus folgt keine optimale oder schulrechtlich verbindliche Mittelschulwertung."
+    },
+    {
+      "id": "AU09",
+      "gegenstand": "F06 – Tempus- und Stammvorgaben",
+      "quellen": [{"id": "formate/formate.json", "locator": "F06, punktevertrag zusammen mit passendes_beispiel", "zugang": "Vollständiges lokales Profil"}],
+      "status": "redaktionelle Präzisierung, kein bestätigter Fachfehler",
+      "befund": "Im vollständigen Profil sind gehen/schreiben und die Präteritumbildung ausdrücklich genannt. Damit ist der Schlüssel ging/schrieb begründet. Das Feld punktevertrag allein wiederholt diese Angaben noch nicht vollständig.",
+      "korrekturvorschlag": "Für eigenständig abrufbare Vertragsfelder den Auftrag ergänzen: Setze gehen und schreiben im Präteritum ein.",
+      "grenze": "Fehlende Angaben eines isolierten Ausschnitts begründen keinen Konflikt bei vollständigem Kontext. Keine Astra-Markierung."
+    },
+    {
+      "id": "AU10",
+      "gegenstand": "F08 – partielle Ordnung",
+      "quellen": [{"id": "formate/formate.json", "locator": "F08, punktevertrag", "zugang": "Lokaler Fundus; eigene vollständige Enumeration"}],
+      "status": "bestätigt",
+      "befund": "ABC und ACB ergeben 2; BAC und CAB ergeben 1; BCA und CBA ergeben 0. Beide zulässigen Vollordnungen bleiben akzeptiert. Abhängigkeit der Kriterien und aktive Bestätigung sind benannt.",
+      "grenze": "Sechs kontrollierte synthetische Muster, keine empirische Trennschärfe."
+    },
+    {
+      "id": "AU11",
+      "gegenstand": "F09/F10/F14 – Zugang und Konstruktgleichheit",
+      "quellen": [{"id": "D07", "url": "https://www.w3.org/TR/WCAG22/", "locator": "1.1.1 Test; 1.2.1; 2.5.7 Dragging Movements", "zugang": "Original-Standard HTML"}],
+      "status": "bestätigte Grenze",
+      "befund": "Die Testausnahme bei 1.1.1 ist begrenzt; 1.2.1 stellt eigene Medienanforderungen. Eine Tastatur allein erfüllt nicht den gesonderten Bedarf eines einfachen Zeigerwegs ohne Ziehen. Die Profile behandeln diese Unterschiede und behaupten keine automatische fachliche Gleichwertigkeit eines Transkripts oder Ersatzes.",
+      "grenze": "Keine vollständige Konformitätsprüfung und kein Bescheid über einen individuellen Nachteilsausgleich."
+    },
+    {
+      "id": "AU12",
+      "gegenstand": "I16 – Reichweite des H5P-Anbieterberichts",
+      "quellen": [{"id": "I16", "url": "https://h5p.com/pdfs/h5p-vpat-april-2026.pdf", "locator": "S. 1–3 Scope; S. 25–26 zu 2.5.7/2.5.8; 1.4.10-Ausnahmen", "zugang": "Original-Volltext PDF, 41 Seiten; genannte Abschnitte"}],
+      "status": "bestätigte Grenze",
+      "befund": "Der Bericht beschränkt den Scope auf modernisierte Lernendenansichten. Autorenansicht und Legacyfassungen sind ausgeschlossen. Kleine Touchziele bei skalierten Course-Presentation-/Drag-and-Drop-Ansichten sind ausdrücklich als Ausnahme genannt.",
+      "folgerung": "Die vorsichtige Anbietergrenze im Fundus stimmt.",
+      "grenze": "Anbieterbericht für fremde Implementierungen, kein unabhängiger GradeCrew-Nachweis."
+    },
+    {
+      "id": "AU13",
+      "gegenstand": "F20 – Gleichwertigkeit, Form und transparenter Probepunkt",
+      "quellen": [
+        {"id": "I10", "url": "https://docs.stack-assessment.org/en/Authoring/Answer_Tests/", "locator": "The tests, Equivalence und Syntactic form; Pre-processing students' answers", "zugang": "Original-Dokumentation HTML"},
+        {"id": "S09", "url": "https://www.isb.bayern.de/fileadmin/user_upload/Mittelschule/Faecheruebergreifendes/Leitfaden_Kompetenzorientierter_Unterricht_MS_2019.pdf", "locator": "S. 8, Transparenz der Erwartungen", "zugang": "Original-Volltext PDF"}
+      ],
+      "status": "inhaltlich bestätigt; redaktionelle Präzisierung",
+      "befund": "STACK trennt Gleichwertigkeits- und Formtests tatsächlich. x²−1 erfüllt ein Faktorisierungsziel trotz Gleichwertigkeit nicht. Für die Gleichung ist die Probe korrekt gerechnet. Der Probepunkt ist im Raster sichtbar, im kurzen zitierten Auftrag jedoch nicht ausdrücklich genannt.",
+      "korrekturvorschlag": "Aufgabentext um und überprüfe dein Ergebnis durch eine Probe ergänzen. Alternativ ausdrücklich festhalten, dass das vollständige Raster vor Bearbeitung sichtbar ist.",
+      "grenze": "Transparenz darf laut ISB über Auftrag oder Raster hergestellt werden. Daher kein belegter verborgener Bewertungsfehler und kein ungelöster Regelkonflikt."
+    },
+    {
+      "id": "AU14",
+      "gegenstand": "I01/F12/F17/F18 – Modus und Konstrukt",
+      "quellen": [{"id": "I01", "url": "https://www.gov.uk/government/publications/making-sense-of-mode-effects/making-sense-of-mode-effects", "locator": "2.4.3, 3.4.3 und Impact on constructs assessed", "zugang": "Original-Volltext HTML"}],
+      "status": "bestätigte Grenze",
+      "befund": "Gleicher Inhalt und gleicher grober Kompetenzoperator sichern keine gleichen Denkprozesse über Darstellungs- und Eingabeformen. Manche digitalen Navigationsanforderungen können selbst zum intendierten Merkmal gehören.",
+      "folgerung": "Die Formatprofile behandeln Hilfen und alternative Eingaben lernzielbezogen statt mit pauschaler Gleichwertigkeit.",
+      "grenze": "Ofqual-Forschungsrahmen, keine gemessene Vergleichbarkeit der konkreten GradeCrew-Entwürfe."
+    },
+    {
+      "id": "AU15",
+      "gegenstand": "S01–S05/A07 und SB01–SB06 – fachliche Passung",
+      "quellen": [
+        {"id": "S01", "url": "https://www.lehrplanplus.bayern.de/fachprofil/mittelschule/mathematik", "locator": "2.1–2.2, Argumentieren, Probleme lösen und Modellieren", "zugang": "Original-Webtext"},
+        {"id": "S02", "url": "https://www.lehrplanplus.bayern.de/fachprofil/mittelschule/deutsch", "locator": "1.2 und 2.1–2.2", "zugang": "Original-Webtext"},
+        {"id": "S03", "url": "https://www.lehrplanplus.bayern.de/fachprofil/mittelschule/englisch", "locator": "1.2–1.5 und 2.2", "zugang": "Original-Webtext"},
+        {"id": "S04", "url": "https://www.lehrplanplus.bayern.de/fachprofil/mittelschule/nt", "locator": "2.2, Erkenntnisse gewinnen, Kommunizieren, Bewerten", "zugang": "Original-Webtext"},
+        {"id": "S05", "url": "https://www.lehrplanplus.bayern.de/fachprofil/mittelschule/wib", "locator": "2.2, Handeln, Analysieren, Kommunizieren und Beurteilen", "zugang": "Original-Webtext"},
+        {"id": "A07", "url": "https://www.lehrplanplus.bayern.de/fachprofil/mittelschule/gpg", "locator": "2.1–2.2, besonders Beurteilen und bewerten sowie Anwenden und handeln; /gpg/7 ebenfalls gelesen", "zugang": "Original-Webtext, beide URL-Varianten"}
+      ],
+      "status": "fachliche Zielhandlungen bestätigt",
+      "befund": "Die sechs Profile treffen die jeweiligen Fachhandlungen. SB01 rechnet 72/0,75=96 korrekt; SB03 trennt 30/50=60 Prozent der Befragten von allen Einwohnern; SB06 unterscheidet 1,80/1,60 Euro je 100 g und das Budget richtig. Eigene Raster bleiben als eigene Vorschläge gekennzeichnet.",
+      "grenze": "Lehrplanprofile belegen weder Vorbereitung einer konkreten Klasse noch Gewichtung oder Lernwirksamkeit. Die GPG-URL-Variante ist kein zusätzliches Werk."
+    },
+    {
+      "id": "AU16",
+      "gegenstand": "S09/SF08 – mindestens 20 Teilpunkte",
+      "quellen": [{"id": "S09", "url": "https://www.isb.bayern.de/fileadmin/user_upload/Mittelschule/Faecheruebergreifendes/Leitfaden_Kompetenzorientierter_Unterricht_MS_2019.pdf", "locator": "S. 2 Vorwort und S. 12 Formales", "zugang": "Original-Volltext PDF"}],
+      "status": "bestätigte Grenze",
+      "befund": "Der Leitfaden empfiehlt tatsächlich mindestens 20 Teilpunkte und bezeichnet sich als Hilfsangebot. Der Fundus unterscheidet zu Recht Punktezahl und Anzahl unabhängiger Leistungsbelege.",
+      "grenze": "Keine wissenschaftlich universelle Reliabilitätsgrenze; keine Erlaubnis, einen Einzelbeleg nur höher zu gewichten und damit Präzision zu behaupten."
+    },
+    {
+      "id": "AU17",
+      "gegenstand": "A04 – Original und Doppelzählung",
+      "quellen": [{"id": "A04", "url": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2022/2022_06_23-Bista-ESA-MSA-Mathe.pdf", "locator": "Druck-S. 9, Abschnitte 2 und 3; S. 13–14 Modellieren und Medien", "zugang": "Original-Volltext PDF"}],
+      "status": "bestätigt, keine neue Quellenkarte erforderlich",
+      "befund": "Anforderungsbereiche und Prozesskompetenz mathematisches Argumentieren sind belegt. A04 bleibt in den sechs untersuchten Quellenregistern genau einmal erhalten; die frühere vorläufige S06 wird nur als identischer Nachweis erläutert.",
+      "zaehlkontrolle": {"quellenregister": 6, "datensaetze": 170, "verschiedene_ids": 170, "doppelte_ids": 0, "identische_urls_nach_abschliessendem_slash": 0, "A04_quellenkarten": 1},
+      "grenze": "Keine vollständige bibliografische Deduplikation aller Werke bei unterschiedlichen URLs, Titelfassungen oder Publikationsversionen."
+    },
+    {
+      "id": "AU18",
+      "gegenstand": "K06/SF01 und Fachprofile – Sprache und Schulregel",
+      "quellen": [{"id": "D22", "url": "https://www.gesetze-bayern.de/Content/Document/BayMSO-13", "locator": "Text gilt ab 15.12.2026, §13 Abs. 1", "zugang": "Amtlicher Original-Webtext"}],
+      "status": "kein verbliebener Regelkonflikt",
+      "befund": "Die Pflicht zur angemessenen Bewertung bestimmter Sprachverstöße in Deutsch, DaZ und Englisch sowie schwerer Ausdrucksmängel in allen Fächern ist vorhanden. Die gespeicherten Regeln lassen diese schulische Sprachbewertung sichtbar und trennen sie von den fachlichen Kriterien.",
+      "grenze": "Daraus folgt kein automatischer Abzug je Tippfehler. Keine individuelle Entscheidung zu Notenschutz oder schulischer Gewichtung im Audit."
+    }
+  ],
+  "offene_nachweise": [
+    {
+      "id": "AO01",
+      "art": "Zugangslücke",
+      "quelle": "I03",
+      "status": "bereits dokumentiert, im Audit erneut beobachtet",
+      "befund": "PMC-Direktabruf führt zur Browserprüfung, Sage-Zugang eingeschränkt. Indexierte Originalabschnitte sind lesbar. Keine vollständige Direktvolltextprüfung behauptet.",
+      "naechster_schritt": "Vor Übernahme empirischer Verfahrensrangfolgen vollständigen regulären Zugang prüfen.",
+      "astra": false
+    },
+    {
+      "id": "AO02",
+      "art": "Produkt- und Transfernachweis fehlt",
+      "status": "außerhalb dieses Dokumentationsaudits",
+      "befund": "Es fehlen lokale, versionsgebundene Belege für Messpräzision, automatische Korrektur, reale Menschenprüfung, Zugänglichkeit und fachliche Gleichwertigkeit bei der Zielgruppe.",
+      "naechster_schritt": "Konkreten freigegebenen Prüfungs- und Validierungsauftrag mit Zielgruppe und Entscheidung festlegen.",
+      "astra": false
+    }
+  ],
+  "astra": {
+    "kandidaten": 0,
+    "begruendung": "Kein wichtiger Quellen-, Bewertungs- oder Regelkonflikt bleibt in der gezielten Stichprobe nach Abgleich des vollständigen vorliegenden Kontexts ungeklärt. Redaktionelle Präzisierungen, Zugangslücken und fehlende lokale Validierung sind getrennte Zustände.",
+    "datei": "kandidaten.json",
+    "keine_quote": true
+  }
+}

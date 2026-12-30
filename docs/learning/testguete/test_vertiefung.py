@@ -1,0 +1,125 @@
+"""Prüft Datentreue, Abdeckung, offene Punkte und die fachlich nötigen Nenner."""
+import copy
+import hashlib
+import json
+import sqlite3
+import unittest
+
+import auswertung
+import vertiefung
+
+
+class VertiefungTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.db = vertiefung.build(sqlite3.connect(':memory:'))
+        cls.inputs = vertiefung.load(vertiefung.DATA / 'pruefung' / 'unbekannt-eingaben.json')
+        cls.key = vertiefung.load(vertiefung.DATA / 'pruefung' / 'unbekannt-schluessel.json')
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.db.close()
+
+    def test_legacy_sources_preserved(self):
+        for row in vertiefung.load(vertiefung.ROOT / 'quellen.json'):
+            found = self.db.execute('SELECT url,befund,grenze FROM quelle WHERE id=?', (row['id'],)).fetchone()
+            self.assertEqual(found, (row['url'], row['finding'], row['limit']))
+
+    def test_full_legacy_rule_pairs(self):
+        rows = vertiefung.load(vertiefung.ROOT / 'regeln.json')
+        for row in rows:
+            n = self.db.execute('SELECT count(*) FROM regelabdeckung WHERE regel=?', (row['id'],)).fetchone()[0]
+            self.assertGreaterEqual(n, 2, row['id'])
+
+    def test_profile_types(self):
+        rows = dict(self.db.execute('SELECT art,count(*) FROM profil GROUP BY art'))
+        self.assertEqual(rows.get('Fach'), 6)
+        self.assertGreaterEqual(rows.get('Format', 0), 20)
+
+    def test_all_rules_have_explicit_cases(self):
+        missing = self.db.execute('SELECT id FROM abdeckung WHERE neue_faelle=0').fetchall()
+        self.assertEqual(missing, [])
+
+    def test_relations(self):
+        self.assertEqual(self.db.execute('PRAGMA foreign_key_check').fetchall(), [])
+        self.assertEqual(self.db.execute('PRAGMA integrity_check').fetchone()[0], 'ok')
+
+    def test_null_is_not_zero(self):
+        row = self.db.execute('SELECT teilpunkte,entscheidung FROM referenzfall WHERE id=?', ('KP10B',)).fetchone()
+        self.assertEqual(json.loads(row[0]), [None, 1])
+        self.assertEqual(row[1], 'Offen')
+
+    def test_assessment_swap_is_detected(self):
+        inputs = [dict(id='x', rolle='Wilma', rubrik=[{}, {}])]
+        key = [dict(id='x', status='Vorschlag', punkte=[1, 0])]
+        wrong = [dict(id='x', status='Vorschlag', punkte=[0, 1])]
+        report = auswertung.evaluate(inputs, key, wrong)
+        self.assertEqual(report['status']['treffer'], 1)
+        self.assertEqual(report['kriterienvektoren']['treffer'], 0)
+        self.assertEqual(report['gesamtpunkte']['gleiche_summe_falscher_vektor'], 1)
+
+    def test_missing_predictions_keep_denominators(self):
+        report = auswertung.evaluate(self.inputs, self.key, [])
+        self.assertEqual(report['status'], dict(treffer=0, anzahl=40))
+        self.assertEqual(report['kriterienvektoren'], dict(treffer=0, anzahl=24))
+        self.assertEqual(report['einzelkriterien'], dict(treffer=0, anzahl=56))
+        self.assertIsNone(report['gesamtpunkte']['mittlere_absolute_abweichung'])
+
+    def test_emmi_always_change_baseline(self):
+        cases = [v for v in self.inputs if v['rolle'] == 'Emmi']
+        ids = {v['id'] for v in cases}
+        key = [v for v in self.key if v['id'] in ids]
+        predictions = [dict(id=v['id'], status='Ändern', punkte=[]) for v in cases]
+        report = auswertung.evaluate(cases, key, predictions)
+        self.assertEqual(report['status'], dict(treffer=4, anzahl=12))
+
+    def test_reviewer_denominators(self):
+        for name in ('a', 'b'):
+            file = vertiefung.DATA / 'pruefung' / ('urteil-' + name + '.json')
+            if file.exists():
+                report = auswertung.evaluate(self.inputs, self.key, vertiefung.load(file))
+                self.assertEqual(report['status']['anzahl'], 40)
+                self.assertEqual(report['kriterienvektoren']['anzahl'], 24)
+
+    def test_frozen_inputs(self):
+        frozen = {
+            'unbekannt-eingaben.json': 'dd67bacc399e7e422ff94f0e609949482ce88279503455714177e4fb7bd3b18c',
+            'unbekannt-schluessel.json': '859c305f9bda75b7a75c578c00b6f6c6213e1d63203f764b6239aa84d34c4be6',
+        }
+        for name, expected in frozen.items():
+            actual = hashlib.sha256((vertiefung.DATA / 'pruefung' / name).read_bytes()).hexdigest()
+            self.assertEqual(actual, expected)
+
+    def test_roles_can_find_new_rules(self):
+        for role in vertiefung.fundus.ROLES:
+            rows = self.db.execute('SELECT id FROM einsatz WHERE figur=? AND length(id)>3', (role,)).fetchall()
+            self.assertTrue(rows, role)
+
+    def test_astra_requires_real_disagreement(self):
+        row = dict(id='test', anlass='Bewertungsabweichung', frage='Welches Kriterium ist erfüllt?',
+                   auswirkung='Unterschiedliche Kriterienpunkte', kontext='Auftrag und Rubrik liegen vor.',
+                   kontext_vollstaendig=True, belege=['K02'],
+                   sol_versuche=[dict(ergebnis='ungelöst')],
+                   urteile=[dict(entscheidung='Vorschlag', punkte=[1, 0]),
+                            dict(entscheidung='Vorschlag', punkte=[0, 1])])
+        self.assertTrue(vertiefung.astra_eligible(row))
+        same = copy.deepcopy(row)
+        same['urteile'][1]['punkte'] = [1, 0]
+        self.assertFalse(vertiefung.astra_eligible(same))
+        missing = copy.deepcopy(row)
+        missing['kontext_vollstaendig'] = False
+        self.assertFalse(vertiefung.astra_eligible(missing))
+        solved = copy.deepcopy(row)
+        solved['sol_versuche'][0]['ergebnis'] = 'geklärt'
+        self.assertFalse(vertiefung.astra_eligible(solved))
+
+    def test_numeric_contracts(self):
+        self.assertEqual(7 * 4, 28)
+        self.assertEqual(6 / 250 * 100, 2.4)
+        self.assertEqual(10 / 500 * 100, 2.0)
+        self.assertLess(19 / 24 * 100, 80)
+        self.assertLess(4.749, 4.75)
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "M01",
+    "original_url": "https://www.testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf",
+    "gepruefter_zugang": "https://www.testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf",
+    "access": "Volltext",
+    "locator": "Kap. 2, S. 45–46, Standards 2.11–2.17",
+    "vorheriger_locator": "Kap. 1, besonders S. 11–21, Kap. 2, Standards 2.13–2.16 und Kap. 3",
+    "umfang": "Gezielte Lektüre der relevanten Volltextabschnitte. Keine vollständige Lektüre aller Buch- oder Berichtsseiten beansprucht.",
+    "ergebnis": "Zusätzliche Volltextprüfung unter bestehender ID. Keine neue Quelle und keine Änderung der Stammdatei."
+  },
+  {
+    "id": "M03",
+    "original_url": "https://www.ets.org/research/policy_research_reports/publications/report/1992/hxiv.html",
+    "gepruefter_zugang": "https://files.eric.ed.gov/fulltext/ED390891.pdf",
+    "access": "Volltext",
+    "locator": "S. 17–18 und 32–34, Construct-Centered Assessment und Conclusion",
+    "vorheriger_locator": "RR-92-39, Abstract",
+    "umfang": "Gezielte Lektüre der relevanten Volltextabschnitte. Keine vollständige Lektüre aller Buch- oder Berichtsseiten beansprucht.",
+    "ergebnis": "Zusätzliche Volltextprüfung unter bestehender ID. Keine neue Quelle und keine Änderung der Stammdatei."
+  },
+  {
+    "id": "M11",
+    "original_url": "https://www.ets.org/Media/Research/pdf/RM-18-01.pdf",
+    "gepruefter_zugang": "https://www.ets.org/Media/Research/pdf/RM-18-01.pdf",
+    "access": "Volltext",
+    "locator": "S. 20–23, Reliability Coefficient und Standard Error of Measurement, S. 28–30, Classification Consistency and Classification Accuracy",
+    "vorheriger_locator": "RM-18-01, Abschnitte zu Reliabilität, alternativen Formen, Beurteilenden und Messfehler",
+    "umfang": "Gezielte Lektüre der relevanten Volltextabschnitte. Keine vollständige Lektüre aller Buch- oder Berichtsseiten beansprucht.",
+    "ergebnis": "Zusätzliche Volltextprüfung unter bestehender ID. Keine neue Quelle und keine Änderung der Stammdatei."
+  },
+  {
+    "id": "M13",
+    "original_url": "https://www.cambridge.org/core/journals/psychometrika/article/on-the-use-the-misuse-and-the-very-limited-usefulness-of-cronbachs-alpha/72E9A648D5324412AF5506701B6BE325",
+    "gepruefter_zugang": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2792363/",
+    "access": "Volltext",
+    "locator": "Abschnitt 4, besonders Alpha and Multidimensionality, Tabelle 5, sowie Abschnitt 6",
+    "vorheriger_locator": "Bd. 74, S. 107–120, Abstract",
+    "umfang": "Gezielte Lektüre der relevanten Volltextabschnitte. Keine vollständige Lektüre aller Buch- oder Berichtsseiten beansprucht.",
+    "ergebnis": "Zusätzliche Volltextprüfung unter bestehender ID. Keine neue Quelle und keine Änderung der Stammdatei."
+  },
+  {
+    "id": "M21",
+    "original_url": "https://onlinelibrary.wiley.com/doi/full/10.1002/ets2.12337",
+    "gepruefter_zugang": "https://onlinelibrary.wiley.com/doi/full/10.1002/ets2.12337",
+    "access": "Volltext",
+    "locator": "Theory of Speededness, Synopsis of Speededness Methodologies und Concluding Remarks",
+    "vorheriger_locator": "Abstract und Theory of Speededness, DOI 10.1002/ets2.12337",
+    "umfang": "Gezielte Lektüre der relevanten Volltextabschnitte. Keine vollständige Lektüre aller Buch- oder Berichtsseiten beansprucht.",
+    "ergebnis": "Zusätzliche Volltextprüfung unter bestehender ID. Keine neue Quelle und keine Änderung der Stammdatei."
+  },
+  {
+    "id": "M26",
+    "original_url": "https://www.ets.org/research/policy_research_reports/publications/report/2010/issf.html",
+    "gepruefter_zugang": "https://files.eric.ed.gov/fulltext/ED523969.pdf",
+    "access": "Volltext",
+    "locator": "S. 1–3, Methods From Classical Test Theory, S. 14–20, Ergebnisse und Conclusions",
+    "vorheriger_locator": "RR-10-16, Abstract",
+    "umfang": "Gezielte Lektüre der relevanten Volltextabschnitte. Keine vollständige Lektüre aller Buch- oder Berichtsseiten beansprucht.",
+    "ergebnis": "Zusätzliche Volltextprüfung unter bestehender ID. Keine neue Quelle und keine Änderung der Stammdatei."
+  },
+  {
+    "id": "M29",
+    "original_url": "https://www.ets.org/research/policy_research_reports/publications/report/2012/jevu.html",
+    "gepruefter_zugang": "https://files.eric.ed.gov/fulltext/EJ1109842.pdf",
+    "access": "Volltext",
+    "locator": "S. 5–9, Tabellen 1 und 2, S. 11–14 und 18–24, Conclusions zu Fallzahl und Refinement",
+    "vorheriger_locator": "RR-12-08, Abstract",
+    "umfang": "Gezielte Lektüre der relevanten Volltextabschnitte. Keine vollständige Lektüre aller Buch- oder Berichtsseiten beansprucht.",
+    "ergebnis": "Zusätzliche Volltextprüfung unter bestehender ID. Keine neue Quelle und keine Änderung der Stammdatei."
+  }
+]

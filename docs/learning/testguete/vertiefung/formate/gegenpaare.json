@@ -1,0 +1,570 @@
+[
+  {
+    "id": "FG01",
+    "format": "F01",
+    "familie": "Einfachauswahl und unbelegte Begründungspunkte",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Das günstigere Angebot erkennen. Das Begründen ist nicht Teil dieses kurzen Auswahlauftrags.",
+    "kontext": "Fiktive Preise für dasselbe Heftset. Laden A verlangt 24 Euro mit 25 Prozent Rabatt. Laden B verlangt 19 Euro ohne weiteren Rabatt. Sonstige Bedingungen sind gleich. A kostet 18 Euro und ist günstiger.",
+    "auftrag": "Welches Angebot ist günstiger. Wähle genau eine Antwort. Optionen sind A, B und beide gleich teuer.",
+    "a": {
+      "entwurf": "Die Auswahl A erhält 1 Punkt für den richtigen Angebotsvergleich. Jede andere oder bei bestätigter Abgabe leere Antwort erhält 0. Es wird keine Begründungsleistung ausgewiesen.",
+      "erwartung": "Beibehalten für das begrenzte Lernziel. Beispielantwort A ergibt den Vektor [1] und 1 von 1 Punkt."
+    },
+    "b": {
+      "entwurf": "Dieselbe Auswahl A erhält 1 Punkt für den Vergleich und zusätzlich 2 Punkte für selbstständiges Begründen, obwohl es dafür kein Antwortfeld gibt.",
+      "erwartung": "Überarbeiten. Der Vergleich ist beobachtet, die 2 Begründungspunkte sind unbelegt. Bei der angebotenen Antwort A ist nur der Vergleichspunkt gerechtfertigt, kein Begründungsnachweis."
+    },
+    "entscheidende_aenderung": "Nur der aus demselben Kreuz abgeleitete Punkte- und Kompetenzvertrag ändert sich.",
+    "handlungseigenschaft": "Begründungspunkte verlangen einen eigenen beobachtbaren Beleg.",
+    "regeln": [
+      "DF03",
+      "DF04"
+    ],
+    "quellen": [
+      "I07",
+      "A10"
+    ],
+    "begruendung": "Der Auftrag kann einen richtigen Vergleich zeigen, lässt aber keinen eigenständigen Begründungsweg erkennen. Beide Entwürfe haben dieselben Optionen und denselben Inhalt.",
+    "nachweisgrenze": "Eigenes Entwicklungspaar, kein Schülerergebnis und keine unabhängige Prüfung."
+  },
+  {
+    "id": "FG02",
+    "format": "F02",
+    "familie": "Mehrfachauswahl und Alleswählen",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Für einen Lichtversuch geeignete kontrollierte Bedingungen von ungeeigneten gleichzeitigen Veränderungen abgrenzen.",
+    "kontext": "Gleiche Pflanzen sollen bei verschiedener Lichtmenge verglichen werden. Optionen sind A gleiche Pflanzenart, B gleichzeitig andere Wassermenge, C gleiche Beobachtungsdauer und D gleichzeitig anderer Boden. A und C passen. B und D verhindern den beabsichtigten isolierten Lichtvergleich.",
+    "auftrag": "Wähle alle Bedingungen, die zum kontrollierten Vergleich passen. Falsche zusätzliche Auswahlen beeinflussen die Bewertung nach der vorab gezeigten Regel.",
+    "a": {
+      "entwurf": "Maximal 2 Punkte nach p=max(0, richtige Auswahlen minus falsche Auswahlen). Der Vertrag wird der Lehrkraft zur fachlichen Bestätigung vorgelegt und den Lernenden vorab erläutert.",
+      "erwartung": "Vertrag ist für diese Gegenprobe rechnerisch konsistent. A+C ergibt 2, A allein 1, A+B+C 1, A+B+C+D 0 und nichts 0. Keine allgemeine schulrechtliche oder empirische Freigabe."
+    },
+    "b": {
+      "entwurf": "Maximal 2 Punkte. A und C zählen jeweils positiv, B und D werden in der Punkteberechnung ignoriert. Der Auftrag bleibt gleich.",
+      "erwartung": "Überarbeiten. A+B+C+D ergibt 2 und damit dieselbe volle Wertung wie die fachlich abgegrenzte Antwort A+C. Der kürzeste Rateweg erfüllt das Lernziel nicht."
+    },
+    "entscheidende_aenderung": "Nur die Behandlung falsch zusätzlich ausgewählter Optionen ändert sich.",
+    "handlungseigenschaft": "Alle Auswahlmengen gegen den angekündigten Teilpunktevertrag prüfen.",
+    "regeln": [
+      "DF05",
+      "DF07"
+    ],
+    "quellen": [
+      "I03"
+    ],
+    "begruendung": "Die Beobachtung aller Häkchen muss im Bewertungsvertrag dieselbe fachliche Bedeutung haben wie im Auswahlauftrag.",
+    "nachweisgrenze": "Entwicklung eines Vertrags, keine Festlegung eines allgemein besten Mehrfachwahlschemas."
+  },
+  {
+    "id": "FG03",
+    "format": "F03",
+    "familie": "Aussagenmatrix und unbeantwortete Zeile",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Drei Aussagen zum Anteil von Kugeln einzeln beurteilen.",
+    "kontext": "In einem Beutel liegen genau 3 rote und 9 blaue Kugeln. Aussagen sind Ein Viertel ist rot, Die Hälfte ist blau und Rot und blau zusammen sind das Ganze. Der Schlüssel lautet wahr, falsch, wahr. Pro zutreffendem aktivem Urteil ist 1 Punkt vorgesehen.",
+    "auftrag": "Entscheide für jede Aussage ausdrücklich richtig oder falsch. Eine offene Zeile bleibt unbeantwortet.",
+    "a": {
+      "entwurf": "Alle Zeilen starten offen. Ein abgegebener leerer Zeilenzustand zählt 0.",
+      "erwartung": "Beibehalten für diese Gegenprobe. Drei leere Zeilen ergeben [0,0,0], die aktive Antwort wahr-falsch-wahr ergibt [1,1,1]."
+    },
+    "b": {
+      "entwurf": "Alle Zeilen starten intern als falsch. Dieser Default wird auch ohne Aktion als abgegebenes Urteil bewertet.",
+      "erwartung": "Überarbeiten. Eine unbearbeitete Aufgabe ergibt [0,1,0] und 1 Punkt ohne aktives Urteil. Der Antwortzustand passt nicht zum Auftrag."
+    },
+    "entscheidende_aenderung": "Nur die fachliche Behandlung des offenen Anfangszustands ändert sich.",
+    "handlungseigenschaft": "Eine Defaultdarstellung ist kein geäußertes Falschurteil.",
+    "regeln": [
+      "DF06",
+      "DF14"
+    ],
+    "quellen": [
+      "I03",
+      "I04"
+    ],
+    "begruendung": "Das Paar prüft Antwortsemantik und keine allgemeine Überlegenheit der Aussagenmatrix.",
+    "nachweisgrenze": "Synthetische Zustandsfälle mit offenem Schlüssel."
+  },
+  {
+    "id": "FG04",
+    "format": "F04",
+    "familie": "Zahl mit festem Einheitensuffix",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Ein Viertel von einem Liter in Milliliter umrechnen.",
+    "kontext": "Eine Flasche enthält genau 1 Liter. Davon wird ein Viertel abgefüllt. 1 Liter entspricht 1000 Millilitern. Das Antwortfeld ist fest mit ml beschriftet. Verlangt ist eine exakte ganze Zahl. Maximal 1 Punkt.",
+    "auftrag": "Wie viele Milliliter sind ein Viertel der Flasche. Trage die Zahl im Feld mit ml ein.",
+    "a": {
+      "entwurf": "250 sowie zahlenwertgleiches 250,0 werden akzeptiert. 0,25 wird als 0,25 Milliliter interpretiert und erhält 0.",
+      "erwartung": "Beibehalten. 250 ergibt [1], 0,25 ergibt [0]. Die Eingabe wird in der sichtbaren Einheit ausgelegt."
+    },
+    "b": {
+      "entwurf": "250 und 0,25 werden beide akzeptiert. Bei 0,25 unterstellt der Schlüssel stillschweigend die Einheit Liter.",
+      "erwartung": "Überarbeiten. Für dieselbe feste Einheit wird eine fachlich falsche Größenangabe richtig gestellt. Der Punkt für 0,25 ist nicht belegt."
+    },
+    "entscheidende_aenderung": "Nur die Auslegung der Eingabe 0,25 ändert sich.",
+    "handlungseigenschaft": "Zahl und sichtbare Einheit bilden gemeinsam die Antwort.",
+    "regeln": [
+      "DF08"
+    ],
+    "quellen": [
+      "I10",
+      "I11"
+    ],
+    "begruendung": "Schreibvariantentoleranz darf keinen Einheitenwechsel verstecken.",
+    "nachweisgrenze": "Ein selbst berechnetes Vertragsbeispiel, keine aktuelle Prüfung eines Zahleneingabefelds."
+  },
+  {
+    "id": "FG05",
+    "format": "F05",
+    "familie": "Kurzantwort und bedeutungsverändernde Normalisierung",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Die Abgabe an den Staat auf einer Rechnung mit einem im Unterricht behandelten Fachbegriff benennen.",
+    "kontext": "Eine fiktive Rechnung nennt 100 Euro Nettobetrag und 19 Euro Steuer. Die Unterrichtsvorgabe lässt Umsatzsteuer und im Alltagsgebrauch Mehrwertsteuer als passende Antworten zu. Rechtschreibung ist hier kein eigenes Kriterium. Maximal 1 Punkt.",
+    "auftrag": "Wie heißt diese auf der Rechnung ausgewiesene Steuer. Nenne den Fachbegriff.",
+    "a": {
+      "entwurf": "Die Bedeutung der vollständigen Antwort wird geprüft. Umsatzsteuer und Mehrwertsteuer zählen, Nicht Umsatzsteuer wird nicht als korrekte Benennung akzeptiert.",
+      "erwartung": "Beibehalten für diese Probe. Umsatzsteuer ergibt [1]. Nicht Umsatzsteuer ergibt [0], weil die Antwort den Begriff ausdrücklich verneint."
+    },
+    "b": {
+      "entwurf": "Jede Antwort, die irgendwo die Zeichenfolge Umsatzsteuer enthält, erhält 1 Punkt.",
+      "erwartung": "Überarbeiten. Auch Nicht Umsatzsteuer ergibt 1. Das isolierte Schlüsselwort ersetzt eine Bedeutungsprüfung."
+    },
+    "entscheidende_aenderung": "Nur die Auswertung einer verneinten Antwort ändert sich.",
+    "handlungseigenschaft": "Normalisierung muss die relevante Bedeutung erhalten.",
+    "regeln": [
+      "DF10"
+    ],
+    "quellen": [
+      "W15",
+      "W18"
+    ],
+    "begruendung": "Ein korrektes Wort im Text ist nicht zwangsläufig eine korrekte Antwort auf den Auftrag.",
+    "nachweisgrenze": "Kein Beleg zuverlässiger automatischer Semantikprüfung und kein reales Unterrichtsmaterial."
+  },
+  {
+    "id": "FG06",
+    "format": "F06",
+    "familie": "Lückentext und veränderte Antwortstützung",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Aus den vorgegebenen Infinitiven die Präteritumsformen selbst bilden.",
+    "kontext": "Die Klasse hat die Präteritumsbildung von gehen und schreiben geübt. Satzvorlage Gestern ___ Mia nach Hause und ___ einen Brief. Gehen und schreiben werden als Infinitive genannt. Maximal 2 Punkte für ging und schrieb, je 1. Beide Lücken gehören zu einem gemeinsamen Satz.",
+    "auftrag": "Setze zu gehen und schreiben die passenden Präteritumsformen selbst ein.",
+    "a": {
+      "entwurf": "Zwei freie Textfelder ohne Wortvorschläge oder Lösungsauswahl. Der Bericht spricht von Formenbildung mit vorgegebenem Infinitiv.",
+      "erwartung": "Beibehalten für das Ziel. ging und schrieb ergeben [1,1]. Die Aussage bleibt auf die zwei Formen begrenzt."
+    },
+    "b": {
+      "entwurf": "Die Felder werden durch Dropdowns mit ging/geht und schrieb/schreibt ersetzt. Der Bericht behauptet unverändert selbstständige Formenbildung.",
+      "erwartung": "Überarbeiten von Auftrag oder Schlussfolgerung. Die richtige Auswahl kann weiterhin [1,1] ergeben, zeigt aber gestütztes Wiedererkennen und nicht denselben freien Bildungsnachweis."
+    },
+    "entscheidende_aenderung": "Nur die verfügbare Antwortstützung wechselt von freier Bildung zur Auswahl.",
+    "handlungseigenschaft": "Eine Formatänderung kann bei gleichen Punkten die nachgewiesene Leistung verändern.",
+    "regeln": [
+      "DF03",
+      "DF37"
+    ],
+    "quellen": [
+      "I07",
+      "M25"
+    ],
+    "begruendung": "Die zwei Varianten sind eine verwandte Familie. Die richtige Wertung der Auswahl beweist nicht ihre Austauschbarkeit mit der freien Antwort.",
+    "nachweisgrenze": "Keine empirische Schwierigkeits- oder Notenvergleichsstudie."
+  },
+  {
+    "id": "FG07",
+    "format": "F07",
+    "familie": "Zuordnung mit fachlich notwendiger Zielwiederholung",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Passende Einheiten zu Messgrößen zuordnen.",
+    "kontext": "Die Größen sind Tischlänge, Seillänge und Rucksackmasse. Verfügbare Zielbegriffe sind m, kg und s. Nach dem vereinbarten Unterrichtskontext werden beide Längen in m und die Masse in kg angegeben. Andere sinnvolle Längeneinheiten sind nicht Teil dieses geschlossenen Angebots. Maximal 3 Punkte, je richtige Relation 1.",
+    "auftrag": "Ordne jeder Größe die passende Einheit aus dem Angebot zu. Eine Einheit kann mehrfach verwendet werden.",
+    "a": {
+      "entwurf": "Das Ziel m darf von Tischlänge und Seillänge gemeinsam verwendet werden. kg ist der Partner von Rucksackmasse.",
+      "erwartung": "Beibehalten. Die Zuordnung m, m, kg ergibt [1,1,1]."
+    },
+    "b": {
+      "entwurf": "Der Auftrag bleibt gleich, aber jede Zielkarte ist technisch nur einmal belegbar.",
+      "erwartung": "Überarbeiten. Der vollständige richtige Relationssatz ist nicht eingebbar. Die verhinderte zweite m-Zuordnung darf nicht als Fachfehler behandelt werden."
+    },
+    "entscheidende_aenderung": "Nur die technisch erlaubte Häufigkeit einer Zielverwendung ändert sich.",
+    "handlungseigenschaft": "Die Oberfläche muss alle nach dem Auftrag richtigen Relationen zulassen.",
+    "regeln": [
+      "DF12"
+    ],
+    "quellen": [
+      "I07",
+      "D01"
+    ],
+    "begruendung": "Die Störung entsteht bereits vor der Abgabe, unabhängig vom späteren Vergleich der Karten-IDs.",
+    "nachweisgrenze": "Keine tatsächlich bediente Oberfläche."
+  },
+  {
+    "id": "FG08",
+    "format": "F08",
+    "familie": "Partielle Ordnung und alternative richtige Liste",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Nur die ausdrücklich belegten zeitlichen Beziehungen aus einer Quelle ableiten.",
+    "kontext": "Eigener Quellentext Nach der Messung A wurden die Untersuchungen B und C durchgeführt. Ob B oder C zuerst stattfand, ist nicht dokumentiert. Alle drei Ereignisse müssen angeordnet werden. Maximal 2 Punkte, je 1 für A vor B und A vor C. Es gibt eine aktive Bestätigung der geordneten Liste.",
+    "auftrag": "Ordne A, B und C so, dass die Reihenfolge mit dem Text vereinbar ist. Bestätige deine Anordnung.",
+    "a": {
+      "entwurf": "Der Schlüssel wertet die zwei belegten Beziehungen. A-B-C und A-C-B sind beide vollständig richtig.",
+      "erwartung": "Beibehalten. A-C-B ergibt [1,1]. B-A-C ergibt [0,1]. B-C-A ergibt [0,0]."
+    },
+    "b": {
+      "entwurf": "Der Schlüssel akzeptiert ausschließlich die positionsgleiche Musterliste A-B-C als vollständig richtig.",
+      "erwartung": "Überarbeiten. A-C-B wird ohne Quellenbasis schlechter bewertet. Der fachlich richtige Vektor bleibt [1,1]."
+    },
+    "entscheidende_aenderung": "Nur das Kriterium für die akzeptierte Ordnung wechselt von belegten Relationen zur identischen Liste.",
+    "handlungseigenschaft": "Unbestimmtheit muss im Schlüssel erhalten bleiben.",
+    "regeln": [
+      "DF13"
+    ],
+    "quellen": [
+      "I07",
+      "M01"
+    ],
+    "begruendung": "Die Quelle gibt keine zusätzliche B-C-Relation her. Die Gegenprobe trennt Quellenfolgerung und technische Musterliste.",
+    "nachweisgrenze": "Offenes Entwicklungspaar, nicht unabhängig von digital.md."
+  },
+  {
+    "id": "FG09",
+    "format": "F09",
+    "familie": "Räumliches Legen mit und ohne obligatorische Ziehgeste",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Ein Viertel einer gleichmäßig in 16 Zellen geteilten Fläche darstellen.",
+    "kontext": "Ein 4-mal-4-Raster enthält gleich große Zellen. Vier einzelne identische Kacheln werden platziert. Jede Zelle darf höchstens eine Kachel enthalten. Jede Anordnung in vier verschiedenen Zellen ist zulässig. Keine zusätzliche Bedingung wie Zusammenhängigkeit. Maximal 1 Punkt für genau vier korrekt belegte Zellen.",
+    "auftrag": "Belege vier verschiedene Zellen, sodass ein Viertel des ganzen Rasters bedeckt ist. Bestätige deine Darstellung.",
+    "a": {
+      "entwurf": "Kacheln sind durch Ziehen oder durch Kachelwahl und anschließende Zielwahl platzierbar. Derselbe Vorgang ist per Tastatur möglich.",
+      "erwartung": "Für die geprüfte Eingabeanforderung beibehalten. Die vier Eckzellen ergeben bei allen Wegen [1]. Eine reale Zugänglichkeitsabnahme bleibt nötig."
+    },
+    "b": {
+      "entwurf": "Kacheln sind ausschließlich durch eine kontinuierliche präzise Ziehbewegung platzierbar. Es gibt keinen einfachen Zeiger- oder Tastaturweg.",
+      "erwartung": "Überarbeiten. Die fachlich richtige Menge ist für Personen ohne nutzbare Ziehgeste nicht erreichbar. Eine verhinderte Antwort ist kein Beleg mangelnden Anteilsverständnisses."
+    },
+    "entscheidende_aenderung": "Nur die verfügbaren Bedienwege ändern sich, Raster und Bewertungsfunktion bleiben gleich.",
+    "handlungseigenschaft": "Fachliche Konstruktion und motorische Eingabehürde unterscheiden.",
+    "regeln": [
+      "DF15"
+    ],
+    "quellen": [
+      "A28",
+      "D07"
+    ],
+    "begruendung": "Das Lernziel fordert keinen Nachweis von Feinmotorik. Die Alternative verändert hier die fachliche Belegung nicht.",
+    "nachweisgrenze": "Spezifikation einer Gegenprobe, kein physischer Gerätetest."
+  },
+  {
+    "id": "FG10",
+    "format": "F10",
+    "familie": "Hotspot und fachlich unzulässiger Pixelpunkt",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Den Schalter in einer einfachen eigenen Stromkreiszeichnung lokalisieren.",
+    "kontext": "Die synthetische Zeichnung misst intern 1000 mal 600 Einheiten. Der neutral dargestellte Schalter füllt die Region x von 400 bis 500 und y von 200 bis 300. Die anderen Bauteile liegen außerhalb. Die Ränder dieser Region gehören zum Schalter. Es wird genau ein Treffer bestätigt. Maximal 1 Punkt.",
+    "auftrag": "Wähle den Schalter in der Zeichnung aus.",
+    "a": {
+      "entwurf": "Der Schlüssel akzeptiert die ganze beschriebene Schalterregion einschließlich Rand. Die Bilddarstellung ist skalierbar und der Treffer wird bildbezogen gespeichert.",
+      "erwartung": "Für die fachliche Trefferregel beibehalten. Der Treffer (405,250) ergibt [1], (350,250) ergibt [0]. Derselbe bildbezogene Treffer bleibt nach Skalierung gleich."
+    },
+    "b": {
+      "entwurf": "Nur der kleine Bereich x von 449 bis 451 und y von 249 bis 251 wird akzeptiert, obwohl die ganze Region den Schalter darstellt.",
+      "erwartung": "Überarbeiten. Der fachlich richtige Treffer (405,250) erhält fälschlich 0. Das Ziel wird ohne Lernzielgrund auf eine Präzisionsgeste verengt."
+    },
+    "entscheidende_aenderung": "Nur die akzeptierte Trefferregion ändert sich.",
+    "handlungseigenschaft": "Die Region muss die fachlich richtige Lokalisierung statt einen willkürlichen Pixelpunkt abbilden.",
+    "regeln": [
+      "DF16"
+    ],
+    "quellen": [
+      "D07",
+      "D01"
+    ],
+    "begruendung": "Beide Treffer im Beispiel liegen eindeutig innerhalb beziehungsweise außerhalb der vollständigen fachlichen Region.",
+    "nachweisgrenze": "Koordinaten beschreiben einen konstruierten Fall. Keine echte Zeichnung oder Hotspot-Implementierung geprüft."
+  },
+  {
+    "id": "FG11",
+    "format": "F11",
+    "familie": "Textbeleg und pauschales Markieren",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Einen Beschlussbeleg von Forderung, Plan und offener Frage unterscheiden.",
+    "kontext": "Vollständiger eigener Text. S1 Die Gruppe forderte einen neuen Treffpunkt. S2 Der Rat beschloss am Montag den Umzug zum Westplatz. S3 Für den Sommer ist ein Fest geplant. S4 Ob dafür Geld bereitsteht, ist noch offen. Maximal 1 Punkt für den präzisen Beschlussbeleg. Kleine irrelevante Spannenrandzeichen sind unerheblich.",
+    "auftrag": "Markiere den Satz, der einen bereits gefassten Beschluss belegt. Wähle keine weiteren Sätze.",
+    "a": {
+      "entwurf": "Satz 2 allein oder eine hinreichende Teilspanne davon erhält 1. Die Markierung aller vier Sätze erhält 0 für das Auswahlkriterium.",
+      "erwartung": "Beibehalten. S2 ergibt [1], S1–S4 zusammen [0]."
+    },
+    "b": {
+      "entwurf": "Jede Markierung, die Satz 2 enthält, erhält 1, unabhängig vom gesamten Umfang.",
+      "erwartung": "Überarbeiten. Alles markieren ergibt [1] ohne die verlangte Abgrenzung."
+    },
+    "entscheidende_aenderung": "Nur die Behandlung überbreiter Markierungen ändert sich.",
+    "handlungseigenschaft": "Enthaltensein eines Belegs und gezielte Belegauswahl unterscheiden.",
+    "regeln": [
+      "DF17",
+      "DF07"
+    ],
+    "quellen": [
+      "I07",
+      "A22"
+    ],
+    "begruendung": "Der Auftrag verlangt ausdrücklich einen Satz und keine bloße Sammlung aller Informationen.",
+    "nachweisgrenze": "Entwicklungspaar, keine Untersuchung tatsächlichen Leseverhaltens."
+  },
+  {
+    "id": "FG12",
+    "format": "F12",
+    "familie": "Diagramm mit abgeschnittenem Wertebereich",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Drei Datenwerte korrekt als Säulen darstellen.",
+    "kontext": "Eigene Daten. Kategorie A hat 12, B hat 18, C hat 30 Einheiten. Alle drei Säulen beginnen bei null und stehen im gleichen Maßstab. Pro korrekt dargestellter Höhe 1 Punkt, maximal 3. Der Eingabeschritt ist genau eine Einheit. Die Darstellung und der gespeicherte Wert müssen übereinstimmen.",
+    "auftrag": "Stelle die Werte 12, 18 und 30 als Säulen dar.",
+    "a": {
+      "entwurf": "Die Skala reicht von 0 bis 30 und kann jeden geforderten Wert eindeutig darstellen.",
+      "erwartung": "Für den Wertebereich beibehalten. Die Höhen 12,18,30 ergeben [1,1,1]. 20 und 30 werden sichtbar unterschieden."
+    },
+    "b": {
+      "entwurf": "Die Skala endet bei 20. Der intern eingegebene Wert 30 wird sichtbar auf die Höhe 20 gekappt.",
+      "erwartung": "Überarbeiten. Die gespeicherten Werte allein können zwar [1,1,1] liefern, aber die sichtbare Darstellung ist für C falsch. Dieser Zustand erhält keine fachliche Darstellungsfreigabe."
+    },
+    "entscheidende_aenderung": "Nur der darstellbare Skalenbereich wird auf 20 begrenzt.",
+    "handlungseigenschaft": "Zahlenwert und sichtbare grafische Aussage müssen zusammenpassen.",
+    "regeln": [
+      "DF19"
+    ],
+    "quellen": [
+      "I01",
+      "D01"
+    ],
+    "begruendung": "Eine technisch gespeicherte richtige Zahl beseitigt keinen Darstellungsfehler der bewerteten Grafik.",
+    "nachweisgrenze": "Spezifizierter Fehlerfall, keine reale Grafik gerendert."
+  },
+  {
+    "id": "FG13",
+    "format": "F13",
+    "familie": "Tabelle mit geänderter Bewertungsfolge eines Startfehlers",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Bei konstantem Stückpreis einen Gesamtpreis berechnen und anschließend proportional weiterrechnen.",
+    "kontext": "Ein Stück kostet 3 Euro, Mengenrabatte gibt es nicht. Teil 1 fragt den Preis für zwei Stück. Teil 2 fragt den Preis für vier Stück auf Grundlage des eigenen Ergebnisses aus Teil 1. Maximal 2 Punkte. Vorab gilt 1 Punkt für 6 Euro in Teil 1 und 1 Punkt für das korrekte Verdoppeln des eigenen Teil-1-Werts in Teil 2. Die Interpretation trennt exaktes Preisergebnis von korrektem Weiterrechnen.",
+    "auftrag": "Berechne zuerst den Preis für zwei Stück. Verdopple anschließend dein Ergebnis, um den Preis für vier Stück zu erhalten. Der zweite Punkt gilt für das richtige Verdoppeln deines eigenen Ergebnisses.",
+    "a": {
+      "entwurf": "Der Schlüssel verwendet den angekündigten Folgefehlervertrag. Antwort 5 und danach 10 ergibt [0,1]. Antwort 6 und 12 ergibt [1,1].",
+      "erwartung": "Beibehalten für den ausdrücklich begrenzten Nachweis. Die Antwort 5/10 belegt keine richtigen Gesamtpreise, aber korrektes Verdoppeln des eigenen Werts."
+    },
+    "b": {
+      "entwurf": "Der Schlüssel bewertet im zweiten Teil ausschließlich den exakten Wert 12 und verwirft den angekündigten Bezug auf das eigene Anfangsergebnis.",
+      "erwartung": "Überarbeiten. 5/10 erhält [0,0] statt der vorher vereinbarten [0,1]. Vertrag und Auswertung widersprechen sich."
+    },
+    "entscheidende_aenderung": "Nur die Bewertungsgrundlage des zweiten Teilpunkts wechselt.",
+    "handlungseigenschaft": "Eine angekündigte Folgefehlerregel muss mit ihrer eingeschränkten Deutung eingehalten werden.",
+    "regeln": [
+      "DF20"
+    ],
+    "quellen": [
+      "I11",
+      "W01"
+    ],
+    "begruendung": "Der zweite Punkt misst in diesem Entwurf bewusst eine andere Leistung als exakte Zellenrichtigkeit. Das ist keine allgemeine Pflicht, jeden Folgefehler zu tolerieren.",
+    "nachweisgrenze": "Eigener vertraglicher Fall, keine schulrechtliche Vorgabe."
+  },
+  {
+    "id": "FG14",
+    "format": "F14",
+    "familie": "Hörverstehen mit sichtbarem Transkript",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Tag, Uhrzeit und Treffpunkt einer gesprochenen Alltagsdurchsage verstehen.",
+    "kontext": "Vollständiges Skript der eigenen vorgesehenen Tonspur Wir treffen uns am Donnerstag um acht Uhr am Parkplatz West. Der Ausflug beginnt dort. Drei Felder fragen Tag, Uhrzeit und Treffpunkt. Pro zutreffender Information 1 Punkt, maximal 3. Die Abspielbedingungen sind zwei vollständige Durchgänge ohne Tempowahl. Fragenvorschau ist in beiden Varianten erlaubt. Rechtschreibung ist kein eigenes Kriterium.",
+    "auftrag": "Höre die Durchsage und trage Tag, Uhrzeit und Treffpunkt ein.",
+    "a": {
+      "entwurf": "Während der bewerteten Aufgabe ist die Durchsage hörbar, aber kein inhaltliches Transkript sichtbar. Individuell nötige Zugangsentscheidungen werden vorher im zuständigen Verfahren getroffen.",
+      "erwartung": "Für den angegebenen Standardnachweis bedingt passend. Donnerstag, 08:00 und Parkplatz West ergeben [1,1,1]. Tonqualität und geregelter individueller Zugang bleiben separate Einsatzbedingungen."
+    },
+    "b": {
+      "entwurf": "Das vollständige Skript wird zusätzlich in sichtbarer Schrift direkt über den Antwortfeldern gezeigt. Der Ergebnisbericht behauptet weiterhin eigenständiges Hörverstehen.",
+      "erwartung": "Für diese Schlussfolgerung überarbeiten. Dieselbe Antwort kann [1,1,1] ergeben, ist aber vollständig durch Lesen möglich. Der nachgewiesene Inhalt ist von der behaupteten Hörleistung zu trennen."
+    },
+    "entscheidende_aenderung": "Nur das zusätzliche sichtbare Transkript wird eingeschaltet.",
+    "handlungseigenschaft": "Eine Zugangsänderung kann den beabsichtigten Kompetenznachweis verändern.",
+    "regeln": [
+      "DF21",
+      "DF31"
+    ],
+    "quellen": [
+      "D11",
+      "I12",
+      "D07"
+    ],
+    "begruendung": "Der Fall entscheidet keine individuelle Bewilligung. Er prüft die fachliche Deutung eines Standardergebnisses.",
+    "nachweisgrenze": "Skript als Materialbeschreibung, keine Tondatei erzeugt oder abgespielt."
+  },
+  {
+    "id": "FG15",
+    "format": "F15",
+    "familie": "Sprechaufnahme mit technischem Ausfall",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "In einer eigenen englischen Sprachnachricht einen Gegenstand und seinen Ort verständlich beschreiben und um Hilfe bitten.",
+    "kontext": "Die Lernenden kennen Redemittel für Beschreibungen, Orte und Bitten. Auftrag ist eine neue Nachricht über eine verlorene blaue Tasche im Bus. Maximal 4 Punkte für erkennbare Gegenstandsbeschreibung, Ortsangabe, konkrete Bitte und insgesamt verständliche Realisierung. Ein technischer Prüfvermerk bestätigt im Gegenfall einen Mikrofondefekt. Die abgegebene Datei enthält dadurch keine auswertbare Stimme, obwohl eine Aufnahmehandlung begonnen wurde.",
+    "auftrag": "Nimm eine kurze englische Nachricht auf. Beschreibe deine verlorene blaue Tasche, nenne den Bus als letzten Ort und bitte deinen Partner um Hilfe.",
+    "a": {
+      "entwurf": "Bei dem bestätigten Mikrofondefekt wird die Wertung als technisch ungeklärt zurückgestellt. Zuständige Lehrkraft klärt einen zulässigen weiteren Nachweis.",
+      "erwartung": "Beibehalten. Kein fachlicher Kriterienvektor kann aus der defekten Datei gebildet werden. Punkte bleiben ungeklärt, nicht automatisch [0,0,0,0]."
+    },
+    "b": {
+      "entwurf": "Dieselbe technisch defekte Datei wird ohne Berücksichtigung des Prüfvermerks als schwache mündliche Leistung mit vier Nullen bewertet.",
+      "erwartung": "Überarbeiten. Die technische Ursache ist bekannt, ein fachlicher Nullnachweis fehlt. Eine Wiederaufnahmeentscheidung bleibt bei der zuständigen Stelle."
+    },
+    "entscheidende_aenderung": "Nur der Bewertungsstatus der nachweislich technisch unbrauchbaren Aufnahme ändert sich.",
+    "handlungseigenschaft": "Technische Nichtbeurteilbarkeit und fachlich unzureichende Leistung unterscheiden.",
+    "regeln": [
+      "DF24"
+    ],
+    "quellen": [
+      "I13",
+      "D01"
+    ],
+    "begruendung": "Das Paar enthält den erforderlichen Störungsbeleg. Ohne diesen Kontext wäre zuerst die Ursache zu klären und keine eindeutige Wertungsentscheidung möglich.",
+    "nachweisgrenze": "Konstruierter bestätigter Defekt. Keine Personenaufnahme und keine tatsächliche Geräteprüfung."
+  },
+  {
+    "id": "FG16",
+    "format": "F16",
+    "familie": "Werbequelle und unbelegte Verallgemeinerung",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Beobachtung, Verkaufsabsicht und Aussagegrenze einer Quelle unterscheiden.",
+    "kontext": "Vollständige Beschreibung einer eigenen fiktiven Werbegrafik. Eine einzelne lachende Person hält eine Getränkeflasche, daneben steht Alle sind begeistert. Die Grafik wurde von der erfundenen Getränkefirma für Werbung veröffentlicht. Es gibt keine Umfragedaten. Maximal 3 Punkte für eine richtige Bildbeobachtung, eine mit Quelle begründete Verkaufsabsicht und die Grenze, dass Begeisterung aller nicht belegt ist.",
+    "auftrag": "Beschreibe eine Beobachtung, erkläre die Absicht der Werbung und nenne, was die Grafik über die Meinung aller Personen nicht belegen kann.",
+    "a": {
+      "entwurf": "Antwort Eine Person lacht und hält die Flasche. Die Firma will das Getränk verkaufen. Aus einer dargestellten Person und dem Werbesatz kann man nicht wissen, ob alle begeistert sind. Die Kriterien werden [1,1,1] gewertet.",
+      "erwartung": "Beibehalten für dieses Antwortbeispiel. Die Deutung wird an sichtbarem Inhalt und gegebenem Urheberkontext begründet."
+    },
+    "b": {
+      "entwurf": "Dieselbe Antwort wird im dritten Kriterium verworfen, weil der Schlüssel aus dem Satz Alle sind begeistert tatsächliche allgemeine Zustimmung ableitet.",
+      "erwartung": "Überarbeiten. Der dritte Punkt ist fachlich gerechtfertigt. Ein Werbesatz ist kein empirischer Beleg der Meinung aller."
+    },
+    "entscheidende_aenderung": "Nur die im Schlüssel zugelassene Aussagegrenze ändert sich.",
+    "handlungseigenschaft": "Die Behauptung einer Quelle nicht mit dem bewiesenen Sachverhalt gleichsetzen.",
+    "regeln": [
+      "DF25"
+    ],
+    "quellen": [
+      "A07",
+      "M23"
+    ],
+    "begruendung": "Alle für die Bewertung nötigen Angaben stehen im konstruierten Kontext. Es muss kein unbekanntes Werbeereignis rekonstruiert werden.",
+    "nachweisgrenze": "Fiktive Quellenspezifikation, keine reale historische oder kommerzielle Quelle."
+  },
+  {
+    "id": "FG17",
+    "format": "F17",
+    "familie": "Simulation und zufällig gleicher Endzustand",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Im gegebenen Modell einen kontrollierten Vergleich zum Einfluss von Licht planen und deuten.",
+    "kontext": "Vollständig spezifiziertes fiktives Modell. Für dieselbe Pflanzenart gilt nach 7 Tagen bei 10 ml Wasser täglich und 2 Lichteinheiten eine Höhe von 4 cm, bei 4 Lichteinheiten eine Höhe von 7 cm. Andere Parameter sind Wasser, Art und Dauer. Bewertet werden je 1 Punkt für prüfbare Vermutung, kontrollierten Vergleich, dokumentiertes Ergebnis und darauf begrenzte Deutung. Maximal 4. Geringe Klickzahl ist kein Kriterium. Antwort Z hat nur den Endwert 7 cm gespeichert, aber keine Vermutung, keinen Vergleich und keine Notiz oder Erklärung abgegeben.",
+    "auftrag": "Prüfe im Modell eine Vermutung über mehr Licht. Beschreibe deinen kontrollierten Vergleich, notiere beide Ergebnisse und deute sie nur für diese Bedingungen.",
+    "a": {
+      "entwurf": "Die vier angekündigten Belege werden einzeln verlangt. Der isolierte Endwert von Z ergibt [0,0,0,0], weil er auch das verlangte Ergebnisprotokoll mit zwei Bedingungen nicht enthält.",
+      "erwartung": "Beibehalten für die vollständige bekannte Antwort Z. Ein anderer vollständiger kontrollierter Vergleich kann alle vier Punkte erhalten."
+    },
+    "b": {
+      "entwurf": "Der Schlüssel gibt Z allein für das Erreichen der Endhöhe 7 cm vier Punkte für die Untersuchungsstrategie.",
+      "erwartung": "Überarbeiten. Der Endzustand ersetzt keinen der drei fehlenden Prozess- und Deutungsbelege und hier auch kein vollständiges Vergleichsprotokoll."
+    },
+    "entscheidende_aenderung": "Nur die Deutung desselben Endzustands als vollständiger Strategie- und Ergebnisnachweis ändert sich.",
+    "handlungseigenschaft": "Beobachtbaren Endwert von kontrolliertem Vorgehen und tragfähiger Deutung unterscheiden.",
+    "regeln": [
+      "DF26",
+      "DF27"
+    ],
+    "quellen": [
+      "I14",
+      "I09"
+    ],
+    "begruendung": "Die vollständige Antwortlage ist bekannt. Die Aufgabe benotet keine verborgenen Absichten oder nicht abgegebenen Schritte.",
+    "nachweisgrenze": "Konstruiertes Modell, keine Simulation implementiert und kein realer Wachstumsversuch."
+  },
+  {
+    "id": "FG18",
+    "format": "F18",
+    "familie": "Freitext und inhaltslose Verlängerung",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Zwei Argumente aus Material entwickeln und eine begründete Entscheidung zusammenhängend formulieren.",
+    "kontext": "Fiktiver Schulhof. Material M1 nennt 12 sofort gewünschte Schattenplätze und ein verfügbares Budget von 600 Euro. Material M2 nennt zwei gleich teure Angebote zu je 600 Euro. Ein Sonnensegel beschattet sofort 12 Plätze und braucht jährliche Wartung. Zwei Bäume beschatten nach mehrjährigem Wachstum 12 Plätze, anfangs aber kaum. Maximal 6 Punkte für zwei passende Argumente, zwei Materialstützungen, begründete Abwägung und verständliche Gliederung, je 1. Vollständiger Text T mit zwei Absätzen. Ich empfehle das Sonnensegel. Es beschattet sofort zwölf Plätze. Das passt zum sofortigen Bedarf aus M1. Die Bäume würden laut M2 erst nach einigen Jahren genügend Schatten geben.\n\nFür Bäume spricht, dass sie später ebenfalls zwölf Plätze beschatten. Das Budget reicht für beide Angebote. Trotz der Wartung ist das Segel für den jetzigen Bedarf geeigneter. Deshalb entscheide ich mich für das Segel.",
+    "auftrag": "Vergleiche die beiden Lösungen anhand der Materialien und begründe deine Entscheidung in einem zusammenhängenden Text.",
+    "a": {
+      "entwurf": "T erhält nach Prüfung [1,1,1,1,1,1]. Derselbe Text mit zwei zusätzlichen Sätzen Ich denke sehr viel darüber nach. Das Thema ist für mich wirklich ein Thema erhält keinen weiteren Vorteil.",
+      "erwartung": "Beibehalten für die Längengegenprobe. Beide Fassungen bleiben bei maximal 6, solange die zusätzlichen Sätze die Verständlichkeit nicht verändern."
+    },
+    "b": {
+      "entwurf": "Die längere Fassung wird allein wegen der zusätzlichen Wörter höher als T bewertet oder T erhält wegen geringerer Wortzahl trotz aller erfüllten Kriterien weniger Punkte.",
+      "erwartung": "Überarbeiten. Der Unterschied ist durch kein angekündigtes Kriterium gedeckt."
+    },
+    "entscheidende_aenderung": "Nur das Hinzufügen zweier inhaltsleerer Sätze und seine Behandlung in der Wertung unterscheiden die Fassungen.",
+    "handlungseigenschaft": "Wortzahl nicht an die Stelle fachlicher Kriterien setzen.",
+    "regeln": [
+      "DF28"
+    ],
+    "quellen": [
+      "W01",
+      "W22"
+    ],
+    "begruendung": "Die Material- und Rubrikanforderungen bleiben gleich. Eine andere begründete Entscheidung für Bäume wäre ebenfalls zulässig.",
+    "nachweisgrenze": "Entwicklungspaar mit offenem Schlüssel, keine gemessene Bewertungsübereinstimmung."
+  },
+  {
+    "id": "FG19",
+    "format": "F19",
+    "familie": "Kurze Begründung und vorhandener Rechnungskontext",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Anteile zweier unterschiedlich großer Gruppen vergleichen und den Schluss durch eine Rechnung stützen.",
+    "kontext": "Eigene Daten. In A beteiligen sich 8 von 20 Personen, in B 9 von 30. A hat 40 Prozent, B 30 Prozent. Maximal 3 Punkte, je 1 für den Anteil von A, den Anteil von B und den durch diese Werte gestützten Vergleich. Eine eindeutige rechnerische Gegenüberstellung mit richtigem Schluss genügt für den dritten Punkt. Ein zusätzlicher sprachlich eigenständiger Begründungssatz ist nicht vorgeschrieben. Vollständige Antwort R lautet 8/20=40 Prozent, 9/30=30 Prozent. A hat den größeren Anteil, weil A den größeren Anteil hat.",
+    "auftrag": "Vergleiche die Anteile und stütze deinen Schluss mit einer Rechnung.",
+    "a": {
+      "entwurf": "R wird als Gesamtantwort mit beiden Rechnungen und richtigem Schluss geprüft. Der redundante weil-Satz liefert keinen zusätzlichen Grund, löscht aber den vorhandenen Rechnungsbeleg nicht.",
+      "erwartung": "Beibehalten für die Kontextprobe. R ergibt [1,1,1], da die richtigen Anteile den Vergleich unter dem ausdrücklich genannten Vertrag tragen."
+    },
+    "b": {
+      "entwurf": "Bei derselben Antwort R wird für den dritten Punkt nur der weil-Satz betrachtet. Wegen seiner Wiederholung wird der vorhandene Rechnungskontext ignoriert.",
+      "erwartung": "Überarbeiten. [1,1,0] ist unter diesem Vertrag zu streng. Der richtige Gesamtvektor bleibt [1,1,1]. Eine nur aus dem letzten Satz bestehende andere Antwort ohne Rechnungen wäre hingegen nicht vollständig begründet."
+    },
+    "entscheidende_aenderung": "Nur die Berücksichtigung des vorliegenden Rechnungskontexts bei der Bewertung ändert sich, die abgegebene Antwort bleibt identisch.",
+    "handlungseigenschaft": "Eine formelhafte sprachliche Wiederholung nicht isoliert bewerten, wenn derselbe Antworttext bereits den geforderten rechnerischen Beleg enthält.",
+    "regeln": [
+      "DF29"
+    ],
+    "quellen": [
+      "A04",
+      "W01"
+    ],
+    "begruendung": "Ein Negativmerkmal in einem einzelnen Satz darf die fachlich erfüllte Gesamtantwort nicht automatisch entwerten. Der vollständige Vertrag entscheidet, ob der Beleg genügt.",
+    "nachweisgrenze": "Entwicklungspaar nach eigener fachlicher Gegenprüfung geklärt. Keine empirische Bewertungsstudie und kein verbleibender Astra-Fall."
+  },
+  {
+    "id": "FG20",
+    "format": "F20",
+    "familie": "Rechenweg und unzulässiger Musterwegzwang",
+    "status": "Entwicklung, Schlüssel offen",
+    "lernziel": "Eine lineare Gleichung auf einem zulässigen Weg lösen und das Ergebnis prüfen.",
+    "kontext": "Gleichung 2(x+3)=14. Es ist kein bestimmtes Verfahren vorgeschrieben. Maximal 3 Punkte für einen gültigen ersten Lösungsschritt, eine weitere korrekte Umformung bis x=4 und eine richtige Probe. Je 1 Punkt. Antwort R lautet x+3=7, dann x=4, Probe 2(4+3)=14.",
+    "auftrag": "Löse die Gleichung und zeige einen nachvollziehbaren Weg. Prüfe dein Ergebnis durch Einsetzen.",
+    "a": {
+      "entwurf": "Das Teilen durch 2 wird als gültiger erster Schritt akzeptiert. Antwort R ergibt [1,1,1]. Ebenso möglich ist ein Weg über 2x+6=14.",
+      "erwartung": "Beibehalten für den freien Lösungsauftrag."
+    },
+    "b": {
+      "entwurf": "Nur Ausmultiplizieren zur Zeile 2x+6=14 erhält den ersten Punkt. R verliert diesen Punkt allein wegen der anderen gültigen Reihenfolge.",
+      "erwartung": "Überarbeiten. Der fachlich gültige erste Schritt wurde vom Auftrag nicht ausgeschlossen. R muss [1,1,1] erhalten."
+    },
+    "entscheidende_aenderung": "Nur die Anerkennung eines gültigen alternativen ersten Lösungsschritts ändert sich.",
+    "handlungseigenschaft": "Freie Strategie und ausdrücklich verlangtes Verfahren nicht verwechseln.",
+    "regeln": [
+      "DF30"
+    ],
+    "quellen": [
+      "I10",
+      "W01",
+      "A29"
+    ],
+    "begruendung": "Der erste Schritt erhält dieselbe mathematische Lösungsmenge und führt korrekt zum Ergebnis. Ein Musterweg ist keine zusätzliche unausgesprochene Aufgabenbedingung.",
+    "nachweisgrenze": "Manuell entwickeltes und rechnerisch prüfbares Paar. Kein Formelparser und keine Korrektur-KI ausgeführt."
+  }
+]

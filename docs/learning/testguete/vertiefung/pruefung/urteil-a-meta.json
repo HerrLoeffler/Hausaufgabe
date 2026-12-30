@@ -1,0 +1,26 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "pruefer": "A",
+  "requested": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "actual": {
+    "model": "unknown",
+    "reasoning_effort": "unknown"
+  },
+  "grund": "Unabhängige fachliche Gegenprüfung über 40 neue Einzelbeispiele mit getrennten Kriterien und begrenzten Urteilen; Runtime-Modell und Aufwand nicht unabhängig beobachtbar.",
+  "gelesene_fachliche_dateien": [
+    {
+      "pfad": "docs/learning/testguete/vertiefung/pruefung/unbekannt-eingaben.json",
+      "sha256": "dd67bacc399e7e422ff94f0e609949482ce88279503455714177e4fb7bd3b18c"
+    }
+  ],
+  "anzahl_urteile": 40,
+  "grenzen": [
+    "Fachliche Grundlage ausschließlich die benannte Eingabedatei; keine Schlüssel, Kapitel, Trainingsfälle oder anderen Prüferergebnisse gelesen.",
+    "Wilma: unabhängige Kriterienpunkte als Vorschlag, keine abschließende Schulnote; Emmi/Lehrkraft: ausschließlich ausdrücklich eingegrenzte Eigenschaft.",
+    "Keine absolute Validitätsfreigabe, keine Erfolgsquote oder Referenzbewertung.",
+    "Kein Runtime-, Git-, Produkt-, CI- oder Deployauftrag; Ausgaben lokal, Integration durch betreuenden Fachchat."
+  ]
+}
