@@ -1,0 +1,28 @@
+{
+  "id": "abgabe",
+  "title": "Eine Abgabe pro Versuch",
+  "version": "abgabe-1",
+  "nonce": "c583e0922e80a6bf5b32478a",
+  "passed": 1424,
+  "total": 1424,
+  "repeat": 1424,
+  "technical": false,
+  "reason": "Rollenbeitrag fehlt",
+  "example": null,
+  "decision": "Reparatur erforderlich",
+  "objections": [],
+  "observation": "Die vorliegende Implementierung trennt Wiederholung, Änderung derselben Abgabe und fremde Versuche bereits nach student, attempt und der aktuellen Variante. Die Werkbankprobe mit identischer Variante und gleicher Abgabe würde damit als duplicate behandelt, nicht als stale.",
+  "next": "Als nächste Gegenprobe dieselbe Probe einmal unverändert erneut senden und einmal unter gleicher Abgabekennung den Inhalt ändern. Danach getrennt eine fremde student-attempt-Kombination prüfen, um duplicate, conflict und new sauber zu belegen.",
+  "risks": "Fehlend sind noch die Praxisnachweise für Remy-Übernahme, Emmi-Änderung, Speichern und Wiederöffnen, Touch und Tastatur, unabhängige Wilma-Korrektur und die ausdrückliche menschliche Entscheidung. Eine Freigabe ist damit noch nicht belegt.",
+  "roles": [
+    "Oskar",
+    "Forscher",
+    "Erfinder",
+    "Entwickler",
+    "Testschueler",
+    "Fachdidaktiker",
+    "Wissensmanager"
+  ],
+  "recovered": false,
+  "revision": "2e1d6ef844780a50d38d49bd515c4cd179e64fbe58de695b3121e4db04f0370f"
+}
