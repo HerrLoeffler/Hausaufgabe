@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Werkbank-Probe aus correction zeigt den beauftragten Fehler direkt: Teilpunkte, Alternative und offene Antwort mit pauschaler Zustimmung werden nicht korrekt als menschlich zu prüfen erkannt. Damit fehlt der Lehrkraft ein belastbarer Befund statt einer bloßen Zustimmung.",
+    "annahme": "Der Schritt muss vor allem null-Werte als offene Bewertungsfassung behandeln und erst danach auf fachliche Regelabweichungen prüfen. Zusätzlich muss stale vor dependent geprüft werden, sonst werden alte Fassungen falsch eingeordnet.",
+    "gegenfall": "EINWAND Eingabe: die übergebene source.probe mit first.scores.blank=null und second.scores.blank=null bei sonst gleichen Werten. Soll: \"manual\" nach Vertrag, Ist: \"mismatch\", weil die Implementierung Gleichheit und Blank-Regel vor der Manual-Regel auswertet.",
+    "naechsterSchritt": "Prüfreihenfolge reparieren: invalid, stale, dependent, Zahlenwiderspruch, Regelwiderspruch, dann irgendein null als manual, sonst consistent. Danach dieselbe Werkbank-Probe und den Vergleichsfall mit abweichender variant bei gleichem reviewer erneut durch den Controller prüfen.",
+    "offen": "Es fehlt der revisionsgebundene Controller-Beleg für die sieben übrigen Schritte, besonders blinde Bedienprobe, Remy-Übernahme, Emmi-Rücknahme und Wiederöffnen auf anderem Gerät. Auch die ausdrücklich fehlenden Schnittstellen zur getrennten privaten Übernahme und späteren Freigabe sind im Material nicht nachgewiesen."
+  },
+  "request": "f1747732c0f31af37460049f325e612af0341d76d5e6ee6bd4a54a20e23c0fd4",
+  "status": "completed"
+}
