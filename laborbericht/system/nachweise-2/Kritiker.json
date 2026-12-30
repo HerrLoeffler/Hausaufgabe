@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Kandidat prüft Widerspruchsbelege grundsätzlich vor einer positiven Abdeckung und wertet irgendein passed=false als sperrend. Er verwirft jedoch Varianten strikt auf exakte Schlüsselmengen.",
+    "annahme": "Damit verletzt er wohl die Vorgabe, nicht genannte Zusatzfelder in input zu ignorieren; das betrifft auch verschachtelte Objekte wie variant. Die beantragte Reparatur ist daher die Lockerung der Variant-Prüfung auf Pflichtfelder statt Exaktheit.",
+    "gegenfall": "EINWAND Eingabe: {\"variant\":{\"id\":\"v\",\"seed\":0,\"revision\":\"r\",\"x\":\"zusatz\"},\"required\":[\"g1\"],\"evidence\":[{\"variant\":{\"id\":\"v\",\"seed\":0,\"revision\":\"r\",\"x\":\"zusatz\"},\"gate\":\"g1\",\"receipt\":\"b1\",\"passed\":true}]}. Soll: Zusatzfeld ignorieren und \"covered\"; Ist: \"invalid\".",
+    "naechsterSchritt": "Genau diesen Schritt reparieren: Zusatzfelder in variant und evidence.variant ignorieren, dann denselben Gegenfall und einen Kontrollfall ohne Zusatzfelder erneut prüfen. Übernahme erst, wenn kein Rückfall bei collision, failed und missing entsteht.",
+    "offen": "Nicht nachgewiesen ist hier die externe Praxisabnahme der übrigen Freigabe-Gates und Schnittstellen. Ebenfalls offen bleibt, ob weitere verschachtelte Zusatzfelder nach Vertrag ignoriert werden müssen."
+  },
+  "request": "d8e028f09cda6bbfc5294e5168038c8d07fdfed737cc5ca947ad35c06ad09724",
+  "status": "completed"
+}
