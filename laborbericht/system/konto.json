@@ -5561,7 +5561,14 @@
       "responseHash": "da54e3be599844063dc71fced69981c3ab296dad312672025f7191c307093d52"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/revision-2/Oskar",
+    "request": "eeb565dc372b131ed1dd260218dcfaccb26f40040ab86991b477aa63c9ab8b67",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "hold": 32917,
+    "inputCap": 19155,
+    "outputCap": 1900
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -5716,7 +5723,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "revision-1 · Reparatur erforderlich",
+  "stage": "system/revision-2/Oskar reserviert",
   "run": 52656263182,
   "status": "In Arbeit"
 }
