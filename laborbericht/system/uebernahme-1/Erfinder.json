@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die vorhandene Prüfstelle meldet beim Erstellen nur den ersten Oberbegriff wie 'data' oder 'assets'. Der erste Teilverlust von Punkten oder Bild bleibt damit nicht sichtbar genug belegt.",
+    "annahme": "Kleinste wirksame Änderung: dieselbe Regel beibehalten, aber statt nur des Feldnamens den ersten Pfad zurückgeben, etwa innerhalb von data oder assets. Größere Alternative wäre ein Diff-Objekt; das ist aufwendiger und laut Schnittstelle derzeit nicht anschließbar.",
+    "gegenfall": "Bei vollständig gleicher Quelle und Wiederholung muss weiter 'intact' kommen. Meldet die Änderung dort etwas anderes oder ändert sie nur wegen Fach, Name oder Reihenfolge das Ergebnis, ist sie zu verwerfen.",
+    "naechsterSchritt": "Prüfschritt 'create' isolieren und die Ausgaberegel als Pfad-priorisierten String für den ersten Verlust festlegen: Eingabe source/restored, Regel erster abweichender Vergleichspfad in fester Reihenfolge, Ausgabe Pfad oder 'intact', Rücknahme bei Rückfall im Kontrollfall. Fehlende Schnittstelle ausdrücklich markieren: contract erlaubt nur String, aber Browser/Controller brauchen einen lesbaren Pfad bis Punkte oder Bild.",
+    "offen": "Es fehlt ein ausgeführter Beleg aus dem Controller für Vorher/Nachher am selben Gegenfall. Offen ist auch, an welcher UI-Stelle der Pfadbefund in Administration und Remy angezeigt wird."
+  },
+  "request": "799131034ead9391e48dcddb75c3688d1159a3f9925547159a85bb8248319b19",
+  "status": "completed"
+}
