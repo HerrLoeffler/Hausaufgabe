@@ -1,7 +1,7 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52766804342,
-  "phase": "system/bedienung-2/Wissensmanager verbucht",
+  "phase": "bedienung-2 · Reparatur erforderlich",
   "status": "In Arbeit",
   "order": {
     "key": "0b9f576c30122027",
@@ -9,7 +9,7 @@
     "run": 52766804342,
     "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
   },
-  "updated": "2026-12-30T14:29:56.605825+00:00",
+  "updated": "2026-12-30T14:29:58.128945+00:00",
   "count": 587,
   "calculatedUSD": 9897913,
   "open": false,
@@ -1011,6 +1011,40 @@
       ],
       "recovered": false,
       "revision": "085c8d2aab7fe44d189287a33b811fc08f840504bc18e497b6387c8ff3e81410"
+    },
+    {
+      "id": "bedienung",
+      "title": "Gleiche Bedienwege",
+      "version": "bedienung-2",
+      "nonce": "2eb8df3c32d8258eb52cddde",
+      "passed": 1424,
+      "total": 1424,
+      "repeat": 1424,
+      "technical": false,
+      "reason": "Einwand muss unabhängig geprüft werden",
+      "example": null,
+      "decision": "Reparatur erforderlich",
+      "objections": [
+        [
+          "Wissensmanager",
+          "EINWAND Eingabe: {\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"r\"},\"required\":[\"A\",\"A\"],\"touch\":[\"A\"],\"keyboard\":[\"A\",\"A\"],\"small\":true,\"colorOnly\":false,\"timed\":false}. Soll: \"touch\"; Ist: \"equivalent\"."
+        ]
+      ],
+      "observation": "Die vorliegende inspect-Funktion prüft Pflichtaktionen in touch und keyboard nur auf Vorhandensein. Bei doppelten Anforderungen kann sie deshalb einen fehlenden Nachweis nicht erkennen.",
+      "next": "hasAll auf Häufigkeiten umstellen und die gleiche Gegenprobe erneut ausführen. Danach den bestehenden Reihenfolgefall unverändert nachprüfen.",
+      "risks": "Ein Beleg für die reale Bedienbarkeit auf kleinen Geräten mit Touch und Tastatur fehlt noch. Ebenfalls offen sind die getrennte Remy-Übernahme, die Emmi-Änderung mit Rücknahme und die Lehrkraftsicht mit einem kurzen Befund.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "recovered": false,
+      "revision": "8b2761481d38a954300ccef76b46a2b27c0a5f907eaa4390362b2e541e2cd878"
     }
   ]
 }
