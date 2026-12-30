@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Stärkste vorhandene Methode ist der geordnete Feldvergleich von source und restored mit Ausgabe des ersten abweichenden Feldnamens. Der ähnlichste belegte Fehlschlag ist ein ungültiger verschachtelter Wert in assets, der trotzdem 'intact' statt 'invalid' erlaubt.",
+    "annahme": "Änderung A prüft nur assets rekursiv auf zulässige JSON-Werte; Änderung B prüft alle verglichenen Pflichtfelder in source und restored rekursiv vor dem Vergleich. Ich wähle B als kleinste wirksame Änderung, weil sie den belegten Fehler verhindert und fachunabhängig auch Teilverluste in data, rubric oder assets vor dem Erstvergleich sichtbar hält.",
+    "gegenfall": "Eingabe: gültiges input mit source.assets oder restored.assets, das einen ungültigen verschachtelten Wert enthält. Regel: vor jedem Fachvergleich rekursiv nur Text, sichere Ganzzahl, bool, null, Arrays und Plain Objects zulassen; Ausgabe: 'invalid'; Rücknahmebedingung: falls ein bisher bestandener Kontrollfall danach nicht mehr den ersten echten Feldverlust meldet oder ein identischer Zweitsendeversuch nicht gleich bleibt.",
+    "naechsterSchritt": "Die Änderung nur im Erstellungs-Schritt von inspect einbauen: gemeinsame rekursive Gültigkeitsprüfung für source und restored vor der Feldreihenfolge action, prompt, language, data, rubric, assets. Danach im Controller erst den belegten Gegenfall und dann einen Fall mit genau einer Feldabweichung auf derselben Revision erneut prüfen.",
+    "offen": "Es fehlt der Controller-Beleg, dass die Gegenprobe nach der Änderung wirklich 'invalid' liefert und der Einzelfeldverlust weiter korrekt erkannt wird. Fehlende Schnittstellen: verständlicher Lehrkraft-Befund mit Beispiel und nächstem Schritt sowie der getrennte Anschluss von privatem Remy-Entwurf zu späterer Freigabe für alle."
+  },
+  "request": "ddb702b6794cd14db02984e647dfb0be98d402e94eb17b7b8f3252036f20313b",
+  "status": "completed"
+}
