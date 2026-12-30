@@ -7470,16 +7470,22 @@
       "usd": 6853,
       "status": "completed",
       "responseHash": "e17ea27bf6dc27949b776898aed8c6596f6925bb3d19f22639f12898b20d942f"
+    },
+    {
+      "key": "system/bedienung-2/Oskar",
+      "request": "fcf61783e251cd4e5bd14e191b9562df432ea68ed6c7b59797b93de28e27e257",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "hold": 33526,
+      "inputCap": 19968,
+      "outputCap": 1900,
+      "input": 3925,
+      "output": 389,
+      "usd": 4695,
+      "status": "completed",
+      "responseHash": "5eed0e3f8ef1812ef9e1a935da56b74947008ac3d58d247228dc72be284dfb72"
     }
   ],
-  "pending": {
-    "key": "system/bedienung-2/Oskar",
-    "request": "fcf61783e251cd4e5bd14e191b9562df432ea68ed6c7b59797b93de28e27e257",
-    "model": "gpt-5.4-mini-2026-03-17",
-    "hold": 33526,
-    "inputCap": 19968,
-    "outputCap": 1900
-  },
+  "pending": null,
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -8450,7 +8456,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/bedienung-2/Oskar reserviert",
+  "stage": "system/bedienung-2/Oskar verbucht",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {

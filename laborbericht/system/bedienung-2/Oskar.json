@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Prüfung von required zählt vorhandene Aktionen nur als Menge, nicht als Häufigkeit. Dadurch kann eine fehlende zweite Pflichtaktion trotz doppelter Anforderung als erfüllt erscheinen.",
+    "annahme": "Die Korrektur muss die Mehrfachheit in required berücksichtigen, ohne die bisherige Reihenfolgeprüfung zu verändern. Lehrkraftseitig wäre vor der Änderung 'equivalent' und danach bei derselben Probe 'touch' sichtbar.",
+    "gegenfall": "Besteht die Kontrollprobe mit nicht doppelten Pflichtaktionen weiterhin unverändert, liegt kein Rückfall vor. Erzwingend wäre eine Rücknahme, wenn ein zuvor bestandener Fall nach der Änderung fälschlich scheitert oder die doppelte Anforderung weiter übersehen wird.",
+    "naechsterSchritt": "hasAll auf zählen statt bloßes Vorhandensein umstellen und die vorhandene Gegenprobe mit doppelter Anforderung erneut ausführen. Danach den bestehenden Reihenfolgefall unverändert nachprüfen.",
+    "offen": "Ein Beleg für die reale Bedienbarkeit auf kleinen Geräten mit Touch und Tastatur fehlt noch. Ebenfalls offen bleiben die getrennte Remy-Übernahme, die Emmi-Rücknahme und die Lehrkraftsicht als kurzer Befund mit Beispiel."
+  },
+  "request": "fcf61783e251cd4e5bd14e191b9562df432ea68ed6c7b59797b93de28e27e257",
+  "status": "completed"
+}
