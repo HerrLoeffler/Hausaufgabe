@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Stärkste vorhandene Methode ist die getrennte Ausgabe von invalid, failed, missing, collision und covered pro Revision. Ähnlichster Fehlschlag: Ein Zusatzfeld in variant oder evidence.variant kippt einen sonst prüfbaren Fall fälschlich auf invalid.",
+    "annahme": "Kleinste wirksame Änderung: Eingabe variant und evidence.variant nur auf id, seed und revision prüfen und Zusatzfelder ignorieren; eine größere Alternative wäre eine neue Normalisierung aller Objekte, sie ist aufwendiger ohne belegten Zusatznutzen. Eingabe: input mit variant, required, evidence; Regel: Pflichtfelder typgenau prüfen, Zusatzfelder dort ignorieren; Ausgabe: nicht mehr invalid allein wegen Zusatzfeldern.",
+    "gegenfall": "Wenn derselbe Minimalfall nach der Änderung weiter invalid bleibt oder ein bisher bestandener Fall mit nur Pflichtfeldern zurückfällt, ist die Reparatur zu verwerfen. Rücknahmebedingung: jeder Rückfall in einem bereits bestandenen Kontrollfall schließt die Übernahme aus.",
+    "naechsterSchritt": "Die Pflichtfeldprüfung im Nachweis-Schritt gezielt auf erforderliche Felder begrenzen und genau den beanstandeten Fall erneut gegen den alten Kontrollfall prüfen. Danach erst prüfen, ob für das Entwicklungsziel überhaupt mehr Interaktionsprüfung nötig ist oder der einfachere Weg reicht.",
+    "offen": "Es fehlt der ausgeführte Vorher-Nachher-Beleg derselben Revision. Fehlende Schnittstellen-Nachweise bleiben offen für Remy-Import, Emmi-Änderung, Wiederöffnung, sichere Abgabe und unabhängige Korrektur."
+  },
+  "request": "720717454b48e7505a7435d45229fcb152ee4f23f676eeaf04495ffd130f58c1",
+  "status": "completed"
+}
