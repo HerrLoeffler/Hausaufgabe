@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die vorhandene Funktion prüft offene Wertungen zu spät und meldet bei null fälschlich „mismatch“. Der Werkbankfall zeigt, dass hier stattdessen „manual“ erwartet wird.",
+    "annahme": "Der beauftragte Schritt ist die Reihenfolge der vorhandenen Prüfung, nicht ein neues Aufgabenmodell. Nach der Reparatur muss erst die manuelle Markierung greifen und erst danach ein echter Zahlenkonflikt.",
+    "gegenfall": "Schon tragfähig ist die Behandlung geschlossener, übereinstimmender Werte ohne null; dort kann „consistent“ erhalten bleiben. Ein einfacherer bekannter Weg widerlegt die Lücke nicht, solange der offene Fall mit null korrekt auf „manual“ umschwenkt.",
+    "naechsterSchritt": "Die Prüf­reihenfolge im bestehenden Datenfluss so umstellen, dass jedes null vor dem Gleichheitsvergleich zu „manual“ führt. Danach den Werkbankfall erneut prüfen und zusätzlich einen geschlossenen Kontrollfall gegenprüfen.",
+    "offen": "Es fehlt der belegte Nachweis für Remy beim Erstellen und beim Überarbeiten mit Emmi, also für Übernahme, Änderung, Rücknahme und Wiederöffnung. Ebenfalls fehlt die sichtbare Schnittstelle zwischen Eingabe, sicherer Abgabe und Korrektur sowie der Lauf über die zehn Familien mit unbekannten Gegenfällen."
+  },
+  "request": "830d032a45aa67abfd22de6231ba87719cdf1d87aaff0a7505b680cb0aa39b4a",
+  "status": "completed"
+}
