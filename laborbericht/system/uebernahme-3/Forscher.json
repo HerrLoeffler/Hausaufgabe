@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der vorhandene Weg vergleicht die Felder in fester Reihenfolge und meldet den ersten Unterschied als Feldname. Im Material fehlt aber ein ausgeführter Controller-Beleg für den ersten Verlust beim Erstellen.",
+    "annahme": "Der Nachweis gelingt nur, wenn ein kontrollierter Erstellfall mit genau einer gezielten Feldabweichung protokolliert wurde. Die Behandlung ungültiger verschachtelter Werte in Arrays bleibt dabei als möglicher Fehler offen.",
+    "gegenfall": "Führt derselbe Erstellfall nach Änderung nicht zu einem klar benennbaren ersten Verlust, oder wechselt das Ergebnis beim Wiederlauf auf derselben Revision, ist die Reparatur nicht belegt. Dann darf keine Freigabe daraus folgen.",
+    "naechsterSchritt": "Die stärkste vorhandene Fassung beibehalten und genau einen Erstellfall mit nur einer Feldänderung erneut prüfen. Danach denselben Kontrollfall auf Wiederholung und auf die offene Array-Validierung gegenprüfen.",
+    "offen": "Der ausgeführte Befund aus dem Controller fehlt für Remy beim Erstellen. Ebenso fehlt der getrennte Nachweis für Emmi-Änderung und die Lehrkraftsicht mit Beispiel und nächstem Schritt."
+  },
+  "request": "96f3591465680f86332a6e6d1a101d47c3849f55ffe8593337beb6c01add2299",
+  "status": "completed"
+}
