@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Bewährtes: Der Vertrag trennt invalid, stale, recheck, lost und restored klar und hält base, edit und undo getrennt. Für das Entwicklungsziel ist damit sichtbar: Eine Textänderung muss erneut geprüft werden, und undo darf nur dann als restored zählen, wenn es exakt zu base zurückkehrt.",
+    "annahme": "Die stärkste belegte Aussage ist die Stabilitätsprüfung auf identische Eingaben und unveränderte Rücknahme. Ich nehme an, dass die Hauptgrenze der Übertragbarkeit bei zyklischen Daten liegt, weil dort die rekursive Prüfung vor einer String-Rückgabe abbrechen kann.",
+    "gegenfall": "EINWAND Eingabe: gültige variant sowie base, edit und undo, aber base.data enthält einen Selbstverweis auf sich selbst. Soll: 'invalid'; Ist: die Prüfung läuft in der Rekursion fest und liefert keinen Vertragsstring zurück.",
+    "naechsterSchritt": "Nächste Gegenprobe: denselben zyklischen Fall nach Schutz gegen Rekursion erneut prüfen und danach den minimalen Emmi-Fall mit geänderter prompt und anschließender Rücknahme testen. Erst wenn base, edit und undo getrennt stabil als invalid, recheck, lost oder restored ausgegeben werden, ist der Schritt tragfähig.",
+    "offen": "Es fehlt der Nachweis eines ausgeführten Controller-Belegs für den zyklischen Fall und für den minimalen Änderungs-und-Rücknahme-Fall. Ebenso fehlt eine Praxisabnahme der getrennten Schnittstellen für Remy-Übernahme, Emmi-Änderung, Wiederöffnen und menschliche Entscheidung."
+  },
+  "request": "e721b95989e2db5dea5f83379a7706f2930ff51af4e2954596d2ecd9dd601505",
+  "status": "completed"
+}
