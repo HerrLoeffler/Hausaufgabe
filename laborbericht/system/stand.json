@@ -1,15 +1,15 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52766804342,
-  "phase": "bedienung-3 · Zurückgestellt",
-  "status": "In Arbeit",
+  "phase": "Serie beendet · menschliche Abnahme offen",
+  "status": "Bearbeitet",
   "order": {
     "key": "0b9f576c30122027",
     "process": "labor",
     "run": 52766804342,
     "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
   },
-  "updated": "2026-12-30T14:35:05.595393+00:00",
+  "updated": "2026-12-30T14:35:07.219266+00:00",
   "count": 608,
   "calculatedUSD": 10243944,
   "open": false,

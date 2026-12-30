@@ -8942,9 +8942,9 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "bedienung-3 · Zurückgestellt",
+  "stage": "Serie beendet · menschliche Abnahme offen",
   "run": 52766804342,
-  "status": "In Arbeit",
+  "status": "Bearbeitet",
   "recovery": {
     "origin": "a91498074d6292e0541f891fb7aae8d4c12913f7",
     "run": 52656263182,
