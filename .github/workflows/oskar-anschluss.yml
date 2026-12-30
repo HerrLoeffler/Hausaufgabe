@@ -1,0 +1,50 @@
+name: Oskar · Hostingabgleich
+on:
+  push:
+    branches: [feature/oskar-actions-0b9f576c]
+    paths: ['.github/workflows/oskar-anschluss.yml']
+permissions:
+  contents: read
+jobs:
+  ziel:
+    if: github.repository == 'HerrLoeffler/Hausaufgabe' && github.ref == 'refs/heads/feature/oskar-actions-0b9f576c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Aktuellen Stand auf gradecrew.de prüfen
+        run: |
+          set -eu
+          for p in app.js startup.js workspace.html wilma-answer-review.mjs; do
+            curl -fsS --max-time 25 "https://gradecrew.de/$p" -o "$RUNNER_TEMP/$p"
+            sha256sum "$RUNNER_TEMP/$p"
+          done
+      - name: Vorhandene Hosting-Verbindung nur lesend prüfen
+        if: always()
+        env:
+          HOST_IDENTITY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HAUSAUFGABE_STAGING }}
+        run: |
+          set -eu
+          if [[ -z "$HOST_IDENTITY" ]]; then echo "Hostingzugriff ist in dieser Umgebung nicht hinterlegt."; exit 1; fi
+          export CLOUDSDK_CONFIG="$RUNNER_TEMP/gc-hosting-ro"
+          trap 'rm -rf "$CLOUDSDK_CONFIG"' EXIT
+          python3 - <<'PY'
+          import json,os,subprocess,urllib.request,urllib.error,sys
+          info=os.environ.pop('HOST_IDENTITY')
+          project='hausaufgabe-staging'
+          identity=json.loads(info)
+          if identity.get('project_id')!=project or identity.get('type')!='service_account':
+              raise SystemExit('Projektbindung fehlt')
+          root=subprocess.check_output(['gcloud','info','--format=value(installation.sdk_root)'],text=True).strip()
+          sys.path.insert(0,root+'/lib/third_party')
+          from google.oauth2.service_account import Credentials
+          from google.auth.transport.requests import Request
+          try:
+              token=Credentials.from_service_account_info(identity,scopes=['https://www.googleapis.com/auth/firebase.hosting'])
+              token.refresh(Request())
+          except Exception as e:raise SystemExit('Hosting-Anmeldung nicht bestätigt '+type(e).__name__)
+          req=urllib.request.Request('https://firebasehosting.googleapis.com/v1beta1/sites/'+project+'/releases?pageSize=1&fields=releases(name,version(name))',headers={'Authorization':'Bearer '+token.token})
+          try:
+              with urllib.request.urlopen(req,timeout=25) as f:d=json.load(f)['releases'][0]
+          except urllib.error.HTTPError as e:raise SystemExit('Nur-Lese-Abgleich HTTP '+str(e.code))
+          print('Hosting',d['name'].split('/')[-1],d['version']['name'].split('/')[-1])
+          PY
