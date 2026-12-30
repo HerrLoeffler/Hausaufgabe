@@ -5988,16 +5988,22 @@
       "usd": 37753,
       "status": "completed",
       "responseHash": "17fcc5d0055d17e5a9577738f10a6898c6e68c10595056e97200fa35d37b3cfc"
+    },
+    {
+      "key": "system/nachweise-3/Testschueler",
+      "request": "cc7c4fca3e4a71a767be1019ce31b81886f8e2c130975fff1ea19bb3566e696e",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "hold": 21907,
+      "inputCap": 4476,
+      "outputCap": 1900,
+      "input": 319,
+      "output": 430,
+      "usd": 2175,
+      "status": "completed",
+      "responseHash": "b9b402498cfe38f6516a9eb54c53b693eb25911749bda73ca5c7bb98a595156e"
     }
   ],
-  "pending": {
-    "key": "system/nachweise-3/Testschueler",
-    "request": "cc7c4fca3e4a71a767be1019ce31b81886f8e2c130975fff1ea19bb3566e696e",
-    "model": "gpt-5.4-mini-2026-03-17",
-    "hold": 21907,
-    "inputCap": 4476,
-    "outputCap": 1900
-  },
+  "pending": null,
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -6308,7 +6314,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/nachweise-3/Testschueler reserviert",
+  "stage": "system/nachweise-3/Testschueler verbucht",
   "run": 52656263182,
   "status": "In Arbeit"
 }
