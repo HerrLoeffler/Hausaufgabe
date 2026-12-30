@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Probe aus der Werkbank ergibt fachlich nachvollziehbar \"equivalent\", weil required in touch und keyboard vollständig enthalten ist und keine frühere Hürde greift. Für das Entwicklungsziel prüft die Implementierung aber nur Aktionslisten, nicht die nachgewiesene gleiche Denkhandlung nach Remy-/Emmi-Änderung oder auf kleinem Gerät.",
+    "annahme": "Ich nehme an, der beauftragte Schritt ist die Hürdenprüfung für kleines Gerät, Touch und Tastatur im Administrationslabor. Dafür reicht der JSON-Vertrag technisch, aber nur zur Vorprüfung von Deklarationen, nicht als Praxisbeleg für Niveau, Testeignung und faire Wilma-Entscheidung.",
+    "gegenfall": "Kein reproduzierbarer Vertragsfehler im gelieferten inspect-Code mit der vorliegenden Werkbank-Probe erkennbar. Fehlende Praxisnachweise, Freigabesperren und Revisionsbelege sind hier Schnittstellenlücken, kein JSON-Gegenfall gegen den Ausgabevertrag.",
+    "naechsterSchritt": "Ergänze genau diesen Schritt um revisionsgebundene Belegfelder aus dem Controller, damit bei unveränderter Ausgabeordnung nur \"equivalent\" möglich ist, wenn Blindprobe, Touch, Tastatur, Remy-Übernahme und Emmi-Änderung samt Rücknahme für dieselbe Revision vorliegen. Zeige der Lehrkraft dazu pro Probe einen kurzen Befund: tragfähig, gescheitert oder menschliche Entscheidung noch offen.",
+    "offen": "Es fehlt eine übergebene Schnittstelle, die dieselbe Denkhandlung ohne Lösungshinweis und ohne zerstörende Ersatzdarstellung nach Änderung tatsächlich belegt. Offen bleibt auch der Nachweis, wie Wilma bei entfernter Interaktion richtige und plausible falsche Strategie noch trennscharf und ohne Zweitnote bewertet."
+  },
+  "request": "31a6da57161f39afca555b0fc02e24cb43e63a90fca6c02a0bdfbdb7b51193a3",
+  "status": "completed"
+}
