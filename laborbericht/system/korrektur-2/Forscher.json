@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Funktion prüft Eingaben und Scores grundsätzlich, vergleicht aber Varianten zu streng. Zusatzfelder in einer sonst gültigen Variante führen fälschlich zu stale oder dependent.",
+    "annahme": "Der Variantenvergleich soll nur id, seed und revision beachten. Die Score-Regeln und die Trennung von Eingabeprüfung und Fachprüfung funktionieren bereits.",
+    "gegenfall": "Ein Fall mit gleichen Pflichtfeldern und nur Zusatzfeldern darf nicht mehr am Variantenvergleich scheitern. Bleibt er dennoch stale oder dependent, ist die Lücke nicht behoben.",
+    "naechsterSchritt": "Den Vergleich der Varianten auf die drei Pflichtfelder beschränken und denselben Werkbank-Fall erneut prüfen. Danach den gleichen Weg noch einmal mit importierter Altprobe und zweitem Sendeversuch testen.",
+    "offen": "Ein direkter Vorher-Nachher-Beleg aus einem echten Lauf fehlt noch. Die getrennten Nachweise für Remy-Import, Emmi-Änderung und Wiederöffnung auf anderem Gerät sind ebenfalls noch offen."
+  },
+  "request": "44716428684f1f98fb250a456193b1bf33594eb7cd27355098a9968ef0b73469",
+  "status": "completed"
+}
