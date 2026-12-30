@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung prüft variant nur auf Pflichtfelder und verbietet keine Zusatzschlüssel. Damit werden strukturell ungültige Varianten nicht sicher als invalid erkannt.",
+    "annahme": "Der Vertrag meint mit variant={id,seed,revision} und gleiche Struktur genau diese drei Schlüssel. Dann ist jeder Zusatzschlüssel ein ungültiges Datum vor allen Fachregeln.",
+    "gegenfall": "EINWAND Eingabe: input.variant={id:\"v\",seed:0,revision:\"r\"}, required=[\"g\"], evidence=[{variant:{id:\"v\",seed:0,revision:\"r\",extra:\"x\"},gate:\"g\",receipt:\"b\",passed:true}]. Soll: invalid wegen ungültiger evidence.variant-Struktur; Ist: missing, weil der Eintrag akzeptiert und dann nur als nicht relevant verworfen wird.",
+    "naechsterSchritt": "Variante strikt auf genau die drei Schlüssel prüfen, in input und evidence. Danach dieselbe Gegenprobe erneut ausführen; nur invalid besteht.",
+    "offen": "Es fehlt der Nachweis, ob Zusatzschlüssel laut Steuerung tatsächlich unzulässig sein sollen. Weitere vermutete Fehler ohne diesen Strukturentscheid bleiben offen."
+  },
+  "request": "2b8f2a2b7a093cafaab35ac08e2a4d4c16915777e045e31b4ccb8fcdc6a95aee",
+  "status": "completed"
+}
