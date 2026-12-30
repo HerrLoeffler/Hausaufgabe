@@ -1,0 +1,12 @@
+{
+  "answer": {
+    "beobachtung": "Ich soll zwei verschiedene ganze Zahlen finden, die nur zu einer der beiden Regeln passen, und damit die Behauptung widerlegen. Dafür würde ich die sichtbaren Grenzen der Regeln vergleichen.",
+    "annahme": "Ich muss bei der genauen Bedeutung von „ab – 3 / 5“ raten, weil die Schreibweise unklar ist. Auch die Zuordnung der passenden Regel ist ohne mehr Kontext nicht sicher.",
+    "gegenfall": "Möglicherweise ist mit der Schreibweise etwas anderes gemeint, etwa ein Bruch oder ein Bereich mit anderer Lesart. Dann würde meine Auswahl der Zahlen die Behauptung nicht sauber widerlegen.",
+    "naechsterSchritt": "Ich würde die beiden Regelbereiche einzeln auf ganze Zahlen prüfen und je eine Zahl suchen, die nur in einer Regel liegt. Danach würde ich den Unterschied in einem kurzen Gegenbeispiel formulieren.",
+    "offen": "Es fehlt eine eindeutige Lesart von „ab – 3 / 5“. Ohne diese Klarheit ist nicht sicher, welche Zahlen genau zulässig sind."
+  },
+  "request": "687eea372cb5581ae9adcfb5d632a2b1b3812b8a519f797554e2b543e569a71a",
+  "status": "completed",
+  "reused": "system/uebernahme-3/Testschueler"
+}
