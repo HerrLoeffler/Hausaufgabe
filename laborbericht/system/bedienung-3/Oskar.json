@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Vorher konnte dieselbe benötigte Aktion trotz doppeltem Bedarf als vollständig gelten. Nach der Reparatur werden benötigte Einträge in touch und keyboard als Häufigkeit geprüft, nicht nur als Vorhandensein.",
+    "annahme": "Die vorliegende Gegenprobe mit doppelt geforderter Aktion ist der relevante Beleg für den Fehler. Als bisher funktionierende Kontrolle dient ein Fall mit nur einfach geforderten Aktionen, der weiterhin unverändert durchgeht.",
+    "gegenfall": "Wenn ein bisher bestandener Kontrollfall nach der Änderung auf touch oder keyboard zurückfällt, muss die Übernahme verworfen werden. Ebenso würde ein neuer Durchlauf mit doppeltem Bedarf und weiterem 'equivalent' die Reparatur widerlegen.",
+    "naechsterSchritt": "Die reparierte Fassung erneut gegen die bekannte Gegenprobe laufen lassen und danach den bestehenden Reihenfolgefall unverändert prüfen. Danach den Befund für die Lehrkraft als kurzen Vorher-Nachher-Nachweis festhalten.",
+    "offen": "Ein direkter Nachweis zur Bedienbarkeit auf kleinen Geräten mit Touch und Tastatur fehlt noch. Ebenfalls offen bleibt die getrennte Prüfung von Remy-Übernahme, Emmi-Änderung und Rücknahme."
+  },
+  "request": "dc1a21cf215cdf7ecb29e563c6085ca815a2e616f2ca4138673d315a86f4a511",
+  "status": "completed"
+}
