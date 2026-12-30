@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Im Schritt wiederanlauf ist ein belegter Fehler vorhanden: local.variant oder remote.variant mit Zusatzfeld führt trotz sonst gleicher Probe zu \"isolate\". Der stärkste bestehende Kontrollfall bleibt die übergebene Probe mit gleicher seq und gleicher answer, die stabil \"synced\" liefert.",
+    "annahme": "Die kleinste wirksame Änderung ist ein Vergleich nur über variant.id, variant.seed und variant.revision statt über das vollständige variant-Objekt. So wird Vermischung weiter erkannt, während vertraglich irrelevante Zusatzfelder keinen Datenverlust beim Gerätewechsel auslösen.",
+    "gegenfall": "Gegenprobe ist die übergebene Probe mit zusätzlichem local.variant.meta oder remote.variant.meta bei unveränderten Pflichtfeldern; erwartet ist nicht \"isolate\". Rücknahmebedingung ist ein Rückfall des bestehenden Kontrollfalls der Originalprobe von \"synced\" auf etwas anderes.",
+    "naechsterSchritt": "Eingabe sind Hauptobjekt, local und remote; Regel ist Feldvergleich nur für student, attempt, rule sowie variant.id, seed, revision; Ausgabe bleibt danach \"synced\", \"conflict\", \"local\", \"remote\" oder \"isolate\". Danach denselben Gegenfall und die unveränderte Werkbankprobe revisionsgebunden erneut prüfen.",
+    "offen": "Es fehlt der Vorher-Nachher-Beleg aus derselben neuen Revision nach der Änderung. Fehlende Schnittstellenprüfung bleibt für Remy-Entwurf, sichere Abgabe und Korrektur je Ein- und Ausgabe getrennt offen."
+  },
+  "request": "c96c05e2c3222a0412e3d92e14c8c67d7ec930c9e057a35a2f7d65e88eee0503",
+  "status": "completed"
+}
