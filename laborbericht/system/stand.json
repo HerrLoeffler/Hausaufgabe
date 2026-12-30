@@ -1,7 +1,7 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52656263182,
-  "phase": "system/nachweise-2/Wissensmanager verbucht",
+  "phase": "nachweise-2 · Reparatur erforderlich",
   "status": "In Arbeit",
   "order": {
     "key": "0b9f576c30122026",
@@ -9,7 +9,7 @@
     "run": 52656263182,
     "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
   },
-  "updated": "2026-12-30T01:53:17.554343+00:00",
+  "updated": "2026-12-30T01:53:19.084415+00:00",
   "count": 462,
   "calculatedUSD": 7982154,
   "open": false,
@@ -316,6 +316,47 @@
         "Wissensmanager"
       ],
       "revision": "b4e721125790c1cbb7640f0d433e01db6fd93cf6c138b3f124f280b40c528b26"
+    },
+    {
+      "id": "nachweise",
+      "title": "Widersprüche in Belegen",
+      "version": "nachweise-2",
+      "nonce": "220daf9f7fbd1dd3bd042167",
+      "passed": 0,
+      "total": 1222,
+      "repeat": 0,
+      "technical": false,
+      "reason": "Begründeter Einwand muss unabhängig geprüft werden",
+      "example": null,
+      "decision": "Reparatur erforderlich",
+      "objections": [
+        [
+          "Kritiker",
+          "EINWAND Eingabe: {\"variant\":{\"id\":\"v\",\"seed\":0,\"revision\":\"r\",\"x\":\"zusatz\"},\"required\":[\"g1\"],\"evidence\":[{\"variant\":{\"id\":\"v\",\"seed\":0,\"revision\":\"r\",\"x\":\"zusatz\"},\"gate\":\"g1\",\"receipt\":\"b1\",\"passed\":true}]}. Soll: Zusatzfeld ignorieren und \"covered\"; Ist: \"invalid\"."
+        ],
+        [
+          "Fachdidaktiker",
+          "EINWAND Eingabe: input.variant={id:'v',seed:0,revision:'r',extra:'x'}, required=['teacher'], evidence=[{variant:{id:'v',seed:0,revision:'r'},gate:'teacher',receipt:'a',passed:true}]. Soll: 'covered', weil Zusatzfelder in input ignoriert werden; Ist: 'invalid', weil isVariant exakt nur drei Schlüssel erlaubt."
+        ],
+        [
+          "Wissensmanager",
+          "EINWAND Eingabe: variant={id:\"v\",seed:0,revision:\"r\"}, required=[\"g\"], evidence=[{variant:{id:\"v\",seed:0,revision:\"r\",extra:\"x\"},gate:\"g\",receipt:\"b\",passed:true}]. Soll: invalid; Ist: missing."
+        ]
+      ],
+      "observation": "Bewährt ist die Trennung von invalid, failed, missing, collision und covered sowie die Bindung an die aktuelle Revision. Der stärkste Widerspruch ist, dass Zusatzschlüssel in variant nicht als invalid erkannt werden.",
+      "next": "Die Prüfung von variant und evidence.variant auf genau die drei erlaubten Schlüssel verschärfen und dieselbe Gegenprobe erneut ausführen. Danach den bisherigen Kontrollfall erneut prüfen, damit kein Rückfall verborgen bleibt.",
+      "risks": "Ein ausgeführter Nachweis für den kleinsten Änderungs-und-Rücknahme-Fall fehlt. Offen bleiben auch die getrennten Schnittstellen für Remy-Übernahme, Emmi-Änderung, Wiederöffnung und unabhängige Wilma-Korrektur.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "revision": "e5aed5dea3993319760f5089385a42ec9dc8302f9ec39d355baa50419c6474b1"
     }
   ]
 }
