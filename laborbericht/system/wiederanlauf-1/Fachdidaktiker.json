@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Werkbank-Probe aus restore ergibt bei gleicher Revision, gleichem Lernenden, gleichem Versuch, gleicher Bewertungsfassung, gleicher seq und gleicher answer folgerichtig \"synced\". Damit trägt dieser Schritt als Revisions- und Identitätssperre gegen Vermischung beim Gerätewechsel, aber nur für den Vergleich zweier JSON-Stände.",
+    "annahme": "Ich verbessere genau diesen Schritt, indem \"isolate\" im Labor als harter Sperrbeleg für Import, Remy-Übernahme und Wilma-Korrektur weitergereicht wird; so wird ein nachweislicher Mix aus Lernenden oder Bewertungsfassungen verhindert statt nur benannt. Für restore bleibt zusätzlich nötig, dass nur der vom Controller bestätigte Siegerstand weiter zur Abgabe darf.",
+    "gegenfall": "Kein reproduzierbarer Vertragsfehler der gezeigten inspect-Implementierung ist aus den übergebenen JSON-Daten belegbar. Der Vertrag prüft jedoch weder erste gültige Abgabe noch Notensperre bei Zweitübermittlung; das ist eine fehlende Schnittstelle, kein Fehler dieses Schritts.",
+    "naechsterSchritt": "Im Labor diesen Befund knapp zeigen: Status, verglichene Kennungen, Beispielunterschied und konkrete Entscheidung \"Abgleich fortsetzen\" oder \"Trennen und menschlich prüfen\". Danach den Praxisnachweis aus restore mit echtem Gerätewechsel, Wiederöffnen und unabhängiger Wilma-Korrektur an dieselbe Revision binden.",
+    "offen": "Es fehlt der belegte Controller-Übergang von \"local/remote/synced/conflict/isolate\" zu Speichern, Wiederöffnen, erster gültiger Abgabe und Notensperre bei Zweitübermittlung. Es fehlt auch der Praxisbeleg, dass nach Remy-/Emmi-Änderung Niveau, trennbare Fehlstrategie und faire Wilma-Entscheidung in derselben aktuellen Revision erhalten bleiben."
+  },
+  "request": "06e36e256baa7652fd54b05cb703495415a434b9a84c2f246cf6ecaa0475894d",
+  "status": "completed"
+}
