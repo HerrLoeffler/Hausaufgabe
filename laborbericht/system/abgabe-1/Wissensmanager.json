@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die vorliegende Implementierung trennt Wiederholung, Änderung derselben Abgabe und fremde Versuche bereits nach student, attempt und der aktuellen Variante. Die Werkbankprobe mit identischer Variante und gleicher Abgabe würde damit als duplicate behandelt, nicht als stale.",
+    "annahme": "Ich nehme an, dass genau der gegebene inspect(input)-Vertrag maßgeblich ist und zusätzliche Felder in input oder variant ignoriert werden dürfen. Dann ist die beauftragte Trennung transportweg-unabhängig grundsätzlich umgesetzt.",
+    "gegenfall": "Es liegt kein reproduzierbarer Vertragsfehler aus dem übergebenen Material vor. Ein konkreter Eingabefall mit Soll und Ist, der die aktuelle Implementierung sicher verletzt, ist hier nicht belegt.",
+    "naechsterSchritt": "Als nächste Gegenprobe dieselbe Probe einmal unverändert erneut senden und einmal unter gleicher Abgabekennung den Inhalt ändern. Danach getrennt eine fremde student-attempt-Kombination prüfen, um duplicate, conflict und new sauber zu belegen.",
+    "offen": "Fehlend sind noch die Praxisnachweise für Remy-Übernahme, Emmi-Änderung, Speichern und Wiederöffnen, Touch und Tastatur, unabhängige Wilma-Korrektur und die ausdrückliche menschliche Entscheidung. Eine Freigabe ist damit noch nicht belegt."
+  },
+  "request": "17d0f57f964e30f84d78ebbf2c0eb97356f06897e75ee0f66d1bb8470e22cb8d",
+  "status": "completed"
+}
