@@ -6,10 +6,10 @@ Stand 30. Dezember 2026. Deutsch- und englischsprachige Recherche für schulisch
 
 | Stufe | Umfang | Was geprüft wurde |
 |---|---:|---|
-| Suche | 263 verschiedene dokumentierte Suchtexte | Aus den Trefferlisten übernommene Adressen in den vier Themenfeldern. Leere Anfragen sowie Anfragen ohne übernommene Adresse sind nicht mitgezählt. [Suchprotokoll](suche.tsv) |
-| Fundstellen | 2.681 unterschiedliche Webadressen | Zusammengeführte Kandidaten aus Suchergebnissen und ergänzend verfolgten Verweisen. Eine Adresse kann zu einer Kurzfassung, demselben Werk bei einem anderen Anbieter oder zu einem nicht verwertbaren Treffer führen. [Sichtung](sichtung.tsv) |
+| Suche | 264 verschiedene dokumentierte Suchtexte | Aus den Trefferlisten übernommene Adressen in den vier Themenfeldern. Leere Anfragen sowie Anfragen ohne übernommene Adresse sind nicht mitgezählt. [Suchprotokoll](suche.tsv) |
+| Fundstellen | 2.682 unterschiedliche Webadressen | Zusammengeführte Kandidaten aus Suchergebnissen und ergänzend verfolgten Verweisen. Eine Adresse kann zu einer Kurzfassung, demselben Werk bei einem anderen Anbieter oder zu einem nicht verwertbaren Treffer führen. [Sichtung](sichtung.tsv) |
 | Automatische Textsichtung | 1.117 Adressen mit ausreichendem Text und mindestens einem Wortfeld | Ergänzende Breitenprüfung an einer Teilmenge, einschließlich Treffer außerhalb der engeren Fachauswahl. Auch diese Zahl sagt nichts darüber, wie viele Werke vollständig gelesen wurden. |
-| Fachauswahl | 110 direkt ausgewertete Adressen | Gezielte Lektüre der jeweils wichtigen Abschnitte, bei begrenztem Zugang teils nur Abstract oder publizierte Zusammenfassung. Jede [Quellenkarte](quellen.json) benennt Fundstelle, Kernaussage und Grenze. Zwei doppelt ausgewertete amtliche Adressen werden nur einmal gezählt. |
+| Fachauswahl | 111 direkt ausgewertete Adressen | Gezielte Lektüre der jeweils wichtigen Abschnitte, bei begrenztem Zugang teils nur Abstract oder publizierte Zusammenfassung. Jede [Quellenkarte](quellen.json) benennt Fundstelle, Kernaussage und Grenze. Zwei doppelt ausgewertete amtliche Adressen werden nur einmal gezählt. |
 
 Die automatische und die fachliche Sichtung laufen teilweise parallel. Die engere Auswahl ist keine Zufallsstichprobe aus den 1.117 Treffern. Es handelt sich um eine breite, zweckgebundene Recherche mit gezielter Vertiefung. Weder Vollständigkeit des Internets noch eine systematische Übersichtsarbeit mit vorregistriertem Protokoll oder eine eigene Metaanalyse werden beansprucht.
 

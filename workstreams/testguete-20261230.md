@@ -21,3 +21,7 @@ Nächster Schritt ist der Abgleich der schulischen Aufgabenentwicklung mit Prim�
 ## Zwischenstand 22:30 UTC
 
 Remote-Start da59cf61. Ohne Git-CLI-Anmeldung erfolgt die Sicherung über den verbundenen GitHub-Zugang mit identischem, vor Ref-Update abgeglichenem Git-Baum. Lokal erzeugte Commit-IDs können abweichen. Suchprotokoll, 110 Quellenkarten und vier Fachkapitel liegen vor. Gegenlesungen mit Stichproben, Prüfung der Quellenkennungen und Rechenproben durchgeführt. Sprachbewertung, Versuchsgruppen und Grenzen der Studien D04, W19 und W23 präzisiert. Keine Änderung der Release-Stufe. Der nächste Schritt ist die Ableitung und Prüfung des durchsuchbaren Regelbestands.
+
+## Zwischenstand 22:36 UTC
+
+Quellen- und Kapitelstand im Remote-Commit 3caa2e51. Ergänzt um A31 zur korrigierten Trennschärfe, insgesamt 111 Quellen, 58 Regeln mit 182 Belegverweisen, 30 synthetische Prüffälle, sechs Kapitel. 2.682 verschiedene URLs aus 264 dokumentierten Suchtexten, davon 1.117 mit automatischer Textsichtung gemäß Methodik. Keine Gleichsetzung mit Volllektüren. Fachliche Gegenprüfung des Aufgabenbeispiels führte zu präziseren Regeln für Folgefehler, Ausschlussverfahren und Begründungspunkte. VIS05/10/12/13 aus dem bestehenden Aufgabenkatalog verwendet. Acht lokale Tests zu Schema, Verweisen, Rollenabruf und Rechenproben bestanden. Der nächste Schritt ist die Abnahme des Offline-Exports und der Rückverweise aus dem bestehenden Fundus.

@@ -1208,5 +1208,16 @@
     "finding": "Gelegenheiten zum Lernen standen mit Mathematikleistung in Zusammenhang. Die zwei untersuchten sprachlichen Anpassungen brachten im Bericht keinen Leistungseffekt.",
     "limit": "Eine Anpassung ist kein garantierter Ausgleich. Der Befund schließt andere sprachliche Hürden nicht aus.",
     "url": "https://files.eric.ed.gov/fulltext/ED495848.pdf"
+  },
+  {
+    "id": "A31",
+    "org": "Hartig & Jude",
+    "year": "2004",
+    "title": "Testtheorie und Testkonstruktion · Itemanalyse und Itemkennwerte",
+    "type": "Methodenmaterial",
+    "locator": "PDF S. 5–6, Itemtrennschärfe und Itemselektion",
+    "finding": "Die korrigierte Trennschärfe bezieht die Aufgabe auf den übrigen Test. Ein negatives Ergebnis kann auf umgekehrtes Verständnis oder eine verkehrte Wertung hinweisen.",
+    "limit": "Deskriptive Kennzahl. Keine allgemeine Grenze zur automatischen Entfernung einer Aufgabe.",
+    "url": "https://www.ph-freiburg.de/fileadmin/shares/Institute/ABuG/Forschungsmethoden/Dateien/Hartig___Jude_2004_Itemanalyse.pdf"
   }
 ]
