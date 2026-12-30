@@ -969,3 +969,7 @@ Production: f048ed1a, Hosting-only. Logo, Headline und Original-Crew bleiben bei
 
 ### GC-DESIGN-05 · Überarbeitung des Lehrerbereichs · 30.12.2026
 - [ ] Neue Richtung mit GradeCrew Zentrale und dem Klarblau-Design abgleichen. [Offene Abstimmung](workstreams/dashboard-exploration-20261209.md). Eine integrierte Übersicht, Klassen und durchsuchbare Vorlagen als isolierten Entwurf prüfen. Keine Produktänderung beauftragt.
+
+### GC-DESIGN-05 · Prüffassung · 30.12.2026
+- [x] Überarbeiteter Entwurf privat gesichert. Die fünf Kernwege sind mit fiktiven Daten geprüft. [Abgleich, Grenzen und Übergabe](workstreams/dashboard-exploration-20261209.md). Koordinationsfrage und Notiz in der Designakte sichtbar. Keine Produktänderung.
+- [ ] Rückmeldung beider Beteiligten offen. Nächster Schritt ist der Vergleich am iPad.

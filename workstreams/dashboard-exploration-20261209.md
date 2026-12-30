@@ -43,3 +43,17 @@ Der Fachchat Dashboard (Chatlink unbekannt) führt die Studie auf diesem Zweig a
 Beleggrundlage sind die übergebenen Design- und Webstände, die angemeldete Ansicht und der Development Status 52656269309. Status branch_only. Die unabhängige Prüfung anderer Änderungen gilt nicht für diesen Entwurf. Keine parallele Bearbeitung von Produktdateien. Keine Übernahme, Freigabe, Datenänderung, neuen Anbieteraufträge oder Deployments. Die Anfrage ist hier dokumentiert, eine Antwort steht aus.
 
 Nächster Schritt ist ein privater klickbarer Entwurf mit fiktiven Beispielen für drei Breiten und fünf Kernaufgaben.
+
+### GC-DESIGN-05 · Lehrerbereich · 30.12.2026
+
+Der überarbeitete Entwurf führt die Übersicht mit „Meine Tests“ zusammen. Die frühere Empfehlung 01/14 ist abgelöst. Die drei Bereiche Tests, Klassen und Live bleiben direkt erreichbar. Die gemeinsame Designakte enthält einen Verweis auf den privaten Prototyp. Die Notiz und die Frage an die Zentrale und GC · Design sind in der Akte sichtbar. Es liegt keine persönliche Rückmeldung zu dieser Neufassung vor.
+
+Ein laufender Test hat Vorrang. Sonst erscheint eine offene Korrektur oder eine vorbereitete Durchführung. Ohne offenen Vorgang entfällt der Hinweis. Der Einstieg „Neuer Test“ kommt einmal vor, mit Remy an erster Stelle. Unter Vorlagen erscheint die Jahrgangsstufe. Zur Durchführung gehören Klasse, Datum, Antworten und Prüfung. Die normale Vorlagensuche findet ältere archivierte Tests. Eine neue Durchführung übernimmt keine früheren Ergebnisse. Zuordnung, Vorbereitung, Durchführung, Abschluss und Freigabe bleiben getrennt. Das Konzept für den Lernendenzugriff setzt eine spätere Prüfung der tatsächlichen Rollen und Daten voraus.
+
+Die Navigation sitzt am breiten Bildschirm links, auf iPad und Handy zunächst oben. Für einen direkten Vergleich bietet die Vorschau am Handy auch die Platzierung unten. Die Staging-Vorarbeit der anderen Beteiligten und der separate Arbeitsplatz auf gradecrew.de sind Referenzen. Dieser Entwurf ändert beide nicht.
+
+17 automatisierte Prüfungen in einer simulierten Dokumentumgebung, darunter alle fünf Kernwege. Die erste Prüfung der Vorlagenänderung verfehlte den erforderlichen Detailaufruf. Nach Ergänzung dieses Prüfschritts war der Wiederholungslauf erfolgreich. Zwei gesonderte Designabbildungen für drei Bildschirmbreiten visuell geprüft. Wegen nicht verfügbarem lokalen Vorschauport keine Browser- oder Geräteabnahme. Die Darstellungen sind Layoutentwürfe. Kein Nachweis zu echter Speicherung oder produktivem Lernendenzugriff.
+
+Fachchat Dashboard, eigene Chatadresse unbekannt. Ausgangsstand 4a20fdda, Koordinationsstand bc428d92, privater Entwurf lokal separat gesichert. Nur Dokumentation in PR #467, Status branch_only. Keine Änderung der Release-Stufe, keine Integration, keine Anbieteraufträge, keine Änderung von Versuchen, Reserven oder Berechtigungen. Keine Auslieferung.
+
+Nächster Schritt ist der Abgleich der fünf Bedienwege auf einem echten iPad mit der bestehenden Klarblau-Ansicht.
