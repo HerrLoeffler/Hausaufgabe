@@ -1,0 +1,12 @@
+{
+  "answer": {
+    "beobachtung": "Ich würde zuerst die passende Wischrichtung wählen, weil von (2,1) nach (7,5) beide Achsen geändert werden müssen.",
+    "annahme": "Ich musste annehmen, dass die beiden Wischs jeweils genau eine Achse abdecken und die Reihenfolge frei ist.",
+    "gegenfall": "Falls die Pfeile statt Wischen erwartet werden, wäre die passende Bedienung anders als vermutet.",
+    "naechsterSchritt": "Dann würde ich die zweite Achse in der anderen Richtung abdecken und prüfen, ob das Ziel erreicht ist.",
+    "offen": "Es fehlt ein direkter Nachweis, ob hier Wischen oder die Pfeile tatsächlich die erwartete Eingabe sind."
+  },
+  "request": "54fbbabc97e2340bfe7da102a5319c479d8ee2ea1adf6ffc5e164ce493e00bcb",
+  "status": "completed",
+  "reused": "system/denkhandlung-3/Testschueler"
+}

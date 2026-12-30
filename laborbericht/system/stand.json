@@ -1,7 +1,7 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52656263182,
-  "phase": "system/fundus-2/Entwickler verbucht",
+  "phase": "system/fundus-2/Kritiker reserviert",
   "status": "In Arbeit",
   "order": {
     "key": "0b9f576c30122026",
@@ -9,11 +9,11 @@
     "run": 52656263182,
     "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
   },
-  "updated": "2026-12-30T02:01:20.965683+00:00",
+  "updated": "2026-12-30T02:01:23.112916+00:00",
   "count": 503,
   "calculatedUSD": 8608682,
-  "open": false,
-  "boundEUR": 20894603,
+  "open": true,
+  "boundEUR": 21012818,
   "limit": 30000000,
   "frozen": 291053,
   "modules": [
