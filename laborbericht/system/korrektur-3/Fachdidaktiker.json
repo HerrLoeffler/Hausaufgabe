@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Probe aus „correction“ mit beidseitig gleicher Wertung und wrong:null muss nach Vertrag auf manual bleiben; das verhindert pauschale Zustimmung bei offenen Antworten. Damit trägt der Schritt das Entwicklungsziel für Teilpunkte, Alternativen und offene Antworten im JSON-Vertrag bereits nachweisbar.",
+    "annahme": "Ich verbessere nur diesen Prüfschritt als Admin-Gate im Datenfluss: Sein Status darf erst nach Controller-Beleg in die weiteren sieben Prüfwege eingehen. Für Lehrkraft und Wilma fehlt hier noch eine Schnittstelle von String-Status zu verständlichem Befund je aktueller Revision.",
+    "gegenfall": "Kein reproduzierbarer Vertragsfehler der vorliegenden Implementierung ist aus der übergebenen Probe ableitbar. Fehlend ist nicht die Regelprüfung, sondern die getrennte Ausgabe eines belegten Befunds mit Beispiel und nächstem Schritt.",
+    "naechsterSchritt": "Diesen Schritt vor jede Übernahme setzen und bei manual, stale, dependent oder mismatch den Folgefluss stoppen. Danach eine nur lesende Admin-Schnittstelle ergänzen, die zum String den Controller-Beleg, die betroffene Probe aus der Werkbank und die noch nötige menschliche Entscheidung zeigt.",
+    "offen": "Nicht nachgewiesen sind die fehlenden Schnittstellen für Befundanzeige, Revisionsbeleg, Import älterer Proben und die Kopplung an Remy-, Emmi-, Touch/Tastatur- und Wilma-Praxisnachweise. Ebenfalls offen bleibt, wie ohne zusätzliche UI-Daten der fachlich erklärbare Unterschied zwischen zwei Antworten für die Lehrkraft sichtbar gemacht wird."
+  },
+  "request": "eb8d964b8c2560406df473461f5efaadfa0228e4bc9dc160a90e89dc1c02ed02",
+  "status": "completed"
+}
