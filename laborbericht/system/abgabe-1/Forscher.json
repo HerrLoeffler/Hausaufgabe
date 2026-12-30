@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der vorliegende Nachweis zeigt einen echten Widerspruch im Variantenvergleich: Zusatzfelder in einer sonst gültigen Probe führen fälschlich zu 'stale'. Die Fachprüfung selbst ist grundsätzlich vorhanden, aber der Anschluss an den Transportweg ist noch nicht sauber getrennt.",
+    "annahme": "Wenn nur id, seed und revision maßgeblich sind, sollte derselbe Inhalt bei Import, erneuter Übermittlung und fremder Probe gleich behandelt werden. Ich nehme an, dass die Korrektur genau diese drei Felder isoliert und Zusatzfelder ignoriert.",
+    "gegenfall": "Bleibt eine importierte Altprobe oder ein zweiter Sendeversuch trotz identischer Pflichtfelder unterschiedlich bewertet, ist die Lücke nicht geschlossen. Ebenso wäre der Schritt verfehlt, wenn Remy-Übernahme und Emmi-Änderung weiterhin dieselbe Abgabe nicht getrennt ausweisen.",
+    "naechsterSchritt": "Den Variantenvergleich auf die Pflichtfelder begrenzen und denselben Kontrollfall erneut prüfen. Danach den gleichen Weg noch einmal mit importierter Altprobe und erneut gesendeter Abgabe gegenprüfen.",
+    "offen": "Es fehlt noch der Vorher-Nachher-Beleg aus einem echten Lauf. Auch die getrennten Nachweise für Remy-Erstellung, Emmi-Überarbeitung und Wiederöffnung auf anderem Gerät sind noch nicht sichtbar."
+  },
+  "request": "1d5237fa45476bcb2836437dc9127504c00b4b3045da6208bd40ccb91ed9d4cf",
+  "status": "completed"
+}
