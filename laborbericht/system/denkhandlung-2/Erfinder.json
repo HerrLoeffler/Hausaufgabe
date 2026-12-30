@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die stärkste vorhandene Methode trennt invalid, ambiguous, necessary und simplify bereits revisionsgebunden. Der ähnlichste Fehlschlag ist die Annahme fremder Objektarten als JSON, wodurch der Gegenfall nicht als invalid endet.",
+    "annahme": "Kleinste wirksame Änderung: nicht isRecord allgemein, sondern nur Plain-Objects mit null oder Object.prototype in isJsonValue zulassen; das ist fachunabhängig und enger als eine Sonderregel nur gegen Date. Eingabe: beobachtbare Antworten in good/bad; Regel: nur echte JSON-Werte; Ausgabe: bei fremdem Objekt invalid; Rücknahme: wenn ein bisher bestandener reiner JSON-Kontrollfall danach kippt.",
+    "gegenfall": "Eingaben mit einem fremden Objekt in withAction.good oder bad müssen invalid liefern statt weiter zu ambiguous, necessary oder simplify zu laufen. Ein einfacherer Weg als die Prototyp-Prüfung ist hier nicht belegt, weil die bloße Date-Sperre den allgemeineren Fehlschlag nicht sichtbar verhindert.",
+    "naechsterSchritt": "Die Wertprüfung an genau dieser Stelle auf Plain-Objects begrenzen und danach denselben Gegenfall sowie den bisherigen reinen JSON-Kontrollfall erneut prüfen. Nur bei bestandener Gegenprobe ohne Rückfall bleibt die Fassung die stärkste funktionierende.",
+    "offen": "Es fehlt der Controller-Beleg als Vorher-Nachher-Vergleich derselben Revision für Gegenfall und Kontrollfall. Ebenfalls offen sind die Schnittstellen-Nachweise für Editor, sichere Abgabe und Korrektur auf der vorliegenden Fassung."
+  },
+  "request": "483dc088e21ab3e82e8de4fee6064b80be1adada9d4dba4eb7f73d2759700d7d",
+  "status": "completed"
+}
