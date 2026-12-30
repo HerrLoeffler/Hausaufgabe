@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Fassung trennt die Ausgaben revisionsgebunden und prüft Eingaben früh auf 'invalid'. Bewährt ist die frühe Prüfung vor den Fachregeln, aber der konkrete Vorher-Nachher-Beleg fehlt.",
+    "annahme": "Der beauftragte Fehler liegt in der Objektprüfung für zulässige Antwortwerte, nicht in den Fachregeln. Die alten Kontrollfälle sollen bei unverändertem Gegenfall weiterhin bestehen.",
+    "gegenfall": "Ein gültiger Gegenfall mit erlaubten Antwortobjekten, aber null-Prototyp oder gleichwertiger Form, führt aktuell zu 'invalid'. Wenn dieser Fall nach der Reparatur nicht mehr fehlschlägt, war die Änderung falsch oder unvollständig.",
+    "naechsterSchritt": "Die Objektprüfung genau an den vertraglich erlaubten Antwortformen ausrichten und denselben Gegenfall erneut prüfen. Danach den bisherigen Kontrollfall gegen Rückfall prüfen, bevor etwas übernommen wird.",
+    "offen": "Ein direkter Vorher-Nachher-Beleg derselben Revision fehlt. Ebenfalls fehlt der Nachweis für die getrennten Schnittstellen von Lehrkraft, Lernenden, Remy/Emmi und Wilma."
+  },
+  "request": "8e5c8d3b2a03a7c3d09500bc795cd95300c4d1aa00d85181b019994776da357b",
+  "status": "completed"
+}
