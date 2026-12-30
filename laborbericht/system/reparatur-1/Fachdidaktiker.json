@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Aus Code und Werkbank-Probe source.probe folgt für dieselbe issue nur eine fehlgeschlagene revision; der Kontrollfall bleibt daher repair. Das stützt das Entwicklungsziel und passt zur Familie teacher, weil kein unbelegtes park oder rollback ausgelöst wird.",
+    "annahme": "Ich nehme an, dass issue absichtlich per exakter Stringgleichheit verglichen wird, weil der Vertrag keine Normalisierung fordert. Ich nehme auch an, dass inspect nur die Verwaltungsentscheidung liefert und keine Freigabe oder Note erzeugt.",
+    "gegenfall": "Kein reproduzierbarer Vertragsfehler in inspect ist aus der übergebenen JSON-Probe ableitbar. Als Vorschlag statt Fehlerbehebung: den Rückgabewert revisionsgebunden mit einem Controller-Beleg verknüpfen, damit die Familien teacher und student nicht nur Hinweise, sondern Nachweise sehen.",
+    "naechsterSchritt": "Diesen Schritt als Administrations-Labor belassen und als Nächstes die fehlende Schnittstelle vom inspect-Ergebnis zum Controller-Befund ausweisen. Danach dieselbe aktuelle revision mit der Werkbank-Familie teacher und der blinden student-Probe praktisch nachweisen; ohne Beleg keine Freigabe.",
+    "offen": "Offen ist der Nachweis der fehlenden Schnittstellen für Befundanzeige, Import älterer Proben und die getrennte Übernahme in Remy gegenüber späterer Freigabe. Ebenfalls offen bleiben die sieben Praxisprüfungen je gleicher aktueller revision, weil dazu im Material kein Controller-Beleg übergeben wurde."
+  },
+  "request": "3968dc458ac127f66c896b11c3a11f7776b151d0c8b5c0aaae255f3a9bbaae41",
+  "status": "completed"
+}
