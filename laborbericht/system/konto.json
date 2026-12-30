@@ -7984,6 +7984,35 @@
       ],
       "recovered": false,
       "revision": "fb822b652211d85dc1179f833a20f6d346b014215b3c14ce8274e5b9bfc61357"
+    },
+    {
+      "id": "reparatur",
+      "title": "Kleinste sichere Reparatur",
+      "version": "reparatur-1",
+      "nonce": "575f686dee2662eb31f1883c",
+      "passed": 1222,
+      "total": 1222,
+      "repeat": 1222,
+      "technical": true,
+      "reason": "Unabhängige Belege bleiben offen",
+      "example": null,
+      "decision": "Technisch geprüft",
+      "objections": [],
+      "observation": "Die vorliegende inspect-Implementierung erfüllt den angegebenen JSON-Vertrag für die Probe aus der Werkbank und gibt für den Kontrollfall den erwarteten String zurück. Ein reproduzierbarer Fehler am beauftragten Schritt ist aus den übergebenen Daten nicht belegt.",
+      "next": "Als nächste Gegenprobe die unbekannten Grenzfälle für Wiederholung, veränderte Reihenfolge und anderes Fach als reine JSON-Eingaben gegen dieselbe Revision prüfen. Danach den Kontrollfall unverändert wiederholen und erst bei einem belegten Rückfall die Übernahme ausschließen.",
+      "risks": "Es fehlt der praktische Beleg für die getrennte Remy-Übernahme, die spätere Rücknahme, die blinde Bedienprobe und die unabhängige Korrektur auf derselben Revision. Ebenso fehlt der Nachweis der Lehrkraftsicht mit verständlichem Befund statt Erfolgsmeldung.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "recovered": false,
+      "revision": "132077351ffe6aedf7456c0b147211cd2a331b2f5c998fb47d315369e2d55822"
     }
   ],
   "orders": [
@@ -8000,7 +8029,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/reparatur-1/Wissensmanager verbucht",
+  "stage": "reparatur-1 · Technisch geprüft",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
