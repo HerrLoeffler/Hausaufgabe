@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die aktuelle Prüfung vergleicht verschachtelte variant-Objekte zu streng und meldet bei Zusatzfeldern in local oder remote fälschlich isolate. Für die Lehrkraft ist der Unterschied sichtbar: derselbe Inhalt mit nur einem zusätzlichen Metadatum kippt von synchront auf Abbruch.",
+    "annahme": "Der vertraglich geforderte Vergleich soll nur die benannten Pflichtfelder prüfen, Zusatzfelder in verschachtelten Proben aber ignorieren. Die bisher funktionierende Kontrolle ist der Fall mit gleicher seq und gleicher answer, der weiterhin synced liefern muss.",
+    "gegenfall": "Eine übergebene Probe mit unverändertem Hauptobjekt, aber zusätzlichem Feld in local.variant oder remote.variant, darf nicht isolate auslösen. Wenn nach der Änderung ein Kontrollfall mit identischer Antwort nicht mehr synced bleibt, muss die Reparatur zurückgenommen werden.",
+    "naechsterSchritt": "Die Vergleichslogik auf die Vertragsfelder begrenzen und verschachtelte Zusatzfelder vor dem Gleichheitsvergleich ausblenden. Danach denselben Gegenfall und den unveränderten Kontrollfall erneut prüfen.",
+    "offen": "Es fehlt der direkte Vorher-Nachher-Beleg aus derselben Revision nach der Reparatur. Offen bleibt auch die getrennte Prüfung der Schnittstellen für Remy-Übernahme, Emmi-Änderung und Wilma-Bewertung."
+  },
+  "request": "af4afdbb4229addbfd60cd3f2b023d48f73c5d0d09adf6814687cbf8c8ce5303",
+  "status": "completed"
+}
