@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung prüft Gleichheit der beiden Bewertungen vor der Manual-Regel. Das widerspricht der übergebenen Probe aus der Werkbank und dem Messbeispiel mit erwartetem manual, beobachtetem mismatch.",
+    "annahme": "Erste nachweisliche Ursache ist die falsche Reihenfolge der Fachregeln nach der Variantenprüfung. Die Probe correction zeigt denselben Falltyp: offene Wertungen müssen vor Widerspruch der Zahlen als manual enden.",
+    "gegenfall": "EINWAND Eingabe: {\"first\":{\"reviewer\":\"R3377661271810101\",\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":0}},\"second\":{\"reviewer\":\"W3377661271810101\",\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}},\"max\":2,\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"}}. Soll: \"manual\" wegen null; Ist: \"mismatch\".",
+    "naechsterSchritt": "Genau diesen Schritt reparieren: Nach invalid und stale/dependent zuerst auf irgendein null in first oder second prüfen und dann manual zurückgeben, erst danach Zahlenvergleich und Regelprüfung. Danach dieselbe Probe und die öffentliche Probe mit blank:null erneut laufen lassen; jeder Rückfall blockiert Übernahme.",
+    "offen": "Ein erneuter Lauf nach der Reparatur ist nicht übergeben, daher fehlt der Beleg für die Gegenprobe. Mehrere geforderte Schnittstellen- und Praxisnachweise sind im Material nur als offen oder fehlend beschrieben."
+  },
+  "request": "ff6bb77f83ec58c4c52b8696e8864b4c2f8cc24677135a298ddc23ddd41510c4",
+  "status": "completed"
+}
