@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung verwirft Varianten mit Zusatzfeldern per hasExactKeys. Der Vertrag verlangt, nicht genannte Zusatzfelder in input zu ignorieren.",
+    "annahme": "Ich nehme an, dass diese Ignorierregel auch für input.variant und evidence[].variant gilt. Dafür spricht die Formulierung zu input ohne Ausnahme für Unterobjekte.",
+    "gegenfall": "EINWAND Eingabe: {\"variant\":{\"id\":\"v\",\"seed\":0,\"revision\":\"r\",\"x\":\"1\"},\"required\":[\"g\"],\"evidence\":[{\"variant\":{\"id\":\"v\",\"seed\":0,\"revision\":\"r\",\"x\":\"1\"},\"gate\":\"g\",\"receipt\":\"q\",\"passed\":true}]}. Soll: \"covered\" bei Ignorieren der Zusatzfelder; Ist: \"invalid\".",
+    "naechsterSchritt": "Genau diesen Prüfschritt reparieren: Varianten nur auf Pflichtfelder prüfen und Zusatzfelder ignorieren. Danach Gegenprobe mit denselben Daten sowie mit doppeltem receipt über zwei gates erneut ausführen.",
+    "offen": "Kein Nachweis liegt vor, dass die Ignorierregel absichtlich nicht für Unterobjekte gelten soll. Fehlende Schnittstellen und Praxisbelege für Administration, Altproben-Import, private Remy-Übernahme und Freigabe bleiben offen."
+  },
+  "request": "60ce25c77405899c424508bdaba98c56231949c7588e46864b84fd155f0905fd",
+  "status": "completed"
+}
