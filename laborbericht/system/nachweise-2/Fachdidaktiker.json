@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Schritt prüft Gegenbelege vorrangig vor Vollständigkeit und lässt ein false nicht durch spätere true-Belege überdecken. Für Lehrkraft und Wilma ist der Ausgang jedoch nur als Statusstring sichtbar; ein verständlicher Befundpfad oder eine Schnittstelle zur Änderungsfolge fehlt hier.",
+    "annahme": "Ich nehme an, dass Zusatzfelder überall im input ignoriert werden sollen, nicht nur auf oberster Ebene. Dann muss dieselbe aktuelle Revision nach Remy-/Emmi-Änderung weiter fachlich trennbar bleiben, auch wenn Interaktion wegfällt und nur der Belegfluss entscheidet.",
+    "gegenfall": "EINWAND Eingabe: input.variant={id:'v',seed:0,revision:'r',extra:'x'}, required=['teacher'], evidence=[{variant:{id:'v',seed:0,revision:'r'},gate:'teacher',receipt:'a',passed:true}]. Soll: 'covered', weil Zusatzfelder in input ignoriert werden; Ist: 'invalid', weil isVariant exakt nur drei Schlüssel erlaubt.",
+    "naechsterSchritt": "Die Varianten- und Belegprüfung soll nur Pflichtfelder verlangen und Zusatzfelder ignorieren; danach bleibt die Reihenfolge collision vor failed vor missing vor covered. Ergänze einen maschinenlesbaren Befund je gate mit Gegenbeleg, Receipt-Wiederverwendung und offener menschlicher Entscheidung als getrennte Schnittstelle.",
+    "offen": "Es fehlt der Praxisnachweis für blinde Bedienprobe ohne Lösung, Touch/Tastatur, echte synthetische Abgabe, unabhängige Wilma-Korrektur und Wiederöffnung nach Remy-/Emmi-Änderung. Offen ist auch die Schnittstelle, die Lehrkraft den fachlich erklärbaren Unterschied zweier Antworten mit Beispiel und nächstem Schritt zeigt."
+  },
+  "request": "4a1c0666fae48106b5be2d5ed83420448ed29b7b417a71d5f5ba8552e442cbbe",
+  "status": "completed"
+}
