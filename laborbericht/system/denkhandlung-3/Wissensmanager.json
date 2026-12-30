@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Fassung trennt die vier Ausgaben bereits revisionsgebunden und prüft Überschneidungen in den beiden Mengen. Bewährt ist die frühe Invalid-Prüfung vor den Fachregeln.",
+    "annahme": "Der beauftragte Schritt ist die Validierung beobachtbarer Antworten, nicht die fachliche Viererregel selbst. Ich nehme an, dass echte JSON-Objekte auch ohne normalen Prototyp als Antwortwerte gelten sollen.",
+    "gegenfall": "EINWAND Eingabe: {\"variant\":{\"id\":\"v\",\"seed\":0,\"revision\":\"r\"},\"action\":\"x\",\"withAction\":{\"good\":[{\"a\":1}],\"bad\":[{\"a\":2}]},\"withoutAction\":{\"good\":[{\"b\":1}],\"bad\":[{\"b\":2}]}} mit good als Objekt ohne Prototyp. Soll: nicht schon wegen der Objektform invalid, Ist: invalid durch die aktuelle Objektprüfung.",
+    "naechsterSchritt": "Die Objektprüfung des beauftragten Schritts auf die vertraglich zulässigen Antwortwerte ausrichten und denselben Gegenfall erneut prüfen. Danach nur dann weiter, wenn der alte Kontrollfall unverändert bleibt.",
+    "offen": "Ein direkter Vorher-Nachher-Beleg derselben Revision fehlt noch. Auch die getrennten Schnittstellen-Nachweise für Remy, Emmi, Lehrkraft und Wilma sind in den vorliegenden Daten nicht vollständig belegt."
+  },
+  "request": "4d03dfafc09bb882f187070af17a8815619de7655f8e15fff66a7bcd614cd6cf",
+  "status": "completed"
+}
