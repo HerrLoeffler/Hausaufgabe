@@ -1,12 +1,13 @@
 # Laborprozess
 
-**In Arbeit** · system/nachweise-3/Wissensmanager verbucht
+**In Arbeit** · nachweise-3 · Zurückgestellt
 
 470 API-Belege, 8.103165 USD kalkuliert. Mit allen Reservierungen und Puffern höchstens 19.6413 EUR von einmalig 30 EUR.
 Der alte Timeout bleibt ungeklärt und vollständig gesperrt. Keine Rechnung. Keine Freigabe.
 
 | Prozess | Änderung | Technische Proben | Entscheidung |
 |---|---|---|---|
+| Widersprüche in Belegen | [nachweise-3](nachweise-3/bericht.json) | 0/1222 | Zurückgestellt |
 | Widersprüche in Belegen | [nachweise-2](nachweise-2/bericht.json) | 0/1222 | Reparatur erforderlich |
 | Widersprüche in Belegen | [nachweise-1](nachweise-1/bericht.json) | 0/1222 | Reparatur erforderlich |
 | Änderungen und Rücknahme | [revision-3](revision-3/bericht.json) | 0/1424 | Zurückgestellt |
