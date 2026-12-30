@@ -1,0 +1,12 @@
+{
+  "answer": {
+    "beobachtung": "Ich würde die teureren Karten zusammen auf 6 € setzen, weil 3 + 3 + 1 + 1 + 1 + 1 = 10 passt.",
+    "annahme": "Ich habe angenommen, dass nur die Kartenwerte 1 € und 3 € gemeint sind und alle 6 Karten verwendet werden.",
+    "gegenfall": "Falls mit „teureren Karten“ etwas anderes gemeint ist, könnte die gesuchte Summe abweichen.",
+    "naechsterSchritt": "Ich würde prüfen, ob die Summe 10 € bleibt und ob die Anzahl der teuren Karten dazu passt.",
+    "offen": "Es ist nicht sichtbar, ob die Karten wirklich genau so verteilt werden sollen oder ob noch eine andere Regel gilt."
+  },
+  "request": "14abccabcba81926f20d238204ed9d77349d6ae82e03e3e1a842b6d4880bf4d4",
+  "status": "completed",
+  "reused": "system/revision-3/Testschueler"
+}
