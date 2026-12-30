@@ -6783,7 +6783,14 @@
       "responseHash": "8ee1f102c4fa51453f873679908b168154200be29fc84a1500eb61e7b2701ce8"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/korrektur-1/Fachdidaktiker",
+    "request": "37c65a26719ee943a4d68b13f37eca2229fc642f122e3c09f2fb6e0f66738020",
+    "model": "gpt-5.4-2026-03-05",
+    "hold": 88665,
+    "inputCap": 20066,
+    "outputCap": 1900
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -7406,7 +7413,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/korrektur-1/Kritiker verbucht",
+  "stage": "system/korrektur-1/Fachdidaktiker reserviert",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
