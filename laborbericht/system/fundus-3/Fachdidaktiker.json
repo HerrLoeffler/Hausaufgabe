@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Probe aus der Werkbank wird in diesem Schritt nach Contract zu 'known', weil action, evidence und subject nach NFC, trim, Leerraumfolge und Kleinschreibung übereinstimmen. Das passt fachlich zum Entwicklungsziel, da ein bekannter Bedienweg von Transfer und Lücke getrennt wird.",
+    "annahme": "Der beauftragte Schritt ist nur die JSON-Klassifikation bekannte Wege, frühere Sackgassen, Transfer und offene Lücken; Freigabe, Note und UI liegen außerhalb. Die Werkbankeinträge feasible und teacher stützen Wiederholbarkeit und warnen zugleich, dass ein String ohne Controller-Beleg keine Freigabe trägt.",
+    "gegenfall": "Kein reproduzierbarer Contract-Fehler ist in der vorliegenden Implementierung aus den übergebenen JSON-Daten nachweisbar. Der Nachweis für zehn Familien mit unbekannten Gegenfällen fehlt aber, daher ist die technische Verwendbarkeit noch nicht belegt.",
+    "naechsterSchritt": "Diesen Schritt im Labor an eine revisionsgebundene Controller-Spur anbinden, die für jede Einstufung den normalisierten Vergleich und den auslösenden known-Treffer intern belegt, ohne den String-Vertrag von inspect zu ändern. In der Administration braucht die Lehrkraft dazu je Probe nur Befund, Beispiel und die offene Entscheidung 'übernehmen oder zurückstellen'.",
+    "offen": "Es fehlt die ausdrücklich genannte Schnittstelle vom Controller-Befund zur Administrationsansicht sowie der Nachweis über den Vergleich in zehn Familien mit je zwanzig Startwerten. Ebenfalls offen sind Praxisbelege für blinde Bedienprobe, echte Remy-Übernahme, Emmi-Änderung mit Rücknahme, Gerätewechsel und unabhängige Wilma-Korrektur derselben Revision."
+  },
+  "request": "ccc22200fbe30671b78eabb9e40c7e336f28db7f04e87c4235c38c7880bd1ab8",
+  "status": "completed"
+}
