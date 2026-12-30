@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "An der echten Probe aus der Werkbank wird gleiche Abgabe plus gleicher Inhalt im Speicher nicht als Wiederholung gesichert, sobald Variantenzusatzfelder im Weg sind. Der ähnlichste belegte Fehlschlag ist der Wilma-Einwand: gleiche Pflichtvariante, aber Zusatzfeld führt fälschlich zu „stale“ statt zur fachlichen Entscheidung.",
+    "annahme": "Kleinste wirksame Änderung: Für incoming.variant und gespeicherte variant zählen nur id, seed und revision; Zusatzfelder bleiben wie sonstige Zusatzfelder unbeachtet. Größere Alternative wäre eine vollständige Kanonisierung ganzer Datensätze, sie ist aufwendiger und für andere Fächer nicht anpassbarer als die Pflichtfeldregel.",
+    "gegenfall": "Eingabe: input mit incoming, stored und variant; Regel: erst Pflichtdaten validieren, dann nur Treffer mit gleichem student und attempt vergleichen, Ausgabe new/duplicate/conflict/stale wie im Vertrag. Rücknahmebedingung: Wenn ein bisher bestandener Wiederholungsfall oder die echte Werkbankprobe danach nicht mehr denselben Folgezustand liefert, darf die Änderung nicht übernommen werden.",
+    "naechsterSchritt": "Diesen einen Schritt im Labor als revisionsgebundene Vergleichsregel einbauen und zuerst gegen die vorliegende Werkbankprobe sowie den belegten Zusatzfeld-Gegenfall prüfen. Danach getrennt gegen erneute Übermittlung, geänderte Abgabe unter gleicher Kennung und fremden Versuch mit anderer student-attempt-Kombination nachweisen.",
+    "offen": "Es fehlt noch der Controller-Beleg nach der Reparatur; ohne ihn ist die Wirkung nicht nachgewiesen. Sichtbare Schnittstellen für Editor, sichere Abgabe, Korrektur und private Remy-Übernahme mit späterer Freigabe sind in den übergebenen Daten nicht belegt."
+  },
+  "request": "6fbbde585eaa0a724c02831548da4f06e806ee7f9e1b7ea92caa7a8630b7ad89",
+  "status": "completed"
+}
