@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Bewährt ist die Trennung von invalid, failed, missing, collision und covered sowie die Bindung an die aktuelle Revision. Der stärkste sichtbare Widerspruch ist, dass Zusatzschlüssel in variant nicht als ungültig erkannt werden.",
+    "annahme": "Ich nehme an, dass variant und evidence.variant exakt die drei Schlüssel id, seed und revision haben müssen. Dann ist ein Objekt mit Zusatzschlüssel vor allen Fachregeln invalid.",
+    "gegenfall": "EINWAND Eingabe: input.variant={id:\"v\",seed:0,revision:\"r\"}, required=[\"g\"], evidence=[{variant:{id:\"v\",seed:0,revision:\"r\",extra:\"x\"},gate:\"g\",receipt:\"b\",passed:true}]. Soll: invalid; Ist: missing, weil der Eintrag trotz falscher Struktur nur als nicht relevant behandelt wird.",
+    "naechsterSchritt": "Die Strukturprüfung von variant und evidence.variant auf genau drei Schlüssel verschärfen und dieselbe Gegenprobe erneut ausführen. Danach den kleinsten Fall mit geänderter Textfassung und Rücknahme gegen dieselbe Revision prüfen.",
+    "offen": "Es fehlt der ausgeführte Controller-Nachweis für den minimalen Änderungs-und-Rücknahme-Fall. Offen bleiben auch die getrennten Schnittstellen für Remy-Übernahme, Emmi-Änderung, Speichern und Wiederöffnen, Touch und Tastatur sowie die unabhängige Wilma-Korrektur."
+  },
+  "request": "f2d054a292d3f01b5c466bf535057b80efd0a50f2d5728af68fcff63801a046a",
+  "status": "completed"
+}
