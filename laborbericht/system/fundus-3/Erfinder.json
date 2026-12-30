@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Stärkste vorhandene Methode ist die korrekte Fachtrennung nach normalisierten Texten; der ähnlichste Fehlschlag ist die Vorprüfung von Objekten. An der übergebenen Werkbank-Probe zum Schritt fundus fehlt der Vertragsanschluss, weil Fremdprototyp-Objekte nicht sicher als ungültig abgefangen werden.",
+    "annahme": "Kleinste wirksame Änderung: Eingabe-Regel für Record auf echte JSON-Objekte mit Standard- oder Nullprototyp begrenzen; Ausgabe bleibt bei Verstoß sofort invalid, Rücknahme bei jedem Rückfall eines schon bestandenen Fachfalls. Das ist günstiger und fachübertragbar gegenüber einer späteren Sonderprüfung je Teilobjekt.",
+    "gegenfall": "Gegenprobe ist bereits benannt: variant oder candidate mit Fremdprototyp und sonst gültigen Pflichtfeldern darf nicht zu gap, known, transfer oder rejected führen. Die gegebene Probe candidate/known zeigt zugleich den Kontrollfall, der nach der Änderung weiter known liefern muss.",
+    "naechsterSchritt": "Im Modul inspect genau die Record-Prüfung ersetzen und danach zuerst denselben fundus-Gegenfall, dann die übergebene Probe aus source.probe erneut prüfen. Befund ausgeben mit Eingabe, Regel, erwarteter Ausgabe und der Stelle ohne Anschluss, falls Controller-Beleg oder Editor/Korrektur-Anbindung fehlt.",
+    "offen": "Ein Vorher-Nachher-Beleg derselben Revision durch den Controller fehlt im Material. Ebenfalls fehlen belegte Schnittstellenprüfungen für Administration-Befund, privaten Remy-Entwurf, spätere Freigabe sowie Editor, sichere Abgabe und Korrektur."
+  },
+  "request": "e3855ff6a0636b32296459f79e6e1967a72e53a7790679928368938765993a50",
+  "status": "completed"
+}
