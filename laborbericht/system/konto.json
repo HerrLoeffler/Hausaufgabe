@@ -7537,7 +7537,14 @@
       "responseHash": "7646e9463e73e849646bdf921966f8fc8505dfb25aefc16686ce6c26cf4f943e"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/bedienung-2/Fachdidaktiker",
+    "request": "4dee691273029d598cfe6f32017196d6bbc836212eba32202b6ba0cc03fbabc8",
+    "model": "gpt-5.4-2026-03-05",
+    "hold": 82910,
+    "inputCap": 17764,
+    "outputCap": 1900
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -8508,7 +8515,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/bedienung-2/Kritiker verbucht",
+  "stage": "system/bedienung-2/Fachdidaktiker reserviert",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
