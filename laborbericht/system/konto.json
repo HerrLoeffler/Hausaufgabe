@@ -5260,16 +5260,22 @@
       "usd": 7426,
       "status": "completed",
       "responseHash": "8c9d1075162feb7832a6f72432107217d165e9d7109b1027523ca7ec8c8f4dc8"
+    },
+    {
+      "key": "system/uebernahme-2/Oskar",
+      "request": "65f4dabb5b6ab2280c7111d2e1215d2528bf0ec8ddcba9a34fb50059434fea8d",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "hold": 32776,
+      "inputCap": 18967,
+      "outputCap": 1900,
+      "input": 3797,
+      "output": 333,
+      "usd": 4347,
+      "status": "completed",
+      "responseHash": "0034e639188b82e114dd9fb0e26b7c1a08381671ea9ddc655f75d467c09599fa"
     }
   ],
-  "pending": {
-    "key": "system/uebernahme-2/Oskar",
-    "request": "65f4dabb5b6ab2280c7111d2e1215d2528bf0ec8ddcba9a34fb50059434fea8d",
-    "model": "gpt-5.4-mini-2026-03-17",
-    "hold": 32776,
-    "inputCap": 18967,
-    "outputCap": 1900
-  },
+  "pending": null,
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -5322,7 +5328,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/uebernahme-2/Oskar reserviert",
+  "stage": "system/uebernahme-2/Oskar verbucht",
   "run": 52656263182,
   "status": "In Arbeit"
 }

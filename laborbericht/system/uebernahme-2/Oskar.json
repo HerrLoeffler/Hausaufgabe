@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Vergleichslogik meldet bei Abweichung den ersten Feldnamen in der Reihenfolge action, prompt, language, data, rubric, assets. Der bisherige Beleg zeigt nur die Regel und einen Einwand zu ungültigen assets, aber keinen Controller-Test zum ersten Verlust beim Erstellen.",
+    "annahme": "Die fachliche Kontrolle soll bei gleicher Revision zwischen source und restored genau die erste echte Abweichung sichtbar machen, auch wenn andere Teile unverändert bleiben. Für die Lehrkraft ist ein kurzer Befund mit Feldname, Beispiel und nächstem Schritt vorgesehen.",
+    "gegenfall": "Wenn source.assets oder restored.assets ungültige Einträge wie undefined enthalten und trotzdem 'intact' zurückkommt, muss die Übernahme zurückgenommen werden. Ebenso erzwingt ein Rückfall in einem bereits bestandenen Kontrollfall die Sperre der Übernahme.",
+    "naechsterSchritt": "Den kontrollierten Erstellungsfall mit genau einer gezielten Feldabweichung gegen die stärkste funktionierende Fassung im Controller ausführen und den ersten Unterschied protokollieren. Danach denselben Kontrollfall erneut prüfen, um die Stabilität vor einer Übernahme zu belegen.",
+    "offen": "Es fehlt der nachweisliche Vorher-Nachher-Beleg aus einem ausgeführten Prüfweg. Offen ist auch die sichtbare Lehrkraft-Schnittstelle für den verständlichen Befund mit Beispiel und nächstem Schritt."
+  },
+  "request": "65f4dabb5b6ab2280c7111d2e1215d2528bf0ec8ddcba9a34fb50059434fea8d",
+  "status": "completed"
+}
