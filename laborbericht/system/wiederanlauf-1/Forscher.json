@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Objektprüfung ist der beauftragte Schritt und scheitert bei fremdprototypischen Objekten zu spät. Dadurch kann eine vertraglich ungültige Eingabe in die Fachlogik gelangen; der Kontrollfall mit gleichen Eingaben bleibt sonst stabil.",
+    "annahme": "Gemeint ist die Eingangsprüfung von variant, local und remote vor jeder Fachregel. Die vorhandene Stärke ist der wiederholte Gleichfall mit identischer Antwort und gleichem Ausgang.",
+    "gegenfall": "Ein Eingabeknoten mit gültigen Pflichtfeldern, aber Fremdprototyp, muss vor allen Fachregeln 'invalid' ergeben. Bleibt derselbe Fall nach der Änderung bestehen, ohne Frühabbruch oder mit Verlust eines bestandenen Kontrollfalls, ist die Änderung falsch.",
+    "naechsterSchritt": "Die Prüfung auf reine JSON-Objekte mit Standardprototyp beschränken und den Fremdprototyp-Gegenfall erneut testen. Danach den identischen Wiederholungsfall und einen bereits bestandenen Kontrollfall unverändert gegenprüfen.",
+    "offen": "Es fehlt der direkte Vorher-Nachher-Beleg derselben Revision für den Fehler und seine Reparatur. Auch die sichtbare Trennung von Lehrkraftsicht, Remy-Übernahme und Emmi-Änderung ist in den vorliegenden Daten noch nicht belegt."
+  },
+  "request": "91addbbff05873e4ff1d2c32a9c08b327a679f3f12aa930139fe6ea65a3e3e33",
+  "status": "completed"
+}
