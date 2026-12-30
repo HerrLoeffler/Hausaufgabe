@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Das Material fordert genau die Prüfung „Textänderung darf keine alte Bewertung vererben“ und „undo muss wieder exakt zum Ausgangsstand führen“. Der aktuelle Vergleich benennt dafür bereits recheck, lost und restored als getrennte Zustände.",
+    "annahme": "Als sichtbarer Vorher-Nachher-Unterschied gilt: nach geänderter Eingabe darf nicht dieselbe Bewertung wie vor der Änderung bleiben. Die bisher funktionierende Kontrolle ist der unveränderte Wiederholfall mit identischen Eingaben und derselben Ausgabe.",
+    "gegenfall": "Wenn nach Textänderung trotz geänderter prompt oder data weiterhin die alte Bewertung oder ein restaurierter Zustand ohne erneute Prüfung ausgegeben wird, muss die Rücknahme der Änderung erzwungen werden. Ebenso würde ein Rückfall im bestandenen Kontrollfall die Übernahme ausschließen.",
+    "naechsterSchritt": "Den kleinsten Fall mit gleicher revision, geänderter prompt und anschließendem undo getrennt prüfen. Danach das Ergebnis von base, edit und undo einzeln gegen den Ausgangsstand vergleichen und den stärksten funktionierenden Stand bewahren.",
+    "offen": "Es fehlt ein ausgeführter Controller-Beleg mit tatsächlichem Vorher-Nachher-Ergebnis für Änderung und Rücknahme. Ebenfalls fehlt der Nachweis, dass die getrennten Praxisfälle für Remy-Übernahme und Emmi-Änderung auf einem anderen Gerät bestehen."
+  },
+  "request": "eeb565dc372b131ed1dd260218dcfaccb26f40040ab86991b477aa63c9ab8b67",
+  "status": "completed"
+}
