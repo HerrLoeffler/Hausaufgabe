@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Im vorhandenen Prüfschritt wird bei offenen Wertungen mit null zuerst auf Gleichheit geprüft und dadurch der Werkbank-Gegenfall fälschlich als „mismatch“ statt „manual“ markiert. Beleg ist die übergebene Probe mit blank=null und erwartetem Ergebnis „manual“ bei beobachtetem „mismatch“.",
+    "annahme": "Die kleinste wirksame Änderung ist nur die Reihenfolge im bestehenden Korrektur-Schritt: nach valid/stale/dependent zuerst jede null in first oder second zu „manual“, erst danach Gleichheit und Zahlenregel zu „mismatch“. Diese Änderung ist fachübergreifend anpassbar, weil sie nur den JSON-Vertrag der Bewertung betrifft, nicht das Aufgabenformat.",
+    "gegenfall": "Stärkste vorhandene Methode bleibt der geschlossene Fall ohne null, in dem identische regelkonforme Werte zu „consistent“ führen; daran darf die Reparatur nichts ändern. Der ähnlichste Fehlschlag ist genau die übergebene Probe aus der Werkbank, bei der pauschale Übereinstimmung eine offene Wertung verdeckt.",
+    "naechsterSchritt": "Eingabe: scores mit mindestens einem null; Regel: null hat Vorrang vor Gleichheits- und Zahlenprüfung; Ausgabe: „manual“; Rücknahmebedingung: falls ein bereits bestandener geschlossener Kontrollfall danach nicht mehr „consistent“ ist, wird nicht übernommen. Fehlende Schnittstellen sind derzeit die belegte Übergabe desselben Revisionsstands zwischen Entwurf, Antwort, Abgabe, Korrektur und Nachweis sowie die getrennte private Remy-Übernahme ohne Freigabe.",
+    "offen": "Ein erneuter Controller-Nachweis nach der Änderung fehlt, ebenso der Pflichtvergleich über alle zehn Familien mit allen Startwerten und zwei unbekannten Grenzfällen. Offen bleiben auch die belegten Anschlüsse für aktuellen Editor, sichere Abgabe und Korrektur anhand der vorliegenden Fassung."
+  },
+  "request": "4fb63b6b7a69ebcd85e0c2f73e473cc0ec76be9f275545df9700f24713bac644",
+  "status": "completed"
+}
