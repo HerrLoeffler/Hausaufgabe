@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Probe ergibt im Vertrag nur „equivalent“, weil required, touch und keyboard dieselben Texte tragen; damit ist derselbe Wortlaut belegt, nicht dieselbe Bedienhandlung auf kleinem Gerät. Der ähnlichste Fehlschlag ist „create“: Dort darf eine veränderte Bedienhandlung bei gleichem Inhalt nicht übernommen werden.",
+    "annahme": "Kleinste wirksame Änderung am bestehenden Prüfschritt: Eingabe ergänzt je erforderlicher Handlung ein modusunabhängiges Aktionsmerkmal, und die Regel prüft dieses Merkmal statt bloßer Textgleichheit; größer wäre erst ein kompletter Editor-/Abgabe-/Korrektur-Trace. Das ist fachübergreifend anpassbar, weil die Denkhandlung statt Namen, Reihenfolge oder Formulierungen verglichen wird.",
+    "gegenfall": "Auslöser bleibt die vorliegende Probe „plural“: Erwartet ist ein Nachweis für dieselbe Denkhandlung auf small=true mit touch und keyboard, tatsächlich liegt nur Textdeckung vor. Ausgabe der Änderung: bei fehlendem Aktionsmerkmal nicht „equivalent“, sondern offen bzw. ungültig; Rücknahme, sobald ein bestandener Wiederholungsfall oder Revisionsabgleich dadurch kippt.",
+    "naechsterSchritt": "Eingabe: required/touch/keyboard plus neues actions-Objekt je Revision; Regel: erst Hürden small/color/timed, dann jede required-Handlung gegen die Aktionsmerkmale in touch und keyboard prüfen; Ausgabe: erste Hürde oder equivalent. Fehlende Schnittstelle ausdrücklich markieren: Der aktuelle Vertrag beschreibt nicht, ob Editor, sichere Abgabe und Korrektur diese Aktionsmerkmale je Revision tatsächlich liefern.",
+    "offen": "Es fehlt ein Controller-Beleg über den neuen Schritt über alle zehn Familien mit Wiederholung, Fachwechsel und unbekannten Grenzfällen. Ebenfalls offen sind die Integrationen Remy-Entwurf, spätere Freigabe für alle und der verständliche Lehrkraft-Befund."
+  },
+  "request": "3e700cacaaca403f7049bb5fa33988ee3394c2bb53319e3243b3971463e6157a",
+  "status": "completed"
+}

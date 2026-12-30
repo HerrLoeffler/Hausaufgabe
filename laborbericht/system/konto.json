@@ -7041,16 +7041,22 @@
       "usd": 4095,
       "status": "completed",
       "responseHash": "a40544c10869cd711ee16cd7416ee36ff12bede91b910fe54f3775fd7803e312"
+    },
+    {
+      "key": "system/bedienung-1/Erfinder",
+      "request": "3e700cacaaca403f7049bb5fa33988ee3394c2bb53319e3243b3971463e6157a",
+      "model": "gpt-5.4-2026-03-05",
+      "hold": 87253,
+      "inputCap": 19501,
+      "outputCap": 1900,
+      "input": 3685,
+      "output": 905,
+      "usd": 22788,
+      "status": "completed",
+      "responseHash": "da9e83f8d681b78e0298ce93368a938bf5a2b758e863c01cc6e95f96df158d49"
     }
   ],
-  "pending": {
-    "key": "system/bedienung-1/Erfinder",
-    "request": "3e700cacaaca403f7049bb5fa33988ee3394c2bb53319e3243b3971463e6157a",
-    "model": "gpt-5.4-2026-03-05",
-    "hold": 87253,
-    "inputCap": 19501,
-    "outputCap": 1900
-  },
+  "pending": null,
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -7813,7 +7819,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/bedienung-1/Erfinder reserviert",
+  "stage": "system/bedienung-1/Erfinder verbucht",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
