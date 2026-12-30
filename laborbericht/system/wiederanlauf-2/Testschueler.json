@@ -1,0 +1,12 @@
+{
+  "answer": {
+    "beobachtung": "Ich soll von beiden Papierstreifen links ein Stück abtrennen, sodass die beiden farbigen Stücke zusammen 20 % von 40 Feldern bedecken. Dabei muss das Stück von A größer sein und bei beiden Streifen soll ein Rest bleiben.",
+    "annahme": "Die genaue Aufteilung der 20 % zwischen A und dem anderen Streifen ist nicht sichtbar, daher müsste ich sie schätzen.",
+    "gegenfall": "Ich könnte das Ziel missverstehen und statt der Flächenlänge die Anzahl der Felder oder die Lage der Stücke falsch deuten.",
+    "naechsterSchritt": "Ich würde die sichtbare Gesamtvorgabe prüfen und dann die beiden linken Stücke so einteilen, dass A größer bleibt und beide Streifen Restflächen haben.",
+    "offen": "Es fehlen genaue Angaben dazu, wie die 20 % auf A und den anderen Streifen verteilt werden sollen."
+  },
+  "request": "ce222dc3136ace7ede5a9b60f10f0b676c1427c5eb6f399f3b458a6a08dd623e",
+  "status": "completed",
+  "reused": "system/niveau-1/Testschueler"
+}
