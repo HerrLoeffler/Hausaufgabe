@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Schritt prüft nur Revisions- und Feldgleichheit zwischen base, edit und undo. Für Lehrkraft, Lernende und Wilma fehlen nachweisende Schnittstellen zu Niveau, Bedienbarkeit ohne Hinweis und fairer Bewertung nach Sinnänderung.",
+    "annahme": "Ich lese den Vertrag so, dass recheck nur bei geänderter prompt oder data greift, sofern die Revision gleich blieb oder derselbe Prüfbeleg weiterverwendet wird. Dann verhindert der Schritt alte Bewertung nach Textänderung und erlaubt echte Rücknahme ohne Verlust.",
+    "gegenfall": "EINWAND Eingabe: edit ist zu base in prompt, data und rule unverändert, nur edit.revision ist neu; undo entspricht base. Soll: 'restored', weil keine Änderung vorliegt und undo nichts verliert. Ist: 'recheck', weil gleicher rule schon ohne jede inhaltliche Änderung genügt.",
+    "naechsterSchritt": "Die recheck-Bedingung an eine echte Änderung von prompt oder data binden und danach undo weiter gegen base prüfen. Zusätzlich den Befund im Labor je Revision mit abhängigen Folgen für Lösung, Punkte, gespeicherte Antworten und Wilma-Entscheidbarkeit anzeigen.",
+    "offen": "Es fehlt ein Praxisbeleg für blinde Bedienprobe ohne Lösung, Touch/Tastatur, Gerätewechsel, echte synthetische Abgabe und unabhängige Wilma-Korrektur derselben Revision. Ebenfalls fehlt die Schnittstelle, die nach Remy- oder Emmi-Änderung fachliches Niveau, trennbare Fehlstrategie und Fairness ohne Interaktion ausweist."
+  },
+  "request": "4c934c8eaecaecc614d9873c2aa5bc7fb001bd9af5b70e1433c0fcbd814be2b2",
+  "status": "completed"
+}
