@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Funktion setzt den geforderten Vertragsweg für invalid, stale, recheck, lost und restored im Kern um. Ein Praxisbeleg für Lehrkraft-, Lernenden-, Remy-, Emmi- und Wilma-Prüfung derselben Revision fehlt in der übergebenen Schnittstelle.",
+    "annahme": "Ich nehme an, dass Lösung, Punkte, Hilfen und Bewertungsfassung im Feld data mitgeführt werden und deshalb vom Datenvergleich erfasst sein sollen. Ich nehme auch an, dass Zusatzfelder nur außerhalb dieser vier Vertragsfelder folgenlos bleiben müssen.",
+    "gegenfall": "Kein konkreter, reproduzierbarer Vertragsfehler der Funktion ist aus dem übergebenen Material sicher nachweisbar. Fachlich bleibt aber unbelegt, ob nach Textänderung richtige und plausible falsche Strategie, Niveau und faire Wilma-Entscheidung in derselben Revision noch zusammenpassen.",
+    "naechsterSchritt": "Ergänze im Labor einen revisionsgebundenen Gegenprüfschritt genau nach edit und undo: Vergleiche für dieselbe Fassung Lösung, Punkte, Bewertungsfassung und öffentliche Darstellung gegen base und verlange bei jeder Sinnänderung einen neuen Prüfbeleg. Zeige der Lehrkraft pro Revision nur drei Zustände: trägt, scheitert, menschliche Entscheidung offen.",
+    "offen": "Es fehlt die nachweisbare Schnittstelle zu blindem Bedienversuch ohne Lösung, echter Remy-Übernahme, Emmi-Änderung mit Rücknahme, Gerätewechsel, synthetischer Abgabe und unabhängiger Wilma-Korrektur. Es fehlt außerdem ein Beleg, was beim Entfernen der Interaktion noch erkennbar bleibt und wo dadurch der faire Nachweis zerstört würde."
+  },
+  "request": "fa656ceb65f3ca175c23f4579e2bd65d8d66b4513063c602af36b5724ce30803",
+  "status": "completed"
+}
