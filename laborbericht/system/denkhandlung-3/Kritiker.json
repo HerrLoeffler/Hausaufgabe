@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung verwirft beobachtbare JSON-Objekte mit null-Prototyp in good oder bad als 'invalid'. Der Vertrag beschränkt Objekte dort nicht auf Object.prototype und die bereitgestellte Schnittstelle akzeptiert null-Prototyp-Objekte allgemein als Records.",
+    "annahme": "Ich nehme an, dass null-Prototyp-Objekte als gültige Objektwerte gelten, weil der Vertrag nur Arrays ausschließt und die Schnittstellenhilfe record genau diese Form zulässt. Diese Annahme ist aus dem Material abgeleitet, aber nicht extern abgenommen.",
+    "gegenfall": "EINWAND Eingabe: {variant:{id:'v',seed:0,revision:'r'},action:'x',withAction:{good:[Object.assign(Object.create(null),{a:1})],bad:[{\"a\":2}]},withoutAction:{good:[{\"b\":1}],bad:[{\"b\":2}]}}. Soll: 'simplify', weil alle Pflichtfelder gültig sind und keine Überschneidung vorliegt; Ist: 'invalid', weil isJsonObject null-Prototyp-Objekte in beobachteten Antworten ablehnt.",
+    "naechsterSchritt": "Den Objektbegriff in isJsonValue und equalJson auf dieselbe Record-Definition wie im Vertrag ausrichten und denselben Gegenfall erneut prüfen. Danach eine Gegenprobe mit gleicher Datenlage und anderer Schlüsselfolge ausführen, um die Gleichheit unverändert zu bestätigen.",
+    "offen": "Es fehlt ein externer Praxisnachweis des Controllers, dass solche Antwortobjekte tatsächlich geliefert oder importiert werden. Weitere Angriffe zu Abbruch, Doppelsenden und Revisionsverwechslung sind hier nicht geprüft."
+  },
+  "request": "ea1f5af5b2eaa6cdea1e3789d448bf1615b990065ecf9237718b7dff38613043",
+  "status": "completed"
+}
