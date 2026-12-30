@@ -1,0 +1,70 @@
+{
+  "task": "OSKAR-0b9f576c",
+  "run": 52656263182,
+  "phase": "Laborauftrag übernommen",
+  "status": "In Arbeit",
+  "order": {
+    "key": "0b9f576c30122026",
+    "process": "labor",
+    "run": 52656263182,
+    "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
+  },
+  "updated": "2026-12-30T01:39:34.643919+00:00",
+  "count": 402,
+  "calculatedUSD": 6952298,
+  "open": false,
+  "boundEUR": 16895027,
+  "limit": 30000000,
+  "frozen": 291053,
+  "modules": [
+    {
+      "id": "uebernahme",
+      "title": "Remy übernimmt den Entwurf"
+    },
+    {
+      "id": "revision",
+      "title": "Änderungen und Rücknahme"
+    },
+    {
+      "id": "nachweise",
+      "title": "Widersprüche in Belegen"
+    },
+    {
+      "id": "denkhandlung",
+      "title": "Was belegt die Antwort?"
+    },
+    {
+      "id": "fundus",
+      "title": "Bekannte und verworfene Wege"
+    },
+    {
+      "id": "wiederanlauf",
+      "title": "Nach Abbruch weiterarbeiten"
+    },
+    {
+      "id": "niveau",
+      "title": "Niveau und Testeignung"
+    },
+    {
+      "id": "korrektur",
+      "title": "Unabhängige Wilma-Kontrolle"
+    },
+    {
+      "id": "abgabe",
+      "title": "Eine Abgabe pro Versuch"
+    },
+    {
+      "id": "anpassung",
+      "title": "Folgen einer Anpassung"
+    },
+    {
+      "id": "bedienung",
+      "title": "Gleiche Bedienwege"
+    },
+    {
+      "id": "reparatur",
+      "title": "Kleinste sichere Reparatur"
+    }
+  ],
+  "rounds": []
+}

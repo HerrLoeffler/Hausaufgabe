@@ -1,0 +1,154 @@
+{
+  "families": 10,
+  "variants": 200,
+  "manual": 60,
+  "repeats": 200,
+  "checks": [
+    {
+      "id": "correction",
+      "title": "Antworten und offene Wertungen",
+      "observed": "60 von 200 Varianten erfordern menschliche Prüfung. 40 betreffen leere Eingaben, 20 andere Antworten.",
+      "next": "Offene Antwortformen einzeln gegen Wilmas unabhängige Korrektur prüfen.",
+      "total": 200,
+      "failures": 0
+    },
+    {
+      "id": "feasible",
+      "title": "Wiederholung mit identischen Eingaben",
+      "observed": "200 von 200 Durchläufen ergaben bei fünf Antwortformen erneut dieselben Werte und denselben Ausgangsstand.",
+      "next": "Zwei fremde Formate gegen dieselben Schnittstellen prüfen.",
+      "total": 200,
+      "failures": 0
+    },
+    {
+      "id": "revise",
+      "title": "Geänderter Text mit alter Bewertung",
+      "observed": "In jedem Durchlauf änderte sich nur der Text. Eine frühere Bewertung darf dabei nicht übernommen werden.",
+      "next": "In Emmi Inhalt ändern, neu korrigieren und die Änderung zurücknehmen.",
+      "total": 200,
+      "failures": 0
+    },
+    {
+      "id": "create",
+      "title": "Verlust der ursprünglichen Bedienung",
+      "observed": "Eine veränderte Bedienhandlung bei identischen Zahlen muss die Übernahme stoppen. Das prüft den Datenvergleich, der Editor bleibt offen.",
+      "next": "Den echten Remy-Import öffnen und den Bedienweg vergleichen.",
+      "total": 200,
+      "failures": 0
+    },
+    {
+      "id": "restore",
+      "title": "Abbruch und doppelte Abgabe",
+      "observed": "Nach dem Speichern wurden eine fremde Antwort, eine alte Bewertungsfassung und eine zweite Übermittlung eingespielt. Nur die erste gültige Abgabe darf zählen.",
+      "next": "Einen echten Gerätewechsel mit einem zweiten Browser ausprobieren.",
+      "total": 200,
+      "failures": 0
+    },
+    {
+      "id": "student",
+      "title": "Verdeckte Bewertungsdaten",
+      "observed": "Eingeschleuste Lösungs- und Bewertungsfelder dürfen im öffentlichen Material nicht auftauchen. Lesbarkeit und Bedienung bleiben offen.",
+      "next": "Die Originaloberfläche ohne Erklärung und mit eigener Eingabe ausprobieren.",
+      "total": 200,
+      "failures": 0
+    },
+    {
+      "id": "teacher",
+      "title": "Unzulässige Freigaben",
+      "observed": "Für alle Perspektiven wurde derselbe unbelegte Prüfvermerk eingereicht. Auch einstimmige Zustimmung darf so keine Übernahme erlauben.",
+      "next": "Eine Lehrkraft prüft einen vollständigen Befund der laufenden Fassung.",
+      "total": 200,
+      "failures": 0
+    }
+  ],
+  "familiesData": [
+    {
+      "title": "Die Pluralprobe",
+      "subject": "Deutsch",
+      "manual": 0,
+      "variants": 20
+    },
+    {
+      "title": "Durch den Nullpunkt",
+      "subject": "Mathematik",
+      "manual": 0,
+      "variants": 20
+    },
+    {
+      "title": "Zwei Regeln im Vergleich",
+      "subject": "Mathematik",
+      "manual": 0,
+      "variants": 20
+    },
+    {
+      "title": "Gleiche Anzahl, anderer Wert",
+      "subject": "Mathematik",
+      "manual": 0,
+      "variants": 20
+    },
+    {
+      "title": "Doppelt geschaltet",
+      "subject": "Informatik",
+      "manual": 0,
+      "variants": 20
+    },
+    {
+      "title": "Zwei Wege zum Ziel",
+      "subject": "Mathematik",
+      "manual": 0,
+      "variants": 20
+    },
+    {
+      "title": "Zwei Schnitte, ein Anteil",
+      "subject": "Mathematik",
+      "manual": 0,
+      "variants": 20
+    },
+    {
+      "title": "Gleicher Anteil, andere Menge",
+      "subject": "Mathematik",
+      "manual": 20,
+      "variants": 20
+    },
+    {
+      "title": "How long is the journey?",
+      "subject": "Englisch",
+      "manual": 20,
+      "variants": 20
+    },
+    {
+      "title": "Ein Wort auf Reisen",
+      "subject": "Englisch",
+      "manual": 20,
+      "variants": 20
+    }
+  ],
+  "fundus": [
+    "VIS01 Bildbereiche",
+    "VIS02 Beschriftung",
+    "VIS03 Zahlenstrahl",
+    "VIS04 Zeitachse",
+    "VIS05 Bruch-/Prozentraster",
+    "VIS06 Diagramm",
+    "VIS07 Winkel",
+    "VIS08 Koordinaten",
+    "VIS09 Verbindungen",
+    "VIS10 Textbeleg",
+    "VIS11 Bereich",
+    "VIS12 Tabelle",
+    "VIS13 Korrektur",
+    "EXP01 Gleichwertige Brüche",
+    "EXP02 Gleicher Flächeninhalt",
+    "EXP03 Variable und Graph",
+    "EXP04 Messen und experimentieren",
+    "EXP05 Modell konstruieren",
+    "MOD01 Audio/Diktat",
+    "MOD02 Memory/Lernkarten",
+    "MOD03 Kreuzwort/Suchsel",
+    "MOD04 Interaktives Video/Hörgeschichte",
+    "MOD05 Lernpfad/Verzweigung",
+    "MOD06 Escape/Duell/Bingo",
+    "MOD07 Konstruktion/Audioantwort",
+    "MOD08 Mehrteilige Quellenaufgabe/Exkursion"
+  ]
+}
