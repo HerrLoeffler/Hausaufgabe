@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die aktuelle Prüfung verweigert trotz fachlich gleicher Pflichtfelder wegen Zusatzfeldern in der Variante. Als Vorher-Nachher-Unterschied wäre sichtbar: derselbe Probeinhalt wird nach der Korrektur nicht mehr als stale, sondern nach den Score-Regeln bewertet.",
+    "annahme": "Der Infrastrukturfehler liegt im zu strengen Variantenvergleich; nur id, seed und revision dürfen zählen. Die bisher funktionierende Kontrolle ist die Mismatch-Regel bei widersprüchlichen oder unzulässigen Scores.",
+    "gegenfall": "Ein Befund würde die Rücknahme erzwingen, wenn ein Fall mit identischen Pflichtfeldern und nur ignorierbaren Zusatzfeldern wieder als stale oder dependent endet. Ebenso wäre Rücknahme nötig, wenn ein bisher bestandener Kontrollfall mit echten abweichenden Pflichtfeldern fälschlich durchgeht.",
+    "naechsterSchritt": "Den Variantenvergleich auf die drei Pflichtfelder begrenzen und dann denselben Werkbank-Fall erneut prüfen. Danach dieselbe Regel noch einmal mit einer importierten Altprobe und einem zweiten Sendeversuch gegen dieselbe Abgabekennung testen.",
+    "offen": "Es fehlt hier noch der direkte Vorher-Nachher-Beleg aus einem echten Lauf. Offen bleiben außerdem die getrennten Nachweise für Remy-Übernahme, Emmi-Änderung und Wiederöffnung auf einem anderen Gerät."
+  },
+  "request": "4d84b6e931c6abb8ee86d891dfa8567abed9ebe6dadbcb066fd22787ec1dc866",
+  "status": "completed"
+}
