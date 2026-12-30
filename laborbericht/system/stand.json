@@ -1,7 +1,7 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52656263182,
-  "phase": "system/denkhandlung-3/Kritiker verbucht",
+  "phase": "system/denkhandlung-3/Fachdidaktiker reserviert",
   "status": "In Arbeit",
   "order": {
     "key": "0b9f576c30122026",
@@ -9,11 +9,11 @@
     "run": 52656263182,
     "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
   },
-  "updated": "2026-12-30T01:58:49.080555+00:00",
+  "updated": "2026-12-30T01:58:51.287428+00:00",
   "count": 490,
   "calculatedUSD": 8417940,
-  "open": false,
-  "boundEUR": 20413490,
+  "open": true,
+  "boundEUR": 20540712,
   "limit": 30000000,
   "frozen": 291053,
   "modules": [
