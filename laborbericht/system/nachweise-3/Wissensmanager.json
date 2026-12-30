@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Bewährt ist die Trennung von invalid, failed, missing, collision und covered auf derselben Revision. Der stärkste Widerspruch ist, dass Zusatzschlüssel in variant und evidence.variant aktuell fälschlich zu invalid führen.",
+    "annahme": "Ich nehme an, dass die Regel „nicht genannte Zusatzfelder in input ignorieren“ auch für die verschachtelten Varianten gilt. Diese Annahme wird durch die vorliegenden Messungen gestützt, aber nicht separat bewiesen.",
+    "gegenfall": "EINWAND Eingabe: {\"variant\":{\"id\":\"v\",\"seed\":0,\"revision\":\"r\",\"x\":\"1\"},\"required\":[\"g\"],\"evidence\":[{\"variant\":{\"id\":\"v\",\"seed\":0,\"revision\":\"r\",\"x\":\"1\"},\"gate\":\"g\",\"receipt\":\"q\",\"passed\":true}]}. Soll: \"covered\"; Ist: \"invalid\".",
+    "naechsterSchritt": "Die Variantenprüfung auf genau die Pflichtfelder id, seed und revision umstellen und dieselbe Gegenprobe erneut ausführen. Danach den bisherigen Kontrollfall noch einmal prüfen, damit kein Rückfall verborgen bleibt.",
+    "offen": "Ein ausgeführter Vorher-Nachher-Nachweis fehlt noch. Offen bleiben außerdem die getrennten Praxisnachweise für Remy-Übernahme, Emmi-Änderung, Wiederöffnen und unabhängige Wilma-Korrektur."
+  },
+  "request": "6fabc66d434162f03ce4b1b07d3612957465db46b4ad4528b7d06314823ee048",
+  "status": "completed"
+}
