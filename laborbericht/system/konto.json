@@ -8224,6 +8224,89 @@
       ],
       "recovered": false,
       "revision": "1b44e37db7c2b385dbd6d0f33f49a45ec6200f6687b07247e9199c1367777c3c"
+    },
+    {
+      "id": "korrektur",
+      "title": "Unabhängige Wilma-Kontrolle",
+      "version": "korrektur-2",
+      "nonce": "3fa2f4ee6213b663f4665b05",
+      "passed": 1668,
+      "total": 1828,
+      "repeat": 1668,
+      "technical": false,
+      "reason": "Eingabe und Referenzergebnis widersprechen sich",
+      "example": {
+        "input": {
+          "first": {
+            "reviewer": "R3377661271810101",
+            "variant": {
+              "id": "plural",
+              "seed": 0,
+              "revision": "69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535"
+            },
+            "scores": {
+              "solution": 2,
+              "alternative": 2,
+              "partial": 1,
+              "wrong": 0,
+              "blank": 0
+            }
+          },
+          "second": {
+            "reviewer": "W3377661271810101",
+            "variant": {
+              "id": "plural",
+              "seed": 0,
+              "revision": "69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535"
+            },
+            "scores": {
+              "solution": 2,
+              "alternative": 2,
+              "partial": 1,
+              "wrong": 0,
+              "blank": null
+            }
+          },
+          "max": 2,
+          "variant": {
+            "id": "plural",
+            "seed": 0,
+            "revision": "69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535"
+          }
+        },
+        "expected": "manual",
+        "observed": "{\"value\":\"mismatch\"}"
+      },
+      "decision": "Reparatur erforderlich",
+      "objections": [
+        [
+          "Kritiker",
+          "EINWAND Eingabe: {\"first\":{\"reviewer\":\"R3377661271810101\",\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":0}},\"second\":{\"reviewer\":\"W3377661271810101\",\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}},\"max\":2,\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"}}. Soll: \"manual\" wegen null; Ist: \"mismatch\"."
+        ],
+        [
+          "Fachdidaktiker",
+          "EINWAND Eingabe: die übergebene source.probe mit first.scores.blank=null und second.scores.blank=null bei sonst gleichen Werten. Soll: \"manual\" nach Vertrag, Ist: \"mismatch\", weil die Implementierung Gleichheit und Blank-Regel vor der Manual-Regel auswertet."
+        ],
+        [
+          "Wissensmanager",
+          "EINWAND Eingabe: {\"first\":{\"reviewer\":\"R3377661271810101\",\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":0}},\"second\":{\"reviewer\":\"W3377661271810101\",\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}},\"max\":2,\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"}}. Soll: \"manual\"; Ist: \"mismatch\"."
+        ]
+      ],
+      "observation": "Die Funktion gibt bei offenen Wertungen oft fälschlich „mismatch“ zurück, weil sie zuerst die Gleichheit aller Scores prüft. In der Werkbankprobe mit blank=null war soll „manual“, ist aber „mismatch“.",
+      "next": "Die Prüf­reihenfolge so ändern, dass erst irgendein null in first oder second zu „manual“ führt und erst danach der Zahlenvergleich greift. Danach denselben Werkbankfall und einen zweiten mit anderer unbekannter Grenzprobe erneut prüfen.",
+      "risks": "Ein direkter Vorher-Nachher-Lauf nach der Reparatur fehlt noch. Offen bleiben außerdem die getrennten Praxisnachweise für Remy-Übernahme, Emmi-Änderung, Wiederöffnen und menschliche Entscheidung.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "recovered": false,
+      "revision": "4e2ba7e25a13d4972238920aa1b540ced2fc4122c554a2a4afa5e79179ff400c"
     }
   ],
   "orders": [
@@ -8240,7 +8323,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/korrektur-2/Wissensmanager verbucht",
+  "stage": "korrektur-2 · Reparatur erforderlich",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
