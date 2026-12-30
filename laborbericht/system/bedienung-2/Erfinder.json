@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Zur Werkbank-Probe „bedienung“ ist ein belegter Fehler übergeben: doppelte required-Einträge werden in touch nur als Vorhandensein statt nach Häufigkeit geprüft. Die aktuelle Probe „temperatur“ nutzt zwar dieselbe Schnittstelle, belegt diesen Gegenfall aber nicht und bleibt deshalb nur Anschlussmaterial.",
+    "annahme": "Die kleinste wirksame Änderung liegt im bestehenden Schritt inspect: required gegen touch und keyboard als Multimenge statt als Menge prüfen; Ausgabe und Hürdenreihenfolge bleiben gleich. Gegenüber einer Vorab-Normalisierung beider Listen ist das weniger eingreifend, fachunabhängig und leichter zurücknehmbar.",
+    "gegenfall": "Prüfmuster ist der belegte Werkbank-Gegenfall mit doppeltem required und nur einem passenden touch-Eintrag; erwartet ist „touch“ statt „equivalent“. Rücknahmebedingung: Wenn ein bereits bestandener Kontrollfall derselben Revision danach scheitert oder die erste Hürde nicht mehr stabil bleibt, darf die Änderung nicht übernommen werden.",
+    "naechsterSchritt": "Eingabe: JSON an inspect; Regel: Mehrfachheiten in required müssen getrennt in touch und keyboard nachgewiesen werden; Ausgabe: unverändert einer der Strings invalid/screen/color/speed/touch/keyboard/equivalent. Fehlende Schnittstelle ausdrücklich: Der Controller-Beleg für erneute Ausführung der Gegenprobe und für den Rückfalltest ist hier nicht übergeben.",
+    "offen": "Es fehlt der Nachweis aus dem Controller, dass die Reparatur den belegten Gegenfall wirklich auf „touch“ dreht und den bisherigen Kontrollfall hält. Ebenfalls offen sind echte Belege zur Bedienbarkeit auf kleinen Geräten mit Touch und Tastatur sowie zu Editor, Abgabe und Korrektur derselben Revision."
+  },
+  "request": "aa9e9bc5d0d8798f94b895a32f5b11b287a586127f8c8ad56842e02705914481",
+  "status": "completed"
+}
