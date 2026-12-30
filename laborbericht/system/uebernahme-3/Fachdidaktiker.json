@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Schritt erkennt den ersten Topfeld-Verlust zwischen source und restored zuverlässig als action, prompt, language, data, rubric oder assets. Für den beauftragten Erstellschritt deckt das Teilverluste bei Punkten über rubric und bei Bildern über assets ab, aber nicht den fachlichen Verlust der Denkhandlung durch geänderte Interaktion.",
+    "annahme": "Ich nehme an, dass Punkte ausschließlich in rubric und Bildanteile ausschließlich in assets repräsentiert sind. Ich nehme ferner an, dass keine separate Schnittstelle für Bedienweg, Beispielbefund oder Prüfbeleg an inspect übergeben wird.",
+    "gegenfall": "Es liegt kein gesicherter Vertragsbruch der Vergleichsfunktion aus den übergebenen Daten vor. Gegenprüfung nötig bleibt jedoch, ob bei unveränderten Datenfeldern eine veränderte Remy- oder Emmi-Interaktion Niveau, Testeignung und faire Wilma-Entscheidung unbemerkt verschiebt.",
+    "naechsterSchritt": "Den Erstellschritt im Labor so anbinden, dass jeder von inspect gemeldete Erstverlust die Übernahme blockiert und als verständlicher Befund mit betroffenem Feld, Beispiel und nächstem Prüfschritt angezeigt wird. Fehlende Schnittstelle ausdrücklich markieren: Es gibt hier keinen revisionsgebundenen Nachweis für Bedienprobe, Gerätewechsel, echte Abgabe, unabhängige Wilma-Korrektur und menschliche Freigabe.",
+    "offen": "Offen ist der Praxisnachweis aus Lehrer- und Schülersicht, dass nach Remy- oder Emmi-Änderung fachliches Niveau, plausible Fehlstrategie und Bewertung noch zusammenpassen. Offen ist auch der Nachweis, dass ohne die ursprüngliche Interaktion keine faire Entscheidung durch Wilma und Lehrkraft vorgetäuscht wird."
+  },
+  "request": "7ab41e387f48b482d536dfa406205fc330edd1c7c9a11501de3e331b8b4ba75d",
+  "status": "completed"
+}
