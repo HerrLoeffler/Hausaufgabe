@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die stärkste belegte Methode trennt Formprüfung und Fachregel, aber der JSON-Vergleich ist zu breit. Verschachtelte Zusatzfelder in variant können trotz Ignorierregel einen falschen Abbruch auslösen.",
+    "annahme": "Der Fehler liegt in der Vergleichslogik der Eingabe, nicht in der fachlichen Entscheidung selbst. Die übergebene Werkbankprobe bleibt der passende Kontrollfall.",
+    "gegenfall": "Eine Probe wie die vorliegende, aber mit einem zusätzlichen Feld in variant, müsste gleich behandelt werden. Weicht sie ab, ist der Anschluss an die vertraglich genannten Pflichtfelder verloren.",
+    "naechsterSchritt": "Die Vergleichslogik auf die vertraglich genannten Pflichtfelder begrenzen und verschachtelte Zusatzfelder vor dem Vergleich ausblenden. Danach denselben Kontrollfall und den Zusatzfeld-Gegenfall erneut prüfen.",
+    "offen": "Es fehlt ein Vorher-Nachher-Beleg derselben Revision nach der Korrektur. Die getrennte Prüfung von Remy-Übernahme, Emmi-Änderung und Wilma-Korrektur ist in den Daten nicht nachgewiesen."
+  },
+  "request": "46727461ea60c8627a9802f768186407a076df8b5d2a5169df41a0de38871b79",
+  "status": "completed"
+}
