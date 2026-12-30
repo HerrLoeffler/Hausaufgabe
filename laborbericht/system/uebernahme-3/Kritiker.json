@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung verlangt an mehreren Stellen Plain Objects mit Prototype null oder Object.prototype. Der Vertrag fordert nur Objekte, keine Arrays, und beschreibt keine Prototypeinschränkung.",
+    "annahme": "Der erste nachweisliche Regelbruch ist eine ungerechtfertigte Ablehnung gültiger Eingaben mit anderem Objektprototyp. Ursache ist isPlainObject in input, variant, source, restored, data und rubric.",
+    "gegenfall": "EINWAND Eingabe: ein vollständig belegtes input nach Vertrag, aber z. B. source = Object.assign(Object.create({}), {action:'a',prompt:'p',language:'de',data:{x:1},rubric:{y:2},assets:[]}) und restored inhaltsgleich. Soll: 'intact', weil nur Arrays ausgeschlossen sind und die Vergleichsfelder gleich sind; Ist: 'invalid'.",
+    "naechsterSchritt": "Die Objektprüfung auf »Objekt und kein Array« lockern und den Gegenfall erneut prüfen. Danach dieselbe Gegenprobe für variant, data und rubric wiederholen, um Rückfälle auszuschließen.",
+    "offen": "Kein Praxisnachweis aus dem Controller für die geforderte Gegenprüfung liegt vor. Ungeprüft bleibt, ob weitere Fehlablehnungen bei anderen gültigen Nicht-Plain-Objekten auftreten."
+  },
+  "request": "fa23a939a8d89b721828fc813317d3a16d018586a8295cff9fda5d1478487899",
+  "status": "completed"
+}
