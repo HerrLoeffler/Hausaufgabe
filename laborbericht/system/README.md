@@ -1,12 +1,13 @@
 # Laborprozess
 
-**In Arbeit** · system/bedienung-3/Wissensmanager verbucht
+**In Arbeit** · bedienung-3 · Zurückgestellt
 
 608 API-Belege, 10.243944 USD kalkuliert. Mit allen Reservierungen und Puffern höchstens 24.9225 EUR von einmalig 30 EUR.
 Der alte Timeout bleibt ungeklärt und vollständig gesperrt. Keine Rechnung. Keine Freigabe.
 
 | Prozess | Änderung | Technische Proben | Entscheidung |
 |---|---|---|---|
+| Gleiche Bedienwege | [bedienung-3](bedienung-3/bericht.json) | 1424/1424 | Zurückgestellt |
 | Unabhängige Wilma-Kontrolle | [korrektur-3](korrektur-3/bericht.json) | 1828/1828 | Zurückgestellt |
 | Bekannte und verworfene Wege | [fundus-3](fundus-3/bericht.json) | 1424/1424 | Zurückgestellt |
 | Gleiche Bedienwege | [bedienung-2](bedienung-2/bericht.json) | 1424/1424 | Reparatur erforderlich |
