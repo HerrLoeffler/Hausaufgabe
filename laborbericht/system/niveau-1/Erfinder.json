@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Stärkste vorhandene Methode ist die vertragsnahe Reihenfolge invalid→assisted→language→easy/hard/within an der übergebenen Probe; der ähnlichste belegte Fehlschlag ist im Schritt „wiederanlauf“ das Zusatzfeld in variant bei sonst gleicher Werkbankprobe. Dadurch wird derselbe Inhalt fälschlich getrennt, bevor fachlicher Anspruch, Leselast und Hilfen geprüft werden.",
+    "annahme": "Die kleinste wirksame Änderung ist eine kanonische Projektion von input.variant auf {id,seed,revision} vor jedem Vergleich; die größere Alternative wäre ein allgemeiner Tiefenvergleich mit Ignorierlisten. Eingabe: JSON mit probe+Zusatzfeld, Regel: nur Vertragsfelder vergleichen, Ausgabe: fachliche Prüfung bleibt erreichbar statt falschem Isolat.",
+    "gegenfall": "Gegenprobe ist die tatsächlich übergebene Werkbankprobe mit zusätzlichem variant-Feld bei unveränderten Pflichtfeldern; erwartet ist derselbe fachliche Ausgang wie ohne Zusatzfeld. Rücknahmebedingung: Wenn der bestandene identische Wiederholungsfall oder die Revisionsbindung von Entwurf, Antwort, Abgabe, Korrektur und Nachweisen zurückfällt, darf die Änderung nicht übernommen werden.",
+    "naechsterSchritt": "Im Labor zuerst den Vergleichsknoten des Wiederanlaufs umbauen und danach nur zwei Belege neu prüfen: identische Wiederholung und Werkbankprobe mit variant-Zusatzfeld. Im Befund den ersten Ungeeignetheitsgrund ausgeben, also hier den zu breiten Strukturvergleich vor jeder Fachprüfung.",
+    "offen": "Es fehlt der Vorher-Nachher-Beleg derselben Revision nach der Reparatur sowie der Nachweis über alle zehn Familien mit unbekannten Gegenfällen. Fehlende Schnittstellen bleiben sichtbar: kein belegter Anschluss für Remy-Übernahme, sichere Abgabe und Wilma-Korrektur an derselben Revision."
+  },
+  "request": "c7a1075f30bb600a19cf5c4c2dc1e49615417265e700a498b4d62373cc014e22",
+  "status": "completed"
+}
