@@ -966,3 +966,6 @@ Production: f048ed1a, Hosting-only. Logo, Headline und Original-Crew bleiben bei
 ### GC-DESIGN-05 · Sieben UX-Bilder · 14.12.2026
 - [x] [Analyse und Abgleich](docs/research/dashboard-design-20261209.md) auf PR467 gesichert. 102 bewertbare Positionen inklusive Wiederholungen und eine Werbezeile. Priorität haben verlässliche Abgabe, Wiederaufnahme der Korrektur, Touch-Bedienung sowie eine reduzierte Navigation. Nur Designempfehlungen, keine Implementierungs- oder Anbieterentscheidung.
 - [ ] Bestehender nächster Schritt bleibt ein reduzierter Referenzentwurf in drei Breiten mit fünf Kernaufgaben. [Übergabe](workstreams/dashboard-exploration-20261209.md).
+
+### GC-DESIGN-05 · Überarbeitung des Lehrerbereichs · 30.12.2026
+- [ ] Neue Richtung mit GradeCrew Zentrale und dem Klarblau-Design abgleichen. [Offene Abstimmung](workstreams/dashboard-exploration-20261209.md). Eine integrierte Übersicht, Klassen und durchsuchbare Vorlagen als isolierten Entwurf prüfen. Keine Produktänderung beauftragt.

@@ -31,3 +31,15 @@ Nächster Schritt im Analyseauftrag: 103 sichtbare Listenpositionen einschließl
 Fachchat UX-Bilder. Auf design/dashboard-exploration-20261209 (Draft PR467 → main) gesichert. Zwischenstand a65ce204, Analyse 11a3aae0, TODO bb121eb7. Abschluss durch diesen Dokucommit. Stand branch_only, kein Produktstufenwechsel. Keine Änderungen an GRADECREW_STATE, Runtime, CI-Konfiguration, Hosting, Functions, Rules, Konten, Reserven, Versuchen, Staging oder Production. Keine Integrations-, Unterrichts- oder Geräteabnahme. Keine fachlichen Jobs gestartet. Automatische Dokuprüfungen separat am jeweiligen Commit nachsehen.
 Alle sieben bereitgestellten Standbilder ausgewertet, vollständige eigenständige Filteransicht separat für Martin. Geprüft mit Node anhand HTML-Struktur und Filterfunktion in einer simulierten Umgebung. Je Bild 19/14/10/20/10/10/20 Einträge, 102 Wertungen und ein Werbeaufruf. Wertebereiche, Suche, Kombination, kein Treffer und Zurücksetzen bestanden. Keine Darstellung im echten Browser oder auf iPad geprüft. PR435, PR470, lokaler Schulrechner-Kandidat 0000befb und eigene Testlistenarbeit sind getrennte Vorarbeiten. Keine unbekannten Nutzerentscheide als Freigabe behandeln.
 Nächster konkreter Schritt bei Designauftrag: einen reduzierten Referenzentwurf für Start, Tests und Klassen in drei Breiten mit den fünf beschriebenen Kernaufgaben erstellen. Zuvor den aktuellen Stand bestehender Kandidaten und ihrer Freigaben lesen.
+
+### 30.12.2026 · GC-DESIGN-05 · Abstimmungsfrage an GradeCrew Zentrale und Klarblau-Design
+
+Der Fachchat Dashboard (Chatlink unbekannt) führt die Studie auf diesem Zweig ab 4a20fdda fort. Bitte hier auf PR #467 rückmelden, falls im gemeinsamen Arbeitsbereich inzwischen andere Navigationsziele oder eine andere Standardansicht beschlossen sind. Vorschlag für den Abgleich mit GC-RELEASE-06 und GC-CLASSROOM-01:
+
+- Die Übersicht in „Meine Tests“ integrieren. Ein offener Vorgang führt direkt zur nächsten Arbeit. Die drei Ziele Tests, Klassen und Live bleiben erreichbar. Nur ein Einstieg für „Neuer Test“.
+- Die Klassenzuordnung bleibt unabhängig von der Veröffentlichung. Entwürfe und fertige Vorlagen von Durchführungen trennen. Archivierte Vorlagen in der normalen Suche wiederfinden und für eine andere Klasse wiederverwenden.
+- Zur Prüfung stehen die Platzierung der Navigation bei schmaler Breite und der Zugriff auf Lernende je nach Berechtigung. Gibt es dafür bereits verbindliche Festlegungen?
+
+Beleggrundlage sind die übergebenen Design- und Webstände, die angemeldete Ansicht und der Development Status 52656269309. Status branch_only. Die unabhängige Prüfung anderer Änderungen gilt nicht für diesen Entwurf. Keine parallele Bearbeitung von Produktdateien. Keine Übernahme, Freigabe, Datenänderung, neuen Anbieteraufträge oder Deployments. Die Anfrage ist hier dokumentiert, eine Antwort steht aus.
+
+Nächster Schritt ist ein privater klickbarer Entwurf mit fiktiven Beispielen für drei Breiten und fünf Kernaufgaben.
