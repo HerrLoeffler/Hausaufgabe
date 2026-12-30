@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die aktuelle Prüfung ist bei verschachtelten Zusatzfeldern zu streng und kann dadurch ein fälschliches isolate auslösen. Der stabile Fall mit gleicher seq und gleicher answer trägt bereits, wenn die Struktur unverändert bleibt.",
+    "annahme": "Ich nehme an, dass nur die vertraglich genannten Pflichtfelder zählen und Zusatzfelder in lokalen oder entfernten Proben ignoriert werden müssen. Dann darf derselbe Inhalt mit nur einem Metadatum nicht die Isolation auslösen.",
+    "gegenfall": "Eine Probe mit unverändertem Hauptobjekt, aber zusätzlichem Feld in local.variant oder remote.variant, darf nicht isolate ergeben. Wenn danach der Kontrollfall mit gleicher Antwort nicht mehr synced bleibt, ist die Reparatur gescheitert.",
+    "naechsterSchritt": "Die Gleichheitsprüfung auf die benannten Vertragsfelder begrenzen und verschachtelte Zusatzfelder vor dem Vergleich ausblenden. Danach den Gegenfall und den unveränderten Kontrollfall erneut prüfen.",
+    "offen": "Es fehlt der direkte Vorher-Nachher-Beleg derselben Revision nach der Änderung. Offen bleibt außerdem die getrennte Prüfung von Remy-Übernahme, Emmi-Änderung und Wilma-Bewertung."
+  },
+  "request": "a8a51e189dcb94533a0fe8bb0e5f7197e6496dfa72c10d76e6caca075eeb4de0",
+  "status": "completed"
+}
