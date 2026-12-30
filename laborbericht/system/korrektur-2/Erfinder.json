@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Bei der übergebenen Probe aus „korrektur“ führt eine Variante mit gleichen Pflichtfeldern und ignorierbarem Zusatzfeld fälschlich zu „stale“ statt zur Score-Prüfung. Die stärkste vorhandene Methode ist die bestehende Score-Regel, der ähnlichste Fehlschlag ist der Vollvergleich per jsonEqual auf variant.",
+    "annahme": "Kleinste wirksame Änderung: Eingabe variant, first.variant und second.variant nur nach id, seed und revision vergleichen; Zusatzfelder bleiben wie im Vertrag ohne Wirkung. Größere Alternative wäre ein allgemeines Projektions-/Normalisierungsmodell für ganze Objekte, aber das ist aufwendiger und für andere Fächer nicht besser belegt.",
+    "gegenfall": "Wenn bei gleichen Pflichtfeldern und nur Zusatzfeldern weiter „stale“ oder „dependent“ entsteht, ist die Reparatur fehlgeschlagen. Wenn ein Fall mit abweichendem id, seed oder revision danach nicht mehr als „stale“ oder „dependent“ endet, muss die Änderung zurückgenommen werden.",
+    "naechsterSchritt": "Regel ändern: currentVariant(x) := {id,seed,revision} und nur diese Projektion vergleichen; Ausgabe bleibt danach wie bisher „manual“, „mismatch“ oder „consistent“. Danach dieselbe „korrektur“-Probe erneut prüfen und als Rückfallkontrolle eine Altprobe mit echter Revisionsabweichung gegen denselben Pfad laufen lassen.",
+    "offen": "Ein Controller-Beleg mit Vorher/Nachher derselben Probe fehlt noch; ohne ihn ist die Wirkung nicht nachgewiesen. Fehlende Schnittstellen bleiben sichtbar für Remy-Übernahme, sichere Abgabe/Kennungserhalt und Korrekturbeleg je Revision."
+  },
+  "request": "365ad2d1a72823b449c5289cf4545e28b46a0d1bd8557cb6e25680f5a5c4a282",
+  "status": "completed"
+}
