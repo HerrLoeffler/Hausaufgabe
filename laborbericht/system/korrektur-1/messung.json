@@ -1,0 +1,51 @@
+{
+  "ok": false,
+  "total": 1828,
+  "passed": 1466,
+  "examples": [
+    {
+      "input": {
+        "first": {
+          "reviewer": "R3044218308782723",
+          "variant": {
+            "id": "unseen-376920636853756",
+            "seed": 715409,
+            "revision": "r376920636853756"
+          },
+          "scores": {
+            "solution": 3.5,
+            "alternative": 3.5,
+            "partial": 1.5,
+            "wrong": 0,
+            "blank": null
+          }
+        },
+        "second": {
+          "reviewer": "R3044218308782723",
+          "variant": {
+            "id": "unseen-376920636853756",
+            "seed": 715409,
+            "revision": "r376920636853756"
+          },
+          "scores": {
+            "solution": 3.5,
+            "alternative": 3.5,
+            "partial": 1.5,
+            "wrong": 0,
+            "blank": null
+          }
+        },
+        "max": 3.5,
+        "variant": {
+          "id": "unseen-376920636853756",
+          "seed": 715409,
+          "revision": "r376920636853756"
+        }
+      },
+      "expected": "dependent",
+      "observed": "{\"value\":\"manual\"}"
+    }
+  ],
+  "repeat": 1466,
+  "reason": "Eingabe und Referenzergebnis widersprechen sich"
+}
