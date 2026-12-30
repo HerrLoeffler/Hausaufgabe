@@ -7141,6 +7141,44 @@
       ],
       "recovered": true,
       "revision": "24b56d7665a8fa692c3b9c6dc9360ae28326006dbcf0b1cdee2eb9f5ff6d6e5d"
+    },
+    {
+      "id": "wiederanlauf",
+      "title": "Nach Abbruch weiterarbeiten",
+      "version": "wiederanlauf-1",
+      "nonce": "13f5f0467b3634d2a542f474",
+      "passed": 1828,
+      "total": 1828,
+      "repeat": 1828,
+      "technical": false,
+      "reason": "Einwand muss unabhängig geprüft werden",
+      "example": null,
+      "decision": "Reparatur erforderlich",
+      "objections": [
+        [
+          "Kritiker",
+          "EINWAND Eingabe wie die übergebene Probe, aber mit local.variant.meta=1 bei unverändertem Hauptobjekt und remote; Soll: 'synced', weil Zusatzfelder ignoriert werden und seq wie answer gleich sind. Ist: 'isolate', weil jsonEqual für variant das Zusatzfeld als Abweichung wertet."
+        ],
+        [
+          "Wissensmanager",
+          "EINWAND Eingabe wie die Probe, aber mit local.variant.meta=1 bei sonst gleichen Pflichtfeldern; Soll: 'synced', wenn Zusatzfelder der Probe ignoriert werden, Ist: 'isolate'. Das ist reproduzierbar, weil der JSON-Vergleich die vollständige variant rekursiv statt nur der drei Vertragsfelder auswertet."
+        ]
+      ],
+      "observation": "Die Implementierung prüft die Hauptdaten vor der Fachlogik korrekt auf Form und trennt local/remote über seq und answer. Als stärkster Beleg bleibt der stabile Wiederholungsfall mit gleicher Antwort und gleichem Ausgang.",
+      "next": "Die Vergleichslogik auf die vertraglich genannten Felder begrenzen und Zusatzfelder in verschachtelten Objekten vor dem Vergleich ausblenden. Danach denselben Gegenfall und den unveränderten Kontrollfall erneut prüfen.",
+      "risks": "Es fehlt der Vorher-Nachher-Beleg derselben Revision nach der Korrektur. Offen bleibt auch die getrennte Praxisabnahme für Remy-Übernahme, Emmi-Änderung und Wilma-Korrektur.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "recovered": false,
+      "revision": "e5d722852500f28061c474b5fa07cea2061e93564b1ccaf11d39998fa53c1087"
     }
   ],
   "orders": [
@@ -7157,7 +7195,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/wiederanlauf-1/Wissensmanager verbucht",
+  "stage": "wiederanlauf-1 · Reparatur erforderlich",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
