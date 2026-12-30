@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Stärkste Methode: inspect prüft erst Gültigkeit und meldet dann den ersten Unterschied nur als action, prompt, language, data, rubric oder assets. Ähnlichster Fehlschlag: ein Teilverlust in rubric oder assets bleibt auf der Oberkante verborgen und zeigt den ersten Verlust beim Erstellen nicht nachweislich.",
+    "annahme": "Zwei allgemeine Änderungen am selben Gegenfall: A gibt weiter nur das Oberfeld zurück, ergänzt den Befund später; B gibt direkt den ersten Unterschiedspfad als String zurück, etwa innerhalb von rubric oder assets. B ist die kleinste wirksame Änderung, weil Eingabe und Rückgabeform gleich bleiben, die Wirkung im Prüfschritt sofort sichtbar ist und sie fachunabhängig auf Textbeleg, Bild, Tabelle oder Quellenarbeit übertragbar ist.",
+    "gegenfall": "Eingabe: gültiges input mit erstem Teilverlust nur innerhalb von rubric oder assets. Regel: nach invalid-Vorrang und fester Oberreihenfolge wird innerhalb des ersten abweichenden Oberfelds der erste Unterpfad statt nur des Oberfeldnamens ausgegeben; Ausgabe: String-Pfad, Rücknahmebedingung: falls ein bisher bestandener Kontrollfall statt invalid oder statt des bisherigen ersten Oberfelds etwas anderes liefert.",
+    "naechsterSchritt": "Labor zuerst als Prüfschritt festlegen: gleicher Erstellfall, gleicher Revisionsbezug, zuerst stärkste Altfassung gegen den Teilverlust, dann nur Änderung B, danach Wiederholung mit unverändertem Inhalt und Gegenprobe mit verändertem Inhalt unter gleicher Abgabekennung. Fehlende Schnittstelle ausdrücklich markieren: inspect kann nur einen String liefern; für Lehrkraft-Befund mit Beispiel und nächstem Schritt ist im Material keine eigene Ausgabe-Schnittstelle belegt.",
+    "offen": "Es fehlt der Controller-Beleg, dass der geänderte Erstellfall den ersten Teilverlust wirklich erkennt und ohne Rückfall wiederholbar bleibt. Offen sind auch die belegten Anschlüsse für Remy-Import, private Übernahme, spätere Freigabe und die getrennte Lehrkraftsicht."
+  },
+  "request": "87c4bb8a4cfe815c6485af79dabe77464a2f58bba3ed69a4a96ea7ffc5fcb6dc",
+  "status": "completed"
+}
