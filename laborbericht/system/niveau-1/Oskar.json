@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Schnittstelle prüft JSON-Felder strikt, zählt aber verschachtelte Zusatzfelder in variant mit. So kann eine eigentlich gleiche Probe durch ein fremdes Zusatzfeld falsch als abweichend gelten.",
+    "annahme": "Der Infrastrukturfehler liegt in der Vergleichslogik, nicht in der Fachregel selbst. Der verlässliche Kontrollfall bleibt die wiederholte gleiche Eingabe mit gleichem Ergebnis.",
+    "gegenfall": "Eine Probe wie die übergebene Werkbankeingabe, aber mit einem zusätzlichen Feld in variant, müsste trotz Ignorierregel denselben Ausgang liefern. Wenn sie stattdessen abweicht, ist der Vergleich zu breit und die Änderung zurückzunehmen.",
+    "naechsterSchritt": "Die Vergleichslogik auf die vertraglich genannten Pflichtfelder begrenzen und verschachtelte Zusatzfelder vor dem Vergleich ausblenden. Danach den unveränderten Kontrollfall und denselben Zusatzfeld-Gegenfall erneut prüfen.",
+    "offen": "Es fehlt noch der Vorher-Nachher-Beleg derselben Revision mit dokumentiertem erneuten Ergebnis. Auch die getrennte Prüfung der Remy-Übernahme und der Wilma-Korrektur ist in den vorliegenden Daten nicht belegt."
+  },
+  "request": "d7b42847c8ed8a8c30c1e2f64e9255ce0d2c0cb21eb71439dc75adc79e5a1f35",
+  "status": "completed"
+}
