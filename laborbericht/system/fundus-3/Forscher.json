@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die bestehende Fachlogik trennt same-subject-fälle korrekt in rejected, known, transfer und gap. Der beauftragte Fehler liegt davor: Fremdprototyp-Objekte werden als gültige Eingaben behandelt.",
+    "annahme": "Die Objektprüfung soll nur normale JSON-Objekte zulassen und abweichende Prototypen sofort mit invalid abbrechen. Dann wäre der Unterschied an derselben Probe direkt belegbar.",
+    "gegenfall": "Eine gültige Probe mit Fremdprototyp und ansonsten passenden Pflichtfeldern darf nicht bis zur Fachauswertung gelangen. Wenn daraus weiter gap oder ein Fachtreffer wird, fehlt der Vertragsbeleg.",
+    "naechsterSchritt": "Die Record-Prüfung auf echte JSON-Objekte begrenzen und denselben Gegenfall erneut ausführen. Danach den bisherigen Kontrollfall unverändert mitlaufen lassen.",
+    "offen": "Ein getesteter Lehrkraft-Befund mit Beispiel und nächstem Schritt ist im Material nicht belegt. Ebenso fehlt ein sichtbarer Nachweis zur getrennten Freigabe von Entwurf, Überarbeitung und Abgabe."
+  },
+  "request": "e499b187e2d303d0ac6f5bb56b0c6c5b00e374148ce8a6967fd74108b7ca04b4",
+  "status": "completed"
+}
