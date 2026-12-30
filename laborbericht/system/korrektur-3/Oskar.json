@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Bei offenen Wertungen mit null liefert die Funktion derzeit vorzeitig „mismatch“. Die Werkbankprobe zeigt als Gegenfall eine Eingabe, die nach Vertrag „manual“ sein muss.",
+    "annahme": "Der Fehler liegt in der Prüf­reihenfolge: Erst wird Gleichheit verglichen, erst danach wird die manuelle Prüfung sichtbar. Eine Reparatur muss diesen vorhandenen Schritt im Datenfluss umstellen, nicht neue Fälle erfinden.",
+    "gegenfall": "Bisher funktionierend ist die Kontrolle für identische, geschlossene Werte ohne null; dort bleibt „consistent“ erhalten. Rücknahme wäre nötig, wenn nach der Änderung derselbe offene Fall nicht mehr „manual“ liefert oder ein bereits bestandener Kontrollfall kippt.",
+    "naechsterSchritt": "Die Reihenfolge so ändern, dass jedes null zuerst zu „manual“ führt und erst danach ein Zahlen- oder Gleichheitsfehler „mismatch“ erzeugt. Danach denselben Werkbankfall erneut prüfen und zusätzlich einen geschlossenen Kontrollfall gegenprüfen.",
+    "offen": "Offen bleibt der Nachweis der getrennten Praxisfälle zu Remy-Übernahme, Emmi-Änderung, Wiederöffnen und Gerätewechsel. Ebenfalls fehlt der belegte Lauf über die zehn Familien mit allen 20 Startwerten sowie zwei unbekannten Grenzfällen."
+  },
+  "request": "a1c0a7f14c6eba40dd9aaeb03b0da19982038ba15ad4bec3825d761278851c7c",
+  "status": "completed"
+}
