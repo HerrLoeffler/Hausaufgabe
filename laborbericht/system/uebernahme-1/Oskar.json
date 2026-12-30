@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Im Material ist die Prüfregel für die Erstellung sichtbar: Bei veränderter Bedienhandlung darf die Übernahme nicht stillschweigend als gleich gelten. Lehrkraftseitig wäre der Unterschied sichtbar, wenn der importierte Entwurf nach dem Öffnen die ursprüngliche Bedienung oder Teile von Punkten/Bild nicht vollständig trägt.",
+    "annahme": "Der zu fixierende Infrastrukturfehler liegt im Vergleich der übernommenen Fassung, nicht in der Fachaufgabe selbst. Als Vorher-Nachher-Unterschied gilt: Vorher wird ein teilweise geänderter Erstellungsweg noch übernommen, nach der Korrektur wird der erste Verlust beim Erstellen erkannt und verhindert.",
+    "gegenfall": "Die bisher funktionierende Kontrolle ist der Fall mit identischen Eingaben und unverändertem Ausgangsstand; dort muss das Ergebnis 'intact' bleiben. Ein Befund, der die Rücknahme erzwingen würde, wäre ein Rückfall in einem bereits bestandenen Kontrollfall oder die fälschliche Übernahme trotz abweichender Bedienhandlung.",
+    "naechsterSchritt": "Den Vergleich für die Erstellung gegen die vorliegende Schnittstelle prüfen und den ersten abweichenden Feldnamen ausgeben lassen. Danach denselben Kontrollfall erneut gegen die stärkste funktionierende Fassung laufen lassen.",
+    "offen": "Es fehlt ein echter Nachweis aus einem ausgeführten Prüfweg, der das Vorher-Nachher-Verhalten belegt. Offen bleibt auch, ob der Fehler beim Import älterer Proben oder nur beim Erstellen selbst auftritt."
+  },
+  "request": "f4026dfd2942ed0b8b78021545b270d13abe3b76480d4733dbc5a56496c0d322",
+  "status": "completed"
+}
