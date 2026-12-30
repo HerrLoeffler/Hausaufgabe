@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Probe hat in first und second dieselben Teilwerte, aber blank ist null. Nach Vertrag darf pauschale Zustimmung das nicht verdecken; der Fall bleibt manual und passt zur Werkbankfamilie teacher.",
+    "annahme": "Die kleinste wirksame Änderung ist eine feldweise Regel vor jeder Gesamtzustimmung: null in solution, alternative, partial, wrong oder blank erzeugt manual, sonst erst known-values gegen die Vertragsfolge prüfen. Das ist an andere Fächer anpassbar, weil nur Eingabe, Regel und Ausgabe verglichen werden.",
+    "gegenfall": "Bei derselben Variant-Revision ohne null und mit der bekannten Folge max, max, strikt zwischen 0 und max, 0, 0 muss consistent entstehen. Wenn ein bereits bestandener Kontrollfall dadurch kippt, ist die Änderung zurückzunehmen.",
+    "naechsterSchritt": "Eingabe ist genau die Werkbankprobe; Regel ist null-vor-Zustimmung; Ausgabe muss manual statt einer bloßen Zustimmung sein. Danach denselben Vergleich mit einem Fall ohne null und mit einem Fall mit abweichender Variant-Revision gegen stale oder dependent prüfen.",
+    "offen": "Ein beobachtetes Ist-Ergebnis der aktuellen Implementierung für diese Probe fehlt, daher ist der Fehler noch nicht bewiesen. Ebenfalls offen sind die Schnittstellenbelege für Editor, sichere Abgabe und Korrektur an derselben Revision."
+  },
+  "request": "14108a4bf4521da3930a85e59d129194fc5e56b06bcf48e424fc9be495f24e6a",
+  "status": "completed"
+}
