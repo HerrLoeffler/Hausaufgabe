@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Werkbankprobe erfüllt den Vertrag und die Implementierung liefert dafür plausibel 'within'. Aus den vorliegenden Daten ist kein konkreter Vertragsfehler der Funktion beweisbar.",
+    "annahme": "Ich beziehe mich nur auf inspect(input) und nicht auf externe Freigaben, Remy, Emmi oder Wilma. Die sichtbaren Werkbankfamilien zeigen vor allem fehlende Schnittstellen außerhalb dieses Schritts.",
+    "gegenfall": "Kein reproduzierbarer Fehler gegen den Ausgabevertrag ist aus den vorliegenden JSON-Daten belegt. Ein Zusatzfeld wie variant.meta wäre nur dann ein Gegenfall, wenn es den vereinbarten Vergleich entgegen dem Vertrag sichtbar falsch beeinflusst; das ist hier nicht als tatsächlicher Fehler nachgewiesen.",
+    "naechsterSchritt": "Nächste Gegenprobe als JSON: dieselbe gültige Eingabe einmal mit hints=true im exam, einmal mit reading>readingLimit und einmal mit difficulty<min. Zusätzlich dieselbe Probe mit einem ungültigen Pflichtfeld prüfen, um die Fehlergrenze des Schritts zu belegen.",
+    "offen": "Es fehlt ein tatsächlich beobachteter Fehlfall mit Soll und Ist für diese Implementierung. Offen bleiben auch die getrennten Praxisnachweise für Remy-Übernahme, Emmi-Änderung, Speichern/Wiederöffnen, Wilma-Korrektur und menschliche Entscheidung."
+  },
+  "request": "815ea1a3f8404a349d3a07e971a358bc052ecd56ec34093263c1cc36204c0596",
+  "status": "completed"
+}
