@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Probe aus VIS05/teacher wird im Vertrag korrekt als erste Prüfentscheidung auf assisted, language, easy, hard oder within reduziert. Damit trennt der Schritt fachlichen Anspruch, Leselast und Hilfen und zeigt genau einen ersten Ausschlussgrund.",
+    "annahme": "Ich nehme an, dass hier nur der beauftragte Klassifikationsschritt inspect(input) beurteilt wird und keine Freigabe- oder UI-Schnittstelle existiert. Für Remy-, Emmi-, Wilma- und Geräteprüfungen liegt im Material kein aufrufbarer JSON-Vertrag vor.",
+    "gegenfall": "Kein reproduzierbarer Vertragsfehler im gezeigten inspect mit der übergebenen JSON-Probe erkennbar. Die Werkbankfamilien create, revise, restore und student zeigen aber, dass für Bedienweg, Änderungsfolgen, Wiederöffnung und unabhängige Korrektur noch getrennte Schnittstellen fehlen.",
+    "naechsterSchritt": "Diesen Schritt als Labor-Stufe 1 fest einbauen und seine Ausgabe revisionsgebunden als ersten ungeeigneten Prüfgrund speichern. Danach je fehlendem Schritt eine eigene JSON-Schnittstelle mit Belegprüfung gegen dieselbe Probe ergänzen, beginnend bei teacher und student.",
+    "offen": "Es fehlt ein nachweisbarer JSON-Vertrag für den Befund der Lehrkraft, den Vergleich zweier Antworten und die Prüfung nach Remy-/Emmi-Änderung. Offen bleibt auch die unabhängige Wilma-Korrektur ohne Zweitnote sowie Speichern/Wiederöffnen über Gerätewechsel."
+  },
+  "request": "9d30b2f9731ba717c800cf04dd2223669f3d616462d175b620ce849fb9d65e4a",
+  "status": "completed"
+}
