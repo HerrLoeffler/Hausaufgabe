@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der stärkste vorhandene Weg ist der direkte Vergleich von base, edit und undo mit den Ausgaben recheck, lost und restored. Ein ähnlicher Fehlschlag bleibt möglich, wenn Emmi nur rule ändert oder leert und die alte Bewertung so nicht sicher als recheck erkannt wird.",
+    "annahme": "Zwei allgemeine Änderungen am selben Gegenfall sind: nur prompt/data gegen base prüfen oder zusätzlich jede Abweichung von edit zu base in revision, prompt, rule und data als recheck behandeln. Die zweite Regel ist prüfbarer und fachübergreifend, aber die kleinste wirksame Änderung ist: Eingabe edit, Regel „jede Änderung an prompt, data oder rule gegenüber base erzwingt recheck“, Ausgabe recheck, Rücknahmebedingung „undo ist in revision, prompt, rule und data rekursiv gleich base“.",
+    "gegenfall": "Kleinster auslösender Fall: base und variant haben dieselbe revision, edit ändert den Text und trägt zugleich einen anderen oder leeren Prüfbeleg rule. Erwartet ist recheck, tatsächlich bleibt ohne die genannte Regel restored möglich und die alte Bewertung wäre nicht nachweislich gesperrt.",
+    "naechsterSchritt": "Ändere genau den Schritt Emmi→inspect: recheck darf nicht mehr von gleicher rule abhängen, sondern von jeder Abweichung edit gegen base in prompt, data oder rule. Danach denselben Gegenfall und die Rücknahme erneut prüfen; ein Rückfall im identischen Wiederholfall sperrt die Übernahme.",
+    "offen": "Es fehlt ein Controller-Beleg, dass Emmi den Prüfbeleg rule bei Textänderung tatsächlich mitsendet oder neu setzt. Es fehlt auch die Schnittstelle zwischen Editor-Änderung, sicherer Abgabe und Korrekturbeleg; Ein-/Ausgabe und Anschlussstelle sind in den übergebenen Daten nicht vollständig belegt."
+  },
+  "request": "07cf227b21f6360a5a04febd37336b9093e14d99ef479755c82e0e9bb21534a9",
+  "status": "completed"
+}
