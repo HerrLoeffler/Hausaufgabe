@@ -1,3 +1,4 @@
+import {mountAufgaben} from './aufgaben.mjs'
 import {firstLoss,evaluate,inspectVariant,replayAttempt,perspectives} from './pruefkette.mjs'
 import {remyStatus,zuRemy} from './gradecrew.mjs'
 import {reference,initial} from './stand.mjs'
@@ -29,6 +30,11 @@ document.querySelectorAll('[data-page],[data-go]').forEach(b=>b.onclick=()=>{
   page(b.dataset.page||b.dataset.go)
   if(b.dataset.go)$('nav').scrollIntoView({block:'start'})
 })
+mountAufgaben($('tasks'))
+$('showTasks').onclick=()=>{page('tasks');$('nav').scrollIntoView({block:'start'})}
+if(window.parent!==window){
+  $('transfer').hidden=true
+}
 const examples=reference.checks
 const evaluations=evaluate({revision:'workbench'})
 const group=el('article',null,'panel')
@@ -98,13 +104,13 @@ experiment(0)
 $('tryNow').onclick=()=>{page('try');experiment(0);$('trials').firstChild.focus()}
 $('review').append(el('div','13 Nachweise offen','pill warm'))
 remyStatus().then(s=>{
-  $('why').textContent=s.bereit?s.titel+' · '+s.revision:s.grund
+  $('why').textContent=window.parent!==window?'Öffne „Aufgaben ausprobieren“ und dort „10 Werkbankformate“. Die Werkzeuge stehen oberhalb des Labors.':s.bereit?s.titel+' · '+s.revision:s.grund
   if(s.bereit){$('transfer').disabled=false
     $('transfer').onclick=async()=>{try{await zuRemy(s.revision)}catch(e){$('why').textContent=e.message;$('transfer').disabled=true}}
   }
 })
-// Independently verified repeat for the first three stored revisions in job 162956290330.
-let extra=[{"revision":"d208369a587c3678affa498297e00f03f2a82f0665d6d93098140cfc494b68f4","version":"uebernahme-1","passed":1626,"repeat":1626,"total":1626,"ok":true},{"revision":"01da48ef08484228443c243db55e1615a373c99f9fad382261f6f05f0cb15540","version":"uebernahme-2","passed":1626,"repeat":1626,"total":1626,"ok":true},{"revision":"ef8b5a40fba7a625fe933f5541f5c1ac5165bee496e35211e4dee3e52188e4b7","version":"uebernahme-3","passed":1626,"repeat":1626,"total":1626,"ok":true}]
+// Pinned independent evidence, matched by revision and version only.
+let extra=[{"version":"uebernahme-1","revision":"d208369a587c3678affa498297e00f03f2a82f0665d6d93098140cfc494b68f4","objections":1,"previous":0,"ok":true,"total":1626,"passed":1626,"examples":[],"repeat":1626},{"version":"uebernahme-2","revision":"01da48ef08484228443c243db55e1615a373c99f9fad382261f6f05f0cb15540","objections":2,"previous":0,"ok":true,"total":1626,"passed":1626,"examples":[],"repeat":1626},{"version":"uebernahme-3","revision":"ef8b5a40fba7a625fe933f5541f5c1ac5165bee496e35211e4dee3e52188e4b7","objections":2,"previous":0,"ok":true,"total":1626,"passed":1626,"examples":[],"repeat":1626},{"version":"revision-1","revision":"043948592a8f74c973edc942490d7cbac7d0575c722d89326d179571b4de8d52","objections":0,"previous":0,"ok":true,"total":1424,"passed":1424,"examples":[],"repeat":1424},{"version":"revision-2","revision":"47702f289c90869b0ffa514a235ef1a4604e205fac1901c6fdc282fd1a3230c3","objections":3,"previous":0,"ok":true,"total":1424,"passed":1424,"examples":[],"repeat":1424},{"version":"revision-3","revision":"9edf80edcb5c9dc4e068e39f02ce7be97778bd507856a61ccb3e80968189e223","objections":2,"previous":0,"ok":true,"total":1424,"passed":1424,"examples":[],"repeat":1424},{"version":"nachweise-1","revision":"b4e721125790c1cbb7640f0d433e01db6fd93cf6c138b3f124f280b40c528b26","objections":2,"previous":0,"ok":true,"total":1222,"passed":1222,"examples":[],"repeat":1222},{"version":"nachweise-2","revision":"e5aed5dea3993319760f5089385a42ec9dc8302f9ec39d355baa50419c6474b1","objections":3,"previous":0,"ok":true,"total":1222,"passed":1222,"examples":[],"repeat":1222},{"version":"nachweise-3","revision":"39a9b1d94d007fcece0b44356755b520173b41b2a0da5aa1462651489d515a60","objections":3,"previous":0,"ok":true,"total":1222,"passed":1222,"examples":[],"repeat":1222},{"version":"denkhandlung-1","revision":"d808938d93079682a45c2db5666c19a9a3f612ee534c0e717ab1aa65fdf87108","objections":3,"previous":0,"ok":true,"total":1222,"passed":1222,"examples":[],"repeat":1222},{"version":"denkhandlung-2","revision":"3b147aac40855ddba72b3829c5fdceef1c765d58a8c125801f26e387cf26f9d8","objections":3,"previous":0,"ok":true,"total":1222,"passed":1222,"examples":[],"repeat":1222},{"version":"denkhandlung-3","revision":"09c4fa7b82512f6a1ec34357ffd767a498f7664a2f26b0fa8d35ab1414b27d40","objections":3,"previous":0,"ok":true,"total":1222,"passed":1222,"examples":[],"repeat":1222},{"version":"fundus-1","revision":"7e774a98fe6ffea4e08d014e4f12b3b9bf3c4831b127e608e80566c0e0c29476","objections":1,"previous":0,"ok":true,"total":1424,"passed":1424,"examples":[],"repeat":1424}]
 const proofFor=r=>extra.find(x=>x.revision===r.revision && x.version===r.version && x.total===r.total)
 let state=initial, live=false, last='', syncing=false
 function render(s){
@@ -113,11 +119,12 @@ function render(s){
   const active=s.phase.split('/')[1]?.split('-')[0]
   const mod=s.modules.find(x=>x.id===active)
   const role=s.phase.split('/')[2]?.split(' ')[0]?.replace('Testschueler','Testschüler')
-  $('status').textContent=s.status
-  $('current').textContent=mod?mod.title+' · '+role+(s.phase.endsWith('verbucht')?' abgeschlossen':' angefragt'):s.phase
+  $('status').textContent=live?s.status:'Gesicherter Stand'
+  $('current').textContent=!live?'Zuletzt gesicherte Fassung · '+date(s.updated)+' Uhr':mod?mod.title+' · '+role+(s.phase.endsWith('verbucht')?' abgeschlossen':' angefragt'):s.phase
   $('segments').replaceChildren(...s.modules.map(m=>{const r=byId.get(m.id);return el('i',null,r?.technical?'done':r?.decision==='Zurückgestellt'?'park':m.id===active||r?'active':'')}))
   const done=[...byId.values()].filter(r=>r.technical).length
-  $('count').textContent=byId.size+' von '+s.modules.length+' Prozessschritten untersucht · '+done+' technisch bestätigt · '+rounds.length+' Fassungen'
+  const tested=rounds.filter(r=>proofFor(r)?.ok||r.passed===r.total&&r.total>0&&r.repeat===r.total).length
+  $('count').textContent=byId.size+' von '+s.modules.length+' Prozessschritten untersucht · '+done+' ohne offenen Rolleneinwand bestätigt · '+tested+' von '+rounds.length+' Fassungen im technischen Vergleich bestanden'
   $('lead').textContent=examples[0].observed+' Eine unklare Antwort bleibt offen.'
   const lastRound=rounds.at(-1)
   if(lastRound){
@@ -125,8 +132,8 @@ function render(s){
     $('lead').textContent='Die Übernahmeprüfung erkannte einen Unterschied im Bewertungsbogen. Jetzt zeigt das Labor auch, welches Kriterium fehlt.'
     $('tryNow').onclick=()=>{page('try');experiment(1);$('trials').children[1].focus()}
   }
-  $('next').textContent=lastRound?.next||examples[0].next
-  if(lastRound?.reason==='Unzulässige Abhängigkeit'&&!proofFor(lastRound))$('next').textContent='Die ursprüngliche Vorprüfung hat Code vor der Ausführung gestoppt. Eine zweite, unabhängige Messung steht aus.'
+  $('next').textContent=live?(s.status==='In Arbeit'?'Die acht Rollen prüfen die aktuelle Änderung an Varianten der Werkbank. Unter „Verlauf“ findest du die abgeschlossenen Durchläufe.':lastRound?.next||examples[0].next):'Öffne die Aufgaben und probiere einen Lösungsweg aus. Für den aktuellen Stand des Auftrags ist eine Verbindung zu GitHub erforderlich.'
+  if(live&&lastRound?.reason==='Unzulässige Abhängigkeit'&&!proofFor(lastRound))$('next').textContent='Die ursprüngliche Vorprüfung hat Code vor der Ausführung gestoppt. Eine zweite, unabhängige Messung steht aus.'
   $('actionLink').href=baseURL+'/actions/runs/'+Number(s.run)
   $('bound').textContent=eur(s.boundEUR)
   $('meter').style.width=Math.min(100,s.boundEUR/300000)+'%'
@@ -139,7 +146,7 @@ function render(s){
     for(const r of rounds.slice().reverse()){
       const extraCheck=proofFor(r)
       const retest=extraCheck ? 'Nachmessung · '+format(extraCheck.passed)+' von '+format(extraCheck.total)+' bestanden, davon '+format(extraCheck.repeat)+' in umgekehrter Reihenfolge. Die Einwände bleiben separat offen.' : ''
-      const originalLabel=r.passed===0&&r.repeat===0?'Ursprünglicher Prüfstand ohne bestätigte Treffer. ':format(r.passed)+' von '+format(r.total)+' Vergleichen bestanden. '
+      const originalLabel=r.passed===0&&r.repeat===0?'Die alte Vorprüfung hat die Ausführung gestoppt. ':format(r.passed)+' von '+format(r.total)+' Vergleichen bestanden. '
       const a=el('a','Messung und Rollenbeiträge öffnen')
       a.href=results+encodeURIComponent(r.version);a.target='_blank';a.rel='noopener noreferrer'
       const d=detail($('rounds'),r.title+' · Fassung '+r.version.split('-').at(-1),r.decision,[
@@ -190,10 +197,13 @@ async function refresh(){
     const file=await response.json()
     const next=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))))
     if(next.task!=='OSKAR-0b9f576c'||next.limit!==30000000||!Number.isSafeInteger(next.boundEUR)||next.boundEUR>next.limit||next.boundEUR<0||next.count<state.count||!(Date.parse(next.updated)>=Date.parse(state.updated))||JSON.stringify(next.modules)!==JSON.stringify(initial.modules)||!Array.isArray(next.rounds))throw Error()
+    if(next.status==='In Arbeit' && Date.now()-Date.parse(next.updated)>600000){
+      next.status='Status unbestätigt';next.phase='Keine aktuelle Rückmeldung. Letzten Lauf prüfen.'
+    }
     state=next;live=true;render(state);if(state.status!=='In Arbeit')updateEvidence()
   }catch{live=false;render(state);$('sync').textContent+=' · Aktualisierung ausstehend'}
   finally{syncing=false;if($('start').open)prepareOrder()}
 }
 $('reload').onclick=refresh
 render(state);refresh()
-setInterval(()=>{if(!document.hidden && (state.status==='In Arbeit'||!live))refresh()},100000)
+setInterval(()=>{if(!document.hidden && (state.status==='In Arbeit'||!live||state.status==='Status unbestätigt'))refresh()},100000)

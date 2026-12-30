@@ -1,0 +1,37 @@
+{
+  "before": "6540abd54957f7f7",
+  "release": "sites/hausaufgabe-staging/releases/1798573734100000",
+  "beforeMap": "850a6ce16a04a11f004a43e8621e5d7f465fe622e268157757947c8492f8d40f",
+  "configSha": "c0b498e417d2f611eab76f11d3e82e50022b8dabf9672aa37ec7d5bc351cf872",
+  "after": "4eb4f7a5b131f42c4bfb50b33da559fa17eaa9b1f68f6e171739cf395c3913a4",
+  "delta": [
+    {
+      "path": "/app.js",
+      "beforeHosting": "b129dde2524534bef1d58699a4fa7053406227f4d87d46c267605c6709832a4b",
+      "sha256": "a5c9476d061bb12799c6733b4047bea689ec8c004676e7dad8c46ce4901c9d80",
+      "compressedSha256": "ab0c10b05ead8c9ca2713aec451a7460e759205dee7608b57296576ae4160cc9",
+      "size": 604661
+    },
+    {
+      "path": "/oskar-system/host.mjs",
+      "beforeHosting": null,
+      "sha256": "24a8bb59366862f82af9cfb3c94da0bae268784fc9ed276fdc0da400c43c70ea",
+      "compressedSha256": "adfd2b9464a865c9167c1f26b8f5907bf35350f256d0888c1226a365001be12c",
+      "size": 274018
+    },
+    {
+      "path": "/startup.js",
+      "beforeHosting": "692760c71c10bde850049cb1e3ad9a1d2a226e20d5c17c4d14c69ba2e40ddeda",
+      "sha256": "dccbd4df6efed1b694c5625fc80685043f9362ed41903d354be0bb32f0361f17",
+      "compressedSha256": "fc7d3e9ac106fd6f8f74647d5fc7a9aa425213655bf0c924082ccf7eb3cf8f56",
+      "size": 6184
+    },
+    {
+      "path": "/workspace.html",
+      "beforeHosting": "18ea034c305605543bd69b7fc1436c0e065c360233e8fde69d16e39f870ba147",
+      "sha256": "729696b261fcfeaad16ca7b298e724776ad12541af2227ea36842028d202cca3",
+      "compressedSha256": "d8a2371c26e56e11543182eb49829b8e89023654043453f45569c95263098b94",
+      "size": 61502
+    }
+  ]
+}

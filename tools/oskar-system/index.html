@@ -40,13 +40,15 @@ dialog{border:none;max-width:min(500px,94%);border-radius:18px;padding:25px;colo
 [hidden]{display:none!important}.break{overflow-wrap:anywhere}.sub{color:var(--muted);font-size:.94rem;margin:9px 0}
 @media(max-width:850px){.flow{grid-template-columns:1fr}main{padding-top:26px}.bar{min-height:64px}.hero .copy{max-width:71%}.hero>svg{width:29%}.brand small{display:none}}
 @media(max-width:560px){main,.bar{width:92%}.bar{gap:4px}.headline{align-items:flex-start}.headline .buttons{width:100%}.headline .buttons button{flex-grow:1}.panel,.hero{padding:19px;border-radius:14px}.hero .copy{max-width:100%}.hero>svg{width:84px;right:6px;top:auto;bottom:2px;transform:none}.hero button{max-width:calc(100% - 65px)}nav{gap:18px}nav button{font-size:.9rem}.brand svg{width:30px;height:30px}.brand{font-size:1.1rem;gap:7px}.line{gap:8px}.row{flex-wrap:wrap}.box{padding:14px}summary .tag{float:none;display:block;width:fit-content;margin:6px 0}.bar>.tag{font-size:.77rem}h1{font-size:1.96rem}.flow,.stack{gap:13px}}
+@media(max-width:720px){nav{flex-wrap:wrap;gap:3px 14px}nav button{padding:7px 0}.headline .buttons{gap:7px}.headline .buttons button{padding:8px 10px}.hero .copy{max-width:100%}.hero>svg{display:none}}
+#tasks .panel{border-color:#ccdce5}.panel details{clear:both}.panel summary{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
 <header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#204676"/><path d="M8 13Q14 11 20 16Q26 11 32 13V29Q26 27 20 31Q14 27 8 29Z" fill="#9ce6cf"/><path d="M20 17V30" stroke="#204676" stroke-width="2"/><circle cx="20" cy="9" r="3" fill="#ffbf56"/></svg>GradeCrew<small>Oskars Aufgabenlabor</small></div><span class="tag">Privater Prüfstand</span></div></header>
 <main>
-<div class="line headline"><div><h1>Aufgabenlabor</h1><p class="muted">Wie aus einer Idee ein prüfbares Aufgabenformat wird.</p></div><div class="buttons"><button id="order" class="primary">Laborauftrag wählen</button></div></div>
-<nav aria-label="Bereiche" id="nav"><button data-page="overview" aria-current="page">Überblick</button><button data-page="process">Prüfwege</button><button data-page="try">Selbst testen</button><button data-page="history">Verlauf</button></nav>
+<div class="line headline"><div><h1>Aufgabenlabor</h1><p class="muted">Sieben frühere Entwürfe und 200 Werkbankvarianten selbst prüfen.</p></div><div class="buttons"><button id="showTasks" class="primary">Aufgaben ansehen</button><button id="order">Laborauftrag wählen</button></div></div>
+<nav aria-label="Bereiche" id="nav"><button data-page="overview" aria-current="page">Überblick</button><button data-page="tasks">Aufgaben ausprobieren</button><button data-page="process">Prüfwege</button><button data-page="try">Selbst testen</button><button data-page="history">Verlauf</button></nav>
 <section id="overview" class="flow">
 <div class="stack">
 <article class="hero">
@@ -59,9 +61,10 @@ dialog{border:none;max-width:min(500px,94%);border-radius:18px;padding:25px;colo
 </div>
 <aside class="stack">
 <article class="panel"><div class="line"><h2>Gesamtbudget</h2><span class="small muted">einmalig</span></div><div class="space"><span class="big" id="bound"></span><span class="muted"> von 30 €</span></div><div class="meter"><div id="meter"></div></div><p class="small" id="costs"></p><details class="space"><summary>Wie wird gerechnet?</summary><p class="small muted" id="receipts"></p></details></article>
-<article class="panel"><h2>Von der Idee zu Remy</h2><p class="sub">Jede Fassung braucht eigene Belege. Ein positives KI-Urteil reicht dafür nicht aus.</p><div id="review"></div><button id="transfer" class="space" disabled>Privat in Remy öffnen</button><p class="small muted gap" id="why"></p><button class="textbtn gap" data-go="process">Alle Prüfwege ansehen</button></article>
+<article class="panel"><h2>Mit der Crew bearbeiten</h2><p class="sub">In der Administration kannst du eine Werkbankvariante für Remy auswählen, als Textentwurf weiterbearbeiten oder mit Wilma prüfen.</p><div id="review"></div><button id="transfer" class="space" disabled>Privat in Remy öffnen</button><p class="small muted gap" id="why"></p><button class="textbtn gap" data-go="process">Alle Prüfwege ansehen</button></article>
 </aside>
 </section>
+<section class="stack" id="tasks" hidden></section>
 <section class="stack" id="process" hidden></section>
 <section class="stack" id="try" hidden><article class="panel"><h2>Was passiert, wenn etwas schiefgeht?</h2><p class="sub">Hier läuft dieselbe lokale Prüflogik mit synthetischen Daten. Du kannst jeden Schritt ohne API-Kosten wiederholen.</p><div id="trials" class="buttons space tools"></div><div class="box space" aria-live="polite" id="trialResult"></div></article><article class="panel" id="reference"></article></section>
 <section class="stack" id="history" hidden><article class="panel"><h2>Laborprotokoll</h2><p class="sub">Beobachtungen der Rollen sind Hinweise. Die technischen Vergleiche laufen separat. Jede Überarbeitung bleibt einsehbar.</p><div id="rounds" class="list"></div></article><article class="panel"><h2>Früherer Versuch</h2><p class="gap">Die Einzelaufgabenserie endete bei einem Timeout. Die offene Anfrage bleibt gesperrt. Alle bisherigen Kosten sind berücksichtigt.</p><p class="gap"><a target="_blank" rel="noopener noreferrer" href="https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/52569784484">Alten Lauf prüfen</a></p></article></section>

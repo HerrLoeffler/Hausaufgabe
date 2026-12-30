@@ -15,6 +15,15 @@ with tempfile.TemporaryDirectory() as d:
         get('order').click()
         check(get('start').open && get('submitOrder').hidden && get('processId').options.length===13,'order')
         get('start').close()
+        get('showTasks').click()
+        const tasks=get('tasks'),mode=tasks.querySelector('.tools')
+        check(!tasks.hidden&&tasks.querySelectorAll('select option').length===7,'archive')
+        tasks.querySelector('.ot-choices button').click()
+        const undo=[...tasks.querySelectorAll('button')].find(x=>x.textContent==='Schritt zurück')
+        check(undo&&!undo.disabled,'undo');undo.click()
+        mode.children[1].click()
+        check(tasks.querySelectorAll('select')[0].options.length===10&&tasks.querySelectorAll('select')[1].options.length===20,'workbench')
+        check(tasks.querySelectorAll('.gc-raum button').length>0,'interactive')
         get('tryNow').click()
         check(!get('try').hidden && get('trials').childElementCount===7,'test')
         for (const b of get('trials').children){
@@ -40,4 +49,4 @@ with tempfile.TemporaryDirectory() as d:
             import re
             kind=re.search(r'<body data-tested="([a-z-]+)"',proc.stdout)
             raise RuntimeError('Browser '+str(width)+' '+(kind.group(1) if kind else 'Start oder Seitenaufruf'))
-        print('Browser',width,'Navigation, Kostensperre und sieben Gegenproben bestätigt')
+        print('Browser',width,'Aufgaben, Rücknahme, Navigation, Kostensperre und sieben Gegenproben bestätigt')

@@ -1,0 +1,94 @@
+name: Oskar · Administration auf GradeCrew
+on:
+  push:
+    branches: [feature/oskar-actions-0b9f576c]
+    paths: ['.github/workflows/oskar-admin.yml','tools/oskar-system/admin-plan.json','tools/oskar-system/admin-auftrag.json','tools/oskar-system/integrieren*.mjs','tools/oskar-system/hosting.py','tools/oskar-system/admin-gast.mjs','tools/oskar-system/pruefhost.mjs']
+permissions:
+  contents: read
+concurrency:
+  group: gradecrew-hausaufgabe-staging-hosting-admin
+  cancel-in-progress: false
+jobs:
+  abgleich:
+    if: github.repository == 'HerrLoeffler/Hausaufgabe' && github.ref == 'refs/heads/feature/oskar-actions-0b9f576c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      HOST_PLAN_SHA256: f6d590e75f5c44dfb0c11894f1bec3eee19ab8a0afe9b61749d26581acf438ff
+      PLAN: tools/oskar-system/admin-plan.json
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.22.3'
+      - name: Exakten Webstand verifizieren und Admin-Modul bauen
+        run: |
+          set -euo pipefail
+          echo "$HOST_PLAN_SHA256  $PLAN" | sha256sum --check
+          mkdir "$RUNNER_TEMP/web"
+          for p in app.js startup.js workspace.html wilma-answer-review.mjs; do
+            curl -fsS --max-time 30 "https://gradecrew.de/$p" -o "$RUNNER_TEMP/web/$p"
+          done
+          python3 -B tools/oskar-system/ausgabe.py "$RUNNER_TEMP/Labor.html"
+          node tools/oskar-system/integrieren.mjs "$RUNNER_TEMP/web" "$RUNNER_TEMP/Labor.html" "$RUNNER_TEMP/delta"
+          node --input-type=module --check < "$RUNNER_TEMP/delta/app.js"
+          node --input-type=module --check < "$RUNNER_TEMP/delta/startup.js"
+          node --check "$RUNNER_TEMP/delta/oskar-system/host.mjs"
+          OSKAR_WEB="$RUNNER_TEMP/web" node --test tools/oskar-system/integrieren.test.mjs
+          python3 -B -m unittest discover -s tools/oskar-system -p 'test_hosting.py' >/dev/null
+      - name: Administration, Übergaben und Rücknahme mit synthetischen Konten
+        run: |
+          node tools/oskar-system/integrieren-browser.mjs "$RUNNER_TEMP/web" "$RUNNER_TEMP/Labor.html"
+      - name: Aufgaben und sieben Gegenproben auf zwei Bildschirmbreiten
+        if: always() && !cancelled()
+        run: python3 -B tools/oskar-system/browser.py
+      - name: Ausschließlich aktuelle Hostingversion und alle unveränderten Dateien abgleichen
+        if: always() && !cancelled()
+        env:
+          HOST_IDENTITY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HAUSAUFGABE_STAGING }}
+        run: python3 -B tools/oskar-system/hosting.py check "$RUNNER_TEMP/delta" "$PLAN"
+      - name: Nur expliziten geprüften Arbeitsstand zulassen
+        id: guard
+        env:
+          BEFORE: ${{ github.event.before }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD^)" == "$BEFORE" && "$(git diff --name-status HEAD^ HEAD)" == $'A\ttools/oskar-system/admin-auftrag.json' ]]; then
+            jq -e --arg source "$BEFORE" --arg plan "$HOST_PLAN_SHA256" '.=={source:$source,plan:$plan,scope:"gradecrew.de/admin-only",teacherAccess:false}' tools/oskar-system/admin-auftrag.json
+            test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)" = "$GITHUB_SHA"
+            echo "release=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Unveränderte Version klonen und exakt vier Dateien vorbereiten
+        if: steps.guard.outputs.release == 'yes'
+        env:
+          HOST_IDENTITY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HAUSAUFGABE_STAGING }}
+        run: python3 -B tools/oskar-system/hosting.py prepare "$RUNNER_TEMP/delta" "$PLAN"
+      - name: Nur den geprüften Adminanschluss auf gradecrew.de bereitstellen
+        if: steps.guard.outputs.release == 'yes'
+        id: live
+        env:
+          HOST_IDENTITY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HAUSAUFGABE_STAGING }}
+        run: python3 -B tools/oskar-system/hosting.py release "$RUNNER_TEMP/delta" "$PLAN"
+      - name: Aktive Version und Projektgrenzen unabhängig nachlesen
+        if: always() && steps.guard.outputs.release == 'yes' && steps.live.outcome != 'skipped'
+        id: audit
+        env:
+          HOST_IDENTITY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_HAUSAUFGABE_STAGING }}
+        run: python3 -B tools/oskar-system/hosting.py verify "$RUNNER_TEMP/delta" "$PLAN"
+      - name: Zugang über die echte Domain und Dateiinhalte nachweisen
+        if: always() && steps.audit.outcome == 'success'
+        run: |
+          set -eu
+          python3 -B tools/oskar-system/domain.py "$PLAN"
+      - name: Nur die technischen Versandbelege sichern
+        if: always() && steps.guard.outputs.release == 'yes'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: oskar-admin-empfang
+          path: ${{ runner.temp }}/oskar-hosting-${{ env.HOST_PLAN_SHA256 }}/*.json
+          if-no-files-found: warn
+          retention-days: 30
