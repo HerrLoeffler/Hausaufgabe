@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die stärkste vorhandene Methode ist die frühe Trennung von invalid, failed, missing, collision und covered mit Revisionsbindung. Der belegte Fehlschlag ist: evidence.variant mit Zusatzschlüssel wird nicht als invalid erkannt, sondern erst später als missing verworfen.",
+    "annahme": "Zwei allgemeine Änderungen sind möglich: exakte Schlüsselliste nur für variant/evidence.variant oder eine allgemeine Verbot-Regel für Zusatzschlüssel in allen Prüfobjekten. Die kleinere wirksame Änderung ist die exakte Schlüsselliste für variant/evidence.variant; Eingabe: variant-Felder, Regel: genau id, seed, revision, Ausgabe: invalid, Rücknahme: falls ein bisher bestandener Kontrollfall dadurch kippt.",
+    "gegenfall": "Gegenfall: gültiger input mit required und evidence, aber evidence.variant hat einen zusätzlichen Schlüssel. Erwartet ist invalid; das dokumentierte Ist ist missing.",
+    "naechsterSchritt": "Genau diese Strukturprüfung im vorhandenen Schritt verschärfen und danach denselben Gegenfall erneut gegen die bestehende Revisionsbindung prüfen. Erst bei bestandener Gegenprobe zum nächsten Prüfschritt wechseln.",
+    "offen": "Es fehlt der ausgeführte Controller-Nachweis nach der Änderung und der Nachweis, dass kein bestandener Kontrollfall zurückfällt. Fehlende Schnittstellen bleiben ausdrücklich offen: Remy-Übernahme, Emmi-Änderung, sichere Abgabe und unabhängige Korrektur."
+  },
+  "request": "6075d26c676d3f5f488b5b85265c40629253c7dcdec36b44ca431595c33567da",
+  "status": "completed"
+}
