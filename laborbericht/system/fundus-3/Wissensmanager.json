@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Fachlogik selbst trennt known, rejected, transfer und gap korrekt nach normalisierten Texten. Der beauftragte Fehler sitzt in der Eingabeprüfung vor der Fachlogik.",
+    "annahme": "Die Objektprüfung soll nur echte JSON-Objekte zulassen und Fremdprototypen sofort als invalid verwerfen. Das ist die kleinste Änderung am betroffenen Schritt.",
+    "gegenfall": "EINWAND Eingabe: inspect({variant:Object.assign(Object.create({x:1}),{id:'v',seed:0,revision:'r'}),candidate:{action:'a',evidence:'e',subject:'s'},known:[]}). Soll: 'invalid'; Ist: 'gap'.",
+    "naechsterSchritt": "Die Record-Prüfung auf echte JSON-Objekte mit Standard- oder Nullprototyp begrenzen und denselben Gegenfall erneut prüfen. Danach den bestehenden Kontrollfall unverändert mitlaufen lassen.",
+    "offen": "Ein direkter Vorher-Nachher-Beleg derselben Revision fehlt. Ebenfalls fehlen sichtbare Praxisnachweise für Lehrkraftsicht, Remy, Emmi und unabhängige Wilma-Korrektur."
+  },
+  "request": "67cad0501031c84a30842a65d35bdf9e1adbe6db28738cd9b4445f74caaae058",
+  "status": "completed"
+}
