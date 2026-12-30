@@ -7121,7 +7121,14 @@
       "responseHash": "2bde3daba3b243cf01bc740fda57c814ddc5e314e254f2ea3af424e9d7219d66"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/reparatur-1/Forscher",
+    "request": "31351ea24879d1abb5eecdca5bb18c52e3bf7ccfdc567b8b03e98875dae04b57",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "hold": 33044,
+    "inputCap": 19325,
+    "outputCap": 1900
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -7922,7 +7929,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/reparatur-1/Oskar verbucht",
+  "stage": "system/reparatur-1/Forscher reserviert",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
