@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Prüffunktion erkennt die Hürde für mehrfach geforderte Aktionen jetzt nicht nur als Vorhandensein, sondern als Häufigkeit. Damit wird der belegte Doppelungsfall aus der Werkbank gezielt adressiert.",
+    "annahme": "Ich nehme an, dass der übergebene Gegenfall die maßgebliche Probe für diesen Schritt ist und dass die übrigen Vertragsregeln unverändert gelten. Der bisherige Kontrollfall mit nur einfacher Anforderung dient als Vergleich.",
+    "gegenfall": "EINWAND Eingabe: {\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"r\"},\"required\":[\"A\",\"A\"],\"touch\":[\"A\"],\"keyboard\":[\"A\",\"A\"],\"small\":true,\"colorOnly\":false,\"timed\":false}. Soll: \"touch\"; Ist: \"equivalent\".",
+    "naechsterSchritt": "Die reparierte Fassung mit derselben Gegenprobe erneut prüfen und danach den bestehenden Reihenfolgefall unverändert nachtesten. Wenn dabei ein bisher bestandener Kontrollfall zurückfällt, ist die Übernahme auszuschließen.",
+    "offen": "Ein direkter Praxisnachweis für Touch und Tastatur auf kleinen Geräten fehlt noch. Ebenfalls offen sind die getrennte Remy-Übernahme, die Emmi-Änderung mit Rücknahme und die Lehrkraftsicht mit kurzem Befund."
+  },
+  "request": "c71d5b9a1ffe7ecc5216e224664d8f6db82d6019e3542cf1067dc10e19a2594c",
+  "status": "completed"
+}
