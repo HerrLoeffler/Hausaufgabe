@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Fassung trennt bereits zuverlässig zwischen invalid, ambiguous, necessary und simplify. Der belegt schwache Punkt ist die Wertprüfung: nichtstandardisierte Objekte können als JSON-Werte durchrutschen.",
+    "annahme": "Wenn die Wertprüfung auf echte JSON-Strukturen begrenzt wird, bleibt die fachliche Viererregel unverändert nutzbar. Dann kann dieselbe Eingabe sowohl als Reparaturfall als auch als Kontrollfall geprüft werden.",
+    "gegenfall": "Bleibt ein objektbezogener Gegenfall trotz Grenze weiter gültig, ist der Fehler nicht behoben. Kippt dagegen ein bisher bestandener Kontrollfall, wäre die Änderung zu breit.",
+    "naechsterSchritt": "Die JSON-Wertprüfung eng auf normale JSON-Objekte und Arrays zurückführen und den gleichen Gegenfall erneut laufen lassen. Erst danach entscheiden, ob die Fassung übernehmbar ist.",
+    "offen": "Ein Vorher-Nachher-Beleg derselben Revision fehlt noch. Getrennte Nachweise für Remy beim Erstellen und beim Überarbeiten mit Emmi sind in den vorliegenden Daten nicht belegt."
+  },
+  "request": "ba3b2d32eab2c5c034e49bed19fdbda84e34ce34b83cd21429f12c5d3be74e3f",
+  "status": "completed"
+}
