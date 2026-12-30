@@ -7283,6 +7283,35 @@
       ],
       "recovered": false,
       "revision": "e5d722852500f28061c474b5fa07cea2061e93564b1ccaf11d39998fa53c1087"
+    },
+    {
+      "id": "niveau",
+      "title": "Niveau und Testeignung",
+      "version": "niveau-1",
+      "nonce": "547aab0374769b4a2c31e650",
+      "passed": 1626,
+      "total": 1626,
+      "repeat": 1626,
+      "technical": true,
+      "reason": "Unabhängige Belege bleiben offen",
+      "example": null,
+      "decision": "Technisch geprüft",
+      "objections": [],
+      "observation": "Die übergebene Werkbankprobe erfüllt den Vertrag und die Implementierung liefert dafür plausibel 'within'. Aus den vorliegenden Daten ist kein konkreter Vertragsfehler der Funktion beweisbar.",
+      "next": "Nächste Gegenprobe als JSON: dieselbe gültige Eingabe einmal mit hints=true im exam, einmal mit reading>readingLimit und einmal mit difficulty<min. Zusätzlich dieselbe Probe mit einem ungültigen Pflichtfeld prüfen, um die Fehlergrenze des Schritts zu belegen.",
+      "risks": "Es fehlt ein tatsächlich beobachteter Fehlfall mit Soll und Ist für diese Implementierung. Offen bleiben auch die getrennten Praxisnachweise für Remy-Übernahme, Emmi-Änderung, Speichern/Wiederöffnen, Wilma-Korrektur und menschliche Entscheidung.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "recovered": false,
+      "revision": "cd7970251291c4356993220591445c66b93111b024572c0fb7e4bc8f0105f75b"
     }
   ],
   "orders": [
@@ -7299,7 +7328,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/niveau-1/Wissensmanager verbucht",
+  "stage": "niveau-1 · Technisch geprüft",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {

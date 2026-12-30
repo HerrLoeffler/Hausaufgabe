@@ -1,12 +1,13 @@
 # Laborprozess
 
-**In Arbeit** · system/niveau-1/Wissensmanager verbucht
+**In Arbeit** · niveau-1 · Technisch geprüft
 
 521 API-Belege, 8.857242 USD kalkuliert. Mit allen Reservierungen und Puffern höchstens 21.5374 EUR von einmalig 30 EUR.
 Der alte Timeout bleibt ungeklärt und vollständig gesperrt. Keine Rechnung. Keine Freigabe.
 
 | Prozess | Änderung | Technische Proben | Entscheidung |
 |---|---|---|---|
+| Niveau und Testeignung | [niveau-1](niveau-1/bericht.json) | 1626/1626 | Technisch geprüft |
 | Nach Abbruch weiterarbeiten | [wiederanlauf-1](wiederanlauf-1/bericht.json) | 1828/1828 | Reparatur erforderlich |
 | Bekannte und verworfene Wege | [fundus-2](fundus-2/bericht.json) | 1424/1424 | Reparatur erforderlich |
 | Bekannte und verworfene Wege | [fundus-1](fundus-1/bericht.json) | 0/1424 | Reparatur erforderlich |
