@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Im Material ist der Prüfschritt für die Erstellung klar vorgegeben: Bei Abweichung zwischen source und restored soll der erste unterschiedliche Feldname gemeldet werden, sonst 'intact'. Für identische Fälle ist der Kontrollweg vorhanden.",
+    "annahme": "Ich nehme an, dass der beauftragte Schritt die früheste Abweichung in action, prompt, language, data, rubric oder assets sichtbar machen soll und damit den ersten Verlust beim Erstellen markiert. Eine Lehrkraft kann daraus einen kurzen Befund ableiten, aber nur mit revisionsgebundenem Nachweis.",
+    "gegenfall": "Der stärkste Widerspruch im Material ist die fehlende praktische Abnahme des ersten Verlusts beim Erstellen; ein echter Vorher-Nachher-Beleg fehlt. Beispiel: bei identischer Quelle und Wiederherstellung muss 'intact' kommen, ein abweichendes Feld müsste namentlich sichtbar werden; ein solcher Lauf ist hier nicht belegt.",
+    "naechsterSchritt": "Die nächste Gegenprobe ist der gleiche kontrollierte Vergleich mit einer einzigen gezielten Feldabweichung und anschließendem Wiederhollauf auf derselben Revision. Danach muss derselbe Kontrollfall erneut mit der stärksten funktionierenden Fassung geprüft werden, bevor etwas als übernommen gilt.",
+    "offen": "Es fehlt ein ausgeführter Prüfbeleg aus dem Controller, der den ersten Verlust beim Erstellen tatsächlich zeigt. Offen bleibt auch die Schnittstelle für einen verständlichen Lehrkraft-Befund mit Beispiel und nächstem Schritt."
+  },
+  "request": "0d07de6214f5bb5b13566d0da9cebf91edd8dc433cdf29a51f8290d38a90bb2a",
+  "status": "completed"
+}
