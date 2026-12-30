@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Schritt trennt bekannte Wege, frühere Sackgassen, fachlichen Transfer und offene Lücken allein über normalisierte action+evidence und subject. Ohne Interaktion bleibt diese Aussage erhalten; dadurch steigt kein Niveau und Wilma kann nur diesen Klassifikationsschritt fair nutzen.",
+    "annahme": "Ich nehme an, der beauftragte Schritt ist nur inspect(input) und nicht die nachgelagerte Freigabe oder UI. Unter dieser Annahme erkenne ich keinen belegten Vertragsbruch in der String-Ausgabe des Schritts.",
+    "gegenfall": "Kein konkreter reproduzierbarer Vertragsfehler im vorliegenden Schritt aus den übergebenen Daten ableitbar. Kritisch bleibt nur, dass daraus weder Testeignung noch Benotbarkeit der Aufgabe folgen.",
+    "naechsterSchritt": "Diesen Schritt mit revisionsgebundenen Controller-Belegen in den Prüfpfad einhängen und die Folgeentscheidung strikt davon trennen. Danach gezielt die fehlenden Schnittstellen für Lehrkraft-Befund, blinde Bedienprobe, Remy/Emmi-Änderung, Wiederöffnung und Wilma-Abgabe nachweisen.",
+    "offen": "Es fehlen nachweisbare Schnittstellen und Praxisbelege für Lehrerblick, öffentliche Schüleransicht ohne Lösung, Remy-Übernahme, Emmi-Rücknahme, Gerätewechsel, Touch/Tastatur, echte synthetische Abgabe und unabhängige Wilma-Korrektur. Ebenso fehlt der Beleg, wie nach einer Änderungsrevision alte Bewertungen gesperrt und menschliche Entscheidungen getrennt erzwungen werden."
+  },
+  "request": "948ef023180528b313f3288108d1cf949a381c2a2e9171365e71018fc20f5848",
+  "status": "completed"
+}
