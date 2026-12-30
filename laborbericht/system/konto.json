@@ -6705,7 +6705,14 @@
       "responseHash": "3cf2b048e2c88922e0d7e1855ec0815a90755d576c1edab92812d75a71620d6c"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/korrektur-1/Oskar",
+    "request": "c1d98a88a17c962ce13b60c988b8f75765409c5e478f33d18d8785653e751113",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "hold": 31831,
+    "inputCap": 17707,
+    "outputCap": 1900
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -7328,7 +7335,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "niveau-1 · Technisch geprüft",
+  "stage": "system/korrektur-1/Oskar reserviert",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
