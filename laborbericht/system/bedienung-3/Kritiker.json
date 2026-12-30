@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die vorgelegte Funktion erfüllt den angegebenen JSON-Vertrag für die sichtbare Werkbankprobe und die geforderte Hürdenreihenfolge. Ein nachweislicher Ausgabefehler aus den übergebenen Daten ist hier nicht belegt.",
+    "annahme": "Ich nehme an, dass nur der vereinbarte String-Rückgabewert von inspect(input) geprüft wird und Zusatzschnittstellen außerhalb dieses Vertrags nicht Teil dieses Schritts sind. Ich nehme außerdem an, dass Eingaben als gewöhnliches JSON ankommen.",
+    "gegenfall": "Kein reproduzierbarer Vertragsbruch aus dem gegebenen Material belegt. Fehlende Praxisnachweise zu Touch, Tastatur, Abbruch, doppeltem Senden oder Revisionsverwechslung sind damit noch nicht als Fehler dieser Implementierung gezeigt.",
+    "naechsterSchritt": "Führe den ersten echten Gegenbeweis über JSON-Eingaben aus, die dieselbe Hürdenreihenfolge stressen: ungültige Pflichtfelder, dann screen/color/speed sowie fehlende required-Aktionen in touch und keyboard. Halte pro Fall Eingabe, Soll, Ist und Revisionsbezug fest und verwerfe die Fassung sofort bei einem Rückfall.",
+    "offen": "Es fehlt ein belegter Gegenfall aus den zehn Familien mit 20 Startwerten sowie zwei unbekannten Grenzfällen. Es fehlt auch der Praxisnachweis für das Entwicklungsziel auf kleinem Gerät mit Touch und Tastatur in derselben aktuellen Revision."
+  },
+  "request": "f80b8bfd1871149072e42a20a0fa09baf4eb61cbec96be7be3cdc049bb59662b",
+  "status": "completed"
+}

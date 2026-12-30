@@ -1,8 +1,8 @@
 # Laborprozess
 
-**In Arbeit** · system/bedienung-3/Kritiker reserviert
+**In Arbeit** · system/bedienung-3/Kritiker verbucht
 
-605 API-Belege, 10.191904 USD kalkuliert. Mit allen Reservierungen und Puffern höchstens 24.9227 EUR von einmalig 30 EUR.
+606 API-Belege, 10.212817 USD kalkuliert. Mit allen Reservierungen und Puffern höchstens 24.8458 EUR von einmalig 30 EUR.
 Der alte Timeout bleibt ungeklärt und vollständig gesperrt. Keine Rechnung. Keine Freigabe.
 
 | Prozess | Änderung | Technische Proben | Entscheidung |
