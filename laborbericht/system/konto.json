@@ -6068,7 +6068,14 @@
       "responseHash": "a2bd48a5be642e05567d92b2d15937efa04bb1cca867a22bd4ffe0b318f08aa8"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/denkhandlung-1/Erfinder",
+    "request": "720717454b48e7505a7435d45229fcb152ee4f23f676eeaf04495ffd130f58c1",
+    "model": "gpt-5.4-2026-03-05",
+    "hold": 84823,
+    "inputCap": 18529,
+    "outputCap": 1900
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -6420,7 +6427,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/denkhandlung-1/Forscher verbucht",
+  "stage": "system/denkhandlung-1/Erfinder reserviert",
   "run": 52656263182,
   "status": "In Arbeit"
 }
