@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Ich soll die Reihenfolge der beiden Änderungen wählen und die Temperatur nach jedem Schritt angeben. Als erste Handlung würde ich die Reihenfolge festlegen, weil nur diese beiden Änderungen sichtbar sind.",
+    "annahme": "Ich musste raten, ob die Änderungen in der Reihenfolge -5 dann 1 oder umgekehrt gemeint sind. Auch die genaue Zieltemperatur nach jedem Schritt ist aus den Angaben nicht direkt ablesbar.",
+    "gegenfall": "Vielleicht ist mit \"Änderungen\" eine andere Logik gemeint als einfache Rechenfolgen. Möglich ist auch, dass die Reihenfolge nicht frei wählbar ist.",
+    "naechsterSchritt": "Ich würde die beiden möglichen Reihenfolgen gedanklich durchgehen und prüfen, welche Temperatur nach jedem Schritt entsteht. Danach würde ich die naheliegende Variante auswählen.",
+    "offen": "Es fehlen die konkrete Regel zur Berechnung und ein sichtbarer Nachweis für die richtige Reihenfolge. Die genaue Temperatur nach den Schritten ist nicht angegeben."
+  },
+  "request": "06816c3c387d2e663620aaa8ff0f65feb905c442eaced4714a34fa7402d8e000",
+  "status": "completed"
+}
