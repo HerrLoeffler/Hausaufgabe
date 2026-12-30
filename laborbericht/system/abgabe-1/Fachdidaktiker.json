@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Schritt zur Trennung von erneuter Übermittlung, Änderung derselben Abgabe und fremden Versuchen ist im Code passend zum Vertrag umgesetzt: gleiche student+attempt werden verglichen, die Probe aus der Werkbank ergäbe damit 'duplicate'. Das stützt die Familien feasible, restore und revise technisch, ersetzt aber keinen Praxisnachweis für Touch, Gerätewechsel, Remy/Emmi und Wilma.",
+    "annahme": "Ich nehme an, dass nur der beauftragte Datenfluss inspect(input) bewertet wird und dass Eingaben als reguläres JSON ankommen. Dann ist die Fachtrennung transportweg-unabhängig, weil nur variant, student, attempt und answer ausgewertet werden.",
+    "gegenfall": "Kein reproduzierbarer Vertragsfehler aus dem übergebenen JSON-Material ableitbar. Fremde Versuche mit anderem student oder attempt bleiben bewusst ohne Treffer und werden als 'new' behandelt; das passt zum Vertrag, auch wenn die faire Notenentscheidung erst in nachgelagerten Schnittstellen abgesichert werden kann.",
+    "naechsterSchritt": "Den Schritt im Labor als bestanden markieren und als nächsten Prüfschritt die fehlenden Schnittstellen explizit belegen: Wiederöffnung auf anderem Gerät, echte synthetische Zweitübermittlung, unabhängige Wilma-Korrektur und getrennte menschliche Entscheidung. Zeige der Lehrkraft dazu einen Befund mit Probe, erwartetem Ausgang und der noch nötigen Praxisprüfung statt einer Erfolgsmeldung.",
+    "offen": "Es fehlt der nachweisliche Controller-Beleg, dass dieselbe aktuelle Revision alle geforderten Praxisprüfungen gemeinsam bestanden hat. Offen bleiben außerdem die getrennten Admin-Schnittstellen für privaten Remy-Entwurf, spätere Freigabe für alle und die Sperre gegen eine zweite Note bei Zweitübermittlung."
+  },
+  "request": "c374514abd681ae4b9539464d7cda4873f656d448fdb32e90c6efac1103c62ea",
+  "status": "completed"
+}
