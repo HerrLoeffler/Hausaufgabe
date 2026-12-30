@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die vorhandene Schnittstelle prüft bereits duplicate, conflict und neue Abgaben über student, attempt und Variante. Für die Werkbankprobe liegt damit ein Vergleichsweg vor, aber noch kein Beleg für Remy-Übernahme, Emmi-Änderung oder Wiederöffnen.",
+    "annahme": "Der gesuchte Fehler ist eine geänderte Abgabe unter derselben Abgabekennung, die nicht als neue fachliche Änderung erkannt wird. Dann müsste der Befund bei unverändertem Wiederholen stabil bleiben und bei Inhaltsänderung unter gleicher Kennung abweichen.",
+    "gegenfall": "Bleibt die Rückmeldung bei unverändertem Wiederholen und bei geänderter Abgabe unter derselben Kennung gleich, fehlt der Nachweis für die geforderte Trennung. Dann wäre die behauptete Lücke nicht belegt, sondern nur behauptet.",
+    "naechsterSchritt": "Die Probe zweimal senden: einmal unverändert erneut und einmal mit geändertem Inhalt unter gleicher Kennung. Danach das Ergebnis mit der bestehenden duplicate-Kontrolle vergleichen und nur die stärkere, belegte Fassung behalten.",
+    "offen": "Offen sind die Praxisnachweise für Remy beim Erstellen und Überarbeiten mit Emmi, das Wiederöffnen auf anderem Gerät, Touch und Tastatur sowie die unabhängige Wilma-Korrektur. Ebenfalls fehlt der Beleg für die ausdrückliche menschliche Entscheidung vor jeder Freigabe."
+  },
+  "request": "877cc09677d3fe0613bada2b69fce5c2df9fba24cc95f4ae224edbf1bc3731ce",
+  "status": "completed"
+}
