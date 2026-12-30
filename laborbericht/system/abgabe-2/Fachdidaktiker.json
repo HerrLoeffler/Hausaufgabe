@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung trennt an der übergebenen Probe die erneute Übermittlung korrekt als 'duplicate' und unterscheidet dabei fremde Versuche über student und attempt. Das passt fachlich zum Entwicklungsziel und stützt die Werkbank-Schritte feasible, restore und revise nur für die JSON-Schnittstelle.",
+    "annahme": "Ich nehme an, dass nur der beauftragte Prüfschritt inspect(input) bewertet wird und dass Gleichheit von JSON genau wie im Vertrag gemeint ist. Für Lehrer-, Lernenden-, Remy-, Emmi- und Wilma-Sicht fehlen in den Daten aufrufbare Schnittstellen und damit belastbare Praxisbelege.",
+    "gegenfall": "Kein reproduzierbarer Vertragsfehler ist aus der übergebenen JSON-Implementierung ableitbar. Die geforderte Trennung zwischen Doppelübermittlung, Änderung derselben Abgabe und fremdem Versuch ist im vorliegenden Prüfschritt formal abgedeckt.",
+    "naechsterSchritt": "Ergänze als nächsten Labor-Schritt einen revisionsgebundenen Belegpfad, der denselben Status vor und nach Remy-/Emmi-Änderung, Rücknahme, Speichern und Wiederöffnen erneut gegen Wilma prüft. Zeige der Lehrkraft dazu pro Fall nur Status, Belegbeispiel und die noch nötige Entscheidung statt einer Erfolgsmeldung.",
+    "offen": "Offen sind die fehlenden Schnittstellen für Administration, verständlichen Befund, private Remy-Übernahme, getrennte Freigabe und unabhängige Praxisnachweise auf Touch/Tastatur sowie Gerätewechsel. Ebenfalls offen bleibt der Nachweis, dass Niveau, Testeignung und faire Bewertung nach Inhaltsänderungen ohne zerstörte Denkhandlung erhalten bleiben."
+  },
+  "request": "7f4321a063590195e3adfb310b0b19072dd0881d5eef4a787e9d44c0a868e547",
+  "status": "completed"
+}
