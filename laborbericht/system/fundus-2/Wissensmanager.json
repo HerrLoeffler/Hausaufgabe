@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Fachlogik unterscheidet known, rejected, transfer und gap korrekt nach normalisierten Texten. Der beauftragte Schritt ist die Objektprüfung vor der Fachlogik.",
+    "annahme": "Anscheinend soll genau diese Vorabprüfung im bestehenden Datenfluss repariert werden. Ich nehme an, dass die übrige Vergleichslogik nicht geändert werden muss.",
+    "gegenfall": "EINWAND Eingabe: input.variant oder input.candidate ist ein gültiges Nicht-Array-Objekt mit Fremdprototyp, alle Pflichtfelder sind gesetzt und die Texte passen nach Normalisierung; Soll: fachliche Auswertung wie known oder gap, Ist: 'invalid'.",
+    "naechsterSchritt": "Die Objektprüfung am Vertrag ausrichten und denselben Gegenfall erneut prüfen. Danach den bisherigen Kontrollfall unverändert mitlaufen lassen.",
+    "offen": "Der direkte Vorher-Nachher-Beleg derselben Revision fehlt. Ebenfalls fehlen sichtbare Praxisnachweise für Lehrkraftsicht, Remy, Emmi und unabhängige Wilma-Korrektur."
+  },
+  "request": "b915546fc7e62b1a628367384de8b0b35eefe78c73ac4d637d100e9a55419e3d",
+  "status": "completed"
+}
