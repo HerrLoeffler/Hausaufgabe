@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der beauftragte Schritt zur Trennung von Lernenden, Versuchen und Bewertungsfassungen ist im Datenfluss als isolate/local/remote/synced/conflict umgesetzt und passt zur übergebenen Probe restore samt revise. Die Werkbank liefert dafür nur Materialhinweise; ein revisionsgebundener Praxisbeleg des Controllers für echten Gerätewechsel und Wiederöffnung fehlt hier.",
+    "annahme": "Ich nehme an, dass genau der Synchronisationsschritt beim Import älterer Proben verbessert werden soll, weil das Entwicklungsziel Datenverlust und Vermischung nennt. Unter diesem Vertrag ist der String-Entscheid fachlich knapp genug für die Lehrkraft, aber noch kein sichtbarer Befund mit Beispiel und Handlung.",
+    "gegenfall": "Kein reproduzierbarer Vertragsfehler in der vorliegenden inspect-Implementierung aus den übergebenen JSON-Daten ableitbar. Vorschlag: fehlende Schnittstellen für verständlichen Admin-Befund, getrennte Remy-Übernahme und spätere Freigabe ausdrücklich nachziehen.",
+    "naechsterSchritt": "Diesen Schritt im Labor als ersten Prüfknoten verdrahten und pro Fall den Controller-Beleg zur aktuellen Revision anzeigen: Eingabe, erkannter Konflikt und empfohlene Handlung. Danach erst den nächsten fehlenden Schritt für blindes Wiederöffnen auf anderem Gerät gegen dieselbe Revision anbinden.",
+    "offen": "Es fehlt der Nachweis aus echter synthetischer Abgabe mit Gerätewechsel, Speichern, Wiederöffnen, Touch/Tastatur und unabhängiger Wilma-Korrektur derselben Revision. Ebenfalls offen sind die Admin-Schnittstellen für Oskars Import älterer Proben sowie die getrennten Entscheidungen Remy-Übernahme und spätere Freigabe."
+  },
+  "request": "194684b526de62c5cfb2d9be4c21ff81b1b14727db95e12e0cf917dac0bc553e",
+  "status": "completed"
+}
