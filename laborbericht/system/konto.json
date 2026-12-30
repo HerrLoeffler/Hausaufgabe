@@ -5797,6 +5797,47 @@
         "Wissensmanager"
       ],
       "revision": "043948592a8f74c973edc942490d7cbac7d0575c722d89326d179571b4de8d52"
+    },
+    {
+      "id": "revision",
+      "title": "Änderungen und Rücknahme",
+      "version": "revision-2",
+      "nonce": "4ee269641d81f87d35c82472",
+      "passed": 0,
+      "total": 1424,
+      "repeat": 0,
+      "technical": false,
+      "reason": "Begründeter Einwand muss unabhängig geprüft werden",
+      "example": null,
+      "decision": "Reparatur erforderlich",
+      "objections": [
+        [
+          "Kritiker",
+          "EINWAND Eingabe: input mit gültiger variant sowie base, edit, undo; dabei ist base.data ein nichtleeres Objekt mit self-Verweis auf sich selbst, edit und undo sonst gültig. Soll: 'invalid'; Ist: keine definierte String-Rückgabe, sondern Rekursionsabbruch/Fehler vor den Fachregeln."
+        ],
+        [
+          "Fachdidaktiker",
+          "EINWAND Eingabe: edit ist zu base in prompt, data und rule unverändert, nur edit.revision ist neu; undo entspricht base. Soll: 'restored', weil keine Änderung vorliegt und undo nichts verliert. Ist: 'recheck', weil gleicher rule schon ohne jede inhaltliche Änderung genügt."
+        ],
+        [
+          "Wissensmanager",
+          "EINWAND Eingabe: gültige variant sowie base, edit und undo, aber base.data enthält einen Selbstverweis auf sich selbst. Soll: 'invalid'; Ist: die Prüfung läuft in der Rekursion fest und liefert keinen Vertragsstring zurück."
+        ]
+      ],
+      "observation": "Bewährtes: Der Vertrag trennt invalid, stale, recheck, lost und restored klar und hält base, edit und undo getrennt. Für das Entwicklungsziel ist damit sichtbar: Eine Textänderung muss erneut geprüft werden, und undo darf nur dann als restored zählen, wenn es exakt zu base zurückkehrt.",
+      "next": "Nächste Gegenprobe: denselben zyklischen Fall nach Schutz gegen Rekursion erneut prüfen und danach den minimalen Emmi-Fall mit geänderter prompt und anschließender Rücknahme testen. Erst wenn base, edit und undo getrennt stabil als invalid, recheck, lost oder restored ausgegeben werden, ist der Schritt tragfähig.",
+      "risks": "Es fehlt der Nachweis eines ausgeführten Controller-Belegs für den zyklischen Fall und für den minimalen Änderungs-und-Rücknahme-Fall. Ebenso fehlt eine Praxisabnahme der getrennten Schnittstellen für Remy-Übernahme, Emmi-Änderung, Wiederöffnen und menschliche Entscheidung.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "revision": "47702f289c90869b0ffa514a235ef1a4604e205fac1901c6fdc282fd1a3230c3"
     }
   ],
   "orders": [
@@ -5807,7 +5848,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/revision-2/Wissensmanager verbucht",
+  "stage": "revision-2 · Reparatur erforderlich",
   "run": 52656263182,
   "status": "In Arbeit"
 }
