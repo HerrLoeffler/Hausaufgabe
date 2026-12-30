@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung verengt \"Objekt\" auf Plain-Object oder null-Prototyp. Der Vertrag sagt nur: Objekte sind keine Arrays.",
+    "annahme": "Damit werden gültige Eingaben mit anderem Objektprototyp fälschlich als invalid abgewiesen. Das ist ein nachweislicher Fehlpfad vor der eigentlichen Revisionslogik.",
+    "gegenfall": "EINWAND Eingabe: ein nichtleeres base-Objekt mit eigenem Prototyp, aber mit gültigen Textfeldern revision/prompt/rule und data={\"k\":\"v\"}; edit und undo erfüllen den Vertrag und undo stimmt in den vier Feldern mit base überein. Soll: restored, Ist: invalid.",
+    "naechsterSchritt": "Objektprüfung auf \"nicht null und nicht Array\" begrenzen und die Gegenprobe erneut laufen lassen. Danach erst Fälle zu Textänderung, Undo und Revisionsverwechslung weiter prüfen.",
+    "offen": "Kein Nachweis zu externer Praxisabnahme, Controller-Belegen oder den ausdrücklich fehlenden Schnittstellen. Ungeprüft bleibt auch, ob dieselbe Revision wirklich durch alle geforderten Prüfschritte gebunden wird."
+  },
+  "request": "7313aa2c4a8d0ed5b676406418b5e392ba6cbf6b6664e4565f58f134e8c7ef0b",
+  "status": "completed"
+}
