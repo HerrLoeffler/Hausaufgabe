@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der erste nachweisliche Regelbruch liegt in der Eingabeprüfung. Die Implementierung akzeptiert Nicht-Plain-Objects, obwohl der Vertrag Objekte auf null- oder Standardprototyp begrenzt.",
+    "annahme": "Ursache ist isRecord ohne Prototypprüfung. Dadurch greift die Fachlogik auf Daten, die laut Vertrag schon als invalid enden müssten.",
+    "gegenfall": "EINWAND Eingabe: inspect({variant:Object.assign(Object.create({x:1}),{id:'v',seed:0,revision:'r'}),candidate:{action:'a',evidence:'e',subject:'s'},known:[]}). Soll: 'invalid', weil variant kein erlaubtes Objekt ist; Ist: 'gap'.",
+    "naechsterSchritt": "Genau diesen Schritt reparieren: isRecord an die Vertragsdefinition mit erlaubtem Prototyp anpassen und denselben Gegenfall erneut prüfen. Danach dieselbe Gegenprobe für input, candidate und known-Einträge wiederholen.",
+    "offen": "Es fehlt der Nachweis der Reparatur durch erneute Gegenprüfung auf derselben Revision. Weitere Praxisnachweise und Schnittstellen zur getrennten Übernahme/Freigabe sind im Material nicht belegt."
+  },
+  "request": "7b73aeced214638fdbdbfe4579f94cf30f4fcbbc673bea154468f0bd34c15c82",
+  "status": "completed"
+}
