@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung prüft die Pflichtfelder und vergleicht nur die vorgegebene Feldreihenfolge. Nicht-JSON-Werte in Nutzdaten werden dabei nicht als ungültig abgefangen.",
+    "annahme": "Ich nehme an, dass \"Gleichheit von JSON\" den Datenraum auf JSON-Werte begrenzt und Nicht-JSON deshalb ungültig ist. Dafür liegt hier nur der Vertragstext und kein externer Praxisbeleg vor.",
+    "gegenfall": "EINWAND Eingabe: source.assets=[undefined] und restored.assets=[undefined] bei sonst gültigem input. Soll: 'invalid' wegen ungültiger Daten; Ist: 'intact', weil das Array nur als Array geprüft und undefined per a===b akzeptiert wird.",
+    "naechsterSchritt": "Den beauftragten Schritt so reparieren, dass data, rubric und assets rekursiv nur JSON-Werte enthalten. Danach dieselbe Gegenprobe erneut ausführen und zusätzlich je ein Gegenbeispiel mit function und Symbol prüfen.",
+    "offen": "Es fehlt ein Controller-Beleg, dass Nicht-JSON in älteren Proben tatsächlich vorkommt oder beim Import abgefangen werden muss. Ebenfalls offen ist die externe Abnahme der Reparatur im echten Erstellungs- und Wiederherstellungsweg."
+  },
+  "request": "258693c2728b4d5cf24757e08a8b5dad275742c64280e013a704cfb4494e6eb1",
+  "status": "completed"
+}
