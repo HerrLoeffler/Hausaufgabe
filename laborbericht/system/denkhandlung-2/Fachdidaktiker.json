@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Schritt prüft formal nur Revisionsdaten und JSON-Überschneidungen; die fachliche Trennung von Fehlstrategie und guter Leistung wird daraus nicht belegt. Für Lehrkraft, Lernende, Remy, Emmi und Wilma fehlen hier angebundene Praxisnachweise derselben Revision.",
+    "annahme": "Annahme: Die beauftragte Leistung ist hier nur als Datenflussregel abbildbar, nicht als Fachfreigabe. Entfernt man die Interaktion gedanklich, bleibt nur dann ein fairer einfacherer Weg, wenn withoutAction die gleiche Trennung liefert; sonst braucht Wilma eine menschliche Entscheidung ohne automatische Note.",
+    "gegenfall": "EINWAND Eingabe: input.withAction.good oder bad enthält ein zyklisches Objekt als Antwortwert. Soll: 'invalid' vor allen Fachregeln; Ist: die Rekursion in isJsonValue/equalJson terminiert nicht verlässlich und liefert damit keinen Vertrags-String.",
+    "naechsterSchritt": "Zuerst den Labor-Schritt selbst härten: Zyklen bei allen JSON-Werten erkennen und sofort als 'invalid' behandeln. Danach revisionsgebunden dieselbe Fassung gegen withAction/withoutAction sowie gegen Remy-/Emmi-Änderung und Wilma-Bewertung erneut prüfen.",
+    "offen": "Es fehlt die nachgewiesene Schnittstelle vom Controller zu blindem Bedienversuch ohne Lösung, echter Remy-Übernahme, Emmi-Änderung mit Rücknahme, Wiederöffnen auf anderem Gerät, Touch/Tastatur und unabhängiger Wilma-Korrektur. Es fehlt auch ein Beleg, dass nach Interaktionsänderung Niveau, Bewertung und trennbare Fehlstrategie noch zusammenpassen."
+  },
+  "request": "07bddfc3b0702c9a09b00dc91af8f794f7217ddc8082e72e7e3ad2b2b7920a55",
+  "status": "completed"
+}
