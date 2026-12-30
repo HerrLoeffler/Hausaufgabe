@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die aktuelle Fassung prüft gültig auf invalid, failed, missing, collision und covered und bindet an die aktuelle Variante. Der dokumentierte Bruch ist die fehlende Struktursperre: Zusatzschlüssel in variant oder evidence.variant rutschen nicht in invalid, sondern später in missing.",
+    "annahme": "Ich nehme an, der beauftragte Schritt ist genau die frühe Strukturprüfung vor jeder Fachregel. Als einfacherer bekannter Weg bleibt die bestehende Revisionsbindung als funktionierender Vergleichsfall erhalten.",
+    "gegenfall": "Ein minimaler Gegenfall ist eine sonst korrekte Eingabe mit extra Schlüssel in evidence.variant; dann muss invalid kommen. Kommt stattdessen missing, ist der Beleg für die Lücke erbracht und die Übernahme des falschen Wegs verhindert.",
+    "naechsterSchritt": "Die Prüfung von variant und evidence.variant auf exakt die drei zulässigen Schlüssel verschärfen. Danach denselben Gegenfall und die Rücknahme gegen dieselbe Revision erneut prüfen.",
+    "offen": "Es fehlt der ausgeführte Controller-Nachweis für den kleinsten Änderungs-und-Rücknahme-Fall. Offen sind auch die getrennten Schnittstellen für Remy-Übernahme, Emmi-Änderung, sichere Abgabe und die unabhängige Wilma-Korrektur."
+  },
+  "request": "ab7211c45bc01c416a141e58257e53145e7d22c9334ff1a4a43a969084de9581",
+  "status": "completed"
+}
