@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Methode prüft Pflichtaktionen jetzt nach Häufigkeit statt nur nach Vorhandensein. Damit wird der doppelte Bedarf in touch und keyboard als Fehler erkannt.",
+    "annahme": "Die übergebene Gegenprobe mit doppelt geforderter Aktion ist der Beleg für den reparierten Schritt. Der bekannte einfache Fall mit nur einfach geforderten Aktionen bleibt der Vergleich für den bereits tragenden Weg.",
+    "gegenfall": "Wenn derselbe Eingabefall weiter 'equivalent' ergibt, ist die Reparatur falsch. Fällt ein bisher gültiger Reihenfolgef zall nach der Änderung um, wäre der Anschluss ebenfalls beschädigt.",
+    "naechsterSchritt": "Die reparierte Fassung erneut gegen die bekannte Gegenprobe und danach gegen den bestehenden Kontrollfall prüfen. Anschließend die Lehrkraftsicht als kurzen Befund mit Unterschied, Beispiel und nächstem Schritt ausgeben.",
+    "offen": "Ein Nachweis zur Bedienbarkeit auf kleinen Geräten mit Touch und Tastatur fehlt noch. Offen sind außerdem die getrennte Remy-Übernahme, die Emmi-Änderung mit Rücknahme und die Sicht auf fehlende Schnittstellen."
+  },
+  "request": "ceb75dc17a41ca1b3139428a55f6c6dadbebbe2d97751010c5d121d42a02b345",
+  "status": "completed"
+}
