@@ -1,0 +1,149 @@
+{
+  "control": 52656263182,
+  "evidence": [
+    {
+      "version": "uebernahme-1",
+      "revision": "d208369a587c3678affa498297e00f03f2a82f0665d6d93098140cfc494b68f4",
+      "objections": 1,
+      "previous": 0,
+      "ok": true,
+      "total": 1626,
+      "passed": 1626,
+      "examples": [],
+      "repeat": 1626
+    },
+    {
+      "version": "uebernahme-2",
+      "revision": "01da48ef08484228443c243db55e1615a373c99f9fad382261f6f05f0cb15540",
+      "objections": 2,
+      "previous": 0,
+      "ok": true,
+      "total": 1626,
+      "passed": 1626,
+      "examples": [],
+      "repeat": 1626
+    },
+    {
+      "version": "uebernahme-3",
+      "revision": "ef8b5a40fba7a625fe933f5541f5c1ac5165bee496e35211e4dee3e52188e4b7",
+      "objections": 2,
+      "previous": 0,
+      "ok": true,
+      "total": 1626,
+      "passed": 1626,
+      "examples": [],
+      "repeat": 1626
+    },
+    {
+      "version": "revision-1",
+      "revision": "043948592a8f74c973edc942490d7cbac7d0575c722d89326d179571b4de8d52",
+      "objections": 0,
+      "previous": 0,
+      "ok": true,
+      "total": 1424,
+      "passed": 1424,
+      "examples": [],
+      "repeat": 1424
+    },
+    {
+      "version": "revision-2",
+      "revision": "47702f289c90869b0ffa514a235ef1a4604e205fac1901c6fdc282fd1a3230c3",
+      "objections": 3,
+      "previous": 0,
+      "ok": true,
+      "total": 1424,
+      "passed": 1424,
+      "examples": [],
+      "repeat": 1424
+    },
+    {
+      "version": "revision-3",
+      "revision": "9edf80edcb5c9dc4e068e39f02ce7be97778bd507856a61ccb3e80968189e223",
+      "objections": 2,
+      "previous": 0,
+      "ok": true,
+      "total": 1424,
+      "passed": 1424,
+      "examples": [],
+      "repeat": 1424
+    },
+    {
+      "version": "nachweise-1",
+      "revision": "b4e721125790c1cbb7640f0d433e01db6fd93cf6c138b3f124f280b40c528b26",
+      "objections": 2,
+      "previous": 0,
+      "ok": true,
+      "total": 1222,
+      "passed": 1222,
+      "examples": [],
+      "repeat": 1222
+    },
+    {
+      "version": "nachweise-2",
+      "revision": "e5aed5dea3993319760f5089385a42ec9dc8302f9ec39d355baa50419c6474b1",
+      "objections": 3,
+      "previous": 0,
+      "ok": true,
+      "total": 1222,
+      "passed": 1222,
+      "examples": [],
+      "repeat": 1222
+    },
+    {
+      "version": "nachweise-3",
+      "revision": "39a9b1d94d007fcece0b44356755b520173b41b2a0da5aa1462651489d515a60",
+      "objections": 3,
+      "previous": 0,
+      "ok": true,
+      "total": 1222,
+      "passed": 1222,
+      "examples": [],
+      "repeat": 1222
+    },
+    {
+      "version": "denkhandlung-1",
+      "revision": "d808938d93079682a45c2db5666c19a9a3f612ee534c0e717ab1aa65fdf87108",
+      "objections": 3,
+      "previous": 0,
+      "ok": true,
+      "total": 1222,
+      "passed": 1222,
+      "examples": [],
+      "repeat": 1222
+    },
+    {
+      "version": "denkhandlung-2",
+      "revision": "3b147aac40855ddba72b3829c5fdceef1c765d58a8c125801f26e387cf26f9d8",
+      "objections": 3,
+      "previous": 0,
+      "ok": true,
+      "total": 1222,
+      "passed": 1222,
+      "examples": [],
+      "repeat": 1222
+    },
+    {
+      "version": "denkhandlung-3",
+      "revision": "09c4fa7b82512f6a1ec34357ffd767a498f7664a2f26b0fa8d35ab1414b27d40",
+      "objections": 3,
+      "previous": 0,
+      "ok": true,
+      "total": 1222,
+      "passed": 1222,
+      "examples": [],
+      "repeat": 1222
+    },
+    {
+      "version": "fundus-1",
+      "revision": "7e774a98fe6ffea4e08d014e4f12b3b9bf3c4831b127e608e80566c0e0c29476",
+      "objections": 1,
+      "previous": 0,
+      "ok": true,
+      "total": 1424,
+      "passed": 1424,
+      "examples": [],
+      "repeat": 1424
+    }
+  ],
+  "release": false
+}
