@@ -1,7 +1,7 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52766804342,
-  "phase": "system/bedienung-3/Entwickler reserviert",
+  "phase": "system/bedienung-3/Entwickler verbucht",
   "status": "In Arbeit",
   "order": {
     "key": "0b9f576c30122027",
@@ -9,11 +9,11 @@
     "run": 52766804342,
     "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
   },
-  "updated": "2026-12-30T14:34:01.456677+00:00",
-  "count": 604,
-  "calculatedUSD": 10170251,
-  "open": true,
-  "boundEUR": 24955559,
+  "updated": "2026-12-30T14:34:11.866157+00:00",
+  "count": 605,
+  "calculatedUSD": 10191904,
+  "open": false,
+  "boundEUR": 24799436,
   "limit": 30000000,
   "frozen": 291053,
   "modules": [
