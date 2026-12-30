@@ -1,0 +1,12 @@
+{
+  "answer": {
+    "beobachtung": "Ich antworte mit „Ufer“ oder „Flussufer“; der Satz mit dem Fluss belegt die Bedeutung am besten.",
+    "annahme": "Ich musste aus dem Kontext schließen, dass „bank“ nicht die Sitzbank ist.",
+    "gegenfall": "Es könnte auch eine Bank im Sinn von Sitzgelegenheit gemeint sein, wenn der Kontext anders wäre.",
+    "naechsterSchritt": "Ich würde die sichtbaren Sätze als Beleg nennen und das passende deutsche Wort knapp eintragen.",
+    "offen": "Ein direkter Nachweis für die genaue Wortwahl „Ufer“ statt „Bank“ fehlt im Text."
+  },
+  "request": "e41cd3f9c12f983c592c7c5758fba40d9f793bd73cb9cdd0c14394129c3c549d",
+  "status": "completed",
+  "reused": "system/anpassung-1/Testschueler"
+}
