@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der vorhandene Vergleich meldet bei abweichenden Feldern den ersten Unterschied in der festen Reihenfolge action, prompt, language, data, rubric, assets. Für den geforderten Nachweis des ersten Verlusts beim Erstellen liegt im Material kein ausgeführter Controller-Beleg vor.",
+    "annahme": "Die bisherige Prüfung ist nur dann tragfähig, wenn der Erstellfall mit einer gezielten Feldabweichung und anschließendem Wiederhollauf auf derselben Revision tatsächlich protokolliert wurde. Vermutlich fehlt außerdem die saubere Behandlung ungültiger verschachtelter Werte in Arrays.",
+    "gegenfall": "Wenn derselbe kontrollierte Erstellfall nach einer Änderung nicht mehr zu einem klar benennbaren ersten Feldverlust führt, oder wenn ein zweiter Lauf auf derselben Revision ein anderes Ergebnis liefert, muss die Änderung zurückgenommen werden. Gleiches gilt, falls ein bisher bestandener Kontrollfall nach der Reparatur rückfällig wird.",
+    "naechsterSchritt": "Die stärkste funktionierende Fassung bewahren und genau einen Erstellfall mit nur einer Feldänderung erneut prüfen. Danach denselben Kontrollfall auf Wiederholung und auf die offene Array-Validierung gegenprüfen.",
+    "offen": "Es fehlt der ausgeführte Befund aus dem Controller für den ersten Verlust beim Erstellen. Offen bleibt auch die getrennte Schnittstelle für Remy-Übernahme, Emmi-Änderung und die Lehrkraftsicht mit Beispiel und nächstem Schritt."
+  },
+  "request": "53f7e1ca39f165214bdc61e28bf6ddcd792eac5ac358bb741be99de68d485ca0",
+  "status": "completed"
+}
