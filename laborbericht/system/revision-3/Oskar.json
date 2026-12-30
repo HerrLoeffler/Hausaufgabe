@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der vorhandene Vertrag trennt invalid, stale, recheck, lost und restored bereits sauber. Für Oskar ist der sichtbare Unterschied: Eine Textänderung muss neu geprüft werden, und Rücknahme darf die alte Bewertung nicht mitziehen.",
+    "annahme": "Ich nehme an, dass der Fix im Datenvergleich und nicht in der fachlichen Logik liegt. Ein Selbstverweis in base.data muss vor der Tiefenprüfung abgefangen werden.",
+    "gegenfall": "Ein gültiger Eingabefall mit base.data als zyklischem Objekt darf nicht in Rekursion oder Fehler enden, sondern muss invalid liefern. Außerdem muss ein unveränderter edit-Fall nicht recheck auslösen.",
+    "naechsterSchritt": "Zuerst die zyklische Datenstruktur sicher als invalid behandeln, dann den minimalen Emmi-Fall mit geänderter prompt und anschließender undo-Rücknahme erneut prüfen. Besteht die Rücknahme nicht exakt gegen base, ist die Änderung zurückzuweisen.",
+    "offen": "Es fehlt der ausgeführte Controller-Nachweis für den zyklischen Fall und für den Minimalfall nach Änderung und Rücknahme. Ebenfalls offen ist der Beleg, dass eine bisher bestandene Kontrolle nach dem Fix weiterhin trägt."
+  },
+  "request": "3371bef1ddffbef4c0ca0230dd31df3482ba709ce3605f9f50f24cd1f925c633",
+  "status": "completed"
+}
