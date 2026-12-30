@@ -6614,7 +6614,14 @@
       "responseHash": "e1e36044ff89d19662b4b8321b95eb53dfc502c69f2d7449e63a3abcbc3ac2f7"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/niveau-1/Forscher",
+    "request": "46727461ea60c8627a9802f768186407a076df8b5d2a5169df41a0de38871b79",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "hold": 32485,
+    "inputCap": 18580,
+    "outputCap": 1900
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -7208,7 +7215,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/niveau-1/Oskar verbucht",
+  "stage": "system/niveau-1/Forscher reserviert",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
