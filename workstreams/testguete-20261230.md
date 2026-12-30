@@ -17,3 +17,7 @@ Für Remy, Emmi und Wilma wissenschaftliche und schulpraktische Evidenz zu Valid
 Auftrag, Abgrenzung und Belege gesichert mit diesem Commit. Recherche außerhalb des Checkouts läuft. Keine gestarteten Produktjobs, keine Kostenreservierung, kein Nutzer- oder Gerätetest. Bei Übernahme zuerst [Wiederaufnahme](../docs/CHAT_RECOVERY.md) und Remote prüfen.
 
 Nächster Schritt ist der Abgleich der schulischen Aufgabenentwicklung mit Primärquellen und Gegenbeispielen.
+
+## Zwischenstand 22:30 UTC
+
+Remote-Start da59cf61. Ohne Git-CLI-Anmeldung erfolgt die Sicherung über den verbundenen GitHub-Zugang mit identischem, vor Ref-Update abgeglichenem Git-Baum. Lokal erzeugte Commit-IDs können abweichen. Suchprotokoll, 110 Quellenkarten und vier Fachkapitel liegen vor. Gegenlesungen mit Stichproben, Prüfung der Quellenkennungen und Rechenproben durchgeführt. Sprachbewertung, Versuchsgruppen und Grenzen der Studien D04, W19 und W23 präzisiert. Keine Änderung der Release-Stufe. Der nächste Schritt ist die Ableitung und Prüfung des durchsuchbaren Regelbestands.

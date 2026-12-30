@@ -1,0 +1,264 @@
+id	suchanfrage
+1	site:isb.bayern.de Leistungserhebung digital Mittelschule Prüfungsformate Aufgabenkultur
+2	site:iqb.hu-berlin.de Aufgabenentwicklung Pilotierung Testaufgaben Normierung Kompetenzstufen Verfahren
+3	Schule digitale Leistungserhebung Testaufgaben entwickeln Qualität Aufgabenformate Prüfungen Lernziele ISB IQB
+4	site:lehrplanplus.bayern.de Mittelschule Prozentrechnung Mathematik 7 Grundwert Kompetenzerwartungen
+5	site:lehrplanplus.bayern.de Mittelschule Deutsch 7 Lesestrategien Texte Schlussfolgerungen Textstellen
+6	site:kmk.org Bildungsstandards Mathematik Sekundarstufe I Anforderungsbereiche Argumentieren Problemlösen 2022
+7	site:gesetze-bayern.de BaySchO Nachteilsausgleich § 33 § 34 technische Hilfen Notenschutz
+8	site:kultus.hessen.de Aufgaben Konstruktion Tests Anforderungsbereiche Gütekriterien
+9	site:gesetze-bayern.de Mittelschule Leistungserhebung Art 52 BayEUG schriftliche Prüfung digitale Leistungsnachweise § 12 MSO
+10	site:schule-bw.de Lernstand Diagnose Aufgabenentwicklung Testaufgaben Gütekriterien Unterricht
+11	site:bildungsserver.berlin-brandenburg.de kompetenzorientierte Aufgaben konstruieren Leistungsbewertung Lernaufgaben Testaufgaben Operatoren
+12	Aufgabenentwicklung Prüfungsaufgaben gestalten multiple choice Distraktoren Testfragen Hochschuldidaktik deutsch
+13	site:edudoc.ch Aufgabenqualität Lernziele Beurteilung Schule Leistungstests Schweiz
+14	Testaufgaben Beurteilung Bewertungsraster Kriterien digitale Aufgaben Schulunterricht österreich Leistungsfeststellung IQS
+15	site:ets.org evidence centered design task model student model evidence reasoning Mislevy
+16	site:smarterbalanced.org blueprints evidence assessment targets claims math item specifications classroom
+17	site:nationalacademies.org knowing what students know assessment triangle cognition observation interpretation
+18	site:ilsa-gateway.org TIMSS items assessment frameworks tasks digital design
+19	site:gov.uk test development handbook validity cognitive domain curriculum sampling trials item distractor national tests
+20	site:oecd.org PISA 2022 assessment framework mathematics computer based processes reasoning criteria
+21	site:cambridgeassessment.org.uk question writing principles validity assessment items mark schemes accessibility
+22	site:nbme.org item writing guide test item flaws clues one best answer item analysis
+23	site:gov.uk ofqual accessible assessments guidelines source materials command words layout images assessment
+24	site:files.eric.ed.gov Haladyna item-writing guidelines multiple choice item flaws test classroom
+25	multiple choice testing Rodriguez three options meta-analysis plausible distractors classroom test validity research
+26	site:files.eric.ed.gov school test blueprint table specifications classroom assessment alignment learning objectives Webb
+27	computer generated item models automatic item generation psychometric quality isomorphic items difficulty comparability research
+28	site:aclanthology.org generation distractors question educational classroom grade school validation assessment
+29	large language models generating educational assessment questions systematic review quality distractors teacher K-12 psychometric
+30	site:ets.org differential item functioning small samples interpretation impact versus bias item fairness
+31	site:link.springer.com language complexity mathematics word problems multilingual students differential item functioning Abedi linguistic simplification
+32	site:eric.ed.gov position effects test items speededness not reached omissions computer-based school
+33	site:nap.nationalacademies.org classroom assessment formative summative feedback criteria grades learning
+34	site:educationendowmentfoundation.org.uk formative assessment feedback teacher learning objectives evidence success criteria
+35	site:curriculumonline.ie classroom assessment criteria features of quality school junior cycle
+36	site:education.nsw.gov.au assessment design validity reliability moderation school grades feedback alignment syllabus
+37	site:education.govt.nz principles assessment validity fairness classroom assessment moderation exemplars
+38	site:mebis.bycs.de KI Prüfung Leistungserhebung schriftliche Leistungsnachweise Bayern Lehrkraft Korrektur
+39	site:kmk.org Handlungsempfehlung KI Prüfungen Leistungsbewertung Lehrkräfte Schule 2024
+40	site:unesco.org generative AI education human oversight student assessment ethical guidance integrity exams
+41	site:datenschutz-bayern.de Schule Künstliche Intelligenz Korrektur Schülerdaten KI Datenschutz Schulbereich
+42	site:eur-lex.europa.eu DSGVO Datenminimierung Artikel 5 automatisierte Entscheidung Artikel 22 Kinder
+43	site:eur-lex.europa.eu 2024/1689 education evaluation learning outcomes Annex III Article 6 AI education human oversight
+44	computer based testing K-12 test fairness validity simulation technology enhanced items constructed response data NAEP
+45	site:ets.org digital testing innovative item types construct validity assessment technology enhanced tasks process data
+46	site:files.eric.ed.gov technology enhanced items validity evidence mathematics interaction item type grade response
+47	site:eric.ed.gov cognitive interviewing children assessment item response process think aloud school science test development
+48	site:researchgate.net cognitive labs students think aloud educational assessment item design validation
+49	site:library.oapen.org educational assessment measurement validity achievement reliability textbook
+50	site:link.springer.com open access item design mathematics evidence-centered design collaborative assessment learning
+51	site:ies.ed.gov diagnostic assessment formative feedback teachers data decisions grades research
+52	site:nces.ed.gov NAEP universal design accessibility accommodations inclusion read aloud test construct
+53	site:ets.org accommodating english learners math word problems language linguistic simplification test research
+54	site:eric.ed.gov meta-analysis accommodations read aloud effect mathematics reading assessment validity K-12
+55	site:nceo.umn.edu universal design assessments item development accommodation validity reading math aloud
+56	site:caaspp.org assessment testing irregularities appeal disruption pause online invalidation score
+57	site:ed.gov peer review guide assessment validity alignment accessibility technical documentation assessments
+58	site:cast.org universal design learning assessment construct irrelevant assessment options math
+59	site:smarterbalanced.org test administration manual pause online tools item scoring accessibility calculator
+60	site:gov.uk online standardised tests key stage assessment accessibility item type reading mathematics language validity
+61	site:education.gov.uk key stage reading mark scheme acceptable points not credited content domain assessment
+62	site:educationendowmentfoundation.org.uk evidence formative assessment marks testing feedback metacognition school self regulation
+63	site:acer.org assessment literacy design items multiple choice writing assessment standards schools
+64	site:acara.edu.au NAPLAN online technical report comparability tailored tests testlets writing keyboard
+65	site:qualifications.pearson.com assessment command words best fit examiner marking guidance alternative responses GCSE
+66	site:cambridgeinternational.org writing good questions assessment education command words marking levels
+67	site:gov.uk assessment reliability marking consistency levels exemplars response processes
+68	site:pirls2021.org assessment framework reading processes text comprehension inference interpretation digital
+69	site:iea.nl TIMSS PIRLS ePIRLS test design digital reading items mode bridging study
+70	site:timssandpirls.bc.edu assessment framework TIMSS 2023 applying reasoning mathematics technology
+71	site:eric.ed.gov differential speededness online reading math response time test position rapid guessing
+72	site:oecd.org adaptive testing PISA measurement precision multistage sampling student individual scores limitations
+73	site:oecd.org PISA reading framework multiple sources locate understand evaluate reflect school text
+74	site:link.springer.com process data response time rapid guessing school tests missingness not reached
+75	site:frontiersin.org item position effect response behavior test mode speededness student assessment motivation
+76	site:eric.ed.gov conditional standard error of measurement cut scores classification accuracy educational testing grades
+77	site:eric.ed.gov automatic essay scoring high stakes K12 bias agreement large language models multilingual
+78	site:aclanthology.org automated short answer grading German spelling language learner partial credit school
+79	site:files.eric.ed.gov interrater agreement reliability essays teacher moderation marking school written response
+80	site:ets.org automated scoring constructed responses best practices human rater validity fairness subgroup
+81	site:arxiv.org LLM grading benchmark prompt injection student response essays consistency position bias education
+82	site:aclanthology.org adversarial robustness automated essay scoring relevance prompt coherence assessment bias
+83	site:unesco.org generative artificial intelligence assessment learning outcomes evaluation educational technology
+84	site:gov.uk Ofqual artificial intelligence marking exams assessment AI bias fairness high stakes
+85	site:education.ec.europa.eu ethical guidelines AI data assessment grading teachers learners education
+86	site:coe.int CEFR companion volume listening reading mediation language testing descriptors
+87	site:cambridgeenglish.org IELTS listening testing reading comprehension spelling accommodations task design
+88	site:coerll.utexas.edu assessment listening comprehension text tasks teaching audio classroom
+89	site:testdaf.de Qualitätssicherung Prüfung Gütekriterien digitale Aufgaben Validierung Bewertung
+90	site:goethe.de Prüfungen Deutsch Aufgabenentwicklung Gütekriterien Prüfungserstellung Hören Lesen Fairness
+91	site:britishcouncil.org language assessment literacy item writing listening testing validity assessment classroom
+92	site:lehrplanplus.bayern.de Mittelschule GPG Quellen auswerten Urteil Geschichte Jahrgangsstufe Kompetenzen
+93	site:iqb.hu-berlin.de Vergleichsarbeiten VERA Testaufgaben Benotung Rückmeldungen Lehrkräfte Grenzen
+94	site:iqs.gv.at iKM PLUS Testentwicklung Testitems Kalibrierung Validität Rückmeldung Mathematik
+95	site:pikas.dzlm.de Leistungen beurteilen Mathe Lernstände kompetenzorientiert Diagnoseaufgaben Fehler
+96	site:isb.bayern.de Mittelschule Korrekturhinweise Mathematik Lösungsweg Folgefehler Quali Bewertung
+97	site:bildungsserver.berlin-brandenburg.de sprachsensibler Mathematikunterricht Textaufgaben Leistungsbewertung Operatoren
+98	site:lehrerfortbildung-bw.de Lernaufgaben Leistungsaufgaben kompetenzorientierte Leistungsmessung Mathematik und Deutsch
+99	site:schule.at digitale Leistungsfeststellung Moodle Test Gütekriterien Aufgaben Kriterien
+100	site:ethz.ch Prüfungen Multiple Choice Kprime Aufgabenformate Lehrentwicklung Prüfungsqualität
+101	site:hochschulforumdigitalisierung.de E-Assessment Aufgabenformate Prüfungen didaktisch prüfungsrechtlich
+102	site:e-teaching.org E-Prüfungen elektronische Klausuren Aufgabenformate Testfragen Constructive Alignment
+103	site:uni-giessen.de ILIAS E-Klausuren Fragetypen Gütekriterien Aufgabenqualität Bewertung
+104	site:zhaw.ch Prüfungen E Assessment Online-Prüfungen Aufgaben erstellen Bewertungsraster
+105	site:uni-bremen.de E-Klausuren Leitfaden Aufgabenqualität Prüfungsfragen Itemanalyse
+106	site:uni-wuerzburg.de Prüfungen kompetenzorientiert Aufgaben Operatoren Bewertung Gütekriterien
+107	site:uni-goettingen.de Aufgabenerstellung MC Prüfung Gütekriterien Itemanalyse Distraktoren
+108	site:tu-dresden.de Leistungsermittlung Prüfungen testtheorie Gütekriterien Lehrkräfte Aufgabenformate
+109	site:lehrer-online.de KI Aufgaben erstellen Leistungsmessung Kriterien digitale Tests KI Hilfsmittel
+110	site:schulministerium.nrw KI Leistungsbewertung Schule Prüfungen Eigenleistung Datenschutz Bewertung
+111	site:fu-berlin.de Testtheorie Testgüte Aufgabenanalyse Objektivität Validität Reliabilität Lernpsychologie
+112	site:kmk.org Bildung digitale Welt Prüfungskultur neue Prüfungsformate Leistungsbewertung
+113	site:bildungsserver.de Bewertung KI Prüfungskultur Schule Leistung digital Prüfung Chancengleichheit
+114	site:km.bayern.de KI Schule Leistungsfeststellung Prüfung Hilfe Korrektur Datenschutz Lehrkraft
+115	site:edpb.europa.eu automated decision-making profiling human involvement Article 22 children education
+116	site:gesetze-bayern.de BaySchO Notenschutz Lesen Vorlesen Rechtschreibung Hilfsmittel
+117	site:gesetze-bayern.de MSO Bayern Leistungsnachweise Probearbeiten Prüfungen Bewertung Leistungsfeststellung
+118	site:unesco.org school assessment digital learning accessibility inclusion internet remote learners
+119	site:eur-lex.europa.eu AI act annex education grading learning outcomes Article 4 AI literacy
+120	site:eric.ed.gov Rasch item difficulty parameter invariance test comparability school math automatic item generation clone differences
+121	site:ets.org linking equating comparability scores parallel test forms school test length anchor items
+122	site:eric.ed.gov local item dependence reading testlets comprehension reliability passages school assessments
+123	site:pubmed.ncbi.nlm.nih.gov formula scoring negative marking partial credit multiple true false questions reliability
+124	site:eric.ed.gov test retest practice effect test familiarity item repetition students memory classroom assessment
+125	site:link.springer.com partial credit multiple response items scoring methods all or nothing psychometric comparison
+126	site:pmc.ncbi.nlm.nih.gov multiple choice test item analysis nonfunctioning distractor discrimination index item writing flaws
+127	site:eric.ed.gov classroom assessment validity grading standards alignment cognitive demand performance tasks rubrics formative
+128	site:eric.ed.gov classroom performance assessments sampling variability across tasks generalizability dependability teachers
+129	site:frontiersin.org item order effects multiple choice distractor positions response alternatives testing student answers
+130	site:eric.ed.gov student assessment data score report interpretation unintended consequences parents teacher diagnostic subscore added value
+131	site:ets.org subscores added value test length reliability school report interpret performance
+132	site:link.springer.com school keyboarding familiarity handwriting writing assessment score differences essays mode
+133	site:eric.ed.gov digital writing performance keyboarding handwritten students exams mode effect
+134	site:sciencedirect.com mode effect reading comprehension expository narrative digital paper scrolling meta analysis children
+135	site:frontiersin.org digital mathematics dynamic geometry assessments interactive item student cognitive load experiments
+136	site:eric.ed.gov open book assessment closed book school online recall transfer exam study students
+137	site:eric.ed.gov authentic assessment game based scoring log data validity evidence stealth assessment instructional design
+138	site:pubmed.ncbi.nlm.nih.gov open book closed book exam outcome meta analysis testing retention
+139	site:eric.ed.gov universal design alt text image description assessment graphics tactile charts math assessment accessibility
+140	site:gov.uk assistive technology reasonable adjustments onscreen assessment digital exam calculator speech to text special needs review
+141	site:aclanthology.org evaluating generated multiple choice questions validity ambiguous evaluation teachers quizzes distractors
+142	site:ets.org universal design math read aloud graphics tactile braille item accessibility representation
+143	site:w3.org WAI WCAG dragging movements keyboard time limit focus visible forms errors help labels
+144	site:arxiv.org multiple choice question generation cognitive level quality evaluation LLM student school textbook
+145	site:aclanthology.org automated assessment reasoning math answer step scoring feedback open response
+146	site:arxiv.org LLM grading evaluator bias self preference order response verbosity prompts fairness language teachers
+147	site:aclanthology.org automatic question generation reading comprehension unanswerable distractors dataset children school
+148	site:eric.ed.gov mathematics word problems language complexity multilingual English learners translation test result simplification
+149	site:eric.ed.gov computer adaptive testing content balancing test security fairness children education
+150	site:eric.ed.gov AI detection multilingual false positive writing students school integrity proctoring
+151	site:link.springer.com academic integrity remote proctoring students privacy concerns systematic review online exams
+152	site:oeaw.ac.at Leistungsbeurteilung digitale Schule Prüfungen KI
+153	site:iqb.hu-berlin.de Vergleichsarbeiten Deutsch Leseaufgaben Kompetenzstufen Interpretation didaktische Handreichungen
+154	site:bildungsserver.berlin-brandenburg.de Lesekompetenz Lesetest Leseflüssigkeit Textverstehen diagnostik differenzieren
+155	site:kmk.org Fremdsprache Hörverstehen Lesen Kompetenzbereiche Standards Sekundarstufe I Anforderungen
+156	site:iqb.hu-berlin.de Mathematik Vergleichsarbeiten Aufgaben Modellieren Argumentieren Beispiele Lösungen
+157	site:isb.bayern.de Sprachsensibler Unterricht Fachsprache Mathematik Differenzierung Mittelschule Lernaufgaben
+158	site:lehrplanplus.bayern.de Mittelschule Englisch Hörverstehen Lesen schreiben Kompetenzerwartungen Mittelschule
+159	site:pedocs.de computerbasiertes Testen Lesekompetenz Validität digitale Diagnostik
+160	site:fachportal-paedagogik.de digitale Tests Mathematik Lesekompetenz Validität Schule Moduseffekte
+161	site:pedocs.de Leistungsmessung Diagnose Gütekriterien Schulnoten Lehrkraft Objektivität Zensuren Reliabilität
+162	site:bildungsserver.de Diagnosekompetenz Leistungsbewertung Lernstand Rückmeldung Fehler Messung Klassenarbeit
+163	site:uni-due.de Testentwicklung Testgüte Aufgabenanalyse Aufgabenschwierigkeit Schule Fachdidaktik Mathematik
+164	site:lehrerfortbildung-bw.de Beurteilungsfehler Bewertung Klassenarbeit Aufgabenformate Tests Reliabilität Objektivität
+165	site:iqsh.de Leistungserhebung Klassenarbeiten Beurteilung Fachanforderungen Unterricht kriterial Arbeitsaufträge
+166	site:schulentwicklung.nrw.de Klassenarbeiten Leistungsbewertung Bewertungsraster Kriterien Rückmeldung Unterricht
+167	Standards for educational and psychological testing validity intended uses reliability precision errors measurement AERA 2014
+168	Site:livehandbook.org educational measurement reliability generalizability validity fairness educational assessment
+169	Objektivität Reliabilität Validität Gütekriterien schulischer Leistungsmessung Unterricht Klausur site:uni-*.de OR site:fu-berlin.de OR site:tu-dresden.de
+170	Gütekriterien Durchführungsobjektivität Auswertung Interpretation Diagnostik Schule Klassenarbeiten Erwartungshorizont Schüler site:de
+171	Messfehler Konfidenzintervall Reliabilität Schülerleistung Testwerte Schule site:de
+172	Reliability and validity school assessment teacher judgments generalizability classroom marking site:gov.uk
+173	site:gov.uk reliability assessment classification consistency grade boundaries GCSE Ofqual grades marking
+174	site:ets.org reliability assessment scores classification accuracy consistency educational tests SEM grades
+175	classification accuracy decision consistency cut scores conditional standard error education school test reliability score site:eric.ed.gov
+176	site:ets.org Messick validity educational assessment construct underrepresentation irrelevant variance consequences test
+177	Kane validating interpretations uses test scores educational assessment argument assumptions criterion evidence rebuttal
+178	Cronbach alpha caveats unidimensionality reliability school testing Omega Sijtsma Dunn McNeish
+179	site:ed.gov assessment alignment standards depth of knowledge validity evidence blueprint peer review assessments tasks coverage
+180	school reading test mode effects paper digital comprehension comparability meta analysis children test digital grade evidence
+181	site:iqb.hu-berlin.de Bildungsstandards Entwicklung Testaufgaben Pilotierung Kompetenzstufen Vergleichsarbeiten VERA Testgenauigkeit
+182	site:kmk.org VERA Zweck Noten Vergleichsarbeiten Diagnostik Bildungsstandards Grenzen
+183	site:ets.org planning design educational assessment evidence centered design evidentiary reasoning task model student school
+184	site:nationalacademies.org knowing what students know assessment triangle cognitive learning validity classroom assessment
+185	measurement reliability internal consistency short tests local dependence speededness reliability conditional measurement IRT reading education
+186	site:ncme.org classroom assessment principles reliability fairness validity students standards educational assessment
+187	site:eric.ed.gov teacher grading reliability rubrics inter rater formative assessment school grading students construct validity
+188	site:gov.uk national curriculum test framework test development validity standard setting fairness assessment primary
+189	"""standard error of measurement"" ""square root"" ""reliability"" score standard deviation standardized test formula site:edu OR site:gov.uk OR site:ets.org"
+190	site:ets.org differential item functioning flag bias not necessarily fairness item review test group ability school
+191	site:eric.ed.gov local item dependence passage reading tests measurement reliability testlets item dependence overestimate reliability
+192	site:ets.org response process cognitive interviews test item think aloud K12 students mathematics assessment
+193	site:ets.org long and short constructed response test educational assessment validity fairness scoring rubric human rater psychometrics
+194	site:ies.ed.gov test item validity evidence cognitive interviews students response process assessment NAEP mathematics
+195	site:gov.uk marking reliability assessment double mark standardisation moderation score agreement mark scheme
+196	site:education.gov.uk OR site:gov.uk pupil assessment item characteristic distractor analysis difficulty discrimination test development
+197	site:ets.org content comparability parallel forms equating school assessments score scale comparability linked scores
+198	site:ets.org score reliability difference scores gains change learning test scores reliability gains
+199	site:eric.ed.gov teacher classroom testing consequences validity formative classroom assessment interpretation improvement feedback use results
+200	site:eric.ed.gov valid assessment accommodations read aloud mathematics reading tests students disabilities differential boost
+201	site:eric.ed.gov alternate forms reliability practice effects elementary school reading assessment repeated measures test retest
+202	site:eric.ed.gov criterion validity concurrent predictive school test predictive longitudinal validity reading school elementary students grades
+203	site:ets.org test reliability subscores added value reporting domain scores educational assessment
+204	site:gov.uk OR site:ac.uk cut score classification consistency Cambridge assessment reliability decision GCSE secondary classification accuracy
+205	site:iqb.hu-berlin.de Kompetenzstufen Festlegung Standards Standardsicherung Schwellenwerte Aufgaben Kompetenzen
+206	site:bildungsserver.berlin-brandenburg.de OR site:isb.bayern.de Diagnostik Schüler Vergleichsarbeiten Bewertung Gütekriterien Leistungsmessung
+207	site:uni-muenchen.de OR site:uni-wuerzburg.de OR site:uni-regensburg.de Leistungsmessung Schulaufgaben Messfehler Testgüte Psychometrie
+208	site:ed.gov cognitive validity assessment instructional alignment opportunity to learn item development tests fairness school
+209	site:eric.ed.gov school assessments generalizability theory raters tasks variability performance assessments mathematics
+210	equivalence tests non significant no difference TOST bounds Lakens smallest effect size confidence interval equivalence introductory practical primer
+211	ITC ATP guidelines technology based assessment accessibility validity online test delivery 2025
+212	meta analysis digital paper reading screen time pressure school children Delgado Clinton Altamura effects comprehension educational tests
+213	site:gov.uk Ofqual on screen examinations research mode effect pupils assessment risks typing
+214	mode effects mathematics reading school students computer paper tablet assessment Germany IQB VERA Moduseffekte
+215	site:bildungsserver.de OR site:pedocs.de computerbasiertes Testen Schule Moduseffekte digital Papier Vergleich Testen
+216	education assessment mode effects screen size device keyboarding writing students tablet K12 tests comparability research
+217	site:w3.org WCAG 2.2 timing adjustable test essential keyboard drag target size accessible assessment
+218	site:gesetze-bayern.de BaySchO Nachteilsausgleich § 33 § 32 Prüfungen Vorlesen technische Hilfsmittel
+219	digitale Leistungsnachweise Bayern Schule Prüfung Störung mebis ISB Prüfungsarchiv Leistungsbewertung KI
+220	site:km.bayern.de KI Leistungsnachweise Prüfung Eigenständigkeit Schule KI Hilfsmittel Prüfen
+221	site:smarterbalanced.org text-to-speech read aloud ELA passage accommodation testing guidelines accessibility universal tools
+222	site:nap.edu OR site:nap.edu.au OR site:education.gov.au NAPLAN online disruptions test administration audio connection item tests
+223	online remote proctoring K12 privacy fairness student exams evidence remote assessment academic integrity review
+224	digital assessment online high stakes school exams disruption service recovery test administration guidance JCQ Ofqual onscreen
+225	site:ets.org digital assessments accessibility validity keyboard speech audio universal design assessments K12
+226	site:oecd.org PISA assessment computer mode effects reading mathematics digital field trials comparability mode effects
+227	audio listening assessment validity test replay number of hearings test questions language learners students effects repetition validity
+228	site:isb.bayern.de Nachteilsausgleich Schule Leistungsfeststellung Notenschutz Handbuch Lese Prüfungen
+229	site:nceo.info universal design assessment accessibility cognitive load students disabilities tests tools accommodations
+230	site:gov.uk ofqual remote invigilation online exam validity privacy fairness students connection
+231	adaptive testing comparability fairness school assessment random item banks form assembly blueprint evidence comparability test difficulty
+232	site:w3.org WAI WCAG test exercise alternative media text alternatives non-text content sensory examination captions audio
+233	site:qualifications.pearson.com OR site:cambridgeinternational.org digital exams readiness practice contingency online examination accessibility disruption device
+234	BaySchO §§ 33–36 – direkte Anschlussprüfung § 34 Notenschutz
+235	site:gesetze-bayern.de Mittelschulordnung digitale Endgeräte Leistungsnachweise § digitale Prüfungen MSO Jahrgangsstufe Leistungsnachweise Mittelschule
+236	BaySchO §§ 33–36 – direkte Anschlussprüfung § 35 Zuständigkeit
+237	Direktlink über https://www.km.bayern.de/gestalten/digitalisierung/kuenstliche-intelligenz – Handlungsleitfaden 19.05.2026
+238	site:ets.org automated scoring best practices constructed response scoring monitoring rater human standards
+239	site:nces.ed.gov NAEP scoring constructed response interrater reliability drift scoring agreement training
+240	site:gov.uk Ofqual marking reliability AI marking essays LLM fairness high stakes human teachers
+241	site:isb.bayern.de KI Korrektur Leistungsbewertung Schule Lehrkraft KI Bewertung Modellantwort Erwartungshorizont
+242	site:iqb.hu-berlin.de Bewertungshinweise Erwartungshorizont alternative Lösungen gleichwertige mathematische Lösungen Schüler
+243	site:kmk.org KI Leistungsbewertung Lehrkräfte Entscheidung Korrektur Schulen KI Handlungsempfehlung
+244	large language models grading German secondary school essays assessment students bias agreement school teachers
+245	site:aclanthology.org automatic short answer grading scoring language bias fairness school student responses rubric
+246	site:eric.ed.gov assessment rubric scoring reliability student rater training rubrics validity review Jonsson
+247	site:frontiersin.org essay scoring human raters school students prompt bias text length reliability
+248	site:pubmed.ncbi.nlm.nih.gov interrater agreement reliability weighted kappa ICC consistency agreement reporting limitations
+249	school teachers automation bias AI assessment overreliance grading school essays experiment anchoring
+250	site:ets.org automated essay scoring fairness subgroups discrepancies model validation
+251	site:gov.uk SATS mark schemes mathematics alternative methods marks follow through mixed equivalent answer
+252	site:ies.ed.gov automated scoring writing schools essay scoring bias human AI raters e-rater
+253	site:km.bayern.de KI Schule Bewertung Korrektur Leistungserhebung automatisiert personenbezogene Daten Bayern
+254	site:eur-lex.europa.eu 2024/1689 Lernleistungen Bewertung KI menschliche Aufsicht Automatisierungsbias Anhang III
+255	site:edpb.europa.eu profiling automated decision making human intervention meaningful GDPR
+256	site:pmc.ncbi.nlm.nih.gov interrater reliability Koo Li intraclass correlation coefficient absolute agreement consistency
+257	site:aclanthology.org language bias fairness automated essay scoring dialect student writing subgroup scoring
+258	site:bildungsserver.de Bewertung Schülertexte Lehrerurteile wissenschaftliche Studien Aufsatzlänge verzerrte Benotung Schulnoten
+259	site:cambridgeassessment.org.uk standardisation marking reliability examiners monitoring marking accuracy GCSE seeds marking
+260	site:gesetze-bayern.de Leistungserhebung Beurteilung pädagogische Verantwortung Lehrkraft BayEUG 52
+261	"""The use of scoring rubrics"" Jonsson Svingby 2007 reliable examples rubrics scoring research review 75 studies"
+262	"""Koo"" ""Li"" ICC absolute agreement consistency pubmed reporting intraclass correlation model type definition"
+263	"""kappa"" ""weighted"" ordinal ""interrater"" rating scales assessment Kappa agreement reliability coefficient hierarchical paired ordinal categories"
