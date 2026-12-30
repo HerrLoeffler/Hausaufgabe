@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die vorhandene Prüfung trennt bereits zwischen invalid, stale, recheck, lost und restored und bindet Belege an dieselbe Revision. Für das Ziel ist besonders relevant: Eine Textänderung soll neu geprüft werden, und eine Rücknahme soll die alte Bewertung nicht einfach fortschreiben.",
+    "annahme": "Die zu enge Objektprüfung ist die wahrscheinlichste Ursache der gemeldeten Lücke. Ich nehme an, dass ein gültiges base-Objekt mit eigenem Prototyp fälschlich als invalid verworfen wurde.",
+    "gegenfall": "Ein gültiges base-Objekt mit eigenem Prototyp sowie edit und undo mit denselben vier Pflichtfeldern muss restored oder zumindest fachlich geprüft werden. Bleibt derselbe Fall invalid, ist die behauptete Reparatur widerlegt.",
+    "naechsterSchritt": "Die Objektprüfung nur auf 'kein Array' beschränken und genau diesen Änderungs-und-Rücknahme-Fall erneut prüfen. Danach den kleinsten Emmi-Fall mit Textänderung und Rücknahme gegen base testen.",
+    "offen": "Es fehlt der ausgeführte Controller-Nachweis für den minimalen Fall. Offen bleiben auch die getrennten Schnittstellen für Remy-Übernahme, Emmi-Änderung, Speichern und Wiederöffnen auf anderem Gerät."
+  },
+  "request": "c19713701a775583b7d0df9a25685b150dfed1033f90d420e90f26041bb1b6b2",
+  "status": "completed"
+}
