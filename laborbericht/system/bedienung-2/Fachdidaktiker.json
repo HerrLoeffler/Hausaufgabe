@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Werkbank-Probe aus source.probe erfüllt den Vertrag und führt in dieser Implementierung zu \"equivalent\". Damit bleibt die Denkhandlung für Touch und Tastatur im Datenfluss gleich markiert, ohne Farb- oder Zeitdruck.",
+    "annahme": "Ich bewerte nur den Schritt inspect(input) gegen den JSON-Vertrag; Oberfläche, Import alter Proben und Freigabe liegen außerhalb dieser Schnittstelle. Für Lehrer- und Schülersicht ist damit nur die formale Hürde nachweisbar, nicht die tatsächliche Bedienbarkeit auf kleinen Geräten.",
+    "gegenfall": "Kein reproduzierbarer Vertragsfehler ist aus der vorliegenden JSON-Probe und dem gezeigten Code ableitbar. Entfernt man die Interaktion gedanklich, bleibt nur eine formale Gleichwertigkeitsbehauptung; daraus folgt noch keine faire fachliche Trennung richtiger und plausibel falscher Strategie.",
+    "naechsterSchritt": "Diesen Schritt unverändert als technische Vorprüfung behalten und den nächsten fehlenden Prüfschritt an die revisionsgebundenen Controller-Belege anbinden. Der Befund für die Lehrkraft sollte hier nur die erste Hürde und die verwendete Probe zeigen, nicht Erfolg behaupten.",
+    "offen": "Es fehlt die nachweisende Schnittstelle zu blinder Bedienprobe, echter synthetischer Abgabe, unabhängiger Wilma-Korrektur, Remy/Emmi-Änderung mit Rücknahme sowie Speichern und Wiederöffnen auf anderem Gerät. Ohne diese Belege bleiben Niveau, Testeignung und faire Bewertung nach Änderungen offen."
+  },
+  "request": "4dee691273029d598cfe6f32017196d6bbc836212eba32202b6ba0cc03fbabc8",
+  "status": "completed"
+}
