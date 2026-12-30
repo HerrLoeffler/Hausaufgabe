@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Ich erkenne den Anteil als Bruch: 8 von 20, also 2/5. Dann übertrage ich denselben Anteil auf 35 Kinder; das wären 14.",
+    "annahme": "Ich nehme an, dass der Bruch gekürzt werden darf und dass \"höchstens 16 Teile\" nur die vereinfachte Darstellung meint. Beim Übertragen auf 35 musste ich den passenden Anteil ausrechnen.",
+    "gegenfall": "Mögliches Missverständnis: Man könnte die 8 direkt auf 35 hochrechnen und dabei den Anteil verwechseln. Dann wäre die gesuchte Zahl nicht proportional gewählt.",
+    "naechsterSchritt": "Ich würde den Anteil kurz prüfen: 2/5 von 35 ergibt 14. Danach würde ich die Antwort als ganze Kinderzahl angeben.",
+    "offen": "Es fehlt kein sichtbarer Hinweis für eine andere Rechenregel; ich nutze nur die gegebenen Angaben."
+  },
+  "request": "f46ff1f67284b810eb5a384c6e4f1fce59caca7c9328fee002fa0622ad00c846",
+  "status": "completed"
+}
