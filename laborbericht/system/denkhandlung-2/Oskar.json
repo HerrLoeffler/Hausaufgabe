@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die aktuelle Prüfung trennt gültige JSON-Werte nicht sicher von fremden Objektarten. Ein Date-Objekt kann fälschlich als Fachfall weiterlaufen statt als invalid zu enden.",
+    "annahme": "Die fehlende Schnittstelle ist die harte Begrenzung auf echte JSON-Objekte mit einfachem Prototyp. Als Kontrolle bleibt der Fall mit reinem Pflichtfeldsatz und überlappenden good/bad-Werten bestehen.",
+    "gegenfall": "Vor der Änderung wird ein Eingabewert mit Date-Objekt nicht verworfen, obwohl er kein JSON ist. Nach der Änderung muss derselbe Fall invalid liefern; sonst ist die Reparatur nicht belastbar.",
+    "naechsterSchritt": "isJsonValue auf echte JSON-Werte und nur Plain-Objects begrenzen, dann den Date-Gegenfall und den bisherigen Kontrollfall erneut prüfen. Bleibt der Date-Fall durchlässig, wird die Änderung zurückgenommen.",
+    "offen": "Ein belegter Vorher-Nachher-Vergleich derselben Revision fehlt noch. Ebenso fehlt der Nachweis für Remy, Emmi, Lehrkraft und Wilma auf derselben Schnittstelle."
+  },
+  "request": "e9f852dfb843b80b44e0325ab0e6be3d238b024210edfbdb16ac6e29568a5319",
+  "status": "completed"
+}
