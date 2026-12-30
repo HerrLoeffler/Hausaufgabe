@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die aktuelle Fassung trennt bereits invalid, failed, missing, collision und covered. Der stärkste Fehler ist die falsche Behandlung von Zusatzschlüsseln in variant und evidence.variant als invalid.",
+    "annahme": "Der Mangel liegt in der Pflichtfeldprüfung und nicht in der Fachbewertung selbst. Die bisherige Methode für reine Pflichtfelder trägt bereits.",
+    "gegenfall": "Bleibt eine Eingabe mit erlaubten Zusatzfeldern nach der Reparatur invalid, ist die Lösung nicht ausreichend. Ein reiner Pflichtfeldfall muss dabei unverändert weiter bestehen.",
+    "naechsterSchritt": "Die Variantenprüfung auf genau id, seed und revision begrenzen und dieselbe Gegenprobe erneut prüfen. Danach den alten Kontrollfall mit unverändertem Pflichtfeldsatz nochmals auswerten.",
+    "offen": "Ein Vorher-Nachher-Beleg derselben Revision fehlt noch. Für Remy-Erstellung, Emmi-Änderung, Wiederöffnung und unabhängige Wilma-Korrektur gibt es hier keinen ausgeführten Nachweis."
+  },
+  "request": "82fed719c199889315dba809713da1892d481dedf061b826b4ae3fac2e50385d",
+  "status": "completed"
+}
