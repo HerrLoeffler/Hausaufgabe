@@ -97,7 +97,10 @@ export function studentView(open) {
 // des gesamten Entwurfs bindet auch reine Textänderungen an eine neue Prüfung.
 // Nur für interne JSON-Daten des Controllers. Keine Antwort im Prüfschlüssel.
 function canonical(x) {
-  if (Array.isArray(x)) return x.map(canonical);
+  if (Array.isArray(x)) {
+    if (Object.keys(x).length!==x.length) throw new TypeError('Kein vollständiges Array');
+    return Array.from(x,canonical);
+  }
   if (record(x)) return Object.fromEntries(Object.keys(x).sort().map(k => [k, canonical(x[k])]));
   if (x === null || typeof x === 'boolean' || typeof x === 'string' || Number.isFinite(x)) return x;
   throw new TypeError('Kein JSON-Wert');
@@ -118,7 +121,7 @@ export function inspectVariant(input) {
   try {
     for (const key of new Set([...Object.keys(source), ...Object.keys(restored)])) {
       if (!Object.hasOwn(source,key) || !Object.hasOwn(restored,key) || !same(source[key],restored[key]))
-        return fail('create',key);
+        return {...fail('create',key),loss:firstLoss(source,restored)};
     }
     if (!draftOK(scoredDraft) || !same(source,scoredDraft)) return fail('revise','scoredDraft');
   } catch { return fail('create','json'); }
@@ -155,4 +158,25 @@ export function replayAttempt(scope, events) {
     } catch { /* Nicht speicherbare Eingaben dürfen den letzten Stand nicht verdrängen. */ }
   }
   return state;
+}
+
+// Der dokumentierte Übernahmetest lieferte nur „rubric“. Hier bleibt auch der
+// kleinste Verlust sichtbar, ohne echte Antworten oder Inhalte weiterzugeben.
+export function firstLoss(original, copy) {
+  function compare(a,b,fields) {
+    if (Object.is(a,b)) return null
+    if (!a || !b || typeof a!=='object' || typeof b!=='object' ||
+        Array.isArray(a)!==Array.isArray(b)) return fields
+    for(const k of new Set([...Object.keys(a),...Object.keys(b)])) {
+      const current=[...fields,k]
+      if (!Object.hasOwn(a,k)||!Object.hasOwn(b,k)) return current
+      const change=compare(a[k],b[k],current)
+      if(change) return change
+    }
+    return null
+  }
+  try {
+    const changed=compare(canonical(original),canonical(copy),[])
+    return changed ? {status:'changed',fields:changed} : {status:'intact',fields:[]}
+  }catch{return {status:'invalid',fields:[]}}
 }

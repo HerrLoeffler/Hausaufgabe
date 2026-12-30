@@ -1,6 +1,6 @@
 // Einbindung im selben Ursprung. Diese Datei gibt weder eine Note noch eine
 // Veröffentlichung frei. Kein Schlüssel, keine Schülerantwort im Browserlink.
-import {evaluate} from './pruefkette.mjs'
+import {evaluate,firstLoss} from './pruefkette.mjs'
 const path = '/oskar-system/'
 const key = 'oskar:editor-transfer'
 const blocked = 'Für diese Fassung fehlt der Nachweis einer unveränderten Übernahme in den GradeCrew-Editor.'
@@ -72,7 +72,7 @@ export function bruecke({read, convert, session, storage, navigate, now, uuid}) 
     requireValue(result && !Object.hasOwn(result, 'editorGap') &&
       typeof result.title === 'string' && result.title.trim() &&
       Boolean(result.question) !== Boolean(result.questions) &&
-      encode(result) === encode(item.native) && await session() === uid)
+      firstLoss(result,item.native).status==='intact' && await session() === uid)
     return item
   }
   return {

@@ -137,3 +137,14 @@ test('Neue Grenzfälle ohne Modellnamen. Freie Deutung bleibt manuell, veränder
   assert.equal(inspectVariant({...input,scores:{...scores,blank:undefined}}).status,'fail');
   assert.equal(inspectVariant({...input,expected:{...custom,blank:7}}).status,'fail');
 });
+
+test('Einwände aus der echten Übernahmeprüfung. Verlust bis zum einzelnen Punkt',async()=>{
+  const {firstLoss}=await import('./pruefkette.mjs')
+  const a={rubric:{points:{A:1,B:2}}}
+  const b={rubric:{points:{A:1}}}
+  assert.deepEqual(firstLoss(a,b),{status:'changed',fields:['rubric','points','B']})
+  assert.equal(firstLoss(a,{rubric:{points:{B:2,A:1}}}).status,'intact')
+  for(const item of [{assets:[undefined]},{assets:[NaN]},{assets:new Array(1)},Object.create({})])
+    assert.equal(firstLoss(item,item).status,'invalid')
+  assert.equal(firstLoss([1,3],[3,1]).status,'changed')
+})

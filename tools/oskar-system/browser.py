@@ -16,7 +16,7 @@ with tempfile.TemporaryDirectory() as d:
         check(get('start').open && get('submitOrder').hidden && get('processId').options.length===13,'order')
         get('start').close()
         get('tryNow').click()
-        check(!get('try').hidden && get('trials').childElementCount===6,'test')
+        check(!get('try').hidden && get('trials').childElementCount===7,'test')
         for (const b of get('trials').children){
           b.click()
           check(!get('trialResult').textContent.includes('fehlgeschlagen'),'replay')
@@ -40,4 +40,4 @@ with tempfile.TemporaryDirectory() as d:
             import re
             kind=re.search(r'<body data-tested="([a-z-]+)"',proc.stdout)
             raise RuntimeError('Browser '+str(width)+' '+(kind.group(1) if kind else 'Start oder Seitenaufruf'))
-        print('Browser',width,'Navigation, Kostensperre und sechs Gegenproben bestätigt')
+        print('Browser',width,'Navigation, Kostensperre und sieben Gegenproben bestätigt')

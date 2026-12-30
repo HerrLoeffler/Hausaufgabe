@@ -1,4 +1,4 @@
-import {evaluate,inspectVariant,replayAttempt,perspectives} from './pruefkette.mjs'
+import {firstLoss,evaluate,inspectVariant,replayAttempt,perspectives} from './pruefkette.mjs'
 import {remyStatus,zuRemy} from './gradecrew.mjs'
 import {reference,initial} from './stand.mjs'
 
@@ -58,6 +58,11 @@ const trials=[
     const r=inspectVariant({source:draft,restored:draft,scoredDraft:draft,scores,expected})
     return [r.status==='manual','Eine mehrdeutige Antwort bekommt keine automatische Null.','Eine vermeintlich falsche Antwort wird mit offener Wertung eingespielt.','Die unabhängige Korrektur muss klären, ob eine andere Deutung vertretbar ist.']
   }],
+  ['Punkt fehlt',()=>{
+    const source={rubric:{points:{A:1,B:2}}},copy={rubric:{points:{A:1}}}
+    const result=firstLoss(source,copy)
+    return [result.status==='changed'&&result.fields.join('.')==='rubric.points.B','Der Verlust wurde bis zum Kriterium B eingegrenzt.','Nach der Übernahme fehlt der zweite Eintrag im Bewertungsbogen. Der erste enthält weiterhin einen Punkt.','Die zwei Punkte für B müssen wiederhergestellt werden. Danach den vollständigen Entwurf erneut vergleichen.']
+  }],
   ['Text geändert',()=>{
     const a={id:'synthetisch',seed:1,revision:'a',prompt:'Welche treffen zu?',data:{},action:'Vergleichen',rubric:{max:2},assets:[]}
     const b={...a,prompt:'Welche treffen nicht zu?'}
@@ -98,6 +103,9 @@ remyStatus().then(s=>{
     $('transfer').onclick=async()=>{try{await zuRemy(s.revision)}catch(e){$('why').textContent=e.message;$('transfer').disabled=true}}
   }
 })
+// Independently verified repeat for the first three stored revisions in job 162956290330.
+let extra=[{"revision":"d208369a587c3678affa498297e00f03f2a82f0665d6d93098140cfc494b68f4","version":"uebernahme-1","passed":1626,"repeat":1626,"total":1626,"ok":true},{"revision":"01da48ef08484228443c243db55e1615a373c99f9fad382261f6f05f0cb15540","version":"uebernahme-2","passed":1626,"repeat":1626,"total":1626,"ok":true},{"revision":"ef8b5a40fba7a625fe933f5541f5c1ac5165bee496e35211e4dee3e52188e4b7","version":"uebernahme-3","passed":1626,"repeat":1626,"total":1626,"ok":true}]
+const proofFor=r=>extra.find(x=>x.revision===r.revision && x.version===r.version && x.total===r.total)
 let state=initial, live=false, last='', syncing=false
 function render(s){
   const rounds=s.rounds
@@ -111,7 +119,14 @@ function render(s){
   const done=[...byId.values()].filter(r=>r.technical).length
   $('count').textContent=byId.size+' von '+s.modules.length+' Prozessschritten untersucht · '+done+' technisch bestätigt · '+rounds.length+' Fassungen'
   $('lead').textContent=examples[0].observed+' Eine unklare Antwort bleibt offen.'
-  $('next').textContent=examples[0].next
+  const lastRound=rounds.at(-1)
+  if(lastRound){
+    $('finding').textContent='Wo gehen Punkte verloren?'
+    $('lead').textContent='Die Übernahmeprüfung erkannte einen Unterschied im Bewertungsbogen. Jetzt zeigt das Labor auch, welches Kriterium fehlt.'
+    $('tryNow').onclick=()=>{page('try');experiment(1);$('trials').children[1].focus()}
+  }
+  $('next').textContent=lastRound?.next||examples[0].next
+  if(lastRound?.reason==='Unzulässige Abhängigkeit'&&!proofFor(lastRound))$('next').textContent='Die ursprüngliche Vorprüfung hat Code vor der Ausführung gestoppt. Eine zweite, unabhängige Messung steht aus.'
   $('actionLink').href=baseURL+'/actions/runs/'+Number(s.run)
   $('bound').textContent=eur(s.boundEUR)
   $('meter').style.width=Math.min(100,s.boundEUR/300000)+'%'
@@ -122,10 +137,13 @@ function render(s){
     $('rounds').replaceChildren()
     if(!rounds.length)$('rounds').append(el('p','Die erste Fassung wird noch geprüft.'))
     for(const r of rounds.slice().reverse()){
+      const extraCheck=proofFor(r)
+      const retest=extraCheck ? 'Nachmessung · '+format(extraCheck.passed)+' von '+format(extraCheck.total)+' bestanden, davon '+format(extraCheck.repeat)+' in umgekehrter Reihenfolge. Die Einwände bleiben separat offen.' : ''
+      const originalLabel=r.passed===0&&r.repeat===0?'Ursprünglicher Prüfstand ohne bestätigte Treffer. ':format(r.passed)+' von '+format(r.total)+' Vergleichen bestanden. '
       const a=el('a','Messung und Rollenbeiträge öffnen')
       a.href=results+encodeURIComponent(r.version);a.target='_blank';a.rel='noopener noreferrer'
       const d=detail($('rounds'),r.title+' · Fassung '+r.version.split('-').at(-1),r.decision,[
-        el('p',format(r.passed)+' von '+format(r.total)+' Vergleichen bestanden. '+r.reason+'.','strong'),
+        ...(retest?[el('p',retest,'box strong')]:[]), el('p',originalLabel+r.reason+'.','strong'),
         ...((r.objections||[]).map(([name,reason])=>name+' · '+reason)),
         'Einschätzung der Rollen · '+r.observation,'Nächster Schritt · '+r.next,'Offen · '+r.risks,a])
       if(r===rounds.at(-1))d.open=true
@@ -152,6 +170,17 @@ $('order').onclick=()=>{prepareOrder();$('start').showModal();refresh()}
 $('processId').onchange=prepareOrder
 $('processId').add(new Option('Alle offenen Schritte','labor'))
 initial.modules.forEach(m=>$('processId').add(new Option(m.title,m.id)))
+async function updateEvidence(){
+  try{
+    const response=await fetch('https://raw.githubusercontent.com/HerrLoeffler/Hausaufgabe/automation/oskar-results-0b9f576c/laborbericht/system/nachprobe.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6000)})
+    if(!response.ok)return
+    const result=await response.json()
+    if(result.release!==false||!Array.isArray(result.evidence)||result.evidence.length===0)return
+    extra=result.evidence
+    last=''
+    render(state)
+  }catch{}
+}
 async function refresh(){
   if(syncing)return
   syncing=true
@@ -161,10 +190,10 @@ async function refresh(){
     const file=await response.json()
     const next=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(file.content),c=>c.charCodeAt(0))))
     if(next.task!=='OSKAR-0b9f576c'||next.limit!==30000000||!Number.isSafeInteger(next.boundEUR)||next.boundEUR>next.limit||next.boundEUR<0||next.count<state.count||!(Date.parse(next.updated)>=Date.parse(state.updated))||JSON.stringify(next.modules)!==JSON.stringify(initial.modules)||!Array.isArray(next.rounds))throw Error()
-    state=next;live=true;render(state)
+    state=next;live=true;render(state);if(state.status!=='In Arbeit')updateEvidence()
   }catch{live=false;render(state);$('sync').textContent+=' · Aktualisierung ausstehend'}
   finally{syncing=false;if($('start').open)prepareOrder()}
 }
 $('reload').onclick=refresh
 render(state);refresh()
-setInterval(()=>{if(!document.hidden && state.status==='In Arbeit')refresh()},100000)
+setInterval(()=>{if(!document.hidden && (state.status==='In Arbeit'||!live))refresh()},100000)
