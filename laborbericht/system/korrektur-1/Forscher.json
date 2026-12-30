@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die vorliegende Probe trennt Eingabeprüfung und Fachregel bereits sichtbar, aber der beauftragte Fehler ist nicht als tatsächlicher Vorher-Nachher-Beleg nachgewiesen. Für die Lehrkraft erkennbar wäre nur: ungültige Pflichtfelder zuerst 'invalid', danach erst Fachurteile zu Teilpunkten, Alternativen und offenen Antworten.",
+    "annahme": "Ich nehme an, dass genau diese Fehlergrenze der gesuchte Schritt ist und dass der einfachere bekannte Weg die bestehende Vertragsprüfung vor jeder Fachlogik bleibt. Ebenfalls nehme ich an, dass die geforderte Verbesserung in Remy beim Erstellen und beim Überarbeiten mit Emmi getrennt geprüft werden muss.",
+    "gegenfall": "Widerspruch läge vor, wenn ein gültiger Fall ohne Pflichtfeldfehler nicht zuerst als 'invalid' endet oder wenn dieselbe Probe nach Wiederholung ein anderes Ergebnis liefert. Ebenfalls gegenläufig wäre es, wenn eine pauschale Zustimmung fälschlich offene oder alternative Antworten ohne separate Prüfung freigibt.",
+    "naechsterSchritt": "Zuerst dieselbe Werkbankprobe mit einem ungültigen Pflichtfeld prüfen, danach die gültige Referenzprobe mit zwei gleichen und einer abweichenden Abgabe erneut auswerten. Anschließend den Unterschied zwischen vorher und nachher als beobachteten Befund für Remy-Erstellung und Emmi-Änderung getrennt festhalten.",
+    "offen": "Ein konkreter Vorher-Nachher-Nachweis des Fehlers fehlt noch. Offen bleiben außerdem die getrennten Praxisbelege für Remy-Import, Wiederöffnung auf anderem Gerät und Wilma-Fairness."
+  },
+  "request": "5f80f984ba3d1821327d0f2f2970fc03ee0a1ee290ddb65942cf920bd1284272",
+  "status": "completed"
+}
