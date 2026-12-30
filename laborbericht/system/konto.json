@@ -6055,7 +6055,14 @@
       "responseHash": "cd5ef3cf995f009d3a86b16403ac16ddc49c9966ed78194b074e170445229cbf"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/denkhandlung-1/Forscher",
+    "request": "82fed719c199889315dba809713da1892d481dedf061b826b4ae3fac2e50385d",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "hold": 31945,
+    "inputCap": 17860,
+    "outputCap": 1900
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -6407,7 +6414,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/denkhandlung-1/Oskar verbucht",
+  "stage": "system/denkhandlung-1/Forscher reserviert",
   "run": 52656263182,
   "status": "In Arbeit"
 }
