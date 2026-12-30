@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der vorhandene Weg vergleicht source und restored Feld für Feld und meldet den ersten Unterschied. Ein Beleg für den ersten Verlust beim Erstellen liegt aber nicht als ausgeführter Controller-Test vor.",
+    "annahme": "Die beauftragte Prüfung soll genau eine gezielte Abweichung sichtbar machen, auch wenn andere Inhalte gleich bleiben. Für die Lehrkraft braucht es zusätzlich einen kurzen Befund mit Feldname, Beispiel und nächstem Schritt.",
+    "gegenfall": "Wenn ungültige assets wie undefined trotzdem zu 'intact' führen, ist die Validierung unvollständig. Dann ist die Übernahme zu stoppen, obwohl der Vergleich selbst funktioniert.",
+    "naechsterSchritt": "Den stärksten bekannten Vergleich gegen den ähnlichsten Erstellungsfehler im Controller ausführen und nur den ersten abweichenden Feldnamen protokollieren. Danach denselben Kontrollfall erneut prüfen, bevor irgendeine Übernahme gilt.",
+    "offen": "Es fehlt der nachweisliche Vorher-Nachher-Beleg aus einer ausgeführten Prüfung. Offen ist auch die sichtbare Schnittstelle für den verständlichen Lehrkraft-Befund."
+  },
+  "request": "fb2dd0d3b681a02488401045f0f63c4d08a773785fc2e43d9954de665e6007bd",
+  "status": "completed"
+}
