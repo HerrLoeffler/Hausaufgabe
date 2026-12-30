@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung prüft Pflichtaktionen nur mit Vorhandensein, nicht mit Häufigkeit. Bei doppelten Einträgen in required kann sie deshalb einen fehlenden Nachweis übersehen.",
+    "annahme": "Ich nehme an, dass wiederholte Texte in required als getrennte Pflichtaktionen zählen, weil der Vertrag nur von Arrays spricht und keine Eindeutigkeit festlegt. Dann muss touch und keyboard jede geforderte Vorkommenszahl erfüllen.",
+    "gegenfall": "EINWAND Eingabe: {\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"r\"},\"required\":[\"A\",\"A\"],\"touch\":[\"A\"],\"keyboard\":[\"A\",\"A\"],\"small\":true,\"colorOnly\":false,\"timed\":false}. Soll: \"touch\", weil eine erforderliche Aktion in touch fehlt; Ist: \"equivalent\".",
+    "naechsterSchritt": "Die Prüfung von hasAll auf Häufigkeiten umstellen und die gleiche Gegenprobe erneut ausführen. Danach den bestehenden Reihenfolgefall unverändert wiederholen, damit kein Rückfall übersehen wird.",
+    "offen": "Ein Nachweis für die reale Bedienbarkeit auf kleinen Geräten mit Touch und Tastatur fehlt weiterhin. Ebenso offen sind die getrennte Remy-Übernahme, Emmi-Änderung samt Rücknahme und die Lehrkraftsicht mit einem kurzen Befund."
+  },
+  "request": "76e916f46a7173990e6c50748e52986b0eef15fa8024e68f619d299c0ad4947d",
+  "status": "completed"
+}
