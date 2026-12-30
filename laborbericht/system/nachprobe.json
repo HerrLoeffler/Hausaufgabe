@@ -1,5 +1,5 @@
 {
-  "control": 52656263182,
+  "control": 52766804342,
   "evidence": [
     {
       "version": "uebernahme-1",
@@ -138,6 +138,259 @@
       "revision": "7e774a98fe6ffea4e08d014e4f12b3b9bf3c4831b127e608e80566c0e0c29476",
       "objections": 1,
       "previous": 0,
+      "ok": true,
+      "total": 1424,
+      "passed": 1424,
+      "examples": [],
+      "repeat": 1424
+    },
+    {
+      "version": "fundus-2",
+      "revision": "24b56d7665a8fa692c3b9c6dc9360ae28326006dbcf0b1cdee2eb9f5ff6d6e5d",
+      "objections": 3,
+      "previous": 1424,
+      "ok": true,
+      "total": 1424,
+      "passed": 1424,
+      "examples": [],
+      "repeat": 1424
+    },
+    {
+      "version": "wiederanlauf-1",
+      "revision": "e5d722852500f28061c474b5fa07cea2061e93564b1ccaf11d39998fa53c1087",
+      "objections": 2,
+      "previous": 1828,
+      "ok": true,
+      "total": 1828,
+      "passed": 1828,
+      "examples": [],
+      "repeat": 1828
+    },
+    {
+      "version": "niveau-1",
+      "revision": "cd7970251291c4356993220591445c66b93111b024572c0fb7e4bc8f0105f75b",
+      "objections": 0,
+      "previous": 1626,
+      "ok": true,
+      "total": 1626,
+      "passed": 1626,
+      "examples": [],
+      "repeat": 1626
+    },
+    {
+      "version": "korrektur-1",
+      "revision": "c246ab195c40dac60f2fcb1f1b68bcdde16cff429322acd482b576065375ff6f",
+      "objections": 3,
+      "previous": 1466,
+      "ok": false,
+      "total": 1828,
+      "passed": 1466,
+      "examples": [
+        {
+          "input": {
+            "first": {
+              "reviewer": "R3044218308782723",
+              "variant": {
+                "id": "unseen-376920636853756",
+                "seed": 715409,
+                "revision": "r376920636853756"
+              },
+              "scores": {
+                "solution": 3.5,
+                "alternative": 3.5,
+                "partial": 1.5,
+                "wrong": 0,
+                "blank": null
+              }
+            },
+            "second": {
+              "reviewer": "R3044218308782723",
+              "variant": {
+                "id": "unseen-376920636853756",
+                "seed": 715409,
+                "revision": "r376920636853756"
+              },
+              "scores": {
+                "solution": 3.5,
+                "alternative": 3.5,
+                "partial": 1.5,
+                "wrong": 0,
+                "blank": null
+              }
+            },
+            "max": 3.5,
+            "variant": {
+              "id": "unseen-376920636853756",
+              "seed": 715409,
+              "revision": "r376920636853756"
+            }
+          },
+          "expected": "dependent",
+          "observed": "{\"value\":\"manual\"}"
+        }
+      ],
+      "repeat": 1466,
+      "reason": "Eingabe und Referenzergebnis widersprechen sich"
+    },
+    {
+      "version": "abgabe-1",
+      "revision": "2e1d6ef844780a50d38d49bd515c4cd179e64fbe58de695b3121e4db04f0370f",
+      "objections": 0,
+      "previous": 1424,
+      "ok": true,
+      "total": 1424,
+      "passed": 1424,
+      "examples": [],
+      "repeat": 1424
+    },
+    {
+      "version": "anpassung-1",
+      "revision": "b19605a00cac384b18ba338db2eeecf871c2fab7a692c9ac75fb505bd74801dc",
+      "objections": 0,
+      "previous": 1222,
+      "ok": true,
+      "total": 1222,
+      "passed": 1222,
+      "examples": [],
+      "repeat": 1222
+    },
+    {
+      "version": "bedienung-1",
+      "revision": "fb822b652211d85dc1179f833a20f6d346b014215b3c14ce8274e5b9bfc61357",
+      "objections": 2,
+      "previous": 1424,
+      "ok": true,
+      "total": 1424,
+      "passed": 1424,
+      "examples": [],
+      "repeat": 1424
+    },
+    {
+      "version": "reparatur-1",
+      "revision": "132077351ffe6aedf7456c0b147211cd2a331b2f5c998fb47d315369e2d55822",
+      "objections": 0,
+      "previous": 1222,
+      "ok": true,
+      "total": 1222,
+      "passed": 1222,
+      "examples": [],
+      "repeat": 1222
+    },
+    {
+      "version": "wiederanlauf-2",
+      "revision": "1b44e37db7c2b385dbd6d0f33f49a45ec6200f6687b07247e9199c1367777c3c",
+      "objections": 0,
+      "previous": 1828,
+      "ok": true,
+      "total": 1828,
+      "passed": 1828,
+      "examples": [],
+      "repeat": 1828
+    },
+    {
+      "version": "korrektur-2",
+      "revision": "4e2ba7e25a13d4972238920aa1b540ced2fc4122c554a2a4afa5e79179ff400c",
+      "objections": 3,
+      "previous": 1668,
+      "ok": false,
+      "total": 1828,
+      "passed": 1668,
+      "examples": [
+        {
+          "input": {
+            "first": {
+              "reviewer": "R3377661271810101",
+              "variant": {
+                "id": "plural",
+                "seed": 0,
+                "revision": "69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535"
+              },
+              "scores": {
+                "solution": 2,
+                "alternative": 2,
+                "partial": 1,
+                "wrong": 0,
+                "blank": 0
+              }
+            },
+            "second": {
+              "reviewer": "W3377661271810101",
+              "variant": {
+                "id": "plural",
+                "seed": 0,
+                "revision": "69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535"
+              },
+              "scores": {
+                "solution": 2,
+                "alternative": 2,
+                "partial": 1,
+                "wrong": 0,
+                "blank": null
+              }
+            },
+            "max": 2,
+            "variant": {
+              "id": "plural",
+              "seed": 0,
+              "revision": "69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535"
+            }
+          },
+          "expected": "manual",
+          "observed": "{\"value\":\"mismatch\"}"
+        }
+      ],
+      "repeat": 1668,
+      "reason": "Eingabe und Referenzergebnis widersprechen sich"
+    },
+    {
+      "version": "abgabe-2",
+      "revision": "085c8d2aab7fe44d189287a33b811fc08f840504bc18e497b6387c8ff3e81410",
+      "objections": 0,
+      "previous": 1424,
+      "ok": true,
+      "total": 1424,
+      "passed": 1424,
+      "examples": [],
+      "repeat": 1424
+    },
+    {
+      "version": "bedienung-2",
+      "revision": "8b2761481d38a954300ccef76b46a2b27c0a5f907eaa4390362b2e541e2cd878",
+      "objections": 1,
+      "previous": 1424,
+      "ok": true,
+      "total": 1424,
+      "passed": 1424,
+      "examples": [],
+      "repeat": 1424
+    },
+    {
+      "version": "fundus-3",
+      "revision": "69d731baa9fdd5af44032bada2c5aa83c76aa7cbdc52073a341c5e3db40fb49e",
+      "objections": 1,
+      "previous": 1424,
+      "ok": true,
+      "total": 1424,
+      "passed": 1424,
+      "examples": [],
+      "repeat": 1424
+    },
+    {
+      "version": "korrektur-3",
+      "revision": "5db1c4430e0bb5304b2b2fc0c2e39f02149a0b56aa69d964913c50a199ea9dfa",
+      "objections": 1,
+      "previous": 1828,
+      "ok": true,
+      "total": 1828,
+      "passed": 1828,
+      "examples": [],
+      "repeat": 1828
+    },
+    {
+      "version": "bedienung-3",
+      "revision": "52c4fde11a431f4bf86861c3fbc2998f54d19f58806da2769e9475d184d3959a",
+      "objections": 1,
+      "previous": 1424,
       "ok": true,
       "total": 1424,
       "passed": 1424,
