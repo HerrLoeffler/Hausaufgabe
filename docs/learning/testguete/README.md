@@ -2,7 +2,7 @@
 
 **Was darf eine Lehrkraft aus den Punkten schließen?** Diese Frage verbindet den Entwurf von Remy, die Bearbeitung durch Emmi und die Bewertung durch Wilma. Ein einfaches Beispiel zeigt die Grenze. Wer „60 €“ richtig nennt, hat den Preis gefunden. Für einen Punkt auf den Rechenweg muss auch der Ansatz zu sehen sein. Wird nur die Gesamtpunktzahl geprüft, kann die Korrektur den richtigen Wert aus den falschen Gründen vergeben.
 
-**Stand 30.12.2026 · GC-PEDAGOGY-KB-01 · Version 2026-12-30.1.** Fachwissen und Prüfvorschläge für die Unterrichtspraxis. Die Sammlung enthält weder echte Schülerarbeiten noch Messwerte über die Güte der GradeCrew-Produkte. Sie aktiviert keine Bewertung, keine KI-Anfrage und keine automatische Übernahme in laufende Prüfungen.
+**Stand 30.12.2026 · GC-PEDAGOGY-KB-01 · Version 2026-12-30.2.** Fachwissen und Prüfvorschläge für die Unterrichtspraxis. Die Sammlung enthält weder echte Schülerarbeiten noch Messwerte über die Güte der GradeCrew-Produkte. Sie aktiviert keine Bewertung, keine KI-Anfrage und keine automatische Übernahme in laufende Prüfungen.
 
 ## Direkt einsteigen
 
@@ -51,7 +51,7 @@ SELECT p.id, p.falltext, p.erwartung FROM prueffall p
 JOIN fallregel f ON p.id = f.fall_id WHERE f.regel = 'K05';
 ```
 
-**Datenstruktur.** Die führenden Dateien sind die sechs Fachkapitel, [Quellen](quellen.json), [Regeln](regeln.json), [Prüffälle](prueffaelle.json) und die beiden TSV-Dateien zum Suchweg. Kennungen M/A/D/W stehen für Quellen, R/E/L/K/P für Regeln und T für Prüffälle. Die SQLite-Tabellen verbinden Rollen, Regeln, Quellen und Fälle über diese Kennungen. Das automatische Suchregister ist kein Fundus geprüfter Anweisungen. Für einen künftigen Abruf nur ausgewählte Regeln, Quellenkarten und eigene Beispiele verwenden.
+**Datenstruktur.** Das [Protokoll der Blindprobe](blindprobe.json) hält den früheren Stand zur Gegenkontrolle fest. Die führenden Dateien sind die sechs Fachkapitel, [Quellen](quellen.json), [Regeln](regeln.json), [Prüffälle](prueffaelle.json) und die beiden TSV-Dateien zum Suchweg. Kennungen M/A/D/W stehen für Quellen, R/E/L/K/P für Regeln und T für Prüffälle. Die SQLite-Tabellen verbinden Rollen, Regeln, Quellen und Fälle über diese Kennungen. Das automatische Suchregister ist kein Fundus geprüfter Anweisungen. Für einen künftigen Abruf nur ausgewählte Regeln, Quellenkarten und eigene Beispiele verwenden.
 
 **Prüffälle ausspielen.** Erst die Aufgabe aus dem jeweiligen Kapitel mit der Spalte „fall“ ohne Erwartung vorlegen. Ein zweiter Prüfschritt vergleicht den neuen Vorschlag mit „status“ und „erwartung“. „Offen“ hält die entsprechende Entscheidung an, „Ändern“ verlangt eine Korrektur am Entwurf oder Ablauf, „Vorschlag“ ist eine begründete Empfehlung für die Lehrkraft. Bei teilweise richtiger Bewertung die Einzelkriterien vergleichen. Diese veröffentlichten Beispiele eignen sich zum Wiederholungstest. Für Leistungsbehauptungen sind weitere unbekannte Fälle nötig.
 

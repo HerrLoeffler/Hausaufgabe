@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '2026-12-30.1'
+VERSION = '2026-12-30.2'
 CHAPTERS = ('praxis', 'messung', 'aufgaben', 'digital', 'korrektur', 'methode')
 ROLES = ('Remy', 'Emmi', 'Wilma', 'Lehrkraft')
 CRITERIA = ('Validität', 'Reliabilität', 'Objektivität')
@@ -45,6 +45,8 @@ def build(db):
            PRIMARY KEY(regel,quelle));
         CREATE TABLE prueffall(id TEXT PRIMARY KEY, rolle TEXT, falltext TEXT,
            status TEXT, erwartung TEXT);
+        CREATE TABLE blindprobe(fall_id TEXT PRIMARY KEY REFERENCES prueffall, stand TEXT,
+           falltext TEXT, erwartet TEXT, erst TEXT, zweit TEXT);
         CREATE TABLE fallregel(fall_id TEXT REFERENCES prueffall, regel TEXT REFERENCES regel,
            PRIMARY KEY(fall_id,regel));
         CREATE TABLE kapitel(name TEXT PRIMARY KEY, markdown TEXT);
@@ -78,6 +80,9 @@ def build(db):
         need(x['rolle'] in ROLES and x['status'] in ('Offen', 'Ändern', 'Vorschlag'), x['id'])
         db.execute('INSERT INTO prueffall VALUES (:id,:rolle,:fall,:status,:erwartung)', x)
         db.executemany('INSERT INTO fallregel VALUES (?,?)', [(x['id'], v) for v in x['regeln']])
+    old = json.loads((ROOT / 'blindprobe.json').read_text(encoding='utf-8'))
+    db.executemany('INSERT INTO blindprobe VALUES (:id,:stand,:fall,:erwartet,:erst,:zweit)',
+                   [dict(x,stand=old['stand']) for x in old['kategorien']])
     seen = set()
     for ch in CHAPTERS:
         md = (ROOT / (ch + '.md')).read_text(encoding='utf-8')

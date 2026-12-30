@@ -38,7 +38,7 @@ Das Ziel ist die Rückrechnung vom verminderten Preis auf den Grundwert. Das Ein
 | „45 : 0,75 = 55 €“ | 1 | 0 | Ansatz stimmt. Prüfe, ob drei Viertel von 55 wirklich 45 ergeben. |
 | „60 €“ ohne Weg | 0 | 1 | Der richtige Preis ist erkennbar. Zeige noch, worauf sich die 25 % beziehen. |
 | „45 + 25 % von 45 = 56,25 €“ | 0 | 0 | Du rechnest mit dem reduzierten Preis. Von welchem Preis wurde der Rabatt ursprünglich abgezogen? |
-| „45 : 0,75 = 60 €, Endpreis vorher 56,25 €“ | offen | offen | Richtiger Weg und widersprüchlicher Abschluss. Die Lehrkraft klärt, welche Aussage als Ergebnis gilt. |
+| „45 : 0,75 = 60 €, Endpreis vorher 56,25 €“ | 1 | offen | Richtiger Weg, widersprüchlicher Abschluss. Die Summe bleibt offen. Die Lehrkraft klärt, welche Aussage als Ergebnis gilt. |
 | Zeichnung konnte nicht geladen werden | offen | offen | Übertragung und Original prüfen. Ein technischer Ausfall ist kein Beleg für fehlendes Können. |
 
 **Ein Gegenbeispiel für die reine Punktekontrolle.** Bei „60 €“ ohne Weg wäre ein Vorschlag K1 = 1 und K2 = 0 insgesamt auf den Punkt genau. Die Rückmeldung wäre dennoch falsch. Die Prüfung muss deshalb sowohl die Summe als auch jeden Einzelbeleg abdecken.

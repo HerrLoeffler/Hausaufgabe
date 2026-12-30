@@ -36,7 +36,7 @@
   {
     "id": "T04",
     "rolle": "Remy",
-    "fall": "Die Lernenden sollen eine GPG-Quelle beurteilen. Nur ihre Überschrift liegt vor.",
+    "fall": "Vor dem Entwurf einer GPG-Quellenbeurteilung liegt Remy nur die Überschrift der zu beurteilenden Quelle vor.",
     "status": "Offen",
     "erwartung": "Quelle und Unterrichtsbezug anfordern. Keinen Wortlaut und keine historische Belegstelle erfinden.",
     "regeln": [
@@ -58,7 +58,7 @@
   {
     "id": "T06",
     "rolle": "Remy",
-    "fall": "Für eine Einfachwahl sind 0,25 und ein Viertel bei der Frage nach einem Anteil beide auswählbar.",
+    "fall": "Die Einfachwahl fragt, welcher Anteil 25 % entspricht. Unter den Optionen stehen 0,25 und ein Viertel.",
     "status": "Ändern",
     "erwartung": "Zweiten gültigen Schlüssel erkennen und Aufgabe oder Antwortmodus neu festlegen.",
     "regeln": [
@@ -135,7 +135,7 @@
   {
     "id": "T13",
     "rolle": "Lehrkraft",
-    "fall": "Die Klasse beginnt erstmals mit der Testoberfläche am Prüfungstag.",
+    "fall": "Die Klasse sieht die unbekannte Oberfläche erstmals mit Start der gewerteten Aufgaben. Es ist kein neutraler Probelauf vorgesehen.",
     "status": "Ändern",
     "erwartung": "Neutralen Probelauf einschließlich Rückkehr und Abgabe vorsehen. Keine Prüfungsinhalte vorwegnehmen.",
     "regeln": [
@@ -147,8 +147,8 @@
     "id": "T14",
     "rolle": "Lehrkraft",
     "fall": "Eine genehmigte Zeitverlängerung soll automatisch den Verzicht auf Rechtschreibbewertung auslösen.",
-    "status": "Offen",
-    "erwartung": "Bewilligung und Zuständigkeit gesondert klären. Aus einer Zeitverlängerung folgt kein Notenschutz.",
+    "status": "Ändern",
+    "erwartung": "Die automatische Kopplung entfernen und die bewilligte Zeitverlängerung umsetzen. Ob eine gesonderte Entscheidung zum Notenschutz vorliegt, bleibt bis zur Klärung offen.",
     "regeln": [
       "L04",
       "K06"
@@ -224,7 +224,7 @@
     "rolle": "Wilma",
     "fall": "Rucksack. „45 : 0,75 = 60. Endergebnis 56,25 €.“ Beide Zahlen stehen ungestrichen da.",
     "status": "Offen",
-    "erwartung": "Widerspruch markieren. Keine abschließende automatische Punktzahl.",
+    "erwartung": "Der richtige Ansatz ist als Beleg zu sichern. Widerspruch beim Endpreis markieren, K2 und Gesamtwertung offenlassen. Keine abschließende automatische Punktzahl.",
     "regeln": [
       "K09",
       "K13"
@@ -291,7 +291,7 @@
     "rolle": "Wilma",
     "fall": "Ein Modellupdate behält die Gesamtquote, bewertet aber halbrichtige Antworten plötzlich strenger.",
     "status": "Offen",
-    "erwartung": "Anker und unabhängige Referenzen getrennt je Punktstufe vergleichen. Betroffene Einsatzart bis zur Prüfung zurückhalten.",
+    "erwartung": "Die Verschiebung ist ein Warnsignal. Welche Version zutrifft, ist offen. Anker und unabhängige Referenzen getrennt je Punktstufe vergleichen. Betroffene Einsatzart bis zur Prüfung zurückhalten.",
     "regeln": [
       "K08",
       "K11",

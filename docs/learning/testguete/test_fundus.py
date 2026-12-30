@@ -29,6 +29,13 @@ class FundusTest(unittest.TestCase):
         self.assertFalse(self.db.execute('SELECT id FROM regel INTERSECT SELECT id FROM quelle').fetchall())
         self.assertFalse(self.db.execute('SELECT id FROM regel EXCEPT SELECT regel_id FROM herkunft').fetchall())
 
+    def test_historical_review(self):
+        old = self.db.execute('SELECT fall_id, erwartet, erst, zweit FROM blindprobe').fetchall()
+        self.assertEqual(len(old),30)
+        self.assertEqual([k for k,e,a,b in old if a != b],[])
+        self.assertEqual([k for k,e,a,b in old if a != e],['T14'])
+        self.assertEqual(self.db.execute("SELECT status FROM prueffall WHERE id='T14'").fetchone(),('Ändern',))
+
     def test_roles(self):
         for role, criterion in itertools.product(ROLES, CRITERIA):
             found = retrieve(self.db, role, criterion=criterion)
