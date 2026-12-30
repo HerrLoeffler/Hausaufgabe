@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Werkbank-Probe zum Entwicklungsziel ergibt nach Vertrag und Code \"equivalent\"; die unterschiedliche Reihenfolge in keyboard beeinflusst das Ergebnis nicht. Einen reproduzierbaren Vertragsbruch der Funktion selbst habe ich mit den vorliegenden JSON-Daten nicht belegt.",
+    "annahme": "Der beauftragte Schritt ist die reine JSON-Vorprüfung der Hürden screen, color, speed, touch und keyboard. Für diesen Schritt wirkt die Mengenprüfung mit Mehrfachheiten passend zum Vertrag.",
+    "gegenfall": "Kein nachweislicher Gegenfall aus den übergebenen JSON-Daten. Kürzester noch offene Widerlegungsweg ist ein Controller-Beleg mit zwei unbekannten Grenzfällen zu gleicher Revision, der Soll und Ist gegeneinander hält.",
+    "naechsterSchritt": "Mit derselben Revision alle 10 Familien x 20 Startwerte plus Wiederholung, Reihenfolgewechsel, anderes Fach und zwei neue Grenzfälle gegen den unabhängigen Prüfer laufen lassen. Dabei zuerst auf falsche Freigabe durch doppelte Abgabe und Revisionsverwechslung prüfen und den ersten belegten Regelbruch festhalten.",
+    "offen": "Es fehlt der externe Nachweis, dass genau diese Revision auf kleinem Gerät mit Touch und Tastatur praktisch bestanden wurde; die Funktion prüft nur JSON-Behauptungen. Ebenso fehlt ein belegter Controller-Vergleich über alle geforderten Familien und Gegenfälle."
+  },
+  "request": "c9bd31d6c8b381d559e37ebc68b27b1e0f8ed23040196499cc6e4302a12c7684",
+  "status": "completed"
+}
