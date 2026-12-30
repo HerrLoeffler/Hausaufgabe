@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Bewährt ist die Trennung von invalid, stale, recheck, lost und restored sowie die Prüfung von base, edit und undo gegen dieselbe Revision. Für das Entwicklungsziel ist der stärkste Befund: Eine Textänderung muss neu geprüft werden, und eine Rücknahme darf die alte Bewertung nicht einfach vererben.",
+    "annahme": "Ich nehme an, dass der aktuelle Fehler im Objekt-Check liegt und nicht in der fachlichen Revisionslogik. Außerdem nehme ich an, dass der Controller-Fall mit Emmi-Änderung und Rücknahme noch nicht als Praxisbeleg vorliegt.",
+    "gegenfall": "EINWAND Eingabe: gültige variant sowie base, edit und undo, wobei base ein nichtleeres Objekt mit eigenem Prototyp ist und die vier Pflichtfelder erfüllt. Soll: restored oder mindestens eine fachliche Prüfung; Ist: invalid wegen der zu engen Objektprüfung.",
+    "naechsterSchritt": "Objektprüfung nur auf \"kein Array\" und nicht auf den Prototyp beschränken, dann denselben Fall erneut prüfen. Danach den minimalen Emmi-Fall mit Textänderung und anschließender Rücknahme gegen base testen.",
+    "offen": "Es fehlt der ausgeführte Controller-Nachweis für den minimalen Änderungs-und-Rücknahme-Fall. Offen bleibt auch die Praxisabnahme der getrennten Schnittstellen für Remy-Übernahme, Emmi-Änderung, Speichern und Wiederöffnen."
+  },
+  "request": "8483ac3f93c4f753eb14787d00b34131b94fa767add7638964e737745c9bdf6c",
+  "status": "completed"
+}
