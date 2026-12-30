@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Zur echten Werkbankprobe passt als stärkste vorhandene Methode die transitiv erreichbare Nachprüfung laut contract: Aus changed und dependencies werden abhängige Felder je Revision bestimmt; beim Probegraphen bleiben nach checked noch „Punkte“ und „Text“. Der ähnlichste belegte Fehlschlag ist „revise“: Eine alte Bewertung darf nach geändertem Text nicht fortgelten.",
+    "annahme": "Die kleinste wirksame Änderung ist eine revisionsgebundene Regel im Prüfschritt: Jede Sprach-, Bild-, Werte- oder Punkteänderung setzt changed, berechnet die transitive Hülle in dependencies, zieht checked ab und markiert genau diese Teile zur erneuten Prüfung. Ein Vollreset aller Teile wäre teurer und laut Probe nicht nötig.",
+    "gegenfall": "Gegenprobe ist derselbe zyklische Probegraph mit zwei allgemeinen Änderungen am selben Fall: nur „Text“ ändern oder nur „Bild“ ändern; beide müssen sichtbar unterschiedliche Nachprüflisten nach derselben Regel erzeugen, statt alles pauschal neu zu prüfen. Fällt bei einer Änderung eine alte Freigabe oder Bewertung trotz neuer Revision weiter durch, ist der Schritt nicht repariert.",
+    "naechsterSchritt": "Eingabe ist das reine JSON mit variant, dependencies, changed und checked; Regel ist die Reachability-Berechnung vor jeder Fachlogik, Ausgabe ist nur JSON.stringify des sortierten Feldarrays, Rücknahmebedingung ist ein Rückfall in einem bereits bestandenen Kontrollfall derselben Revision. Fehlende Anschlüsse ausdrücklich markieren: Editor setzt changed noch nicht belegt, sichere Abgabe bindet Antwort und Nachweise noch nicht belegt an dieselbe Revision, Korrektur übernimmt die Nachprüfliste noch nicht belegt.",
+    "offen": "Nicht belegt sind die Schnittstellenprüfungen für aktuellen Editor, sichere Abgabe und Korrektur anhand der vorliegenden Fassung; dafür liegt im Material kein Controller-Beleg vor. Ebenfalls offen bleiben echte Fachfragen zu Pflege von dependencies beim Import älterer Proben und zur Trennung privater Remy-Entwürfe von späteren Freigaben."
+  },
+  "request": "07b7362315e9f3d73a39a88ec1e413821f4667f3c63927e1ef0a36f00fd42e28",
+  "status": "completed"
+}
