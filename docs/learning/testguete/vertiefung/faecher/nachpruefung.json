@@ -1,0 +1,33 @@
+{
+  "datum": "2026-12-30",
+  "zugriff": "Webwerkzeug",
+  "nachpruefungen": [
+    {
+      "id": "A04",
+      "locator": "KMK Fassung23.06.2022, S13–14",
+      "befund": "Dieselbe URL wie die vorläufige S06. S06 wird nicht als neue Quelle geführt. Medienbezug am Original nachgeprüft."
+    },
+    {
+      "id": "A07",
+      "locator": "Fachprofil GPG Abschnitte2.1/2.2 über kanonische URL ohne /7",
+      "befund": "Gleicher Lehrplaninhalt. Kein zweites Werk wegen URL-Variante gezählt."
+    },
+    {
+      "id": "D22",
+      "locator": "MSO§13 Absatz1, Webfassung gilt ab15.12.2026",
+      "befund": "Sprachrichtigkeit in Deutsch, DaZ und Englisch sowie schwere Ausdrucksmängel in allen Fächern werden angesprochen. Fachpunkte und schulische Sprachbewertung fachlich getrennt nachvollziehen, keine pauschale Sprachfehlerfreiheit versprechen."
+    },
+    {
+      "id": "D17",
+      "locator": "BaySchO§33 Abs1 und3, Webfassung gilt ab17.11.2026",
+      "befund": "Nachteilsausgleich wahrt wesentliche Anforderungen. Die konkrete Maßnahme und Zuständigkeit sind gesondert zu prüfen."
+    },
+    {
+      "id": "D18",
+      "locator": "BaySchO§34 Abs1 und6/7, Webfassung gilt ab17.11.2026",
+      "befund": "Notenschutz ist eine eigene Bewertungsmaßnahme. Zeitverlängerung führt nicht automatisch zu dessen Anwendung."
+    }
+  ],
+  "grenze": "Quellenabgleich für den Wissensfundus. Kein Bescheid zu einem individuellen Schulfall."
+}
+

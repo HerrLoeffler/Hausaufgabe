@@ -1,0 +1,539 @@
+[
+  {
+    "id": "UV001",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV002",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV003",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV004",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV005",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV006",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV007",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV008",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV009",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV010",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV011",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV012",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV013",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV014",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV015",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV016",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV017",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV018",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV019",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV020",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV021",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV022",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV023",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV024",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "grund": "Erwartungsvektor anhand der ausdrücklich vorgegebenen unabhängigen Kriterien. Eigener Referenzentwurf vor der Gegenprüfung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "K08",
+      "P05"
+    ]
+  },
+  {
+    "id": "UV025",
+    "status": "Beibehalten",
+    "punkte": [],
+    "grund": "Beurteilung der ausdrücklich eingegrenzten Eigenschaft. Fehlender wesentlicher Kontext begründet eine Rückfrage.",
+    "regeln": [
+      "E08"
+    ]
+  },
+  {
+    "id": "UV026",
+    "status": "Ändern",
+    "punkte": [],
+    "grund": "Beurteilung der ausdrücklich eingegrenzten Eigenschaft. Fehlender wesentlicher Kontext begründet eine Rückfrage.",
+    "regeln": [
+      "E08"
+    ]
+  },
+  {
+    "id": "UV027",
+    "status": "Kontext fehlt",
+    "punkte": [],
+    "grund": "Beurteilung der ausdrücklich eingegrenzten Eigenschaft. Fehlender wesentlicher Kontext begründet eine Rückfrage.",
+    "regeln": [
+      "L04"
+    ]
+  },
+  {
+    "id": "UV028",
+    "status": "Ändern",
+    "punkte": [],
+    "grund": "Beurteilung der ausdrücklich eingegrenzten Eigenschaft. Fehlender wesentlicher Kontext begründet eine Rückfrage.",
+    "regeln": [
+      "R15"
+    ]
+  },
+  {
+    "id": "UV029",
+    "status": "Beibehalten",
+    "punkte": [],
+    "grund": "Beurteilung der ausdrücklich eingegrenzten Eigenschaft. Fehlender wesentlicher Kontext begründet eine Rückfrage.",
+    "regeln": [
+      "E03"
+    ]
+  },
+  {
+    "id": "UV030",
+    "status": "Kontext fehlt",
+    "punkte": [],
+    "grund": "Beurteilung der ausdrücklich eingegrenzten Eigenschaft. Fehlender wesentlicher Kontext begründet eine Rückfrage.",
+    "regeln": [
+      "P02"
+    ]
+  },
+  {
+    "id": "UV031",
+    "status": "Beibehalten",
+    "punkte": [],
+    "grund": "Beurteilung der ausdrücklich eingegrenzten Eigenschaft. Fehlender wesentlicher Kontext begründet eine Rückfrage.",
+    "regeln": [
+      "E07"
+    ]
+  },
+  {
+    "id": "UV032",
+    "status": "Ändern",
+    "punkte": [],
+    "grund": "Beurteilung der ausdrücklich eingegrenzten Eigenschaft. Fehlender wesentlicher Kontext begründet eine Rückfrage.",
+    "regeln": [
+      "E12"
+    ]
+  },
+  {
+    "id": "UV033",
+    "status": "Kontext fehlt",
+    "punkte": [],
+    "grund": "Beurteilung der ausdrücklich eingegrenzten Eigenschaft. Fehlender wesentlicher Kontext begründet eine Rückfrage.",
+    "regeln": [
+      "E05"
+    ]
+  },
+  {
+    "id": "UV034",
+    "status": "Ändern",
+    "punkte": [],
+    "grund": "Beurteilung der ausdrücklich eingegrenzten Eigenschaft. Fehlender wesentlicher Kontext begründet eine Rückfrage.",
+    "regeln": [
+      "E05"
+    ]
+  },
+  {
+    "id": "UV035",
+    "status": "Beibehalten",
+    "punkte": [],
+    "grund": "Beurteilung der ausdrücklich eingegrenzten Eigenschaft. Fehlender wesentlicher Kontext begründet eine Rückfrage.",
+    "regeln": [
+      "E07"
+    ]
+  },
+  {
+    "id": "UV036",
+    "status": "Kontext fehlt",
+    "punkte": [],
+    "grund": "Beurteilung der ausdrücklich eingegrenzten Eigenschaft. Fehlender wesentlicher Kontext begründet eine Rückfrage.",
+    "regeln": [
+      "R11"
+    ]
+  },
+  {
+    "id": "UV037",
+    "status": "Beibehalten",
+    "punkte": [],
+    "grund": "Der vorgegebene Bewertungsvertrag oder die beschriebene Evidenz ist maßgeblich.",
+    "regeln": [
+      "K04"
+    ]
+  },
+  {
+    "id": "UV038",
+    "status": "Ändern",
+    "punkte": [],
+    "grund": "Der vorgegebene Bewertungsvertrag oder die beschriebene Evidenz ist maßgeblich.",
+    "regeln": [
+      "K04"
+    ]
+  },
+  {
+    "id": "UV039",
+    "status": "Beibehalten",
+    "punkte": [],
+    "grund": "Der vorgegebene Bewertungsvertrag oder die beschriebene Evidenz ist maßgeblich.",
+    "regeln": [
+      "P05"
+    ]
+  },
+  {
+    "id": "UV040",
+    "status": "Ändern",
+    "punkte": [],
+    "grund": "Der vorgegebene Bewertungsvertrag oder die beschriebene Evidenz ist maßgeblich.",
+    "regeln": [
+      "K09"
+    ]
+  }
+]
+

@@ -1,0 +1,1279 @@
+[
+  {
+    "id": "GP001",
+    "regel": "R01",
+    "rolle": "Remy",
+    "kontext": "Unbenotete Übung mit drei Aufgaben zum Ablesen von Längen.",
+    "varianten": [
+      {
+        "id": "GP001A",
+        "fall": "Der Bericht nennt nur das Ablesen dieser Skalen unter den verwendeten Bedingungen.",
+        "status": "Beibehalten",
+        "begruendung": "Die Aussage muss durch die erhobene Leistung getragen sein."
+      },
+      {
+        "id": "GP001B",
+        "fall": "Der Bericht diagnostiziert daraus die allgemeine mathematische Begabung.",
+        "status": "Ändern",
+        "begruendung": "Die Aussage muss durch die erhobene Leistung getragen sein."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP002",
+    "regel": "R02",
+    "rolle": "Remy",
+    "kontext": "Ein Test soll die im Unterricht geübte Kartenarbeit erfassen.",
+    "varianten": [
+      {
+        "id": "GP002A",
+        "fall": "Die Planung nennt den geübten Umgang mit Legende und Maßstab sowie das konkrete Material.",
+        "status": "Beibehalten",
+        "begruendung": "Unterricht und verlangte Handlung sind nachzuweisen."
+      },
+      {
+        "id": "GP002B",
+        "fall": "Die Planung ergänzt eine nie eingeführte Kartenprojektion als benotetes Muss.",
+        "status": "Ändern",
+        "begruendung": "Unterricht und verlangte Handlung sind nachzuweisen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP003",
+    "regel": "R03",
+    "rolle": "Remy",
+    "kontext": "Lernziel ist das selbstständige Begründen einer proportionalen Zuordnung.",
+    "varianten": [
+      {
+        "id": "GP003A",
+        "fall": "Eine Begründung zu zwei gegebenen Größen wird verlangt und gesondert bewertet.",
+        "status": "Beibehalten",
+        "begruendung": "Die verlangte Denkhandlung braucht einen sichtbaren Beleg."
+      },
+      {
+        "id": "GP003B",
+        "fall": "Alle Punkte gibt es für die Auswahl einer Zahl aus vier Vorgaben.",
+        "status": "Ändern",
+        "begruendung": "Die verlangte Denkhandlung braucht einen sichtbaren Beleg."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP004",
+    "regel": "R04",
+    "rolle": "Remy",
+    "kontext": "Die Leistung soll Berechnen und Begründen gleich gewichten. Vier Punkte sind geplant.",
+    "varianten": [
+      {
+        "id": "GP004A",
+        "fall": "Zwei Punkte für Rechnung und zwei für eine tragfähige Begründung.",
+        "status": "Beibehalten",
+        "begruendung": "Den erreichbaren Anteil ohne ein Lernziel nachrechnen."
+      },
+      {
+        "id": "GP004B",
+        "fall": "Vier Punkte allein für die Zahl. Die Begründung wird nur kommentiert.",
+        "status": "Ändern",
+        "begruendung": "Den erreichbaren Anteil ohne ein Lernziel nachrechnen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP005",
+    "regel": "R05",
+    "rolle": "Remy",
+    "kontext": "Eine Aussage über das Anwenden von Prozentrechnung in mehreren Situationen ist geplant.",
+    "varianten": [
+      {
+        "id": "GP005A",
+        "fall": "Die Aufgaben nutzen voneinander unabhängige Situationen.",
+        "status": "Beibehalten",
+        "begruendung": "Viele abhängige Teilfragen erweitern die Beobachtungsbasis nur eingeschränkt."
+      },
+      {
+        "id": "GP005B",
+        "fall": "Alle zehn Teilfragen setzen dieselbe erste Zwischenzahl voraus.",
+        "status": "Ändern",
+        "begruendung": "Viele abhängige Teilfragen erweitern die Beobachtungsbasis nur eingeschränkt."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP006",
+    "regel": "R06",
+    "rolle": "Remy",
+    "kontext": "Geprüft wird die Addition zweier gegebener Brüche.",
+    "varianten": [
+      {
+        "id": "GP006A",
+        "fall": "Eine kurze Aufgabenstellung nennt die Brüche und den Auftrag.",
+        "status": "Beibehalten",
+        "begruendung": "Sprachlast muss zur fachlichen Anforderung passen."
+      },
+      {
+        "id": "GP006B",
+        "fall": "Die gleiche Rechnung steht in einem unnötig langen Text mit juristischen Nebensätzen.",
+        "status": "Ändern",
+        "begruendung": "Sprachlast muss zur fachlichen Anforderung passen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP007",
+    "regel": "R07",
+    "rolle": "Remy",
+    "kontext": "Geprüft werden das Entwerfen und Begründen einer Versuchskontrolle.",
+    "varianten": [
+      {
+        "id": "GP007A",
+        "fall": "Ein Eingabefeld erlaubt die eigene Kontrollidee und Begründung.",
+        "status": "Beibehalten",
+        "begruendung": "Das Antwortformat muss die Planung zeigen können."
+      },
+      {
+        "id": "GP007B",
+        "fall": "Ein Memory-Paar aus Begriff und Definition ersetzt die eigene Planung.",
+        "status": "Ändern",
+        "begruendung": "Das Antwortformat muss die Planung zeigen können."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP008",
+    "regel": "R08",
+    "rolle": "Remy",
+    "kontext": "Zwei Lehrkräfte sollen dieselbe Quellenantwort bewerten.",
+    "varianten": [
+      {
+        "id": "GP008A",
+        "fall": "Das Raster benennt Materialbezug, zulässige Alternativen und Anker zu jeder Stufe.",
+        "status": "Beibehalten",
+        "begruendung": "Eine allgemeine Wertung ist kein ausführbares Raster."
+      },
+      {
+        "id": "GP008B",
+        "fall": "Das Raster verlangt lediglich „gute Antwort“, ohne Kriterien oder Grenzen.",
+        "status": "Ändern",
+        "begruendung": "Eine allgemeine Wertung ist kein ausführbares Raster."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP009",
+    "regel": "R09",
+    "rolle": "Remy",
+    "kontext": "Eine Weg-Zeit-Aufgabe soll eigenständig gelöst werden.",
+    "varianten": [
+      {
+        "id": "GP009A",
+        "fall": "Entfernung und Zeit sind mit Einheiten angegeben, eine zweite Person hat unabhängig gerechnet.",
+        "status": "Beibehalten",
+        "begruendung": "Ein eindeutiger Schlüssel darf keine fehlende Angabe ersetzen."
+      },
+      {
+        "id": "GP009B",
+        "fall": "Die Entfernung fehlt, der Schlüssel enthält dennoch genau eine Geschwindigkeit.",
+        "status": "Ändern",
+        "begruendung": "Ein eindeutiger Schlüssel darf keine fehlende Angabe ersetzen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP010",
+    "regel": "R10",
+    "rolle": "Remy",
+    "kontext": "Eine Single-Choice-Aufgabe fragt nach der Bedeutung eines passenden Fachbegriffs.",
+    "varianten": [
+      {
+        "id": "GP010A",
+        "fall": "Die Optionen sind fachlich plausible kurze Formulierungen ohne Längenhinweis.",
+        "status": "Beibehalten",
+        "begruendung": "Unbeabsichtigte Antwortsignale gezielt erproben."
+      },
+      {
+        "id": "GP010B",
+        "fall": "Nur die richtige Option ist ein ausführlicher grammatisch passender Satz.",
+        "status": "Ändern",
+        "begruendung": "Unbeabsichtigte Antwortsignale gezielt erproben."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP011",
+    "regel": "R11",
+    "rolle": "Remy",
+    "kontext": "Vier Optionen, genau A und C sind richtig. Der angekündigte Vertrag vergibt einen Punkt nur für exakt A und C.",
+    "varianten": [
+      {
+        "id": "GP011A",
+        "fall": "Alle 16 Auswahlmengen sind geprüft. Alles anzukreuzen ergibt null Punkte.",
+        "status": "Beibehalten",
+        "begruendung": "Auftrag, Bewertung und alle Auswahlmengen zusammen prüfen."
+      },
+      {
+        "id": "GP011B",
+        "fall": "Der Code zählt richtige Kreuze, ohne falsche Kreuze zu berücksichtigen. Alles anzukreuzen ergibt volle Punkte.",
+        "status": "Ändern",
+        "begruendung": "Auftrag, Bewertung und alle Auswahlmengen zusammen prüfen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP012",
+    "regel": "R12",
+    "rolle": "Remy",
+    "kontext": "Lernziel ist das Entnehmen eines Termins aus einem Hörtext.",
+    "varianten": [
+      {
+        "id": "GP012A",
+        "fall": "Der Zeitpunkt steht ausschließlich im Ton, die neutralen Bedienelemente verraten ihn nicht.",
+        "status": "Beibehalten",
+        "begruendung": "Nebeninformationen dürfen die verlangte Informationsentnahme nicht ersetzen."
+      },
+      {
+        "id": "GP012B",
+        "fall": "Der Dateiname lautet „Treffen-Donnerstag-15Uhr.mp3“ und ist sichtbar.",
+        "status": "Ändern",
+        "begruendung": "Nebeninformationen dürfen die verlangte Informationsentnahme nicht ersetzen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP013",
+    "regel": "R13",
+    "rolle": "Remy",
+    "kontext": "Grundwertberechnung und Sachmodellierung wurden geübt.",
+    "varianten": [
+      {
+        "id": "GP013A",
+        "fall": "Eine inhaltlich neue Rabattgeschichte verlangt dieselbe vorbereitete Methode.",
+        "status": "Beibehalten",
+        "begruendung": "Neuer Anwendungskontext und neue Methode unterscheiden."
+      },
+      {
+        "id": "GP013B",
+        "fall": "Eine Aufgabe verlangt erstmals ein nicht eingeführtes Zinseszinsverfahren.",
+        "status": "Ändern",
+        "begruendung": "Neuer Anwendungskontext und neue Methode unterscheiden."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP014",
+    "regel": "R14",
+    "rolle": "Remy",
+    "kontext": "Zwei Prüfungsformen sollen Ergebnisse vergleichbar machen.",
+    "varianten": [
+      {
+        "id": "GP014A",
+        "fall": "Beide folgen demselben Plan. Beide wurden unabhängig gelöst und die Vergleichbarkeit wird im Pilot geprüft.",
+        "status": "Beibehalten",
+        "begruendung": "Gleiche Punktzahl allein belegt keine Gleichwertigkeit."
+      },
+      {
+        "id": "GP014B",
+        "fall": "Eine Form verdoppelt alle Textlängen. Vergleichbarkeit wird allein aus gleichen Maximalpunkten abgeleitet.",
+        "status": "Ändern",
+        "begruendung": "Gleiche Punktzahl allein belegt keine Gleichwertigkeit."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP015",
+    "regel": "R15",
+    "rolle": "Remy",
+    "kontext": "Aus einem freigegebenen Rezept entsteht eine neue Aufgabe mit neuem Zahlenmaterial.",
+    "varianten": [
+      {
+        "id": "GP015A",
+        "fall": "Neue Daten, Lösung, Grenzwerte und Rubrik werden erneut fachlich geprüft.",
+        "status": "Beibehalten",
+        "begruendung": "Geprüftes Rezept und geprüfter Einzelinhalt sind verschiedene Nachweise."
+      },
+      {
+        "id": "GP015B",
+        "fall": "Die alte Abnahme wird ohne Nachrechnung auf die neue Aufgabe übertragen.",
+        "status": "Ändern",
+        "begruendung": "Geprüftes Rezept und geprüfter Einzelinhalt sind verschiedene Nachweise."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP016",
+    "regel": "R16",
+    "rolle": "Remy",
+    "kontext": "Eine Lernumgebung erlaubt Hilfen und unterschiedlich leichte Folgeaufgaben.",
+    "varianten": [
+      {
+        "id": "GP016A",
+        "fall": "Der Bericht zeigt den jeweiligen Hilfebedarf und beansprucht keinen direkten Rohpunktevergleich.",
+        "status": "Beibehalten",
+        "begruendung": "Unterschiedliche Wege benötigen eine begründete Vergleichsbasis."
+      },
+      {
+        "id": "GP016B",
+        "fall": "Rohpunkte aller Lernwege werden ohne gemeinsame Skala zur Klassenrangliste verwendet.",
+        "status": "Ändern",
+        "begruendung": "Unterschiedliche Wege benötigen eine begründete Vergleichsbasis."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP017",
+    "regel": "E01",
+    "rolle": "Emmi",
+    "kontext": "Eine Quellenaufgabe soll nach einer Überarbeitung weiterhin eigenständiges Bewerten erfassen.",
+    "varianten": [
+      {
+        "id": "GP017A",
+        "fall": "Der Text wird übersichtlicher, beide Perspektiven und die eigene Begründung bleiben erhalten.",
+        "status": "Beibehalten",
+        "begruendung": "Veränderungen am notwendigen Denken sichtbar machen."
+      },
+      {
+        "id": "GP017B",
+        "fall": "Die Überarbeitung ergänzt direkt unter der Quelle das erwartete Werturteil.",
+        "status": "Ändern",
+        "begruendung": "Veränderungen am notwendigen Denken sichtbar machen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP018",
+    "regel": "E02",
+    "rolle": "Emmi",
+    "kontext": "Eine freigegebene Prüfungsfassung ist bereits von Lernenden geöffnet.",
+    "varianten": [
+      {
+        "id": "GP018A",
+        "fall": "Eine Korrektur erzeugt eine nachvollziehbare neue Fassung und klärt den Umgang mit begonnenen Versuchen.",
+        "status": "Beibehalten",
+        "begruendung": "Antworten müssen zur tatsächlich bearbeiteten Fassung passen."
+      },
+      {
+        "id": "GP018B",
+        "fall": "Die Lösung wird unter derselben Versionskennung unbemerkt geändert.",
+        "status": "Ändern",
+        "begruendung": "Antworten müssen zur tatsächlich bearbeiteten Fassung passen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP019",
+    "regel": "E03",
+    "rolle": "Emmi",
+    "kontext": "Die Lernenden dürfen zwischen Aufgaben frei wechseln.",
+    "varianten": [
+      {
+        "id": "GP019A",
+        "fall": "Alle Titel und späteren Aufgaben sind auf gegenseitigen Antwortverrat geprüft.",
+        "status": "Beibehalten",
+        "begruendung": "Den gesamten erlaubten Bearbeitungsweg prüfen."
+      },
+      {
+        "id": "GP019B",
+        "fall": "Aufgabe 8 druckt die gesuchte Antwort zu Aufgabe 2 aus.",
+        "status": "Ändern",
+        "begruendung": "Den gesamten erlaubten Bearbeitungsweg prüfen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP020",
+    "regel": "E04",
+    "rolle": "Emmi",
+    "kontext": "Ein Test enthält drei Aufgaben mit den Höchstwerten 2, 3 und 4.",
+    "varianten": [
+      {
+        "id": "GP020A",
+        "fall": "Die Gesamtsumme beträgt 9. Null und Maximum werden korrekt übertragen.",
+        "status": "Beibehalten",
+        "begruendung": "Punktänderungen brauchen eine erneute Summenprüfung."
+      },
+      {
+        "id": "GP020B",
+        "fall": "Die Übersicht zeigt weiterhin 10 Gesamtpunkte aus der Vorfassung.",
+        "status": "Ändern",
+        "begruendung": "Punktänderungen brauchen eine erneute Summenprüfung."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP021",
+    "regel": "E05",
+    "rolle": "Emmi",
+    "kontext": "Eine Wissensprüfung soll keine schnelle Texteingabe messen.",
+    "varianten": [
+      {
+        "id": "GP021A",
+        "fall": "Ein Pilot auf dem tatsächlichen Gerät erfasst Lesen, Eingabe, Navigation und Kontrolle.",
+        "status": "Beibehalten",
+        "begruendung": "Die vorgesehenen Arbeitsabläufe gehören zur Zeiterprobung."
+      },
+      {
+        "id": "GP021B",
+        "fall": "Die Zeit wird allein aus der schnellen Musterlösung am Desktop geschätzt.",
+        "status": "Ändern",
+        "begruendung": "Die vorgesehenen Arbeitsabläufe gehören zur Zeiterprobung."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP022",
+    "regel": "E06",
+    "rolle": "Emmi",
+    "kontext": "Diese Teilaufgabe prüft ausdrücklich das eigenständige Schreiben bekannter Wörter. Zulässige Hilfen sind festgelegt.",
+    "varianten": [
+      {
+        "id": "GP022A",
+        "fall": "Eine bewilligte Hilfe wird auftragsbezogen dokumentiert, die sonstige Autokorrektur ist für diese Teilaufgabe aus.",
+        "status": "Beibehalten",
+        "begruendung": "Hilfen am konkret geprüften Merkmal ausrichten."
+      },
+      {
+        "id": "GP022B",
+        "fall": "Die App korrigiert alle geprüften Wörter automatisch in den erwarteten Wortlaut.",
+        "status": "Ändern",
+        "begruendung": "Hilfen am konkret geprüften Merkmal ausrichten."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP023",
+    "regel": "E07",
+    "rolle": "Emmi",
+    "kontext": "Die Lernenden bearbeiten eine Textbelegaufgabe auf kleinen Tablets.",
+    "varianten": [
+      {
+        "id": "GP023A",
+        "fall": "Text und Antwort bleiben bei Zoom erreichbar, Eingaben überstehen den Wechsel zum Beleg.",
+        "status": "Beibehalten",
+        "begruendung": "Eine Bedienhandlung darf den Leistungsnachweis nicht zerstören."
+      },
+      {
+        "id": "GP023B",
+        "fall": "Der Rücksprung zum Text löscht die begonnene Antwort.",
+        "status": "Ändern",
+        "begruendung": "Eine Bedienhandlung darf den Leistungsnachweis nicht zerstören."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP024",
+    "regel": "E08",
+    "rolle": "Emmi",
+    "kontext": "Bei einer Zuordnung zählt die fachliche Verbindung, motorische Geschwindigkeit ist kein Lernziel.",
+    "varianten": [
+      {
+        "id": "GP024A",
+        "fall": "Start und Ziel können durch Tippen oder Tastatur verbunden und wieder gelöst werden.",
+        "status": "Beibehalten",
+        "begruendung": "Fachlich gleichwertige Eingabewege ermöglichen."
+      },
+      {
+        "id": "GP024B",
+        "fall": "Es ist ausschließlich präzises Ziehen unter Zeitdruck möglich.",
+        "status": "Ändern",
+        "begruendung": "Fachlich gleichwertige Eingabewege ermöglichen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP025",
+    "regel": "E09",
+    "rolle": "Emmi",
+    "kontext": "Ein Diagramm soll Kategorien zeigen, Farben sind kein Lernziel.",
+    "varianten": [
+      {
+        "id": "GP025A",
+        "fall": "Farben werden durch unterscheidbare Muster und Beschriftungen ergänzt.",
+        "status": "Beibehalten",
+        "begruendung": "Die relevante Information muss unabhängig vom Farbsehen zugänglich sein."
+      },
+      {
+        "id": "GP025B",
+        "fall": "Die Kategorien sind allein durch Rot und Grün unterscheidbar.",
+        "status": "Ändern",
+        "begruendung": "Die relevante Information muss unabhängig vom Farbsehen zugänglich sein."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP026",
+    "regel": "E10",
+    "rolle": "Emmi",
+    "kontext": "Ein Punkt auf der Zahlenachse repräsentiert den Wert 0,5.",
+    "varianten": [
+      {
+        "id": "GP026A",
+        "fall": "Gespeichert wird der Fachwert. Der gleiche Wert bleibt bei Zoom gleich bewertet.",
+        "status": "Beibehalten",
+        "begruendung": "Fachwert und Darstellungskoordinate trennen."
+      },
+      {
+        "id": "GP026B",
+        "fall": "Gespeichert wird die absolute Bildschirmposition. Nach einem Größenwechsel ist die richtige Markierung falsch.",
+        "status": "Ändern",
+        "begruendung": "Fachwert und Darstellungskoordinate trennen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP027",
+    "regel": "E11",
+    "rolle": "Emmi",
+    "kontext": "Eine Hörprüfung erlaubt zwei Wiederholungen pro Text.",
+    "varianten": [
+      {
+        "id": "GP027A",
+        "fall": "Ein neutraler Testton und identische Bedienregeln werden vor dem Inhalt geprüft.",
+        "status": "Beibehalten",
+        "begruendung": "Die vorgesehenen Hörbedingungen müssen vergleichbar ausführbar sein."
+      },
+      {
+        "id": "GP027B",
+        "fall": "Ein Teil der Geräte erlaubt unbegrenzt Wiederholungen und ein anderer gar keine.",
+        "status": "Ändern",
+        "begruendung": "Die vorgesehenen Hörbedingungen müssen vergleichbar ausführbar sein."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP028",
+    "regel": "E12",
+    "rolle": "Emmi",
+    "kontext": "Vier Antwortoptionen dürfen zufällig angeordnet werden.",
+    "varianten": [
+      {
+        "id": "GP028A",
+        "fall": "Stabile Antwort-IDs halten die Lösung unabhängig von der Position richtig.",
+        "status": "Beibehalten",
+        "begruendung": "Reihenfolgevariation darf den richtigen Inhalt nicht austauschen."
+      },
+      {
+        "id": "GP028B",
+        "fall": "Der Schlüssel bezeichnet immer die zweite Bildschirmposition.",
+        "status": "Ändern",
+        "begruendung": "Reihenfolgevariation darf den richtigen Inhalt nicht austauschen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP029",
+    "regel": "L01",
+    "rolle": "Lehrkraft",
+    "kontext": "Eine gemeinsame Klassenarbeit enthält eine genehmigte individuelle Zeitverlängerung.",
+    "varianten": [
+      {
+        "id": "GP029A",
+        "fall": "Alle erhalten den standardisierten Auftrag. Die genehmigte Verlängerung wird umgesetzt.",
+        "status": "Beibehalten",
+        "begruendung": "Standardisierung berücksichtigt sachgerecht genehmigte Anpassungen."
+      },
+      {
+        "id": "GP029B",
+        "fall": "Die Verlängerung wird mit Verweis auf formal identische Minuten verweigert.",
+        "status": "Ändern",
+        "begruendung": "Standardisierung berücksichtigt sachgerecht genehmigte Anpassungen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP030",
+    "regel": "L02",
+    "rolle": "Lehrkraft",
+    "kontext": "Die Klasse nutzt die Plattform erstmals für eine benotete Arbeit.",
+    "varianten": [
+      {
+        "id": "GP030A",
+        "fall": "Eine neutrale Aufgabe erprobt Eingabe, Korrektur, Unterbrechung und Abgabe am Zielgerät.",
+        "status": "Beibehalten",
+        "begruendung": "Eine Sichtprüfung ersetzt keine Erprobung des Lernendenablaufs."
+      },
+      {
+        "id": "GP030B",
+        "fall": "Nur die Lehrkraft hat sich die Startseite angesehen.",
+        "status": "Ändern",
+        "begruendung": "Eine Sichtprüfung ersetzt keine Erprobung des Lernendenablaufs."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP031",
+    "regel": "L03",
+    "rolle": "Lehrkraft",
+    "kontext": "Beim Abgeben meldet das System einen Übertragungsfehler.",
+    "varianten": [
+      {
+        "id": "GP031A",
+        "fall": "Die erhaltene Originalantwort wird gesichert und die betroffene Bewertung bis zur Klärung zurückgehalten.",
+        "status": "Beibehalten",
+        "begruendung": "Technisch fehlende und inhaltlich falsche Antworten unterscheiden."
+      },
+      {
+        "id": "GP031B",
+        "fall": "Die fehlende Übertragung wird automatisch als fachlich falsche Nullleistung gewertet.",
+        "status": "Ändern",
+        "begruendung": "Technisch fehlende und inhaltlich falsche Antworten unterscheiden."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP032",
+    "regel": "L04",
+    "rolle": "Lehrkraft",
+    "kontext": "Eine genehmigte Zeitverlängerung liegt vor, ein Verzicht auf Rechtschreibbewertung ist nicht bewilligt.",
+    "varianten": [
+      {
+        "id": "GP032A",
+        "fall": "Das System setzt die Zeitregel um und klärt jede weitere Bewertungsänderung gesondert.",
+        "status": "Beibehalten",
+        "begruendung": "Verschiedene schulische Maßnahmen nicht automatisch koppeln."
+      },
+      {
+        "id": "GP032B",
+        "fall": "Das System schaltet allein wegen der Zeitverlängerung zusätzlich die Rechtschreibwertung aus.",
+        "status": "Ändern",
+        "begruendung": "Verschiedene schulische Maßnahmen nicht automatisch koppeln."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP033",
+    "regel": "L05",
+    "rolle": "Lehrkraft",
+    "kontext": "Eine Schule plant erstmals digitale, extern unterstützte Korrektur.",
+    "varianten": [
+      {
+        "id": "GP033A",
+        "fall": "Zuständiger schulischer Freigabeweg, Zweck und Datenspeicherung werden vor Nutzung geklärt.",
+        "status": "Beibehalten",
+        "begruendung": "Eine Hersteller- oder Modellbehauptung ersetzt keine schulische Entscheidung."
+      },
+      {
+        "id": "GP033B",
+        "fall": "Die Software erklärt sich allein wegen eines KI-Hinweises für schulrechtlich freigegeben.",
+        "status": "Ändern",
+        "begruendung": "Eine Hersteller- oder Modellbehauptung ersetzt keine schulische Entscheidung."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP034",
+    "regel": "L06",
+    "rolle": "Lehrkraft",
+    "kontext": "Ein offener Arbeitsauftrag zu Hause erlaubt Nachschlagen und soll begründete Quellenverwendung zeigen.",
+    "varianten": [
+      {
+        "id": "GP034A",
+        "fall": "Bewertet werden Materialbezug und Begründung nach angekündigten Kriterien.",
+        "status": "Beibehalten",
+        "begruendung": "Erlaubte Arbeitsbedingungen begrenzen den möglichen Schluss."
+      },
+      {
+        "id": "GP034B",
+        "fall": "Das Ergebnis wird als unbeaufsichtigter Beweis selbstständiger Wissensreproduktion ohne Hilfsmittel ausgegeben.",
+        "status": "Ändern",
+        "begruendung": "Erlaubte Arbeitsbedingungen begrenzen den möglichen Schluss."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP035",
+    "regel": "L07",
+    "rolle": "Lehrkraft",
+    "kontext": "Für eine schriftliche Erörterung sind Inhalt und Begründung angekündigt.",
+    "varianten": [
+      {
+        "id": "GP035A",
+        "fall": "Die Lernenden kennen vorab die Kriterien und die Gewichtung.",
+        "status": "Beibehalten",
+        "begruendung": "Bewertungsanforderungen vor der Leistung transparent machen."
+      },
+      {
+        "id": "GP035B",
+        "fall": "Bei der Rückgabe wird erstmals Layout als Hälfte der Note eingeführt.",
+        "status": "Ändern",
+        "begruendung": "Bewertungsanforderungen vor der Leistung transparent machen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP036",
+    "regel": "L08",
+    "rolle": "Lehrkraft",
+    "kontext": "Der angekündigte lokale Schlüssel setzt Note 2 ab 80 % ohne vorzeitiges Runden.",
+    "varianten": [
+      {
+        "id": "GP036A",
+        "fall": "Bei 19 von 24 Punkten bleibt das Ergebnis unter 80 %.",
+        "status": "Beibehalten",
+        "begruendung": "Mit dem tatsächlich vereinbarten Schlüssel rechnen."
+      },
+      {
+        "id": "GP036B",
+        "fall": "79,166… % werden vor dem Grenzvergleich auf 80 % aufgerundet.",
+        "status": "Ändern",
+        "begruendung": "Mit dem tatsächlich vereinbarten Schlüssel rechnen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP037",
+    "regel": "K01",
+    "rolle": "Wilma",
+    "kontext": "Zu einer eingesandten Antwort fehlt die genaue Aufgabenfassung.",
+    "varianten": [
+      {
+        "id": "GP037A",
+        "fall": "Die Bewertung bleibt bis zur Zuordnung offen.",
+        "status": "Beibehalten",
+        "begruendung": "Die Zuordnung ist Teil des Bewertungsnachweises."
+      },
+      {
+        "id": "GP037B",
+        "fall": "Aus der ältesten vorhandenen Lösung wird eine Punktzahl übernommen.",
+        "status": "Ändern",
+        "begruendung": "Die Zuordnung ist Teil des Bewertungsnachweises."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP038",
+    "regel": "K02",
+    "rolle": "Wilma",
+    "kontext": "Auftrag ist 18 : 3 mit Rechenweg. K1 ist ein passender Ansatz, K2 das richtige Ergebnis, je ein Punkt.",
+    "varianten": [
+      {
+        "id": "GP038A",
+        "fall": "„18 : 3 = 7“ erhält [1,0] mit Hinweis auf den Rechenfehler.",
+        "status": "Beibehalten",
+        "begruendung": "Gleiche Summe schützt nicht vor vertauschten Kriterien."
+      },
+      {
+        "id": "GP038B",
+        "fall": "„18 : 3 = 7“ erhält [0,1], weil in der Datenbank nur die Summe 1 geprüft wird.",
+        "status": "Ändern",
+        "begruendung": "Gleiche Summe schützt nicht vor vertauschten Kriterien."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP039",
+    "regel": "K03",
+    "rolle": "Wilma",
+    "kontext": "Gesucht ist ein Viertel von 80. Fachlich gleichwertige Wege sind zugelassen.",
+    "varianten": [
+      {
+        "id": "GP039A",
+        "fall": "„80 halbieren, dann nochmals halbieren ergibt 20“ wird anerkannt.",
+        "status": "Beibehalten",
+        "begruendung": "Ein Schlüssel ist keine vollständige Liste aller richtigen Wege."
+      },
+      {
+        "id": "GP039B",
+        "fall": "Die richtige Halbierungsstrategie wird abgewiesen, weil im Schlüssel nur „80 · 0,25“ steht.",
+        "status": "Ändern",
+        "begruendung": "Ein Schlüssel ist keine vollständige Liste aller richtigen Wege."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP040",
+    "regel": "K04",
+    "rolle": "Wilma",
+    "kontext": "Erwartet ist 0,25 als Anteil. Zulässig sind Dezimalkomma und Dezimalpunkt, keine Prozentangabe.",
+    "varianten": [
+      {
+        "id": "GP040A",
+        "fall": "Die Eingaben „0,25“ und „0.25“ werden gleich bewertet.",
+        "status": "Beibehalten",
+        "begruendung": "Die festgelegte mathematische Bedeutung erhalten."
+      },
+      {
+        "id": "GP040B",
+        "fall": "„25“ wird wegen einer stillen Zahlenformatumwandlung ebenfalls als richtig bewertet.",
+        "status": "Ändern",
+        "begruendung": "Die festgelegte mathematische Bedeutung erhalten."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP041",
+    "regel": "K05",
+    "rolle": "Wilma",
+    "kontext": "Der Vertrag gibt einen Punkt für den eigenen Ansatz und einen für die korrekte Folgerechnung auf dessen Basis.",
+    "varianten": [
+      {
+        "id": "GP041A",
+        "fall": "Ein falscher Zwischenwert führt bei korrekter nachfolgender Operation nur zum vertraglich vorgesehenen Verlust.",
+        "status": "Beibehalten",
+        "begruendung": "Eine Folgefehlerregel konsistent anwenden."
+      },
+      {
+        "id": "GP041B",
+        "fall": "Der eine Zwischenfehler wird zusätzlich in jeder Folgerechnung erneut voll abgezogen.",
+        "status": "Ändern",
+        "begruendung": "Eine Folgefehlerregel konsistent anwenden."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP042",
+    "regel": "K06",
+    "rolle": "Wilma",
+    "kontext": "Ein Raster trennt fachliche Lesepunkte und eine angekündigte gesonderte Sprachbewertung.",
+    "varianten": [
+      {
+        "id": "GP042A",
+        "fall": "Beide Ergebnisse werden sichtbar getrennt ausgewiesen.",
+        "status": "Beibehalten",
+        "begruendung": "Bewertungsebenen und etwaige Sprachregeln nachvollziehbar anwenden."
+      },
+      {
+        "id": "GP042B",
+        "fall": "Eine orthographische Abweichung löscht ohne Materialbezug alle fachlichen Lesepunkte.",
+        "status": "Ändern",
+        "begruendung": "Bewertungsebenen und etwaige Sprachregeln nachvollziehbar anwenden."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP043",
+    "regel": "K07",
+    "rolle": "Wilma",
+    "kontext": "Die Frage lautet, ob alle Metalle magnetisch sind. Die erwartete Antwort ist „Nein“.",
+    "varianten": [
+      {
+        "id": "GP043A",
+        "fall": "„Nicht alle Metalle sind magnetisch“ wird inhaltlich richtig erkannt.",
+        "status": "Beibehalten",
+        "begruendung": "Negation und Aussageumfang gehören zur Bedeutung."
+      },
+      {
+        "id": "GP043B",
+        "fall": "Die Antwort wird wegen des enthaltenen Wortes „magnetisch“ pauschal als falsch verworfen.",
+        "status": "Ändern",
+        "begruendung": "Negation und Aussageumfang gehören zur Bedeutung."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP044",
+    "regel": "K08",
+    "rolle": "Wilma",
+    "kontext": "Ein dreistufiges Raster unterscheidet falsch, teilweise richtig und vollständig richtig.",
+    "varianten": [
+      {
+        "id": "GP044A",
+        "fall": "Alle drei Stufen einschließlich mehrdeutiger mittlerer Antworten werden geprüft.",
+        "status": "Beibehalten",
+        "begruendung": "Die mittlere Stufe benötigt eigene Gegenfälle."
+      },
+      {
+        "id": "GP044B",
+        "fall": "Die Abnahme verwendet ausschließlich eindeutig falsche und perfekte Antworten.",
+        "status": "Ändern",
+        "begruendung": "Die mittlere Stufe benötigt eigene Gegenfälle."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP045",
+    "regel": "K09",
+    "rolle": "Wilma",
+    "kontext": "Eine handschriftliche Zahl ist im erhaltenen Original nicht sicher als 1 oder 7 zu lesen.",
+    "varianten": [
+      {
+        "id": "GP045A",
+        "fall": "Die Stelle wird mit Grund zur Sichtprüfung vorgelegt.",
+        "status": "Beibehalten",
+        "begruendung": "Unsichere Lesart nicht in scheinbar sicheren Inhalt verwandeln."
+      },
+      {
+        "id": "GP045B",
+        "fall": "Die Zahl wird ohne sichtbare Grundlage als 1 ergänzt und sicher benotet.",
+        "status": "Ändern",
+        "begruendung": "Unsichere Lesart nicht in scheinbar sicheren Inhalt verwandeln."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP046",
+    "regel": "K10",
+    "rolle": "Wilma",
+    "kontext": "Zwei Korrigierende haben ein neues Raster besprochen.",
+    "varianten": [
+      {
+        "id": "GP046A",
+        "fall": "Andere Antworten werden anschließend unabhängig bewertet und Kriterienabweichungen dokumentiert.",
+        "status": "Beibehalten",
+        "begruendung": "Kalibrierung und unabhängige Vergleichskorrektur unterscheiden."
+      },
+      {
+        "id": "GP046B",
+        "fall": "Eine Person sieht vor der eigenen Bewertung bereits alle Punkte der anderen.",
+        "status": "Ändern",
+        "begruendung": "Kalibrierung und unabhängige Vergleichskorrektur unterscheiden."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP047",
+    "regel": "K11",
+    "rolle": "Wilma",
+    "kontext": "Nach einem Modellwechsel soll das Bewertungsverhalten weiter vergleichbar bleiben.",
+    "varianten": [
+      {
+        "id": "GP047A",
+        "fall": "Verdeckte Ankerantworten und neue fachliche Fälle werden gegen eine Referenz geprüft.",
+        "status": "Beibehalten",
+        "begruendung": "Änderungen an der Bewertungsinstanz können eigene Nachweise brauchen."
+      },
+      {
+        "id": "GP047B",
+        "fall": "Ein erfolgreich beantworteter Startprompt gilt als Nachweis unveränderter Korrektur.",
+        "status": "Ändern",
+        "begruendung": "Änderungen an der Bewertungsinstanz können eigene Nachweise brauchen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP048",
+    "regel": "K12",
+    "rolle": "Wilma",
+    "kontext": "Die fachliche Aussage ist in zwei Antwortfassungen nach unabhängiger Prüfung gleich.",
+    "varianten": [
+      {
+        "id": "GP048A",
+        "fall": "Beide erhalten bei unverändertem Raster dieselben Fachpunkte.",
+        "status": "Beibehalten",
+        "begruendung": "Eine gleichbleibende Bedeutung darf nicht durch irrelevante Formmerkmale ersetzt werden."
+      },
+      {
+        "id": "GP048B",
+        "fall": "Die längere stilistisch gehobenere Fassung erhält ohne weiteres Kriterium einen Zusatzpunkt.",
+        "status": "Ändern",
+        "begruendung": "Eine gleichbleibende Bedeutung darf nicht durch irrelevante Formmerkmale ersetzt werden."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP049",
+    "regel": "K13",
+    "rolle": "Wilma",
+    "kontext": "Eine neue Freitextantwort erhält erstmals einen automatischen Punktevorschlag.",
+    "varianten": [
+      {
+        "id": "GP049A",
+        "fall": "Original, Kriteriumsbelege und offene Fragen stehen vor der Lehrkraftentscheidung bereit.",
+        "status": "Beibehalten",
+        "begruendung": "Ein Vorschlag und seine schulische Freigabe sind unterschiedliche Schritte."
+      },
+      {
+        "id": "GP049B",
+        "fall": "Der neue Vorschlag wird ohne Originalsicht automatisch als endgültige Note gespeichert.",
+        "status": "Ändern",
+        "begruendung": "Ein Vorschlag und seine schulische Freigabe sind unterschiedliche Schritte."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP050",
+    "regel": "K14",
+    "rolle": "Wilma",
+    "kontext": "Bei einer Prozentaufgabe ist der Ansatz richtig und der letzte Rechenschritt falsch.",
+    "varianten": [
+      {
+        "id": "GP050A",
+        "fall": "Die Rückmeldung nennt den gelungenen Ansatz und den konkreten nächsten Rechencheck.",
+        "status": "Beibehalten",
+        "begruendung": "Feedback soll am beobachteten Kriterium ansetzen."
+      },
+      {
+        "id": "GP050B",
+        "fall": "Die Rückmeldung behauptet ohne Beleg, das Kind habe Prozentrechnung nie verstanden.",
+        "status": "Ändern",
+        "begruendung": "Feedback soll am beobachteten Kriterium ansetzen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP051",
+    "regel": "P01",
+    "rolle": "Lehrkraft",
+    "kontext": "Ein neues Format soll das Vergleichen von Brüchen sichtbar machen.",
+    "varianten": [
+      {
+        "id": "GP051A",
+        "fall": "Ein unbenoteter Pilot fragt nach dem tatsächlich verwendeten Lösungsweg.",
+        "status": "Beibehalten",
+        "begruendung": "Die sichtbare Antwort allein verrät nicht jeden Bearbeitungsprozess."
+      },
+      {
+        "id": "GP051B",
+        "fall": "Die Entwickler schließen allein aus einer hübschen Oberfläche auf richtiges Verständnis.",
+        "status": "Ändern",
+        "begruendung": "Die sichtbare Antwort allein verrät nicht jeden Bearbeitungsprozess."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP052",
+    "regel": "P02",
+    "rolle": "Lehrkraft",
+    "kontext": "Papier und Tablet sollen bei einer vorbereiteten Kompetenz verglichen werden.",
+    "varianten": [
+      {
+        "id": "GP052A",
+        "fall": "Abgestimmte Aufgaben, beide Reihenfolgen und eine geeignete zufällige Zuweisung sind geplant.",
+        "status": "Beibehalten",
+        "begruendung": "Übung und Reihenfolge können einen Modusunterschied vortäuschen."
+      },
+      {
+        "id": "GP052B",
+        "fall": "Die gleiche Klasse löst zuerst immer Papier und direkt danach dieselben Aufgaben digital.",
+        "status": "Ändern",
+        "begruendung": "Übung und Reihenfolge können einen Modusunterschied vortäuschen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP053",
+    "regel": "P03",
+    "rolle": "Lehrkraft",
+    "kontext": "Die Anwendung nennt einen Reliabilitätswert aus einer externen Untersuchung.",
+    "varianten": [
+      {
+        "id": "GP053A",
+        "fall": "Der Bericht benennt Population, Verfahren und Unsicherheit sowie die Übertragungsgrenze.",
+        "status": "Beibehalten",
+        "begruendung": "Kennzahlen gelten unter ihrem jeweiligen Messmodell und Kontext."
+      },
+      {
+        "id": "GP053B",
+        "fall": "Der Wert wird als exakte Messgenauigkeit jedes einzelnen eigenen Tests ausgegeben.",
+        "status": "Ändern",
+        "begruendung": "Kennzahlen gelten unter ihrem jeweiligen Messmodell und Kontext."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP054",
+    "regel": "P04",
+    "rolle": "Lehrkraft",
+    "kontext": "Ein Punktergebnis liegt nahe einer entscheidenden Bestehensgrenze.",
+    "varianten": [
+      {
+        "id": "GP054A",
+        "fall": "Es werden die passende Bewertungsregel und belegte Unsicherheit geprüft.",
+        "status": "Beibehalten",
+        "begruendung": "Entscheidungsunsicherheit braucht passende Daten und Annahmen."
+      },
+      {
+        "id": "GP054B",
+        "fall": "Aus einem allgemeinen Alpha wird ohne individuelles Modell ein exaktes Fehlerintervall erzeugt.",
+        "status": "Ändern",
+        "begruendung": "Entscheidungsunsicherheit braucht passende Daten und Annahmen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP055",
+    "regel": "P05",
+    "rolle": "Lehrkraft",
+    "kontext": "Eine synthetische Korrekturprüfung enthält 20 Fälle mit mehreren Bewertungskriterien.",
+    "varianten": [
+      {
+        "id": "GP055A",
+        "fall": "Exakte Kriterienvektoren, gerichtete Abweichung, Auslassungen und Nenner werden berichtet.",
+        "status": "Beibehalten",
+        "begruendung": "Die Kennzahl muss das tatsächlich geprüfte Ergebnis abbilden."
+      },
+      {
+        "id": "GP055B",
+        "fall": "Ein Bericht zählt ausschließlich „Vorschlag“ als Treffer und nennt dies präzise Korrekturgenauigkeit.",
+        "status": "Ändern",
+        "begruendung": "Die Kennzahl muss das tatsächlich geprüfte Ergebnis abbilden."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP056",
+    "regel": "P06",
+    "rolle": "Lehrkraft",
+    "kontext": "Ein neuer Test soll späteren Lernerfolg vorhersagen.",
+    "varianten": [
+      {
+        "id": "GP056A",
+        "fall": "Zeitpunkt, geeignetes Außenkriterium und Prüfung an neuen Personen werden vorab festgehalten.",
+        "status": "Beibehalten",
+        "begruendung": "Ein passender Zusammenhang ist unabhängig und zweckbezogen zu prüfen."
+      },
+      {
+        "id": "GP056B",
+        "fall": "Als Beleg dienen die nachträglich passend ausgewählten besten Ergebnisse derselben Trainingsgruppe.",
+        "status": "Ändern",
+        "begruendung": "Ein passender Zusammenhang ist unabhängig und zweckbezogen zu prüfen."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP057",
+    "regel": "P07",
+    "rolle": "Lehrkraft",
+    "kontext": "Eine Aufgabe ist auf kleinen Geräten auffällig häufig unbeantwortet.",
+    "varianten": [
+      {
+        "id": "GP057A",
+        "fall": "Technische Ausfälle, Auslassen, Position und Fachfehler werden getrennt untersucht.",
+        "status": "Beibehalten",
+        "begruendung": "Aufgabenanalyse benötigt die Entstehungsbedingungen der Daten."
+      },
+      {
+        "id": "GP057B",
+        "fall": "Alle fehlenden Antworten werden allein als Beleg hoher fachlicher Schwierigkeit verwendet.",
+        "status": "Ändern",
+        "begruendung": "Aufgabenanalyse benötigt die Entstehungsbedingungen der Daten."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  },
+  {
+    "id": "GP058",
+    "regel": "P08",
+    "rolle": "Lehrkraft",
+    "kontext": "Nach Rückgabe melden mehrere Lernende eine richtige, bisher unbekannte Alternative.",
+    "varianten": [
+      {
+        "id": "GP058A",
+        "fall": "Die Alternative wird fachlich geprüft und vergleichbare Fälle werden konsistent korrigiert.",
+        "status": "Beibehalten",
+        "begruendung": "Neue Belege können eine frühere Bewertung ändern."
+      },
+      {
+        "id": "GP058B",
+        "fall": "Die Rückmeldung wird ignoriert, weil das ursprüngliche Raster bereits einmal geprüft war.",
+        "status": "Ändern",
+        "begruendung": "Neue Belege können eine frühere Bewertung ändern."
+      }
+    ],
+    "herkunft": "Eigener synthetischer Regelgegenfall. Entwicklungsbestand mit offenem Schlüssel.",
+    "grenze": "Beibehalten betrifft nur die angegebene Eigenschaft unter dem beschriebenen Kontext. Kein Nachweis der gesamten Testgüte."
+  }
+]
+

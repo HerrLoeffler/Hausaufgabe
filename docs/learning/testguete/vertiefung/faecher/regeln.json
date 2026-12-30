@@ -1,0 +1,340 @@
+[
+  {
+    "id": "SF01",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Fachliche Sprachhandlung",
+    "frage": "Welche sprachliche Leistung ist ausdrücklich Lernziel?",
+    "handlung": "Lesen, fachliches Argumentieren, sprachliche Gestaltung und Orthographie je Aufgabe bestimmen. Fachliche Kriterien und eine gegebenenfalls nötige schulische Sprachbewertung sichtbar halten.",
+    "gegenprobe": "Eine gelungene Rechenbegründung darf andere Sprache als die Musterlösung verwenden. Ein Diktat darf gerade die Schreibung bewerten.",
+    "rollen": [
+      "Remy",
+      "Emmi",
+      "Wilma"
+    ],
+    "quellen": [
+      "S01",
+      "S02",
+      "D22"
+    ],
+    "ergaenzt": [
+      "R06",
+      "K06"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  },
+  {
+    "id": "SF02",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Abschlussstandard und Unterricht",
+    "frage": "Ist die Anforderung für diesen Jahrgang und diesen Klassenzug vorbereitet?",
+    "handlung": "Abschlussstandards in eine konkrete Lernzielbeschreibung mit belegtem Unterricht übersetzen. R- und M-Klasse sowie Zeitstand der Vorgaben ergänzen.",
+    "gegenprobe": "Ein Begriff im Abschlussstandard allein belegt nicht, dass er in Klasse 5 schon geprüft werden darf.",
+    "rollen": [
+      "Remy",
+      "Emmi",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "A04",
+      "S07",
+      "S08",
+      "S09"
+    ],
+    "ergaenzt": [
+      "R02",
+      "R13"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  },
+  {
+    "id": "SF03",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Art des Denkens",
+    "frage": "Welche Denkleistung ist für eine erfolgreiche Antwort tatsächlich nötig?",
+    "handlung": "Auftrag, Daten, Hilfen und kürzesten tragfähigen Lösungsweg gemeinsam prüfen. Fachliche Komplexität und empirische Lösungsquote getrennt dokumentieren.",
+    "gegenprobe": "Das Wort „begründe“ erhöht die Denkanforderung nicht, wenn die Begründung bereits im Antwortfeld steht.",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "quellen": [
+      "S13"
+    ],
+    "ergaenzt": [
+      "R03",
+      "R10"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  },
+  {
+    "id": "SF04",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Eigenes Urteil",
+    "frage": "Welche sachlich begründeten unterschiedlichen Urteile erlaubt die Aufgabe?",
+    "handlung": "Faktenprüfung, Materialbezug und argumentative Qualität von der persönlichen Position unterscheiden. Die Lehrkraftposition nicht zum Lösungsschlüssel machen.",
+    "gegenprobe": "Zustimmung und Ablehnung eines Projekts können bei gleicher tragfähiger Materialauswertung gleich bewertet werden.",
+    "rollen": [
+      "Remy",
+      "Wilma"
+    ],
+    "quellen": [
+      "A07",
+      "S10"
+    ],
+    "ergaenzt": [
+      "K03",
+      "K07"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  },
+  {
+    "id": "SF05",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Praktische Handlung",
+    "frage": "Belegt die digitale Antwort die geforderte praktische Fertigkeit?",
+    "handlung": "Virtuelle Planung, Datenauswertung und reale Durchführung getrennt benennen. Für praktische Aussagen einen passenden beobachtbaren Nachweis vorsehen.",
+    "gegenprobe": "Ein richtig verschobenes virtuelles Messgerät belegt nicht von allein den sicheren realen Aufbau.",
+    "rollen": [
+      "Remy",
+      "Emmi",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "S04"
+    ],
+    "ergaenzt": [
+      "R03",
+      "R07"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  },
+  {
+    "id": "SF06",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Sprachmittlung",
+    "frage": "Erfüllt die Antwort den konkreten Kommunikationszweck?",
+    "handlung": "Adressat, benötigte Informationen und zulässige sinngemäße Wiedergabe im Raster festhalten. Sprachliche Mittel auftragsgemäß zusätzlich beurteilen.",
+    "gegenprobe": "Eine Wort-für-Wort-Übertragung kann den Auftrag schlechter erfüllen als eine passende Informationsauswahl.",
+    "rollen": [
+      "Remy",
+      "Wilma"
+    ],
+    "quellen": [
+      "S03",
+      "S08"
+    ],
+    "ergaenzt": [
+      "K03",
+      "K06"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  },
+  {
+    "id": "SF07",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Entscheidungsziel",
+    "frage": "Sind die Ziele und Randbedingungen der Entscheidung vollständig?",
+    "handlung": "Bei wirtschaftlichen Abwägungen Preismaßstab, Budget und weitere ausdrücklich relevante Kriterien sichtbar machen. Fachlich begründete Zielkonflikte zulassen.",
+    "gegenprobe": "Der kleinste Grundpreis kann bei beschränktem Gesamtbudget eine unpassende Kaufempfehlung sein.",
+    "rollen": [
+      "Remy",
+      "Wilma"
+    ],
+    "quellen": [
+      "S05"
+    ],
+    "ergaenzt": [
+      "R09",
+      "K03"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  },
+  {
+    "id": "SF08",
+    "kriterium": "Reliabilität",
+    "stufe": "Bedingt",
+    "thema": "Punkte und Beobachtungen",
+    "frage": "Wie viele unterscheidbare Leistungsbelege stehen hinter den Punkten?",
+    "handlung": "Punktezahl, Granularität und Abhängigkeit getrennt erfassen. Die ISB-Empfehlung zu mindestens 20 Teilpunkten sachgerecht berücksichtigen. Keine Zuverlässigkeit allein aus der Summe ableiten.",
+    "gegenprobe": "Ein einziges Ergebnis mit 20 Gewichtspunkten schafft keine 20 unabhängigen Beobachtungen.",
+    "rollen": [
+      "Remy",
+      "Emmi",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "S09",
+      "M24"
+    ],
+    "ergaenzt": [
+      "R04",
+      "R05",
+      "P03"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  },
+  {
+    "id": "SF09",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Hilfe und selbstständige Leistung",
+    "frage": "Welche Aussage gilt für die Antwort nach einer konkreten Hilfe?",
+    "handlung": "Art und Zeitpunkt der Hilfe im Bewertungszweck berücksichtigen. Unterstütztes Lernen und selbstständigen Nachweis unterscheidbar machen.",
+    "gegenprobe": "Eine Antwort nach eingeblendeter Zielformel belegt nicht dieselbe selbstständige Modellwahl wie eine Antwort ohne diese Hilfe.",
+    "rollen": [
+      "Remy",
+      "Emmi",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "S11"
+    ],
+    "ergaenzt": [
+      "R16"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  },
+  {
+    "id": "SF10",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Wirkung der Rückmeldung",
+    "frage": "Was geschieht nach der ausgegebenen Lernempfehlung?",
+    "handlung": "Rückmeldung am Kriterium begründen und ihre Nutzung sowie spätere passende Leistung gesondert untersuchen. Nicht schon aus der Textausgabe Lernzuwachs ableiten.",
+    "gegenprobe": "Ein technisch erfolgreich versandter Hinweis ist noch kein Nachweis besseren Verständnisses.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "S12"
+    ],
+    "ergaenzt": [
+      "K14",
+      "P08"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  },
+  {
+    "id": "SF11",
+    "kriterium": "Objektivität",
+    "stufe": "Bedingt",
+    "thema": "Gemeinsame Aufgabe und Einzelbeleg",
+    "frage": "Welche Leistung lässt sich einer einzelnen Person zuordnen?",
+    "handlung": "Bei Gruppen- oder Projektmaterialien die zu bewertende Einzelleistung ausdrücklich dokumentieren. Unbelegte individuelle Anteile offenlassen.",
+    "gegenprobe": "Die identische Projektdatei aller Gruppenmitglieder erklärt für sich nicht jede individuelle Kompetenz.",
+    "rollen": [
+      "Remy",
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "D22",
+      "S05"
+    ],
+    "ergaenzt": [
+      "K01",
+      "K02"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  },
+  {
+    "id": "SF12",
+    "kriterium": "Objektivität",
+    "stufe": "Bedingt",
+    "thema": "Äquivalenzkriterien",
+    "frage": "Was genau soll bei zwei Darstellungsformen gleich bleiben?",
+    "handlung": "Fachliche Bedeutung, erlaubte Hilfen, sichtbare Informationen und Bewertungskriterien des Ersatzwegs abgleichen. Nur dekorative Änderungen als solche behandeln.",
+    "gegenprobe": "Eine Tabelle kann beim Datenablesen gleichwertig sein und bei einer Aufgabe zum Erkennen eines Graphenverlaufs die Anforderung verändern.",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "quellen": [
+      "A04",
+      "S07",
+      "S13"
+    ],
+    "ergaenzt": [
+      "E01",
+      "E09",
+      "P02"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  },
+  {
+    "id": "SF13",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Grenze des Fachprofils",
+    "frage": "Welche Teilkompetenz ist durch die jeweilige Aufgabe tatsächlich abgedeckt?",
+    "handlung": "Jede Aufgabe einer konkreten Teilkompetenz zuordnen und die Grenze der Zusammenfassung festhalten. Fachprofile als Planungshilfe verwenden.",
+    "gegenprobe": "Vier richtige Terminangaben im Englischlesen belegen keine selbstständige Gesprächsführung.",
+    "rollen": [
+      "Remy",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "S03",
+      "S07"
+    ],
+    "ergaenzt": [
+      "R01",
+      "R04"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  },
+  {
+    "id": "SF14",
+    "kriterium": "Objektivität",
+    "stufe": "Bedingt",
+    "thema": "Referenzentwurf",
+    "frage": "Wer hat den Erwartungsschlüssel wann unabhängig bestätigt?",
+    "handlung": "Ein selbst entwickeltes Raster als Referenzentwurf kennzeichnen. Klärungen, fachliche Lehrkraftabnahme und vorherige Prüfstände getrennt sichern.",
+    "gegenprobe": "Zwei KI-Durchgänge mit derselben Vorgabe ersetzen keine unabhängige schulische Referenz.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "M01",
+      "M06"
+    ],
+    "ergaenzt": [
+      "K10",
+      "P05"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  },
+  {
+    "id": "SF15",
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Kognitive Erprobung",
+    "frage": "Auf welchem Weg entsteht eine richtige oder falsche Antwort?",
+    "handlung": "In einem passenden unbenoteten Pilot Verständnis der Anweisung und verwendete Lösungswege beobachten. Die kleinen Beobachtungen zur Verbesserung verwenden und ihren Umfang nennen.",
+    "gegenprobe": "Eine schnelle richtige Auswahl kann aus einem Hinweis stammen und eine langsame richtige Antwort aus sachgerechter Kontrolle.",
+    "rollen": [
+      "Remy",
+      "Emmi",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "M07",
+      "S12"
+    ],
+    "ergaenzt": [
+      "P01",
+      "R03"
+    ],
+    "herkunft": "Eigene Operationalisierung aus den zugeordneten Quellen. Keine empirische Wirksamkeitsbehauptung für GradeCrew."
+  }
+]
+

@@ -44,4 +44,8 @@ Start 30.12.2026 23.06 UTC, entsprechend 31.12.2026 00.06 Uhr in Europe/Berlin. 
 
 Fresh Fetch und Development Status um 23.07 UTC auf e436e15a mit main 4e09043c. 28 aktive Bereiche, 36 Überschneidungen, 394 unregistrierte Zweige. Das Skript hat mangels Token keinen PR-Abgleich. Deshalb 100 offene PRs separat über GitHub gelesen. PR 487 weiterhin eigener offener Entwurf. PRs 468/469/475 sowie 484/485/486 betreffen Runtime/Labor, keine Übernahme. Gemeinsames TODO vor späterer Integration mit 469 abgleichen. Nur eigene Vertiefungsverzeichnisse, der vorhandene Fundus und diese Übergabe werden bearbeitet. Stufe branch_only.
 
-**Genau ein nächster Schritt.** Die drei getrennten Fachaufträge zur Messung, zu digitalen Formaten und zur KI-Korrektur starten und deren IDs in dieser Übergabe sichern.
+Der Arbeitsplan und diese Fortsetzung sind unter Remote d71a9bc6 gesichert. Git-CLI kann lesen, aber mangels Anmeldung nicht pushen. Sicherung erfolgt über den verbundenen GitHub-Zugang mit vorab geprüftem Head und identischem Git-Baum. Lokal wurde der identische Stand abgeglichen.
+
+Drei autorisierte Fachaufträge laufen seit Beginn dieses Arbeitsblocks. `/root/vertiefung_messung` besitzt nur `vertiefung/messung/`, `/root/vertiefung_formate` nur `vertiefung/formate/` und `/root/vertiefung_korrektur` nur `vertiefung/korrektur/`. Jeweils requested gpt-6.1-sol/high. Alle haben den aktuellen main-Einstieg gelesen und ihre ersten Quellenprüfungen gemeldet. Keine Provider- oder Produktjobs. Die Hauptarbeit bearbeitet Fachprofile, Fälle und Integration. Erste Quellen aus den sechs amtlichen Fachprofilen und den KMK-Abschlussstandards werden verwendet. Das GPG-Profil bleibt unter A07 referenziert, keine doppelte Werkzählung wegen anderer URL.
+
+**Genau ein nächster Schritt.** Vollständige unbekannte Gegenpaare mit vorab festgehaltenen Einzelkriterien erstellen und die Quellen-/Fachprofile in den nächsten gesicherten Checkpoint aufnehmen.
