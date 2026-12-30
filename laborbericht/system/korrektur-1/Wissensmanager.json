@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Funktion erkennt gültige Proben grundsätzlich und trennt Eingabeprüfung von Fachregeln. Der stärkste belegte Widerspruch ist der Variantenvergleich: Zusatzfelder in einer ansonsten gültigen Variante werden nicht ignoriert.",
+    "annahme": "Ich nehme an, dass im Prüfschritt nur id, seed und revision für die Variante zählen. Dann soll ein gültiger Fall mit zusätzlichem Feld nicht als stale oder dependent scheitern.",
+    "gegenfall": "EINWAND Eingabe: {\"max\":2,\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\"},\"first\":{\"reviewer\":\"A\",\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\",\"x\":1},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}},\"second\":{\"reviewer\":\"B\",\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}}}. Soll: \"manual\"; Ist: \"stale\".",
+    "naechsterSchritt": "Den Variantenvergleich auf die drei Pflichtfelder begrenzen und denselben Fall erneut prüfen. Danach die gleiche Regel noch einmal mit einer importierten Altprobe und einem zweiten Sendeversuch gegenprüfen.",
+    "offen": "Ein vollständiger Vorher-Nachher-Beleg aus einem echten Lauf fehlt hier noch. Offen bleiben außerdem die getrennten Praxisnachweise für Remy-Übernahme, Emmi-Änderung, Speichern/Wiederöffnen und menschliche Entscheidung."
+  },
+  "request": "a2fb3c0df1dd2b0c43d0a09c15a00def652d71c1249bb5e5a55ad9da5bc5d6c3",
+  "status": "completed"
+}
