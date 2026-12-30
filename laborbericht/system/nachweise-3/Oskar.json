@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Vorher wird eine ansonsten passende Variante mit Zusatzfeld als „invalid“ verworfen. Nach der Reparatur soll das Zusatzfeld in input.variant und evidence.variant ignoriert werden, damit derselbe Fall bis „covered“ durchläuft.",
+    "annahme": "Der beobachtbare Fehler sitzt in der zu strengen Variantenprüfung, nicht in den Fachregeln für missing, failed oder collision. Die bisher funktionierende Kontrolle ist die Trennung von invalid, failed, missing, collision und covered auf derselben Revision.",
+    "gegenfall": "Eine Gegenprobe mit Zusatzfeld in variant und identischer, sonst gültiger Evidenz muss nach der Änderung „covered“ liefern. Würde derselbe Fall weiterhin „invalid“ ergeben oder ein früher bestandener Kontrollfall zurückfallen, muss die Änderung zurückgenommen werden.",
+    "naechsterSchritt": "Die Schlüsselprüfung für variant und evidence.variant auf genau die Pflichtfelder umstellen und danach die bestehende Kontrollprobe erneut ausführen. Danach den kleinsten Belegfall mit Zusatzfeld und den unveränderten Kontrollfall getrennt protokollieren.",
+    "offen": "Ein ausgeführter Nachweis mit Vorher-Nachher-Vergleich fehlt noch. Offen bleibt außerdem die getrennte Prüfung der Remy-/Emmi-Schnittstellen und der unabhängigen Wilma-Wertung."
+  },
+  "request": "8fa0f089645687c2e4b0f74547a513cf80e1bc4a41d503d09e3520f71fe40ddb",
+  "status": "completed"
+}
