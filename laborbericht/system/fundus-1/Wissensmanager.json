@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung prüft Pflichtfelder früh und trennt die vier möglichen Ausgaben sauber. Aus den vorliegenden Daten ist ein belastbarer Vorher-Nachher-Beleg derselben Revision noch nicht direkt sichtbar.",
+    "annahme": "Ich nehme an, der beauftragte Schritt ist die Eingabeprüfung vor den Fachregeln. Auf dieser Basis ist die stärkste offene Stelle die Objektzulassung vor der eigentlichen Klassifikation.",
+    "gegenfall": "Kein konkreter reproduzierbarer Vertragsfehler lässt sich aus den übergebenen Daten sicher belegen. Die Hinweise betreffen vor allem fehlende Praxis- und Schnittstellennachweise, nicht einen sicheren Implementierungsfehler.",
+    "naechsterSchritt": "Die Objektprüfung des beauftragten Schritts mit einem zulässigen Gegenfall erneut prüfen und dabei den bisherigen Kontrollfall unverändert mitlaufen lassen. Danach erst entscheiden, ob die Änderung übernommen werden darf.",
+    "offen": "Es fehlt der direkte Beleg für denselben Fall vor und nach der Reparatur. Ebenfalls fehlen sichtbare Nachweise für Lehrkraft-Befund, blinde Bedienprobe, Remy/Emmi-Änderung, Wiederöffnung, echte synthetische Abgabe und unabhängige Wilma-Korrektur."
+  },
+  "request": "85ca90669bce443ff4e5b7856a5385351cc33ea07e49e6ff593c9edb8850d4df",
+  "status": "completed"
+}
