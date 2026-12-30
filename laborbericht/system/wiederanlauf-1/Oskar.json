@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Objektprüfung lässt fremdprototypische Objekte durch und erreicht dadurch die Fachlogik statt 'invalid'. Vorher sieht die Lehrkraft einen falschen Befund trotz vertraglich ungültiger Eingabe, nach der Korrektur bleibt derselbe Gegenfall beim Frühabbruch.",
+    "annahme": "Der beauftragte Schritt ist die Eingangsprüfung von variant, local und remote gegen den JSON-Vertrag. Die stärkste funktionierende Kontrolle ist der identische Wiederholungsfall mit gleichen Eingaben und gleichem Ausgang.",
+    "gegenfall": "Ein Eingabeknoten mit gültigen Feldern, aber Fremdprototyp, muss vor jeder Fachregel 'invalid' liefern. Wenn derselbe Fall nach der Änderung nicht mehr früh abbricht oder ein bisher bestandener Kontrollfall kippt, ist die Reparatur zurückzunehmen.",
+    "naechsterSchritt": "Die Objektprüfung auf reine JSON-Objekte mit Standardprototyp beschränken und den Fremdprototyp-Gegenfall erneut ausführen. Danach den identischen Wiederholungsfall und einen bisher bestandenen Kontrollfall unverändert gegenprüfen.",
+    "offen": "Es fehlt noch der direkte Vorher-Nachher-Nachweis derselben Revision für Lehrkraftsicht und die explizite Bestätigung, dass keine Fremdfelder aus dem Material in die Bewertung einfließen."
+  },
+  "request": "f82017388ab5d6880b9f237a2e4e37e8ccd00848e7f328e5b19e9b92169deaf0",
+  "status": "completed"
+}
