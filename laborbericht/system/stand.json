@@ -1,7 +1,7 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52656263182,
-  "phase": "system/nachweise-1/Wissensmanager verbucht",
+  "phase": "nachweise-1 · Reparatur erforderlich",
   "status": "In Arbeit",
   "order": {
     "key": "0b9f576c30122026",
@@ -9,7 +9,7 @@
     "run": 52656263182,
     "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
   },
-  "updated": "2026-12-30T01:51:57.604965+00:00",
+  "updated": "2026-12-30T01:51:59.110981+00:00",
   "count": 455,
   "calculatedUSD": 7867498,
   "open": false,
@@ -279,6 +279,43 @@
         "Wissensmanager"
       ],
       "revision": "9edf80edcb5c9dc4e068e39f02ce7be97778bd507856a61ccb3e80968189e223"
+    },
+    {
+      "id": "nachweise",
+      "title": "Widersprüche in Belegen",
+      "version": "nachweise-1",
+      "nonce": "220daf9f7fbd1dd3bd042167",
+      "passed": 0,
+      "total": 1222,
+      "repeat": 0,
+      "technical": false,
+      "reason": "Begründeter Einwand muss unabhängig geprüft werden",
+      "example": null,
+      "decision": "Reparatur erforderlich",
+      "objections": [
+        [
+          "Kritiker",
+          "EINWAND Eingabe: input.variant={id:\"v\",seed:0,revision:\"r\"}, required=[\"g\"], evidence=[{variant:{id:\"v\",seed:0,revision:\"r\",extra:\"x\"},gate:\"g\",receipt:\"b\",passed:true}]. Soll: invalid wegen ungültiger evidence.variant-Struktur; Ist: missing, weil der Eintrag akzeptiert und dann nur als nicht relevant verworfen wird."
+        ],
+        [
+          "Wissensmanager",
+          "EINWAND Eingabe: input.variant={id:\"v\",seed:0,revision:\"r\"}, required=[\"g\"], evidence=[{variant:{id:\"v\",seed:0,revision:\"r\",extra:\"x\"},gate:\"g\",receipt:\"b\",passed:true}]. Soll: invalid; Ist: missing, weil der Eintrag trotz falscher Struktur nur als nicht relevant behandelt wird."
+        ]
+      ],
+      "observation": "Bewährt ist die Trennung von invalid, failed, missing, collision und covered sowie die Bindung an die aktuelle Revision. Der stärkste sichtbare Widerspruch ist, dass Zusatzschlüssel in variant nicht als ungültig erkannt werden.",
+      "next": "Die Strukturprüfung von variant und evidence.variant auf genau drei Schlüssel verschärfen und dieselbe Gegenprobe erneut ausführen. Danach den kleinsten Fall mit geänderter Textfassung und Rücknahme gegen dieselbe Revision prüfen.",
+      "risks": "Es fehlt der ausgeführte Controller-Nachweis für den minimalen Änderungs-und-Rücknahme-Fall. Offen bleiben auch die getrennten Schnittstellen für Remy-Übernahme, Emmi-Änderung, Speichern und Wiederöffnen, Touch und Tastatur sowie die unabhängige Wilma-Korrektur.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "revision": "b4e721125790c1cbb7640f0d433e01db6fd93cf6c138b3f124f280b40c528b26"
     }
   ]
 }
