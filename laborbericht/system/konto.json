@@ -5546,16 +5546,22 @@
       "usd": 28008,
       "status": "completed",
       "responseHash": "ccdce8189af42159e9b29f2358b26a6f10a57277574a29b5cbd36a51d5b76419"
+    },
+    {
+      "key": "system/revision-1/Wissensmanager",
+      "request": "7d69170b7e6fdaa8c66b976bd3759a1681b641d6b637e38b8396687b1ce338ba",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "hold": 38867,
+      "inputCap": 27089,
+      "outputCap": 1900,
+      "input": 5584,
+      "output": 350,
+      "usd": 5763,
+      "status": "completed",
+      "responseHash": "da54e3be599844063dc71fced69981c3ab296dad312672025f7191c307093d52"
     }
   ],
-  "pending": {
-    "key": "system/revision-1/Wissensmanager",
-    "request": "7d69170b7e6fdaa8c66b976bd3759a1681b641d6b637e38b8396687b1ce338ba",
-    "model": "gpt-5.4-mini-2026-03-17",
-    "hold": 38867,
-    "inputCap": 27089,
-    "outputCap": 1900
-  },
+  "pending": null,
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -5682,7 +5688,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/revision-1/Wissensmanager reserviert",
+  "stage": "system/revision-1/Wissensmanager verbucht",
   "run": 52656263182,
   "status": "In Arbeit"
 }

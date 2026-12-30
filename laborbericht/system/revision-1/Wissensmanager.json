@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Im Material ist als Soll klar: Textänderung darf keine alte Bewertung vererben, und undo muss wieder exakt zum Ausgangsstand führen. Der vorhandene Vergleich deckt dafür invalid, stale, recheck, lost und restored ab.",
+    "annahme": "Die aktuelle Fassung prüft den beauftragten Schritt im Datenfluss auf Recheck- und Rücknahmefehler. Die stärkste belegte Grundlage ist der Identitätskontrollfall mit stabil gleichem Ergebnis bei unveränderten Eingaben.",
+    "gegenfall": "Kein EINWAND: Aus den übergebenen Daten lässt sich kein konkreter, reproduzierbarer Vertragsfehler sicher belegen. Eine Gegenprüfung wäre: gleiche revision, geänderter prompt oder data, dann muss recheck kommen; bei undo muss exakt base wiederhergestellt sein.",
+    "naechsterSchritt": "Denselben minimalen Fall zweimal prüfen: zuerst Textänderung bei gleicher revision, danach Rücknahme mit identischer Revision. Bleibt ein Feld von base, edit oder undo abweichend, ist das Problem sichtbar offen zu halten.",
+    "offen": "Es fehlt ein ausgeführter Controller-Beleg mit Vorher-Nachher-Ergebnis für den ersten Verlust oder die erste Wiederherstellung. Ebenfalls fehlen die getrennten Praxisnachweise für Remy-Übernahme, Emmi-Änderung, Wiederöffnen und menschliche Entscheidung."
+  },
+  "request": "7d69170b7e6fdaa8c66b976bd3759a1681b641d6b637e38b8396687b1ce338ba",
+  "status": "completed"
+}
