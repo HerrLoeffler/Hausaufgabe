@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Aus dem übergebenen Code ist kein nachweislicher Vertragsbruch mit einem kurzen Gegenbeispiel belegbar. Die Pflichtfelder werden vor dem Vergleich validiert und die Rückgabe bleibt ein String.",
+    "annahme": "Ich nehme an, dass nur die sechs genannten Felder fachlich verglichen werden und Zusatzfelder außerhalb davon ignoriert werden dürfen. Falls Zusatzfelder in source oder restored ebenfalls ungültig wären, wäre eine Gegenprobe nötig.",
+    "gegenfall": "Kein reproduzierbarer Einwand aus den vorliegenden Daten allein. Ein bloßes Risiko ohne belegte Eingabe, Soll und Ist wäre hier unzulässig.",
+    "naechsterSchritt": "Gegenprüfung mit einem Controller-gebundenen Minimalfall zu Zusatzfeldern und Revisionsverwechslung durchführen. Danach denselben Inhalt zweimal und einmal mit gleicher Abgabekennung bei geändertem Inhalt prüfen.",
+    "offen": "Es fehlt ein externer, revisionsgebundener Praxisnachweis für den beauftragten Schritt Erstellen. Offen ist besonders, ob verschachtelte Zusatzfelder als zu ignorieren oder als invalid gelten."
+  },
+  "request": "0cbeda35caef3a23f3c5cca55258e06065824d2740ebcaf1d5691699ad18ce02",
+  "status": "completed"
+}
