@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die stärkste vorhandene Methode ist der Identitäts-Kontrollfall mit stabil gleichem Ergebnis bei unveränderten Eingaben. Der ähnlichste Fehlschlag ist revise: Geänderter Text darf keine alte Bewertung behalten, für Emmi fehlt dazu ein Controller-Beleg.",
+    "annahme": "Kleinste wirksame Änderung: Bewertung nur an die typgenaue Gleichheit von revision plus prompt und data binden; weicht bei gleicher revision prompt oder data ab oder ist rule unverändert wie base, Ausgabe recheck statt Übernahme. Größere Alternative wäre eine vollständige Snapshot-Verwaltung für base, edit und undo; sie ist aufwendiger und fachübergreifend nicht besser prüfbar.",
+    "gegenfall": "Eingabe: base, edit, undo und variant nach Vertrag; edit ändert nur prompt bei gleicher revision. Regel/Ausgabe/Rücknahme: edit mit geändertem prompt oder data bei gleicher revision ergibt recheck, undo exakt gleich base in revision,prompt,rule,data ergibt restored, jede Restabweichung lost.",
+    "naechsterSchritt": "Diesen einen Gegenfall zuerst gegen den vorhandenen Identitäts-Kontrollfall prüfen und denselben Inhalt zweimal senden. Besteht das, danach nur den Undo-Fall mit exakt gleicher Revision erneut prüfen; bei Rückfall keine Übernahme.",
+    "offen": "Es fehlt der ausgeführte Controller-Nachweis, dass Emmi heute alte Bewertung vererbt oder beim Undo verliert. Es fehlen auch Belege für die konkrete Anschlussstelle zwischen Entwurf, Bewertungsspeicher und Undo-Ausgabe."
+  },
+  "request": "5543d7b6a6904e45e70a8c06632f75a24ab953e8d2ae048a90a3625ae5f5f62f",
+  "status": "completed"
+}
