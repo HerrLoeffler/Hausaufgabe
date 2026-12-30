@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Probe zeigt eine saubere Trennung von Vertrag, Probe und Werkbank, aber keinen nachgewiesenen Fachfehler der Implementierung. Lehrkraftseitig sichtbar wäre nach der Reparatur, dass ein ungültiges Pflichtfeld vor jeder Fachregel sicher 'invalid' auslöst und ein gültiger Fall die Teilpunkte getrennt als 'consistent', 'manual' oder 'mismatch' erkennt.",
+    "annahme": "Der Infrastrukturfehler liegt in der fehlenden verbindlichen Fehlergrenze zwischen Eingabeprüfung und Fachlogik. Ich nehme an, dass genau diese Reihenfolge und die getrennte Behandlung von Teilpunkten, Alternativen und offenen Antworten die beauftragte Korrektur ist.",
+    "gegenfall": "Rollback wäre nötig, wenn ein bisher bestandener Kontrollfall nach der Änderung abweicht oder eine gültige Probe ohne Pflichtfeldfehler nicht mehr zuerst als 'invalid' endet. Ebenfalls rückzunehmen ist die Änderung, wenn derselbe gültige Beleg nach Wiederholung ein anderes Ergebnis liefert.",
+    "naechsterSchritt": "Mit derselben Werkbankprobe zuerst den ungültigen Pflichtfeldfall prüfen, dann die gültige Referenzprobe mit zwei gleichen Abgaben und einer abweichenden zweiten Abgabe. Danach den beobachteten Unterschied zwischen Vorher und Nachher getrennt dokumentieren.",
+    "offen": "Ein tatsächlich beobachteter Vorher-Nachher-Beleg liegt hier nicht vor. Ebenfalls offen sind die getrennten Praxisnachweise für Remy-Import, Emmi-Änderung, Wiederöffnung auf anderem Gerät und Wilma-Fairness."
+  },
+  "request": "c1d98a88a17c962ce13b60c988b8f75765409c5e478f33d18d8785653e751113",
+  "status": "completed"
+}
