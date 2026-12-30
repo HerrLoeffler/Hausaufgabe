@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Schritt prüft die Vertragsreihenfolge weitgehend korrekt und trennt die drei Ausgänge nur über Überschneidungen. Für Lehrer- und Schülersicht ist damit nur die formale Trennlogik belegt, nicht die fachliche Tragfähigkeit nach Remy- oder Emy-Änderungen.",
+    "annahme": "Ich nehme an, dass beobachtbare JSON-Antworten auch Objekte mit null-Prototyp sein dürfen, weil der Vertrag nur typgenaue JSON-Gleichheit fordert und Zusatzfelder sonst ignoriert. Dann ist genau die Validierung beobachtbarer Antworten der beauftragte Engpass im Datenfluss.",
+    "gegenfall": "EINWAND Eingabe: withAction.good=[Object.create(null)] und withAction.bad=[{\"x\":1}], withoutAction.good=[{\"y\":2}], withoutAction.bad=[{\"z\":3}] bei sonst gültigem input. Soll: kein \"invalid\" allein wegen null-Prototyp-Objekt als Antwort; Ist: \"invalid\", weil isJsonObject nur Object.prototype akzeptiert.",
+    "naechsterSchritt": "Verbessere nur die Antwort-Validierung und Gleichheit so, dass JSON-Objekte mit null-Prototyp als beobachtbare Antworten akzeptiert und typgenau verglichen werden. Danach dieselbe Revision mit Gegenprüfung für Änderung, Rücknahme, Wiederöffnen und unabhängige Wilma-Korrektur erneut belegen.",
+    "offen": "Es fehlt ein Praxisnachweis, dass die Interaktion fachlich eine plausible Fehlstrategie von guter Leistung trennt und dass ihr Weglassen die faire Entscheidung von Wilma oder Lehrkraft verändert. Es fehlen auch belegte Schnittstellen für blinde Bedienprobe ohne Lösung, echte Remy-Übernahme, Emmi-Änderung mit Rücknahme sowie Touch- und Tastaturprüfung derselben Revision."
+  },
+  "request": "8e795f9095dad71ad7fc397d6dee275f1952286db1e1d6f5c8eeea2bcbbf4bcb",
+  "status": "completed"
+}

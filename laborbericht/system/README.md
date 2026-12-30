@@ -1,8 +1,8 @@
 # Laborprozess
 
-**In Arbeit** · system/denkhandlung-3/Fachdidaktiker reserviert
+**In Arbeit** · system/denkhandlung-3/Fachdidaktiker verbucht
 
-490 API-Belege, 8.417940 USD kalkuliert. Mit allen Reservierungen und Puffern höchstens 20.5407 EUR von einmalig 30 EUR.
+491 API-Belege, 8.440095 USD kalkuliert. Mit allen Reservierungen und Puffern höchstens 20.4617 EUR von einmalig 30 EUR.
 Der alte Timeout bleibt ungeklärt und vollständig gesperrt. Keine Rechnung. Keine Freigabe.
 
 | Prozess | Änderung | Technische Proben | Entscheidung |
