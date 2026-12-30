@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Das Material verlangt für Emmi getrennt: Textänderung darf keine alte Bewertung vererben, und undo muss exakt zum Ausgangsstand zurückführen. Der vorhandene Vergleich deckt dafür recheck, lost und restored ab; ein bestätigter Vorher-Nachher-Beleg fehlt aber.",
+    "annahme": "Die stärkste bekannte Methode ist der direkte Vergleich von base, edit und undo mit gleicher revision. Einfacher bekannter Gegenfall ist der identische Wiederholfall, der bereits stabil dieselbe Ausgabe liefert.",
+    "gegenfall": "Versagt wird an der Grenze zwischen edit und erneuter Bewertung: Wenn prompt oder data geändert sind und trotzdem die alte Bewertung stehen bleibt, ist die Lücke sichtbar. Ein weiterer Gegenfall ist undo, das nach Rücknahme nicht mehr genau zu base passt.",
+    "naechsterSchritt": "Zuerst Remy beim Erstellen und danach Emmi beim Ändern mit demselben minimalen Fall prüfen: gleiche revision, geänderte prompt oder data, dann undo. Anschließend base, edit und undo getrennt gegen den Ausgangsstand vergleichen und den ersten Beleg für lost oder restored festhalten.",
+    "offen": "Es fehlt ein ausgeführter Controller-Beleg mit tatsächlichem Ergebnis für Änderung und Rücknahme. Auch der getrennte Nachweis für Remy-Import, Emmi-Überarbeitung und Wiederöffnung auf anderem Gerät ist in den übergebenen Daten nicht belegt."
+  },
+  "request": "7ca903716423ec09ba2417e92901e45509e84c44cc6d35e7e1c5fec48c704798",
+  "status": "completed"
+}
