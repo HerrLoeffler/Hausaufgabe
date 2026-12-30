@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Funktion gibt bei offenen Wertungen oft fälschlich „mismatch“ zurück, weil sie zuerst die Gleichheit aller Scores prüft. In der Werkbankprobe mit blank=null war soll „manual“, ist aber „mismatch“.",
+    "annahme": "Die prüfbare Ursache ist die Reihenfolge der Fachregeln: „manual“ muss vor dem Zahlenvergleich entschieden werden. Bewährt ist die Grundprüfung auf gültige Eingaben und die separate Behandlung von invalid.",
+    "gegenfall": "EINWAND Eingabe: {\"first\":{\"reviewer\":\"R3377661271810101\",\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":0}},\"second\":{\"reviewer\":\"W3377661271810101\",\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}},\"max\":2,\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"}}. Soll: \"manual\"; Ist: \"mismatch\".",
+    "naechsterSchritt": "Die Prüf­reihenfolge so ändern, dass erst irgendein null in first oder second zu „manual“ führt und erst danach der Zahlenvergleich greift. Danach denselben Werkbankfall und einen zweiten mit anderer unbekannter Grenzprobe erneut prüfen.",
+    "offen": "Ein direkter Vorher-Nachher-Lauf nach der Reparatur fehlt noch. Offen bleiben außerdem die getrennten Praxisnachweise für Remy-Übernahme, Emmi-Änderung, Wiederöffnen und menschliche Entscheidung."
+  },
+  "request": "a5b310655f910e1749d60de7bf7c43283cf0c56151b417dca3da079c2ef942b0",
+  "status": "completed"
+}
