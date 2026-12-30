@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die vorhandene Prüfung trennt invalid, ambiguous, necessary und simplify bereits grundsätzlich. Sie lässt aber offenbar fremde Objektarten wie Date als JSON durch.",
+    "annahme": "Die fehlende Schnittstelle ist die strenge Begrenzung auf echte JSON-Werte mit Plain-Objects. Ich nehme an, dass derselbe Pflichtfeldsatz danach wieder korrekt ausgewertet werden muss.",
+    "gegenfall": "Ein Eingabewert mit Date-Objekt darf nicht als Fachfall durchlaufen, sondern muss invalid liefern. Bleibt er gültig, ist die Reparatur nicht belegt.",
+    "naechsterSchritt": "isJsonValue auf echte JSON-Werte und nur Plain-Objects begrenzen und danach den Date-Gegenfall sowie den bisherigen Kontrollfall erneut prüfen. Für Remy beim Erstellen und Überarbeiten mit Emmi fehlt noch derselbe Vorher-Nachher-Beleg.",
+    "offen": "Es fehlt ein belastbarer Vorher-Nachher-Nachweis derselben Revision. Ebenso fehlen getrennte Belege für Remy, Emmi, Lehrkraft und Wilma auf der vorliegenden Schnittstelle."
+  },
+  "request": "33e69b704666f51c841268910ef792ee9517442e3bf493f7726d3a1ebf785467",
+  "status": "completed"
+}
