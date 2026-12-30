@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Zur übergebenen Probe ergibt der Code die vertragsgemäße Menge der erneut zu prüfenden Felder: [\"Punkte\",\"Text\"]. Im vorliegenden JSON-Vertrag ist damit kein erster nachweislicher Regelbruch belegt.",
+    "annahme": "Der Kandidat implementiert nur den Abschluss über dependencies und trennt diesen Schritt sauber von Freigabe oder Fachurteil. Ich nehme an, dass nur der beauftragte Schritt inspect(input) bewertet wird und keine äußere Steuerung mitprüfbar ist.",
+    "gegenfall": "Kein reproduzierbarer Vertragsfehler ist aus der vorliegenden Probe ableitbar. Vorschlag: als nächste Gegenproben dieselbe Probe mit veränderter Reihenfolge, doppelten checked-Einträgen, unbekanntem changed-Knoten und Revisionsverwechslung bei sonst gleichem Inhalt prüfen.",
+    "naechsterSchritt": "Führe die festgelegte Gegenprobe zuerst mit derselben Werkbank-Probe und nur JSON-variierter Struktur aus; übernimm nur bei identischem Sollverhalten ohne Rückfall. Zeige dabei je Fall kleinsten Auslöser, Soll, Ist und dieselbe Revision im Befund.",
+    "offen": "Es fehlt ein ausgeführter Beleg über alle zehn Familien mit je zwanzig Startwerten sowie die zwei unbekannten Grenzfälle. Es fehlen auch sichtbare Schnittstellen zu Revisionsbindung, Import älterer Proben und der getrennten Übernahme in Remy ohne Freigabe."
+  },
+  "request": "ec8968a195e0632f2ceb4de834fd70d72c3b82582d5adc918d27ef102a870f3e",
+  "status": "completed"
+}
