@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung prüft die Hauptdaten vor der Fachlogik korrekt auf Form und trennt local/remote über seq und answer. Als stärkster Beleg bleibt der stabile Wiederholungsfall mit gleicher Antwort und gleichem Ausgang.",
+    "annahme": "Ich nehme an, dass der beauftragte Schritt der Vergleich von variant, student, attempt und rule vor der Übernahme ist. Dafür sind die vorhandenen Werkbankhinweise zu Synchonisation und Isolation die passende Messbasis.",
+    "gegenfall": "EINWAND Eingabe wie die Probe, aber mit local.variant.meta=1 bei sonst gleichen Pflichtfeldern; Soll: 'synced', wenn Zusatzfelder der Probe ignoriert werden, Ist: 'isolate'. Das ist reproduzierbar, weil der JSON-Vergleich die vollständige variant rekursiv statt nur der drei Vertragsfelder auswertet.",
+    "naechsterSchritt": "Die Vergleichslogik auf die vertraglich genannten Felder begrenzen und Zusatzfelder in verschachtelten Objekten vor dem Vergleich ausblenden. Danach denselben Gegenfall und den unveränderten Kontrollfall erneut prüfen.",
+    "offen": "Es fehlt der Vorher-Nachher-Beleg derselben Revision nach der Korrektur. Offen bleibt auch die getrennte Praxisabnahme für Remy-Übernahme, Emmi-Änderung und Wilma-Korrektur."
+  },
+  "request": "01896c99bd0f43da4e863332630376210ef5e4be547aa030f25b9dd509f7f6ff",
+  "status": "completed"
+}
