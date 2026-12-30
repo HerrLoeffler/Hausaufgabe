@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die vorliegende Probe erfüllt den beauftragten Prüfschritt: Aus der Änderung an „data-2696186751948944“ bleiben nach Abzug von „checked“ die Felder „Punkte“ und „Text“ erneut prüfpflichtig. Das ist ein nachvollziehbarer Beleg für den Revisionsabgleich an diesem JSON.",
+    "annahme": "Ich nehme an, dass hier nur der technische Schritt inspect(input) bewertet wird und keine Freigabe oder Fachentscheidung. Für die Lehrkraft wäre dann als Beispiel nur die Nachprüfung der abhängigen Felder nach einer Sprach-, Bild-, Werte- oder Punkteänderung sichtbar.",
+    "gegenfall": "Kein reproduzierbarer Vertragsfehler ist aus der übergebenen Probe ableitbar. Als nächste Gegenprobe sollte dieselbe Probe einmal unverändert und einmal mit geänderter Inhaltssumme unter gleicher Abgabekennung erneut geprüft werden, um duplicate und conflict zu trennen.",
+    "naechsterSchritt": "Die aktuelle Revision an den Controller anschließen und dieselbe Prüflogik auf die nächste unbekannte Gegenprobe anwenden. Offen bleiben dabei die Praxisnachweise für Remy-Übernahme, Emmi-Änderung, Speichern und Wiederöffnen, Touch und Tastatur sowie Wilma.",
+    "offen": "Offen sind die fehlenden Schnittstellen zur Lehrkraftansicht, zur getrennten privaten Remy-Übernahme und zur späteren Freigabe für alle. Ebenfalls fehlt ein Ausführungsbeleg über die zehn Familien mit je zwanzig Startwerten und den zwei unbekannten Grenzfällen."
+  },
+  "request": "df7022fab8538edcf33d2544b96ae5ba60912c6b7c630807feec6260f0423e5c",
+  "status": "completed"
+}
