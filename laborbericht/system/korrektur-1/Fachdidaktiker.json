@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Werkbankprobe \"correction\" und die übergebene Probe zeigen den Zielschritt: gleiche Bewertungen mit Teilpunkten, Alternativen und offener Leerstelle müssen als \"manual\" sichtbar bleiben. Die vorliegende Funktion prüft diese Regel fachlich, aber nicht robust gegen Zusatzfelder im JSON-Eingang.",
+    "annahme": "Ich verbessere nur den Vergleich der Varianten im Prüfschritt: Für id, seed und revision darf nur die vertraglich genannte Teilmenge zählen. So erkennt Oskar alte oder abhängige Bewertungen weiter, ohne bei importierten Altproben mit Zusatzfeldern fälschlich \"stale\" oder \"dependent\" auszulösen.",
+    "gegenfall": "EINWAND Eingabe: {\"max\":2,\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\"},\"first\":{\"reviewer\":\"A\",\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\",\"legacy\":\"1\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}},\"second\":{\"reviewer\":\"B\",\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\",\"legacy\":\"1\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}}}. Soll: \"manual\" wegen zu ignorierendem Zusatzfeld und null bei blank; Ist: \"stale\".",
+    "naechsterSchritt": "Ersetze den Variantenvergleich durch einen Vergleich nur der drei Pflichtfelder und prüfe danach erneut mit der übergebenen Probe aus \"source.probe\" sowie Altproben aus \"revise\" und \"restore\". Der Befund für die Lehrkraft soll Unterschied, Beleg und nötige Entscheidung getrennt zeigen, nicht nur eine Zustimmung.",
+    "offen": "Kein Praxisnachweis für Administration, Remy/Emmi-Rücknahme, Gerätewechsel, Touch/Tastatur und unabhängige Wilma-Korrektur ist in den übergebenen Daten enthalten. Die ausdrücklich verlangten Schnittstellen für private Remy-Übernahme, spätere Freigabe und revisionsgebundene Controller-Belege sind nur teilweise beschrieben."
+  },
+  "request": "37c65a26719ee943a4d68b13f37eca2229fc642f122e3c09f2fb6e0f66738020",
+  "status": "completed"
+}
