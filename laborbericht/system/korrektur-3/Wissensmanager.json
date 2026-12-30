@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Probe mit blank=null zeigt einen reproduzierbaren Vertragsfehler: Die Funktion meldet „mismatch“, obwohl nach Regel „manual“ erwartet ist. Bewährtes bleibt die Behandlung geschlossener, gleicher Werte als „consistent“.",
+    "annahme": "Die Ursache ist die Prüf­reihenfolge im vorhandenen Datenfluss; das null-Signal kommt zu spät. Ich behaupte nur diesen Ablauf-Fehler, nicht mehr.",
+    "gegenfall": "EINWAND Eingabe: {\"first\":{\"reviewer\":\"R3377661271810101\",\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":0}},\"second\":{\"reviewer\":\"W3377661271810101\",\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}},\"max\":2,\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"}}. Soll: \"manual\"; Ist: \"mismatch\".",
+    "naechsterSchritt": "Die Reihenfolge so ändern, dass jedes null vor Gleichheits- und Zahlenvergleich zu „manual“ führt. Danach denselben Werkbankfall und einen geschlossenen Kontrollfall erneut prüfen.",
+    "offen": "Offen bleibt der Nachweis der getrennten Praxisfälle und der zehn Familien mit allen Startwerten plus zwei unbekannten Grenzfällen. Fehlende Schnittstellen sind Befundanzeige, Revisionsbezug und die getrennte Übernahme von Entwurf und Freigabe."
+  },
+  "request": "23580c940070cf14a1e3fdcf9d1f4226f967661f04c2785dec31e9326b6bfe5d",
+  "status": "completed"
+}
