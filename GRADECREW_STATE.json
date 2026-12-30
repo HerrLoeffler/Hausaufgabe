@@ -1984,6 +1984,7 @@
   "workstreams": [
     {
       "id": "oskar-admin-0b9f576c",
+      "next_action": "Lauf 52766804342 und Ergebniszweig prüfen. Vor jeder Änderung an der Website die aktive Version mit dem Hostingbeleg vergleichen. Den interaktiven Entwurf mit gleicher Revision bis zur unabhängigen Korrektur testen. Keine Lehrerfreigabe.",
       "task_id": "GC-EXTENDED-QUESTION-TYPES-01 / OSKAR-0b9f576c",
       "branch": "feature/oskar-actions-0b9f576c",
       "observed_head": "758ce2d88d7683e42c9230971cd6d074c3ed388d",
