@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die stärkste vorhandene Methode ist der Wiederholungsfall \"feasible\"; der ähnlichste Fehlschlag ist \"restore\", weil der echte Gerätewechsel noch unbelegt ist. Zur übergebenen Probe passt die Merge-Regel: gleiche Lernendenkennung, Abgabe, Regel und Revision führen bei gleicher Folge und gleicher Antwort nur zu \"synced\".",
+    "annahme": "Der zu verbessernde Schritt ist der Abgleich von local und remote vor jeder Übernahme in Entwurf, Abgabe oder Korrektur. Die kleinste wirksame Änderung ist, auch importierte Altproben zwingend durch dieselbe isolate/synced/conflict-Regel zu führen und nur bei vollständiger Identität der Bindungsfelder zusammenzuführen.",
+    "gegenfall": "Ändert sich bei gleichem Inhalt nur student, attempt, rule oder variant.revision, darf keine Zusammenführung stattfinden, sondern \"isolate\". Ein Rückfall wäre gegeben, wenn ein bereits bestandener Gleichfall der Probe danach nicht mehr \"synced\" ergibt.",
+    "naechsterSchritt": "Eingabe: importierte oder laufende local/remote-Paare; Regel: vor jedem Handoff an Editor, sichere Abgabe und Korrektur Identität von variant, student, attempt und rule prüfen, erst dann seq und answer auswerten; Ausgabe: isolate, synced, local, remote oder conflict. Rücknahmebedingung: sobald derselbe Kontrollfall der Probe kippt oder ein bestandener Wiederholungsfall nicht stabil bleibt, Änderung nicht übernehmen.",
+    "offen": "Es fehlt der Controller-Beleg für den Gegenfall beim echten Gerätewechsel und für den Import älterer Proben derselben Revision. Es fehlt außerdem die nachgewiesene Schnittstelle, an der Editor, sichere Abgabe und Korrektur diesen Status revisionsgebunden übernehmen."
+  },
+  "request": "435d3d1a6fa9f4440a47c4d082e52f71128fbc6b37da10e7badf084ee2f18b26",
+  "status": "completed"
+}
