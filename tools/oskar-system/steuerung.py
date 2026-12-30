@@ -119,7 +119,11 @@ def run_checks(image,code,tests):
     if not code:
         return dict(ok=False,total=len(tests),passed=0,reason='Keine ausführbare Antwort')
     forbidden=r'\b(?:process|globalThis|require|import|export|fetch|eval|Function|WebAssembly|Date|random|constructor|prototype|__proto__)\b'
-    if re.search(forbidden,code):
+    # Standard read-only Object.prototype checks are normal JS. This pre-filter is
+    # diagnostic only. All candidates still execute in the isolated container.
+    filtered=re.sub(r'\bObject\.prototype\.hasOwnProperty\.call\s*\(', 'own(',code)
+    filtered=re.sub(r'\bObject\.prototype(?=\s*(?:$|[),;]|&&|\|\||===|!==))','base',filtered)
+    if re.search(forbidden,filtered):
         return dict(ok=False,total=len(tests),passed=0,reason='Unzulässige Abhängigkeit')
     source=code+'\nfunction run(x){return inspect(x)}'
     # No host execution. A second, differently ordered run includes all previous faults.
@@ -170,7 +174,7 @@ def iteration(s,m,rows,view,image):
     idea=answers['Wissensmanager'] or {}
     decision='Technisch geprüft' if ok else 'Zurückgestellt' if len(previous)==2 else 'Reparatur erforderlich'
     why=checks.get('reason','Rollenbeitrag fehlt' if not complete else 'Unabhängige Belege bleiben offen')
-    if objections: why='Begründeter Einwand muss unabhängig geprüft werden'
+    if objections and checks['ok']: why='Einwand muss unabhängig geprüft werden'
     record=dict(id=m,title=topic['title'],version=version,nonce=nonce,passed=checks['passed'],total=checks['total'],
                 repeat=checks.get('repeat',0),technical=ok,reason=why,example=checks.get('examples',[None])[0],
                 decision=decision,objections=objections,observation=idea.get('beobachtung','Kein verwertbarer Befund.'),

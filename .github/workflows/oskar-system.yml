@@ -89,3 +89,21 @@ jobs:
           gh api --method POST repos/HerrLoeffler/Hausaufgabe/issues/486/comments -f body="@HerrLoeffler **Aufgabenlabor · Infrastruktur** · $status
 
           [Befunde und nächste Schritte](https://github.com/HerrLoeffler/Hausaufgabe/tree/automation/oskar-results-0b9f576c/laborbericht/system) · [Lauf](https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/$GITHUB_RUN_ID). Fach-, Geräte- und Freigabeprüfung bleiben offen." --silent
+  nachsicherung:
+    needs: [vorlauf, labor]
+    if: always() && needs.vorlauf.result == 'success' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: automation/oskar-results-0b9f576c
+          path: results
+          fetch-depth: 900
+      - name: Technische Gegenprobe gesondert sichern
+        run: python3 -B tools/oskar-system/nachprobe.py --save

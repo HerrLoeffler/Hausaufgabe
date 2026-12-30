@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oskars Aufgabenlabor · GradeCrew</title>
+<meta name="description" content="Privater Prüfstand für die Entwicklung von Aufgabenformaten.">
+<meta name="referrer" content="no-referrer">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#172a38;--muted:#536574;--line:#dce4e8;--blue:#284e9f;--deep:#183655;--teal:#086756;--bg:#f4f7f9;--gold:#ffbf56}
+body{margin:0;color:var(--ink);background:var(--bg);font:1rem/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,a,select,input{font:inherit;touch-action:manipulation}
+button,a{cursor:pointer} button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #e08b09;outline-offset:3px}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}button:disabled,.off{cursor:default;opacity:.62;pointer-events:none}
+button,select,.button{color:var(--ink);background:white;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 17px;border-radius:11px;border:1px solid #cdd9e0;font-weight:650;font-size:.95rem;text-decoration:none}
+button:hover,.button:hover{background:#edf4fc}button.primary,.primary{background:var(--blue);color:white;border-color:transparent}.primary:hover{background:#133476}
+button svg{width:19px;height:19px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,4vw,2.7rem);letter-spacing:-.043em;line-height:1.15}h2{font-size:1.28rem;letter-spacing:-.022em;line-height:1.3}h3{font-size:1.04rem}p{overflow-wrap:anywhere}
+small,.small{font-size:.875rem;line-height:1.5}.muted,small{color:var(--muted)}
+main,.bar{width:min(1120px,93%);margin:auto}header{background:white;border-bottom:1px solid var(--line)}.bar,.line,.brand,.buttons,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.line,.bar{justify-content:space-between}.bar{min-height:74px;padding:12px 0}.brand{font-weight:770;font-size:1.24rem;letter-spacing:-.03em}.brand small{font-weight:520;letter-spacing:0;border-left:1px solid var(--line);padding-left:15px}.brand svg{width:36px;height:36px}
+main{padding:36px 0 42px}.headline{margin-bottom:20px}.headline p{margin-top:7px}.eyebrow{font-size:.78rem;letter-spacing:.095em;text-transform:uppercase;font-weight:730}
+nav{flex-wrap:nowrap;gap:25px;border-bottom:1px solid #d5dfe5;margin:0 0 24px;overflow-x:auto}
+nav button{white-space:nowrap;border:0;border-radius:0;background:transparent;color:var(--muted);padding:12px 1px 14px;border-bottom:3px solid transparent}nav button[aria-current]{color:var(--blue);border-color:var(--blue)}nav button:focus-visible{outline-offset:-3px}
+.panel,.hero{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;min-width:0}
+.flow{display:grid;grid-template-columns: minmax(0,1.9fr) minmax(310px,1fr);gap:20px;align-items:start}.stack{display:grid;gap:18px;min-width:0}
+.hero{background:#153953;color:white;position:relative;overflow:hidden;padding:28px;border:none;min-height:252px;display:grid;align-content:center}
+.hero h2{font-size:clamp(1.6rem,3vw,2rem);line-height:1.18;margin:12px 0;letter-spacing:-.035em;text-wrap:balance}.hero .copy{max-width:70%;position:relative}.hero p{color:#e2f0f8}.hero .eyebrow{color:#94e5ce}.hero button{margin-top:20px;background:#a5edd8;border-color:transparent;color:#133b38}.hero button:hover{background:white}.hero>svg{width:31%;position:absolute;right:9px;top:50%;transform:translateY(-50%)}
+.tag,.pill{display:inline-flex;align-items:center;gap:6px;border-radius:20px;background:#edf3fa;color:#264976;padding:4px 10px;font-size:.84rem;font-weight:600}.warm{background:#fff0d6;color:#825116}.ok{background:#ddf6ee;color:#08634c}
+.space{margin-top:16px}.gap{margin-top:8px}.strong{font-weight:700}
+.meter{height:9px;background:#e5edf0;border-radius:5px;margin:12px 0;overflow:hidden}.meter div{height:100%;background:#4371b8;border-radius:5px}
+.big{font-size:1.55rem;font-weight:725;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.num{font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--line);padding:12px 0}details:first-child{border-top:none}details:last-child{padding-bottom:0}summary{cursor:pointer;line-height:1.5;font-weight:625}summary .tag{float:right;margin-left:7px}details[open] summary{margin-bottom:9px}details p+p{margin-top:7px}
+.list{margin-top:15px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.row span{flex-shrink:0}.row:first-child{border:0}.row:last-child{padding-bottom:0}
+.segments{display:flex;gap:4px;margin:14px 0}.segments i{height:9px;border-radius:2px;flex:1;background:#e1e9ee}.segments .done{background:#16826a}.segments .active{background:#e8a12c}.segments .park{background:#bb7657}
+.tools button[aria-pressed=true]{background:var(--deep);color:white}.box{padding:17px;border-radius:12px;background:#eff5fa;color:#143d5b}.box h3{margin-bottom:6px}
+footer{padding-top:25px}select{max-width:100%;width:100%;padding-right:44px;appearance:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23173655' stroke-width='2'%3E%3Cpath d='m5 7 5 5 5-5'/%3E%3C/svg%3E") right 12px center/21px no-repeat}
+dialog{border:none;max-width:min(500px,94%);border-radius:18px;padding:25px;color:var(--ink);box-shadow:0 20px 70px #112c4240}dialog::backdrop{background:#112a3c70}.textbtn{min-height:35px;font-size:.89rem;color:var(--blue);background:none;border:0;padding:4px}
+[hidden]{display:none!important}.break{overflow-wrap:anywhere}.sub{color:var(--muted);font-size:.94rem;margin:9px 0}
+@media(max-width:850px){.flow{grid-template-columns:1fr}main{padding-top:26px}.bar{min-height:64px}.hero .copy{max-width:71%}.hero>svg{width:29%}.brand small{display:none}}
+@media(max-width:560px){main,.bar{width:92%}.bar{gap:4px}.headline{align-items:flex-start}.headline .buttons{width:100%}.headline .buttons button{flex-grow:1}.panel,.hero{padding:19px;border-radius:14px}.hero .copy{max-width:100%}.hero>svg{width:84px;right:6px;top:auto;bottom:2px;transform:none}.hero button{max-width:calc(100% - 65px)}nav{gap:18px}nav button{font-size:.9rem}.brand svg{width:30px;height:30px}.brand{font-size:1.1rem;gap:7px}.line{gap:8px}.row{flex-wrap:wrap}.box{padding:14px}summary .tag{float:none;display:block;width:fit-content;margin:6px 0}.bar>.tag{font-size:.77rem}h1{font-size:1.96rem}.flow,.stack{gap:13px}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#204676"/><path d="M8 13Q14 11 20 16Q26 11 32 13V29Q26 27 20 31Q14 27 8 29Z" fill="#9ce6cf"/><path d="M20 17V30" stroke="#204676" stroke-width="2"/><circle cx="20" cy="9" r="3" fill="#ffbf56"/></svg>GradeCrew<small>Oskars Aufgabenlabor</small></div><span class="tag">Privater Prüfstand</span></div></header>
+<main>
+<div class="line headline"><div><h1>Aufgabenlabor</h1><p class="muted">Wie aus einer Idee ein prüfbares Aufgabenformat wird.</p></div><div class="buttons"><button id="order" class="primary">Laborauftrag wählen</button></div></div>
+<nav aria-label="Bereiche" id="nav"><button data-page="overview" aria-current="page">Überblick</button><button data-page="process">Prüfwege</button><button data-page="try">Selbst testen</button><button data-page="history">Verlauf</button></nav>
+<section id="overview" class="flow">
+<div class="stack">
+<article class="hero">
+<svg viewBox="0 0 210 216" aria-hidden="true">
+<circle cx="101" cy="107" r="96" fill="#1e4967"/><g stroke="#75a6c1" stroke-dasharray="3,7" fill="none" stroke-width="2"><circle cx="101" cy="107" r="83"/></g>
+<g transform="rotate(-14 92 110)"><rect x="39" y="46" width="109" height="127" rx="12" fill="#83d8c6"/><rect x="47" y="38" width="109" height="127" rx="11" fill="#f3fbff"/><rect x="62" y="56" width="64" height="6" rx="3" fill="#244c69"/><path stroke="#b1c8d6" stroke-width="5" stroke-linecap="round" d="M64 74h66M64 87h51M64 102h35M64 127h39M64 140h29"/></g>
+<path d="m148 145 34 39" stroke="#ffbb57" stroke-width="15" stroke-linecap="round"/><circle cx="123" cy="116" r="42" stroke="#132f4d" stroke-width="10" fill="#d2f6ec"/><circle cx="123" cy="116" r="46" stroke="#a4ebd6" stroke-width="4" fill="none"/><path d="m111 116 9 10 18-21" fill="none" stroke="#087e6b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g fill="#ffc365"><path d="M166 23l4 14 13 4-13 4-4 14-4-14-14-4 14-4Z"/><circle cx="30" cy="169" r="6"/></g></svg>
+<div class="copy"><div class="eyebrow">Aktueller Befund</div><h2 id="finding">Wo die automatische Wertung endet</h2><p id="lead"></p><button id="tryNow">Gegenprobe starten</button></div></article>
+<article class="panel"><div class="line"><h2>Arbeit der acht Rollen</h2><span class="pill" id="status"></span></div><p class="space strong break" id="current"></p><div id="segments" class="segments" aria-hidden="true"></div><p class="small muted" id="count"></p><div class="space box"><h3>Nächster Schritt</h3><p id="next"></p></div><div class="line space"><button class="textbtn" data-go="history">Befunde ansehen</button><a class="small" id="actionLink" target="_blank" rel="noopener noreferrer">GitHub-Lauf</a></div></article>
+</div>
+<aside class="stack">
+<article class="panel"><div class="line"><h2>Gesamtbudget</h2><span class="small muted">einmalig</span></div><div class="space"><span class="big" id="bound"></span><span class="muted"> von 30 €</span></div><div class="meter"><div id="meter"></div></div><p class="small" id="costs"></p><details class="space"><summary>Wie wird gerechnet?</summary><p class="small muted" id="receipts"></p></details></article>
+<article class="panel"><h2>Von der Idee zu Remy</h2><p class="sub">Jede Fassung braucht eigene Belege. Ein positives KI-Urteil reicht dafür nicht aus.</p><div id="review"></div><button id="transfer" class="space" disabled>Privat in Remy öffnen</button><p class="small muted gap" id="why"></p><button class="textbtn gap" data-go="process">Alle Prüfwege ansehen</button></article>
+</aside>
+</section>
+<section class="stack" id="process" hidden></section>
+<section class="stack" id="try" hidden><article class="panel"><h2>Was passiert, wenn etwas schiefgeht?</h2><p class="sub">Hier läuft dieselbe lokale Prüflogik mit synthetischen Daten. Du kannst jeden Schritt ohne API-Kosten wiederholen.</p><div id="trials" class="buttons space tools"></div><div class="box space" aria-live="polite" id="trialResult"></div></article><article class="panel" id="reference"></article></section>
+<section class="stack" id="history" hidden><article class="panel"><h2>Laborprotokoll</h2><p class="sub">Beobachtungen der Rollen sind Hinweise. Die technischen Vergleiche laufen separat. Jede Überarbeitung bleibt einsehbar.</p><div id="rounds" class="list"></div></article><article class="panel"><h2>Früherer Versuch</h2><p class="gap">Die Einzelaufgabenserie endete bei einem Timeout. Die offene Anfrage bleibt gesperrt. Alle bisherigen Kosten sind berücksichtigt.</p><p class="gap"><a target="_blank" rel="noopener noreferrer" href="https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/52569784484">Alten Lauf prüfen</a></p></article></section>
+<footer class="line"><div class="small muted" id="sync" aria-live="polite"></div><div class="buttons"><button id="reload" class="textbtn">Stand aktualisieren</button><a class="small" href="https://github.com/HerrLoeffler/Hausaufgabe/pull/486" target="_blank" rel="noopener noreferrer">Abschlussmeldungen</a></div></footer>
+</main>
+<dialog id="start"><form method="dialog"><div class="line"><h2>Laborauftrag wählen</h2><button aria-label="Schließen" class="textbtn">Schließen</button></div></form><p class="space">Oskar bearbeitet nur offene Prozessschritte. Alle Aufträge teilen sich das vorhandene Budget.</p><label for="processId" class="strong space" style="display:block">Prüfbereich</label><select class="gap" id="processId"></select><p class="space box" id="orderNote"></p><a id="submitOrder" class="button primary space" target="_blank" rel="noopener noreferrer">In GitHub bestätigen</a></dialog>
+<script type="module" src="./labor.mjs"></script>
+</body></html>

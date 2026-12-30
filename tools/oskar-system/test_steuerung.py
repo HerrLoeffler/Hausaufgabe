@@ -70,3 +70,11 @@ class Controller(unittest.TestCase):
             self.assertEqual(s['rounds'][0]['nonce'],s['rounds'][1]['nonce'])
             self.assertTrue(s['rounds'][0]['objections'])
             self.assertFalse(c.next_step(s,'uebernahme'))
+
+    def test_normal_object_checks(self):
+        sample='function inspect(input){return Object.getPrototypeOf(input)===Object.prototype && Object.prototype.hasOwnProperty.call(input,"a")}'
+        with patch.object(c.sandbox,'verify',side_effect=lambda *a:dict(ok=True,total=1,passed=1)) as verify:
+            self.assertTrue(c.run_checks('contained',sample,[({'a':True},True)])['ok'])
+            self.assertEqual(verify.call_count,2)
+            self.assertFalse(c.run_checks('contained','function inspect(input){Object.prototype.test=5}',[({},1)])['ok'])
+            self.assertEqual(verify.call_count,2)
