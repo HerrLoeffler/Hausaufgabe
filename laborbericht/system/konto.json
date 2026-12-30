@@ -6185,7 +6185,14 @@
       "responseHash": "21d2e40c59aa6e69d008e315759b1a0714bac341ad4a39a666bfd78ba7eabdbb"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/denkhandlung-2/Kritiker",
+    "request": "ce5ee705c8b0fc443df51ad0735e628350b0dbb15cbe4480de15a68bf218fa4c",
+    "model": "gpt-5.4-2026-03-05",
+    "hold": 81218,
+    "inputCap": 17087,
+    "outputCap": 1900
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -6578,7 +6585,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/denkhandlung-2/Entwickler verbucht",
+  "stage": "system/denkhandlung-2/Kritiker reserviert",
   "run": 52656263182,
   "status": "In Arbeit"
 }

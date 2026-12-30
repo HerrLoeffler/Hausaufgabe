@@ -1,0 +1,12 @@
+{
+  "answer": {
+    "beobachtung": "Ich soll aus den sichtbaren Angaben die Endlage nach je einem Druck auf A und B vorhersagen. Wenn A 1,2,3 und B 2,3,4 schaltet, dann leuchten am Ende 1 und 4; 2 und 3 werden zweimal umgeschaltet.",
+    "annahme": "Ich nehme an, die Zahlen geben die betroffenen Lampen je Taste an. Dabei setze ich voraus, dass ein Druck die Lampe jeweils umschaltet.",
+    "gegenfall": "Falls die Zahlen etwas anderes bedeuten, wäre die Zuordnung falsch. Dann könnte ich die leuchtenden Lampen nicht sicher benennen.",
+    "naechsterSchritt": "Ich würde die beiden Schaltmengen direkt vergleichen und die gemeinsame Menge als zweimal umgeschaltet markieren. Danach prüfe ich die übrigen Lampen als einmal umgeschaltet.",
+    "offen": "Es fehlt eine explizite Beschreibung, ob die Zahlen die Schaltwirkung der Tasten bezeichnen oder nur eine andere Ordnung zeigen."
+  },
+  "request": "cc7c4fca3e4a71a767be1019ce31b81886f8e2c130975fff1ea19bb3566e696e",
+  "status": "completed",
+  "reused": "system/nachweise-3/Testschueler"
+}
