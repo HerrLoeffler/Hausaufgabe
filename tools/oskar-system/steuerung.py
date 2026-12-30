@@ -154,7 +154,8 @@ def iteration(s,m,rows,view,image):
     require(len(tests)>=202)
     ix=(list(MODULE).index(m)+len(previous))%len(view['publicViews'])
     material=dict(public=view['publicViews'][ix],contract=topic['contract'],
-                  source={'werkbank':view['checks'],'fundus':view['fundus'],
+                  source={'probe':{'beschreibung':'Echte Werkbankeingabe, Zielausgabe bleibt beim unabhängigen Prüfer','eingabe':tests[ix*20][0]},
+                          'werkbank':view['checks'],'fundus':view['fundus'],
                           'schnittstelle':(HERE/'pruefkette.mjs').read_text()[:1450]},
                   findings=previous[-1:] or s['rounds'][-1:])
     if previous:
@@ -167,7 +168,15 @@ def iteration(s,m,rows,view,image):
             checks=run_checks(image,answers[role],tests)
             material['measurements']=checks
             dump(folder/'messung.json',checks)
-    complete=all(answers.values())
+    return finish(s,m,version,nonce,answers,checks)
+
+def finish(s,m,version,nonce,answers,checks,recovered=False):
+    previous=[r for r in s['rounds'] if r['id']==m]
+    folder=DIR/version
+    topic=MODULE[m]
+    require(len(previous)<3 and version==m+'-'+str(len(previous)+1))
+    require(not (folder/'bericht.json').exists())
+    complete=all(answers.get(role) for role in ROLLEN)
     objections=[(role,answers[role]['gegenfall']) for role in ROLLEN[-3:] if answers[role] and
                 answers[role]['gegenfall'].strip().upper().startswith('EINWAND')]
     ok=checks['ok'] and complete and not objections
@@ -176,15 +185,56 @@ def iteration(s,m,rows,view,image):
     why=checks.get('reason','Rollenbeitrag fehlt' if not complete else 'Unabhängige Belege bleiben offen')
     if objections and checks['ok']: why='Einwand muss unabhängig geprüft werden'
     record=dict(id=m,title=topic['title'],version=version,nonce=nonce,passed=checks['passed'],total=checks['total'],
-                repeat=checks.get('repeat',0),technical=ok,reason=why,example=checks.get('examples',[None])[0],
+                repeat=checks.get('repeat',0),technical=ok,reason=why,example=next(iter(checks.get('examples') or []),None),
                 decision=decision,objections=objections,observation=idea.get('beobachtung','Kein verwertbarer Befund.'),
                 next=idea.get('naechsterSchritt',topic['goal']),risks=idea.get('offen','Abnahme offen'),
-                roles=[k for k,v in answers.items() if v],
+                roles=[k for k,v in answers.items() if v],recovered=recovered,
                 revision=sha(compact([topic,nonce,answers['Entwickler']]).encode()))
     dump(folder/'bericht.json',record)
     s['rounds'].append(record)
-    save(s,version+' · '+decision)
+    if not recovered: save(s,version+' · '+decision)
     return ok
+
+RECOVERY='a91498074d6292e0541f891fb7aae8d4c12913f7'
+def recover(s,head,rows,image):
+    # Only the confirmed interrupted write. No model invocation, no resetting tries.
+    require(head==RECOVERY and s['stage']=='system/fundus-2/Wissensmanager verbucht' and
+            s['status']=='In Arbeit' and s['run']==52656263182 and not s['pending'] and
+            len(s['rounds'])==13 and len(s['receipts'])==506 and used(s)==8647251)
+    require(s['rounds'][-1]['version']=='fundus-1')
+    proof=json.loads((DIR/'nachprobe.json').read_text())
+    require(proof['control']==s['run'] and len(proof['evidence'])==13)
+    for check,item in zip(proof['evidence'],s['rounds']):
+        require(check['revision']==item['revision'] and check['version']==item['version'] and
+                check['ok'] and check['passed']==check['total']==check['repeat']==item['total'])
+    folder=DIR/'fundus-2'
+    answers={}
+    receipts={x['key']:x for x in s['receipts']}
+    for role in ROLLEN:
+        data=json.loads((folder/(role+'.json')).read_text())
+        key=data.get('reused','system/fundus-2/'+role)
+        require(key.endswith('/'+role) and data['request']==receipts[key]['request'] and
+                receipts[key]['status']==data['status']=='completed' and data['answer'])
+        if 'reused' in data:
+            require(role=='Testschueler' and key=='system/denkhandlung-3/Testschueler')
+            require(json.loads((ROOT/(key+'.json')).read_text())['answer']==data['answer'])
+        answers[role]=data['answer']
+    nonce=s['rounds'][-1]['nonce']
+    previous=json.loads((folder/'messung.json').read_text())
+    checks=run_checks(image,answers['Entwickler'],cases('fundus',rows,nonce))
+    require(previous==checks and checks['ok'] and checks['passed']==1424)
+    finish(s,'fundus','fundus-2',nonce,answers,checks,recovered=True)
+    s['recovery']=dict(origin=head,run=s['run'],stage=s['stage'],reason='IndexError bei leerer Fehlerliste',
+                       restored='fundus-2',newCharges=0)
+    s['status']='Wiederhergestellt'
+
+def schedule(s,selected):
+    # Every remaining area gets a first attempt before any optional rework.
+    selectedModules=list(MODULE) if selected=='labor' else [selected]
+    for depth in range(3):
+        for m in selectedModules:
+            if sum(r['id']==m for r in s['rounds'])==depth and next_step(s,m):
+                yield m
 
 def next_step(s,m):
     prior=[x for x in s['rounds'] if x['id']==m]
@@ -208,23 +258,27 @@ def main():
     original=historical(json.loads((ROOT/'konto.json').read_text()))
     s=json.loads(STATE.read_text()) if STATE.exists() else original
     require(not s['pending'] and s['receipts'][:402]==original['receipts'] and remaining(s)>=0)
-    require(not any(o['key']==ident for o in s['orders']) and s.get('status') in (None,'Bearbeitet','Zeitfenster beendet','Budgetgrenze'))
+    require(not any(o['key']==ident for o in s['orders']))
+    recovering=s.get('status')=='In Arbeit' and git('rev-parse','HEAD')==RECOVERY
+    require(recovering or s.get('status') in (None,'Bearbeitet','Zeitfenster beendet','Budgetgrenze','Wiederhergestellt'))
     if not STATE.exists(): require(git('rev-parse','HEAD')==BASE and not DIR.exists())
     view=simulation()
     rows=fixtures()
     image=sandbox.prepare()
+    if recovering:
+        recover(s,git('rev-parse','HEAD'),rows,image)
+        save(s,'Fundus 2 aus den gespeicherten Belegen wiederhergestellt')
     s.update(status='In Arbeit',run=run)
     s['orders'].append(dict(key=ident,process=selected,run=run,controller=os.environ['GITHUB_SHA']))
     dump(DIR/'basis.json',{k:v for k,v in view.items() if k!='publicViews'})
     save(s,'Laborauftrag übernommen')
     try:
-        for m in (MODULE if selected=='labor' else [selected]):
-            while next_step(s,m):
-                if time.monotonic()-start>7200:
-                    s['status']='Zeitfenster beendet'
-                    save(s,'Nur abgeschlossene Versuche fortsetzbar')
-                    return
-                if iteration(s,m,rows,view,image): break
+        for m in schedule(s,selected):
+            if time.monotonic()-start>7200:
+                s['status']='Zeitfenster beendet'
+                save(s,'Nur abgeschlossene Versuche fortsetzbar')
+                return
+            iteration(s,m,rows,view,image)
         s['status']='Bearbeitet'
     except Budget:
         s['status']='Budgetgrenze'
@@ -232,9 +286,9 @@ def main():
         # Never retry writes or provider calls. If the receipt did not return,
         # the pending record from the preceding confirmed push stays reserved.
         print('Blockiert · '+type(e).__name__+' · kein Wiederholen',flush=True)
-        if isinstance(e,(TimeoutError,OSError)) and s.get('pending'):
+        if not isinstance(e,subprocess.CalledProcessError) and git('status','--porcelain')=='' and git('rev-parse','HEAD')==git('ls-remote','origin','refs/heads/'+OUT).split()[0]:
             s['status']='Blockiert'
-            save(s,'Antwort ungeklärt · Reservierung offen')
+            save(s,('Antwort ungeklärt · Reservierung offen' if s.get('pending') else 'Bearbeitung angehalten')+' · '+type(e).__name__)
         raise SystemExit(1) from None
     save(s,'Serie beendet · menschliche Abnahme offen')
 

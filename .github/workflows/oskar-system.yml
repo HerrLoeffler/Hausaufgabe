@@ -22,7 +22,7 @@ jobs:
           fetch-depth: 2
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
-          ref: c5bb143459e58facfc5e0976a58cf5214316e67f
+          ref: a91498074d6292e0541f891fb7aae8d4c12913f7
           path: results
           persist-credentials: false
       - name: Revisionsbindung, blinde Sicht, Werkbank und Kostengrenze
@@ -30,6 +30,7 @@ jobs:
           set -eu
           node --test tools/oskar-system/*.test.mjs
           python3 -B -m unittest discover -s tools/oskar-system -p 'test_*.py'
+          python3 -B tools/oskar-system/testrettung.py
           node tools/oskar-system/replay.mjs > "$RUNNER_TEMP/verfahren.json"
           jq '{families, variants, manual, repeats}' "$RUNNER_TEMP/verfahren.json"
       - name: Nur eine neue Auftragsdatei auf dem kontrollierten Zweig
@@ -91,7 +92,7 @@ jobs:
           [Befunde und nächste Schritte](https://github.com/HerrLoeffler/Hausaufgabe/tree/automation/oskar-results-0b9f576c/laborbericht/system) · [Lauf](https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/$GITHUB_RUN_ID). Fach-, Geräte- und Freigabeprüfung bleiben offen." --silent
   nachsicherung:
     needs: [vorlauf, labor]
-    if: always() && needs.vorlauf.result == 'success' && github.run_attempt == 1
+    if: always() && needs.vorlauf.result == 'success' && needs.vorlauf.outputs.order != '' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 12
     permissions:

@@ -137,7 +137,7 @@ def prompt(rolle, ziel, material, vorher):
         "material": material,
         "beitraege": {key: vorher[key] for key in erlaubt if key in vorher},
     }
-    teile = ["Auftrag", *_AUSWAHL[rolle], "Grenzen"]
+    teile = ["Auftrag", "Betriebsauftrag · 30.12.2026", *_AUSWAHL[rolle], "Grenzen"]
     parts = [f"Rolle {rolle}", *(_TEILE[k].strip() for k in teile),
              "Vorgegebenes Entwicklungsziel\n" + _json(ziel), _AUFGABEN[rolle]]
     if rolle != "Entwickler":

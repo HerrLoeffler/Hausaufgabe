@@ -78,3 +78,34 @@ class Controller(unittest.TestCase):
             self.assertEqual(verify.call_count,2)
             self.assertFalse(c.run_checks('contained','function inspect(input){Object.prototype.test=5}',[({},1)])['ok'])
             self.assertEqual(verify.call_count,2)
+
+    def test_empty_counterexamples(self):
+        for examples in ([],None):
+            s=self.state.copy()
+            s['rounds']=[]
+            with tempfile.TemporaryDirectory() as loc, patch.object(c,'DIR',Path(loc)),patch.object(c,'save'):
+                answers={k:dict.fromkeys(c.FIELDS,'offen') for k in c.ROLLEN}
+                answers['Entwickler']='function inspect(input){return "invalid"}'
+                checks=dict(ok=True,passed=1424,total=1424,repeat=1424,examples=examples)
+                self.assertTrue(c.finish(s,'fundus','fundus-1','abc',answers,checks))
+                self.assertIsNone(s['rounds'][0]['example'])
+                with self.assertRaises(Exception):
+                    c.finish(s,'fundus','fundus-1','abc',answers,checks)
+
+    def test_priority_and_bounds(self):
+        s=self.state
+        s['rounds']=[dict(id=k,technical=False) for k in list(c.MODULE)[:5] for _ in range(3 if k!='fundus' else 2)]
+        order=[]
+        for m in c.schedule(s,'labor'):
+            order.append(m)
+            s['rounds'].append(dict(id=m,technical=m=='niveau'))
+        self.assertEqual(order[:7],list(c.MODULE)[5:])
+        self.assertEqual(order.count('fundus'),1)
+        self.assertEqual(order.count('niveau'),1)
+        self.assertEqual(max(order.count(m) for m in order),3)
+
+    def test_unknown_head_no_recovery(self):
+        with patch.object(c,'collect') as provider:
+            with self.assertRaises(Exception):
+                c.recover(self.state,'unknown',[],None)
+            provider.assert_not_called()
