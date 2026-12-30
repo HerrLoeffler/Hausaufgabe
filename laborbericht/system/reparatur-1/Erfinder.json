@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die vorliegende Probe zeigt einen nachweislichen Fehler im Schritt „Gleiche Bedienwege“: doppelte Pflichtaktionen werden nur auf Vorhandensein, nicht auf Häufigkeit geprüft. Der ähnlichste Fehlschlag ist genau der übergebene Gegenfall mit required=[\"A\",\"A\"] und touch=[\"A\"], der fälschlich als gleichwertig endet.",
+    "annahme": "Die kleinste wirksame Änderung ist eine Häufigkeitsprüfung je Aktion statt einer bloßen Mengenprüfung; Eingabe: required/touch/keyboard, Regel: Vorkommen müssen je Kanal mindestens so oft vorliegen wie gefordert, Ausgabe unverändert als bisheriger Entscheidungsstring. Rücknahmebedingung: wenn der bestehende Kontrollfall zur Reihenfolge oder ein schon bestandener Kontrollfall danach kippt, darf die Übernahme nicht erfolgen.",
+    "gegenfall": "Der auslösende Fall ist belegt: dieselbe Aktion wird zweimal gefordert, aber in touch nur einmal nachgewiesen; erwartet ist „touch“, tatsächlich steht im Befund „equivalent“. Ohne erneute Gegenprobe nach der Änderung ist die Reparatur nicht belegt.",
+    "naechsterSchritt": "Genau diesen Prüfschritt im Labor isoliert ändern und zuerst nur den belegten Gegenfall erneut gegen die stärkste vorhandene Fassung laufen lassen. Besteht er, sofort den bestehenden Reihenfolge-Kontrollfall unverändert wiederholen; bei Rückfall oder zwei erfolglosen Reparaturen bleibt der Befund offen und der nächste offene Schritt wird bearbeitet.",
+    "offen": "Es fehlt der Controller-Beleg für das erneute Ergebnis nach der Änderung und für den unveränderten Kontrollfall. Ebenfalls unbewiesen und als fehlende Schnittstellen sichtbar bleiben Remy-Übernahme, sichere Abgabe, Korrekturbindung an dieselbe Revision sowie die Lehrkraftsicht in der Administration."
+  },
+  "request": "58105c750c199ede27532700e12c00c3572896f8af894c421b0b279f99af17ef",
+  "status": "completed"
+}
