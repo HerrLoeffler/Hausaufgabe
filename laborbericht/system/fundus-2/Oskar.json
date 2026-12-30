@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der beauftragte Prüfschritt ist die Objektprüfung: Eingaben mit Fremdprototypen sollen nicht automatisch als gültig durchgehen. Als bisher funktionierende Kontrolle liegt die Trennung von invalid, known, rejected, transfer und gap vor.",
+    "annahme": "Die Rücknahme würde ausgelöst, wenn ein zulässiger Gegenfall mit korrekten Pflichtfeldern fälschlich auf invalid fällt oder ein unzulässiger Fremdprototyp fälschlich akzeptiert wird. Ich nehme an, dass genau diese Objektprüfung der zu fixierende Infrastrukturfehler ist.",
+    "gegenfall": "Gleiche Texte nach Normalisierung und passende Pflichtfelder, aber input.variant oder candidate als Nicht-Array-Objekt mit Fremdprototyp. Erwartet ist fachliche Auswertung, tatsächlich wurde invalid gemeldet.",
+    "naechsterSchritt": "Den gleichen Fall vor und nach der Änderung erneut prüfen und den bisherigen Kontrollfall unverändert mitlaufen lassen. Nur wenn der Gegenfall kippt und der Kontrollfall stabil bleibt, darf die Änderung übernommen werden.",
+    "offen": "Es fehlt ein direkter Vorher-Nachher-Beleg derselben Revision. Ebenso fehlen sichtbare Nachweise für Lehrkraftsicht, Remy/Emmi-Überarbeitung und eine unabhängige Wilma-Prüfung."
+  },
+  "request": "2dbf272e04d5d36628c234fbb8bdcd549fe016d63572189a14313be256877d26",
+  "status": "completed"
+}
