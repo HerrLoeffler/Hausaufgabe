@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Bewährt ist die Trennung von invalid, failed, missing, collision und covered sowie die Bindung an die aktuelle Revision. Der stärkste Widerspruch ist, dass Zusatzschlüssel in variant nicht als invalid erkannt werden.",
+    "annahme": "Ich nehme an, der beauftragte Schritt ist die frühe Struktursperre für variant und evidence.variant. Als funktionierender Kontrollfall gilt die Revisionsbindung mit sonst korrekter Eingabe.",
+    "gegenfall": "EINWAND Eingabe: variant={id:\"v\",seed:0,revision:\"r\"}, required=[\"g\"], evidence=[{variant:{id:\"v\",seed:0,revision:\"r\",extra:\"x\"},gate:\"g\",receipt:\"b\",passed:true}]. Soll: invalid; Ist: missing.",
+    "naechsterSchritt": "Die Prüfung von variant und evidence.variant auf genau die drei erlaubten Schlüssel verschärfen und dieselbe Gegenprobe erneut ausführen. Danach den bisherigen Kontrollfall erneut prüfen, damit kein Rückfall verborgen bleibt.",
+    "offen": "Ein ausgeführter Nachweis für den kleinsten Änderungs-und-Rücknahme-Fall fehlt. Offen bleiben auch die getrennten Schnittstellen für Remy-Übernahme, Emmi-Änderung, Wiederöffnung und unabhängige Wilma-Korrektur."
+  },
+  "request": "18647ef3141a1ad434cb827f8191be45e0f54a6649c6d4aa477695cd30c46cbc",
+  "status": "completed"
+}
