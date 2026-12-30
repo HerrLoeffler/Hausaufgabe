@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Stärkste vorhandene Methode ist der Vergleich von base, edit und undo mit den Ausgaben invalid, stale, recheck, lost und restored. Der ähnlichste Fehlschlag ist die rekursive Prüfung von data ohne Zyklusschutz; dadurch fehlt ein Vertragsstring, und bei unverändertem edit löst gleiche rule trotzdem recheck statt restored aus.",
+    "annahme": "Kleinste wirksame Änderung: nur den Prüfpfad für Datenvergleich härten, erstens zyklische Strukturen mit besuchten Referenzen als invalid beenden und zweitens recheck nur bei sichtbarer Änderung von prompt oder data auslösen. Die größere Alternative wäre eine neue Inhaltskennung je Fassung; sie ist aufwendiger, stärker schnittstellenabhängig und für andere Fächer nicht nötiger als der lokale Vergleichsfix.",
+    "gegenfall": "Eingabe: gültiges input mit zyklischem base.data oder mit edit nur neuer revision bei sonst gleicher prompt, gleicher data und gleicher rule. Regel und Ausgabe: vor allen Fachregeln invalid bei Zyklus, sonst restored ohne sichtbare Änderung; Rücknahmebedingung: undo bleibt nur übernommen, wenn revision, prompt, rule und data exakt zu base zurückkehren.",
+    "naechsterSchritt": "Ändere nur isValidJson und die recheck-Bedingung, bewahre die übrige Reihenfolge und prüfe danach denselben Gegenfall sowie den Rückfall auf bereits bestandene Fälle erneut. Fehlende Schnittstellen ausdrücklich: kein vorliegender Beleg für Editor-Änderung in Emmi, sichere Abgabe, Korrekturbindung an dieselbe Revision und getrennte Übernahme nach Remy.",
+    "offen": "Es fehlt der Controller-Beleg, dass der Zyklusfall nun invalid liefert und dass unverändertes edit nicht mehr recheck auslöst. Ebenfalls offen ist der Nachweis für Ein- und Ausgabe an den Anschlüssen Editor, Abgabe und Korrektur derselben Revision."
+  },
+  "request": "2d9dd92928ed02a42804a9bbd727c161445307e30fd35f9381c3be67c5ac405c",
+  "status": "completed"
+}
