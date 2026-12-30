@@ -7431,16 +7431,22 @@
       "usd": 31048,
       "status": "completed",
       "responseHash": "0f6869319be944d0e26fe1063dd0464668d4f827a594c3b26432ffe9269dfb92"
+    },
+    {
+      "key": "system/abgabe-2/Kritiker",
+      "request": "d472d000a5329b4ae4e9394a21ccac3d814b4b32dc5bdad02474a56178a03638",
+      "model": "gpt-5.4-2026-03-05",
+      "hold": 86468,
+      "inputCap": 19187,
+      "outputCap": 1900,
+      "input": 3922,
+      "output": 1652,
+      "usd": 34585,
+      "status": "completed",
+      "responseHash": "241f4433c2c071b10bc0e5722a022f48383fe6e5a38868b3a1ba166a3c8cb5aa"
     }
   ],
-  "pending": {
-    "key": "system/abgabe-2/Kritiker",
-    "request": "d472d000a5329b4ae4e9394a21ccac3d814b4b32dc5bdad02474a56178a03638",
-    "model": "gpt-5.4-2026-03-05",
-    "hold": 86468,
-    "inputCap": 19187,
-    "outputCap": 1900
-  },
+  "pending": null,
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -8382,7 +8388,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/abgabe-2/Kritiker reserviert",
+  "stage": "system/abgabe-2/Kritiker verbucht",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {

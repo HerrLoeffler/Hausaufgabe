@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Probe führt nach Vertrag zu 'duplicate'; die Implementierung tut das. Der Schritt trennt zudem 'stale', 'conflict' und fremde Versuche über student+attempt im sichtbaren Code.",
+    "annahme": "Ich bewerte nur den JSON-Vertrag von inspect, nicht Freigabe- oder UI-Nachweise. Zusatzfelder gelten als zu ignorieren, solange Pflichtfelder gültig bleiben.",
+    "gegenfall": "Kein reproduzierbarer Vertragsbruch aus den übergebenen JSON-Daten nachweisbar. Für einen Einwand fehlen ein passender Gegenfall aus den zehn Familien und ein unabhängiger Prüfnachweis.",
+    "naechsterSchritt": "Jetzt die Gegenprobe für dieselbe Probevariante mit gleicher student+attempt, aber geändertem answer oder variant, als 'conflict' messen. Danach Wiederholung mit anderem student oder attempt als 'new' gegen dieselbe Revision prüfen.",
+    "offen": "Es fehlt der belegte Vergleich über alle zehn Familien mit 20 Startwerten sowie zwei unbekannten Grenzfällen. Es fehlen außerdem die ausdrücklich geforderten Schnittstellennachweise zu Revisionbindung, Import älterer Proben und Praxisprüfungen außerhalb von inspect."
+  },
+  "request": "d472d000a5329b4ae4e9394a21ccac3d814b4b32dc5bdad02474a56178a03638",
+  "status": "completed"
+}
