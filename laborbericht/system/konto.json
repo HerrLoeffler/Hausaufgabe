@@ -6861,7 +6861,14 @@
       "responseHash": "cf48a580c89f15e2553557ed1a039212b413911c659d9ae0fc37a5cf2b06835b"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/abgabe-1/Testschueler",
+    "request": "9b7e2a622cf9aec7744ca9ae3cc3ce7799e60f63398bfc183446f13cd5935fbd",
+    "model": "gpt-5.4-mini-2026-03-17",
+    "hold": 21979,
+    "inputCap": 4571,
+    "outputCap": 1900
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -7567,7 +7574,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/abgabe-1/Entwickler verbucht",
+  "stage": "system/abgabe-1/Testschueler reserviert",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
