@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Vertrag trennt invalid, stale, recheck, lost und restored bereits fachlich sinnvoll. Was noch fehlt, ist ein Schutz gegen zyklische Daten vor der Tiefenprüfung; dann kann eine Textänderung neu geprüft und eine echte Rücknahme sauber als restored erkannt werden.",
+    "annahme": "Ich nehme an, dass der Fehler im Vergleich von Daten liegt und nicht in der Fachlogik. Außerdem nehme ich an, dass Emmi bei Änderung und Rücknahme dieselbe Fassung wiedersehen muss wie in base.",
+    "gegenfall": "Ein Fall mit base.data als selbstreferenzierendem Objekt darf nicht in Rekursion oder Fehler enden, sondern muss invalid liefern. Ein unveränderter edit-Fall darf nicht recheck auslösen, wenn nur die revision neu ist.",
+    "naechsterSchritt": "Zuerst den zyklischen Datenfall vor jeder Tiefenprüfung abfangen und dafür invalid zurückgeben. Danach den minimalen Emmi-Fall mit geänderter prompt und anschließender undo-Rücknahme gegen base prüfen.",
+    "offen": "Es fehlt der ausgeführte Controller-Nachweis für den zyklischen Fall und für den minimalen Änderungs-und-Rücknahme-Fall. Offen bleibt auch, ob die bestehende Abgrenzung von recheck und restored nach dem Fix in der Praxis trägt."
+  },
+  "request": "604ac288e2123f21757ae91c210e9a838b9453b77ae3fb2a26ea223bad3b1cd6",
+  "status": "completed"
+}
