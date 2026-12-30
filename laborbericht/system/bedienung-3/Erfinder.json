@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Im vorhandenen Schritt inspect wurde der nachgewiesene Fehler aus der Werkbank-Probe „bedienung“ bereits auf Häufigkeiten statt bloßes Vorhandensein eingegrenzt. Damit ist genau der Gegenfall mit doppelt geforderter Aktion am Datenfluss touch/keyboard angesprochen.",
+    "annahme": "Die kleinste wirksame Änderung ist die Regel: required gegen touch und keyboard mit Mehrfachzählung prüfen; Eingabe sind die drei Arrays, Ausgabe bleibt die erste Hürde oder equivalent. Rücknahmebedingung ist jeder Rückfall eines bisher bestandenen Kontrollfalls, besonders beim bekannten Reihenfolgefall.",
+    "gegenfall": "Der ähnliche Fehlschlag ist der belegte Fall {required:[\"A\",\"A\"], touch:[\"A\"], keyboard:[\"A\",\"A\"]} mit bisherigem Ist „equivalent“ statt Soll „touch“. Für die tatsächlich übergebene Probe bleibt der Anschluss derselbe: gleiche Denkhandlung auf kleinem Gerät ohne Farbe und Zeitdruck muss erst nach vollständigem Nachweis als equivalent gelten.",
+    "naechsterSchritt": "Führe genau zwei Controller-Prüfungen auf derselben Revision aus: erst den belegten Doppelungs-Gegenfall, dann den bereits bestandenen Reihenfolge-Kontrollfall unverändert. Gib der Lehrkraft danach einen kurzen Befund mit Eingabe, Soll/Ist vor der Änderung und nächstem technischen Anschluss.",
+    "offen": "Es fehlt der Controller-Beleg, dass die reparierte Fassung den Doppelungs-Gegenfall jetzt wirklich auf touch oder keyboard setzt und den Reihenfolgefall nicht verschlechtert. Ebenfalls fehlen Schnittstellenbelege für Remy-Übernahme, Emmi-Änderung mit Rücknahme sowie die Lehrkraftansicht des Befunds."
+  },
+  "request": "2e9a220d5a1c4228fe331c6895d9a0da139de7ec656082a3fb275e6f2398dc5b",
+  "status": "completed"
+}
