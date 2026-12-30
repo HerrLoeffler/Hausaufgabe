@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Schnittstelle trennt bereits duplicate, conflict und neue Abgaben nach student, attempt und Variante. Als vorhandene Kontrolle dient die Werkbankprobe mit identischer Variante und gleicher Abgabe.",
+    "annahme": "Der gesuchte Infrastrukturfehler ist die fehlende saubere Behandlung einer geänderten Abgabe unter derselben Abgabekennung. Dann muss der Vergleich stale statt duplicate erkennen.",
+    "gegenfall": "Wenn dieselbe Probe unverändert erneut gesendet wird, darf das Ergebnis gleich bleiben; ändert sich nur der Inhalt unter derselben Kennung, muss ein abweichender Befund erscheinen. Bleibt beides gleich, fehlt der Nachweis für die Trennung.",
+    "naechsterSchritt": "Die Probe zweimal testen: einmal unverändert wiederholen und einmal unter gleicher Abgabekennung den Inhalt ändern. Danach die Rückmeldung mit der bestehenden duplicate-Kontrolle vergleichen und die stärkste funktionierende Fassung behalten.",
+    "offen": "Offen sind die Praxisnachweise für Remy-Übernahme, Emmi-Änderung, Wiederöffnen auf anderem Gerät und die unabhängige Wilma-Bewertung. Außerdem fehlt der Beleg, dass eine Rücknahme bei einem Kontrollfall wirklich die Übernahme stoppt."
+  },
+  "request": "9608762c4362e97370c00714143cae2579d15ec12c2be6463e54fd3c36a8fb31",
+  "status": "completed"
+}
