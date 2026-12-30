@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Schritt prüft die geforderte Reihenfolge der Fachregeln und trennt Überschneidung mit Interaktion von Überschneidung ohne Interaktion. Für das Entwicklungsziel reicht das nur, wenn die Antworten wirklich typgenaue JSON-Beobachtungen sind.",
+    "annahme": "Ich nehme an, dass nur echte JSON-Werte als Messmaterial zulässig sind und null nur als ganze Antwort verboten ist. Ich nehme außerdem an, dass der Controller die Praxisbelege für Lehrkraft, Lernende, Remy, Emmi und Wilma getrennt nach Revision liefert.",
+    "gegenfall": "EINWAND Eingabe: withAction.good enthält ein Date-Objekt, etwa {\"variant\":{\"id\":\"v\",\"seed\":0,\"revision\":\"r\"},\"action\":\"x\",\"withAction\":{\"good\":[DATE],\"bad\":[{\"a\":1}]},\"withoutAction\":{\"good\":[{\"b\":1}],\"bad\":[{\"c\":1}]}}; Soll: 'invalid', weil DATE kein JSON ist; Ist: Die Implementierung akzeptiert solche Objekte als gültig und kann 'simplify' oder 'necessary' zurückgeben.",
+    "naechsterSchritt": "Den Validierungsschritt im vorhandenen Datenfluss auf echte JSON-Strukturen mit Plain-Object-Prüfung begrenzen und den Einwand mit derselben Revision erneut prüfen. Danach erst die fachliche Aussage zur Interaktionsnotwendigkeit für Wilma und Lehrkraft ausgeben.",
+    "offen": "Es fehlt der Praxisnachweis, dass nach Remy- oder Emmi-Änderung Niveau, Testeignung und Bewertung derselben Revision noch zusammenpassen. Es fehlen auch die ausdrücklich benannten Schnittstellenbelege für blinde Bedienprobe ohne Lösung, Gerätewechsel, Touch und Tastatur sowie unabhängige Wilma-Korrektur."
+  },
+  "request": "e7891aa1e36452cb3a9a6c4ec97e15deb03139bfa4028cc621c9d0ea15b93e97",
+  "status": "completed"
+}
