@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Probe zeigt einen prüfbaren Revisionsabgleich im JSON-Vertrag; dabei bleiben nach der Änderung die Felder „Punkte“ und „Text“ erneut prüfpflichtig. Für kleine Geräte mit Touch und Tastatur fehlt aber noch ein direkter Praxisbeleg.",
+    "annahme": "Ich nehme an, dass der aktuelle Schritt die Bedienhürde „small/touch/keyboard“ prüfen soll und nicht die Fachantwort selbst. Außerdem nehme ich an, dass Remy-Übernahme und spätere Freigabe getrennt bleiben müssen.",
+    "gegenfall": "Ein Gegenfall liegt vor, wenn identische Eingaben unter derselben Revision nicht mehr dieselbe Ausgabe ergeben oder wenn die Touch-/Tastaturprüfung nur als Gleichwertigkeitscheck statt als echte Hürde geprüft wird. Dann wäre der Nachweis für den beauftragten Schritt nicht tragfähig.",
+    "naechsterSchritt": "Die nächste unbekannte Gegenprobe nur auf small, touch und keyboard gegen die bestehende Prüflogik laufen lassen und den Befund getrennt für jede Hürde festhalten. Danach die aktuelle Revision mit der bisher funktionierenden Kontrolle vergleichen.",
+    "offen": "Es fehlt noch der direkte Nachweis auf realer Gerätebedienung sowie die getrennte Prüfung von Remy-Erstellung, Emmi-Änderung und Wilma. Auch die Lehrkraftsicht mit verständlichem Befund und nächstem Schritt ist noch nicht belegt."
+  },
+  "request": "b00061aed7f84d671b66c880ebbe09e062614c5bbcd66de420aa191d0beadd4f",
+  "status": "completed"
+}
