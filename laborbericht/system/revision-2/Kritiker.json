@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Prüfung auf ungültige Daten traversiert data rekursiv ohne Schutz gegen Zyklen. Damit ist nicht belegt, dass inspect für jeden ungültigen Eingabefall den Vertragswert zurückgibt.",
+    "annahme": "Ein zyklischer Verweis in base.data, edit.data oder undo.data ist nach Vertrag ungültig und müsste daher 'invalid' ergeben. Stattdessen bricht die Rekursion vor einer String-Rückgabe ab.",
+    "gegenfall": "EINWAND Eingabe: input mit gültiger variant sowie base, edit, undo; dabei ist base.data ein nichtleeres Objekt mit self-Verweis auf sich selbst, edit und undo sonst gültig. Soll: 'invalid'; Ist: keine definierte String-Rückgabe, sondern Rekursionsabbruch/Fehler vor den Fachregeln.",
+    "naechsterSchritt": "Zyklenerkennung zentral in isValidJson und deepEqual ergänzen und denselben Fall erneut prüfen. Erst danach den beauftragten Emmi-Fall mit Textänderung, Rücknahme und Revisionsverwechslung weiter widerlegen.",
+    "offen": "Ein ausgeführter Praxisnachweis für diesen Gegenfall wurde nicht übergeben. Ebenso fehlt der Beleg, dass dieselbe Revision in den geforderten externen Prüfwegen bestanden wurde."
+  },
+  "request": "9b2db44e5832ff8b1fa748c74dd80461a1874e81af9646617da42d61cc645a22",
+  "status": "completed"
+}
