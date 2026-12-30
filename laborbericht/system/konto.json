@@ -5327,7 +5327,14 @@
       "responseHash": "51856355c9fdfc343cfd2e5bd94d950fc4c0181222be97057aa8a783f71976a7"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/uebernahme-2/Kritiker",
+    "request": "0cbeda35caef3a23f3c5cca55258e06065824d2740ebcaf1d5691699ad18ce02",
+    "model": "gpt-5.4-2026-03-05",
+    "hold": 82770,
+    "inputCap": 17708,
+    "outputCap": 1900
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -5380,7 +5387,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/uebernahme-2/Testschueler verbucht",
+  "stage": "system/uebernahme-2/Kritiker reserviert",
   "run": 52656263182,
   "status": "In Arbeit"
 }
