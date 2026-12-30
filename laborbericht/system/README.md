@@ -1,8 +1,8 @@
 # Laborprozess
 
-**In Arbeit** · Laborauftrag übernommen
+**In Arbeit** · system/wiederanlauf-1/Oskar reserviert
 
-506 API-Belege, 8.647251 USD kalkuliert. Mit allen Reservierungen und Puffern höchstens 20.9975 EUR von einmalig 30 EUR.
+506 API-Belege, 8.647251 USD kalkuliert. Mit allen Reservierungen und Puffern höchstens 21.0458 EUR von einmalig 30 EUR.
 Der alte Timeout bleibt ungeklärt und vollständig gesperrt. Keine Rechnung. Keine Freigabe.
 
 | Prozess | Änderung | Technische Proben | Entscheidung |
