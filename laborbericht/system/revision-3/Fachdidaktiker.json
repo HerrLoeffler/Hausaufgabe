@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Schritt sperrt alte Bewertung bei geänderter Aufgabenfassung nur dann sicher, wenn Text oder Daten geändert wurden und Revision oder Prüfbeleg nicht neu sind. Für Rücknahme prüft er die vier vertraglichen Felder strikt gegen base und meldet sonst Verlust.",
+    "annahme": "Ich nehme an, Revision und rule sind die einzigen zulässigen Nachweise für eine neue Fachprüfung nach Remy- oder Emmi-Änderung. Ich nehme ferner an, dass Niveau, Lösung, Punkte und Antwortweg vollständig in prompt oder data abgebildet sind.",
+    "gegenfall": "Kein konkreter Vertragsfehler aus dem vorliegenden Code sicher belegbar. Didaktisch bleibt aber riskant, dass eine bloße Interaktionsvereinfachung dieselbe Datenstruktur behalten kann und dann fachliche Trennschärfe zwischen richtiger und plausibel falscher Strategie außerhalb dieser Schnittstelle unsichtbar bleibt.",
+    "naechsterSchritt": "Verbessere genau diese Sperre um einen revisionsgebundenen Prüf-Fingerabdruck für Niveau, Bewertungsfassung, Antwortweg und Bedienform; ohne neuen Beleg immer recheck. Zeige der Lehrkraft danach nur drei Zustände: trägt, scheitert, menschliche Entscheidung offen.",
+    "offen": "Es fehlt der Praxisnachweis für blinde Bedienprobe ohne Lösung, Touch und Tastatur, echte synthetische Abgabe, unabhängige Wilma-Korrektur und Wiederöffnung auf anderem Gerät derselben Revision. Es fehlt auch eine explizite Schnittstelle, die nach Textänderung die Trennbarkeit von richtiger und plausibel falscher Strategie sowie die faire Beurteilbarkeit ohne Interaktion belegt."
+  },
+  "request": "1d7b1259c49db034cea1c33e857af46eb9c57373694118d5c946b02c4ab06690",
+  "status": "completed"
+}

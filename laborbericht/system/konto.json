@@ -5728,16 +5728,22 @@
       "usd": 34530,
       "status": "completed",
       "responseHash": "e72be41751fef12ec106c7f16ea06d5082a29f55b331a8dc06563d289ec83411"
+    },
+    {
+      "key": "system/revision-3/Fachdidaktiker",
+      "request": "1d7b1259c49db034cea1c33e857af46eb9c57373694118d5c946b02c4ab06690",
+      "model": "gpt-5.4-2026-03-05",
+      "hold": 84858,
+      "inputCap": 18543,
+      "outputCap": 1900,
+      "input": 3767,
+      "output": 1895,
+      "usd": 37843,
+      "status": "completed",
+      "responseHash": "bce74b6f03265a80ec55685f6884c48fe283c076f4e564f9d49e595446b364e4"
     }
   ],
-  "pending": {
-    "key": "system/revision-3/Fachdidaktiker",
-    "request": "1d7b1259c49db034cea1c33e857af46eb9c57373694118d5c946b02c4ab06690",
-    "model": "gpt-5.4-2026-03-05",
-    "hold": 84858,
-    "inputCap": 18543,
-    "outputCap": 1900
-  },
+  "pending": null,
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -5933,7 +5939,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/revision-3/Fachdidaktiker reserviert",
+  "stage": "system/revision-3/Fachdidaktiker verbucht",
   "run": 52656263182,
   "status": "In Arbeit"
 }
