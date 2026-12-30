@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung prüft JSON-Antworten rekursiv mit isJsonValue und verwirft dabei jedes null auch in verschachtelten Arrays oder Objekten. Der Vertrag verbietet nur die Antwort null selbst, nicht ausdrücklich null als inneren JSON-Wert.",
+    "annahme": "Damit entsteht eine ungerechtfertigte Ablehnung gültiger Eingaben mit verschachteltem null. Die gemeldete unzulässige Abhängigkeit ist damit nicht belegt, dieser Regelbruch aber schon.",
+    "gegenfall": "EINWAND Eingabe: {\"variant\":{\"id\":\"v\",\"seed\":0,\"revision\":\"r\"},\"action\":\"x\",\"withAction\":{\"good\":[{\"a\":null}],\"bad\":[1]},\"withoutAction\":{\"good\":[2],\"bad\":[3]}}. Soll: fachlich prüfen und hier \"simplify\" liefern, Ist: \"invalid\".",
+    "naechsterSchritt": "Den Prüfschritt auf den obersten Antwortwert begrenzen: Antwort selbst darf nicht null sein, verschachtelte JSON-null bleiben erlaubt. Danach dieselbe Eingabe und eine echte Top-Level-null-Gegenprobe erneut ausführen.",
+    "offen": "Es fehlt der Praxisnachweis der Gegenprobe nach der Reparatur. Ungeprüft bleiben Abbruch, doppeltes Senden und Revisionsverwechslung außerhalb dieser Funktion."
+  },
+  "request": "ce5ee705c8b0fc443df51ad0735e628350b0dbb15cbe4480de15a68bf218fa4c",
+  "status": "completed"
+}
