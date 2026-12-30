@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Werkbank-Probe in source.probe verlangt bei identischer variant, student, attempt, rule, seq und answer den Ausgang 'synced'. Aus dem Code folgt dafür derselbe Pfad: nach gültiger Prüfung entscheidet der Gleichstand über jsonEqual auf 'synced'.",
+    "annahme": "Der beauftragte Schritt ist die revisionsgebundene Trennung von local und remote zur Vermeidung von Vermischung und Datenverlust beim Gerätewechsel. Der vorliegende Code bildet den Vertragskern dafür knapp und ohne offensichtliche Abhängigkeit von Namen, Reihenfolge oder Seed-Sonderfällen ab.",
+    "gegenfall": "Kein konkret reproduzierbarer Vertragsbruch ist aus den übergebenen Daten allein nachweisbar. Ein Einwand ohne Controller-Beleg für eine JSON-Eingabe wäre nur Vermutung.",
+    "naechsterSchritt": "Als Nächstes denselben Schritt mit Gegenmustern aus restore, revise und student gegen den Controller prüfen: gleicher Inhalt doppelt senden, gleicher seq mit anderer answer, gleiche attempt mit anderer revision. Übernahme nur, wenn kein Rückfall in der Werkbank-Probe und in den Gegenproben entsteht.",
+    "offen": "Es fehlt der Nachweis aus dem Labor für den verlangten Vergleich über alle zehn Familien mit allen 20 Startwerten sowie zwei unbekannten Grenzfällen. Sichtbar fehlen außerdem die externen Praxisbelege und die ausdrücklich zu zeigenden Schnittstellen für private Remy-Übernahme, spätere Freigabe und Revisionsbindung."
+  },
+  "request": "c5978f62d7f64678158b65e03059af6b078cdbee1f840dcca20042dca9f576fd",
+  "status": "completed"
+}
