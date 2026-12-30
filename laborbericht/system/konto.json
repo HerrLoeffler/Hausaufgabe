@@ -7008,6 +7008,48 @@
         "Wissensmanager"
       ],
       "revision": "7e774a98fe6ffea4e08d014e4f12b3b9bf3c4831b127e608e80566c0e0c29476"
+    },
+    {
+      "id": "fundus",
+      "title": "Bekannte und verworfene Wege",
+      "version": "fundus-2",
+      "nonce": "7a00a9c65d9ad2390e474829",
+      "passed": 1424,
+      "total": 1424,
+      "repeat": 1424,
+      "technical": false,
+      "reason": "Einwand muss unabhängig geprüft werden",
+      "example": null,
+      "decision": "Reparatur erforderlich",
+      "objections": [
+        [
+          "Kritiker",
+          "EINWAND Eingabe: inspect({variant:Object.assign(Object.create({x:1}),{id:'v',seed:0,revision:'r'}),candidate:{action:'a',evidence:'e',subject:'s'},known:[]}). Soll: 'invalid', weil variant kein erlaubtes Objekt ist; Ist: 'gap'."
+        ],
+        [
+          "Fachdidaktiker",
+          "EINWAND: Eingabe mit input.variant, input.candidate oder known-Einträgen als Objekt mit Fremdprototyp, aber mit gültigen Feldern; Soll: 'invalid' nach Vertrag, Ist: z. B. 'gap' oder Fachtreffer. Reproduzierbar, weil isRecord jedes Nicht-Array-Objekt akzeptiert statt nur null- oder Standardprototyp."
+        ],
+        [
+          "Wissensmanager",
+          "EINWAND Eingabe: input.variant oder input.candidate ist ein gültiges Nicht-Array-Objekt mit Fremdprototyp, alle Pflichtfelder sind gesetzt und die Texte passen nach Normalisierung; Soll: fachliche Auswertung wie known oder gap, Ist: 'invalid'."
+        ]
+      ],
+      "observation": "Die Fachlogik unterscheidet known, rejected, transfer und gap korrekt nach normalisierten Texten. Der beauftragte Schritt ist die Objektprüfung vor der Fachlogik.",
+      "next": "Die Objektprüfung am Vertrag ausrichten und denselben Gegenfall erneut prüfen. Danach den bisherigen Kontrollfall unverändert mitlaufen lassen.",
+      "risks": "Der direkte Vorher-Nachher-Beleg derselben Revision fehlt. Ebenfalls fehlen sichtbare Praxisnachweise für Lehrkraftsicht, Remy, Emmi und unabhängige Wilma-Korrektur.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "recovered": true,
+      "revision": "24b56d7665a8fa692c3b9c6dc9360ae28326006dbcf0b1cdee2eb9f5ff6d6e5d"
     }
   ],
   "orders": [
@@ -7018,7 +7060,15 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/fundus-2/Wissensmanager verbucht",
+  "stage": "Fundus 2 aus den gespeicherten Belegen wiederhergestellt",
   "run": 52656263182,
-  "status": "In Arbeit"
+  "status": "Wiederhergestellt",
+  "recovery": {
+    "origin": "a91498074d6292e0541f891fb7aae8d4c12913f7",
+    "run": 52656263182,
+    "stage": "system/fundus-2/Wissensmanager verbucht",
+    "reason": "IndexError bei leerer Fehlerliste",
+    "restored": "fundus-2",
+    "newCharges": 0
+  }
 }

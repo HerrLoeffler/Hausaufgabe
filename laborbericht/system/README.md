@@ -1,12 +1,13 @@
 # Laborprozess
 
-**In Arbeit** · system/fundus-2/Wissensmanager verbucht
+**Wiederhergestellt** · Fundus 2 aus den gespeicherten Belegen wiederhergestellt
 
 506 API-Belege, 8.647251 USD kalkuliert. Mit allen Reservierungen und Puffern höchstens 20.9975 EUR von einmalig 30 EUR.
 Der alte Timeout bleibt ungeklärt und vollständig gesperrt. Keine Rechnung. Keine Freigabe.
 
 | Prozess | Änderung | Technische Proben | Entscheidung |
 |---|---|---|---|
+| Bekannte und verworfene Wege | [fundus-2](fundus-2/bericht.json) | 1424/1424 | Reparatur erforderlich |
 | Bekannte und verworfene Wege | [fundus-1](fundus-1/bericht.json) | 0/1424 | Reparatur erforderlich |
 | Was belegt die Antwort? | [denkhandlung-3](denkhandlung-3/bericht.json) | 0/1222 | Zurückgestellt |
 | Was belegt die Antwort? | [denkhandlung-2](denkhandlung-2/bericht.json) | 0/1222 | Reparatur erforderlich |
