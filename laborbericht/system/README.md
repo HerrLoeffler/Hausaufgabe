@@ -1,12 +1,13 @@
 # Laborprozess
 
-**In Arbeit** · system/korrektur-1/Wissensmanager verbucht
+**In Arbeit** · korrektur-1 · Reparatur erforderlich
 
 529 API-Belege, 8.995081 USD kalkuliert. Mit allen Reservierungen und Puffern höchstens 21.8642 EUR von einmalig 30 EUR.
 Der alte Timeout bleibt ungeklärt und vollständig gesperrt. Keine Rechnung. Keine Freigabe.
 
 | Prozess | Änderung | Technische Proben | Entscheidung |
 |---|---|---|---|
+| Unabhängige Wilma-Kontrolle | [korrektur-1](korrektur-1/bericht.json) | 1466/1828 | Reparatur erforderlich |
 | Niveau und Testeignung | [niveau-1](niveau-1/bericht.json) | 1626/1626 | Technisch geprüft |
 | Nach Abbruch weiterarbeiten | [wiederanlauf-1](wiederanlauf-1/bericht.json) | 1828/1828 | Reparatur erforderlich |
 | Bekannte und verworfene Wege | [fundus-2](fundus-2/bericht.json) | 1424/1424 | Reparatur erforderlich |

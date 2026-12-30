@@ -1,7 +1,7 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52766804342,
-  "phase": "system/korrektur-1/Wissensmanager verbucht",
+  "phase": "korrektur-1 · Reparatur erforderlich",
   "status": "In Arbeit",
   "order": {
     "key": "0b9f576c30122027",
@@ -9,7 +9,7 @@
     "run": 52766804342,
     "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
   },
-  "updated": "2026-12-30T14:15:57.800638+00:00",
+  "updated": "2026-12-30T14:16:00.206455+00:00",
   "count": 529,
   "calculatedUSD": 8995081,
   "open": false,
@@ -663,6 +663,89 @@
       ],
       "recovered": false,
       "revision": "cd7970251291c4356993220591445c66b93111b024572c0fb7e4bc8f0105f75b"
+    },
+    {
+      "id": "korrektur",
+      "title": "Unabhängige Wilma-Kontrolle",
+      "version": "korrektur-1",
+      "nonce": "3fa2f4ee6213b663f4665b05",
+      "passed": 1466,
+      "total": 1828,
+      "repeat": 1466,
+      "technical": false,
+      "reason": "Eingabe und Referenzergebnis widersprechen sich",
+      "example": {
+        "input": {
+          "first": {
+            "reviewer": "R3044218308782723",
+            "variant": {
+              "id": "unseen-376920636853756",
+              "seed": 715409,
+              "revision": "r376920636853756"
+            },
+            "scores": {
+              "solution": 3.5,
+              "alternative": 3.5,
+              "partial": 1.5,
+              "wrong": 0,
+              "blank": null
+            }
+          },
+          "second": {
+            "reviewer": "R3044218308782723",
+            "variant": {
+              "id": "unseen-376920636853756",
+              "seed": 715409,
+              "revision": "r376920636853756"
+            },
+            "scores": {
+              "solution": 3.5,
+              "alternative": 3.5,
+              "partial": 1.5,
+              "wrong": 0,
+              "blank": null
+            }
+          },
+          "max": 3.5,
+          "variant": {
+            "id": "unseen-376920636853756",
+            "seed": 715409,
+            "revision": "r376920636853756"
+          }
+        },
+        "expected": "dependent",
+        "observed": "{\"value\":\"manual\"}"
+      },
+      "decision": "Reparatur erforderlich",
+      "objections": [
+        [
+          "Kritiker",
+          "EINWAND Eingabe: {\"max\":2,\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\"},\"first\":{\"reviewer\":\"A\",\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\",\"x\":1},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}},\"second\":{\"reviewer\":\"B\",\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}}}. Soll: \"manual\" wegen gültiger gleicher Varianten und einem null; Ist: \"stale\" wegen jsonEqual mit Zusatzfeld."
+        ],
+        [
+          "Fachdidaktiker",
+          "EINWAND Eingabe: {\"max\":2,\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\"},\"first\":{\"reviewer\":\"A\",\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\",\"legacy\":\"1\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}},\"second\":{\"reviewer\":\"B\",\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\",\"legacy\":\"1\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}}}. Soll: \"manual\" wegen zu ignorierendem Zusatzfeld und null bei blank; Ist: \"stale\"."
+        ],
+        [
+          "Wissensmanager",
+          "EINWAND Eingabe: {\"max\":2,\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\"},\"first\":{\"reviewer\":\"A\",\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\",\"x\":1},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}},\"second\":{\"reviewer\":\"B\",\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}}}. Soll: \"manual\"; Ist: \"stale\"."
+        ]
+      ],
+      "observation": "Die Funktion erkennt gültige Proben grundsätzlich und trennt Eingabeprüfung von Fachregeln. Der stärkste belegte Widerspruch ist der Variantenvergleich: Zusatzfelder in einer ansonsten gültigen Variante werden nicht ignoriert.",
+      "next": "Den Variantenvergleich auf die drei Pflichtfelder begrenzen und denselben Fall erneut prüfen. Danach die gleiche Regel noch einmal mit einer importierten Altprobe und einem zweiten Sendeversuch gegenprüfen.",
+      "risks": "Ein vollständiger Vorher-Nachher-Beleg aus einem echten Lauf fehlt hier noch. Offen bleiben außerdem die getrennten Praxisnachweise für Remy-Übernahme, Emmi-Änderung, Speichern/Wiederöffnen und menschliche Entscheidung.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "recovered": false,
+      "revision": "c246ab195c40dac60f2fcb1f1b68bcdde16cff429322acd482b576065375ff6f"
     }
   ]
 }
