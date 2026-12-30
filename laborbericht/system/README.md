@@ -1,12 +1,13 @@
 # Laborprozess
 
-**In Arbeit** · system/korrektur-3/Wissensmanager verbucht
+**In Arbeit** · korrektur-3 · Zurückgestellt
 
 601 API-Belege, 10.144450 USD kalkuliert. Mit allen Reservierungen und Puffern höchstens 24.6683 EUR von einmalig 30 EUR.
 Der alte Timeout bleibt ungeklärt und vollständig gesperrt. Keine Rechnung. Keine Freigabe.
 
 | Prozess | Änderung | Technische Proben | Entscheidung |
 |---|---|---|---|
+| Unabhängige Wilma-Kontrolle | [korrektur-3](korrektur-3/bericht.json) | 1828/1828 | Zurückgestellt |
 | Bekannte und verworfene Wege | [fundus-3](fundus-3/bericht.json) | 1424/1424 | Zurückgestellt |
 | Gleiche Bedienwege | [bedienung-2](bedienung-2/bericht.json) | 1424/1424 | Reparatur erforderlich |
 | Eine Abgabe pro Versuch | [abgabe-2](abgabe-2/bericht.json) | 1424/1424 | Technisch geprüft |

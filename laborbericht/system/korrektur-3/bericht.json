@@ -1,0 +1,33 @@
+{
+  "id": "korrektur",
+  "title": "Unabhängige Wilma-Kontrolle",
+  "version": "korrektur-3",
+  "nonce": "3fa2f4ee6213b663f4665b05",
+  "passed": 1828,
+  "total": 1828,
+  "repeat": 1828,
+  "technical": false,
+  "reason": "Einwand muss unabhängig geprüft werden",
+  "example": null,
+  "decision": "Zurückgestellt",
+  "objections": [
+    [
+      "Wissensmanager",
+      "EINWAND Eingabe: {\"first\":{\"reviewer\":\"R3377661271810101\",\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":0}},\"second\":{\"reviewer\":\"W3377661271810101\",\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}},\"max\":2,\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535\"}}. Soll: \"manual\"; Ist: \"mismatch\"."
+    ]
+  ],
+  "observation": "Die Probe mit blank=null zeigt einen reproduzierbaren Vertragsfehler: Die Funktion meldet „mismatch“, obwohl nach Regel „manual“ erwartet ist. Bewährtes bleibt die Behandlung geschlossener, gleicher Werte als „consistent“.",
+  "next": "Die Reihenfolge so ändern, dass jedes null vor Gleichheits- und Zahlenvergleich zu „manual“ führt. Danach denselben Werkbankfall und einen geschlossenen Kontrollfall erneut prüfen.",
+  "risks": "Offen bleibt der Nachweis der getrennten Praxisfälle und der zehn Familien mit allen Startwerten plus zwei unbekannten Grenzfällen. Fehlende Schnittstellen sind Befundanzeige, Revisionsbezug und die getrennte Übernahme von Entwurf und Freigabe.",
+  "roles": [
+    "Oskar",
+    "Forscher",
+    "Erfinder",
+    "Entwickler",
+    "Testschueler",
+    "Fachdidaktiker",
+    "Wissensmanager"
+  ],
+  "recovered": false,
+  "revision": "5db1c4430e0bb5304b2b2fc0c2e39f02149a0b56aa69d964913c50a199ea9dfa"
+}
