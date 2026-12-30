@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die vorhandene Funktion trennt bereits neue, doppelte und widersprüchliche Abgaben über variant, student, attempt und answer. Für identische Probe und identische Antwort ist duplicate direkt belegbar.",
+    "annahme": "Die beauftragte Lücke liegt nicht in der Grundlogik, sondern in der fehlenden Prüfung über Transportweg, Import und Wiederöffnung. Dafür braucht es noch einen Nachweis aus einem echten Remy- und Emmi-Durchlauf.",
+    "gegenfall": "Wenn eine unveränderte Wiederholung bei gleicher Abgabekennung nicht duplicate liefert, wäre der Weg falsch. Ebenso wäre es ein Fehler, wenn eine geänderte Antwort nicht conflict auslöst.",
+    "naechsterSchritt": "Die gleiche Probe einmal unverändert erneut prüfen und einmal mit gleicher student-attempt-Kennung, aber geänderter answer. Danach getrennt eine fremde Kombination testen und die Rücknahme nach Änderung erneut öffnen.",
+    "offen": "Es fehlt der Beleg für Remy beim Erstellen und Emmi beim Überarbeiten auf demselben Datenfluss. Offen ist auch, ob derselbe Befund nach Import älterer Proben und auf einem anderen Gerät gleich bleibt."
+  },
+  "request": "f3101508fc61bdb1a9b71c08a9633a0048c59ce706f5015ec5fe54a7408479cc",
+  "status": "completed"
+}
