@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Vorher führt ein Zusatzschlüssel in variant oder evidence.variant fälschlich zu „invalid“, obwohl Zusatzfelder laut Vertrag ignoriert werden sollen. Nach der Reparatur muss dieselbe Eingabe als fachlich prüfbar statt als ungültig erscheinen.",
+    "annahme": "Der Fehler sitzt in der Variantenprüfung und nicht in der Fachregel selbst. Die bisher funktionierende Kontrolle ist die Trennung von invalid, failed, missing, collision und covered auf derselben Revision.",
+    "gegenfall": "Wenn die gleiche Eingabe nach der Änderung weiterhin „invalid“ liefert, ist die Übernahme zu verwerfen. Ebenso muss die bisher bestandene Kontrollprobe mit reinem Pflichtfeldsatz unverändert bestehen bleiben.",
+    "naechsterSchritt": "Die Prüfung der Pflichtfelder auf genau id, seed und revision begrenzen und danach die Gegenprobe sowie den alten Kontrollfall erneut ausführen. Die fehlenden Schnittstellen für Remy-Übernahme, Emmi-Änderung, Wiederöffnung und unabhängige Wilma-Korrektur bleiben ausdrücklich offen.",
+    "offen": "Es fehlt ein ausgeführter Vorher-Nachher-Beleg mit derselben Revision. Für die übrigen Rollen liegen nur Hinweise, aber kein belastbarer Nachweis vor."
+  },
+  "request": "d1ad101d5cf231201bc220794572cf98dff594c24c064f865f55a7ccf7fd47ad",
+  "status": "completed"
+}
