@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Schritt erkennt nur den ersten abweichenden Hauptbereich und verhindert so stilles Weitertragen bei Verlusten. Für Lehrkraft und Wilma fehlt aber der Nachweis, welcher Teil in data, rubric oder assets zuerst verloren ging.",
+    "annahme": "Um das Entwicklungsziel zu erfüllen, muss derselbe Schritt zusätzlich einen revisionsgebundenen Teilpfad oder gleichwertigen Beleg zum ersten Verlust liefern. Die Fachentscheidung bleibt getrennt, weil Niveau, Bedienbarkeit und Bewertung damit noch nicht praxisbewiesen sind.",
+    "gegenfall": "EINWAND Eingabe: source.rubric={\"points\":{\"A\":1,\"B\":2}} und restored.rubric={\"points\":{\"A\":1}} bei sonst gleicher gültiger Struktur. Soll: der erste Verlust innerhalb der übernommenen Punkte muss nachweisbar sichtbar sein; Ist: inspect gibt nur \"rubric\" zurück.",
+    "naechsterSchritt": "Ergänze genau diesen Prüfschritt um eine lesbare Verlustspur innerhalb des zuerst betroffenen Hauptfelds, ohne die Regel invalid-vor-Fachregel zu ändern. Kennzeichne die fehlende Schnittstelle ausdrücklich, falls inspect selbst nur String bleiben darf und der Controller den Detailbeleg getrennt liefern muss.",
+    "offen": "Es fehlt ein externer Praxisnachweis derselben Revision für Remy-Import, Emmi-Änderung mit Rücknahme, Wiederöffnen auf anderem Gerät sowie unabhängige Wilma-Korrektur. Es fehlt auch der Beleg, ob nach Wegfall der Interaktion richtige und plausible falsche Strategie fachlich noch trennbar bleiben."
+  },
+  "request": "358a20ccd09bf48a7ba5f54517846208f63b1204546e87fdf82e49d4d739ee25",
+  "status": "completed"
+}
