@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die vorhandene Prüfung trennt bereits gleiche Abgabe, geänderte Antwort und fremde student-attempt-Kombination über variant, student, attempt und answer. Als Kontrolle liegt für identische Variante und identische Antwort der Fall duplicate vor.",
+    "annahme": "Die zu fixierende Infrastrukturstelle ist die Reihenfolge der Prüfungen: erst Validierung und stale, dann Gleichheit gegen gespeicherte Proben. So bleibt ein echter Änderungsfall von einer bloßen Wiederholung unterscheidbar.",
+    "gegenfall": "Wenn eine unveränderte Wiederholung bei gleicher Abgabekennung nicht mehr duplicate, sondern conflict oder new liefert, wäre die Änderung zurückzunehmen. Dasselbe gilt, wenn eine geänderte Antwort unter gleicher Abgabekennung nicht sicher conflict auslöst.",
+    "naechsterSchritt": "Den bestehenden Kontrollfall mit unveränderter Eingabe erneut ausführen und daneben eine Probe mit gleicher student-attempt-Kennung, aber geänderter answer prüfen. Danach die fremde Kombination getrennt testen, um die drei Wege duplicate, conflict und new sauber zu belegen.",
+    "offen": "Ein Beleg fehlt noch dafür, dass derselbe Befund unabhängig vom Transportweg und bei importierten Altproben unverändert entsteht. Ebenfalls offen bleibt der Nachweis für die Rücknahme einer Änderung nach Wiederöffnung auf einem anderen Gerät."
+  },
+  "request": "5644edb9d7b8475ab9563c7796435981e9e169d325114a188e8dc15aa49038c5",
+  "status": "completed"
+}
