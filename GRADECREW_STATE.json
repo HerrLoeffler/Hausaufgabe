@@ -6113,13 +6113,13 @@
       "branch": "feat/essay-live-camera-20261214",
       "stage": "staging_deployed",
       "pull_request": 470,
-      "source_commit": "ede583a9066f9ad3009f0c4666adad129a44ea0e",
+      "source_commit": "1067306d99766ae8fd6f08a914b9bbb979d2b13d",
       "handoff": "staging/essay-camera/HANDOFF.md",
-      "scope": "Scan 18 als eigenständige Testseite mit Worker, Livebild und bis zu 16 Teilansichten. Bestehende Schülerroute bleibt unverändert. 324 Kamera- und Widgettests, 28 Servertests bestanden.",
-      "ci": "GitHub coordination runs 52851981632 and 52851981629 queued at verification. Scanner checked separately.",
-      "staging": "Scan 18 /scan-18.html · 2296bbbe2bd47ecc release 1798669458713000 verified 2026-12-30. 950 assets, 949 unchanged.",
+      "scope": "Scan 19 als eigenständige Testseite mit Zuordnung bei einer sichtbaren Ecke, lokaler Schattenprüfung und sichtbarem Zielwechsel. Bestehende Schülerroute unverändert. 334 Kamera- und Widgettests sowie 28 Prüfungen im separaten Serveranhang bestanden.",
+      "ci": "GitHub coordination runs 52856041220 and 52856041307 pending at verification. Scanner checked separately.",
+      "staging": "Scan 19 /scan-19.html · 5020f6ca8be3f37d release 1798671045080000 verified 2026-12-30. 951 assets, 950 unchanged.",
       "production": "not_requested",
-      "next_action": "Auf dem iPhone in Safari mit erfundenem Text testen. Nach dem orangefarbenen Rahmen näher gehen und zurückkehren. Kamera-Info, Stabilität der Anzeige und JPEG prüfen. Keine Freigabe für echte Schülerdaten."
+      "next_action": "Auf dem iPhone in Safari ein erfundenes zweispaltiges Blatt bei wenig Licht scannen, dann unten links näher gehen und die Zeile im JPEG prüfen. Keine Freigabe für echte Schülerdaten."
     }
   ],
   "deployments": [
@@ -6780,6 +6780,22 @@
       "unchanged_files": 949,
       "device_test": "physical_ios_retest_pending",
       "evidence": "staging/essay-camera/HANDOFF.md · Independent /scan-18.html, HTTPS 200 and public SHA-256 verified. Chrome synthetic zoom 20/20, 14/14 without corners. No cloud OCR, private material or production changes."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/scan-19.html",
+      "verified_commit": "1067306d99766ae8fd6f08a914b9bbb979d2b13d",
+      "version": "5020f6ca8be3f37d",
+      "release": "1798671045080000",
+      "previous_version": "2296bbbe2bd47ecc",
+      "verified_files": 951,
+      "unchanged_files": 950,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Independent /scan-19.html, verified HTTPS 200 and public SHA-256. Chrome 20/20 including 14 without corners. No cloud OCR, private material or production changes."
     }
   ],
   "blockers": [
