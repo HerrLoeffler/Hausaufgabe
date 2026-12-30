@@ -1,0 +1,29 @@
+{
+  "id": "wiederanlauf",
+  "title": "Nach Abbruch weiterarbeiten",
+  "version": "wiederanlauf-2",
+  "nonce": "13f5f0467b3634d2a542f474",
+  "passed": 1828,
+  "total": 1828,
+  "repeat": 1828,
+  "technical": true,
+  "reason": "Unabhängige Belege bleiben offen",
+  "example": null,
+  "decision": "Technisch geprüft",
+  "objections": [],
+  "observation": "Die Implementierung trennt gültige, isolierte und synchrone Fälle passend zum Vertrag und behandelt die Werkbank-Probe mit gleicher seq und gleicher answer als synced. Die aktuelle Revision vermeidet dabei die frühere Fehltrennung über Zusatzfelder in verschachtelten Varianten.",
+  "next": "Als nächste Gegenprobe denselben Inhalt erneut senden und zusätzlich einen Fall mit gleicher Revision, aber anderer answer gegenprüfen. Danach die getrennten Praxisnachweise für Remy-Übernahme, Emmi-Änderung und Wilma-Korrektur derselben Revision im Controller belegen.",
+  "risks": "Es fehlt der echte Praxisbeleg für Gerätewechsel, Speichern, Wiederöffnen sowie Touch und Tastatur auf derselben Revision. Offen bleiben außerdem die sichtbaren Admin-Schnittstellen für importierte Altproben und die getrennte spätere Freigabe.",
+  "roles": [
+    "Oskar",
+    "Forscher",
+    "Erfinder",
+    "Entwickler",
+    "Testschueler",
+    "Kritiker",
+    "Fachdidaktiker",
+    "Wissensmanager"
+  ],
+  "recovered": false,
+  "revision": "1b44e37db7c2b385dbd6d0f33f49a45ec6200f6687b07247e9199c1367777c3c"
+}
