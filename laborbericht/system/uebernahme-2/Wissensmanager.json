@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Bewährtes: Der Vergleich meldet den ersten Unterschied in der festen Reihenfolge action, prompt, language, data, rubric, assets. Das Material zeigt aber keinen ausgeführten Controller-Beleg für den ersten Verlust beim Erstellen.",
+    "annahme": "Die beauftragte Prüfung soll auf derselben Revision die erste echte Abweichung sichtbar machen und danach erneut stabil gleich bleiben. Für die Lehrkraft fehlt noch die direkt verständliche Schnittstelle mit Beispiel und nächstem Schritt.",
+    "gegenfall": "EINWAND Eingabe: source.assets=[undefined] und restored.assets=[undefined] bei sonst gültigem input. Soll: 'invalid'; Ist: 'intact', weil ungültige verschachtelte Werte in Arrays nicht verworfen werden.",
+    "naechsterSchritt": "Nächste Gegenprobe: denselben kontrollierten Erstellungsfall mit genau einer gezielten Feldabweichung und anschließendem Wiederhollauf auf derselben Revision prüfen. Danach den gleichen Kontrollfall gegen die stärkste funktionierende Fassung erneut ausführen.",
+    "offen": "Es fehlt der ausgeführte Nachweis aus dem Controller für den ersten Verlust beim Erstellen. Offen ist auch der getrennte Praxisbeleg für Remy-Übernahme, Emmi-Änderung und die menschliche Entscheidung vor jeder Freigabe."
+  },
+  "request": "e695b55cd4fb24468c1a1c21b603454dcafdd4361db0add22ca6a3e86a573e0b",
+  "status": "completed"
+}
