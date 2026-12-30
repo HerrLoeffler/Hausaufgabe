@@ -1,0 +1,12 @@
+{
+  "answer": {
+    "beobachtung": "Ich soll die Ankunftszeit auf der Uhr einstellen und die Fahrtdauer angeben. Die sichtbaren Zeiten sind 1:20 Abfahrt und 2:25 Ankunft; daraus ergibt sich 65 Minuten.",
+    "annahme": "Ich musste annehmen, dass die Uhrzeit im 12-Stunden-Format gemeint ist. Auch die gewünschte Darstellungsform in Minuten musste ich aus dem Text erschließen.",
+    "gegenfall": "Falls „twenty past one“ anders gelesen würde, wäre die Zeit falsch eingeordnet. Dann könnte auch die Dauer falsch berechnet werden.",
+    "naechsterSchritt": "Ich würde die Ankunftszeit als 2:25 festhalten und die Dauer mit 65 Minuten angeben. Danach würde ich prüfen, ob beide Angaben zusammenpassen.",
+    "offen": "Es fehlt ein sichtbarer Nachweis für eine tatsächliche Bedienhandlung; ich kann nur die aus dem Text abgeleitete Antwort geben."
+  },
+  "request": "9b7e2a622cf9aec7744ca9ae3cc3ce7799e60f63398bfc183446f13cd5935fbd",
+  "status": "completed",
+  "reused": "system/abgabe-1/Testschueler"
+}

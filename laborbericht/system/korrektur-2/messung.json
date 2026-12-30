@@ -1,0 +1,51 @@
+{
+  "ok": false,
+  "total": 1828,
+  "passed": 1668,
+  "examples": [
+    {
+      "input": {
+        "first": {
+          "reviewer": "R3377661271810101",
+          "variant": {
+            "id": "plural",
+            "seed": 0,
+            "revision": "69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535"
+          },
+          "scores": {
+            "solution": 2,
+            "alternative": 2,
+            "partial": 1,
+            "wrong": 0,
+            "blank": 0
+          }
+        },
+        "second": {
+          "reviewer": "W3377661271810101",
+          "variant": {
+            "id": "plural",
+            "seed": 0,
+            "revision": "69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535"
+          },
+          "scores": {
+            "solution": 2,
+            "alternative": 2,
+            "partial": 1,
+            "wrong": 0,
+            "blank": null
+          }
+        },
+        "max": 2,
+        "variant": {
+          "id": "plural",
+          "seed": 0,
+          "revision": "69c816f5da67369be2a5175bde2b3fcfabd3ec923321cabebd855a60cc8f1535"
+        }
+      },
+      "expected": "manual",
+      "observed": "{\"value\":\"mismatch\"}"
+    }
+  ],
+  "repeat": 1668,
+  "reason": "Eingabe und Referenzergebnis widersprechen sich"
+}
