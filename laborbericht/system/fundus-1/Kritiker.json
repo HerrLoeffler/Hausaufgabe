@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung verwirft Nicht-Array-Objekte mit Fremdprototyp pauschal als 'invalid'. Der Vertrag nennt nur 'Objekte sind keine Arrays' und verlangt hier keine Prototypprüfung.",
+    "annahme": "Der erste nachweisliche Regelbruch ist eine ungerechtfertigte Ablehnung vor den Fachregeln. Ursache ist isRecord mit harter Einschränkung auf Object.prototype oder null.",
+    "gegenfall": "EINWAND Eingabe: input, variant, candidate und known[0] sind jeweils Nicht-Array-Objekte mit Fremdprototyp, alle Pflichtfelder sonst gültig und known[0] passt nach Normalisierung auf action, evidence und subject bei rejected=false. Soll: fachliche Auswertung und damit 'known'; Ist: 'invalid'.",
+    "naechsterSchritt": "isRecord auf 'x !== null && typeof x === \"object\" && !Array.isArray(x)' reduzieren und denselben Fall erneut prüfen. Danach die bisherigen Invalid-Fälle und die Vorrangregeln rejected/known/transfer unverändert gegenprüfen.",
+    "offen": "Die Gegenprüfung nach der Reparatur liegt nicht vor. Ein Praxisnachweis für revisionsgebundene Belege und die geforderten externen Prüfschritte fehlt im Material."
+  },
+  "request": "f26423f94d00bbf1f4b38566410b14aa1a26fdbcd3ffcda7bbbf9b4e3a96fdaa",
+  "status": "completed"
+}
