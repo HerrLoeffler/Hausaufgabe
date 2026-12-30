@@ -5234,16 +5234,22 @@
       "usd": 35423,
       "status": "completed",
       "responseHash": "f3c88cc12ba9c78bf5b0e4e1fa50bab7b20480e922b43216706dd19fa3576885"
+    },
+    {
+      "key": "system/uebernahme-1/Fachdidaktiker",
+      "request": "b5296c5d81e6a6e7402ca8ef66b52696fdb3e7104d00d93b4db4af304448daab",
+      "model": "gpt-5.4-2026-03-05",
+      "hold": 80723,
+      "inputCap": 16889,
+      "outputCap": 1900,
+      "input": 3338,
+      "output": 1377,
+      "usd": 29000,
+      "status": "completed",
+      "responseHash": "cefcd79f238f05e83c0295e5aa28e8637f39365ca86ae647cb7941c9fed76f21"
     }
   ],
-  "pending": {
-    "key": "system/uebernahme-1/Fachdidaktiker",
-    "request": "b5296c5d81e6a6e7402ca8ef66b52696fdb3e7104d00d93b4db4af304448daab",
-    "model": "gpt-5.4-2026-03-05",
-    "hold": 80723,
-    "inputCap": 16889,
-    "outputCap": 1900
-  },
+  "pending": null,
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -5262,7 +5268,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/uebernahme-1/Fachdidaktiker reserviert",
+  "stage": "system/uebernahme-1/Fachdidaktiker verbucht",
   "run": 52656263182,
   "status": "In Arbeit"
 }

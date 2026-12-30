@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Schritt prüft den Erstellungsverlust strikt vor Fachurteilen und meldet den ersten Unterschied nur auf Feldebene: action, prompt, language, data, rubric oder assets. Damit sind Teilverluste bei Punkten nur erkennbar, wenn sie in rubric liegen, und Bildverluste nur, wenn sie in assets liegen.",
+    "annahme": "Ich nehme an, dass Punkte ausschließlich in rubric und Bilder ausschließlich in assets geführt werden und dass ein Top-Level-Feldname als Nachweis genügt. Ich nehme ferner an, dass Semantik, Niveau und faire Bewertbarkeit außerhalb dieses Schritts mit separaten Praxisbelegen geprüft werden.",
+    "gegenfall": "Kein reproduzierbarer Vertragsfehler im vorliegenden inspect ist aus den übergebenen Daten nachweisbar. Für das Entwicklungsziel fehlt aber ein Beleg, dass der gemeldete Feldname der Lehrkraft den ersten Verlust verständlich zeigt, wenn nur ein Teil eines Bildes oder einer Bewertungsfassung abweicht.",
+    "naechsterSchritt": "Den Datenfluss um einen revisionsgebundenen Befund aus dem Controller ergänzen: betroffenes Top-Level-Feld, genauer Pfad, Alt/Neu-Beispiel und Status offen/bestanden für Lehrkraft, Remy, Emmi und Wilma. Danach denselben Stand praktisch mit Änderung, Rücknahme, Wiederöffnung, Touch, Tastatur und unabhängiger Wilma-Korrektur belegen.",
+    "offen": "Es fehlen die Schnittstellen für einen verständlichen Befund, für Pfad oder Beispiel des ersten Verlusts und für die Trennung von privater Remy-Übernahme und späterer Freigabe. Es fehlen Praxisnachweise, dass nach Remy- oder Emmi-Änderung Niveau, Testeignung, trennbare Fehlstrategie und faire Entscheidung ohne Interaktion noch zusammenpassen."
+  },
+  "request": "b5296c5d81e6a6e7402ca8ef66b52696fdb3e7104d00d93b4db4af304448daab",
+  "status": "completed"
+}
