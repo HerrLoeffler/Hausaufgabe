@@ -1,7 +1,7 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52766804342,
-  "phase": "system/fundus-3/Wissensmanager verbucht",
+  "phase": "fundus-3 · Zurückgestellt",
   "status": "In Arbeit",
   "order": {
     "key": "0b9f576c30122027",
@@ -9,7 +9,7 @@
     "run": 52766804342,
     "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
   },
-  "updated": "2026-12-30T14:31:28.984120+00:00",
+  "updated": "2026-12-30T14:31:30.512297+00:00",
   "count": 594,
   "calculatedUSD": 10001009,
   "open": false,
@@ -1045,6 +1045,40 @@
       ],
       "recovered": false,
       "revision": "8b2761481d38a954300ccef76b46a2b27c0a5f907eaa4390362b2e541e2cd878"
+    },
+    {
+      "id": "fundus",
+      "title": "Bekannte und verworfene Wege",
+      "version": "fundus-3",
+      "nonce": "7a00a9c65d9ad2390e474829",
+      "passed": 1424,
+      "total": 1424,
+      "repeat": 1424,
+      "technical": false,
+      "reason": "Einwand muss unabhängig geprüft werden",
+      "example": null,
+      "decision": "Zurückgestellt",
+      "objections": [
+        [
+          "Wissensmanager",
+          "EINWAND Eingabe: inspect({variant:Object.assign(Object.create({x:1}),{id:'v',seed:0,revision:'r'}),candidate:{action:'a',evidence:'e',subject:'s'},known:[]}). Soll: 'invalid'; Ist: 'gap'."
+        ]
+      ],
+      "observation": "Die Fachlogik selbst trennt known, rejected, transfer und gap korrekt nach normalisierten Texten. Der beauftragte Fehler sitzt in der Eingabeprüfung vor der Fachlogik.",
+      "next": "Die Record-Prüfung auf echte JSON-Objekte mit Standard- oder Nullprototyp begrenzen und denselben Gegenfall erneut prüfen. Danach den bestehenden Kontrollfall unverändert mitlaufen lassen.",
+      "risks": "Ein direkter Vorher-Nachher-Beleg derselben Revision fehlt. Ebenfalls fehlen sichtbare Praxisnachweise für Lehrkraftsicht, Remy, Emmi und unabhängige Wilma-Korrektur.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "recovered": false,
+      "revision": "69d731baa9fdd5af44032bada2c5aa83c76aa7cbdc52073a341c5e3db40fb49e"
     }
   ]
 }

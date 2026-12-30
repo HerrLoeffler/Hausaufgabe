@@ -1,12 +1,13 @@
 # Laborprozess
 
-**In Arbeit** · system/fundus-3/Wissensmanager verbucht
+**In Arbeit** · fundus-3 · Zurückgestellt
 
 594 API-Belege, 10.001009 USD kalkuliert. Mit allen Reservierungen und Puffern höchstens 24.3481 EUR von einmalig 30 EUR.
 Der alte Timeout bleibt ungeklärt und vollständig gesperrt. Keine Rechnung. Keine Freigabe.
 
 | Prozess | Änderung | Technische Proben | Entscheidung |
 |---|---|---|---|
+| Bekannte und verworfene Wege | [fundus-3](fundus-3/bericht.json) | 1424/1424 | Zurückgestellt |
 | Gleiche Bedienwege | [bedienung-2](bedienung-2/bericht.json) | 1424/1424 | Reparatur erforderlich |
 | Eine Abgabe pro Versuch | [abgabe-2](abgabe-2/bericht.json) | 1424/1424 | Technisch geprüft |
 | Unabhängige Wilma-Kontrolle | [korrektur-2](korrektur-2/bericht.json) | 1668/1828 | Reparatur erforderlich |
