@@ -1,12 +1,13 @@
 # Laborprozess
 
-**In Arbeit** · system/abgabe-2/Wissensmanager verbucht
+**In Arbeit** · abgabe-2 · Technisch geprüft
 
 580 API-Belege, 9.798330 USD kalkuliert. Mit allen Reservierungen und Puffern höchstens 23.8341 EUR von einmalig 30 EUR.
 Der alte Timeout bleibt ungeklärt und vollständig gesperrt. Keine Rechnung. Keine Freigabe.
 
 | Prozess | Änderung | Technische Proben | Entscheidung |
 |---|---|---|---|
+| Eine Abgabe pro Versuch | [abgabe-2](abgabe-2/bericht.json) | 1424/1424 | Technisch geprüft |
 | Unabhängige Wilma-Kontrolle | [korrektur-2](korrektur-2/bericht.json) | 1668/1828 | Reparatur erforderlich |
 | Nach Abbruch weiterarbeiten | [wiederanlauf-2](wiederanlauf-2/bericht.json) | 1828/1828 | Technisch geprüft |
 | Kleinste sichere Reparatur | [reparatur-1](reparatur-1/bericht.json) | 1222/1222 | Technisch geprüft |

@@ -1,0 +1,29 @@
+{
+  "id": "abgabe",
+  "title": "Eine Abgabe pro Versuch",
+  "version": "abgabe-2",
+  "nonce": "c583e0922e80a6bf5b32478a",
+  "passed": 1424,
+  "total": 1424,
+  "repeat": 1424,
+  "technical": true,
+  "reason": "Unabhängige Belege bleiben offen",
+  "example": null,
+  "decision": "Technisch geprüft",
+  "objections": [],
+  "observation": "Die übergebene inspect-Logik trennt gültige Wiederholung, Änderung derselben Abgabe und fremde Versuche über variant, student, attempt und answer. Für die vorliegende Werkbankprobe wäre duplicate das passende Ergebnis.",
+  "next": "Als nächste Gegenprobe dieselbe Probe unverändert erneut senden und danach unter gleicher student-attempt-Kennung nur answer ändern. Anschließend eine fremde student-attempt-Kombination prüfen, um duplicate, conflict und new getrennt zu belegen.",
+  "risks": "Es fehlt der Nachweis über alle zehn Familien mit zwanzig Startwerten sowie zwei unbekannte Grenzfälle. Offen bleiben auch die fehlenden Schnittstellen für Import älterer Proben, Remy-Übernahme, Emmi-Änderung, Speichern/Wiederöffnen und unabhängige Wilma-Korrektur.",
+  "roles": [
+    "Oskar",
+    "Forscher",
+    "Erfinder",
+    "Entwickler",
+    "Testschueler",
+    "Kritiker",
+    "Fachdidaktiker",
+    "Wissensmanager"
+  ],
+  "recovered": false,
+  "revision": "085c8d2aab7fe44d189287a33b811fc08f840504bc18e497b6387c8ff3e81410"
+}
