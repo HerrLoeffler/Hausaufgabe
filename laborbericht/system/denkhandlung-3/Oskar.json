@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die aktuell belegteste Fassung trennt die Ausgaben invalid, ambiguous, necessary und simplify bereits revisionsgebunden. Der Vertrag wird aber verletzt, weil als JSON-Wert auch Objekte ohne normalen Prototyp durchgehen.",
+    "annahme": "Der sichtbare Infrastrukturfehler sitzt in der Wertprüfung, nicht in der fachlichen Viererregel. Wenn echte JSON-Werte sauber begrenzt werden, bleibt die Lehrkraftsicht auf Vorher-Nachher und auf eine bestehende Kontrolle erhalten.",
+    "gegenfall": "Ein Rücknahme-Befund wäre, dass ein bisher bestandener Kontrollfall nach der Änderung kippt oder der genannte Gegenfall weiter nicht als invalid erkannt wird. Dann wäre die Reparatur nicht übernahmefähig.",
+    "naechsterSchritt": "Die JSON-Wertprüfung auf echte JSON-Objekte und -Arrays mit normaler Struktur begrenzen und denselben Gegenfall erneut prüfen. Danach nur übernehmen, wenn der alte Kontrollfall unverändert trägt.",
+    "offen": "Ein direkter Vorher-Nachher-Nachweis derselben Revision fehlt noch. Ebenfalls fehlt der getrennte Beleg für Remy, Emmi, Lehrkraft und Wilma in dieser Fassung."
+  },
+  "request": "d21cb6ab75122c7c908c66b6faedd2652813a5a6e85bcc174133b4959c5ce9e5",
+  "status": "completed"
+}

@@ -6222,16 +6222,22 @@
       "usd": 9428,
       "status": "completed",
       "responseHash": "721e8496a6590ee731fb629faabfc364160ef5fa5af5735c4608fed72c6561da"
+    },
+    {
+      "key": "system/denkhandlung-3/Oskar",
+      "request": "d21cb6ab75122c7c908c66b6faedd2652813a5a6e85bcc174133b4959c5ce9e5",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "hold": 33562,
+      "inputCap": 20015,
+      "outputCap": 1900,
+      "input": 4129,
+      "output": 300,
+      "usd": 4447,
+      "status": "completed",
+      "responseHash": "0b9330bb514c4717411820fd4cfea024ce4eabb812f0da33b6e4bc86ea7bf203"
     }
   ],
-  "pending": {
-    "key": "system/denkhandlung-3/Oskar",
-    "request": "d21cb6ab75122c7c908c66b6faedd2652813a5a6e85bcc174133b4959c5ce9e5",
-    "model": "gpt-5.4-mini-2026-03-17",
-    "hold": 33562,
-    "inputCap": 20015,
-    "outputCap": 1900
-  },
+  "pending": null,
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -6665,7 +6671,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/denkhandlung-3/Oskar reserviert",
+  "stage": "system/denkhandlung-3/Oskar verbucht",
   "run": 52656263182,
   "status": "In Arbeit"
 }
