@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Zur Werkbankprobe mit gleicher Variante, gleichem student, gleichem attempt und gleicher answer liefert die vorhandene Regel duplicate; damit ist erneute Übermittlung von Änderung getrennt. Die stärkste vorhandene Methode ist der rekursive JSON-Vergleich von answer nach Vorprüfung auf invalid und stale, ein ähnlicher Fehlschlag bleibt der unbelegte Transportweg- oder Altimport-Fall.",
+    "annahme": "Die kleinste wirksame Änderung ist eine vorgelagerte Labor-Hülle, die denselben Vergleich revisionsgebunden für jede Schnittstelle erzwingt: Eingabe incoming, stored, variant; Regel erst invalid und stale, dann nur gleiche student-attempt-Treffer auf conflict oder duplicate prüfen; Ausgabe nur new, duplicate, conflict oder stale. Eine größere Änderung am Antwortformat wäre teurer und fachspezifischer, ohne hier einen belegten Zusatznutzen gegenüber dem einfachsten geeigneten Weg zu zeigen.",
+    "gegenfall": "Rücknahmebedingung: Wenn ein bisher bestandener Kontrollfall wie die vorliegende identische Probe nicht mehr duplicate ergibt oder ein gleicher student-attempt-Fall mit abweichender answer nicht conflict ergibt, darf die Übernahme nicht erfolgen. Unverändert offen bleibt auch jeder Fall, in dem derselbe Inhalt je Transportweg oder nach Altimport nicht nachweislich zum selben Ergebnis führt.",
+    "naechsterSchritt": "Im Labor zuerst genau diese Revisionsprüfung als eigenen Administrationsschritt mit Befund speichern und die Werkbankprobe daran anhängen. Danach dieselbe übergebene Probe über die fehlenden Anschlüsse Import älterer Proben sowie sichere Abgabe erneut durch den Controller laufen lassen und Ein- und Ausgabe je Anschluss sichtbar machen.",
+    "offen": "Es fehlt ein Controller-Beleg für unabhängige Gleichheit über verschiedene Transportwege sowie für den Import älterer Proben; ohne ihn ist die technische Verwendbarkeit des Schritts nicht nachgewiesen. Fehlende Schnittstellen sind ausdrücklich die Anbindung von Altimport und sicherer Abgabe an dieselbe revisionsgebundene inspect-Prüfung."
+  },
+  "request": "583a605e5b86bc64a312e809fcb09278fdfe5691dd26ef8c142e08682040ff5f",
+  "status": "completed"
+}
