@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung erfüllt den beauftragten Schritt am übergebenen Probe-JSON: Aus der Änderung an \"data-2696186751948944\" bleiben nach Transitivrechnung und Abzug von \"checked\" die Felder \"Punkte\" und \"Text\" prüfpflichtig. Zyklen in den Abhängigkeiten werden dabei beendet statt doppelt ausgegeben.",
+    "annahme": "Ich werte dies als Verwaltungs-Schritt zum Revisionsabgleich vor jeder weiteren Praxisprüfung. Für die Lehrkraft entstünde daraus ein kurzer Befund: trägt schon \"Bild\", offen sind \"Punkte\" und \"Text\".",
+    "gegenfall": "Kein reproduzierbarer Vertragsfehler in diesem Schritt aus den übergebenen JSON-Daten ableitbar. Fehlende Praxisnachweise oder weitere Fachprüfungen sind damit nicht ersetzt.",
+    "naechsterSchritt": "Diesen Schritt an den Controller-Befund der aktuellen Revision anschließen, damit jede Änderung an Sprache, Bild, Werten oder Punkten dieselbe Prüfliste für Fachprüfung, Bedienprobe, Remy-Übernahme, Emmi-Änderung, Speichern/Wiederöffnen und Wilma auslöst. Danach erst die nächste der sieben fehlenden Umsetzungen gegen dieselbe Werkbankprobe anbinden.",
+    "offen": "Es fehlt die ausgewiesene Schnittstelle vom Ergebnis dieses Schritts zu Controller-Belegen, Lehrkraftansicht und den getrennten Entscheidungen \"in privaten Remy-Entwurf übernehmen\" und \"für alle freigeben\". Unbelegt bleiben außerdem Niveau, Testeignung, Trennbarkeit plausibler Fehlstrategien und die Folge einer entfernten Interaktion für faire Wilma- und Lehrkraftentscheidungen."
+  },
+  "request": "98fb59323304057982f5202b72f78f710e73113b359545236abfe01806ddf6f6",
+  "status": "completed"
+}
