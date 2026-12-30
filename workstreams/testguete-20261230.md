@@ -36,4 +36,12 @@ Quellen- und Kapitelstand im Remote-Commit 3caa2e51. Ergänzt um A31 zur korrigi
 - SEC02 und PRIV07/12 für den Fachinhalt im Dokumentationsumfang erfüllt. Kontrolliert wurden synthetische Beispiele, Suchprotokoll ohne Zugangsdaten, keine Schüleroriginale, ausgewiesene Aussagegrenzen. PRIV13–15 am Produkt nicht geprüft. Owner Fachchat Testgüte. Kein Schul-, Rechts- oder Sicherheitszertifikat. Genutzte Skills verification-before-completion und pdf für die lokale Beilage. Angefordert über Host-Standard, tatsächliches Modell und Aufwand unbekannt. Kein Modellwechsel. Keine Änderung an Versuchszählern oder Budget.
 - Letzter gesicherter Teilschritt ist der Commit mit dieser Übergabe in PR 487. Vor Übernahme aktuellen PR-Head und mögliche laufende Statusjobs prüfen. Keine offene Provideranfrage. Lokale Ausgabedateien getrennt vom Checkout aufbewahren.
 
-**Genau ein nächster Schritt.** Eine Fachlehrkraft löst die vier Aufgaben aus dem [Prozentbeispiel](../docs/learning/testguete/aufgaben.md) zunächst ohne Schlüssel und vergleicht ihre unabhängige Punktebegründung anschließend mit dem Raster, insbesondere bei Folgefehlern.
+## Freigegebene Vertiefung am 31.12.2026
+
+Martin hat bis zu 16 Stunden für die vertiefte Fachrecherche, parallele Sol-Aufträge und gezielte Astra-Prüfungen freigegeben. Der [detaillierte Arbeitsplan](../docs/learning/testguete/vertiefung/ARBEITSPLAN.md) nennt Phasen, Dateien, Abnahme und Kriterien für schwierige Fälle. Die bisherige unabhängige Lehrkraftprüfung bleibt offen. Der Auftrag erweitert Wissen, Beispiele und lokale Abrufbarkeit. Die Produktivsysteme sind davon nicht umfasst.
+
+Start 30.12.2026 23.06 UTC, entsprechend 31.12.2026 00.06 Uhr in Europe/Berlin. Tatsächlich beobachtetes Hauptmodell laut Hostmitteilung gpt-6.1-sol, Aufwand actual unknown. Anspruchsvolle Fachaufträge fordern Sol/high an. Astra/xhigh erst nach dokumentierter ungelöster Fachfrage. Usage und Preise unbekannt. Die bestehenden Versuche und Reservierungen bleiben erhalten.
+
+Fresh Fetch und Development Status um 23.07 UTC auf e436e15a mit main 4e09043c. 28 aktive Bereiche, 36 Überschneidungen, 394 unregistrierte Zweige. Das Skript hat mangels Token keinen PR-Abgleich. Deshalb 100 offene PRs separat über GitHub gelesen. PR 487 weiterhin eigener offener Entwurf. PRs 468/469/475 sowie 484/485/486 betreffen Runtime/Labor, keine Übernahme. Gemeinsames TODO vor späterer Integration mit 469 abgleichen. Nur eigene Vertiefungsverzeichnisse, der vorhandene Fundus und diese Übergabe werden bearbeitet. Stufe branch_only.
+
+**Genau ein nächster Schritt.** Die drei getrennten Fachaufträge zur Messung, zu digitalen Formaten und zur KI-Korrektur starten und deren IDs in dieser Übergabe sichern.
