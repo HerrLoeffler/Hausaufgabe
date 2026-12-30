@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Vorher fehlt der Nachweis für kleine Geräte mit Touch und Tastatur ohne Farb- oder Zeitdruck; nach der Anpassung ist genau diese Hürde als prüfbarer Schritt am selben JSON-Vertrag sichtbar. Als Kontrolle trägt die Wiederholungsprüfung mit identischen Eingaben weiter dieselbe Ausgabe.",
+    "annahme": "Die Änderung soll nicht die Fachantwort selbst, sondern die Prüfbarkeit der Bedienhandlung auf kleinen Geräten fixieren. Ich nehme an, dass der Controller die revisionsgebundenen Belege weiter liefert und nur die Infrastrukturprüfung ergänzt wird.",
+    "gegenfall": "Eine Rücknahme wäre nötig, wenn ein bisher bestandener Kontrollfall abweicht, etwa wenn identische Eingaben nicht mehr dieselbe Ausgabe liefern oder die gleiche Abgabe unter derselben Revision ein anderes Ergebnis erzeugt. Ebenso würde ein Rückfall der Touch-/Tastatur-Prüfung in einen bloßen Gleichwertigkeitscheck den Nachweis entwerten.",
+    "naechsterSchritt": "Die bestehende Prüffassung gegen die nächste unbekannte Gegenprobe laufen lassen und dabei nur die drei Belege getrennt protokollieren: klein, Touch, Tastatur. Danach die aktuelle Revision gegen die bisher funktionierende Kontrolle vergleichen.",
+    "offen": "Ein direkter Praxisnachweis für die reale Gerätebedienung fehlt noch; sichtbar ist bisher nur der strukturierte Prüfweg. Ebenfalls offen bleiben die getrennte Remy-Übernahme, die spätere Freigabe und die Lehrkraftsicht mit verständlichem Befund."
+  },
+  "request": "8a715d0206084878d97bc87d2226e8aad9d233b64cd9dac22f89ff6cd18a845e",
+  "status": "completed"
+}
