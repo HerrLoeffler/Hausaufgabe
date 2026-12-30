@@ -1,7 +1,7 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52656263182,
-  "phase": "system/denkhandlung-3/Testschueler reserviert",
+  "phase": "system/denkhandlung-3/Testschueler verbucht",
   "status": "In Arbeit",
   "order": {
     "key": "0b9f576c30122026",
@@ -9,11 +9,11 @@
     "run": 52656263182,
     "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
   },
-  "updated": "2026-12-30T01:58:22.013778+00:00",
-  "count": 488,
-  "calculatedUSD": 8386395,
-  "open": true,
-  "boundEUR": 20369039,
+  "updated": "2026-12-30T01:58:25.219204+00:00",
+  "count": 489,
+  "calculatedUSD": 8387622,
+  "open": false,
+  "boundEUR": 20353013,
   "limit": 30000000,
   "frozen": 291053,
   "modules": [
