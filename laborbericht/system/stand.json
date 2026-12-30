@@ -1,7 +1,7 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52656263182,
-  "phase": "system/nachweise-1/Fachdidaktiker reserviert",
+  "phase": "system/nachweise-1/Fachdidaktiker verbucht",
   "status": "In Arbeit",
   "order": {
     "key": "0b9f576c30122026",
@@ -9,11 +9,11 @@
     "run": 52656263182,
     "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
   },
-  "updated": "2026-12-30T01:51:34.582518+00:00",
-  "count": 453,
-  "calculatedUSD": 7838381,
-  "open": true,
-  "boundEUR": 19112781,
+  "updated": "2026-12-30T01:51:51.952821+00:00",
+  "count": 454,
+  "calculatedUSD": 7861486,
+  "open": false,
+  "boundEUR": 19038809,
   "limit": 30000000,
   "frozen": 291053,
   "modules": [
