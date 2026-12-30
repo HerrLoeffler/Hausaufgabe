@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Schritt prüft aktuelle Variante, verlangte Gates und Gegenbelege mit Vorrang vor Vollständigkeit. Für Wilma und Lehrkraft bleibt die Trennung von fehlend, Gegenbeleg und Receipt-Kollision fachlich knapp erklärbar.",
+    "annahme": "Ich nehme an, dass \"Zusatzfelder in input ignorieren\" auch für verschachtelte Objekte wie variant und evidence[*].variant gilt. Dafür liegt im Material kein abweichender Nachweis vor.",
+    "gegenfall": "EINWAND Eingabe: input.variant={id:\"v\",seed:0,revision:\"r\",x:\"1\"}, required=[\"g\"], evidence=[{variant:{id:\"v\",seed:0,revision:\"r\",x:\"2\"},gate:\"g\",receipt:\"q\",passed:true}]. Soll: \"covered\", weil Zusatzfelder ignoriert werden; Ist: \"invalid\", weil hasExactKeys die Zusatzfelder verbietet.",
+    "naechsterSchritt": "Variant-Prüfung auf Pflichtfelder statt Exaktschlüssel umstellen und dieselbe Regel für evidence[*].variant verwenden. Danach Gegenprüfung mit altem Importmaterial und mit Änderung/Rücknahme durch Remy oder Emmi auf derselben Revision.",
+    "offen": "Es fehlt der Praxisnachweis, dass Niveau, Testeignung und Bewertung nach Änderung, Rücknahme, Speichern und Wiederöffnen noch zusammenpassen. Es fehlt auch der Nachweis, ob beim Weglassen der Interaktion die faire Trennung von richtiger und plausibel falscher Strategie für Wilma und Lehrkraft erhalten bleibt."
+  },
+  "request": "a67578322be4457be979371b448a00e6e275103f481c561a3ef9503c9e6377a3",
+  "status": "completed"
+}
