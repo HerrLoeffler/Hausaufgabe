@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung trennt gültige, isolierte und synchrone Fälle passend zum Vertrag und behandelt die Werkbank-Probe mit gleicher seq und gleicher answer als synced. Die aktuelle Revision vermeidet dabei die frühere Fehltrennung über Zusatzfelder in verschachtelten Varianten.",
+    "annahme": "Ich nehme an, dass der beauftragte Schritt genau die Prüfung von local/remote gegen das Hauptobjekt ist und keine weiteren Fachregeln ergänzt werden sollen. Für die Lehrkraft genügt damit ein kurzer Befund mit erkennbarem Konflikt oder synchonem Gleichstand.",
+    "gegenfall": "Kein konkreter, reproduzierbarer Vertragsfehler ist aus der vorliegenden JSON-Implementierung ableitbar. Die Eingabe der Werkbankprobe mit identischen Pflichtfeldern muss synced liefern und tut dies nach dem gezeigten Code.",
+    "naechsterSchritt": "Als nächste Gegenprobe denselben Inhalt erneut senden und zusätzlich einen Fall mit gleicher Revision, aber anderer answer gegenprüfen. Danach die getrennten Praxisnachweise für Remy-Übernahme, Emmi-Änderung und Wilma-Korrektur derselben Revision im Controller belegen.",
+    "offen": "Es fehlt der echte Praxisbeleg für Gerätewechsel, Speichern, Wiederöffnen sowie Touch und Tastatur auf derselben Revision. Offen bleiben außerdem die sichtbaren Admin-Schnittstellen für importierte Altproben und die getrennte spätere Freigabe."
+  },
+  "request": "baeb30ee57bf6b40a949ba0040c7fd1f24e266e8256c65a26164387ff957f3fd",
+  "status": "completed"
+}

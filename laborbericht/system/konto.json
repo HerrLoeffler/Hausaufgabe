@@ -7275,16 +7275,22 @@
       "usd": 24723,
       "status": "completed",
       "responseHash": "69837f2b6c849eb2299c4b3c69997dd1c0f14300ac87ac3ce12daa16b769b4e6"
+    },
+    {
+      "key": "system/wiederanlauf-2/Wissensmanager",
+      "request": "baeb30ee57bf6b40a949ba0040c7fd1f24e266e8256c65a26164387ff957f3fd",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "hold": 42286,
+      "inputCap": 31648,
+      "outputCap": 1900,
+      "input": 6857,
+      "output": 773,
+      "usd": 8622,
+      "status": "completed",
+      "responseHash": "8d0f58bf983ae59fa6561014e17833873c01ee8d5aa19acd250ba88aea63b678"
     }
   ],
-  "pending": {
-    "key": "system/wiederanlauf-2/Wissensmanager",
-    "request": "baeb30ee57bf6b40a949ba0040c7fd1f24e266e8256c65a26164387ff957f3fd",
-    "model": "gpt-5.4-mini-2026-03-17",
-    "hold": 42286,
-    "inputCap": 31648,
-    "outputCap": 1900
-  },
+  "pending": null,
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -8114,7 +8120,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/wiederanlauf-2/Wissensmanager reserviert",
+  "stage": "system/wiederanlauf-2/Wissensmanager verbucht",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
