@@ -1,0 +1,156 @@
+name: Oskar · Fokus und Überarbeitung
+on:
+  push:
+    branches: [feature/oskar-actions-0b9f576c]
+    paths: ['.github/workflows/oskar-fokus.yml', 'tools/oskar-fokus/**']
+concurrency:
+  group: oskar-0b9f576c-github
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  vorlauf:
+    if: github.repository == 'HerrLoeffler/Hausaufgabe' && github.ref == 'refs/heads/feature/oskar-actions-0b9f576c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      start: ${{ steps.guard.outputs.start }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Modellbindung prüfen, ohne Generierung
+        env:
+          LAB_KEY: ${{ secrets.TESTIFY_OPENAI_API_KEY || secrets.OSKAR_OPENAI_API_KEY || secrets.CODEX_WORKER_API_KEY }}
+        run: python3 -B tools/oskar-fokus/zugang.py
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 7aa9065662a4d3cc8906adc0a8d2d91f68a00e87
+          path: baseline
+          persist-credentials: false
+      - run: python3 -B tools/oskar-fokus/test_probe.py -v
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 3c74bd07c9273b7f51c77257f9eb7b500627d649
+          path: previous
+          persist-credentials: false
+      - run: python3 -B tools/oskar-fokus/test_fokus.py -v
+      - name: Gezielte Fortsetzung erkennen
+        id: guard
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -eu
+          if [[ "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD^)" == "$BEFORE" && "$(git diff --name-status HEAD^ HEAD)" == $'A\ttools/oskar-fokus/fortsetzung.json' ]]; then
+            echo "start=yes" >> "$GITHUB_OUTPUT"
+          fi
+  abschnitt1:
+    needs: [vorlauf]
+    if: needs.vorlauf.outputs.start == 'yes' && github.run_attempt == 1 && github.event_name == 'push' && github.ref == 'refs/heads/feature/oskar-actions-0b9f576c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 168
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 7aa9065662a4d3cc8906adc0a8d2d91f68a00e87
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: automation/oskar-results-0b9f576c
+          path: results
+      - name: Gleicher Auftrag, gemeinsames Konto, Abschnitt 1
+        env:
+          LAB_KEY: ${{ secrets.TESTIFY_OPENAI_API_KEY || secrets.OSKAR_OPENAI_API_KEY || secrets.CODEX_WORKER_API_KEY }}
+        run: python3 -B tools/oskar-fokus/serie.py 1
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/oskar-status"; then cat "$RUNNER_TEMP/oskar-status" >> "$GITHUB_STEP_SUMMARY"; fi
+  abschnitt2:
+    needs: [vorlauf, abschnitt1]
+    if: needs.vorlauf.outputs.start == 'yes' && github.run_attempt == 1 && github.event_name == 'push' && github.ref == 'refs/heads/feature/oskar-actions-0b9f576c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 168
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 7aa9065662a4d3cc8906adc0a8d2d91f68a00e87
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: automation/oskar-results-0b9f576c
+          path: results
+      - name: Gleicher Auftrag, gemeinsames Konto, Abschnitt 2
+        env:
+          LAB_KEY: ${{ secrets.TESTIFY_OPENAI_API_KEY || secrets.OSKAR_OPENAI_API_KEY || secrets.CODEX_WORKER_API_KEY }}
+        run: python3 -B tools/oskar-fokus/serie.py 2
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/oskar-status"; then cat "$RUNNER_TEMP/oskar-status" >> "$GITHUB_STEP_SUMMARY"; fi
+  abschnitt3:
+    needs: [vorlauf, abschnitt2]
+    if: needs.vorlauf.outputs.start == 'yes' && github.run_attempt == 1 && github.event_name == 'push' && github.ref == 'refs/heads/feature/oskar-actions-0b9f576c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 168
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 7aa9065662a4d3cc8906adc0a8d2d91f68a00e87
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: automation/oskar-results-0b9f576c
+          path: results
+      - name: Gleicher Auftrag, gemeinsames Konto, Abschnitt 3
+        env:
+          LAB_KEY: ${{ secrets.TESTIFY_OPENAI_API_KEY || secrets.OSKAR_OPENAI_API_KEY || secrets.CODEX_WORKER_API_KEY }}
+        run: python3 -B tools/oskar-fokus/serie.py 3
+      - name: Zusammenfassung
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/oskar-status"; then cat "$RUNNER_TEMP/oskar-status" >> "$GITHUB_STEP_SUMMARY"; fi
+  rueckmeldung:
+    needs: [vorlauf, abschnitt1, abschnitt2, abschnitt3]
+    if: always() && needs.vorlauf.outputs.start == 'yes' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Abschluss oder Blockade in PR 486 melden
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.abschnitt3.result }}
+        run: |
+          set -eu
+          status='Blockiert vor erster Sicherung'
+          if gh api "repos/$GITHUB_REPOSITORY/contents/laborbericht/konto.json?ref=automation/oskar-results-0b9f576c" --jq .content | base64 -d > "$RUNNER_TEMP/stand.json"; then
+            if jq -e --arg run "$GITHUB_RUN_ID" '(.focusRun|tostring)==$run' "$RUNNER_TEMP/stand.json" >/dev/null; then
+              status="$(jq -r '[.status, (.revisions|length|tostring)+" Fassungen",([.revisions[]|select(.decision=="Prüfkandidat")]|length|tostring)+" Prüfkandidaten",(((.prior + ([.receipts[].usd]|add // 0))/1000000)|tostring)+" USD inkl. Vorverbrauch",(if .pending then "Reservierung offen" else "keine offene Reservierung" end)] | join(" · ")' "$RUNNER_TEMP/stand.json")"
+            fi
+          fi
+          if [[ "$RESULT" != success ]]; then status="Unterbrochen · $status"; fi
+          gh api --method POST repos/HerrLoeffler/Hausaufgabe/issues/486/comments -f body="@HerrLoeffler **Aufgabenlabor · Überarbeitung** · $status
+
+          [Vergleich und Versuche öffnen](https://github.com/HerrLoeffler/Hausaufgabe/tree/automation/oskar-results-0b9f576c/laborbericht) · [Lauf](https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/$GITHUB_RUN_ID). Fach-, Geräte- und Freigabeprüfung bleiben offen." --silent

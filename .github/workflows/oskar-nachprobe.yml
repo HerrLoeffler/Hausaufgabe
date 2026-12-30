@@ -1,0 +1,27 @@
+name: Oskar · Unabhängige Nachmessung
+on:
+  push:
+    branches: [feature/oskar-actions-0b9f576c]
+    paths: ['.github/workflows/oskar-nachprobe.yml','tools/oskar-system/*.mjs','tools/oskar-system/*.py','tools/oskar-system/index.html']
+permissions:
+  contents: read
+jobs:
+  nachprobe:
+    if: github.repository == 'HerrLoeffler/Hausaufgabe' && github.ref == 'refs/heads/feature/oskar-actions-0b9f576c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: automation/oskar-results-0b9f576c
+          fetch-depth: 900
+          path: results
+          persist-credentials: false
+      - name: Alle gespeicherten Fassungen isoliert nachmessen, ohne API
+        run: python3 -B tools/oskar-system/nachprobe.py
+      - name: Bildschirmbreiten und Gegenproben ohne Netzwerk
+        if: always()
+        run: python3 -B tools/oskar-system/browser.py

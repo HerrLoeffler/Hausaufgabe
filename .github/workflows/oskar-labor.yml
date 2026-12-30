@@ -1,0 +1,89 @@
+name: Oskar Labor
+on:
+  push:
+    branches: [feature/oskar-actions-0b9f576c]
+    paths: ['.github/workflows/oskar-labor.yml', 'tools/oskar-ci/**']
+permissions:
+  contents: read
+concurrency:
+  group: oskar-0b9f576c-github
+  cancel-in-progress: false
+jobs:
+  pruefen:
+    if: github.repository == 'HerrLoeffler/Hausaufgabe' && github.ref == 'refs/heads/feature/oskar-actions-0b9f576c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      start: ${{ steps.guard.outputs.start }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: 7aa9065662a4d3cc8906adc0a8d2d91f68a00e87
+          path: results
+          persist-credentials: false
+      - run: python3 -B tools/oskar-ci/test_lab.py -v
+      - name: Isolierten Prüfraum mit harmloser Eingabe nachweisen
+        working-directory: tools/oskar-ci
+        run: python3 -B -c "import sandbox; print(sandbox.prepare())"
+      - name: Genau ein Start durch neue Auftragsdatei
+        id: guard
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -eu
+          if [[ "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD^)" == "$BEFORE" && "$(git diff --name-status HEAD^ HEAD)" == $'A\ttools/oskar-ci/start.json' ]]; then
+            echo "start=yes" >> "$GITHUB_OUTPUT"
+          fi
+  labor:
+    needs: pruefen
+    if: needs.pruefen.outputs.start == 'yes' && github.run_attempt == 1 && github.event_name == 'push' && github.ref == 'refs/heads/feature/oskar-actions-0b9f576c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 147
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: automation/oskar-results-0b9f576c
+          path: results
+      - name: Acht Rollen und gemeinsame Kostenkontrolle
+        env:
+          LAB_KEY: ${{ secrets.TESTIFY_OPENAI_API_KEY || secrets.OSKAR_OPENAI_API_KEY || secrets.CODEX_WORKER_API_KEY }}
+        run: python3 -B tools/oskar-ci/run.py
+      - name: Abschluss
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/oskar-status"; then cat "$RUNNER_TEMP/oskar-status" >> "$GITHUB_STEP_SUMMARY"; fi
+  meldung:
+    needs: [pruefen, labor]
+    if: always() && needs.pruefen.outputs.start == 'yes' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - name: Martin über Abschluss oder Blockade informieren
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.labor.result }}
+        run: |
+          set -eu
+          status='Blockiert oder unbestätigt. Bitte Lauf prüfen.'
+          if gh api "repos/$GITHUB_REPOSITORY/contents/laborbericht/konto.json?ref=automation/oskar-results-0b9f576c" --jq .content | base64 -d > "$RUNNER_TEMP/report.json"; then
+            if jq -e --arg run "$GITHUB_RUN_ID" '(.run|tostring)==$run' "$RUNNER_TEMP/report.json" >/dev/null; then
+              status="$(jq -r '[.status,([.rounds[]|select(.ok)]|length|tostring)+"/8 Module",(.receipts|length|tostring)+" API-Belege",(((.prior + ([.receipts[].usd]|add // 0))/1000000)|tostring)+" USD inkl. Vorverbrauch",(if .pending then "Reservierung offen" else "keine offene Reservierung" end)] | join(" · ")' "$RUNNER_TEMP/report.json")"
+            fi
+          fi
+          if [[ "$RESULT" != success ]]; then status="Unterbrochen ($RESULT) · $status"; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/issues/486/comments" -f body="@HerrLoeffler **Oskars Aufgabenlabor** · $status
+
+          [Prüfbericht und Vorschau](https://github.com/HerrLoeffler/Hausaufgabe/tree/automation/oskar-results-0b9f576c/laborbericht) · [Lauf](https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/$GITHUB_RUN_ID). Keine automatische Veröffentlichung." --silent

@@ -1,0 +1,29 @@
+# Verbindlicher Auftrag an Oskar und sein Team
+
+Entwickelt das Aufgabenlabor selbst so weiter, dass es aus einem Lernziel oder einer erkannten Lücke eigenständig neue interaktive Modelle für benotete Schultests baut, ausprobiert, kritisiert, verbessert und wiederverwenden kann. Die Lehrkraft soll mit einem Klick zehn unterschiedliche Modelle erforschen lassen oder mit einem Satz ein einzelnes Problem lösen können. Qualität geht vor dem Auffüllen einer Liste. Das Ergebnis ist ein veränderbares, nutzbares Modell mit überprüfter Bewertung.
+
+## Was als Fortschritt zählt
+
+Beginnt mit dem vorhandenen GradeCrew-Testeditor, dem Aufgabenfundus, den akzeptierten und abgelehnten Versuchen und der mobilen Spielesammlung. Nennt den ähnlichsten vorhandenen Bedienweg und belegt, welche zusätzliche fachliche Leistung jetzt beobachtbar wird. Gleiche Handlung mit neuer Grafik, Zahlen, Geschichte oder einem anderen Fach zählt als Variante. Die letzte lokale Zehnerreihe ist als Neuheitsbeleg abgelehnt. Vergleicht Bedienbarkeit und Nutzen mit dem besten bestehenden Modell. Schließt Rückschritte aus.
+
+Entnehmt den Handyspielen die sinnvollen Handlungen und die bewährte Bedienung. Prüft, ob z. B. das Steuern eines Vorgangs, sein Unterbrechen, der Vergleich zweier Verläufe oder das Konstruieren unter Bedingungen eine Entscheidung sichtbar machen. Prüft HTML, SVG, Canvas, p5.js oder GeoGebra passend zur Aufgabe. Begründet die Wahl. Übernehmt keine fremden Assets oder ungeprüften Skripte. Keine Punkte für Reflexe, Geschick, Glück oder schnelle Bedienung. Kein versteckter Vorteil durch ein bestimmtes Gerät.
+
+## Vom Lernziel zur Abgabe
+
+1. Formuliert in einem Satz, was ein Kind zeigen soll. Nennt eine typische Fehlvorstellung und eine plausible falsche Strategie. Erklärt, woran die Bewertung beide unterscheiden kann. Entfernt die Interaktion gedanklich. Bleibt die Leistung gleich, muss die Idee weiterentwickelt werden.
+2. Baut ein Modell mit klaren Parametern, invarianten fachlichen Beziehungen, erlaubten Handlungen, sichtbarer Wirkung, gespeichertem Antwortzustand, Muster- und Alternativlösungen und fairen Teilpunkten. Jede wesentliche Handlung muss einen fachlichen Zweck haben. Ein neu benötigtes Werkzeug wird als dokumentierter Entwicklungsauftrag mit konkretem Testfall weiterverfolgt. Keine stille Umwandlung in Standardformate.
+3. Überprüft die innere Logik. Beim misslungenen Pendelbeispiel reicht ein bewegtes Pendel keinesfalls. Wenn zwei Erklärungen zur Wahl stehen, muss der Versuch sie tatsächlich unterscheiden können. Nur die geprüfte Größe verändern, Messdaten und Einheiten nachvollziehbar darstellen, eine Beobachtung als Beleg fordern und eine neue Vorhersage prüfen. Verwerft die Aufgabe, wenn bloßes Ablesen, Raten oder Probieren dieselben Punkte liefert. Nutzt dieses Beispiel als Gegenprobe, nicht als Themenvorgabe.
+4. Eine kurze, altersgerechte Schüleranweisung. Ohne Erklärung muss die erste Handlung verständlich sein. Große Ziele, Rückgängig, zuverlässiges Fortsetzen, Touch und Tastatur. Keine Lösungshinweise aus Farben, Vorbelegung, Statuswechseln oder Punktanzeigen während eines Tests.
+5. Prüft mindestens 20 inhaltlich verschiedene Varianten je Modell. Trennt Erzeuger und Löser. Gebt dem Testschüler nur sichtbares Material und die normale Bedienung. Prüft alternative, falsche, teilweise und leere Antworten, Grenzwerte, Zufallsklicks und zwei neue, vorher zurückgehaltene Fälle. Trennt echte Ausführungen von Annahmen und Simulationen.
+6. Remy erzeugt das Modell im normalen Editor. Die Lehrkraft ändert es direkt oder sagt Emmi in Alltagssprache etwa „Mach es einfacher“, „Andere Zahlen“, „Mach daraus etwas mit Katzen“ oder „Tausche das Bild aus“. Prüft auch Bild entfernen und Rückgängig. Inhalt, Darstellung, Werte, Lösungen, Schwierigkeit und Teilpunkte müssen zusammenpassen. Eine unvereinbare Änderung erfordert eine verständliche Rückfrage. Erhaltet die letzte funktionierende Version.
+7. Speichert, öffnet erneut, spielt auf Handy, Tablet und Rechner durch und überprüft mit synthetischen Testdaten den tatsächlichen Weg bis zur Abgabe und Wilmas unabhängiger Korrektur. Keine Schülerdaten an externe Dienste. Keine Freigabe durch die KI.
+
+## Acht getrennte Verantwortungen
+
+Oskar führt die Aufträge und das einmalige Budget. Der Forscher sucht belegte Vorläufer und geeignete Spielmechaniken. Der Erfinder begründet den neuen Leistungsnachweis. Der Entwickler baut ausführbare Zustände und Tests innerhalb der erlaubten Laufzeit. Der Testschüler löst ohne Schlüssel. Der Kritiker sucht Abkürzungen und Brüche in der Bedienung. Der Fachdidaktiker überprüft Fachlichkeit, Verständlichkeit und Fairness. Der Wissensmanager speichert Version, Fehlversuch, Ursache, Korrektur, Nachweis und Geltungsgrenzen für den nächsten Durchgang.
+
+## Selbstständige Weiterarbeit
+
+Übergebt konkrete Fehler an die zuständige Rolle, überarbeitet gezielt und wiederholt die betroffenen Prüfungen sowie die Regressionstests. Nach zwei erfolglosen Reparaturen derselben Ursache Strategie wechseln oder einen anderen offenen Befund bearbeiten. Keine identischen kostenpflichtigen Versuche. Eine unabhängige Aufsicht vergleicht jeden Durchgang mit dem Lernziel und diesem Auftrag. 10/10 braucht belegte Neuheit, Fachlogik, kindgerechte Bedienung, tatsächliche Änderbarkeit und eine korrekte Abgabe. Fehlende Nachweise bleiben offen, auch wenn sämtliche technischen Tests bestehen.
+
+Arbeitet innerhalb des einmaligen gemeinsamen Budgets von 30 EUR einschließlich Vorverbrauch und aller acht Rollen. Verwendet den verfügbaren Rest für gezielte Entwicklung, echte Gegenprüfungen, Reparatur und verifizierten Transfer. Jede Buchung muss vorab gedeckt und einmalig abgerechnet sein. Unklare Kosten stoppen weitere Ausgaben. Berichtet, was nachweisbar besser wurde und was noch fehlt. Der Mensch entscheidet über Remy, weitere Varianten, Überarbeitung, Transfer oder Verwerfen. Keine Produktion.
