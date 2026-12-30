@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Werkbank-Probe ergibt nach Vertrag \"known\"; die Implementierung bildet die geforderte Reihenfolge rejected vor known vor transfer vor gap ab. Einen reproduzierbaren Ausgabefehler aus den vorliegenden JSON-Daten konnte ich nicht belegen.",
+    "annahme": "Ich nehme an, dass nur der gezeigte Vertrag von inspect(input) und die konkrete Probe prüfbar sind. Die behaupteten Messungen zu zehn Familien und 20 Startwerten sind ohne Einzelfälle kein Nachweis.",
+    "gegenfall": "Kein konkreter Gegenfall aus den übergebenen JSON-Daten belegt derzeit einen Vertragsbruch dieser Implementierung. Fehlende Abnahmen oder ungetestete Risiken sind kein reproduzierbarer Fehler.",
+    "naechsterSchritt": "Als Nächstes dieselbe Funktion mit JSON-Gegenproben für Wiederholung, geänderte Reihenfolge, anderes Fach und zwei unbekannte Grenzfälle ausführen und jeden kleinsten Fall protokollieren. Der erste belegte Soll-Ist-Bruch entscheidet über Reparatur oder Offenlassen.",
+    "offen": "Es fehlen die tatsächlichen Eingaben und Sollwerte für die angekündigten zehn Familien mit je 20 Startwerten. Ebenso fehlen Praxisnachweise für Revisionsbindung, doppelte Abgabe und getrennte Freigabeschritte."
+  },
+  "request": "9e97d203dd527d8d0e10afcec6a3ed198e8b260c8bada2abd0e526928ba7901b",
+  "status": "completed"
+}
