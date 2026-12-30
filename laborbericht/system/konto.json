@@ -7498,7 +7498,14 @@
       "responseHash": "079cc1b552da4361b52a4e28a605ce21265706fdb8c7101cee6762aa79ceb8e0"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/bedienung-2/Erfinder",
+    "request": "aa9e9bc5d0d8798f94b895a32f5b11b287a586127f8c8ad56842e02705914481",
+    "model": "gpt-5.4-2026-03-05",
+    "hold": 92365,
+    "inputCap": 21546,
+    "outputCap": 1900
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -8469,7 +8476,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/bedienung-2/Forscher verbucht",
+  "stage": "system/bedienung-2/Erfinder reserviert",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
