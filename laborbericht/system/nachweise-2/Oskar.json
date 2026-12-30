@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die aktuelle Prüfung trennt korrekt invalid, failed, missing, collision und covered und bindet an die aktuelle Revision. Der sichtbare Fehler ist: Zusatzschlüssel in variant werden nicht als invalid erkannt, sondern später als missing verworfen.",
+    "annahme": "Der beauftragte Infrastrukturfehler ist die fehlende Struktursperre für variant und evidence.variant. Eine bisher funktionierende Kontrolle ist die Revisionsbindung mit current variant und required gates.",
+    "gegenfall": "Eingabe mit sonst korrekter Struktur, aber evidence.variant enthält einen zusätzlichen Schlüssel; dann muss invalid kommen. Wenn stattdessen missing erscheint, muss die Änderung zurückgenommen werden.",
+    "naechsterSchritt": "Die Strukturprüfung auf genau die drei erlaubten Schlüssel für variant und evidence.variant fixieren und danach dieselbe Gegenprobe erneut ausführen. Anschließend die bisher funktionierende Revisionbindung als Kontrollfall erneut prüfen.",
+    "offen": "Ein ausgeführter Nachweis für den kleinsten Änderungs-und-Rücknahme-Fall fehlt. Ebenfalls offen sind die getrennten Schnittstellen für Remy-Übernahme, Emmi-Änderung, Wiederöffnung und die unabhängige Wilma-Wertung."
+  },
+  "request": "10b0756a411301455de11e481bdab063509d41befc605415ac4650c102f7912e",
+  "status": "completed"
+}
