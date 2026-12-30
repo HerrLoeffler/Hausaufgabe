@@ -5299,16 +5299,22 @@
       "usd": 23375,
       "status": "completed",
       "responseHash": "d6bddb91ad9d0647a79be6ef02ace03d130f082964d961598ca8ff96c33f38e1"
+    },
+    {
+      "key": "system/uebernahme-2/Entwickler",
+      "request": "8e3541667dda6eaee8d1d60ce5edf5939b901d62cfacd88e85365a543a87c489",
+      "model": "gpt-5.4-2026-03-05",
+      "hold": 134895,
+      "inputCap": 21758,
+      "outputCap": 4700,
+      "input": 4374,
+      "output": 1490,
+      "usd": 33285,
+      "status": "completed",
+      "responseHash": "06f6763da8abe5e186d20ed621bb9091c48897c794a8b2c32b24fdef99dc7411"
     }
   ],
-  "pending": {
-    "key": "system/uebernahme-2/Entwickler",
-    "request": "8e3541667dda6eaee8d1d60ce5edf5939b901d62cfacd88e85365a543a87c489",
-    "model": "gpt-5.4-2026-03-05",
-    "hold": 134895,
-    "inputCap": 21758,
-    "outputCap": 4700
-  },
+  "pending": null,
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -5361,7 +5367,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/uebernahme-2/Entwickler reserviert",
+  "stage": "system/uebernahme-2/Entwickler verbucht",
   "run": 52656263182,
   "status": "In Arbeit"
 }
