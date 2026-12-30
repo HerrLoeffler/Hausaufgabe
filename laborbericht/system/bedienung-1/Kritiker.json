@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Werkbank-Probe zur Denkhandlung auf kleinem Gerät besteht hier, weil touch und keyboard beide die zwei geforderten Texte enthalten und nur die Reihenfolge variiert. Im beauftragten Schritt prüft die Implementierung Vorkommen aber nicht die Anzahl gleicher erforderlicher Aktionen.",
+    "annahme": "Der Vertrag behandelt required, touch und keyboard als JSON-Arrays; ohne gegenteilige Regel dürfen doppelte Einträge nicht stillschweigend als eine Aktion zusammenfallen. Dann muss jede geforderte Aktion auch mit ihrer Häufigkeit in touch und keyboard nachweisbar sein.",
+    "gegenfall": "EINWAND Eingabe: {\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"r\"},\"required\":[\"A\",\"A\"],\"touch\":[\"A\"],\"keyboard\":[\"A\",\"A\"],\"small\":true,\"colorOnly\":false,\"timed\":false}. Soll: \"touch\", weil eine erforderliche Aktion in touch fehlt; Ist: \"equivalent\", weil hasAll doppelte Anforderungen fälschlich mit einem einzigen Treffer erfüllt.",
+    "naechsterSchritt": "Die Mengenprüfung durch eine Häufigkeitsprüfung pro exakt gleichem Text ersetzen und danach dieselbe Gegenprobe erneut ausführen. Zusätzlich die bestehende Werkbank-Probe unverändert wiederholen, um keinen Rückfall bei Reihenfolgeunterschieden zu übernehmen.",
+    "offen": "Es fehlt der Nachweis der Reparatur gegen alle zehn Familien mit 20 Startwerten sowie gegen zwei unbekannte Grenzfälle. Ebenfalls offen bleibt die externe Praxisabnahme für Touch und Tastatur auf kleinem Gerät; die gezeigte Messung ist dafür kein Beleg."
+  },
+  "request": "02f6fa1db901b9e94e4456ad0fa58172ce77bfa4d08bf9fdf7d85b08d5ea3a20",
+  "status": "completed"
+}
