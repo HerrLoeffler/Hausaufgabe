@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die stärkste vorhandene Methode ist die Vorregel im Vertrag: gleicher receipt für verschiedene verlangte gates ergibt collision vor jedem positiven Votum. Der ähnlichste Fehlschlag ist die frühe Invalid-Prüfung im Revisionspfad; sie kann Gegenbelege ausblenden, bevor ein Widerspruch geprüft wird.",
+    "annahme": "Zwei Änderungen am selben Gegenfall sind möglich: globaler Abgleich aller Belege oder ein lokaler Vorfilter im Evidence-Schritt. Die kleinere wirksame Änderung ist der lokale Vorfilter: Eingabe evidence plus required plus aktuelle variant, Regel zuerst Doppelung und Widerspruch prüfen, Ausgabe collision oder failed vor covered, Rücknahme bei Rückfall in einem schon bestandenen Kontrollfall.",
+    "gegenfall": "Minimaler Gegenfall: gleiche aktuelle variant, verlangte gates, derselbe receipt zweimal für verschiedene gates oder einmal passed true und einmal passed false. Erwartet ist collision oder failed; covered wäre ein nachweislicher Fehler.",
+    "naechsterSchritt": "Den Vorfilter genau an der Evidence-Auswertung vor dem positiven Votum einsetzen und denselben Gegenfall erneut prüfen. Danach unveränderten Zweitversand und geänderten Inhalt unter gleicher Abgabekennung als Kontrollfälle gegen dieselbe Revision laufen lassen.",
+    "offen": "Es fehlt der Controller-Nachweis für diesen minimalen Gegenfall und für die Wiederholungsprüfung nach der Änderung. Fehlende Schnittstellen sind ausdrücklich offen: Import älterer Proben nach Oskar, bewusste Übernahme in privaten Remy-Entwurf sowie spätere Freigabe für alle."
+  },
+  "request": "30d066e719f0642d0c447730f5c8ae3d4c484294ce8572e84ad9137f88197ddc",
+  "status": "completed"
+}
