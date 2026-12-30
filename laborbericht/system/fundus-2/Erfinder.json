@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die stärkste vorhandene Methode ist die frühe Trennung von 'invalid' vor den Fachregeln; der ähnlichste Fehlschlag ist der begründete Einwand mit Fremdprototyp, bei dem die Fachauswertung blockiert wird. Der beauftragte Fehler liegt damit im Schritt Eingabeprüfung, nicht in Regel oder Ausgabereihenfolge.",
+    "annahme": "Kleinste wirksame Änderung: Eingabe=input.variant,input.candidate,known[*]; Regel=Nicht-Array-Objekt ohne Prototyp-Beschränkung statt nur Object.prototype/null; Ausgabe=fachliche Auswertung statt vorschnell 'invalid'. Die größere Alternative wäre Vorab-Kopieren/Normalisieren ganzer Objekte; sie ist aufwendiger, schwerer rücknehmbar und ohne Zusatzvorteil gegenüber der kleineren Regeländerung.",
+    "gegenfall": "Bei gleichen normalisierten action- und evidence-Texten und gleichem subject, aber einem Pflichtobjekt mit Fremdprototyp, wird aktuell 'invalid' statt fachlich 'known' oder 'rejected' ausgegeben. Rücknahmebedingung: Sobald ein bisher bestandener Kontrollfall dadurch kippt oder ein echt ungültiger Fall nicht mehr 'invalid' liefert, darf die Änderung nicht übernommen werden.",
+    "naechsterSchritt": "Genau diesen Validierungsschritt isoliert ändern und danach denselben Gegenfall sowie den nächstliegenden Kontrollfall 'fehlend/ungültig bleibt invalid' unter derselben Revision erneut prüfen. Fehlende Anschlüsse ausdrücklich: kein vorliegender Controller-Beleg für Vorher/Nachher derselben Revision und kein Nachweis, ob Editor, sichere Abgabe und Korrektur diese Fassung tragen.",
+    "offen": "Es fehlt der nachweisliche Vorher-Nachher-Beleg aus dem Controller für denselben Gegenfall und dieselbe Revision. Ebenfalls offen bleiben die Schnittstellenbefunde zu Editor, Abgabe, Korrektur sowie die getrennte Übernahme in Remy-Entwurf und spätere Freigabe."
+  },
+  "request": "1c0fe6c9214d27d626a2c11da2b290ff855ea76b77ec75b1d46b869d7cc9458d",
+  "status": "completed"
+}
