@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Schritt bildet die geforderte Fachlogik für rejected, known, transfer und gap korrekt nach normalisierten Texten ab. Vor den Fachregeln prüft er Pflichtfelder und ignoriert Zusatzfelder faktisch.",
+    "annahme": "Ich nehme an, verbessert werden soll genau die Eingangsvalidierung dieses inspect-Schritts im bestehenden Datenfluss. Für den geforderten Praxisnachweis fehlen Controller-Belege zu Lehrkraft-, Lernenden-, Remy-, Emmi- und Wilma-Prüfwegen.",
+    "gegenfall": "EINWAND: Eingabe mit input.variant, input.candidate oder known-Einträgen als Objekt mit Fremdprototyp, aber mit gültigen Feldern; Soll: 'invalid' nach Vertrag, Ist: z. B. 'gap' oder Fachtreffer. Reproduzierbar, weil isRecord jedes Nicht-Array-Objekt akzeptiert statt nur null- oder Standardprototyp.",
+    "naechsterSchritt": "Ersetze isRecord durch die Vertragsregel mit [null, Object.prototype] und prüfe denselben Fall mit identischen Inhalten erneut. Danach erst die bestehende Fachlogik gegen bekannte, verworfene und fachfremde Treffer regressionsprüfen.",
+    "offen": "Es fehlt die ausgewiesene Schnittstelle vom Controller zu revisionsgebundenen Belegen je Prüfschritt; Rollenhinweise ersetzen diese Belege nicht. Ebenfalls offen ist der Nachweis, dass nach Remy- oder Emmi-Änderung Niveau, Testeignung und faire Wilma-Entscheidung auf derselben Revision zusammen geprüft wurden."
+  },
+  "request": "fdb26bed2712485a8ea28a8d72d03d5623e611e14f16b103fbda09ec1eb12a58",
+  "status": "completed"
+}
