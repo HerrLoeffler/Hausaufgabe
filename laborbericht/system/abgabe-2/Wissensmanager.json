@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene inspect-Logik trennt gültige Wiederholung, Änderung derselben Abgabe und fremde Versuche über variant, student, attempt und answer. Für die vorliegende Werkbankprobe wäre duplicate das passende Ergebnis.",
+    "annahme": "Ich beziehe mich nur auf den gelieferten JSON-Vertrag und die sichtbare Funktion, nicht auf Lehrerfreigabe oder externe Bedienwege. Die fehlenden Praxisnachweise für Remy, Emmi, Wilma und Gerätewechsel sind deshalb noch nicht belegt.",
+    "gegenfall": "Kein konkreter reproduzierbarer Vertragsfehler ist aus den übergebenen Daten sicher nachweisbar. Die Trennung von duplicate, conflict und new ist im sichtbaren Code für die Probe bereits umgesetzt.",
+    "naechsterSchritt": "Als nächste Gegenprobe dieselbe Probe unverändert erneut senden und danach unter gleicher student-attempt-Kennung nur answer ändern. Anschließend eine fremde student-attempt-Kombination prüfen, um duplicate, conflict und new getrennt zu belegen.",
+    "offen": "Es fehlt der Nachweis über alle zehn Familien mit zwanzig Startwerten sowie zwei unbekannte Grenzfälle. Offen bleiben auch die fehlenden Schnittstellen für Import älterer Proben, Remy-Übernahme, Emmi-Änderung, Speichern/Wiederöffnen und unabhängige Wilma-Korrektur."
+  },
+  "request": "1bf3c648cc788a0c337b306eb3cef666a13ffa351be411780260d6e63d029c60",
+  "status": "completed"
+}
