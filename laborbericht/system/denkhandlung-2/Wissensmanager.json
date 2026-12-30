@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Bewährt ist die revisionsgebundene Trennung der vier Ausgaben invalid, ambiguous, necessary und simplify. Der stärkste Widerspruch ist, dass die Wertprüfung auch Objekte ohne normalen Prototyp als JSON zulässt, obwohl der Vertrag nur echte JSON-Werte verlangt.",
+    "annahme": "Ich nehme an, dass nur Plain-Objects als JSON-Objekte gelten und fremde Objektarten sofort invalid sein müssen. Die Grenze der Übertragbarkeit bleibt: Die vorhandenen Praxisnachweise für Remy, Emmi, Lehrkraft und Wilma sind hier nicht belegt.",
+    "gegenfall": "EINWAND Eingabe: {variant:{id:\"v\",seed:0,revision:\"r\"},action:\"a\",withAction:{good:[Objekt ohne Prototyp],bad:[{x:1}]},withoutAction:{good:[{y:1}],bad:[{z:1}]}}. Soll: invalid; Ist: die Implementierung kann simplify liefern.",
+    "naechsterSchritt": "Die JSON-Wertprüfung auf echte JSON-Werte mit normalen Objekten begrenzen und danach denselben Gegenfall erneut prüfen. Bleibt der Fehler bestehen oder kippt ein bisher bestandener Kontrollfall, bleibt die Fassung offen.",
+    "offen": "Ein belegter Vorher-Nachher-Vergleich derselben Revision fehlt noch. Ebenso fehlen die getrennten Schnittstellen-Nachweise für Remy, Emmi, Lehrkraft und Wilma."
+  },
+  "request": "a915b5895ba9f9646e4067949ebd1680ee451e6dac576ae3532050693ad83103",
+  "status": "completed"
+}
