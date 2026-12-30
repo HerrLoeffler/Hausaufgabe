@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Stärkste vorhandene Methode ist die Trennung von invalid, collision, failed, missing und covered bei gleicher Revision. Der ähnlichste Fehlschlag ist die exakte Schlüsselliste in variant: Sie macht einen Zusatzschlüssel zu invalid und verdeckt so widersprechende oder mehrfach verwendete Belege.",
+    "annahme": "Kleinste wirksame Änderung: Eingabe variant und evidence.variant nur auf Pflichtfelder id, seed, revision prüfen; Zusatzfelder dort ignorieren, statt alle Objekte allgemein zu filtern. Diese Regel erhält die Ausgabe collision bei doppeltem receipt für verschiedene gates und verhindert, dass ein positives Votum einen Gegenbeleg durch vorzeitiges invalid verdrängt.",
+    "gegenfall": "Gegenfall ist eine sonst gültige Eingabe mit Zusatzfeld in variant oder evidence.variant und zugleich prüfbaren Belegen. Rücknahmebedingung: Falls derselbe Gegenfall nicht bis zur Fachregel gelangt oder ein bisher bestandener Kontrollfall in invalid zurückfällt, darf die Änderung nicht übernommen werden.",
+    "naechsterSchritt": "Zwei Änderungen am selben Gegenfall vergleichen: lokale Lockerung nur für die beiden variant-Stellen gegen allgemeines Entfernen unbekannter Schlüssel; nach Aufwand und Übertragbarkeit ist die lokale Regel kleiner und fachunabhängig genug. Fehlende Schnittstellen ausdrücklich offen lassen: Remy-Übernahme, Emmi-Änderung, sichere Abgabe, Korrektur und Controller-Belegkette je Revision sind hier nicht nachgewiesen.",
+    "offen": "Es fehlt ein ausgeführter Vorher-Nachher-Beleg für genau diesen Gegenfall und der Rückfalltest auf einen bereits bestandenen Kontrollfall. Ebenfalls fehlt der Nachweis der Ein- und Ausgabe an den genannten Schnittstellen und der Stelle, an der ihr Anschluss derzeit fehlt."
+  },
+  "request": "7d55bd1db34a50df368e4b1c9729b9652ae64dcf3893fa06140c6b984ef0164b",
+  "status": "completed"
+}
