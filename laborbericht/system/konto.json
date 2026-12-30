@@ -6352,16 +6352,22 @@
       "usd": 3726,
       "status": "completed",
       "responseHash": "ab7605197363b7f9dca5a46f005ba75bdf47cc540d04866f0e831c016d6076cc"
+    },
+    {
+      "key": "system/fundus-1/Erfinder",
+      "request": "b663894825219d81c43490311aad22393f3a8f9f72ee74e679c85e6ad9ecb8b9",
+      "model": "gpt-5.4-2026-03-05",
+      "hold": 84688,
+      "inputCap": 18475,
+      "outputCap": 1900,
+      "input": 3534,
+      "output": 428,
+      "usd": 15255,
+      "status": "completed",
+      "responseHash": "b37e702bcf3872422187056eb78bf4ee96937af867c81edb110de1fb2531a34f"
     }
   ],
-  "pending": {
-    "key": "system/fundus-1/Erfinder",
-    "request": "b663894825219d81c43490311aad22393f3a8f9f72ee74e679c85e6ad9ecb8b9",
-    "model": "gpt-5.4-2026-03-05",
-    "hold": 84688,
-    "inputCap": 18475,
-    "outputCap": 1900
-  },
+  "pending": null,
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -6836,7 +6842,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/fundus-1/Erfinder reserviert",
+  "stage": "system/fundus-1/Erfinder verbucht",
   "run": 52656263182,
   "status": "In Arbeit"
 }

@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Stärkste vorhandene Methode ist die frühe Invalid-Prüfung mit revisionsgebundener Trennung der Ausgaben. Der ähnlichste Fehlschlag ist die Objektprüfung, die vertraglich zulässige Antwortobjekte als 'invalid' abweist.",
+    "annahme": "Die kleinste wirksame Änderung ist nur die Regel für zulässige Antwortobjekte im beauftragten Schritt zu erweitern, statt Fachregeln oder Vergleichslogik umzubauen. Eingabe sind Antwortwerte in den vier Mengen, Regel ist die Objektzulassung gemäß Vertrag, Ausgabe bleibt String, Rücknahmebedingung ist jeder Rückfall in einem bisher bestandenen Kontrollfall.",
+    "gegenfall": "Bei sonst gültigem input führt ein erlaubtes Antwortobjekt ohne Standardprototyp aktuell zu 'invalid' statt zur Fachprüfung. Eine größere Alternative wäre ein später Sonderfall nach der Invalid-Prüfung; sie ist aufwendiger und schlechter auf andere Fächer übertragbar.",
+    "naechsterSchritt": "Nur die Objektprüfung im beauftragten Schritt an die vertraglich erlaubte Form angleichen und denselben Gegenfall erneut prüfen. Danach den bisher bestandenen Kontrollfall unverändert gegenprüfen; bei Rückfall keine Übernahme.",
+    "offen": "Es fehlt der direkte Vorher-Nachher-Beleg derselben Revision für Gegenfall und Kontrollfall. Es fehlen auch belegte Schnittstellenprüfungen für Editor, sichere Abgabe und Korrektur je betroffener Methode."
+  },
+  "request": "b663894825219d81c43490311aad22393f3a8f9f72ee74e679c85e6ad9ecb8b9",
+  "status": "completed"
+}
