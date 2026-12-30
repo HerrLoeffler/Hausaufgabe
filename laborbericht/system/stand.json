@@ -1,7 +1,7 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52656263182,
-  "phase": "system/uebernahme-3/Wissensmanager verbucht",
+  "phase": "uebernahme-3 · Zurückgestellt",
   "status": "In Arbeit",
   "order": {
     "key": "0b9f576c30122026",
@@ -9,7 +9,7 @@
     "run": 52656263182,
     "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
   },
-  "updated": "2026-12-30T01:45:12.792263+00:00",
+  "updated": "2026-12-30T01:45:14.244412+00:00",
   "count": 426,
   "calculatedUSD": 7357106,
   "open": false,
@@ -136,6 +136,43 @@
         "Wissensmanager"
       ],
       "revision": "01da48ef08484228443c243db55e1615a373c99f9fad382261f6f05f0cb15540"
+    },
+    {
+      "id": "uebernahme",
+      "title": "Remy übernimmt den Entwurf",
+      "version": "uebernahme-3",
+      "nonce": "ea078b155179303fadbefeb0",
+      "passed": 0,
+      "total": 1626,
+      "repeat": 0,
+      "technical": false,
+      "reason": "Begründeter Einwand muss unabhängig geprüft werden",
+      "example": null,
+      "decision": "Zurückgestellt",
+      "objections": [
+        [
+          "Kritiker",
+          "EINWAND Eingabe: ein vollständig belegtes input nach Vertrag, aber z. B. source = Object.assign(Object.create({}), {action:'a',prompt:'p',language:'de',data:{x:1},rubric:{y:2},assets:[]}) und restored inhaltsgleich. Soll: 'intact', weil nur Arrays ausgeschlossen sind und die Vergleichsfelder gleich sind; Ist: 'invalid'."
+        ],
+        [
+          "Wissensmanager",
+          "EINWAND Eingabe: source.assets=[undefined] und restored.assets=[undefined] bei sonst gültigem input. Soll: 'invalid'; Ist: 'intact', weil ungültige Arraywerte nicht zuverlässig verworfen werden."
+        ]
+      ],
+      "observation": "Der vorhandene Vergleich meldet bei Abweichungen den ersten Unterschied in der festen Reihenfolge action, prompt, language, data, rubric, assets. Für den geforderten Erstellnachweis fehlt im Material aber ein ausgeführter Controller-Beleg.",
+      "next": "Die stärkste funktionierende Fassung bewahren und genau einen Erstellfall mit nur einer Feldänderung erneut prüfen. Danach denselben Kontrollfall wiederholen und die Array-Validierung als nächste Gegenprobe testen.",
+      "risks": "Es fehlt der ausgeführte Befund aus dem Controller für den ersten Verlust beim Erstellen. Offen sind auch die getrennten Praxisnachweise für Remy-Übernahme, Emmi-Änderung und die menschliche Freigabe.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "revision": "ef8b5a40fba7a625fe933f5541f5c1ac5165bee496e35211e4dee3e52188e4b7"
     }
   ]
 }
