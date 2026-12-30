@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Stärkste Methode ist die frühe Vertragsprüfung vor den Fachregeln; der ähnlichste Fehlschlag ist die zu weite JSON-Wertprüfung. So kann ein Objekt ohne normalen Prototyp trotz Vertrag nicht als invalid erkannt werden.",
+    "annahme": "Kleinste wirksame Änderung: Regel nur in isJsonValue verschärfen und nur Objekte mit Object.prototype zulassen; stärker, aber teurer wäre zusätzlich equalJson mit Zyklusschutz umzubauen. Eingabe: beobachtbare Antworten in good/bad; Ausgabe: invalid statt fachlicher Entscheidung; Rücknahmebedingung: jeder Rückfall in einen bisher bestandenen Kontrollfall.",
+    "gegenfall": "Gegenfall: eine Antwort enthält ein Objekt ohne normalen Prototyp, obwohl nur echte JSON-Werte erlaubt sind. Erwartet ist invalid, tatsächlich kann simplify entstehen.",
+    "naechsterSchritt": "Genau diesen Schritt reparieren und danach denselben Gegenfall plus einen bestandenen Kontrollfall erneut prüfen. Fehlende Anschlüsse ausdrücklich offen lassen: Import alter Proben, Editor, sichere Abgabe und Korrektur sind hier nicht belegt.",
+    "offen": "Es fehlt der Vorher-Nachher-Beleg derselben Revision aus dem Controller. Ebenfalls fehlen Schnittstellenbelege für Remy/Emmi sowie für Editor, Abgabe und Korrektur."
+  },
+  "request": "8fb834c4157de6c1cec99f5e090870956780747c27713931d554f43e22113ee7",
+  "status": "completed"
+}
