@@ -7238,7 +7238,14 @@
       "responseHash": "1c51685d1e59d5816c7e7a23e8536bc3901721a311e6dee4d5ded02f35b4d571"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/wiederanlauf-2/Entwickler",
+    "request": "ab06741e1411aea4360176dec440365f4d527aa835f69e845719870a50e1ad84",
+    "model": "gpt-5.4-2026-03-05",
+    "hold": 139615,
+    "inputCap": 23646,
+    "outputCap": 4700
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -8068,7 +8075,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/wiederanlauf-2/Erfinder verbucht",
+  "stage": "system/wiederanlauf-2/Entwickler reserviert",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
