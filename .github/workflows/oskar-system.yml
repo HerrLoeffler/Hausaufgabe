@@ -13,12 +13,79 @@ jobs:
     if: github.repository == 'HerrLoeffler/Hausaufgabe' && github.ref == 'refs/heads/feature/oskar-actions-0b9f576c'
     runs-on: ubuntu-latest
     timeout-minutes: 8
+    outputs:
+      order: ${{ steps.guard.outputs.order }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
           fetch-depth: 2
-      - name: Abgleich ohne Generierung
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: c5bb143459e58facfc5e0976a58cf5214316e67f
+          path: results
+          persist-credentials: false
+      - name: Revisionsbindung, blinde Sicht, Werkbank und Kostengrenze
+        run: |
+          set -eu
+          node --test tools/oskar-system/*.test.mjs
+          python3 -B -m unittest discover -s tools/oskar-system -p 'test_*.py'
+          node tools/oskar-system/replay.mjs > "$RUNNER_TEMP/verfahren.json"
+          jq '{families, variants, manual, repeats}' "$RUNNER_TEMP/verfahren.json"
+      - name: Nur eine neue Auftragsdatei auf dem kontrollierten Zweig
+        id: guard
         env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -eu
+          change="$(git diff --name-status HEAD^ HEAD)"
+          pattern=$'^A\t(tools/oskar-system/auftraege/[0-9a-f]{16}\\.json)$'
+          if [[ "$GITHUB_RUN_ATTEMPT" == 1 && "$(git rev-parse HEAD^)" == "$BEFORE" && "$change" =~ $pattern ]]; then
+            echo "order=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+          fi
+  labor:
+    needs: vorlauf
+    if: needs.vorlauf.outputs.order != '' && github.run_attempt == 1 && github.event_name == 'push' && github.ref == 'refs/heads/feature/oskar-actions-0b9f576c'
+    runs-on: ubuntu-latest
+    timeout-minutes: 165
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: automation/oskar-results-0b9f576c
+          fetch-depth: 900
+          path: results
+      - name: Nur Infrastruktur, ein Controller, maximal zwei Reparaturen
+        env:
+          ORDER: ${{ needs.vorlauf.outputs.order }}
           LAB_KEY: ${{ secrets.TESTIFY_OPENAI_API_KEY || secrets.OSKAR_OPENAI_API_KEY || secrets.CODEX_WORKER_API_KEY }}
-        run: python3 -B tools/oskar-system/abgleich.py
+        run: python3 -B tools/oskar-system/steuerung.py
+  ergebnis:
+    needs: [vorlauf, labor]
+    if: always() && needs.vorlauf.outputs.order != '' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Abbruch, Budgetgrenze oder Abschluss in PR 486 melden
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.labor.result }}
+        run: |
+          set -eu
+          status='Keine bestätigte Sicherung für diesen Lauf'
+          if gh api "repos/$GITHUB_REPOSITORY/contents/laborbericht/system/stand.json?ref=automation/oskar-results-0b9f576c" --jq .content | base64 -d > "$RUNNER_TEMP/stand.json"; then
+            if jq -e --arg run "$GITHUB_RUN_ID" '(.run|tostring)==$run' "$RUNNER_TEMP/stand.json" >/dev/null; then
+              status="$(jq -r '[.status, (.rounds|length|tostring)+" Fassungen",([.rounds[]|select(.technical==true)]|length|tostring)+" technisch geprüft",((.boundEUR/1000000)|tostring)+" von 30 EUR mit Puffern und Reservierungen"] | join(" · ")' "$RUNNER_TEMP/stand.json")"
+            fi
+          fi
+          if [[ "$RESULT" != success ]]; then status="Unterbrochen · $status"; fi
+          gh api --method POST repos/HerrLoeffler/Hausaufgabe/issues/486/comments -f body="@HerrLoeffler **Aufgabenlabor · Infrastruktur** · $status
+
+          [Befunde und nächste Schritte](https://github.com/HerrLoeffler/Hausaufgabe/tree/automation/oskar-results-0b9f576c/laborbericht/system) · [Lauf](https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/$GITHUB_RUN_ID). Fach-, Geräte- und Freigabeprüfung bleiben offen." --silent
