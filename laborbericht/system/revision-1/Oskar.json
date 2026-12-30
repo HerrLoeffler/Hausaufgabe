@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Im Material steht als Soll, dass eine Textänderung eine frühere Bewertung nicht vererbt und Rücknahme wieder den alten Stand herstellt. Als Kontrollfall gilt die Wiederholung mit identischen Eingaben, die bereits stabil dieselben Werte liefert.",
+    "annahme": "Der zu fixierende Infrastrukturfehler liegt in der Revision-Verknüpfung von Base, Edit und Undo. Maßgeblich ist ein Unterschied zwischen recheck, lost und restored bei gleicher fachlicher Aufgabe.",
+    "gegenfall": "Wenn nach einer geänderten Textfassung trotz gleicher Revision weiterhin der alte Bewertungsstand erscheint, ist das ein Rückfall. Ebenso wäre ein Befund, der nach undo nicht exakt zum Base-Stand zurückkehrt, ein Rücknahmefehler.",
+    "naechsterSchritt": "Die stärkste funktionierende Fassung beibehalten und genau einen Textänderungsfall gegen den vorhandenen Kontrollfall prüfen. Danach denselben Fall mit Rücknahme erneut ausführen und die vier Vergleichsfelder getrennt auswerten.",
+    "offen": "Es fehlt ein ausgeführter Controller-Beleg mit Vorher-Nachher-Ergebnis für den ersten Verlust oder die erste Wiederherstellung. Auch ein echter Befund zur getrennten Freigabe von Entwurf, Korrektur und Wiederöffnung liegt nicht vor."
+  },
+  "request": "83d8c246c086b4399bcb179bb28b42c8b116bff38006bd4f647a97304a97e069",
+  "status": "completed"
+}
