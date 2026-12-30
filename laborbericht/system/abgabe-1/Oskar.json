@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der Prüfer trennt derzeit die gleiche Abgabe und einen erneuten Sendeversuch nicht zuverlässig von einer fremden oder importierten Probe. Das sieht die Lehrkraft als fehlenden Beleg, obwohl die Fachprüfung sonst grundsätzlich läuft.",
+    "annahme": "Die Variantenprüfung ignoriert nur die drei Pflichtfelder id, seed und revision und bewertet Zusatzfelder nicht als Störsignal. Nach der Korrektur soll dieselbe Probe bei gleichem Inhalt stabil gleich behandelt werden, unabhängig vom Transportweg.",
+    "gegenfall": "Wenn ein zweiter Sendeversuch mit unverändertem Inhalt oder eine importierte Altprobe unter derselben Abgabekennung anders bewertet wird, muss die Änderung zurückgenommen werden. Gleiches gilt, wenn ein Rückfall einen bereits bestandenen Kontrollfall wieder bricht.",
+    "naechsterSchritt": "Den Variantenvergleich auf die Pflichtfelder begrenzen und danach denselben Kontrollfall erneut prüfen. Anschließend den Nachweis getrennt gegen erneute Übermittlung, Änderungsversuch und fremde Probe führen.",
+    "offen": "Es fehlt noch der sichtbare Vorher-Nachher-Beleg aus einem echten Lauf. Offen bleiben außerdem die getrennten Praxisnachweise für Remy-Übernahme, Emmi-Änderung und Wiederöffnung auf einem anderen Gerät."
+  },
+  "request": "6eff288811b38a8c26b35505bbce9c2e3998644b48963cb4eac10da872b94c74",
+  "status": "completed"
+}

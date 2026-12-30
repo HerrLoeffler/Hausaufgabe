@@ -6807,16 +6807,22 @@
       "usd": 6846,
       "status": "completed",
       "responseHash": "7b78aa1fe1ef579c6f12d8c8d5c3f06ec66335b6a860d34394311124cb98b838"
+    },
+    {
+      "key": "system/abgabe-1/Oskar",
+      "request": "6eff288811b38a8c26b35505bbce9c2e3998644b48963cb4eac10da872b94c74",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "hold": 33853,
+      "inputCap": 20403,
+      "outputCap": 1900,
+      "input": 3985,
+      "output": 305,
+      "usd": 4362,
+      "status": "completed",
+      "responseHash": "d68a23023dcffd82b3ec9fc9b5b4cb15b06fee8ad088c4389b54abab83d916da"
     }
   ],
-  "pending": {
-    "key": "system/abgabe-1/Oskar",
-    "request": "6eff288811b38a8c26b35505bbce9c2e3998644b48963cb4eac10da872b94c74",
-    "model": "gpt-5.4-mini-2026-03-17",
-    "hold": 33853,
-    "inputCap": 20403,
-    "outputCap": 1900
-  },
+  "pending": null,
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -7522,7 +7528,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/abgabe-1/Oskar reserviert",
+  "stage": "system/abgabe-1/Oskar verbucht",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
