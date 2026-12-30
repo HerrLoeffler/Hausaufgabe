@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die übergebene Werkbank-Probe ergibt nach Vertrag und Implementierung 'within'. Ein nachweislicher Vertragsbruch der Funktion ist aus den vorliegenden JSON-Daten nicht belegbar.",
+    "annahme": "Der beauftragte Schritt ist die reine Einstufung nach Hilfen, Leselast und Schwierigkeit; Revisionsbindung und Abgabe-Steuerung liegen außerhalb dieser Funktion. Dafür spricht, dass inspect nur Felder prüft und einen Statusstring zurückgibt.",
+    "gegenfall": "Kein reproduzierbarer Fehler gegen den Ausgabevertrag aus den vorliegenden Eingaben belegt. Fehlende Revisionsnutzung oder Praxisfreigaben sind hier nur fehlende Schnittstellen, kein nachgewiesener Fehlstatus dieser Funktion.",
+    "naechsterSchritt": "Gegenproben als JSON an denselben Schritt geben: exam mit hints=true bei sonst gültigen Feldern, reading>readingLimit, difficulty<min und difficulty>max sowie jeweils dieselbe Probe mit einem ungültigen Pflichtfeld. Zusätzlich dieselben Inhalte mit geänderter variant.revision prüfen, um die fehlende Schnittstelle zur Revisionsverwechslung ausdrücklich sichtbar zu machen.",
+    "offen": "Es fehlt ein tatsächlich übergebener Gegenfall aus der Werkbank, der Soll und Ist dieses Schritts unterscheidet. Ebenfalls offen bleibt die externe Schnittstelle, die Revision, doppelte Abgabe und Freigaben außerhalb von inspect revisionsgebunden durchsetzt."
+  },
+  "request": "94e95312ba81e5b9934864eb4db545ad6678120722473cb26a7454551482b914",
+  "status": "completed"
+}
