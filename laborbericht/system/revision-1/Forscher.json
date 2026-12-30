@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Im Material ist der Sollbruch klar benannt: Nach einer Textänderung darf keine alte Bewertung übernommen werden, und undo muss wieder exakt auf den Ausgangsstand führen. Der vorhandene Vergleich kennt dafür die Statusfolge invalid, stale, recheck, lost, restored.",
+    "annahme": "Der relevante Fehler liegt an der Grenze zwischen Änderung und erneuter Prüfung, nicht an der fachlichen Aufgabe selbst. Für Remy beim Erstellen ist der einfache Vergleichsweg bereits als Kontrollfall vorhanden und kann als Referenz dienen.",
+    "gegenfall": "Wenn eine geänderte Fassung trotz abweichender Inhalte dieselbe Bewertung behält, wäre das ein Vererbungsfehler. Wenn nach undo ein Feld von base, edit oder undo abweicht, ist die Wiederherstellung gebrochen.",
+    "naechsterSchritt": "Genau einen belegten Textänderungsfall gegen den bestehenden Identitätskontrollfall prüfen und die vier Felder base, edit, undo, variant getrennt vergleichen. Danach denselben Fall mit Rücknahme erneut testen und nur dann als restored werten, wenn keine Abweichung bleibt.",
+    "offen": "Ein ausgeführter Controller-Beleg mit Vorher-Nachher-Ergebnis für den ersten Verlust oder die erste Wiederherstellung fehlt. Ebenfalls fehlt ein nachgewiesener Vergleich für Remy beim Erstellen und beim Überarbeiten mit Emmi unter getrennten Geräten oder Wiederöffnungen."
+  },
+  "request": "6f0044ef09ef93354898a29a3009627cca711f7fb51baf006c93e3ac28e6dc5d",
+  "status": "completed"
+}
