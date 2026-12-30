@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Im Befund „Gleiche Bedienwege“ wird eine doppelte Pflichtaktion fälschlich als erfüllt behandelt, obwohl nur ein Treffer vorliegt. Für die Lehrkraft wäre der Vorher-Nachher-Unterschied sichtbar: vorher wird ein fehlender Nachweis übersehen, nach der Korrektur wird der fehlende zweite Nachweis erkannt.",
+    "annahme": "Der Infrastrukturfehler steckt in der Mengenprüfung der Pflichtaktionen und betrifft den Nachweis, nicht die Fachantwort selbst. Als Kontrolle bleibt der bestehende Reihenfolgefall unverändert bestehen.",
+    "gegenfall": "Wenn die gleiche Eingabe mit doppelt geforderter Aktion nach der Änderung weiter als „equivalent“ durchgeht, muss die Rücknahme greifen. Ebenso würde ein Rückfall in einem bereits bestandenen Kontrollfall die Übernahme sofort ausschließen.",
+    "naechsterSchritt": "Die Häufigkeitsprüfung für Pflichtaktionen so ändern, dass doppelte Anforderungen auch doppelt belegt werden müssen. Danach denselben Gegenfall erneut prüfen und den bisherigen Kontrollfall zusätzlich wiederholen.",
+    "offen": "Es fehlt noch der direkte Beleg für die getrennte Remy-Übernahme, die spätere Rücknahme auf einem anderen Gerät und die explizite Lehrkraftsicht mit Befund statt Erfolgsmeldung. Unklar bleibt außerdem, ob alle sieben noch fehlenden Schritte bereits je eine eigene Umsetzung erhalten haben."
+  },
+  "request": "5fc32ff4bb41490add16a5888811714cd87f025ade59798ad110afce3b2df63e",
+  "status": "completed"
+}

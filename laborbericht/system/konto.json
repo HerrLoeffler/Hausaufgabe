@@ -7106,16 +7106,22 @@
       "usd": 7247,
       "status": "completed",
       "responseHash": "c179c36ab98de7c59c6f60ada5a74fabbe9b1393dbc5e54ddf82cd886d6ad5aa"
+    },
+    {
+      "key": "system/reparatur-1/Oskar",
+      "request": "5fc32ff4bb41490add16a5888811714cd87f025ade59798ad110afce3b2df63e",
+      "model": "gpt-5.4-mini-2026-03-17",
+      "hold": 32366,
+      "inputCap": 18421,
+      "outputCap": 1900,
+      "input": 3481,
+      "output": 324,
+      "usd": 4069,
+      "status": "completed",
+      "responseHash": "2bde3daba3b243cf01bc740fda57c814ddc5e314e254f2ea3af424e9d7219d66"
     }
   ],
-  "pending": {
-    "key": "system/reparatur-1/Oskar",
-    "request": "5fc32ff4bb41490add16a5888811714cd87f025ade59798ad110afce3b2df63e",
-    "model": "gpt-5.4-mini-2026-03-17",
-    "hold": 32366,
-    "inputCap": 18421,
-    "outputCap": 1900
-  },
+  "pending": null,
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -7916,7 +7922,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/reparatur-1/Oskar reserviert",
+  "stage": "system/reparatur-1/Oskar verbucht",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
