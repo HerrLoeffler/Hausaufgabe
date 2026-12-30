@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der vorhandene Befund zeigt einen echten Fehler: Eine doppelt geforderte Pflichtaktion wird als erfüllt behandelt, obwohl nur ein Nachweis vorliegt. Der Kontrollfall für die Reihenfolge von Änderungen ist als bestehende Referenz vorhanden.",
+    "annahme": "Die offene Lücke liegt in der Mengenprüfung der Pflichtaktionen, nicht in der Fachantwort selbst. Für die geplante Reparatur genügt derselbe Gegenfall mit doppelter Anforderung als Messmaterial.",
+    "gegenfall": "Bleibt die gleiche Eingabe nach der Änderung weiter als gleichwertig akzeptiert, ist der Fehler nicht behoben. Ebenso würde jeder Rückfall im bestehenden Kontrollfall die Übernahme entwerten.",
+    "naechsterSchritt": "Die Prüfung der Pflichtaktionen auf Häufigkeit umstellen und den gleichen Gegenfall erneut ausführen. Danach den Kontrollfall unverändert wiederholen und den Befund für die Lehrkraft getrennt ausgeben.",
+    "offen": "Ein direkter Beleg für die getrennte Remy-Übernahme, die spätere Rücknahme auf einem anderen Gerät und die explizite Lehrkraftsicht fehlt noch. Auch die sieben noch fehlenden Schritte sind in den vorliegenden Daten nicht einzeln nachgewiesen."
+  },
+  "request": "31351ea24879d1abb5eecdca5bb18c52e3bf7ccfdc567b8b03e98875dae04b57",
+  "status": "completed"
+}
