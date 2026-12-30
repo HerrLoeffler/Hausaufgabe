@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Fachlogik liefert für gleiche Texte korrekt known, rejected, transfer und gap. Der prüfbare Fehler sitzt vor der Fachlogik: Fremdprototyp-Objekte werden als gültige Records akzeptiert.",
+    "annahme": "Die Objektprüfung soll nur normale JSON-Objekte zulassen und bei abweichendem Prototyp sofort invalid liefern. Dann wäre der Vorher-Nachher-Unterschied an derselben Eingabe direkt beobachtbar.",
+    "gegenfall": "Ein Eingabeobjekt mit gültigen Pflichtfeldern, aber Fremdprototyp, darf nicht durchgehen. Falls dafür weiter gap oder ein Fachtreffer kommt, ist die Rücknahme zwingend.",
+    "naechsterSchritt": "Die Record-Prüfung auf echte JSON-Objekte begrenzen und den bestehenden Gegenfall erneut prüfen. Danach den bisherigen Kontrollfall unverändert mitlaufen lassen.",
+    "offen": "Ein direkter Lehrkraft-Befund mit Beispiel und nächstem Schritt ist im Material nicht als getestete Oberfläche belegt. Ebenso fehlt ein sichtbarer Nachweis zur getrennten Freigabe von Entwurf, Antwort, Abgabe und Korrektur."
+  },
+  "request": "8e01a99f7329faea2b33c5ff9606af3c6ab78524513871d289e07c60fde545f8",
+  "status": "completed"
+}
