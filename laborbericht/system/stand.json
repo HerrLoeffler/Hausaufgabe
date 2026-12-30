@@ -1,7 +1,7 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52766804342,
-  "phase": "system/reparatur-1/Wissensmanager reserviert",
+  "phase": "system/reparatur-1/Wissensmanager verbucht",
   "status": "In Arbeit",
   "order": {
     "key": "0b9f576c30122027",
@@ -9,11 +9,11 @@
     "run": 52766804342,
     "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
   },
-  "updated": "2026-12-30T14:23:10.371412+00:00",
-  "count": 558,
-  "calculatedUSD": 9431052,
-  "open": true,
-  "boundEUR": 23012136,
+  "updated": "2026-12-30T14:23:16.041180+00:00",
+  "count": 559,
+  "calculatedUSD": 9437695,
+  "open": false,
+  "boundEUR": 22978122,
   "limit": 30000000,
   "frozen": 291053,
   "modules": [
