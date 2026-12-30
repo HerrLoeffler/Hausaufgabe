@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Werkbank-Probe erwartet bei gleicher Haupt- und Nebenfassung ohne Abweichung eine normale Synchronisationsentscheidung. Der Kandidat vergleicht variant jedoch per vollständiger JSON-Gleichheit statt Zusatzfelder zu ignorieren.",
+    "annahme": "Zusatzfelder in input sollen auch verschachtelt ignoriert werden. Sonst entsteht eine ungerechtfertigte Ablehnung beim Import oder Gerätewechsel trotz gleicher Lernenden-, Versuch- und Revisionsbindung.",
+    "gegenfall": "EINWAND Eingabe wie die übergebene Probe, aber mit local.variant.meta=1 bei unverändertem Hauptobjekt und remote; Soll: 'synced', weil Zusatzfelder ignoriert werden und seq wie answer gleich sind. Ist: 'isolate', weil jsonEqual für variant das Zusatzfeld als Abweichung wertet.",
+    "naechsterSchritt": "Den Vergleichsschritt genau für variant, student, attempt und rule auf die vertraglich genannten Felder begrenzen und Zusatzfelder vorher ausblenden. Danach denselben Fall plus Wiederholung, Reihenfolgewechsel und zweites gleichartiges Gegenbeispiel erneut prüfen.",
+    "offen": "Es fehlt der Nachweis der Gegenprobe nach der Reparatur und der Rückfallprüfung gegen die unveränderte Werkbank-Probe. Offen bleibt auch die externe Praxisabnahme der übrigen Freigabeschritte, weil hier nur inspect belegt ist."
+  },
+  "request": "b99ca4253fca01cd8122f53af9f8bdd8e53ec909bc2ac87a97e8cd5aa56d02df",
+  "status": "completed"
+}
