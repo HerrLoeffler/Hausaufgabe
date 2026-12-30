@@ -6113,13 +6113,13 @@
       "branch": "feat/essay-live-camera-20261214",
       "stage": "staging_deployed",
       "pull_request": 470,
-      "source_commit": "19ec152aeaa94234a0457e7af829ea944f1e5333",
+      "source_commit": "ede583a9066f9ad3009f0c4666adad129a44ea0e",
       "handoff": "staging/essay-camera/HANDOFF.md",
-      "scope": "Scan 15. Visuelle Verfolgung der Schrift bei verdeckten Rändern, optionale Drehhilfe, ruhige Farben und Karte. 310/310 lokal. Kein Geräteabschluss.",
-      "ci": "50141964463 and 50141964496 success",
-      "staging": "Scan 15, aced944eefe75804 release 1797536901694000 verified 2026-12-17T19:48:51.291Z. 919 assets, 916 unchanged.",
+      "scope": "Scan 18 als eigenständige Testseite mit Worker, Livebild und bis zu 16 Teilansichten. Bestehende Schülerroute bleibt unverändert. 324 Kamera- und Widgettests, 28 Servertests bestanden.",
+      "ci": "GitHub coordination runs 52851981632 and 52851981629 queued at verification. Scanner checked separately.",
+      "staging": "Scan 18 /scan-18.html · 2296bbbe2bd47ecc release 1798669458713000 verified 2026-12-30. 950 assets, 949 unchanged.",
       "production": "not_requested",
-      "next_action": "iPhone und iPad mit Drehhilfe an und aus, drei Versuchen, Blattwechsel und letzter unscharfer Zeile beim Zoomen prüfen. Nur erfundene Texte. Ohne echte Geräteprüfung keine Freigabe für selbstständigen Einsatz."
+      "next_action": "Auf dem iPhone in Safari mit erfundenem Text testen. Nach dem orangefarbenen Rahmen näher gehen und zurückkehren. Kamera-Info, Stabilität der Anzeige und JPEG prüfen. Keine Freigabe für echte Schülerdaten."
     }
   ],
   "deployments": [
@@ -6764,6 +6764,22 @@
       "unchanged_files": 916,
       "device_test": "physical_ios_retest_pending",
       "evidence": "staging/essay-camera/HANDOFF.md · Scan 15. Three authorised Hosting files, all public imports and hashes verified. 310 local tests passed. No device approval, OCR or submission."
+    },
+    {
+      "environment": "staging",
+      "type": "hosting_only",
+      "project": "gradecrew-staging-2026",
+      "task": "GC-PEDAGOGY-KB-01",
+      "status": "staging_deployed",
+      "url": "https://gradecrew-staging-2026.web.app/scan-18.html",
+      "verified_commit": "ede583a9066f9ad3009f0c4666adad129a44ea0e",
+      "version": "2296bbbe2bd47ecc",
+      "release": "1798669458713000",
+      "previous_version": "da68fcce628bd41e",
+      "verified_files": 950,
+      "unchanged_files": 949,
+      "device_test": "physical_ios_retest_pending",
+      "evidence": "staging/essay-camera/HANDOFF.md · Independent /scan-18.html, HTTPS 200 and public SHA-256 verified. Chrome synthetic zoom 20/20, 14/14 without corners. No cloud OCR, private material or production changes."
     }
   ],
   "blockers": [
