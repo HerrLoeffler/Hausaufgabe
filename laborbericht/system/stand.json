@@ -1,7 +1,7 @@
 {
   "task": "OSKAR-0b9f576c",
   "run": 52656263182,
-  "phase": "system/denkhandlung-1/Wissensmanager verbucht",
+  "phase": "denkhandlung-1 · Reparatur erforderlich",
   "status": "In Arbeit",
   "order": {
     "key": "0b9f576c30122026",
@@ -9,7 +9,7 @@
     "run": 52656263182,
     "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
   },
-  "updated": "2026-12-30T01:56:14.125228+00:00",
+  "updated": "2026-12-30T01:56:15.686631+00:00",
   "count": 477,
   "calculatedUSD": 8210757,
   "open": false,
@@ -398,6 +398,47 @@
         "Wissensmanager"
       ],
       "revision": "39a9b1d94d007fcece0b44356755b520173b41b2a0da5aa1462651489d515a60"
+    },
+    {
+      "id": "denkhandlung",
+      "title": "Was belegt die Antwort?",
+      "version": "denkhandlung-1",
+      "nonce": "f3edb6aedf0508e7b2414e62",
+      "passed": 0,
+      "total": 1222,
+      "repeat": 0,
+      "technical": false,
+      "reason": "Begründeter Einwand muss unabhängig geprüft werden",
+      "example": null,
+      "decision": "Reparatur erforderlich",
+      "objections": [
+        [
+          "Kritiker",
+          "EINWAND Eingabe: {variant:{id:\"v\",seed:0,revision:\"r\"},action:\"a\",withAction:{good:[-0],bad:[0]},withoutAction:{good:[1],bad:[2]}}. Soll: 'ambiguous'; Ist: 'simplify'."
+        ],
+        [
+          "Fachdidaktiker",
+          "EINWAND Eingabe: withAction.good enthält ein Date-Objekt, etwa {\"variant\":{\"id\":\"v\",\"seed\":0,\"revision\":\"r\"},\"action\":\"x\",\"withAction\":{\"good\":[DATE],\"bad\":[{\"a\":1}]},\"withoutAction\":{\"good\":[{\"b\":1}],\"bad\":[{\"c\":1}]}}; Soll: 'invalid', weil DATE kein JSON ist; Ist: Die Implementierung akzeptiert solche Objekte als gültig und kann 'simplify' oder 'necessary' zurückgeben."
+        ],
+        [
+          "Wissensmanager",
+          "EINWAND Eingabe: {\"variant\":{\"id\":\"v\",\"seed\":0,\"revision\":\"r\"},\"action\":\"a\",\"withAction\":{\"good\":[{}],\"bad\":[{\"a\":1}]},\"withoutAction\":{\"good\":[{\"b\":1}],\"bad\":[{\"c\":1}]}} mit {} als Date-Objekt. Soll: \"invalid\", weil keine echte JSON-Struktur; Ist: die Implementierung kann \"simplify\" liefern."
+        ]
+      ],
+      "observation": "Bewährt ist die Trennung von invalid, ambiguous, necessary und simplify auf derselben Revision. Der stärkste Widerspruch ist, dass die Prüfung als JSON akzeptierte Objekte wie Date fälschlich durchlässt.",
+      "next": "Die Wertprüfung auf echte JSON-Werte ohne fremde Objektprototypen begrenzen und denselben Gegenfall erneut prüfen. Danach den bisherigen Kontrollfall mit reinem Pflichtfeldsatz noch einmal auswerten.",
+      "risks": "Ein Vorher-Nachher-Beleg derselben Revision fehlt. Die getrennten Praxisnachweise für Remy, Emmi, Lehrkraft und Wilma sind weiterhin offen.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "revision": "d808938d93079682a45c2db5666c19a9a3f612ee534c0e717ab1aa65fdf87108"
     }
   ]
 }
