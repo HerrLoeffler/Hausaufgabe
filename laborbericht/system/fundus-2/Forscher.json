@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der aktuelle Weg prüft Eingaben früh und unterscheidet invalid, known, rejected, transfer und gap. Der beauftragte Grenzfall ist die Objektprüfung mit Fremdprototypen; dort wird der fachliche Vergleich noch durch eine zu strenge Hülle blockiert.",
+    "annahme": "Ich nehme an, dass genau diese Validierung der zu reparierende Schritt ist und nicht die Fachlogik der Zuordnung. Ich nehme auch an, dass die übrige Normalisierung und der Vergleich der Texte bereits tragfähig sind.",
+    "gegenfall": "Ein zulässiger Fall mit passenden Pflichtfeldern und gleichen normalisierten Texten, aber Objekt mit Fremdprototyp, darf nicht als invalid enden. Der ähnliche Fehlschlag ist die echte fehlende oder ungültige Eingabe, die weiterhin invalid bleiben muss.",
+    "naechsterSchritt": "Die Objektprüfung so ändern, dass zulässige Nicht-Array-Objekte mit Fremdprototyp den Fachvergleich erreichen, ohne ungültige Eingaben durchzulassen. Danach denselben Gegenfall und den bisherigen Kontrollfall erneut prüfen.",
+    "offen": "Es fehlt ein direkter Vorher-Nachher-Beleg derselben Revision. Sichtbare Nachweise für Remy beim Erstellen, Remy mit Emmi beim Überarbeiten, Lehrkraftsicht und eine unabhängige Wilma-Korrektur sind in den Daten nicht enthalten."
+  },
+  "request": "565064aeeb4f0cc26e94858746890adb90b02918d5cee9d53aedf59f1d2b5169",
+  "status": "completed"
+}
