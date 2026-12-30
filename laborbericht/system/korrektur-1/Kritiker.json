@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Die Implementierung vergleicht Varianten mit allen Schlüsseln statt nur nach dem JSON-Vertrag relevanten Daten. Dadurch kann ein zulässiges Zusatzfeld vor den Fachregeln fälschlich \"stale\" auslösen.",
+    "annahme": "Der erste nachweisliche Regelbruch liegt im Umgang mit Zusatzfeldern innerhalb von input.first.variant oder input.second.variant. Der Vertrag verlangt, nicht genannte Zusatzfelder in input zu ignorieren.",
+    "gegenfall": "EINWAND Eingabe: {\"max\":2,\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\"},\"first\":{\"reviewer\":\"A\",\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\",\"x\":1},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}},\"second\":{\"reviewer\":\"B\",\"variant\":{\"id\":\"bezug\",\"seed\":0,\"revision\":\"r\"},\"scores\":{\"solution\":2,\"alternative\":2,\"partial\":1,\"wrong\":0,\"blank\":null}}}. Soll: \"manual\" wegen gültiger gleicher Varianten und einem null; Ist: \"stale\" wegen jsonEqual mit Zusatzfeld.",
+    "naechsterSchritt": "Variante für die Aktualitätsprüfung nur auf id, seed und revision projizieren und denselben Gegenfall erneut prüfen. Danach erst die übrigen sechs fehlenden Schritte je mit einer echten Werkbank-Probe anbinden.",
+    "offen": "Es fehlt ein Controller-Beleg für die sieben noch unverbundenen Schritte sowie für die geforderte Praxisabnahme. Auch die getrennten Schnittstellen für private Remy-Übernahme und spätere Freigabe sind im Material nicht nachgewiesen."
+  },
+  "request": "d6f11787ede14a7daf7cc4d364efc690a7cff27e270341be8a033f3e9ab9d6e2",
+  "status": "completed"
+}
