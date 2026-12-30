@@ -1,0 +1,11 @@
+{
+  "answer": {
+    "beobachtung": "Der vorhandene Vergleich meldet bei Abweichungen den ersten Unterschied in der festen Reihenfolge action, prompt, language, data, rubric, assets. Für den geforderten Erstellnachweis fehlt im Material aber ein ausgeführter Controller-Beleg.",
+    "annahme": "Der erste Verlust beim Erstellen ist nur dann belegt, wenn ein kontrollierter Erstellfall mit genau einer gezielten Feldabweichung auf derselben Revision geprüft wurde. Zusätzlich scheint die Validierung ungültiger verschachtelter Werte in Arrays zu schwach zu sein.",
+    "gegenfall": "EINWAND Eingabe: source.assets=[undefined] und restored.assets=[undefined] bei sonst gültigem input. Soll: 'invalid'; Ist: 'intact', weil ungültige Arraywerte nicht zuverlässig verworfen werden.",
+    "naechsterSchritt": "Die stärkste funktionierende Fassung bewahren und genau einen Erstellfall mit nur einer Feldänderung erneut prüfen. Danach denselben Kontrollfall wiederholen und die Array-Validierung als nächste Gegenprobe testen.",
+    "offen": "Es fehlt der ausgeführte Befund aus dem Controller für den ersten Verlust beim Erstellen. Offen sind auch die getrennten Praxisnachweise für Remy-Übernahme, Emmi-Änderung und die menschliche Freigabe."
+  },
+  "request": "0402a6d0715e946638ca981164726ceba35e3a172cd9215f8e4a63eefff247d4",
+  "status": "completed"
+}
