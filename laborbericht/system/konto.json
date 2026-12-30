@@ -5886,7 +5886,14 @@
       "responseHash": "a2ddaa9edd7c19baef1ef2082f3ed37e339dde18ce9b383e8f0cd87dd9f4cbc6"
     }
   ],
-  "pending": null,
+  "pending": {
+    "key": "system/nachweise-2/Entwickler",
+    "request": "c7210fd3051169401b11f14908fae02dc5916954e556304034ddb1f9cf7c7ee9",
+    "model": "gpt-5.4-2026-03-05",
+    "hold": 136680,
+    "inputCap": 22472,
+    "outputCap": 4700
+  },
   "frozen": {
     "key": "M07-V03/Entwickler.json",
     "request": "b9a3ad519636d8b9fbec18d2b27e05c604d431d5ed9a841e04d0a7f4d6933168",
@@ -6156,7 +6163,7 @@
       "controller": "01da44ae3446c1b9a29ae36863a7e4435fc59419"
     }
   ],
-  "stage": "system/nachweise-2/Erfinder verbucht",
+  "stage": "system/nachweise-2/Entwickler reserviert",
   "run": 52656263182,
   "status": "In Arbeit"
 }
