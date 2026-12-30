@@ -7855,6 +7855,44 @@
       ],
       "recovered": false,
       "revision": "b19605a00cac384b18ba338db2eeecf871c2fab7a692c9ac75fb505bd74801dc"
+    },
+    {
+      "id": "bedienung",
+      "title": "Gleiche Bedienwege",
+      "version": "bedienung-1",
+      "nonce": "2eb8df3c32d8258eb52cddde",
+      "passed": 1424,
+      "total": 1424,
+      "repeat": 1424,
+      "technical": false,
+      "reason": "Einwand muss unabhängig geprüft werden",
+      "example": null,
+      "decision": "Reparatur erforderlich",
+      "objections": [
+        [
+          "Kritiker",
+          "EINWAND Eingabe: {\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"r\"},\"required\":[\"A\",\"A\"],\"touch\":[\"A\"],\"keyboard\":[\"A\",\"A\"],\"small\":true,\"colorOnly\":false,\"timed\":false}. Soll: \"touch\", weil eine erforderliche Aktion in touch fehlt; Ist: \"equivalent\", weil hasAll doppelte Anforderungen fälschlich mit einem einzigen Treffer erfüllt."
+        ],
+        [
+          "Wissensmanager",
+          "EINWAND Eingabe: {\"variant\":{\"id\":\"plural\",\"seed\":0,\"revision\":\"r\"},\"required\":[\"A\",\"A\"],\"touch\":[\"A\"],\"keyboard\":[\"A\",\"A\"],\"small\":true,\"colorOnly\":false,\"timed\":false}. Soll: \"touch\", weil eine erforderliche Aktion in touch fehlt; Ist: \"equivalent\"."
+        ]
+      ],
+      "observation": "Die Implementierung prüft Pflichtaktionen nur mit Vorhandensein, nicht mit Häufigkeit. Bei doppelten Einträgen in required kann sie deshalb einen fehlenden Nachweis übersehen.",
+      "next": "Die Prüfung von hasAll auf Häufigkeiten umstellen und die gleiche Gegenprobe erneut ausführen. Danach den bestehenden Reihenfolgefall unverändert wiederholen, damit kein Rückfall übersehen wird.",
+      "risks": "Ein Nachweis für die reale Bedienbarkeit auf kleinen Geräten mit Touch und Tastatur fehlt weiterhin. Ebenso offen sind die getrennte Remy-Übernahme, Emmi-Änderung samt Rücknahme und die Lehrkraftsicht mit einem kurzen Befund.",
+      "roles": [
+        "Oskar",
+        "Forscher",
+        "Erfinder",
+        "Entwickler",
+        "Testschueler",
+        "Kritiker",
+        "Fachdidaktiker",
+        "Wissensmanager"
+      ],
+      "recovered": false,
+      "revision": "fb822b652211d85dc1179f833a20f6d346b014215b3c14ce8274e5b9bfc61357"
     }
   ],
   "orders": [
@@ -7871,7 +7909,7 @@
       "controller": "5b3d7c34c10281a363fb8a741fa5e78312dc3d39"
     }
   ],
-  "stage": "system/bedienung-1/Wissensmanager verbucht",
+  "stage": "bedienung-1 · Reparatur erforderlich",
   "run": 52766804342,
   "status": "In Arbeit",
   "recovery": {
