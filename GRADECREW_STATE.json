@@ -4795,16 +4795,21 @@
       },
       "remy_astra_max_20261231": {
         "branch": "fix/remy-astra-max-live-20261231",
-        "commit": "0ac8ad2b517ac3017c83e2ae26ef2c3b71fcc46d",
+        "commit": "0f8a3200181f474a1512bd719d237113d5f26f14",
         "stage": "branch_only",
         "scope": "Remy generation, variants, direct call, quick preparation, in-job image checks",
         "model": "gpt-6.3-astra",
         "effort": "max",
         "local_functions_tests": 489,
         "checks": "lint, syntax, independent scoped read review",
-        "ci_run": 52867786246,
+        "ci_run": 52868494072,
         "production_approval": "explicit by Martin, gradecrew.de, all accounts",
-        "handoff": "workstreams/remy-astra-max-20261231.md"
+        "handoff": "workstreams/remy-astra-max-20261231.md",
+        "live_patch_pr": 489,
+        "app_commit": "f2ceaf061036fec88e91aa266cc325ebd5005bb6",
+        "app_local_tests": 366,
+        "app_pr": 488,
+        "app_ci_run": 52868694352
       },
       "worker_memory_incident_20261109": {
         "stage": "production",
