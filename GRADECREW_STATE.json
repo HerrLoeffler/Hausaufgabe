@@ -4846,8 +4846,23 @@
           }
         },
         "other_functions_unchanged": 59,
-        "live_admin_drafts_started": 1,
-        "live_admin_draft_result": "pending"
+        "live_admin_drafts_started": 0,
+        "live_admin_draft_result": "first submission failed before saving any draft",
+        "app_ci_status": "success",
+        "admin_form_submissions": 1,
+        "first_submission": {
+          "phase": "testify_test_v2",
+          "seconds": 542.17,
+          "reason": "unavailable; duration consistent with 3 × 180 s timeout plus backoff, no token receipts, invoice unknown"
+        },
+        "timeout_candidate": {
+          "commit": "232bba34aa4cafeb54d16ba605e67178b5f91257",
+          "scope": "first background test block request only, 600000 ms, maxRetries 0",
+          "tests": 490,
+          "server_ci": 163673094213,
+          "server_ci_status": "success",
+          "rollout": "blocked by auto review, awaiting explicit decision for separate timeout adjustment"
+        }
       },
       "worker_memory_incident_20261109": {
         "stage": "production",
