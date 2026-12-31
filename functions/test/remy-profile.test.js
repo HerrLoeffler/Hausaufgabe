@@ -41,3 +41,15 @@ test("other handlers and unbound modules keep their own model, effort and loggin
     assert.deepEqual(run(target, "low"), [expected, expected]);
   }
 });
+
+test("allow one long draft request only in the 30-minute background worker", () => {
+  const { responseOptions } = require("../lib/remy-profile");
+  const regular = { timeout: 180000, maxRetries: 2 };
+  assert.deepEqual(responseOptions("testify_test_v2", "processAiTestJob"), { timeout: 600000, maxRetries: 0 });
+  for (const target of ["generateTest", "prepareQuickRemy", "regenerateQuestion", ""]) {
+    assert.deepEqual(responseOptions("testify_test_v2", target), regular);
+  }
+  for (const name of ["testify_quality_review_v3", "testify_question_v1", "testify_test_repair_v2"]) {
+    assert.deepEqual(responseOptions(name, "processAiTestJob"), regular);
+  }
+});

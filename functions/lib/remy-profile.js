@@ -27,4 +27,14 @@ function recordTokens(request, response) {
     reasoning: count(usage.output_tokens_details?.reasoning_tokens)
   }));
 }
-module.exports = { model, configure, recordTokens };
+// A full Astra Max draft can exceed the old three-minute limit. Give the
+// existing background job one uninterrupted attempt instead of restarting
+// costly work after a timeout. Keep the 30-minute queue deadline unchanged.
+function responseOptions(schemaName, target = process.env.FUNCTION_TARGET) {
+  if (target === "processAiTestJob" && schemaName === "testify_test_v2") {
+    return { timeout: 600000, maxRetries: 0 };
+  }
+  return { timeout: 180000, maxRetries: 2 };
+}
+
+module.exports = { model, configure, recordTokens, responseOptions };

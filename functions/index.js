@@ -9,6 +9,7 @@ const { defineSecret } = require("firebase-functions/params");
 const { getStorage } = require("firebase-admin/storage");
 const { getFunctions } = require("firebase-admin/functions");
 const { getFirestore, FieldValue, Timestamp } = require("firebase-admin/firestore");
+const { responseOptions } = require("./lib/remy-profile");
 const { REGION, TEXT_MODEL, AUDIO_MODEL, PROMPT_VERSION, AI_SCHEMA_VERSION, QUESTION_TYPES, LIMITS } = require("./lib/constants");
 const { questionSchema, questionSchemaForType, testSchemaForRequest } = require("./lib/schemas");
 const { requestStructured, AiResponseError } = require("./lib/structured-response");
@@ -183,7 +184,7 @@ function cleanInput(data = {}) {
 
 async function structuredResponse({ schema, schemaName, userPrompt, content = [], systemPrompt = SYSTEM }) {
   try {
-    return await requestStructured(params => getOpenAI().responses.create(params, { timeout: 180000, maxRetries: 2 }), {
+    return await requestStructured(params => getOpenAI().responses.create(params, responseOptions(schemaName)), {
       model: TEXT_MODEL, store: false, reasoning: { effort: "medium" },
       input: [{ role: "system", content: [{ type: "input_text", text: systemPrompt }] }, { role: "user", content: [{ type: "input_text", text: userPrompt }, ...content] }],
       text: { format: { type: "json_schema", name: schemaName, strict: true, schema } }
