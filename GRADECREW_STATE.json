@@ -4793,6 +4793,19 @@
         ],
         "production": "unchanged"
       },
+      "remy_astra_max_20261231": {
+        "branch": "fix/remy-astra-max-live-20261231",
+        "commit": "0ac8ad2b517ac3017c83e2ae26ef2c3b71fcc46d",
+        "stage": "branch_only",
+        "scope": "Remy generation, variants, direct call, quick preparation, in-job image checks",
+        "model": "gpt-6.3-astra",
+        "effort": "max",
+        "local_functions_tests": 489,
+        "checks": "lint, syntax, independent scoped read review",
+        "ci_run": 52867786246,
+        "production_approval": "explicit by Martin, gradecrew.de, all accounts",
+        "handoff": "workstreams/remy-astra-max-20261231.md"
+      },
       "worker_memory_incident_20261109": {
         "stage": "production",
         "incident": "50-question Live job exceeded the 1024 MiB worker limit during quality review",
