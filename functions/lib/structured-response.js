@@ -1,4 +1,5 @@
 "use strict";
+const { configure, recordTokens } = require("./remy-profile");
 
 // Transport failures are retried by the SDK. Only unusable *successful* responses
 // get one extra request here; an explicit refusal never triggers another call.
@@ -27,9 +28,11 @@ function parseStructuredResponse(response) {
   }
 }
 async function requestStructured(create, request) {
+  const configured = configure(request);
   const usage = {};
   for (let attempt = 0; attempt < 2; attempt += 1) {
-    const response = await create(request);
+    const response = await create(configured);
+    recordTokens(configured, response);
     for (const key of ["input_tokens", "output_tokens", "total_tokens"]) usage[key] = Number(usage[key] || 0) + Number(response?.usage?.[key] || 0);
     try { return { data: parseStructuredResponse(response), usage }; }
     catch (err) {
