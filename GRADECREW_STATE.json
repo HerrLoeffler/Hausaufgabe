@@ -4847,9 +4847,9 @@
         },
         "other_functions_unchanged": 59,
         "live_admin_drafts_started": 0,
-        "live_admin_draft_result": "second failed, no draft saved, one final attempt explicitly approved",
+        "live_admin_draft_result": "final approved job running, no further start",
         "app_ci_status": "in_progress",
-        "admin_form_submissions": 2,
+        "admin_form_submissions": 3,
         "first_submission": {
           "phase": "testify_test_v2",
           "seconds": 542.17,
@@ -4884,7 +4884,17 @@
           "ci": 52872061951,
           "tests": 494,
           "pr": 490,
-          "approval": "Martin approved one last live attempt with up to 30 minutes total"
+          "approval": "Martin approved one last live attempt with up to 30 minutes total",
+          "before": "1798676943337832",
+          "source": "1798677684060685",
+          "files": 144,
+          "sha256": "eab4a9f361d2eda0f0068ee09b08018c1ab5e0b108567e9f4ec78b0ed9b1b4b0",
+          "revision": "processaitestjob-00093-mel",
+          "traffic_percent": 100,
+          "operation": "operation-1798677683243-663e348600915-9ce40150-ee22bee4",
+          "other_functions_unchanged": 61,
+          "stage": "production",
+          "server_ci_status": "success"
         }
       },
       "worker_memory_incident_20261109": {
