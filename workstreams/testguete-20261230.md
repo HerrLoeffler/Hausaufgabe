@@ -1,6 +1,6 @@
 # GC-PEDAGOGY-KB-01 · Güte digitaler Leistungsnachweise
 
-Stand 31.12.2026, 00:31 UTC · Fachchat „Testgüte“ (Link unbekannt), eigenständiger Rechercheauftrag ohne Übernahme. Freigegebene Vertiefung und Schlussprüfungen laufen. Branch `docs/testguete-20261230` ab main `4e09043cecda5003986c6db71d16b0b2f3447b30`. Ziel main, nur Wissen. [Entwurfs-PR 487](https://github.com/HerrLoeffler/Hausaufgabe/pull/487). Arbeitsort research/testguete-20261230/repo.
+Stand 31.12.2026, 00:42 UTC · Fachchat „Testgüte“ (Link unbekannt), eigenständiger Rechercheauftrag ohne Übernahme. Wissensvertiefung und lokale Schlussprüfung abgeschlossen, Stufe branch_only. Branch `docs/testguete-20261230` ab main `4e09043cecda5003986c6db71d16b0b2f3447b30`. Ziel main, nur Wissen. [Entwurfs-PR 487](https://github.com/HerrLoeffler/Hausaufgabe/pull/487). Arbeitsort research/testguete-20261230/repo.
 
 ## Auftrag und Abnahme
 
@@ -98,4 +98,14 @@ Integrierter Browser bestätigte den korrigierten und historischen GP04-Vektor, 
 
 Die [Abnahme](../docs/learning/testguete/vertiefung/ABNAHME.md) begründet die vorgezogene Qualitätsentscheidung. Alle beauftragten Wissens- und Abrufformen liegen vor. Weitere mengenmäßige Varianten ersetzen die noch fehlende unabhängige Lehrkraftreferenz und Produkterprobung nicht. Budgethöchstgrenze16Stunden bleibt erhalten, tatsächliche Laufzeit wird gesondert genannt. Null offene begründete Astra-Vorschläge nach gezielten Sol-Klärungen, null Astra-Aufträge. Kein Anspruch auf Fehlerfreiheit, Schulgenauigkeit oder ausgeschöpfte Stunden.
 
-**Genau ein nächster Schritt.** Den finalen Datenstand und die reproduzierbaren Exporte sichern, PR487 und dessen tatsächliche Koordinationschecks frisch abgleichen.
+## Gesicherter Daten- und Exportabschluss
+
+Daten- und Codecommit [bc01e629](https://github.com/HerrLoeffler/Hausaufgabe/commit/bc01e629541ce6405cccbe568913e3abbc31ed68), vollständiger Git-Baum `6686e31f207939fab422ce093f885ff3ec55ef6d` gleich dem lokal geprüften Snapshot. Aktueller main zuletzt `4e09043c`, keine Integration. Beide exakten Koordinationschecks auf bc01 sind erfolgreich, [Development Status 52872424859](https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/52872424859) und [Project handoff checks 52872424990](https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/52872424990). Der nachfolgende reine Übergabecommit ist gesondert zu prüfen, kein automatisches Übertragen früherer Checks. PR 487 ist offen und weiterhin Entwurf, Titel und Beschreibung aktualisiert.
+
+Der finale lokale Export verwendet genau bc01 als unveränderlichen Quellenstand. 158 per Manifest gehashte Dateien, 159 Dateien im ZIP einschließlich Manifest, 1078 Katalogkarten. Sämtliche Wissenskopien bytegleich mit dem Quellbestand. ZIP vollständig gelesen und gegen jede Quelldatei verglichen, keine CRC-/Hashabweichung. Manifest-SHA-256 `6684559bfd899b5ff9875d49fb57d4a5b09d6b4027f7c75aa14b965c8132651b`. ZIP-SHA-256 `33a909687c44f44f86cf223863fc075b781c261e9b0e7ce1a24d03bf858b1488`. Separater lokaler Beleg `research/testguete-20261230/exportpruefung-final.json`. Alle Markdown-Dateiziele im Fundus auflösbar, JSON streng parsebar. Quelldateien nach Erzeugung unverändert.
+
+Fachlicher Exportabschluss geprüft am 31.12.2026 um 00.42 UTC, entsprechend 01.42 Uhr Europe/Berlin. Seit Forschungsstart am 30.12.2026 um 23.06 UTC sind etwa 96 Minuten verstrichen. Nachfolgende Sicherung und Checkabfragen kommen hinzu. Das 16-Stunden-Höchstbudget wurde nicht ausgeschöpft. Keine Addition paralleler Agentenstunden, keine behaupteten bekannten Kosten. Erste Qualitätsentscheidung vorgezogen, weil die beauftragten Fachpakete und Gegenprüfungen vorlagen. Keine Wartezeit für ein Zeitbudget erzeugt.
+
+Für die autorisierte Wissensarbeit bleibt kein Provider-, Server- oder Fachauftrag offen. Ein späterer Anschluss an die Produktfiguren ist eigene Arbeit. Offen sind weiterhin Lehrkraftreferenz, ungesehene Produkterprobung, zwei Volltextzugänge und reale Messung von Testgüte. Bestehende Runtime-, Release- und Budgetstände unverändert.
+
+**Genau ein nächster Schritt.** Eine passende Lehrkraft bewertet ausgewählte Aufgabenfamilien vor Einsicht in den Schlüssel, Abweichungen werden je Kriterium dokumentiert. Danach kann ein gesonderter Auftrag die ausgewählten Regeln an den tatsächlichen Figuren vergleichen. Keine selbstständige Datenerhebung, Kontaktaufnahme oder Produktaktivierung aus diesem Forschungsabschluss.
