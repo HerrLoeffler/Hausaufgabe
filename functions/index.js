@@ -9,7 +9,7 @@ const { defineSecret } = require("firebase-functions/params");
 const { getStorage } = require("firebase-admin/storage");
 const { getFunctions } = require("firebase-admin/functions");
 const { getFirestore, FieldValue, Timestamp } = require("firebase-admin/firestore");
-const { responseOptions } = require("./lib/remy-profile");
+const { createStructuredResponse } = require("./lib/remy-profile");
 const { REGION, TEXT_MODEL, AUDIO_MODEL, PROMPT_VERSION, AI_SCHEMA_VERSION, QUESTION_TYPES, LIMITS } = require("./lib/constants");
 const { questionSchema, questionSchemaForType, testSchemaForRequest } = require("./lib/schemas");
 const { requestStructured, AiResponseError } = require("./lib/structured-response");
@@ -182,9 +182,9 @@ function cleanInput(data = {}) {
   };
 }
 
-async function structuredResponse({ schema, schemaName, userPrompt, content = [], systemPrompt = SYSTEM }) {
+async function structuredResponse({ schema, schemaName, deadline, userPrompt, content = [], systemPrompt = SYSTEM }) {
   try {
-    return await requestStructured(params => getOpenAI().responses.create(params, responseOptions(schemaName)), {
+    return await requestStructured(params => createStructuredResponse(getOpenAI(), params, schemaName, deadline), {
       model: TEXT_MODEL, store: false, reasoning: { effort: "medium" },
       input: [{ role: "system", content: [{ type: "input_text", text: systemPrompt }] }, { role: "user", content: [{ type: "input_text", text: userPrompt }, ...content] }],
       text: { format: { type: "json_schema", name: schemaName, strict: true, schema } }
@@ -282,7 +282,7 @@ exports.prepareQuickRemy = onCall({ ...callableOpts, timeoutSeconds: 60, memory:
 exports.submitQuickRemy = onCall({ region: REGION, timeoutSeconds: 60, memory: "512MiB", enforceAppCheck: false }, quickRemyCallable(request => quickRemy.submit(request), "submit"));
 exports.getQuickRemySubmission = onCall({ region: REGION, timeoutSeconds: 30, memory: "256MiB", enforceAppCheck: false }, quickRemyCallable(request => quickRemy.recover(request), "recover"));
 
-async function generateTestForUser(uid, data, onProgress = async () => {}) {
+async function generateTestForUser(uid, data, onProgress = async () => {}, deadline = Date.now() + 1800000) {
   const requestId = String(data?.clientRequestId || randomUUID().slice(0, 8))
     .replace(/[^a-zA-Z0-9-]/g, "").slice(0, 40);
   const startedAt = Date.now();
@@ -332,7 +332,7 @@ async function generateTestForUser(uid, data, onProgress = async () => {}) {
       await onProgress("test-generation", 15 + Math.floor(20 * batch.batchOffset / input.count), `Aufgaben ${batch.batchOffset + 1} bis ${batch.batchOffset + batch.count} von ${input.count} werden erstellt …`);
       const priorContext = prior.length ? `\nBereits erstellte Aufgaben (nicht wiederholen): ${JSON.stringify(prior.map(q => ({ type: q.type, text: q.text })))}` : "";
       return checkMaterial(await structuredResponse({ schema: testSchemaForRequest({ materialSources, count: batch.count, allowedTypes: batch.allowedTypes, allowImages: batch.imageMode !== "none", allowAudio: batch.audioMode !== "none" }),
-        schemaName: "testify_test_v2", userPrompt: `${testUserPrompt(batch)}${variantPrompt(input, batch.batchOffset, batch.count)}\n${memoryGuide}${personalGuide}${priorContext}${poolGuide}`, content: materialContent }));
+        schemaName: "testify_test_v2", deadline, userPrompt: `${testUserPrompt(batch)}${variantPrompt(input, batch.batchOffset, batch.count)}\n${memoryGuide}${personalGuide}${priorContext}${poolGuide}`, content: materialContent }));
     });
     const feedbackLearning = memory.learning?.sources?.length ? await recordLearningUseSafe(getFirestore(), memory, {uid, operation: input.generationMode === "variant" ? "generateTestVariant" : "generateTest"}) : {recorded:0};
     const usage = { ...first.usage };
@@ -558,6 +558,7 @@ exports.processAiTestJob = onTaskDispatched({
   region: REGION, secrets: [OPENAI_API_KEY], memory: "2GiB", concurrency: 1, timeoutSeconds: 1800,
   retryConfig: { maxAttempts: 1 }, rateLimits: { maxConcurrentDispatches: 2 }
 }, async request => {
+  const deadline = Date.now() + 1800000;
   const jobId = String(request.data?.jobId || "");
   if (!/^[a-zA-Z0-9_-]{10,80}$/.test(jobId)) return;
   const db = getFirestore();
@@ -585,7 +586,7 @@ exports.processAiTestJob = onTaskDispatched({
     const response = await generateTestForUser(uid, { ...job.input, materials: job.materials,
       // Old queued jobs have no reliable record of explicit school context.
       pedagogicalContextKnown: job.input?.pedagogicalContextKnown === true
-    }, progress);
+    }, progress, deadline);
     const questions = response.test.questions;
     const totalImages = imageCount(questions);
     const totalAudios = audioCount(questions);

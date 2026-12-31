@@ -27,14 +27,41 @@ function recordTokens(request, response) {
     reasoning: count(usage.output_tokens_details?.reasoning_tokens)
   }));
 }
-// A full Astra Max draft can exceed the old three-minute limit. Give the
-// existing background job one uninterrupted attempt instead of restarting
-// costly work after a timeout. Keep the 30-minute queue deadline unchanged.
+// Keep the initial background draft on one connection. Streaming lets the
+// server send headers immediately. No partial content reaches the parser.
 function responseOptions(schemaName, target = process.env.FUNCTION_TARGET) {
   if (target === "processAiTestJob" && schemaName === "testify_test_v2") {
-    return { timeout: 600000, maxRetries: 0 };
+    return { timeout: 1800000, maxRetries: 0 };
   }
   return { timeout: 180000, maxRetries: 2 };
 }
 
-module.exports = { model, configure, recordTokens, responseOptions };
+async function createStructuredResponse(client, params, schemaName, deadline, target = process.env.FUNCTION_TARGET) {
+  const options = responseOptions(schemaName, target);
+  if (target !== "processAiTestJob" || schemaName !== "testify_test_v2") {
+    return client.responses.create(params, options);
+  }
+  const start = Date.now();
+  // Share the job deadline across blocks, leaving a short window to save errors.
+  const remaining = Math.min(options.timeout, deadline - start - 15000);
+  if (!(remaining > 0)) throw Object.assign(new Error("Draft deadline reached"), { code: "deadline-exceeded" });
+  const signal = globalThis.AbortSignal.timeout(remaining);
+  let connected = false;
+  try {
+    const stream = client.responses.stream(params, { ...options, timeout: remaining, signal });
+    stream.on("response.created", () => { connected = true; });
+    const final = await stream.finalResponse();
+    if (!["completed", "failed", "incomplete"].includes(final.status)) {
+      throw new Error("Draft stream ended before terminal event");
+    }
+    console.info(JSON.stringify({ event: "remy_draft_duration", durationMs: Date.now() - start, connected, status: final.status }));
+    return final;
+  } catch (error) {
+    const reason = error?.cause?.cause?.code || error?.cause?.code || error?.code;
+    const failure = signal.aborted ? "deadline" : ["UND_ERR_HEADERS_TIMEOUT", "UND_ERR_BODY_TIMEOUT", "ECONNRESET", "ETIMEDOUT"].includes(reason) ? reason : "other";
+    console.warn(JSON.stringify({ event: "remy_draft_interrupted", durationMs: Date.now() - start, connected, failure }));
+    if (signal.aborted) throw Object.assign(new Error("Draft deadline reached"), { code: "deadline-exceeded" });
+    throw error;
+  }
+}
+module.exports = { model, configure, recordTokens, responseOptions, createStructuredResponse };
