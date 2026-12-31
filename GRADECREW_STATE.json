@@ -4796,7 +4796,7 @@
       "remy_astra_max_20261231": {
         "branch": "fix/remy-astra-max-live-20261231",
         "commit": "0f8a3200181f474a1512bd719d237113d5f26f14",
-        "stage": "branch_only",
+        "stage": "production",
         "scope": "Remy generation, variants, direct call, quick preparation, in-job image checks",
         "model": "gpt-6.3-astra",
         "effort": "max",
@@ -4815,10 +4815,39 @@
           "generateTest": "operation-1798676147610-663e2ecd823c8-6efbf652-813e5e61",
           "prepareQuickRemy": "operation-1798676147497-663e2ecd669d4-5ee1a386-f567cebe"
         },
-        "production_rollout": "started",
+        "production_rollout": "active",
         "server_ci": 163667667201,
         "server_ci_status": "success",
-        "ui_ci_status": "in_progress"
+        "ui_ci_status": "in_progress",
+        "verified_sources": {
+          "processAiTestJob": {
+            "before": "1794313232457984",
+            "source": "1798676148588285",
+            "files": 144,
+            "sha256": "c30d6f08960662d382a5f2130d6d3206ab115e4893d158e8d8bf3b544c8e02b8",
+            "revision": "processaitestjob-00091-fuy",
+            "traffic_percent": 100
+          },
+          "generateTest": {
+            "before": "1794182455571487",
+            "source": "1798676148451907",
+            "files": 113,
+            "sha256": "8b1d5b874de6933ca3be8ff6746131844f7e2013e748e63106ceef85246c1316",
+            "revision": "generatetest-00102-gor",
+            "traffic_percent": 100
+          },
+          "prepareQuickRemy": {
+            "before": "1791896629908941",
+            "source": "1798676148374972",
+            "files": 90,
+            "sha256": "0c0647d721a2c6b556935ed4d672857eda2b7f0da0f9529722b3495cca124ee5",
+            "revision": "preparequickremy-00013-qif",
+            "traffic_percent": 100
+          }
+        },
+        "other_functions_unchanged": 59,
+        "live_admin_drafts_started": 1,
+        "live_admin_draft_result": "pending"
       },
       "worker_memory_incident_20261109": {
         "stage": "production",
