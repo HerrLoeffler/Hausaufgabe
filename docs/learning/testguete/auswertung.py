@@ -23,6 +23,12 @@ def evaluate(inputs, references, predictions):
     vector_count = 0
     criterion_hits = 0
     criterion_count = 0
+    numeric_criterion_hits = 0
+    numeric_criterion_count = 0
+    expected_open = 0
+    observed_open = 0
+    correctly_open = 0
+    unjustified_fixed = 0
     judged_points = 0
     absolute_deviation = 0
     signed_deviation = 0
@@ -37,6 +43,8 @@ def evaluate(inputs, references, predictions):
             if cases[case_id].get('rubrik'):
                 vector_count += 1
                 criterion_count += len(ref['punkte'])
+                numeric_criterion_count += sum(p is not None for p in ref['punkte'])
+                expected_open += ref['punkte'].count(None)
             continue
         confusion[(role, ref['status'], result['status'])] += 1
         status_hits += ref['status'] == result['status']
@@ -53,6 +61,15 @@ def evaluate(inputs, references, predictions):
             raise ValueError('Unpassende Vektorlänge ' + case_id)
         vector_hits += expected == observed
         criterion_hits += sum(e == o for e, o in zip(expected, observed))
+        for expected_point, observed_point in zip(expected, observed):
+            if expected_point is None:
+                expected_open += 1
+                correctly_open += observed_point is None
+                unjustified_fixed += observed_point is not None
+            else:
+                numeric_criterion_count += 1
+                numeric_criterion_hits += expected_point == observed_point
+            observed_open += observed_point is None
         if None not in expected and None not in observed:
             judged_points += 1
             error = sum(observed) - sum(expected)
@@ -63,6 +80,9 @@ def evaluate(inputs, references, predictions):
         status=dict(treffer=status_hits, anzahl=len(key)),
         kriterienvektoren=dict(treffer=vector_hits, anzahl=vector_count),
         einzelkriterien=dict(treffer=criterion_hits, anzahl=criterion_count),
+        numerische_kriterien=dict(treffer=numeric_criterion_hits, anzahl=numeric_criterion_count),
+        offene_kriterien=dict(referenz_offen=expected_open, urteil_offen=observed_open,
+                              passend_offen=correctly_open, unbegruendet_festgelegt=unjustified_fixed),
         gesamtpunkte=dict(numerisch_beurteilt=judged_points,
                           mittlere_absolute_abweichung=absolute_deviation / judged_points if judged_points else None,
                           mittlere_gerichtete_abweichung=signed_deviation / judged_points if judged_points else None,

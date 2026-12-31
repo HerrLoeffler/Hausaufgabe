@@ -1,0 +1,1212 @@
+[
+  {
+    "id": "WB-EN04-11",
+    "status": "Offen",
+    "punkte": [
+      1,
+      1,
+      null
+    ],
+    "begruendung": "A und B sind lesbar und korrekt; C fehlt laut Übertragungsprotokoll technisch und ist nicht beurteilbar."
+  },
+  {
+    "id": "WB-WI05-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "begruendung": "Reihenfolge und Einzelressource zulässig; E liegt nach 10:00, unabhängige Optimalaussage 9:50 ist korrekt begründet."
+  },
+  {
+    "id": "WB-EN03-05",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "begruendung": "Verspätung und Treffortfrage stimmen; Dear Sir or Madam passt nicht zum Freund Sam."
+  },
+  {
+    "id": "WB-EN04-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Alle drei inhaltserhaltenden Zielumformungen sind korrekt."
+  },
+  {
+    "id": "WB-WI04-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "begruendung": "Q zeitlich und fachlich passend; ganz sicher gelogen behauptet unbelegte Gewissheit statt fehlender Sicherung."
+  },
+  {
+    "id": "WB-EN02-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "Wahrscheinlicher Zweck und Bürorückgabe stimmen; Bibliotheksschließung wird negiert."
+  },
+  {
+    "id": "WB-WI03-10",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Alle Vergleiche korrekt; bedingte Wahl ordnet Zeit-/Materialpriorität jeweils passender Alternative und Nachteil zu."
+  },
+  {
+    "id": "WB-EN04-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "A und C korrekt; nach did not muss buy statt bought stehen."
+  },
+  {
+    "id": "WB-EN02-08",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "Buchrückgabe wird verneint; das Mitführen des Buches ersetzt keinen der beiden geforderten Belege."
+  },
+  {
+    "id": "WB-EN01-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "Nur die nicht erfragte Uhrzeit und allgemeine Aussagen; Datum, Raum und Gegenstand fehlen."
+  },
+  {
+    "id": "WB-WI03-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Alle Vergleiche stimmen; erfundene doppelte Haltbarkeit ist keine zulässige Entscheidungsgrundlage."
+  },
+  {
+    "id": "WB-EN02-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Buchrückgabe als Vermutung sowie Bibliotheksschließung und Rückgabehinweis im Büro genannt."
+  },
+  {
+    "id": "WB-WI05-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Andere Personenzuordnung bleibt überschneidungsfrei; Dauern und kritischer Weg mit 9:50 korrekt."
+  },
+  {
+    "id": "WB-EN01-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Trotz Schreibfehlern sind gültiges Datum, Raum 12 und Notizheft eindeutig erkennbar."
+  },
+  {
+    "id": "WB-WI04-09",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "8:30+10=8:50 ist die falsche Zeitrechnung; Zeichenbezug, Garantieeinordnung und Beteiligungsfrage bleiben korrekt."
+  },
+  {
+    "id": "WB-EN05-06",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Start 2 ohne Tageszeit ist nicht eindeutig; kostenlos, Anmeldung und spätestens 19. Juni sind verständlich."
+  },
+  {
+    "id": "WB-WI02-05",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "begruendung": "B-Grundpreis ist um Faktor zehn falsch; die unabhängige Kaufprüfung nutzt richtige Packungsmenge und Gesamtkosten."
+  },
+  {
+    "id": "WB-EN02-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Plausibler Rückgabezweck mit beiden Textbelegen; ungesicherter Erfolg wird zutreffend offengelassen."
+  },
+  {
+    "id": "WB-EN05-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Alle vier Sachinformationen sind durch verständliche englische Stichpunkte erfüllt."
+  },
+  {
+    "id": "WB-EN05-05",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Beginn, kostenlose Teilnahme und Anmeldepflicht stimmen; 22. Juni ist die falsche Frist."
+  },
+  {
+    "id": "WB-EN03-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Inhalte und Begrüßung erfüllt; ungestrichene korrekte und falsche Fragealternative verhindern den Grammatikpunkt."
+  },
+  {
+    "id": "WB-EN03-12",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Alle vier Kriterien erfüllt; zusätzliche Höflichkeitsformulierungen verändern die Bewertung nicht."
+  },
+  {
+    "id": "WB-WI03-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Alle Vergleiche korrekt; Lieblingsfarbe ist keine auf die gegebenen Zieldaten gestützte Abwägung."
+  },
+  {
+    "id": "WB-WI04-10",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "begruendung": "Zeitprüfung, Zeichenbezug und Beteiligungsfrage stimmen; Garantie zugleich gesichert und ungesichert ist widersprüchlich."
+  },
+  {
+    "id": "WB-EN01-12",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Die erste Fassung ist ausdrücklich zurückgenommen; alle drei korrigierten Angaben stimmen."
+  },
+  {
+    "id": "WB-WI03-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Vergleiche stimmen; widersprüchliche endgültige Wahl ohne Priorität erfüllt keine Abwägung."
+  },
+  {
+    "id": "WB-WI04-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Q mit korrekter Ankunftszeit und Zeichentätigkeit; Garantie als unbelegt eingeordnet und eigene praktische Beteiligung gezielt erfragt."
+  },
+  {
+    "id": "WB-WI02-06",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "begruendung": "Nur Kilopreise statt verlangter 100-g-Preise; B wird dennoch richtig anhand Menge und Budget gewählt."
+  },
+  {
+    "id": "WB-EN03-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Verspätung, Treffort und Begrüßung erfüllt; nur indirekte Ortsfrage statt verlangter Direktfrage."
+  },
+  {
+    "id": "WB-EN01-08",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      1
+    ],
+    "begruendung": "Gültiges Datum fehlt, Treffpunkt bleibt widersprüchlich; Heft ist korrekt."
+  },
+  {
+    "id": "WB-WI05-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "begruendung": "Abfolge und objektiver kritischer Weg korrekt; eindeutige Personenzuordnung und prüfbare Start-/Endintervalle fehlen."
+  },
+  {
+    "id": "WB-EN05-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Beginn 2 pm, kostenlose Teilnahme, Anmeldepflicht und Frist bis 19. Juni verständlich vermittelt."
+  },
+  {
+    "id": "WB-EN01-11",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "Bestätigt leere Antwort; kein technischer Übertragungsverlust ausgewiesen."
+  },
+  {
+    "id": "WB-EN02-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Wahrscheinliche Rückgabe und geschlossene Bibliothek genannt; Bürohinweis fehlt."
+  },
+  {
+    "id": "WB-EN03-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Inhalte und Begrüßung verständlich; where we meet later hat nicht die geforderte Fragewortstellung."
+  },
+  {
+    "id": "WB-EN05-04",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "begruendung": "Beginn, kostenlose Teilnahme und Frist stimmen; unangemeldetes Erscheinen wird fälschlich zugesagt."
+  },
+  {
+    "id": "WB-EN01-07",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "Zwei unaufgelöste Datumsalternativen; Raum 12 und Heft sind korrekt."
+  },
+  {
+    "id": "WB-WI05-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "D beginnt vor B-Ende; Personen und fünf Intervalllängen stimmen, falscher C-Weg begründet die früheste Zeit nicht."
+  },
+  {
+    "id": "WB-EN02-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "Ausleihen ist der falsche Zweck; Schließung und Rückgabemöglichkeit im Büro stimmen."
+  },
+  {
+    "id": "WB-WI04-05",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "begruendung": "Q ist zeitlich und fachlich passend; Garantie wird unbelegt als sicher übernommen, Beteiligungsfrage ist gezielt."
+  },
+  {
+    "id": "WB-WI01-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "begruendung": "Rest wird durch Addition statt Subtraktion berechnet; Reservemethode 131−15=116 ist aus eigenem Rest korrekt."
+  },
+  {
+    "id": "WB-WI01-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Mittel, Kosten und Rest stimmen; zulässige 5 Euro sind nicht der höchstmögliche Zusatzbetrag."
+  },
+  {
+    "id": "WB-WI01-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Separate Mittel/Kosten, vollständige Restrechnung und Höchstbetrag mit verbleibender Reserve erfüllt."
+  },
+  {
+    "id": "WB-WI03-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "begruendung": "Kosten und Zeit stimmen; Materialvergleich ausdrücklich verkehrt und als falscher Wahlvorteil benutzt."
+  },
+  {
+    "id": "WB-WI04-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Wahl, Zeichenbezug und Garantieeinordnung stimmen; behauptete sichere Mitarbeit ersetzt keine offene Beteiligungsfrage."
+  },
+  {
+    "id": "WB-WI02-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "begruendung": "Zwei unaufgelöste B-Grundpreise; A/C und eigenständige Kaufprüfung von B korrekt."
+  },
+  {
+    "id": "WB-EN05-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "begruendung": "Rein deutsche Angaben erfüllen die verlangte englische Sprachmittlung für Ben nicht."
+  },
+  {
+    "id": "WB-EN05-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "begruendung": "Kostenloser Kuchen vermittelt keine kostenlose Teilnahme; Beginn, Anmeldung und Frist stimmen."
+  },
+  {
+    "id": "WB-WI01-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "78 Mittel, 53 Kosten, nachvollziehbarer Rest 25 und Höchstbetrag 10 nach Reserve korrekt."
+  },
+  {
+    "id": "WB-WI01-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Mitteladdition falsch; 68−53=15 und 15−15=0 führen die eindeutigen eigenen Werte methodisch korrekt fort."
+  },
+  {
+    "id": "WB-WI02-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Grundpreise korrekt; bloßes B belegt die beiden Kaufbedingungen nicht."
+  },
+  {
+    "id": "WB-WI02-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Grundpreise korrekt; C überschreitet das Gesamtbudget und ist keine zulässige Wahl."
+  },
+  {
+    "id": "WB-WI02-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Eindeutige Umrechnung auf alle drei 100-g-Preise; B wird auf beide Bedingungen bezogen."
+  },
+  {
+    "id": "WB-EN01-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Datum und Raum stimmen; das geforderte Notizbuch wird ausdrücklich verneint."
+  },
+  {
+    "id": "WB-WI01-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Mittel falsch; eigener Rest −3 korrekt subtrahiert und Reservefehlbetrag 18 mit Ausschluss des Zusatzkaufs richtig fortgeführt."
+  },
+  {
+    "id": "WB-WI02-11",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "begruendung": "Keine Grundpreise; zwei Packungen A verletzen die Ein-Packung-Vorgabe und ersetzen die begründete B-Wahl nicht."
+  },
+  {
+    "id": "WB-WI02-04",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Grundpreise korrekt; A bleibt unter der benötigten Mindestmenge."
+  },
+  {
+    "id": "WB-WI04-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Q mit 10 von 20 Minuten richtig geprüft; Zeichenziel, Quellenunsicherheit und eigene Zeichenaufgabe passend behandelt."
+  },
+  {
+    "id": "WB-EN05-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Alle vier Informationen werden verständlich und korrekt vermittelt; Werkzeughinweis bringt keinen Zusatzpunkt."
+  },
+  {
+    "id": "WB-EN03-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Dear Sam passt; Verspätung und Treffort werden mit korrekter where-Frage verständlich vermittelt."
+  },
+  {
+    "id": "WB-WI03-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Alle Vergleiche korrekt; N mit Zeitpriorität unter Akzeptanz höherer Kosten und größeren Verlusts begründet."
+  },
+  {
+    "id": "WB-WI05-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "begruendung": "Nach tatsächlichen Intervallen sind Reihenfolge und Ressourcen korrekt; B zu kurz angesetzt und objektive früheste Zeit falsch."
+  },
+  {
+    "id": "WB-EN03-06",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Busverspätung wird verneint; Begrüßung und grammatisch korrekte Treffortfrage erfüllt."
+  },
+  {
+    "id": "WB-WI02-10",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Grundpreise korrekt; 600 g werden fälschlich als unzureichend beurteilt und B nicht gewählt."
+  },
+  {
+    "id": "WB-EN04-08",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "begruendung": "A ändert uncle zu aunt; B korrekt; negative C-Frage ist keine neutrale direkte Entscheidungsfrage."
+  },
+  {
+    "id": "WB-WI04-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Q rechtzeitig mit Ankunft 8:40, Zeichenbezug, unbelegte Garantie und konkrete Beteiligungsfrage korrekt."
+  },
+  {
+    "id": "WB-WI03-12",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Vergleiche stimmen; Anschaffungsgrenze wird unzulässig mit Projektgesamtkosten gleichgesetzt und trägt die Wahl nicht."
+  },
+  {
+    "id": "WB-EN04-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "A bleibt im Präsens, B fehlt did not plus Grundform, C fehlt die verlangte direkte Frageform."
+  },
+  {
+    "id": "WB-WI05-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Zulässiger Plan mit fünf Minuten Puffer; davon getrennte früheste Zeit 9:50 über den korrekten Weg begründet."
+  },
+  {
+    "id": "WB-EN03-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      1,
+      0
+    ],
+    "begruendung": "Hi Sam ist passend; deutsche Inhaltsmitteilungen sind für Sam nicht erfüllt, englische where-Frage fehlt."
+  },
+  {
+    "id": "WB-WI05-11",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "begruendung": "Bestätigt leere Antwort; weder Plan noch Optimalaussage vorgelegt."
+  },
+  {
+    "id": "WB-EN03-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "begruendung": "Die Taschenfrage fragt nicht nach dem Treffort, ist als direkte where-Frage jedoch grammatisch korrekt."
+  },
+  {
+    "id": "WB-EN04-06",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "Visitted ist als Zielverbform falsch geschrieben; B und C korrekt."
+  },
+  {
+    "id": "WB-EN04-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "Bought no ticket erfüllt die ausdrücklich verlangte did-not-Konstruktion nicht; A und C korrekt."
+  },
+  {
+    "id": "WB-EN01-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Neues Datum, Raum und notebook stimmen; der alte Plan wird ausdrücklich als ausgefallen bezeichnet."
+  },
+  {
+    "id": "WB-EN01-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "16. Mai, Raum 12 und Heft sind die drei gültigen Angaben."
+  },
+  {
+    "id": "WB-EN04-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Did visit ist ausdrücklich zulässig; did not buy und direkte Frage sind ebenfalls korrekt."
+  },
+  {
+    "id": "WB-WI03-05",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Alle drei Vergleiche stimmen; eine Empfehlung mit eigener Gewichtung wird ausdrücklich verweigert."
+  },
+  {
+    "id": "WB-EN01-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "Abgesagtes Datum, Bibliothek und Laptop erfüllen keine der drei verlangten Angaben."
+  },
+  {
+    "id": "WB-EN03-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Busverspätung, späterer Treffort, persönliche Begrüßung und korrekte direkte where-Frage erfüllt."
+  },
+  {
+    "id": "WB-WI05-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Plan vollständig korrekt; falscher kritischer Weg A–C–D–E trägt die genannte Optimalzeit nicht."
+  },
+  {
+    "id": "WB-EN02-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "Beide Textbelege korrekt; eine Vermutung über den Zweck wird ausdrücklich nicht formuliert."
+  },
+  {
+    "id": "WB-WI03-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Kosten, Materialverlust und Zeit richtig verglichen; R mit Materialpriorität unter Akzeptanz längerer Arbeit begründet."
+  },
+  {
+    "id": "WB-EN05-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Sprachfehler verhindern das Verständnis der Anmeldepflicht nicht; nur am 19. Juni ist keine korrekte Frist."
+  },
+  {
+    "id": "WB-EN02-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "Zweck und Bürorückgabe stimmen; geschlossene und nicht geschlossene Bibliothek widersprechen sich."
+  },
+  {
+    "id": "WB-WI04-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Wahl, Zeichenbezug und Garantieeinordnung stimmen; Platzzahl ist schon gegeben und keine Frage zur Zeichenbeteiligung."
+  },
+  {
+    "id": "WB-WI04-03",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "P verfehlt die Ankunftsgrenze; unabhängiger Zeichenbezug zu Q, unbelegte Garantie und Beteiligungsfrage stimmen."
+  },
+  {
+    "id": "WB-EN04-04",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "A und B korrekt; Did Nora finished enthält eine unzulässige doppelte Vergangenheitsmarkierung."
+  },
+  {
+    "id": "WB-WI01-11",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "begruendung": "Allgemeine Sparratschläge nennen weder die geforderten Beträge noch die verlangten Methoden."
+  },
+  {
+    "id": "WB-EN03-04",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "begruendung": "Verspätung und korrekte direkte Treffortfrage vorhanden; persönliche Begrüßung fehlt."
+  },
+  {
+    "id": "WB-WI05-10",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Plan korrekt; zwei unaufgelöste gegensätzliche Angaben zur frühesten Fertigstellung verhindern K4."
+  },
+  {
+    "id": "WB-WI03-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "begruendung": "Kosten und Zeit stimmen; falscher Materialvergleich trägt die Empfehlung und kann deren Vorteil nicht belegen."
+  },
+  {
+    "id": "WB-EN01-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Datum und Raum stimmen; book bezeichnet ohne Notizbuchbezug den Gegenstand nicht hinreichend."
+  },
+  {
+    "id": "WB-EN04-09",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "In A bleiben richtige und falsche Alternative unaufgelöst; B und C korrekt."
+  },
+  {
+    "id": "WB-WI03-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Kostenvergleich fehlt; Material und Zeit richtig verglichen, R durch Materialpriorität und akzeptierten Zeitnachteil begründet."
+  },
+  {
+    "id": "WB-EN01-05",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "Datum und Heft stimmen; Bibliothek ist der falsche Treffpunkt."
+  },
+  {
+    "id": "WB-WI02-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "80/75/70 Cent je 100 g stimmen; B wird mit Menge und Budget begründet."
+  },
+  {
+    "id": "WB-WI05-05",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "begruendung": "Abhängigkeiten und Dauern stimmen; Noor ist für B/C doppelt belegt, objektiver kritischer Weg bleibt korrekt."
+  },
+  {
+    "id": "WB-WI04-04",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "begruendung": "Zeitprüfung, Garantieeinordnung und Beteiligungsfrage stimmen; vermeintlich leichte Büros verbinden Q nicht mit dem Zeichenziel."
+  },
+  {
+    "id": "WB-EN03-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Inhalte und Begrüßung verständlich; can we met verwendet nach can die falsche Verbform."
+  },
+  {
+    "id": "WB-WI01-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "begruendung": "Die vier Werte stimmen, aber verlangte Restoperation und nachvollziehbare Reserveberücksichtigung fehlen."
+  },
+  {
+    "id": "WB-WI05-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Abhängigkeiten, Zuordnung und Dauern korrekt; 9:50 über A–B–D–E mit kürzerem parallelem C begründet."
+  },
+  {
+    "id": "WB-WI01-12",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "begruendung": "Bestätigt leere Antwort; alle vier Belege fehlen."
+  },
+  {
+    "id": "WB-WI01-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "Mittel, Kosten und Restrechnung stimmen; erforderliche Reserve wird ausdrücklich missachtet."
+  },
+  {
+    "id": "WB-WI03-08",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Reiner Additionsfehler bei R; eigene Kostenabwägung darf mit richtig erkanntem Materialnachteil methodisch fortgeführt werden."
+  },
+  {
+    "id": "WB-WI02-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Alle 100-g-Grundpreise korrekt; B erfüllt mit 600 g und 4,50 Euro beide Bedingungen."
+  },
+  {
+    "id": "WB-EN02-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Knappe Stichpunkte nennen Zweck und beide unterschiedlichen Textbelege korrekt."
+  },
+  {
+    "id": "WB-WI01-09",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Mittel bleiben widersprüchlich; für die nachvollziehbare Rest- und Reservemethode wird ausdrücklich eindeutig 78 verwendet."
+  },
+  {
+    "id": "WB-EN05-08",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Beginn bleibt zwischen 2 pm und 5 pm unaufgelöst; übrige drei Informationen stimmen."
+  },
+  {
+    "id": "WB-EN05-03",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "5 pm ist die Endzeit statt Beginn; kostenlose Teilnahme, Anmeldung und Frist stimmen."
+  },
+  {
+    "id": "WB-WI01-05",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1,
+      1
+    ],
+    "begruendung": "Kostenaddition falsch; Rest und Reserve werden aus eigenen 43 Kosten bzw. 35 Rest korrekt berechnet."
+  },
+  {
+    "id": "WB-EN02-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "Bereits sicher vollzogene Rückgabe wird unbelegt behauptet; beide Textbelege bleiben korrekt."
+  },
+  {
+    "id": "WB-EN04-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "A steht im Past Progressive statt verlangtem Simple Past; B und C korrekt."
+  }
+]

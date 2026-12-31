@@ -52,26 +52,29 @@ def catalogue(db):
                 r['id'] + ' — ' + r.get('regel', r.get('kriterium', '')) for r in rubric))
         contract = data.get('gruppe', {}).get('punktevertrag')
         if contract:
-            parts.append('Bewertungsvertrag\n' + contract)
+            parts.append('Bewertungsvertrag\n' + vertiefung.context_text(contract))
         variant = data.get('variante', {})
         for key, label in (('vorschlag_kriterienvektor', 'Zu prüfender Vorschlag'),
                            ('formatbeschreibung', 'Antwortdarstellung'),
                            ('erfassung', 'Erfassung der Antwort'),
+                           ('eingangsstatus', 'Eingangsstatus der Antwort'),
                            ('zugeordnetes_originalmaterial', 'Zugeordnetes Originalmaterial'),
                            ('heutige_editoransicht', 'Spätere Editoransicht')):
             if key in variant:
                 value = variant[key]
-                if not isinstance(value, str):
-                    value = json.dumps(value, ensure_ascii=False)
+                value = vertiefung.context_text(value)
                 parts.append(label + '\n' + value)
-        detail = data.get('variante', {}).get('begruendung', '')
+        detail = data.get('variante', {}).get('kurzbeleg', '')
+        detail = detail or data.get('variante', {}).get('begruendung', '')
         detail = detail or data.get('variante', {}).get('erwartung', '')
         detail = detail or data.get('referenz', {}).get('grund', '')
         vector = json.loads(row['teilpunkte'])
         if vector:
             detail = 'Kriterienpunkte ' + json.dumps(vector, ensure_ascii=False) + '\n\n' + detail
         refs = [r[0] for r in db.execute('SELECT regel FROM regelabdeckung WHERE fall=? ORDER BY regel', (row['id'],))]
-        items.append(dict(id=row['id'], kind='Fall', title=row['art'] + ' · ' + row['familie'],
+        subject = data.get('eingabe', {}).get('fach', data.get('gruppe', {}).get('fach', ''))
+        title = ' · '.join(v for v in (row['art'], subject, row['familie']) if v)
+        items.append(dict(id=row['id'], kind='Fall', title=title,
                           body='\n\n'.join(parts), roles=[row['rolle']], criterion='',
                           status=row['entscheidung'], refs=refs, detail=detail))
     for row in db.execute('SELECT * FROM prueffall ORDER BY id'):
@@ -120,8 +123,8 @@ details{margin-top:1rem;background:#eef5f5;padding:.75rem;border-radius:.3rem}su
 </style>
 <header><div class="kicker">GradeCrew · Wissenschaft und Unterrichtspraxis</div><h1>Was dürfen wir aus den Punkten schließen?</h1>
 <p>Ein durchsuchbarer Fundus für den Entwurf durch Remy, die Überarbeitung durch Emmi und die Bewertung durch Wilma. Quellen, Anwendungsgrenzen und synthetische Gegenfälle bleiben miteinander verbunden.</p>
-<div class="facts"><span>170 Quellenkarten</span><span>160 fallgestützte Regeln</span><span>20 Formate · 6 Fächer</span><span>356 neue Fälle · 30 historische</span></div></header>
-<main><div class="intro"><strong>Fassung 2026-12-31.1 · Wissensbranch</strong><br>Die Beispiele sind eigene Entwürfe. Regelabdeckung und KI-Gegenprüfungen belegen für sich keine Schul- oder Produktgenauigkeit. Eine unabhängige Lehrkraftreferenz und die automatische Produktanbindung stehen noch aus.</div>
+<div class="facts"><span>@@SOURCES@@ Quellenkarten</span><span>@@RULES@@ fallgestützte Regeln</span><span>@@FORMATS@@ Formate · @@SUBJECTS@@ Fächer</span><span>@@NEWCASES@@ neue Fälle · @@OLDCASES@@ historische</span>@@BANK@@</div></header>
+<main><div class="intro"><strong>Fassung @@VERSION@@ · Wissensbranch</strong><br>Die Beispiele sind eigene Entwürfe. Regelabdeckung und KI-Gegenprüfungen belegen für sich keine Schul- oder Produktgenauigkeit. Eine unabhängige Lehrkraftreferenz und die automatische Produktanbindung stehen noch aus.</div>
 <nav aria-label="Fachkapitel"><a href="@@DOC@@/vertiefung/README.md" target="_blank" rel="noopener">Einstieg und Grenzen</a><a href="@@DOC@@/vertiefung/messung/vertiefung.md" target="_blank" rel="noopener">Messgenauigkeit</a><a href="@@DOC@@/vertiefung/formate/vertiefung.md" target="_blank" rel="noopener">Digitale Formate</a><a href="@@DOC@@/vertiefung/korrektur/vertiefung.md" target="_blank" rel="noopener">KI-Korrektur</a><a href="@@DOC@@/vertiefung/ASTRA_VERFAHREN.md" target="_blank" rel="noopener">Schwierige Fälle</a><a href="@@DOC@@/vertiefung/PILOTPLAN.md" target="_blank" rel="noopener">Praxiserprobung</a></nav>
 <div class="filters"><label>Suchbegriff<input id="query" type="search" placeholder="Zum Beispiel Teilpunkte, Audio, GPG oder W17" autocomplete="off"></label>
 <label>Bestand<select id="type"><option value="Regel">Regeln</option><option value="Format">Formate</option><option value="Fach">Fächer</option><option value="Fall">Fälle</option><option value="Quelle">Quellen</option><option value="Schwierige Frage">Schwierige Fragen</option><option value="">Gesamter Bestand</option></select></label>
@@ -136,7 +139,7 @@ let limit=60;
 function node(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n}
 function show(){
  const words=q.value.toLocaleLowerCase('de').trim().split(/\\s+/).filter(Boolean);
- const found=items.filter(x=>(!type.value||x.kind===type.value)&&(!role.value||x.roles.includes(role.value))&&words.every(w=>(x.id+' '+x.title+' '+x.body+' '+x.status+' '+x.criterion).toLocaleLowerCase('de').includes(w)));
+ const found=items.filter(x=>(!type.value||x.kind===type.value)&&(!role.value||x.roles.includes(role.value))&&words.every(w=>(x.id+' '+x.title+' '+x.body+' '+x.status+' '+x.criterion+' '+x.refs.join(' ')).toLocaleLowerCase('de').includes(w)));
  cards.replaceChildren();result.textContent=found.length+' passende Einträge'+(found.length>limit?' · '+limit+' angezeigt':'');
  if(!found.length){cards.append(node('p',type.value==='Schwierige Frage'?'Aktuell gibt es nach den dokumentierten Sol-Klärungen keinen offenen Astra-Vorschlag. Zugangslücken und fehlende schulische Nachweise sind gesondert dokumentiert.':'Für diese Auswahl gibt es keinen Eintrag. Suchbegriff, Bestand oder Rolle anpassen.','empty'))}
  for(const x of found.slice(0,limit)){
@@ -165,9 +168,14 @@ def export(output, revision):
     with sqlite3.connect(db_path) as db:
         vertiefung.build(db)
         items = catalogue(db)
+        inventory = vertiefung.inventory(db)
+        formats = db.execute("SELECT count(*) FROM profil WHERE art='Format'").fetchone()[0]
+        subjects = db.execute("SELECT count(*) FROM profil WHERE art='Fach'").fetchone()[0]
+        old_cases = db.execute('SELECT count(*) FROM prueffall').fetchone()[0]
+        answers = db.execute("SELECT count(*) FROM referenzfall WHERE art='Antwortbank'").fetchone()[0]
         rows = [dict(r) for r in db.execute('SELECT * FROM quelle_aktuell ORDER BY id')]
         index = ['# Quellen im aktuellen Wissensstand', '',
-                 'Fassung ' + vertiefung.VERSION + '. 170 Karten. Gezielte Nachprüfungen sind berücksichtigt. Der historische Ausgangsbestand bleibt in quellen.json und der Git-Historie erhalten.', '']
+                 'Fassung ' + vertiefung.VERSION + '. ' + str(len(rows)) + ' Karten. Gezielte Nachprüfungen sind berücksichtigt. Der historische Ausgangsbestand bleibt in quellen.json und der Git-Historie erhalten.', '']
         for row in rows:
             index.extend(['## ' + row['id'], '',
                           '[' + row['titel'] + '](' + row['url'] + ') · ' + row['herausgeber'] + ' · ' + row['jahr'], '',
@@ -179,9 +187,16 @@ def export(output, revision):
         repo = 'https://github.com/HerrLoeffler/Hausaufgabe/blob/' + revision + '/docs/learning/testguete'
         encoded = json.dumps(items, ensure_ascii=False).replace('<', '\\u003c')
         html = HTML.replace('@@DATA@@', encoded).replace('@@DOC@@', repo).replace('@@QUEUE@@', queue)
+        replacements = dict(VERSION=vertiefung.VERSION, SOURCES=inventory['quelle'],
+                            RULES=inventory['regel'], FORMATS=formats, SUBJECTS=subjects,
+                            NEWCASES=inventory['referenzfall'], OLDCASES=old_cases,
+                            BANK=('<span>' + str(inventory['antwortfamilie']) + ' Antwortfamilien · '
+                                  + str(answers) + ' Antwortvarianten</span>') if answers else '')
+        for key, value in replacements.items():
+            html = html.replace('@@' + key + '@@', str(value))
         (output / 'Testguete.html').write_text(html, encoding='utf-8')
         (output / 'Katalog.json').write_text(json.dumps(items, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        inventory = vertiefung.inventory(db)
+        bank_rows = [dict(r) for r in db.execute("SELECT * FROM referenzfall WHERE art='Antwortbank' ORDER BY id")]
     with (output / 'Lehrkraft-Referenzbogen.csv').open('w', encoding='utf-8-sig', newline='') as f:
         writer = csv.writer(f)
         writer.writerow(['Fall-ID', 'Rolle', 'Fach', 'Auftrag', 'Kontext', 'Rubrik', 'Antwort oder Entwurf',
@@ -190,12 +205,27 @@ def export(output, revision):
             rubric = '\n'.join(r['id'] + ' — ' + r['regel'] for r in row.get('rubrik', []))
             writer.writerow([row['id'], row['rolle'], row['fach'], row['auftrag'], row['kontext'], rubric,
                              row.get('antwort', row.get('entwurf', '')), '', '', '', '', '', ''])
+    bank_csv = output / 'Antwortbank-Lehrkraftbogen.csv'
+    with bank_csv.open('w', encoding='utf-8-sig', newline='') as f:
+        writer = csv.writer(f)
+        writer.writerow(['Fall-ID', 'Familie', 'Fach', 'Auftrag', 'Material', 'Bewertungsvertrag', 'Rubrik',
+                         'Originalantwort', 'Eingangsstatus', 'Eigenes Urteil', 'K1', 'K2', 'K3', 'K4', 'Belege'])
+        for row in bank_rows:
+            data = json.loads(row['daten'])
+            group, answer = data['gruppe'], data['variante']
+            rubric = '\n'.join(r['id'] + ' — ' + r['kriterium'] for r in group['rubrik'])
+            writer.writerow([row['id'], row['familie'], group['fach'], row['auftrag'], row['kontext'],
+                             vertiefung.context_text(group['punktevertrag']), rubric, row['antwort'],
+                             vertiefung.context_text(answer.get('eingangsstatus', 'Vollständige synthetische Antwort laut Material')),
+                             '', '', '', '', '', ''])
     readme = ('GradeCrew Testgüte · ' + vertiefung.VERSION + '\n\n'
               'Testguete.html ist der lokale durchsuchbare Einstieg.\n'
               'Testguete-Vertiefung.sqlite enthält den aktuellen Offline-Fundus.\n'
               'Wissen/ enthält die versionierten Quellenkarten, Regeln, Fälle und Prüfprotokolle.\n'
               'Lehrkraft-Referenzbogen.csv ist ein leerer Bogen ohne Erwartungsschlüssel.\n\n'
-              '170 Quellenkarten, 160 Regeln, 20 Formate, 6 Fächer, 356 neue und 30 historische Fälle.\n'
+              'Antwortbank-Lehrkraftbogen.csv enthält zusätzlich die neuen Antwortfamilien ohne Erwartungspunkte.\n\n'
+              f"{inventory['quelle']} Quellenkarten, {inventory['regel']} Regeln, {formats} Formate, {subjects} Fächer.\n"
+              f"{inventory['referenzfall']} neue Fälle, {old_cases} historische Fälle, {answers} zusätzliche Antwortvarianten.\n"
               'Synthetische Entwicklungsfälle und Modellgegenprüfungen ergeben keine Schulgenauigkeit.\n'
               'Eine unabhängige Lehrkraftreferenz und Produktanbindung stehen weiterhin aus.\n'
               'Quellstand ' + revision + '. Stufe branch_only.\n')
@@ -211,7 +241,7 @@ def export(output, revision):
     manifest = dict(version=vertiefung.VERSION, revision=revision, state='branch_only',
                     created_at=datetime.now(timezone.utc).isoformat(), inventory=inventory, files={})
     outputs = [db_path, output / 'Testguete.html', output / 'Katalog.json',
-               output / 'Lehrkraft-Referenzbogen.csv', output / 'LIESMICH.txt', *source_files]
+               output / 'Lehrkraft-Referenzbogen.csv', bank_csv, output / 'LIESMICH.txt', *source_files]
     for file in outputs:
         manifest['files'][str(file.relative_to(output))] = hashlib.sha256(file.read_bytes()).hexdigest()
     (output / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

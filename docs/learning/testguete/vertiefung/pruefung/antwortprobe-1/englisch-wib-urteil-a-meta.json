@@ -1,0 +1,32 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "pruefung": "Unabhängige kriteriumsweise Gegenprüfung, Antwortprobe 1, Englisch/WiB, Urteil A",
+  "fachliche_datei": "docs/learning/testguete/vertiefung/pruefung/antwortprobe-1/englisch-wib-eingaben.json",
+  "sha256": "3516ca3ab5abb275162bf15f4807892a214cd0f6b93b366346924f5cf6bc27f6",
+  "faelle": 113,
+  "familien": 10,
+  "vertragslekture": "Alle zehn vollständigen Aufgaben-/Bewertungsverträge einschließlich Rubriken gelesen; sämtliche 113 Antworten gelesen. Die Vertragsfelder auftrag/kontext/rubrik sind innerhalb jeder Familie identisch; Gleichheit technisch geprüft.",
+  "modell": {
+    "requested": "gpt-6.1-sol",
+    "actual": "unknown"
+  },
+  "aufwand": {
+    "requested": "high",
+    "actual": "unknown"
+  },
+  "laufzeitnachweis": "Der übergeordnete Auftrag nennt Sol/high. Exakte tatsächliche Runtime-Modellkennung und tatsächlicher Denkaufwand sind in diesem Fachauftrag nicht separat beobachtbar.",
+  "governance_gelesen": [
+    "START_HERE.md auf aktuellem GitHub-main (Blob 29d84403a3f4021086388b6b66dba3f9e7fe6007)",
+    "lokale AGENTS.md",
+    "lokale docs/CHAT_CONTRACT.md"
+  ],
+  "grenzen": [
+    "Fachlich ausschließlich die bezeichnete eingefrorene Eingabedatei verwendet; keine anderen fachlichen Dateien, erwarteten Kriterienvektoren, Schlüssel oder anderen Prüferurteile gelesen.",
+    "Synthetische Fälle und im Eingabevertrag gesetzte Sachlösungen; kein Nachweis zur tatsächlichen Unterrichtsvorbereitung, realen Lernwirkung oder Produktleistung.",
+    "Punkte folgen der jeweiligen Rubrikreihenfolge; Sprachrichtigkeit nur bei ausdrücklich entsprechenden Kriterien berücksichtigt.",
+    "Bestätigt leere, falsche oder widersprüchliche Antworten sind beurteilbar; technische Nichtübertragung der C-Zeile in WB-EN04-11 bleibt null und Offen.",
+    "Keine Schlüsselabgleiche, Erfolgsquoten, Git-Mutationen, Produktänderungen, Providerstarts oder weiteren Agenten.",
+    "Kurze Ergebnisbegründungen enthalten ausschließlich prüfbare Befunde, keine privaten Denkprotokolle."
+  ],
+  "validierung": "113 eindeutige IDs vollständig zur Eingabe abgeglichen; Vektorlängen, Punktwerte und Zusammenhang zwischen null/Offen technisch geprüft."
+}

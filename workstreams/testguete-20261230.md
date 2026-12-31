@@ -1,6 +1,6 @@
 # GC-PEDAGOGY-KB-01 · Güte digitaler Leistungsnachweise
 
-Stand 30.12.2026, 22:44 UTC · Fachchat „Testgüte“ (Link unbekannt), eigenständiger Rechercheauftrag ohne Übernahme. Recherche abgeschlossen und zur Fachprüfung bereit. Branch `docs/testguete-20261230` ab main `4e09043cecda5003986c6db71d16b0b2f3447b30`. Ziel main, nur Wissen. [Entwurfs-PR 487](https://github.com/HerrLoeffler/Hausaufgabe/pull/487). Arbeitsort research/testguete-20261230/repo.
+Stand 31.12.2026, 00:31 UTC · Fachchat „Testgüte“ (Link unbekannt), eigenständiger Rechercheauftrag ohne Übernahme. Freigegebene Vertiefung und Schlussprüfungen laufen. Branch `docs/testguete-20261230` ab main `4e09043cecda5003986c6db71d16b0b2f3447b30`. Ziel main, nur Wissen. [Entwurfs-PR 487](https://github.com/HerrLoeffler/Hausaufgabe/pull/487). Arbeitsort research/testguete-20261230/repo.
 
 ## Auftrag und Abnahme
 
@@ -72,4 +72,14 @@ Die Inhaltsabnahme umfasst die 356 neuen Varianten. Drei redaktionelle Präzisie
 
 Die folgenden zusätzlichen Fachaufträge laufen mit requested Sol/high. `/root/antwortbank_mathe_nt` besitzt nur `vertiefung/antwortbank-mathe-nt/`, `/root/antwortbank_deutsch_gpg` nur `vertiefung/antwortbank-deutsch-gpg/`, `/root/antwortbank_englisch_wib` nur `vertiefung/antwortbank-englisch-wib/`. Ziel sind je fünf fachlich verschiedene Familien pro Fach mit etwa8–16 inhaltlich sinnvollen Antwortausprägungen. Keine Stückzahlpflicht. Die Erweiterung schließt die Lücke zwischen vielen Entwurfsentscheidungen im bisherigen Fallbestand und tatsächlichen mehrkriteriellen Schülerantworten. Referenzen bleiben eigene synthetische Entwürfe. Budget weiter höchstens16Stunden ab23.06UTC, keine Behauptung ausgeschöpfter Stunden oder bekannter Kosten.
 
-**Genau ein nächster Schritt.** Die neuen Antwortfamilien mit vollständigen Verträgen in die Datenbank integrieren, Eingaben und Schlüssel vor getrennten kriteriumsweisen Gegenprüfungen sichern.
+## Antwortfamilien und eingefrorene Gegenprüfungen
+
+Die drei Antwortbanken sind angefertigt. Sie enthalten 30 fachlich verschiedene Aufgabenfamilien und 336 eigene synthetische Antworten für Mathematik, NT, Deutsch, GPG, Englisch und WiB. Jeweils vollständiger Materialkontext, Auftrag, Rubrik und Punktevertrag. 1.151 Kriterienentscheidungen pro vollständigem Durchgang, davon 1.143 numerisch und acht ausdrücklich ungeklärt. Die vier betroffenen Antworten haben keine festgelegte Gesamtsumme. Zusammen mit den 356 früheren Varianten sind es 692 neue Referenzfälle, zusätzlich 30 historische T-Fälle.
+
+Eingaben, Schlüssel und Manifeste wurden vor Prüferstart unveränderlich gesichert. Je Bereich zwei neue Sol/high-Aufträge mit frischem Kontext und ausschließlich zugewiesener Eingabedatei. Alle sechs sind beendet. Mathe/NT jeweils 120/120 Vektoren, Englisch/WiB jeweils 113/113, Deutsch/GPG jeweils 102/103 gegen den eingefrorenen Entwurf. Alle Handlungskategorien stimmen überein. Alle acht offenen Kriterien pro Durchgang bleiben offen. Einziger Unterschied ist WB-GP04-09, beide Prüfer geben [0,0,0,1] statt Entwurf [0,0,0,0]. Die gezielte vollständige Vertragsklärung durch den Autor bestätigt die Prüfer. Die aktuelle Referenz wird im folgenden Schritt berichtigt, der eingefrorene Schlüssel und die ursprünglichen Vergleichswerte bleiben erhalten. Keine nachträglich verbesserte Blindquote.
+
+Technische Isolation erfolgt durch getrennte Anweisungen auf gemeinsamem Dateisystem. Die Prüfungen zeigen Übereinstimmung innerhalb dieses künstlichen Bestands und derselben angeforderten Modellfamilie. Rubrik und vollständiger Punktevertrag sind den Prüfern bekannt. Keine unabhängig menschlich erstellte Referenz, kein Produktlauf, keine Aussage über echte Schulgenauigkeit. Requested Sol/high, actual bei den Unteraufträgen unknown. Usage unbekannt.
+
+Zwei Schlussaufträge prüfen fachliche Lücken und Daten-/Auswertungslogik. Sie besitzen ausschließlich `vertiefung/abschluss-fachkritik/` und `vertiefung/abschluss-datenaudit/`. Keine Übernahme anderer Bereiche. Das selektive Astra-Verfahren bleibt unverändert. Ein durch Sol nachvollziehbar gelöster Referenzfehler wird nicht als ungelöste Astra-Frage ausgegeben.
+
+**Genau ein nächster Schritt.** Historische und berichtigte Referenz getrennt sichern und den vollständigen Offline-Export gegenprüfen.

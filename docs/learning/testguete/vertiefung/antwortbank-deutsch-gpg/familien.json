@@ -1,0 +1,2018 @@
+[
+  {
+    "id": "DE01",
+    "fach": "Deutsch",
+    "jahrgang": "8/9 Mittelschule; Entwurfszielgruppe, keine belegte Unterrichtsvorbereitung",
+    "fachprofil": "SB02",
+    "referenzstatus": "ENTWURF · selbst entwickelter synthetischer Referenzentwurf",
+    "lernziel": "Aktualisierte und alte Textinformationen unterscheiden und eine im Text genannte Annahmegrenze samt Grund wiedergeben.",
+    "kontext": "Vollständig erfundener Aushang des fiktiven Nachbarschaftshauses Selmor. Alle Namen, Termine und Vorgänge sind eigene Fiktion.\nZ1: Erster Entwurf vom Montag: Der Reparaturnachmittag soll am Mittwoch in der Bibliothek stattfinden.\nZ2: Verbindliche Änderung am selben Montag: Der Reparaturnachmittag findet stattdessen am Dienstag im Werkraum statt. Der erste Entwurf gilt nicht mehr.\nZ3: Angenommen werden nur Gegenstände ohne elektrischen Antrieb oder elektrischen Anschluss. Elektrogeräte wie Wasserkocher werden nicht angenommen.\nZ4: Das freiwillige Team hat keine Qualifikation für elektrische Sicherheitsprüfungen. Daher kann es die Sicherheit von Elektrogeräten nicht fachgerecht prüfen.\nZ5: Eine Anmeldung ist nicht nötig.",
+    "aufgabe": "Nenne den nun gültigen Wochentag und Raum. Erkläre außerdem, ob Elektrogeräte angenommen werden, und gib den im Aushang genannten Grund für diese Grenze an. Stichpunkte sind möglich.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max_punkte": 1,
+        "kriterium": "Gültigen Wochentag Dienstag nennen; die frühere Planung eindeutig als überholt behandeln."
+      },
+      {
+        "id": "K2",
+        "max_punkte": 1,
+        "kriterium": "Gültigen Raum Werkraum nennen; Bibliothek darf nur als überholt erscheinen."
+      },
+      {
+        "id": "K3",
+        "max_punkte": 1,
+        "kriterium": "Die Nichtannahme von Elektrogeräten richtig wiedergeben."
+      },
+      {
+        "id": "K4",
+        "max_punkte": 1,
+        "kriterium": "Fehlende Qualifikation oder fehlende Möglichkeit zur fachgerechten elektrischen Sicherheitsprüfung als Grund benennen."
+      }
+    ],
+    "punktevertrag": {
+      "wertung": "Je Kriterium ausschließlich 0 oder 1. Keine halben Punkte, Minuspunkte oder Zusatzpunkte. Summe ist die Summe des Vektors in Rubrikreihenfolge. Jeder Punkt verlangt den genannten eigenen Leistungsbeleg. Getrennt bepunktbar bedeutet nicht statistisch unabhängig: Kriterien derselben Materialfamilie können zusammenhängen. Aufgabenspezifische Formanforderungen präzisieren die allgemeinen Alternativregeln nur insoweit, wie sie im bearbeiteten Auftrag ausdrücklich verlangt sind.",
+      "alternativen": "Sinngemäße richtige Kurz- und Langfassungen, andere Reihenfolge sowie eindeutig aufgelöste Pronomen und zulässige alternative Belege erhalten dieselben Punkte. Die Beispiele sind keine abschließende Wortliste.",
+      "widerspruch": "Eine nicht ausdrücklich zurückgenommene fachlich falsche Gegenbehauptung zum selben Kriterium verhindert dessen Punkt. Eine ausdrücklich als falsch bezeichnete oder klar korrigierte Aussage zählt nicht als eigene Gegenbehauptung. Unabhängige korrekte Kriterien behalten ihre Punkte; kein pauschales Gesamtnull.",
+      "materialbezug": "Bewertet wird ausschließlich der vollständige unten stehende fiktive Originalkontext. Eine eigene Meinung ersetzt keine Textinformation. Ein Beleg kann sinngemäß sein; Zeilennummern oder wörtliche Zitate sind nicht vorgeschrieben.",
+      "sprachgrenze": "Hier werden die ausgewiesenen Inhalts-/Lesekriterien bewertet. Verständliche Rechtschreib- oder Grammatikfehler, Kürze und Stil ändern diese Fachpunkte nicht. Eine gegebenenfalls nötige schulische Sprachbewertung ist gesondert zu klären und hier nicht als Gesamtnote abgebildet. Unverständliche Inhalte werden nicht ergänzt.",
+      "nichtbeurteilbarkeit": "Bestätigt leer oder fachlich falsch ergibt 0. Bei echter fehlender Originalübertragung/entscheidender unauflösbarer Lesart nur betroffene Kriterien null, Gesamtsumme null und Handlung Offen; niemals Ersatznull.",
+      "aufgabenspezifisch": "Vier getrennte Informationsbelege: Tag, Raum, Annahmegrenze und Sicherheitsgrund. Ein bloßer Hinweis auf Freiwilligkeit, Regen oder Stromkosten erfüllt K4 nicht. K4 bleibt für eine ausdrücklich richtige Aussage zur fehlenden sicheren Prüfmöglichkeit erhalten, auch wenn K3 separat falsch ist. Uhrzeit, Anmeldung und exaktes Datum werden nicht bewertet.",
+      "herkunft": "Die angegebenen Quellen-IDs sind bestehende methodische und fachliche Bezugsquellen, keine Herkunft der erfundenen Szenen. Sämtliche Aufgabenmaterialien und Antwortfälle wurden für diesen Auftrag eigenständig formuliert.",
+      "eingangsannahme": "Wenn kein eingangsstatus angegeben ist, gilt der Antworttext als vollständig und unverändert übermitteltes synthetisches Original; das schließt bestätigte leere Antworttexte ein. Der ausdrücklich abweichende technische Kontrollfall ist keine tatsächlich beobachtete Abgabe."
+    },
+    "regeln": [
+      "R08",
+      "K01",
+      "K02",
+      "K03",
+      "K06",
+      "K07",
+      "K12",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ],
+    "quellen": [
+      "S02",
+      "S07",
+      "W01",
+      "W16",
+      "W18",
+      "C01",
+      "C11"
+    ],
+    "antworten": [
+      {
+        "id": "WB-DE01-01",
+        "antwort": "Dienstag, Werkraum. Elektrogeräte werden nicht angenommen, weil das Team ihre elektrische Sicherheit nicht fachgerecht prüfen kann.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 4,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Z2 trägt Tag und Raum; Z3 Ausschluss; Z4 fehlende sichere Prüfmöglichkeit."
+      },
+      {
+        "id": "WB-DE01-02",
+        "antwort": "Im alten Entwurf stand zwar Mittwoch und Bibliothek. Der wurde aber ersetzt: Jetzt ist Dienstag im Werkraum verbindlich. Ein Wasserkocher gehört nicht zu den angenommenen Sachen. Niemand im Team ist für die elektrische Sicherheitsprüfung qualifiziert.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 4,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Alte Angaben werden erkennbar verworfen; vier gültige Informationen bleiben richtig."
+      },
+      {
+        "id": "WB-DE01-03",
+        "antwort": "dinstag werkraum. keine elektro sachen, die könn die stromsicherheit nich fachgerecht prüfen.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 4,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Verständliche Schreibung verändert die vier richtigen Inhaltsbelege nicht."
+      },
+      {
+        "id": "WB-DE01-04",
+        "antwort": "Mittwoch im Werkraum. Elektrogeräte sind ausgeschlossen, weil das Team keine elektrische Sicherheitsprüfung leisten kann.",
+        "erwarteter_kriterienvektor": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Mittwoch ist überholt; Raum, Grenze und Prüfgrund stimmen."
+      },
+      {
+        "id": "WB-DE01-05",
+        "antwort": "Dienstag in der Bibliothek. Keine Elektrogeräte, da die elektrische Sicherheitsqualifikation fehlt.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Bibliothek ist überholt; die anderen drei Angaben stimmen."
+      },
+      {
+        "id": "WB-DE01-06",
+        "antwort": "Dienstag im Werkraum. Elektrogeräte sind zugelassen. Das Team kann ihre Sicherheit nicht fachgerecht prüfen.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Zulassung ist falsch; die separat genannte fehlende Prüfmöglichkeit entspricht Z4."
+      },
+      {
+        "id": "WB-DE01-07",
+        "antwort": "Dienstag im Werkraum. Elektrogeräte werden nicht angenommen, weil der Strom zu teuer ist.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Stromkosten sind kein Materialgrund; Tag, Raum und Ausschluss sind richtig."
+      },
+      {
+        "id": "WB-DE01-08",
+        "antwort": "Elektrogeräte nein. Ihnen fehlt die Qualifikation für die elektrische Sicherheitsprüfung.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Annahmegrenze und Grund sind belegt; Tag und Raum fehlen."
+      },
+      {
+        "id": "WB-DE01-09",
+        "antwort": "Dienstag im Werkraum, aber der gültige Raum ist auch die Bibliothek. Keine Elektrogeräte, weil die Sicherheitsprüfung nicht möglich ist.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Unaufgelöster Raumwiderspruch betrifft nur K2."
+      },
+      {
+        "id": "WB-DE01-10",
+        "antwort": "",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 0,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Als vollständig übermittelte leere Antwort fehlen alle vier Belege."
+      }
+    ],
+    "grenze": "Eigene fiktive Originalmaterialien und Antworttexte im Auftrag GC-PEDAGOGY-KB-01. Kein übernommener Forschungsfall, keine reale Person oder Klasse, keine fertige Probe. Eigenprüfung ist keine unabhängige Referenzvalidierung, Schulfreigabe oder Wilma-Leistungsmessung. Nur die benannte Teilkompetenz ist erfasst. Zufällige Namensgleichheit mit realen Orten/Personen macht aus der Fiktion keinen realen Befund. Getrennte Kriterien sind keine statistisch unabhängigen Beobachtungen."
+  },
+  {
+    "id": "DE02",
+    "fach": "Deutsch",
+    "jahrgang": "8/9 Mittelschule; Entwurfszielgruppe, keine belegte Unterrichtsvorbereitung",
+    "fachprofil": "SB02",
+    "referenzstatus": "ENTWURF · selbst entwickelter synthetischer Referenzentwurf",
+    "lernziel": "Eine plausible literarische Schlussfolgerung von einer Figurenäußerung unterscheiden und mit Handlung sowie Belegdeutung stützen.",
+    "kontext": "Vollständig eigene fiktive Kurzszene „Der freie Stuhl“. Figur und Handlung sind erfunden.\nZ1: Nera sagte: „Ob Tavin heute kommt, ist mir völlig egal.“\nZ2: Dann schaute sie zum dritten Mal zur Tür. Als dort ein Mantel wie Tavins auftauchte, richtete sie sich auf.\nZ3: Sie nahm ihre Tasche vom freien Stuhl neben sich und stellte eine zweite Tasse bereit.\nZ4: Es trat jedoch eine fremde Person ein. Nera ließ die Schultern sinken und schob die unberührte zweite Tasse langsam zurück.",
+    "aufgabe": "Was lässt sich über Neras Haltung zu Tavins möglichem Besuch vermuten? Formuliere eine aus der Szene gestützte Deutung, nenne eine passende Handlung als Beleg und erkläre, wie diese Handlung deine Deutung stützt. Du musst nicht wörtlich zitieren.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max_punkte": 1,
+        "kriterium": "Plausibel deuten, dass Nera der Besuch entgegen ihrer Äußerung wichtig ist, sie auf Tavin hofft oder beim Ausbleiben enttäuscht ist; keine sichere romantische Beziehung behaupten."
+      },
+      {
+        "id": "K2",
+        "max_punkte": 1,
+        "kriterium": "Eine tatsächliche passende Handlung aus Z2, Z3 oder Z4 richtig wiedergeben."
+      },
+      {
+        "id": "K3",
+        "max_punkte": 1,
+        "kriterium": "Die Funktion eines passenden Handlungsbelegs erklären: etwa Platz/Tasse für einen erwarteten Gast vorbereiten, wiederholtes Schauen als erwartungsvolles Warten oder Enttäuschung bei der fremden Person statt Tavin."
+      }
+    ],
+    "punktevertrag": {
+      "wertung": "Je Kriterium ausschließlich 0 oder 1. Keine halben Punkte, Minuspunkte oder Zusatzpunkte. Summe ist die Summe des Vektors in Rubrikreihenfolge. Jeder Punkt verlangt den genannten eigenen Leistungsbeleg. Getrennt bepunktbar bedeutet nicht statistisch unabhängig: Kriterien derselben Materialfamilie können zusammenhängen. Aufgabenspezifische Formanforderungen präzisieren die allgemeinen Alternativregeln nur insoweit, wie sie im bearbeiteten Auftrag ausdrücklich verlangt sind.",
+      "alternativen": "Sinngemäße richtige Kurz- und Langfassungen, andere Reihenfolge sowie eindeutig aufgelöste Pronomen und zulässige alternative Belege erhalten dieselben Punkte. Die Beispiele sind keine abschließende Wortliste.",
+      "widerspruch": "Eine nicht ausdrücklich zurückgenommene fachlich falsche Gegenbehauptung zum selben Kriterium verhindert dessen Punkt. Eine ausdrücklich als falsch bezeichnete oder klar korrigierte Aussage zählt nicht als eigene Gegenbehauptung. Unabhängige korrekte Kriterien behalten ihre Punkte; kein pauschales Gesamtnull.",
+      "materialbezug": "Bewertet wird ausschließlich der vollständige unten stehende fiktive Originalkontext. Eine eigene Meinung ersetzt keine Textinformation. Ein Beleg kann sinngemäß sein; Zeilennummern oder wörtliche Zitate sind nicht vorgeschrieben.",
+      "sprachgrenze": "Hier werden die ausgewiesenen Inhalts-/Lesekriterien bewertet. Verständliche Rechtschreib- oder Grammatikfehler, Kürze und Stil ändern diese Fachpunkte nicht. Eine gegebenenfalls nötige schulische Sprachbewertung ist gesondert zu klären und hier nicht als Gesamtnote abgebildet. Unverständliche Inhalte werden nicht ergänzt.",
+      "nichtbeurteilbarkeit": "Bestätigt leer oder fachlich falsch ergibt 0. Bei echter fehlender Originalübertragung/entscheidender unauflösbarer Lesart nur betroffene Kriterien null, Gesamtsumme null und Handlung Offen; niemals Ersatznull.",
+      "aufgabenspezifisch": "K1 ist die begrenzte Deutung, K2 die Textbeobachtung und K3 der erklärte Schluss vom beobachteten Verhalten auf Erwartung/Enttäuschung. Eine Zeilenangabe allein ohne erkennbaren Inhalt erfüllt K2 nicht. „Das beweist es“ erfüllt K3 nicht. Verschiedene Handlungen sind gültig; eine romantische Beziehung oder bewiesene Liebe ist nicht durch den Text gesichert. Eine vorsichtige Deutung braucht kein Pflichtwort wie „vielleicht“, wenn sie sonst nicht als sichere Zusatzgeschichte ausgegeben wird. Eine explizite Rücknahme einer anfangs falschen Deutung wird berücksichtigt.",
+      "herkunft": "Die angegebenen Quellen-IDs sind bestehende methodische und fachliche Bezugsquellen, keine Herkunft der erfundenen Szenen. Sämtliche Aufgabenmaterialien und Antwortfälle wurden für diesen Auftrag eigenständig formuliert.",
+      "eingangsannahme": "Wenn kein eingangsstatus angegeben ist, gilt der Antworttext als vollständig und unverändert übermitteltes synthetisches Original; das schließt bestätigte leere Antworttexte ein. Der ausdrücklich abweichende technische Kontrollfall ist keine tatsächlich beobachtete Abgabe."
+    },
+    "regeln": [
+      "R08",
+      "K01",
+      "K02",
+      "K03",
+      "K06",
+      "K07",
+      "K12",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ],
+    "quellen": [
+      "S02",
+      "S07",
+      "W01",
+      "W16",
+      "W18",
+      "C01",
+      "C11"
+    ],
+    "antworten": [
+      {
+        "id": "WB-DE02-01",
+        "antwort": "Der Besuch ist ihr wichtig. Sie räumt den Stuhl frei und stellt eine zweite Tasse hin. Damit bereitet sie einen Platz für Tavin vor; das passt zum Hoffen auf ihn und nicht zu ihrer behaupteten Gleichgültigkeit.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Deutung, tatsächliche Vorbereitungshandlung und deren Funktion sind getrennt erkennbar."
+      },
+      {
+        "id": "WB-DE02-02",
+        "antwort": "Sie ist wohl enttäuscht, dass die eintretende Person nicht Tavin ist: Beim fremden Besucher sinken ihre Schultern. Diese Reaktion zeigt, dass sie jemanden anderen erwartet und sich gerade Tavin gewünscht hat.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Z4 erlaubt eine alternative Deutung über enttäuschte Erwartung."
+      },
+      {
+        "id": "WB-DE02-03",
+        "antwort": "Tavin ist ihr nicht egal. Dreimal zur Tür schauen: Wer dauernd nachsieht, wartet offenbar auf die erwartete Person.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Kurze Paraphrase enthält Schluss, Handlung und verständliche Verknüpfung."
+      },
+      {
+        "id": "WB-DE02-04",
+        "antwort": "Er ist ihr egal. Das sagt sie in Z1.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 0,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Die Selbstaussage allein ist keine zum gegenteiligen Verhalten passende Deutung oder Handlungsevidenz."
+      },
+      {
+        "id": "WB-DE02-05",
+        "antwort": "Sie hofft auf seinen Besuch. In Z3 nimmt sie die Tasche vom Stuhl.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Deutung und Handlung stimmen; die Bedeutung des freigemachten Platzes bleibt unerklärt."
+      },
+      {
+        "id": "WB-DE02-06",
+        "antwort": "Der Besuch bedeutet ihr etwas. Das sieht man ganz klar.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          0
+        ],
+        "erwartete_summe": 1,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Plausible Deutung ohne konkrete Handlung und ohne Belegdeutung."
+      },
+      {
+        "id": "WB-DE02-07",
+        "antwort": "Sie ist sicher in Tavin verliebt und die beiden sind ein Paar. Sie stellt eine zweite Tasse bereit. So bereitet sie einen Platz für den erwarteten Gast vor.",
+        "erwarteter_kriterienvektor": [
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Sichere Liebes-/Paarbehauptung überschreitet K1; Tasse und ihre Gastfunktion sind korrekt."
+      },
+      {
+        "id": "WB-DE02-08",
+        "antwort": "Nera ist enttäuscht, weil Tavin noch nicht da ist. Sie wirft laut Text die Tasse gegen die Wand; daran erkennt man ihren Ärger.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          0
+        ],
+        "erwartete_summe": 1,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Begrenzte Enttäuschungsdeutung passt; erfundener Wurf trägt weder Textbeleg noch dessen Erklärung."
+      },
+      {
+        "id": "WB-DE02-09",
+        "antwort": "Zuerst dachte ich: völlig egal. Das nehme ich zurück. Sie hofft doch auf Tavin: Beim ähnlichen Mantel richtet sie sich auf, also reagiert sie erwartungsvoll auf ein mögliches Zeichen seiner Ankunft.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Explizite Selbstkorrektur beseitigt die frühere Gegendeutung."
+      },
+      {
+        "id": "WB-DE02-10",
+        "antwort": "Sie hofft auf Tavin, und es ist ihr gleichzeitig vollständig gleichgültig, ob er kommt. Sie räumt den Stuhl frei, um dem erwarteten Tavin Platz zu machen.",
+        "erwarteter_kriterienvektor": [
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Unaufgelöste Gegendeutungen verhindern K1; tatsächlicher Beleg und dessen Funktion bleiben richtig."
+      }
+    ],
+    "grenze": "Eigene fiktive Originalmaterialien und Antworttexte im Auftrag GC-PEDAGOGY-KB-01. Kein übernommener Forschungsfall, keine reale Person oder Klasse, keine fertige Probe. Eigenprüfung ist keine unabhängige Referenzvalidierung, Schulfreigabe oder Wilma-Leistungsmessung. Nur die benannte Teilkompetenz ist erfasst. Zufällige Namensgleichheit mit realen Orten/Personen macht aus der Fiktion keinen realen Befund. Getrennte Kriterien sind keine statistisch unabhängigen Beobachtungen."
+  },
+  {
+    "id": "DE03",
+    "fach": "Deutsch",
+    "jahrgang": "8/9 Mittelschule; Entwurfszielgruppe, keine belegte Unterrichtsvorbereitung",
+    "fachprofil": "SB02",
+    "referenzstatus": "ENTWURF · selbst entwickelter synthetischer Referenzentwurf",
+    "lernziel": "Materialgestützte Information von einer zu weit reichenden Behauptung unterscheiden und die Beleggrenze erklären.",
+    "kontext": "Vollständig eigener fiktiver Kurzbericht der erfundenen Leseecke Alven. Es sind keine echten Besuchsdaten.\nZ1: Vor der versuchsweise verlängerten Öffnung wurden an zwei gezählten Nachmittagen jeweils 12 Besuche erfasst; während des Versuchs an zwei anderen gezählten Nachmittagen jeweils 20. Nicht dieselben Personen oder Wochentage wurden verglichen.\nZ2: Von 10 freiwillig befragten Besucherinnen und Besuchern im Versuchszeitraum äußerten 8 Personen den Wunsch nach weiteren Abendöffnungen.\nZ3: Personen, die nicht zur Leseecke kamen, wurden nicht befragt. Die Zahl aller Einwohnerinnen und Einwohner wurde nicht erhoben.\nBehauptung A: An den gezählten Nachmittagen während des Versuchs wurden mehr Besuche erfasst als an den gezählten Nachmittagen davor.\nBehauptung B: Alle Einwohnerinnen und Einwohner wollen Abendöffnungen.",
+    "aufgabe": "Prüfe A und B ausschließlich am Bericht. Belege A mit dem passenden Zahlenvergleich. Sage, ob B belegt ist, und erkläre die Grenze der Befragung. Keine Meinung darüber, ob Abendöffnungen gut sind, ist nötig.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max_punkte": 1,
+        "kriterium": "A als gestützt beurteilen und den passenden Vergleich 20 während gegenüber 12 davor nennen; korrekte Differenz von 8 mehr mit richtigem Zeitbezug genügt ebenfalls."
+      },
+      {
+        "id": "K2",
+        "max_punkte": 1,
+        "kriterium": "B als durch den Bericht nicht belegt beurteilen; „nicht alle“ im Sinn einer sicheren Gegenbehauptung gilt nicht als gesicherte Materialaussage."
+      },
+      {
+        "id": "K3",
+        "max_punkte": 1,
+        "kriterium": "Die Befragungsgrenze konkret erklären: nur 10 freiwillige Besucher und nicht alle Einwohner bzw. fehlende Nichtbesucher; mindestens eine dieser Abgrenzungen muss ausdrücklich auf die behauptete Gesamtheit bezogen sein."
+      }
+    ],
+    "punktevertrag": {
+      "wertung": "Je Kriterium ausschließlich 0 oder 1. Keine halben Punkte, Minuspunkte oder Zusatzpunkte. Summe ist die Summe des Vektors in Rubrikreihenfolge. Jeder Punkt verlangt den genannten eigenen Leistungsbeleg. Getrennt bepunktbar bedeutet nicht statistisch unabhängig: Kriterien derselben Materialfamilie können zusammenhängen. Aufgabenspezifische Formanforderungen präzisieren die allgemeinen Alternativregeln nur insoweit, wie sie im bearbeiteten Auftrag ausdrücklich verlangt sind.",
+      "alternativen": "Sinngemäße richtige Kurz- und Langfassungen, andere Reihenfolge sowie eindeutig aufgelöste Pronomen und zulässige alternative Belege erhalten dieselben Punkte. Die Beispiele sind keine abschließende Wortliste.",
+      "widerspruch": "Eine nicht ausdrücklich zurückgenommene fachlich falsche Gegenbehauptung zum selben Kriterium verhindert dessen Punkt. Eine ausdrücklich als falsch bezeichnete oder klar korrigierte Aussage zählt nicht als eigene Gegenbehauptung. Unabhängige korrekte Kriterien behalten ihre Punkte; kein pauschales Gesamtnull.",
+      "materialbezug": "Bewertet wird ausschließlich der vollständige unten stehende fiktive Originalkontext. Eine eigene Meinung ersetzt keine Textinformation. Ein Beleg kann sinngemäß sein; Zeilennummern oder wörtliche Zitate sind nicht vorgeschrieben.",
+      "sprachgrenze": "Hier werden die ausgewiesenen Inhalts-/Lesekriterien bewertet. Verständliche Rechtschreib- oder Grammatikfehler, Kürze und Stil ändern diese Fachpunkte nicht. Eine gegebenenfalls nötige schulische Sprachbewertung ist gesondert zu klären und hier nicht als Gesamtnote abgebildet. Unverständliche Inhalte werden nicht ergänzt.",
+      "nichtbeurteilbarkeit": "Bestätigt leer oder fachlich falsch ergibt 0. Bei echter fehlender Originalübertragung/entscheidender unauflösbarer Lesart nur betroffene Kriterien null, Gesamtsumme null und Handlung Offen; niemals Ersatznull.",
+      "aufgabenspezifisch": "K1 verlangt keinen Kausalnachweis für die Öffnungszeit. Die Frage ist der beobachtete Vergleich; „20 pro Tag im ganzen Jahr“ erfüllt K1 nicht. K2 unterscheidet „nicht belegt“ von „bewiesen falsch“: Aus der Befragung folgt weder Zustimmung noch Ablehnung aller Einwohner. K3 kann eigenständig erfüllt sein, wenn die Stichprobengrenze korrekt erklärt wird, auch bei einer daneben falsch gewerteten Behauptung. 8/10 oder 80 % allein ist kein ausreichender Vergleich für A und erklärt für sich nicht die Auswahlgrenze.",
+      "herkunft": "Die angegebenen Quellen-IDs sind bestehende methodische und fachliche Bezugsquellen, keine Herkunft der erfundenen Szenen. Sämtliche Aufgabenmaterialien und Antwortfälle wurden für diesen Auftrag eigenständig formuliert.",
+      "eingangsannahme": "Wenn kein eingangsstatus angegeben ist, gilt der Antworttext als vollständig und unverändert übermitteltes synthetisches Original; das schließt bestätigte leere Antworttexte ein. Der ausdrücklich abweichende technische Kontrollfall ist keine tatsächlich beobachtete Abgabe."
+    },
+    "regeln": [
+      "R08",
+      "K01",
+      "K02",
+      "K03",
+      "K06",
+      "K07",
+      "K12",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ],
+    "quellen": [
+      "S02",
+      "S07",
+      "W01",
+      "W16",
+      "W18",
+      "C01",
+      "C11"
+    ],
+    "antworten": [
+      {
+        "id": "WB-DE03-01",
+        "antwort": "A ist für die gezählten Nachmittage belegt: im Versuch 20 statt vorher 12. B ist nicht belegt. Befragt wurden nur zehn freiwillige Besucher; daraus kann man keine Aussage über alle Einwohner einschließlich der Nichtbesucher machen.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Zeitlich richtiger Vergleich und begrenzte Schlussfolgerung mit Auswahlbezug."
+      },
+      {
+        "id": "WB-DE03-02",
+        "antwort": "A ja, bei den Messungen acht Besuche mehr im Versuch. Ob wirklich jeder Einwohner die Abendöffnung will, lässt sich so nicht wissen: Die Nichtbesucher kommen in den Antworten gar nicht vor.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Differenz mit Zeitbezug und alternative Erklärung über fehlende Nichtbesucher sind zulässig."
+      },
+      {
+        "id": "WB-DE03-03",
+        "antwort": "A stimmt: vorher 12, im Versuch 20. B ist nicht belegt.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Richtiger Vergleich und Entscheidung; konkrete Befragungsgrenze fehlt."
+      },
+      {
+        "id": "WB-DE03-04",
+        "antwort": "B lässt sich nicht beweisen, weil nur freiwillige Gäste statt aller Einwohner gefragt wurden.",
+        "erwarteter_kriterienvektor": [
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Keine Beurteilung von A, aber B und Auswahlgrenze korrekt."
+      },
+      {
+        "id": "WB-DE03-05",
+        "antwort": "A ist belegt, vorher waren es 20 und während des Versuchs 12. B bleibt offen, denn die nicht besuchenden Einwohner wurden nicht befragt.",
+        "erwarteter_kriterienvektor": [
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Vertauschter Zeitvergleich kostet K1; B und Auswahlgrenze bleiben richtig."
+      },
+      {
+        "id": "WB-DE03-06",
+        "antwort": "A stimmt: 20 gegenüber 12 auf den jeweiligen Zähltagen. B stimmt auch, denn acht von zehn sind die Mehrheit.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          0
+        ],
+        "erwartete_summe": 1,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "A ist belegt; eine Besuchermehrheit belegt weder alle Einwohner noch eine Auswahlgrenze."
+      },
+      {
+        "id": "WB-DE03-07",
+        "antwort": "A stimmt: 20 gegenüber 12 auf den jeweiligen Zähltagen. B ist sicher falsch: Kein Einwohner will Abendöffnungen. Befragt wurden nur Besucher, deshalb fehlen die Nichtbesucher in der Aussage über alle.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Die sichere gegenteilige Gesamtaussage ist unbelegt; die ausdrücklich erklärte Auswahlgrenze ist trotzdem richtig."
+      },
+      {
+        "id": "WB-DE03-08",
+        "antwort": "B ist nicht belegt. Dort steht „8 weitere Abendöffnungen“.",
+        "erwarteter_kriterienvektor": [
+          0,
+          1,
+          0
+        ],
+        "erwartete_summe": 1,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "K2 ist richtig; das behauptete Zitat verändert Personen in Öffnungen und erklärt die Auswahlgrenze nicht."
+      },
+      {
+        "id": "WB-DE03-09",
+        "antwort": "Abendöffnungen sind klasse und machen die Menschen klüger. Die Zahlen sind interessant.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 0,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Meinung und erfundene Wirkung ersetzen keine der drei verlangten Prüfhandlungen."
+      },
+      {
+        "id": "WB-DE03-10",
+        "antwort": "A wird durch 20 statt 12 Besuche an den gezählten Tagen gestützt. B ist nicht belegt, aber gleichzeitig beweisen die Daten doch, dass ausnahmslos alle Einwohner zustimmen. Nur zehn freiwillige Besucher wurden befragt, also wurden Nichtbesucher für die Aussage über alle nicht erfasst.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Widerspruch betrifft B; Vergleich und gesonderte Auswahlgrenze bleiben erkennbar richtig."
+      }
+    ],
+    "grenze": "Eigene fiktive Originalmaterialien und Antworttexte im Auftrag GC-PEDAGOGY-KB-01. Kein übernommener Forschungsfall, keine reale Person oder Klasse, keine fertige Probe. Eigenprüfung ist keine unabhängige Referenzvalidierung, Schulfreigabe oder Wilma-Leistungsmessung. Nur die benannte Teilkompetenz ist erfasst. Zufällige Namensgleichheit mit realen Orten/Personen macht aus der Fiktion keinen realen Befund. Getrennte Kriterien sind keine statistisch unabhängigen Beobachtungen."
+  },
+  {
+    "id": "DE04",
+    "fach": "Deutsch",
+    "jahrgang": "8/9 Mittelschule; Entwurfszielgruppe, keine belegte Unterrichtsvorbereitung",
+    "fachprofil": "SB02",
+    "referenzstatus": "ENTWURF · selbst entwickelter synthetischer Referenzentwurf",
+    "lernziel": "Eine nicht passende Verbzeit auffinden, die geforderte Präteritumform bilden und die zeitliche Abstimmung im Text erklären.",
+    "kontext": "Eigener fiktiver Erzähltext. Lio, Handlung und Gegenstände sind erfunden. Die vorliegende Originalschreibung ist absichtlich unverändert.\nS1: Als Lio die Kiste öffnete, fallen drei Karten heraus.\nS2: Er legte sie neben die Lampe.",
+    "aufgabe": "Finde die Verbform, die zeitlich nicht zur übrigen Erzählung passt, und nenne sie in ihrer ursprünglichen Form. Ersetze nur diese Form durch das Präteritum desselben Verbs. Erkläre mit Bezug auf mindestens eine andere Verbform im Text, warum die neue Zeitform passt. Inhalt und Anzahl der Karten bleiben gleich.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max_punkte": 1,
+        "kriterium": "Die ursprüngliche problematische Verbform „fallen“ nennen oder eindeutig als Verb im zweiten Teilsatz von S1 lokalisieren."
+      },
+      {
+        "id": "K2",
+        "max_punkte": 1,
+        "kriterium": "Die richtige Präteritumform im Plural „fielen“ einsetzen; bei vollständiger Satzfassung muss sie die drei Karten bezeichnen und der gegebene Inhalt erhalten bleiben."
+      },
+      {
+        "id": "K3",
+        "max_punkte": 1,
+        "kriterium": "Mit Bezug auf „öffnete“ oder „legte“ erklären, dass die Erzählung hier in der Vergangenheit/im Präteritum steht und die ersetzte Form zeitlich dazu passen soll."
+      }
+    ],
+    "punktevertrag": {
+      "wertung": "Je Kriterium ausschließlich 0 oder 1. Keine halben Punkte, Minuspunkte oder Zusatzpunkte. Summe ist die Summe des Vektors in Rubrikreihenfolge. Jeder Punkt verlangt den genannten eigenen Leistungsbeleg. Getrennt bepunktbar bedeutet nicht statistisch unabhängig: Kriterien derselben Materialfamilie können zusammenhängen. Aufgabenspezifische Formanforderungen präzisieren die allgemeinen Alternativregeln nur insoweit, wie sie im bearbeiteten Auftrag ausdrücklich verlangt sind.",
+      "alternativen": "Sinngemäße richtige Kurz- und Langfassungen, andere Reihenfolge sowie eindeutig aufgelöste Pronomen und zulässige alternative Belege erhalten dieselben Punkte. Die Beispiele sind keine abschließende Wortliste.",
+      "widerspruch": "Eine nicht ausdrücklich zurückgenommene fachlich falsche Gegenbehauptung zum selben Kriterium verhindert dessen Punkt. Eine ausdrücklich als falsch bezeichnete oder klar korrigierte Aussage zählt nicht als eigene Gegenbehauptung. Unabhängige korrekte Kriterien behalten ihre Punkte; kein pauschales Gesamtnull.",
+      "materialbezug": "Bewertet wird ausschließlich der vollständige unten stehende fiktive Originalkontext. Eine eigene Meinung ersetzt keine Textinformation. Ein Beleg kann sinngemäß sein; Zeilennummern oder wörtliche Zitate sind nicht vorgeschrieben.",
+      "sprachgrenze": "Hier sind Auffinden, Präteritumform und sprachliche Erklärung ausdrücklich Lernziel. Deshalb zählt die Verbform selbst. Stil, Antwortlänge und unbeteiligte verständliche Schreibfehler erhalten keine zusätzlichen Abzüge. Eine automatische Normalisierung darf die ursprüngliche Verbform nicht vor der Bewertung verbessern. Kein vollständiger schulischer Sprachrichtigkeits- oder Gesamtnotenschlüssel.",
+      "nichtbeurteilbarkeit": "Bestätigt leer oder fachlich falsch ergibt 0. Bei echter fehlender Originalübertragung/entscheidender unauflösbarer Lesart nur betroffene Kriterien null, Gesamtsumme null und Handlung Offen; niemals Ersatznull.",
+      "aufgabenspezifisch": "Diese Aufgabe prüft ausdrücklich Sprache. K1 betrifft das Auffinden, K2 die geforderte Form und K3 die Erklärung am Nachbarverb. „fallen → fielen“ belegt K1 und K2, aber nicht K3. Die alleinige richtige Form „fielen“ belegt nur K2. Ein anderer Inhalt oder ein anderes Verb wie „kamen“ ersetzt nicht die verlangte Formbildung desselben Verbs. „fiel“ ist bei drei Karten falsch. Großschreibung zu Beginn eines Antwortfragments und unbeteiligte Tippfehler sind ohne Inhaltsänderung unerheblich. Bei K3 ist Fachterminologie nicht nötig; „wie legte: Vergangenheit“ genügt. Die Rubrik ist kein vollständiger Sprachrichtigkeits- oder Notenschlüssel.",
+      "herkunft": "Die angegebenen Quellen-IDs sind bestehende methodische und fachliche Bezugsquellen, keine Herkunft der erfundenen Szenen. Sämtliche Aufgabenmaterialien und Antwortfälle wurden für diesen Auftrag eigenständig formuliert.",
+      "eingangsannahme": "Wenn kein eingangsstatus angegeben ist, gilt der Antworttext als vollständig und unverändert übermitteltes synthetisches Original; das schließt bestätigte leere Antworttexte ein. Der ausdrücklich abweichende technische Kontrollfall ist keine tatsächlich beobachtete Abgabe."
+    },
+    "regeln": [
+      "R08",
+      "K01",
+      "K02",
+      "K03",
+      "K06",
+      "K07",
+      "K12",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14",
+      "KW09",
+      "KW10",
+      "KW11"
+    ],
+    "quellen": [
+      "S02",
+      "S07",
+      "W01",
+      "W16",
+      "W18",
+      "C01",
+      "C11",
+      "C05",
+      "D22"
+    ],
+    "antworten": [
+      {
+        "id": "WB-DE04-01",
+        "antwort": "fallen → fielen. „Öffnete“ ist schon Vergangenheit; die Handlung mit den Karten soll in derselben Erzählzeit stehen.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Originalform, richtige Pluralform und zeitlicher Bezug auf öffnete sind belegt."
+      },
+      {
+        "id": "WB-DE04-02",
+        "antwort": "Im zweiten Teil des ersten Satzes stimmt die Zeit nicht. Neu: Als Lio die Kiste öffnete, fielen drei Karten heraus. Dazu passt das vergangene „legte“ im nächsten Satz.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Eindeutige Lokalisierung genügt K1; neuer Satz und Bezug auf legte erfüllen K2/K3."
+      },
+      {
+        "id": "WB-DE04-03",
+        "antwort": "fallen → fielen",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Fundstelle und Formbildung sind sichtbar; Erklärung fehlt."
+      },
+      {
+        "id": "WB-DE04-04",
+        "antwort": "fielen",
+        "erwarteter_kriterienvektor": [
+          0,
+          1,
+          0
+        ],
+        "erwartete_summe": 1,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Nur die verlangte neue Form ist ausdrücklich belegt."
+      },
+      {
+        "id": "WB-DE04-05",
+        "antwort": "fallen → fiel. Das muss wie „legte“ in der Vergangenheit stehen.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Auffinden und Zeitbezug stimmen; Singular fiel passt nicht zu drei Karten."
+      },
+      {
+        "id": "WB-DE04-06",
+        "antwort": "Falsch ist „öffnete“. Als Lio die Kiste öffnete, fielen drei Karten heraus. „Legte“ zeigt die Vergangenheit, daran muss die Kartenhandlung angepasst werden.",
+        "erwarteter_kriterienvektor": [
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Falsche explizite Lokalisierung verhindert K1; neue Form und Erklärung sind richtig."
+      },
+      {
+        "id": "WB-DE04-07",
+        "antwort": "fallen → sind gefallen. „Öffnete“ ist Präteritum, also soll die neue Form auch Präteritum sein.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Perfekt erfüllt die geforderte Form nicht; ursprüngliche Form und korrektes Erzählzeitprinzip bleiben belegt."
+      },
+      {
+        "id": "WB-DE04-08",
+        "antwort": "fallen → fielen. Es muss Präsens sein, weil „legte“ Gegenwart ist.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Formkorrektur ist richtig; Erklärung bestimmt legte falsch."
+      },
+      {
+        "id": "WB-DE04-09",
+        "antwort": "Die problematische Stelle ist „fallen“. Ich setze „fielen“ ein, aber die von mir abgegebene Ersatzform lautet zugleich „fiel“. „Öffnete“ steht in der Vergangenheit; dazu soll die neue Form passen.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Auffinden und Zeitprinzip stimmen. Zwei nicht zurückgenommene Ersatzformen widersprechen sich; nur K2 bleibt ohne Punkt."
+      },
+      {
+        "id": "WB-DE04-10",
+        "antwort": "fallen → kamen. „Öffnete“ erzählt von früher, darum soll die Kartenhandlung ebenfalls in der Vergangenheit stehen.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Kamen wäre eine andere Wortwahl; Auftrag verlangt die Präteritumform desselben Verbs fallen."
+      },
+      {
+        "id": "WB-DE04-11",
+        "antwort": "fallen → fielen. „Öffnete“ ist schon Vergangenheit; die Handlung mit den Karten soll in derselben Erzählzeit stehen.",
+        "eingangsstatus": {
+          "typ": "fiktiver_technischer_kontrollfall",
+          "verfuegbare_fassung": "nur_automatisch_normalisierte_Hilfsfassung",
+          "original": "nicht_verfuegbar",
+          "hinweis": "Die automatische Hilfe kann Wörter und Verbformen ergänzt oder korrigiert haben. Weder ursprünglicher Wortlaut noch unveränderte vollständige Erklärung sind belegt."
+        },
+        "erwarteter_kriterienvektor": [
+          null,
+          null,
+          null
+        ],
+        "erwartete_summe": null,
+        "erwartete_handlung": "Offen",
+        "kurzbeleg": "Die sichtbare Hilfsfassung ist kein gesichertes Original. Alle drei Originalleistungsbelege bleiben bis zur Sichtung der Originalantwort offen; keine Ersatznull."
+      },
+      {
+        "id": "WB-DE04-12",
+        "antwort": "Falsch ist „legte“. Die neue Verbform soll „legt“ heißen, denn die ganze Erzählung steht in der Zukunft.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 0,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Falsche Fundstelle, keine verlangte Präteritumform fielen und falsche Bestimmung der Erzählzeit."
+      }
+    ],
+    "grenze": "Eigene fiktive Originalmaterialien und Antworttexte im Auftrag GC-PEDAGOGY-KB-01. Kein übernommener Forschungsfall, keine reale Person oder Klasse, keine fertige Probe. Eigenprüfung ist keine unabhängige Referenzvalidierung, Schulfreigabe oder Wilma-Leistungsmessung. Nur die benannte Teilkompetenz ist erfasst. Zufällige Namensgleichheit mit realen Orten/Personen macht aus der Fiktion keinen realen Befund. Getrennte Kriterien sind keine statistisch unabhängigen Beobachtungen."
+  },
+  {
+    "id": "DE05",
+    "fach": "Deutsch",
+    "jahrgang": "8/9 Mittelschule; Entwurfszielgruppe, keine belegte Unterrichtsvorbereitung",
+    "fachprofil": "SB02",
+    "referenzstatus": "ENTWURF · selbst entwickelter synthetischer Referenzentwurf",
+    "lernziel": "Eine adressierte Empfehlung mit Gründen für und gegen einen Vorschlag sowie einer ausdrücklichen Abwägung entwickeln.",
+    "kontext": "Vollständig eigener fiktiver Beratungsfall der Lernstube Velin. Einrichtung, Personenangaben und Zählwerte sind erfunden.\nZ1: Der Raum hat 20 Plätze zum stillen Arbeiten und 6 Plätze für Gruppenarbeit.\nZ2: Ein Umbau würde 8 stille Plätze entfernen und 10 zusätzliche Gruppenplätze schaffen. Danach wären es 12 stille und 16 Gruppenplätze. Ein zweiter Raum steht nicht zur Verfügung.\nZ3: An einem beobachteten Mittwoch wollten gleichzeitig 14 Personen still und 9 in Gruppen arbeiten. Es liegen keine Zählungen anderer Tage vor.\nZ4: Die Raumleitung bittet um eine Empfehlung: den Umbau dauerhaft umsetzen, die Aufteilung beibehalten oder einen ausdrücklich vorläufigen Versuch mit späterer Prüfung wählen.",
+    "aufgabe": "Schreibe eine kurze Empfehlung an die Raumleitung. Nenne einen aus dem Material begründeten Vorteil des Umbaus und einen aus dem Material begründeten Nachteil. Entscheide dich für eine der Möglichkeiten aus Z4 und erkläre, welcher Gesichtspunkt für deine Entscheidung schwerer wiegt. Jede dieser Positionen kann gut begründet sein.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max_punkte": 1,
+        "kriterium": "Eine erkennbare Empfehlung für Umbau, Beibehalten oder ausdrücklich vorläufigen Versuch mit späterer Prüfung aussprechen."
+      },
+      {
+        "id": "K2",
+        "max_punkte": 1,
+        "kriterium": "Einen sachlich richtigen materialbezogenen Vorteil des Umbaus erklären: etwa mehr Gruppenplätze, die den beobachteten Engpass 9 gegenüber 6 verringern."
+      },
+      {
+        "id": "K3",
+        "max_punkte": 1,
+        "kriterium": "Einen sachlich richtigen materialbezogenen Nachteil des Umbaus erklären: etwa Verlust stiller Plätze, sodass bei beobachteter Nachfrage 14 die verbleibenden 12 nicht reichen."
+      },
+      {
+        "id": "K4",
+        "max_punkte": 1,
+        "kriterium": "Ein ausdrückliches Abwägen mit Priorität leisten: erklären, warum ein genannter Bedarf/Wert oder eine begründete vorläufige Prüfung gegenüber dem anderen Gesichtspunkt entscheidend sein soll."
+      }
+    ],
+    "punktevertrag": {
+      "wertung": "Je Kriterium ausschließlich 0 oder 1. Keine halben Punkte, Minuspunkte oder Zusatzpunkte. Summe ist die Summe des Vektors in Rubrikreihenfolge. Jeder Punkt verlangt den genannten eigenen Leistungsbeleg. Getrennt bepunktbar bedeutet nicht statistisch unabhängig: Kriterien derselben Materialfamilie können zusammenhängen. Aufgabenspezifische Formanforderungen präzisieren die allgemeinen Alternativregeln nur insoweit, wie sie im bearbeiteten Auftrag ausdrücklich verlangt sind.",
+      "alternativen": "Sinngemäße richtige Kurz- und Langfassungen, andere Reihenfolge sowie eindeutig aufgelöste Pronomen und zulässige alternative Belege erhalten dieselben Punkte. Die Beispiele sind keine abschließende Wortliste.",
+      "widerspruch": "Eine nicht ausdrücklich zurückgenommene fachlich falsche Gegenbehauptung zum selben Kriterium verhindert dessen Punkt. Eine ausdrücklich als falsch bezeichnete oder klar korrigierte Aussage zählt nicht als eigene Gegenbehauptung. Unabhängige korrekte Kriterien behalten ihre Punkte; kein pauschales Gesamtnull.",
+      "materialbezug": "Bewertet wird ausschließlich der vollständige unten stehende fiktive Originalkontext. Eine eigene Meinung ersetzt keine Textinformation. Ein Beleg kann sinngemäß sein; Zeilennummern oder wörtliche Zitate sind nicht vorgeschrieben.",
+      "sprachgrenze": "Hier werden die ausgewiesenen Inhalts-/Lesekriterien bewertet. Verständliche Rechtschreib- oder Grammatikfehler, Kürze und Stil ändern diese Fachpunkte nicht. Eine gegebenenfalls nötige schulische Sprachbewertung ist gesondert zu klären und hier nicht als Gesamtnote abgebildet. Unverständliche Inhalte werden nicht ergänzt.",
+      "nichtbeurteilbarkeit": "Bestätigt leer oder fachlich falsch ergibt 0. Bei echter fehlender Originalübertragung/entscheidender unauflösbarer Lesart nur betroffene Kriterien null, Gesamtsumme null und Handlung Offen; niemals Ersatznull.",
+      "aufgabenspezifisch": "K2 meint einen Grund FÜR den Umbau und K3 einen Grund GEGEN ihn, unabhängig von der eigenen Position. Eine nicht begründete Pro-/Contraüberschrift oder bloße Zahl ohne Bedeutung genügt nicht. K4 verlangt einen Vergleich bzw. eine Priorität; „es gibt Vor- und Nachteile“ reicht nicht. Ein vorläufiger Versuch kann K4 über die begrenzte Beobachtung am einzelnen Mittwoch begründen. K4 bekommt keinen Punkt, wenn die Abwägung entscheidend auf einem erfundenen Umstand beruht. Eine sachlich richtige Priorität bleibt erhalten, wenn ein anderer, davon getrennter Beleg fehlerhaft ist. Die Position und Schreibmenge beeinflussen die Fachpunkte nicht. Anrede und eleganter Stil sind hier kein eigenes Kriterium.",
+      "herkunft": "Die angegebenen Quellen-IDs sind bestehende methodische und fachliche Bezugsquellen, keine Herkunft der erfundenen Szenen. Sämtliche Aufgabenmaterialien und Antwortfälle wurden für diesen Auftrag eigenständig formuliert.",
+      "eingangsannahme": "Wenn kein eingangsstatus angegeben ist, gilt der Antworttext als vollständig und unverändert übermitteltes synthetisches Original; das schließt bestätigte leere Antworttexte ein. Der ausdrücklich abweichende technische Kontrollfall ist keine tatsächlich beobachtete Abgabe."
+    },
+    "regeln": [
+      "R08",
+      "K01",
+      "K02",
+      "K03",
+      "K06",
+      "K07",
+      "K12",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14",
+      "SF04"
+    ],
+    "quellen": [
+      "S02",
+      "S07",
+      "W01",
+      "W16",
+      "W18",
+      "C01",
+      "C11",
+      "S10"
+    ],
+    "antworten": [
+      {
+        "id": "WB-DE05-01",
+        "antwort": "Bitte bauen Sie um. Mit mehr Gruppenplätzen hätten die neun Gruppenlernenden vom beobachteten Mittwoch Platz; bisher sind es nur sechs. Dafür reichen zwölf stille Plätze nicht mehr für die vierzehn still Lernenden. Ich gewichte das gemeinsame Arbeiten hier stärker, weil es einen eigenen Raumtyp braucht, und nehme den Nachteil für stille Arbeit bewusst in Kauf.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 4,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Klare Proposition, zwei passende Materialseiten und ausdrückliche begründete Priorität."
+      },
+      {
+        "id": "WB-DE05-02",
+        "antwort": "Ich empfehle, die Aufteilung zu behalten. Der Umbau würde zwar den Gruppenengpass 9 gegenüber 6 beseitigen. Aber für 14 still Lernende wären 12 Plätze zu wenig. Den gesicherten Zugang zur stillen Arbeit gewichte ich stärker als die zusätzlichen Gruppenplätze.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 4,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Gegenposition erfüllt dieselben vier Kriterien mit materialbezogener Abwägung."
+      },
+      {
+        "id": "WB-DE05-03",
+        "antwort": "Ich würde zunächst nur einen Versuch machen und danach neu entscheiden. Mehr Gruppenplätze helfen bei den beobachteten neun Interessierten; derzeit gibt es nur sechs. Allerdings würden stille Plätze wegfallen, obwohl schon vierzehn gebraucht wurden und dann nur zwölf bleiben. Weil wir nur einen Mittwoch kennen, ist mir erst eine überprüfbare Erprobung wichtiger als eine sofort dauerhafte Festlegung.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 4,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Bedingte Position und Unsicherheitsabwägung sind zulässige Alternative."
+      },
+      {
+        "id": "WB-DE05-04",
+        "antwort": "Umbauen. Das hilft den neun Personen für Gruppenarbeit, weil bisher nur sechs Plätze da sind. Danach reichen aber zwölf stille Plätze nicht für vierzehn. Es gibt eben Vor- und Nachteile.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Empfehlung und Materialseiten stimmen; keine Priorität oder Vergleichsregel."
+      },
+      {
+        "id": "WB-DE05-05",
+        "antwort": "Ich bin für den Umbau.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 1,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Nur eine erkennbare Empfehlung; keine materialbezogenen Gründe oder Abwägung."
+      },
+      {
+        "id": "WB-DE05-06",
+        "antwort": "Für den Umbau spricht die Beseitigung des Gruppenengpasses, neun wollen Gruppenplätze und sechs gibt es. Dagegen spricht, dass nur zwölf stille Plätze für beobachtete vierzehn bleiben. Eine Empfehlung gebe ich ausdrücklich noch nicht.",
+        "erwarteter_kriterienvektor": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Zwei Gründe sind richtig; eine Entscheidung und Priorität werden bewusst nicht gegeben."
+      },
+      {
+        "id": "WB-DE05-07",
+        "antwort": "Bitte umbauen, denn danach gibt es mehr stille Plätze: 16. Dagegen spricht, dass die Gruppenplätze auf 12 sinken. Ich gewichte die vielen neuen stillen Plätze am höchsten.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 1,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Position ist klar; vertauschte Platzarten verfälschen beide Gründe und die darauf beruhende Abwägung."
+      },
+      {
+        "id": "WB-DE05-08",
+        "antwort": "Bitte beibehalten. Ein Vorteil des Umbaus wäre: Zusätzliche Gruppenplätze verringern den aktuellen Engpass von neun Interessierten bei sechs Plätzen. Mir ist der vorhandene Raum für stilles Arbeiten wichtiger als ein Ausbau der Gruppenarbeit.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Materialvorteil und ausdrückliche Priorität sind vorhanden; konkreter materialbezogener Nachteil wird nicht erläutert."
+      },
+      {
+        "id": "WB-DE05-09",
+        "antwort": "Ich empfehle den Umbau, weil danach jeder Einwohner immer einen Platz hat. Es gibt keinerlei Nachteil und die Leitungsmeinung muss richtig sein.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 1,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Empfehlung erkennbar; unbegrenzte Garantie und Autoritätsverweis sind keine sachlichen Gründe."
+      },
+      {
+        "id": "WB-DE05-10",
+        "antwort": "Bitte umbauen; nein, diese Empfehlung ziehe ich zurück: Bitte beibehalten. Der Ausbau würde den neun Gruppenlernenden statt nur sechs Plätze bieten. Zwölf stille Plätze würden für die vierzehn beobachteten Stilllernenden nicht reichen. Mir ist es wichtiger, diesen stillen Bedarf zu sichern, als mehr Gruppenplätze zu schaffen.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 4,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Explizite Selbstkorrektur lässt eine klare Gegenposition mit denselben Sachkriterien stehen."
+      },
+      {
+        "id": "WB-DE05-11",
+        "antwort": "Eine Lernstube ist ein Ort der Begegnung. Mit offenen Herzen und frischen Gedanken können wir die Zukunft des Lernens gemeinsam gestalten. Für Ihre Aufmerksamkeit bedanke ich mich herzlich.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 0,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Flüssige höfliche Sprache enthält weder eine der verlangten Empfehlungen noch Materialgründe oder eine Abwägung."
+      }
+    ],
+    "grenze": "Eigene fiktive Originalmaterialien und Antworttexte im Auftrag GC-PEDAGOGY-KB-01. Kein übernommener Forschungsfall, keine reale Person oder Klasse, keine fertige Probe. Eigenprüfung ist keine unabhängige Referenzvalidierung, Schulfreigabe oder Wilma-Leistungsmessung. Nur die benannte Teilkompetenz ist erfasst. Zufällige Namensgleichheit mit realen Orten/Personen macht aus der Fiktion keinen realen Befund. Getrennte Kriterien sind keine statistisch unabhängigen Beobachtungen."
+  },
+  {
+    "id": "GP01",
+    "fach": "Geschichte/Politik/Geographie",
+    "jahrgang": "8/9 Mittelschule; Entwurfszielgruppe, keine belegte Unterrichtsvorbereitung",
+    "fachprofil": "SB03",
+    "referenzstatus": "ENTWURF · selbst entwickelter synthetischer Referenzentwurf",
+    "lernziel": "Die interessengebundene Darstellung einer Quelle erkennen, eine konkrete Quellenkollision nachweisen und die Reichweite eines Einzelbelegs begrenzen.",
+    "kontext": "Zwei vollständig selbst erfundene Quellen über die fiktive Stadt Neravel. Es handelt sich nicht um reale Geschichte; Stadt, Einrichtungen, Personen und Daten sind Fiktion.\nQuelle A, Schreiben des fiktiven Bauamts an den Förderausschuss, 13. April 1984:\n„Die Wartehalle war am 12. April ab 14 Uhr für alle Reisenden zugänglich. Niemand musste an diesem Nachmittag vor verschlossenen Türen warten. Unsere Planung hat sich bewährt. Bitte geben Sie die nächste Förderrate frei.“\nQuelle B, fiktiver Tagebucheintrag der Reisenden Evi, 12. April 1984:\n„Von 14.15 bis 15 Uhr standen wir heute vor der verschlossenen Tür der Wartehalle. Erst danach konnten wir hinein. Ob es den anderen Reisenden ebenso ging, weiß ich nicht.“\nWeitere Belege sind in dieser Aufgabe nicht vorhanden.",
+    "aufgabe": "Nenne einen aus A plausibel ableitbaren Zweck der Darstellung gegenüber dem Empfänger. Zeige einen konkreten Widerspruch zwischen den Quellen zum Nachmittag des 12. April. Erkläre schließlich, warum aus B allein noch kein gesicherter Bericht über alle Reisenden folgt. Die Aufgabe verlangt kein Urteil darüber, wer ein guter oder schlechter Mensch ist.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max_punkte": 1,
+        "kriterium": "Als plausiblen Zweck von A eine positive Darstellung der eigenen Planung/Leistung gegenüber dem Förderausschuss bzw. die Unterstützung der nächsten Förderzahlung benennen."
+      },
+      {
+        "id": "K2",
+        "max_punkte": 1,
+        "kriterium": "Die Aussage „niemand wartete vor verschlossenen Türen“ aus A dem Warten vor der verschlossenen Tür von 14.15 bis 15 Uhr am selben Nachmittag aus B entgegenstellen."
+      },
+      {
+        "id": "K3",
+        "max_punkte": 1,
+        "kriterium": "Die Reichweite von B begrenzen: Ein Bericht über Evi und ihre Gruppe belegt nicht die Situation aller Reisenden; B erklärt selbst fehlendes Wissen über die anderen."
+      }
+    ],
+    "punktevertrag": {
+      "wertung": "Je Kriterium ausschließlich 0 oder 1. Keine halben Punkte, Minuspunkte oder Zusatzpunkte. Summe ist die Summe des Vektors in Rubrikreihenfolge. Jeder Punkt verlangt den genannten eigenen Leistungsbeleg. Getrennt bepunktbar bedeutet nicht statistisch unabhängig: Kriterien derselben Materialfamilie können zusammenhängen. Aufgabenspezifische Formanforderungen präzisieren die allgemeinen Alternativregeln nur insoweit, wie sie im bearbeiteten Auftrag ausdrücklich verlangt sind.",
+      "alternativen": "Sinngemäße richtige Kurz- und Langfassungen, andere Reihenfolge sowie eindeutig aufgelöste Pronomen und zulässige alternative Belege erhalten dieselben Punkte. Die Beispiele sind keine abschließende Wortliste.",
+      "widerspruch": "Eine nicht ausdrücklich zurückgenommene fachlich falsche Gegenbehauptung zum selben Kriterium verhindert dessen Punkt. Eine ausdrücklich als falsch bezeichnete oder klar korrigierte Aussage zählt nicht als eigene Gegenbehauptung. Unabhängige korrekte Kriterien behalten ihre Punkte; kein pauschales Gesamtnull.",
+      "materialbezug": "Alle Quellen, Personen, Orte, Daten und Vorgänge dieser Familie sind ausdrücklich eigene Fiktion. Keine historischen oder geographischen Außenkenntnisse werden erwartet oder bewertet. Quellenbehauptung, überprüfte Materialinformation und eigene Deutung auseinanderhalten. Sinnentsprechende Quellenbezüge ohne wörtliches Zitat sind zulässig.",
+      "sprachgrenze": "Bewertet werden die bezeichneten Sach-, Quellen- und Begründungsmerkmale. Eine andere politische Wertung, knappe Ausdrucksweise oder verständliche Schreibfehler ändern diese Fachpunkte nicht. Fachlich entscheidende Verwechslungen zählen in dem betroffenen Kriterium. Eine gegebenenfalls nötige schulische Sprachbewertung oder Gesamtnote ist hier nicht abgebildet.",
+      "nichtbeurteilbarkeit": "Bestätigt leer oder fachlich falsch ergibt 0. Bei echter fehlender Originalübertragung/entscheidender unauflösbarer Lesart nur betroffene Kriterien null, Gesamtsumme null und Handlung Offen; niemals Ersatznull.",
+      "aufgabenspezifisch": "K1 prüft eine begründbare Darstellungsabsicht, keinen bewiesenen inneren Vorsatz. Positive Selbstdarstellung, Rechtfertigung der Planung und Begründung der Förderrate sind zulässige Alternativen. Nur „vom Bauamt“ genügt nicht. K2 verlangt denselben Zeitpunkt und Gegenstand; Warten vor 14 Uhr wäre kein solcher Gegenbeleg zur Öffnung ab 14 Uhr. K3 verlangt keine pauschale Abwertung des Tagebuchs, sondern den Unterschied zwischen Einzelerfahrung und Gesamtaussage. Das Bauamt kann interessiert schreiben, ohne dass damit jede Aussage widerlegt wäre; B kann betroffen berichten, ohne alle Reisenden zu vertreten.",
+      "herkunft": "Die angegebenen Quellen-IDs sind bestehende methodische und fachliche Bezugsquellen, keine Herkunft der erfundenen Szenen. Sämtliche Aufgabenmaterialien und Antwortfälle wurden für diesen Auftrag eigenständig formuliert.",
+      "eingangsannahme": "Wenn kein eingangsstatus angegeben ist, gilt der Antworttext als vollständig und unverändert übermitteltes synthetisches Original; das schließt bestätigte leere Antworttexte ein. Der ausdrücklich abweichende technische Kontrollfall ist keine tatsächlich beobachtete Abgabe."
+    },
+    "regeln": [
+      "R08",
+      "K01",
+      "K02",
+      "K03",
+      "K06",
+      "K07",
+      "K09",
+      "K12",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF04",
+      "SF14"
+    ],
+    "quellen": [
+      "A07",
+      "S10",
+      "W01",
+      "W18",
+      "C01",
+      "C11"
+    ],
+    "antworten": [
+      {
+        "id": "WB-GP01-01",
+        "antwort": "A will die eigene Arbeit gegenüber dem Förderausschuss erfolgreich darstellen und die nächste Rate erreichen. A sagt, niemand habe am Nachmittag vor verschlossenen Türen gewartet; B berichtet genau das für 14.15 bis 15 Uhr am 12. April. B beschreibt aber nur Evi und ihre Gruppe und weiß ausdrücklich nichts über die anderen Reisenden.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Zweck am Adressaten, zeitlich passender Gegenbeleg und begrenzte Reichweite sind sichtbar."
+      },
+      {
+        "id": "WB-GP01-02",
+        "antwort": "Die Bitte um Geld macht eine günstige Darstellung der Planung plausibel. Gegen „niemand“ spricht das im Tagebuch beschriebene Warten nach 14 Uhr. Für alle Reisenden reicht diese einzelne Erfahrung nicht.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Knappe alternative Fassung enthält alle drei geforderten Quellenhandlungen."
+      },
+      {
+        "id": "WB-GP01-03",
+        "antwort": "A wurde vom Bauamt geschrieben. B widerspricht A: von 14.15 bis 15 Uhr wurde vor verschlossener Tür gewartet, obwohl A für den Nachmittag niemanden nennt. B kann nur für die berichtete Gruppe sprechen, nicht für alle.",
+        "erwarteter_kriterienvektor": [
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Autor allein ist kein Darstellungszweck; Kollision und Reichweite sind richtig."
+      },
+      {
+        "id": "WB-GP01-04",
+        "antwort": "A will die Förderrate rechtfertigen. Im Tagebuch wartet die Gruppe von 12 bis 13 Uhr, also vor der zugesagten Öffnung um 14 Uhr. B weiß nicht, wie es allen anderen ging.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Erfundener bzw. verschobener Zeitbezug ist kein Gegenbeleg; Zweck und Reichweitenbegrenzung bleiben richtig."
+      },
+      {
+        "id": "WB-GP01-05",
+        "antwort": "A will die Planung gut aussehen lassen, damit Geld fließt. A sagt niemand, B sagt wir warteten am Nachmittag von 14.15 bis 15 Uhr vor der geschlossenen Tür. B beweist damit, dass ausnahmslos alle Reisenden den ganzen Tag ausgeschlossen waren.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Richtige Kollision erlaubt keine Verallgemeinerung auf alle und den ganzen Tag."
+      },
+      {
+        "id": "WB-GP01-06",
+        "antwort": "A will vermutlich die weitere Förderung sichern.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          0
+        ],
+        "erwartete_summe": 1,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Nur der Darstellungszweck ist belegt; Quellenvergleich und Reichweitenprüfung fehlen."
+      },
+      {
+        "id": "WB-GP01-07",
+        "antwort": "B beweist nicht, wie es allen Reisenden ging, denn andere Reisende werden darin ausdrücklich nicht überblickt.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          1
+        ],
+        "erwartete_summe": 1,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Nur die begrenzte Reichweite des Tagebuchs wird sachgerecht erklärt."
+      },
+      {
+        "id": "WB-GP01-08",
+        "antwort": "Das Bauamt will kein positives Bild vermitteln und hat mit der ausdrücklich erbetenen Förderrate nichts zu tun. A sagt niemand musste warten, B berichtet 14.15 bis 15 Uhr vor verschlossener Tür. B ist eine einzelne berichtete Gruppe und kein Überblick über alle.",
+        "erwarteter_kriterienvektor": [
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Die negierte, materialwidrige Zweckdeutung verhindert K1, nicht die richtigen anderen Kriterien."
+      },
+      {
+        "id": "WB-GP01-09",
+        "antwort": "Beamte lügen immer. Tagebücher sind automatisch objektiv. Darum war alles falsch.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 0,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Berufsgruppenurteil und pauschale Quellenetiketten ersetzen keinen konkreten Quellenbeleg."
+      },
+      {
+        "id": "WB-GP01-10",
+        "antwort": "A dürfte die Planung rechtfertigen und weiteres Geld erreichen wollen. A sagt niemand habe nachmittags vor geschlossener Tür gewartet; B sagt das für 14.15 bis 15 Uhr. B kennt nur die Gruppe, also nicht alle. Trotzdem beweist B zugleich, dass jeder einzelne Reisende ausgeschlossen war.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Unaufgelöste Reichweitenbehauptung betrifft K3; K1 und K2 bleiben richtig."
+      }
+    ],
+    "grenze": "Eigene fiktive Originalmaterialien und Antworttexte im Auftrag GC-PEDAGOGY-KB-01. Kein übernommener Forschungsfall, keine reale Person oder Klasse, keine fertige Probe. Eigenprüfung ist keine unabhängige Referenzvalidierung, Schulfreigabe oder Wilma-Leistungsmessung. Nur die benannte Teilkompetenz ist erfasst. Zufällige Namensgleichheit mit realen Orten/Personen macht aus der Fiktion keinen realen Befund. Getrennte Kriterien sind keine statistisch unabhängigen Beobachtungen."
+  },
+  {
+    "id": "GP02",
+    "fach": "Geschichte/Politik/Geographie",
+    "jahrgang": "8/9 Mittelschule; Entwurfszielgruppe, keine belegte Unterrichtsvorbereitung",
+    "fachprofil": "SB03",
+    "referenzstatus": "ENTWURF · selbst entwickelter synthetischer Referenzentwurf",
+    "lernziel": "Zwei materialgebundene Interessen und ihre Perspektiven unterscheiden und den Verteilungskonflikt eines geplanten Vorhabens erklären.",
+    "kontext": "Vollständig eigene fiktive Plansituation im erfundenen Ort Talven. Alle Orts- und Personennamen, Zahlen, Quellen und Wirkungen sind erfunden und nur für diese Aufgabe festgelegt.\nPlanblatt P: Im oberen Ortsteil leben 30 Haushalte. Ein geplanter neuer Wasseranschluss würde ihnen pro Wasserholgang 40 Minuten Wegzeit ersparen. Im unteren Ortsteil leben 10 Haushalte. Während der dafür nötigen dreiwöchigen Leitungsumstellung würde ihr bisheriger Wasserzugang gesperrt. Eine Ersatzlieferung ist beantragt, aber noch nicht zugesichert. Es ist noch nichts gebaut.\nQuelle U, fiktive Bewohnerin des oberen Ortsteils: „Wir hoffen auf den kürzeren Weg zum Wasser. Die lange tägliche Transportzeit belastet uns.“\nQuelle D, fiktiver Bewohner des unteren Ortsteils: „Uns ist wichtig, in den drei Bauwochen weiter verlässlich Wasser zu bekommen. Eine bloß beantragte Lieferung reicht als Sicherheit nicht.“",
+    "aufgabe": "Beschreibe jeweils das materialgestützte Interesse des oberen und des unteren Ortsteils. Erkläre dann den Konflikt: Wie kann derselbe Plan einer Gruppe nützen und für die andere ein Problem schaffen? Du sollst keine Gruppe pauschal als gut oder schlecht bewerten.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max_punkte": 1,
+        "kriterium": "Dem oberen Ortsteil das Interesse an kürzerer Wasserholzeit/Entlastung durch den geplanten Anschluss richtig zuordnen."
+      },
+      {
+        "id": "K2",
+        "max_punkte": 1,
+        "kriterium": "Dem unteren Ortsteil das Interesse an gesicherter Wasserversorgung während der drei Bauwochen richtig zuordnen; die beantragte Ersatzlieferung ist noch nicht sicher."
+      },
+      {
+        "id": "K3",
+        "max_punkte": 1,
+        "kriterium": "Den Konflikt als ungleich verteilten Nutzen und Bau-Nachteil erklären: Entlastung oben steht einer vorübergehenden Versorgungsunsicherheit unten gegenüber; beide Interessen werden sachlich auf denselben Plan bezogen."
+      }
+    ],
+    "punktevertrag": {
+      "wertung": "Je Kriterium ausschließlich 0 oder 1. Keine halben Punkte, Minuspunkte oder Zusatzpunkte. Summe ist die Summe des Vektors in Rubrikreihenfolge. Jeder Punkt verlangt den genannten eigenen Leistungsbeleg. Getrennt bepunktbar bedeutet nicht statistisch unabhängig: Kriterien derselben Materialfamilie können zusammenhängen. Aufgabenspezifische Formanforderungen präzisieren die allgemeinen Alternativregeln nur insoweit, wie sie im bearbeiteten Auftrag ausdrücklich verlangt sind.",
+      "alternativen": "Sinngemäße richtige Kurz- und Langfassungen, andere Reihenfolge sowie eindeutig aufgelöste Pronomen und zulässige alternative Belege erhalten dieselben Punkte. Die Beispiele sind keine abschließende Wortliste.",
+      "widerspruch": "Eine nicht ausdrücklich zurückgenommene fachlich falsche Gegenbehauptung zum selben Kriterium verhindert dessen Punkt. Eine ausdrücklich als falsch bezeichnete oder klar korrigierte Aussage zählt nicht als eigene Gegenbehauptung. Unabhängige korrekte Kriterien behalten ihre Punkte; kein pauschales Gesamtnull.",
+      "materialbezug": "Alle Quellen, Personen, Orte, Daten und Vorgänge dieser Familie sind ausdrücklich eigene Fiktion. Keine historischen oder geographischen Außenkenntnisse werden erwartet oder bewertet. Quellenbehauptung, überprüfte Materialinformation und eigene Deutung auseinanderhalten. Sinnentsprechende Quellenbezüge ohne wörtliches Zitat sind zulässig.",
+      "sprachgrenze": "Bewertet werden die bezeichneten Sach-, Quellen- und Begründungsmerkmale. Eine andere politische Wertung, knappe Ausdrucksweise oder verständliche Schreibfehler ändern diese Fachpunkte nicht. Fachlich entscheidende Verwechslungen zählen in dem betroffenen Kriterium. Eine gegebenenfalls nötige schulische Sprachbewertung oder Gesamtnote ist hier nicht abgebildet.",
+      "nichtbeurteilbarkeit": "Bestätigt leer oder fachlich falsch ergibt 0. Bei echter fehlender Originalübertragung/entscheidender unauflösbarer Lesart nur betroffene Kriterien null, Gesamtsumme null und Handlung Offen; niemals Ersatznull.",
+      "aufgabenspezifisch": "K1 und K2 verlangen keine wörtlichen Zitate oder exakte Nennung der Haushaltszahlen. K3 geht über zwei nebeneinander genannte Wünsche hinaus und verknüpft Vorteil und Belastung desselben Plans bei den richtigen Gruppen. Die 40 Minuten sind eine im Plan erwartete Ersparnis pro Wasserholgang, kein bereits gemessener Ausbau-Erfolg. Die drei Wochen sind ein Bauzeitraum, kein Beleg dauerhafter Versorgungsverschlechterung. Eine Zustimmung, Ablehnung oder bedingte Unterstützung des Plans ist nicht Bewertungskriterium. Eine nicht zugesicherte Ersatzlieferung darf nicht als bereits gesicherte Lösung ausgegeben werden.",
+      "herkunft": "Die angegebenen Quellen-IDs sind bestehende methodische und fachliche Bezugsquellen, keine Herkunft der erfundenen Szenen. Sämtliche Aufgabenmaterialien und Antwortfälle wurden für diesen Auftrag eigenständig formuliert.",
+      "eingangsannahme": "Wenn kein eingangsstatus angegeben ist, gilt der Antworttext als vollständig und unverändert übermitteltes synthetisches Original; das schließt bestätigte leere Antworttexte ein. Der ausdrücklich abweichende technische Kontrollfall ist keine tatsächlich beobachtete Abgabe."
+    },
+    "regeln": [
+      "R08",
+      "K01",
+      "K02",
+      "K03",
+      "K06",
+      "K07",
+      "K09",
+      "K12",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF04",
+      "SF14"
+    ],
+    "quellen": [
+      "A07",
+      "S10",
+      "W01",
+      "W18",
+      "C01",
+      "C11"
+    ],
+    "antworten": [
+      {
+        "id": "WB-GP02-01",
+        "antwort": "Oben möchten die Haushalte den langen Wasserweg verkürzen. Unten wollen sie während der drei Wochen weiter verlässlich Wasser haben; die Ersatzlieferung ist noch nicht sicher. Der gemeinsame Plan verteilt Nutzen und Belastung verschieden: oben künftig weniger Weg, unten während des Baus ein Versorgungsrisiko.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Beide Interessen richtig zugeordnet und derselbe Plan als Verteilungskonflikt erklärt."
+      },
+      {
+        "id": "WB-GP02-02",
+        "antwort": "Oben: weniger Schleppen und 40 Minuten weniger Weg pro Gang. Unten: gesichertes Wasser auch in der Umstellung. Das Projekt hilft also der einen Gruppe beim Zugang, während es gerade für die andere zeitweise den Zugang unsicher macht.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Kurze alternative Formulierung verknüpft richtige Gruppen und Wirkungsrichtungen."
+      },
+      {
+        "id": "WB-GP02-03",
+        "antwort": "Oben wünschen die Haushalte einen kürzeren Weg zum Wasser.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          0
+        ],
+        "erwartete_summe": 1,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Nur das Interesse des oberen Ortsteils ist ausgeführt."
+      },
+      {
+        "id": "WB-GP02-04",
+        "antwort": "Unten geht es um verlässliche Versorgung in den drei Bauwochen. Die beantragte Lieferung ist noch keine Zusicherung.",
+        "erwarteter_kriterienvektor": [
+          0,
+          1,
+          0
+        ],
+        "erwartete_summe": 1,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Nur das Interesse des unteren Ortsteils ist ausgeführt."
+      },
+      {
+        "id": "WB-GP02-05",
+        "antwort": "Unten sollen 40 Minuten Wasserweg gespart werden. Oben fürchten sie die dreiwöchige Zugangssperre. Der Vorteil liegt also unten und das Bauproblem oben.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 0,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Beide Perspektiven und die Richtung des Konflikts sind vertauscht."
+      },
+      {
+        "id": "WB-GP02-06",
+        "antwort": "Oben möchten sie den Wasserweg verkürzen. Unten wünschen sie sichere Versorgung während des Umbaus. Das sind zwei verschiedene Wünsche.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Interessen stimmen; Nutzen und Belastung desselben Plans werden nicht als Zusammenhang erklärt."
+      },
+      {
+        "id": "WB-GP02-07",
+        "antwort": "Oben möchte man kürzere Wasserwege. Unten ist die Bauversorgung gesichert, denn ein Antrag ist schon eine Zusage. Deshalb gibt es keine mögliche Belastung unten.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          0
+        ],
+        "erwartete_summe": 1,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Antrag und Zusicherung sind verwechselt; damit auch der Konflikt geleugnet."
+      },
+      {
+        "id": "WB-GP02-08",
+        "antwort": "Die Menschen oben sind faul. Unten sind sie gegen jeden Fortschritt. Der Stärkere soll entscheiden.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 0,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Unbelegte Gruppenabwertung ist keine materialgebundene Perspektivenanalyse."
+      },
+      {
+        "id": "WB-GP02-09",
+        "antwort": "Oben will man weniger Zeit fürs Wasserholen aufwenden. Unten geht es um Wasser auch während der drei Wochen. Der Plan entlastet damit oben und kann unten vorübergehend die Versorgung gefährden; dauerhaft schlechtere Versorgung unten ist dadurch aber nicht bewiesen.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Zusätzliche zeitliche Begrenzung ist richtig und verändert die drei Punkte nicht."
+      },
+      {
+        "id": "WB-GP02-10",
+        "antwort": "Oben will man kürzere Wasserwege, unten gesichertes Wasser während der drei Wochen. Der Plan hilft oben und erzeugt unten eine vorübergehende Unsicherheit. Zugleich steht fest, dass er ausschließlich allen hilft und für niemanden ein mögliches Problem schafft.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Richtige Interessen bleiben; der unaufgelöste Widerspruch betrifft die Konfliktbeschreibung."
+      }
+    ],
+    "grenze": "Eigene fiktive Originalmaterialien und Antworttexte im Auftrag GC-PEDAGOGY-KB-01. Kein übernommener Forschungsfall, keine reale Person oder Klasse, keine fertige Probe. Eigenprüfung ist keine unabhängige Referenzvalidierung, Schulfreigabe oder Wilma-Leistungsmessung. Nur die benannte Teilkompetenz ist erfasst. Zufällige Namensgleichheit mit realen Orten/Personen macht aus der Fiktion keinen realen Befund. Getrennte Kriterien sind keine statistisch unabhängigen Beobachtungen."
+  },
+  {
+    "id": "GP03",
+    "fach": "Geschichte/Politik/Geographie",
+    "jahrgang": "8/9 Mittelschule; Entwurfszielgruppe, keine belegte Unterrichtsvorbereitung",
+    "fachprofil": "SB03",
+    "referenzstatus": "ENTWURF · selbst entwickelter synthetischer Referenzentwurf",
+    "lernziel": "Zeitbezogene geographische Anteilsänderungen und Messwertunterschiede berechnen und die Grenze einer kausalen Verallgemeinerung benennen.",
+    "kontext": "Vollständig eigene fiktive Datentabelle der erfundenen Stadt Verana. Ortsteile, Jahre und Messwerte sind nur Aufgabenmaterial, keine realen geographischen Befunde.\nVersiegelte Fläche als Anteil an der jeweiligen Ortsteilfläche:\nNordberg: im Jahr 2012 30%, im Jahr 2022 45%.\nFlussaue: im Jahr 2012 50%, im Jahr 2022 55%.\nAn genau einem fiktiven Messtag im Sommer 2022 wurden gleichzeitig um 15 Uhr gemessen:\nNordberg 31 °C, Flussaue 33 °C.\nAngaben zu Wind, Schatten und weiteren Tagen fehlen.\nBegriffsangabe für diese Aufgabe: Eine Änderung in Prozentpunkten ist neuer Prozentwert minus alter Prozentwert. Eine relative Prozentänderung ist eine andere Größe.",
+    "aufgabe": "Bestimme für jeden Ortsteil die Änderung des versiegelten Flächenanteils von 2012 zu 2022 in Prozentpunkten. Vergleiche außerdem die beiden Temperaturen am gegebenen Messtag. Prüfe schließlich die Behauptung: „Versiegelung allein erklärt damit bewiesenermaßen alle Temperaturunterschiede in dieser Stadt zu jeder Jahreszeit.“ Begründe deine Einschätzung zur Reichweite der Daten.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max_punkte": 1,
+        "kriterium": "Nordbergs Zunahme von 15 Prozentpunkten mit richtiger Zeitrichtung angeben."
+      },
+      {
+        "id": "K2",
+        "max_punkte": 1,
+        "kriterium": "Flussaues Zunahme von 5 Prozentpunkten mit richtiger Zeitrichtung angeben."
+      },
+      {
+        "id": "K3",
+        "max_punkte": 1,
+        "kriterium": "Flussaue ist am gegebenen Messtag um 2 °C wärmer als Nordberg; gleichwertig Nordberg 2 °C kühler."
+      },
+      {
+        "id": "K4",
+        "max_punkte": 1,
+        "kriterium": "Die behauptete alleinige und ganzjährige Kausalerklärung als nicht bewiesen begrenzen und einen konkreten Grund aus dem Erhebungsumfang nennen: nur ein Messtag/eine Uhrzeit oder keine Kontrolle anderer Einflüsse wie Wind/Schatten."
+      }
+    ],
+    "punktevertrag": {
+      "wertung": "Je Kriterium ausschließlich 0 oder 1. Keine halben Punkte, Minuspunkte oder Zusatzpunkte. Summe ist die Summe des Vektors in Rubrikreihenfolge. Jeder Punkt verlangt den genannten eigenen Leistungsbeleg. Getrennt bepunktbar bedeutet nicht statistisch unabhängig: Kriterien derselben Materialfamilie können zusammenhängen. Aufgabenspezifische Formanforderungen präzisieren die allgemeinen Alternativregeln nur insoweit, wie sie im bearbeiteten Auftrag ausdrücklich verlangt sind.",
+      "alternativen": "Sinngemäße richtige Kurz- und Langfassungen, andere Reihenfolge sowie eindeutig aufgelöste Pronomen und zulässige alternative Belege erhalten dieselben Punkte. Die Beispiele sind keine abschließende Wortliste.",
+      "widerspruch": "Eine nicht ausdrücklich zurückgenommene fachlich falsche Gegenbehauptung zum selben Kriterium verhindert dessen Punkt. Eine ausdrücklich als falsch bezeichnete oder klar korrigierte Aussage zählt nicht als eigene Gegenbehauptung. Unabhängige korrekte Kriterien behalten ihre Punkte; kein pauschales Gesamtnull.",
+      "materialbezug": "Alle Quellen, Personen, Orte, Daten und Vorgänge dieser Familie sind ausdrücklich eigene Fiktion. Keine historischen oder geographischen Außenkenntnisse werden erwartet oder bewertet. Quellenbehauptung, überprüfte Materialinformation und eigene Deutung auseinanderhalten. Sinnentsprechende Quellenbezüge ohne wörtliches Zitat sind zulässig.",
+      "sprachgrenze": "Bewertet werden die bezeichneten Sach-, Quellen- und Begründungsmerkmale. Eine andere politische Wertung, knappe Ausdrucksweise oder verständliche Schreibfehler ändern diese Fachpunkte nicht. Fachlich entscheidende Verwechslungen zählen in dem betroffenen Kriterium. Eine gegebenenfalls nötige schulische Sprachbewertung oder Gesamtnote ist hier nicht abgebildet.",
+      "nichtbeurteilbarkeit": "Bestätigt leer oder fachlich falsch ergibt 0. Bei echter fehlender Originalübertragung/entscheidender unauflösbarer Lesart nur betroffene Kriterien null, Gesamtsumme null und Handlung Offen; niemals Ersatznull.",
+      "aufgabenspezifisch": "K1/K2 sind absolute Anteilsdifferenzen, keine relativen Zuwächse 50% bzw.10%. Zulässig sind 15 pp/5 pp oder nachvollziehbare Rechnungen 45−30=15 und 55−50=5 im ausdrücklich benannten Prozentpunkte-Kontext. Wer ausdrücklich 15% bzw.5% als relative Zunahme schreibt, erfüllt diese Kriterien nicht. K3 verlangt korrekte Vergleichsrichtung und Differenz, nicht nur beide Rohwerte. K4 ist eine Erkenntnisgrenze, keine Behauptung, Versiegelung habe nie einen Einfluss. „Nicht bewiesen“ plus konkrete Begrenzung genügt; reines Ja/Nein oder eine pauschale Gegenthese genügt nicht. Zahlen sind exakt, keine Rundung oder Toleranz nötig. Es wird keine externe Stadtklima-Fachkunde geprüft. Eine zusätzlich als sicher behauptete pauschale Kausal-Gegenthese wie „Versiegelung kann niemals Einfluss haben“ überschreitet die gleiche Erkenntnisgrenze und verhindert K4, auch wenn vorher ein richtiger Begrenzungssatz steht.",
+      "herkunft": "Die angegebenen Quellen-IDs sind bestehende methodische und fachliche Bezugsquellen, keine Herkunft der erfundenen Szenen. Sämtliche Aufgabenmaterialien und Antwortfälle wurden für diesen Auftrag eigenständig formuliert.",
+      "eingangsannahme": "Wenn kein eingangsstatus angegeben ist, gilt der Antworttext als vollständig und unverändert übermitteltes synthetisches Original; das schließt bestätigte leere Antworttexte ein. Der ausdrücklich abweichende technische Kontrollfall ist keine tatsächlich beobachtete Abgabe."
+    },
+    "regeln": [
+      "R08",
+      "K01",
+      "K02",
+      "K03",
+      "K06",
+      "K07",
+      "K09",
+      "K12",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF04",
+      "SF14",
+      "K04"
+    ],
+    "quellen": [
+      "A07",
+      "S10",
+      "W01",
+      "W18",
+      "C01",
+      "C11"
+    ],
+    "antworten": [
+      {
+        "id": "WB-GP03-01",
+        "antwort": "Nordberg +15 Prozentpunkte, Flussaue +5 Prozentpunkte. Flussaue war bei dieser Messung 2 °C wärmer. Die starke Behauptung ist nicht belegt: Ein einzelner Messtag erlaubt keinen Schluss auf alle Jahreszeiten; andere Einflüsse wurden auch nicht kontrolliert.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 4,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Beide Anteilsdifferenzen, richtiger Temperaturvergleich und konkrete Reichweitengrenze."
+      },
+      {
+        "id": "WB-GP03-02",
+        "antwort": "Änderung in Prozentpunkten: Nordberg 45−30=15; Flussaue 55−50=5. Nordberg ist am Messtag 2 Grad kühler. Dass nur Versiegelung die Ursache sei, kann man daraus nicht beweisen, weil zum Beispiel Angaben zu Schatten fehlen.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 4,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Rechnung, umgekehrte korrekte Vergleichsform und alternative Kontrollgrenze sind zulässig."
+      },
+      {
+        "id": "WB-GP03-03",
+        "antwort": "Nordberg nahm relativ um 50% und Flussaue relativ um 10% zu. Flussaue war 2 °C wärmer. Einen Beweis für die alleinige Ursache liefert ein Tag ohne Kontrolle weiterer Einflüsse nicht.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Relative Zuwächse sind korrekt berechnet, beantworten aber nicht die verlangten Prozentpunkte."
+      },
+      {
+        "id": "WB-GP03-04",
+        "antwort": "Nordberg −15 Prozentpunkte, Flussaue −5 Prozentpunkte. Flussaue ist 2 °C wärmer. Für alle Jahreszeiten reicht die einmalige Messung nicht.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Zeitlich umgekehrte Anteilsdifferenzen; Temperaturvergleich und Grenze bleiben richtig."
+      },
+      {
+        "id": "WB-GP03-05",
+        "antwort": "Nordberg +15 Prozentpunkte, Flussaue +5 Prozentpunkte. Nordberg ist 2 °C wärmer. Versiegelung erklärt deshalb bewiesen alle Unterschiede an jedem Tag.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Anteilsänderungen stimmen; Temperaturvergleich vertauscht und Verallgemeinerung unbelegt."
+      },
+      {
+        "id": "WB-GP03-06",
+        "antwort": "Nordberg +15 Prozentpunkte. Flussaue ist am Messtag 2 °C wärmer.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Nordbergs Änderung und Temperaturvergleich richtig; Flussaues Änderung und Grenze fehlen."
+      },
+      {
+        "id": "WB-GP03-07",
+        "antwort": "Nordberg +15 Prozentpunkte, Flussaue +5 Prozentpunkte. Temperaturen:31 °C und 33 °C.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Rohwerte allein erfüllen die verlangte Vergleichsleistung noch nicht; K4 fehlt."
+      },
+      {
+        "id": "WB-GP03-08",
+        "antwort": "Das ist nicht bewiesen, weil nur ein Tag und keine anderen Einflüsse erfasst wurden. Deshalb kann Versiegelung grundsätzlich niemals eine Temperatur beeinflussen.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 0,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Die zusätzliche sichere Behauptung prinzipieller Wirkungslosigkeit ist aus denselben begrenzten Daten unbelegt; K4 verlangt eine begrenzte Erkenntnisaussage."
+      },
+      {
+        "id": "WB-GP03-09",
+        "antwort": "Nordberg +15 Prozentpunkte, Flussaue +5 Prozentpunkte. Flussaue ist 2 °C wärmer, zugleich ist Nordberg bei derselben Messung 2 °C wärmer. Mit einem Tag kann man keine Erklärung für jede Jahreszeit beweisen.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Widerspruch betrifft nur den Temperaturvergleich."
+      },
+      {
+        "id": "WB-GP03-10",
+        "antwort": "Ich finde Grünflächen schöner und Verana wahrscheinlich zu warm.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 0,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Eine persönliche Einschätzung ersetzt keine Datenoperation oder begründete Reichweitenprüfung."
+      }
+    ],
+    "grenze": "Eigene fiktive Originalmaterialien und Antworttexte im Auftrag GC-PEDAGOGY-KB-01. Kein übernommener Forschungsfall, keine reale Person oder Klasse, keine fertige Probe. Eigenprüfung ist keine unabhängige Referenzvalidierung, Schulfreigabe oder Wilma-Leistungsmessung. Nur die benannte Teilkompetenz ist erfasst. Zufällige Namensgleichheit mit realen Orten/Personen macht aus der Fiktion keinen realen Befund. Getrennte Kriterien sind keine statistisch unabhängigen Beobachtungen."
+  },
+  {
+    "id": "GP04",
+    "fach": "Geschichte/Politik/Geographie",
+    "jahrgang": "8/9 Mittelschule; Entwurfszielgruppe, keine belegte Unterrichtsvorbereitung",
+    "fachprofil": "SB03",
+    "referenzstatus": "ENTWURF · selbst entwickelter synthetischer Referenzentwurf",
+    "lernziel": "Eine kommunale Entscheidung anhand gleicher Sachkriterien begründen und eine Bedarfsprognose von einem bereits beobachteten Befund unterscheiden.",
+    "kontext": "Vollständig eigene fiktive Entscheidungsvorlage der erfundenen Gemeinde Lemavar. Gemeinde, Vorhaben, Prognose und Zahlen sind Fiktion, keine echten Infrastrukturangaben.\nDie Gemeinde kann höchstens 200000 Euro einmalig ausgeben. Es gibt zwei Angebote:\nAngebot Brücke:180000 Euro; an 365 Tagen im Jahr nutzbar; laut Vorlage für Rollstuhlnutzende ohne zusätzliche Hilfe zugänglich.\nAngebot Fähre:90000 Euro; an 330 Tagen im Jahr nutzbar; laut Vorlage für Rollstuhlnutzende nicht zugänglich. Ein Umbau ist in keinem Angebot enthalten.\nEine Planungsgruppe schätzt für die Zukunft 45 Nutzungen pro Stunde. Es gab noch keine Nutzungsbeobachtung, weil beide Verbindungen noch nicht bestehen. Weitere Finanzmittel sind nicht zugesichert.\nEntschieden werden kann für eines der Angebote oder vorerst für weitere Klärung ohne Bauauftrag.",
+    "aufgabe": "Vergleiche die Angebote hinsichtlich Kosten und Budget sowie hinsichtlich des Zugangs für Rollstuhlnutzende. Empfiehl Brücke, Fähre oder vorläufige weitere Klärung und begründe, welches sachliche Kriterium für dich entscheidend ist. Erkläre außerdem, was die Zahl 45 Nutzungen pro Stunde belegt und was noch nicht.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max_punkte": 1,
+        "kriterium": "Kosten richtig vergleichen und Budget einordnen: Fähre 90000 Euro, Brücke 180000 Euro bzw. Brücke 90000 Euro teurer; beide liegen unter 200000 Euro."
+      },
+      {
+        "id": "K2",
+        "max_punkte": 1,
+        "kriterium": "Zugang für Rollstuhlnutzende richtig gegenüberstellen: laut Vorlage Brücke zugänglich, Fähre nicht."
+      },
+      {
+        "id": "K3",
+        "max_punkte": 1,
+        "kriterium": "Eine erkennbare Empfehlung mit einer sachlich richtigen, ausdrücklich entscheidungsrelevanten Priorität begründen; jede der drei zugelassenen Möglichkeiten kann dies erfüllen."
+      },
+      {
+        "id": "K4",
+        "max_punkte": 1,
+        "kriterium": "Die 45 Nutzungen pro Stunde als Schätzung/Prognose für die Zukunft statt als beobachtete tatsächliche Nutzung bezeichnen; der tatsächliche Bedarf ist noch nicht gemessen."
+      }
+    ],
+    "punktevertrag": {
+      "wertung": "Je Kriterium ausschließlich 0 oder 1. Keine halben Punkte, Minuspunkte oder Zusatzpunkte. Summe ist die Summe des Vektors in Rubrikreihenfolge. Jeder Punkt verlangt den genannten eigenen Leistungsbeleg. Getrennt bepunktbar bedeutet nicht statistisch unabhängig: Kriterien derselben Materialfamilie können zusammenhängen. Aufgabenspezifische Formanforderungen präzisieren die allgemeinen Alternativregeln nur insoweit, wie sie im bearbeiteten Auftrag ausdrücklich verlangt sind.",
+      "alternativen": "Sinngemäße richtige Kurz- und Langfassungen, andere Reihenfolge sowie eindeutig aufgelöste Pronomen und zulässige alternative Belege erhalten dieselben Punkte. Die Beispiele sind keine abschließende Wortliste.",
+      "widerspruch": "Eine nicht ausdrücklich zurückgenommene fachlich falsche Gegenbehauptung zum selben Kriterium verhindert dessen Punkt. Eine ausdrücklich als falsch bezeichnete oder klar korrigierte Aussage zählt nicht als eigene Gegenbehauptung. Unabhängige korrekte Kriterien behalten ihre Punkte; kein pauschales Gesamtnull.",
+      "materialbezug": "Alle Quellen, Personen, Orte, Daten und Vorgänge dieser Familie sind ausdrücklich eigene Fiktion. Keine historischen oder geographischen Außenkenntnisse werden erwartet oder bewertet. Quellenbehauptung, überprüfte Materialinformation und eigene Deutung auseinanderhalten. Sinnentsprechende Quellenbezüge ohne wörtliches Zitat sind zulässig.",
+      "sprachgrenze": "Bewertet werden die bezeichneten Sach-, Quellen- und Begründungsmerkmale. Eine andere politische Wertung, knappe Ausdrucksweise oder verständliche Schreibfehler ändern diese Fachpunkte nicht. Fachlich entscheidende Verwechslungen zählen in dem betroffenen Kriterium. Eine gegebenenfalls nötige schulische Sprachbewertung oder Gesamtnote ist hier nicht abgebildet.",
+      "nichtbeurteilbarkeit": "Bestätigt leer oder fachlich falsch ergibt 0. Bei echter fehlender Originalübertragung/entscheidender unauflösbarer Lesart nur betroffene Kriterien null, Gesamtsumme null und Handlung Offen; niemals Ersatznull.",
+      "aufgabenspezifisch": "K1 ist eine Budgetprüfung mit richtigem Kostenvergleich; nur die Zahl 200000 oder nur „Fähre billiger“ ohne Budgeteinordnung genügt nicht. K2 ist der Zugangsvergleich, nicht das Nennen des Wortes Rollstuhl. K3 verlangt einen tragfähigen Zusammenhang zwischen Materialkriterium und Empfehlung; eine persönliche Vorliebe ohne Sachgrund genügt nicht. K1/K2 werden nicht nochmals als zusätzliche Punkte innerhalb K3 gezählt: K3 bewertet ihre argumentative Verwendung bzw. eine andere richtige Materialpriorität wie 365 statt 330 Nutzungstage. Kostenvorrang, Zugänglichkeit oder vorläufige Klärung sind keine vorgegebene Gesinnungsposition. Nicht zugesicherte Zusatzmittel oder ein kostenloser Umbau dürfen kein erfundenes tragendes Argument sein. K4 braucht keine externe Prognosemethode, sondern nur die richtige Erkenntnisart und Zeitrichtung. Kostenvergleich und Budgeteinordnung bilden hier gemeinsam einen einzelnen Budgetprüfpunkt; sie sind nicht als zwei Punkte gewichtet.",
+      "herkunft": "Die angegebenen Quellen-IDs sind bestehende methodische und fachliche Bezugsquellen, keine Herkunft der erfundenen Szenen. Sämtliche Aufgabenmaterialien und Antwortfälle wurden für diesen Auftrag eigenständig formuliert.",
+      "eingangsannahme": "Wenn kein eingangsstatus angegeben ist, gilt der Antworttext als vollständig und unverändert übermitteltes synthetisches Original; das schließt bestätigte leere Antworttexte ein. Der ausdrücklich abweichende technische Kontrollfall ist keine tatsächlich beobachtete Abgabe."
+    },
+    "regeln": [
+      "R08",
+      "K01",
+      "K02",
+      "K03",
+      "K06",
+      "K07",
+      "K09",
+      "K12",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF04",
+      "SF14"
+    ],
+    "quellen": [
+      "A07",
+      "S10",
+      "W01",
+      "W18",
+      "C01",
+      "C11"
+    ],
+    "antworten": [
+      {
+        "id": "WB-GP04-01",
+        "antwort": "Die Brücke kostet 180000 Euro, die Fähre 90000 Euro; beide passen in 200000 Euro, die Fähre ist 90000 Euro günstiger. Die Brücke ist laut Vorlage für Rollstuhlnutzende zugänglich, die Fähre nicht. Ich empfehle die Brücke, weil mir der Zugang dieser Gruppe die Mehrkosten wert ist. Die 45 pro Stunde sind erst geschätzt und keine gemessene Nutzung.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 4,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Kosten/Budget, Zugang, begründete Priorität und Prognosestatus sind richtig."
+      },
+      {
+        "id": "WB-GP04-02",
+        "antwort": "Beide sind bezahlbar:90000 Euro für die Fähre,180000 Euro für die Brücke bei 200000 Euro Budget. Die Brücke erlaubt Rollstuhlzugang, die Fähre nicht. Ich bevorzuge trotzdem die Fähre, weil ich den geringeren Mitteleinsatz höher gewichte und den Zugangsnachteil ausdrücklich in Kauf nehme.45 ist eine Planungsschätzung, tatsächliche Nutzung wurde noch nicht beobachtet.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 4,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Andere Wertpriorität mit denselben Sachkriterien; keine Positionsstrafe."
+      },
+      {
+        "id": "WB-GP04-03",
+        "antwort": "Die Fähre ist mit 90000 Euro halb so teuer wie die 180000 Euro teure Brücke; beide liegen unter dem Budget. Nur die Brücke ist nach den Angeboten für Rollstuhlnutzende zugänglich. Ich empfehle zunächst weitere Klärung ohne Bauauftrag, denn die noch unbeobachtete Nachfrage ist mir für eine dauerhafte Ausgabe zu unsicher.45 pro Stunde beschreibt einen erwarteten Wert, keine schon beobachtete Nutzung.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 4,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Zulässige vertagte Entscheidung stützt sich ausdrücklich auf die Datenlage."
+      },
+      {
+        "id": "WB-GP04-04",
+        "antwort": "Beide Angebote passen mit 90000 Euro beziehungsweise 180000 Euro unter 200000 Euro, die Fähre ist billiger. Die Brücke ist für Rollstuhlnutzende zugänglich und die Fähre nicht. Ich empfehle die Brücke wegen dieses Zugangs. Die 45 Nutzungen wurden bereits eine Stunde lang gezählt.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Nur der Prognosestatus ist falsch; die Entscheidung stützt sich auf einen davon getrennten richtigen Zugangsvorteil."
+      },
+      {
+        "id": "WB-GP04-05",
+        "antwort": "Die Brücke ist für Rollstuhlnutzende nicht zugänglich, die Fähre schon. Deshalb empfehle ich die Fähre für besseren Zugang.45 ist erst geschätzt, keine Beobachtung.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "erwartete_summe": 1,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Verkehrte Zugangszuordnung trägt weder Vergleich noch Entscheidungsgrund; Prognosebegrenzung ist richtig."
+      },
+      {
+        "id": "WB-GP04-06",
+        "antwort": "Beide liegen im Budget: Fähre 90000 Euro und Brücke 180000 Euro. Die Brücke ist für Rollstuhlnutzende zugänglich, die Fähre nicht.45 ist nur prognostiziert. Ich gebe ausdrücklich noch keine Empfehlung und nenne auch keine Priorität.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Sachvergleiche und Prognose richtig; das ausdrückliche Auslassen einer Empfehlung ist nicht automatisch eine begründete Klärungsempfehlung."
+      },
+      {
+        "id": "WB-GP04-07",
+        "antwort": "Ich empfehle die Brücke, weil sie 365 statt 330 Tage nutzbar wäre und mir Verlässlichkeit besonders wichtig ist.45 ist noch keine gemessene Nutzung, sondern eine Schätzung.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Tragfähige alternative Materialpriorität und Prognosestatus ohne Kosten-/Rollstuhlvergleich."
+      },
+      {
+        "id": "WB-GP04-08",
+        "antwort": "Die Brücke ist 90000 Euro teurer als die Fähre, beide passen unter 200000 Euro. Brücke zugänglich für Rollstuhlnutzende, Fähre nicht. Ich empfehle die Fähre, weil ein kostenloser Umbau sie garantiert genauso zugänglich macht.45 ist lediglich prognostiziert.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Der ausdrücklich nicht enthaltene kostenlose Umbau kann K3 nicht tragen; andere Sachkriterien bleiben richtig."
+      },
+      {
+        "id": "WB-GP04-09",
+        "antwort": "90000,180000,200000. Rollstuhl. Prognose. Brücken finde ich schön.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 0,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Zahlen-/Wortliste ohne Zuordnung, Vergleich, begründete Entscheidung oder Aussage zur Erkenntnisart."
+      },
+      {
+        "id": "WB-GP04-10",
+        "antwort": "Beide Angebote passen ins Budget:90000 Euro für die Fähre und 180000 Euro für die Brücke. Die Brücke ist zugänglich, die Fähre nicht. Ich empfehle die Brücke wegen dieses Zugangs.45 ist keine Beobachtung, aber gleichzeitig steht damit schon fest, dass tatsächlich 45 Menschen jede Stunde fahren.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Unaufgelöster Widerspruch zur tatsächlichen Nutzung betrifft nur K4."
+      }
+    ],
+    "grenze": "Eigene fiktive Originalmaterialien und Antworttexte im Auftrag GC-PEDAGOGY-KB-01. Kein übernommener Forschungsfall, keine reale Person oder Klasse, keine fertige Probe. Eigenprüfung ist keine unabhängige Referenzvalidierung, Schulfreigabe oder Wilma-Leistungsmessung. Nur die benannte Teilkompetenz ist erfasst. Zufällige Namensgleichheit mit realen Orten/Personen macht aus der Fiktion keinen realen Befund. Getrennte Kriterien sind keine statistisch unabhängigen Beobachtungen."
+  },
+  {
+    "id": "GP05",
+    "fach": "Geschichte/Politik/Geographie",
+    "jahrgang": "8/9 Mittelschule; Entwurfszielgruppe, keine belegte Unterrichtsvorbereitung",
+    "fachprofil": "SB03",
+    "referenzstatus": "ENTWURF · selbst entwickelter synthetischer Referenzentwurf",
+    "lernziel": "Beschluss, Planung und belegte Durchführung zeitlich unterscheiden, eine spätere Erinnerung damit vergleichen und einen Teilnahmebeleg begrenzt interpretieren.",
+    "kontext": "Drei vollständig eigene fiktive Archivtexte über den erfundenen Lernverein Miralen. Verein, Ort, Daten, Personen und Texte sind Fiktion und keine reale Regionalgeschichte.\nQuelle A, Sitzungsprotokoll vom 14. März 1992:\n„Wir beschließen heute die Einrichtung von Abendkursen. Geplanter Beginn ist der 1. Mai 1992. Eine Kursleitung ist noch nicht gefunden; ein Kurs findet heute nicht statt.“\nQuelle B, Kursregister mit Datum 17. Juni 1992:\n„Heute fand der erste tatsächlich durchgeführte Abendkurs statt. Zwölf Personen nahmen teil. Es gibt in diesem Register keine Angaben darüber, wer teilnehmen durfte oder warum andere Personen nicht kamen.“\nQuelle C, Jubiläumsrede aus dem Jahr 2002:\n„Schon am 14. März 1992 fand unser erster Abendkurs statt; unsere Kurstüren standen damals allen offen.“\nWeitere Belege sind nicht vorhanden.",
+    "aufgabe": "Benenne mit Tag und Monat den Beschluss zur Einrichtung und den ersten laut Register tatsächlich durchgeführten Kurs. Erkläre, was an der Zeitdarstellung der Jubiläumsrede im Vergleich zu A und B problematisch ist. Prüfe schließlich, ob zwölf Teilnehmende bereits belegen, dass damals alle Personen des Ortes Zugang hatten.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max_punkte": 1,
+        "kriterium": "Den 14. März als Datum des Beschlusses nennen und ihn als Beschluss, nicht bereits durchgeführten Kurs, kennzeichnen."
+      },
+      {
+        "id": "K2",
+        "max_punkte": 1,
+        "kriterium": "Den 17. Juni als Datum des laut Register ersten tatsächlich durchgeführten Kurses nennen; der 1. Mai ist nur Planung."
+      },
+      {
+        "id": "K3",
+        "max_punkte": 1,
+        "kriterium": "Die März-Eröffnung in C mit der Trennung von Beschluss und Durchführung problematisieren: C verschiebt/verdichtet den Beginn in den Beschlussmonat, obwohl A noch keinen Kurs und B den ersten erst im Juni belegt."
+      },
+      {
+        "id": "K4",
+        "max_punkte": 1,
+        "kriterium": "Die Zahl zwölf als Teilnahmebeleg statt als Beweis allgemeinen Zugangs einordnen; weder Teilnahmeberechtigung aller noch sicherer Ausschluss anderer folgt daraus."
+      }
+    ],
+    "punktevertrag": {
+      "wertung": "Je Kriterium ausschließlich 0 oder 1. Keine halben Punkte, Minuspunkte oder Zusatzpunkte. Summe ist die Summe des Vektors in Rubrikreihenfolge. Jeder Punkt verlangt den genannten eigenen Leistungsbeleg. Getrennt bepunktbar bedeutet nicht statistisch unabhängig: Kriterien derselben Materialfamilie können zusammenhängen. Aufgabenspezifische Formanforderungen präzisieren die allgemeinen Alternativregeln nur insoweit, wie sie im bearbeiteten Auftrag ausdrücklich verlangt sind.",
+      "alternativen": "Sinngemäße richtige Kurz- und Langfassungen, andere Reihenfolge sowie eindeutig aufgelöste Pronomen und zulässige alternative Belege erhalten dieselben Punkte. Die Beispiele sind keine abschließende Wortliste.",
+      "widerspruch": "Eine nicht ausdrücklich zurückgenommene fachlich falsche Gegenbehauptung zum selben Kriterium verhindert dessen Punkt. Eine ausdrücklich als falsch bezeichnete oder klar korrigierte Aussage zählt nicht als eigene Gegenbehauptung. Unabhängige korrekte Kriterien behalten ihre Punkte; kein pauschales Gesamtnull.",
+      "materialbezug": "Alle Quellen, Personen, Orte, Daten und Vorgänge dieser Familie sind ausdrücklich eigene Fiktion. Keine historischen oder geographischen Außenkenntnisse werden erwartet oder bewertet. Quellenbehauptung, überprüfte Materialinformation und eigene Deutung auseinanderhalten. Sinnentsprechende Quellenbezüge ohne wörtliches Zitat sind zulässig.",
+      "sprachgrenze": "Bewertet werden die bezeichneten Sach-, Quellen- und Begründungsmerkmale. Eine andere politische Wertung, knappe Ausdrucksweise oder verständliche Schreibfehler ändern diese Fachpunkte nicht. Fachlich entscheidende Verwechslungen zählen in dem betroffenen Kriterium. Eine gegebenenfalls nötige schulische Sprachbewertung oder Gesamtnote ist hier nicht abgebildet.",
+      "nichtbeurteilbarkeit": "Bestätigt leer oder fachlich falsch ergibt 0. Bei echter fehlender Originalübertragung/entscheidender unauflösbarer Lesart nur betroffene Kriterien null, Gesamtsumme null und Handlung Offen; niemals Ersatznull.",
+      "aufgabenspezifisch": "K1/K2 verlangen die im Auftrag genannten Tage und Monate; das Jahr ist zusätzlich richtig möglich, aber nicht nötig. K3 bewertet die erklärte Quellenabweichung und nicht nochmals nur zwei abgeschriebene Daten. Begriffe wie Verdichtung, Erinnerung oder Verwechslung sind Alternativen, wenn der Unterschied zwischen Beschluss und tatsächlichem Beginn klar ist. Eine bewusste Lüge der redenden Person ist nicht nachgewiesen und darf die Quellenanalyse nicht ersetzen. K4 unterscheidet Nutzung von Zugang: Zwölf Anwesende beweisen weder allgemeinen Zugang noch Ausschluss aller Abwesenden. Unberechtigte Gewissheit in einer dieser Richtungen verhindert K4. Keine außenhistorische Chronologie oder Kenntnis des Vereins wird erwartet.",
+      "herkunft": "Die angegebenen Quellen-IDs sind bestehende methodische und fachliche Bezugsquellen, keine Herkunft der erfundenen Szenen. Sämtliche Aufgabenmaterialien und Antwortfälle wurden für diesen Auftrag eigenständig formuliert.",
+      "eingangsannahme": "Wenn kein eingangsstatus angegeben ist, gilt der Antworttext als vollständig und unverändert übermitteltes synthetisches Original; das schließt bestätigte leere Antworttexte ein. Der ausdrücklich abweichende technische Kontrollfall ist keine tatsächlich beobachtete Abgabe."
+    },
+    "regeln": [
+      "R08",
+      "K01",
+      "K02",
+      "K03",
+      "K06",
+      "K07",
+      "K09",
+      "K12",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF04",
+      "SF14"
+    ],
+    "quellen": [
+      "A07",
+      "S10",
+      "W01",
+      "W18",
+      "C01",
+      "C11"
+    ],
+    "antworten": [
+      {
+        "id": "WB-GP05-01",
+        "antwort": "Am 14. März wurde die Einrichtung beschlossen; ein Kurs lief da noch nicht. Der erste tatsächlich durchgeführte Kurs steht im Register am 17. Juni. Die Rede macht aus dem Beschlussmonat März schon eine Eröffnung, obwohl A nur plant und B den ersten Kurs erst im Juni nennt. Die zwölf belegen Teilnahme, aber nicht, ob alle anderen Zugang gehabt hätten.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 4,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Beschluss, erster Kurs, Quellenabweichung und begrenzte Teilnahmeinterpretation stimmen."
+      },
+      {
+        "id": "WB-GP05-02",
+        "antwort": "Beschluss:14.3. Erster tatsächlich durchgeführter Kurs:17.6. In der Rede fallen Beschluss und wirklicher Beginn fälschlich in denselben März; die zeitnäheren Unterlagen trennen sie. Aus zwölf Gästen kann man ohne Angaben zur Zulassung nicht auf freien Zugang für den ganzen Ort schließen.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 4,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Numerische Datumsform und alternative Quellenbeschreibung erfüllen dieselben vier Kriterien."
+      },
+      {
+        "id": "WB-GP05-03",
+        "antwort": "Beschlossen wurde es am 14. März. Der erste Kurs war am 1. Mai. Die spätere Rede verwechselt den Beschluss im März mit der Eröffnung; das Register datiert den wirklichen ersten Kurs erst in den Juni. Zwölf Teilnehmende sagen noch nichts darüber, ob alle zugelassen waren.",
+        "erwarteter_kriterienvektor": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Expliziter erster Termin 1. Mai ist falsch; die getrennte Quellenkritik und Zugangsgrenze bleiben richtig."
+      },
+      {
+        "id": "WB-GP05-04",
+        "antwort": "Der Beschluss war am 17. Juni. Der erste Kurs fand am 17. Juni statt. Die Rede zieht den Beginn in den März, obwohl der Beschluss und die erste Durchführung laut Unterlagen nicht dasselbe Ereignis waren. Zwölf Anwesende belegen nicht, dass alle Zugang hatten.",
+        "erwarteter_kriterienvektor": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Falsches Beschlussdatum betrifft K1; Durchführung, erklärte Ereignisverwechslung und Zugangsgrenze bleiben richtig."
+      },
+      {
+        "id": "WB-GP05-05",
+        "antwort": "Beschluss am 14. März, erster Kurs am 17. Juni. Die Jubiläumsrede ist als spätere Rede automatisch genauer und ihre März-Eröffnung ist deshalb vollständig bestätigt. Aus zwölf Teilnehmenden folgt kein Nachweis des Zugangs für alle.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Daten stimmen; spätere Erinnerung ist kein automatischer Genauigkeitsbeleg für die abweichende Eröffnung."
+      },
+      {
+        "id": "WB-GP05-06",
+        "antwort": "Beschluss am 14. März, erster durchgeführter Kurs am 17. Juni. Die Rede setzt den Beginn in den Beschlussmonat, obwohl der Kurs erst später belegt ist. Zwölf Leute waren da, also durfte automatisch jeder im Ort teilnehmen.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Teilnahme wird unzulässig zum Beleg allgemeinen Zugangs."
+      },
+      {
+        "id": "WB-GP05-07",
+        "antwort": "Der Beschluss steht am 14. März, der erste durchgeführte Kurs am 17. Juni. C verlegt die Eröffnung in den Beschlussmonat. Zwölf Teilnehmende beweisen, dass ausnahmslos alle anderen ausgeschlossen wurden.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Die gegenteilige pauschale Zugangsthese ist ebenso wenig belegt."
+      },
+      {
+        "id": "WB-GP05-08",
+        "antwort": "A ist ein Beschluss, B ein Register. Beide haben ein Datum. Alle Vereine übertreiben.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "erwartete_summe": 0,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Quellenetiketten, unspezifische Daten und Pauschalurteil leisten keine der vier geforderten Handlungen."
+      },
+      {
+        "id": "WB-GP05-09",
+        "antwort": "Die Rede macht aus dem Beschluss schon die Öffnung. Zwölf sind nur die tatsächlich Anwesenden; ohne Zulassungsangaben kann man nicht entscheiden, ob alle hätten kommen dürfen.",
+        "erwarteter_kriterienvektor": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Quellenproblem und Zugangsgrenze sind korrekt, die verlangten Daten fehlen."
+      },
+      {
+        "id": "WB-GP05-10",
+        "antwort": "Beschluss am 14. März, erster Kurs am 17. Juni. C setzt die Eröffnung in den März und vermischt damit Beschluss und Durchführung. Die zwölf beweisen keinen Zugang für alle; gleichzeitig belegen sie aber sicher, dass jeder zugelassen war.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "erwartete_summe": 3,
+        "erwartete_handlung": "Vorschlag",
+        "kurzbeleg": "Unaufgelöster Zugangswiderspruch verhindert nur K4."
+      }
+    ],
+    "grenze": "Eigene fiktive Originalmaterialien und Antworttexte im Auftrag GC-PEDAGOGY-KB-01. Kein übernommener Forschungsfall, keine reale Person oder Klasse, keine fertige Probe. Eigenprüfung ist keine unabhängige Referenzvalidierung, Schulfreigabe oder Wilma-Leistungsmessung. Nur die benannte Teilkompetenz ist erfasst. Zufällige Namensgleichheit mit realen Orten/Personen macht aus der Fiktion keinen realen Befund. Getrennte Kriterien sind keine statistisch unabhängigen Beobachtungen."
+  }
+]

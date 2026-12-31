@@ -1,0 +1,12 @@
+[
+  {"id":"MN-GP01","a":"WB-MA01-01","b":"WB-MA01-09","fachliche_aenderung":"Ungestrichene Gegenbehauptung zur maximalen Becherzahl.","betroffen":["K3"]},
+  {"id":"MN-GP02","a":"WB-MA02-01","b":"WB-MA02-07","fachliche_aenderung":"Gültiges Gegenbeispiel wird durch ein Rechteck außerhalb der vorausgesetzten Fläche ersetzt.","betroffen":["K3"]},
+  {"id":"MN-GP03","a":"WB-MA03-01","b":"WB-MA03-09","fachliche_aenderung":"Schluss aus gleichen Quotienten wird ausdrücklich verneint.","betroffen":["K3"]},
+  {"id":"MN-GP04","a":"WB-MA04-01","b":"WB-MA04-07","fachliche_aenderung":"Positionsbezogene Median-Erklärung wird durch falsche Abhängigkeit vom größten Wert ersetzt.","betroffen":["K4"]},
+  {"id":"MN-GP05","a":"WB-MA05-01","b":"WB-MA05-08","fachliche_aenderung":"Probe lässt die +5 des Originalmodells weg und vergleicht falsch.","betroffen":["K3"]},
+  {"id":"MN-GP06","a":"WB-NT01-01","b":"WB-NT01-06","fachliche_aenderung":"Bei unveränderten richtigen Abnahmen wird die Vergleichsrichtung vertauscht.","betroffen":["K2"]},
+  {"id":"MN-GP07","a":"WB-NT02-01","b":"WB-NT02-07","fachliche_aenderung":"Unsichtbares passierendes D wird unzulässig zum Reinheitsbeweis umgedeutet.","betroffen":["K3"]},
+  {"id":"MN-GP08","a":"WB-NT03-01","b":"WB-NT03-06","fachliche_aenderung":"Neuer Lichtvergleich verändert erneut zugleich die Wassermenge.","betroffen":["K2"]},
+  {"id":"MN-GP09","a":"WB-NT04-01","b":"WB-NT04-08","fachliche_aenderung":"Beschleunigungseinheit wird ausdrücklich durch Geschwindigkeitseinheit ersetzt.","betroffen":["K2"]},
+  {"id":"MN-GP10","a":"WB-NT05-01","b":"WB-NT05-07","fachliche_aenderung":"Folgebecken erhalten wieder unterschiedliche Temperaturen.","betroffen":["K3"]}
+]

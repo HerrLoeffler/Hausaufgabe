@@ -1,0 +1,40 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "pruefung": "Zweite getrennte kriteriumsweise Gegenprüfung, Antwortprobe 1, Mathematik/Natur und Technik",
+  "gelesene_fachliche_datei": "docs/learning/testguete/vertiefung/pruefung/antwortprobe-1/mathe-nt-eingaben.json",
+  "sha256": "6c5586496b9a9950b223db07e49561a408005a32d81e95e66fbac92dc4cfe43e",
+  "requested": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "grund": "Vom Auftrag autorisierte unabhängige Prüfung aller 120 Antworten gegen ihre vollständigen kriteriumsweisen Bewertungsverträge."
+  },
+  "actual": {
+    "model": "unknown",
+    "reasoning_effort": "unknown",
+    "beleg": "Die tatsächlichen Laufzeitwerte dieses Agententurns sind nicht verlässlich beobachtbar."
+  },
+  "umfang": {
+    "antworten": 120,
+    "familien": 10,
+    "punktefolge": "Rubrikreihenfolge der jeweiligen Eingabe; binär 0/1, null nur für technisch unentscheidbare Kriterien."
+  },
+  "gelesene_koordination": [
+    "START_HERE.md auf GitHub-main (Blob 29d84403a3f4021086388b6b66dba3f9e7fe6007)",
+    "lokale AGENTS.md",
+    "lokale docs/CHAT_CONTRACT.md"
+  ],
+  "grenzen": [
+    "Fachlich ausschließlich die angegebene eingefrorene Eingabedatei gelesen; keine weiteren Dateien aus docs/learning/testguete, keine familien.json, Erwartungsvektoren oder Urteile anderer Prüfer gelesen.",
+    "Sachlösungen im ausdrücklich bereitgestellten Bewertungsvertrag als Korrekturvorgabe verwendet; erwartete Kriterienvektoren der Antworten bleiben verdeckt.",
+    "Synthetische Antworten und Referenzentwürfe; keine unabhängige schulische Abnahme oder Aussage über reale Lernwirksamkeit.",
+    "Keine Schlüsselvergleiche und keine Erfolgsquote ermittelt.",
+    "Keine Git-Schreibaktionen, Produktänderungen, Providerstarts oder weiteren Agenten; ausschließlich die beiden beauftragten Ergebnisdateien geschrieben.",
+    "Keine verlässlichen Nutzungs- oder Kostendaten verfügbar."
+  ],
+  "pruefungen": [
+    "120 eindeutige IDs vollständig und genau einmal abgedeckt.",
+    "Vektorlängen gegen jeweilige Rubrik geprüft; nur 0/1/null und passende Statuszuordnung.",
+    "Einheiten, Rechnungen, zulässige Folgefehler, Widersprüche, explizite Korrekturen und technische Übertragungsvermerke kriteriumsweise berücksichtigt.",
+    "Eingabehash nach Ergebniserstellung unverändert geprüft."
+  ]
+}

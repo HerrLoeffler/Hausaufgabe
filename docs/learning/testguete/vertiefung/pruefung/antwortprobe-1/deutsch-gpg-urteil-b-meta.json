@@ -1,0 +1,32 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "rolle": "Zweite getrennte kriteriumsweise Gegenprüfung",
+  "gelesene_fachliche_datei": "docs/learning/testguete/vertiefung/pruefung/antwortprobe-1/deutsch-gpg-eingaben.json",
+  "sha256": "8099b5968d64f27e9ccb1e1a2c8d1a1bac36b5e962ab69ec1c0653991ce66275",
+  "anzahl_antworten": 103,
+  "anzahl_familien": 10,
+  "modell": {
+    "requested": "gpt-6.1-sol",
+    "actual": "unknown"
+  },
+  "aufwand": {
+    "requested": "high",
+    "actual": "unknown"
+  },
+  "modellbeobachtung": "Sol/high wurde im Auftrag genannt. Eine verlässlich beobachtbare genaue Runtime-Modellkennung und Aufwandsstufe liegen diesem Prüfer nicht vor.",
+  "bewertungsgrundlage": "Ausschließlich Antworttext, Auftrag, vollständiger Originalkontext, Bewertungsvertrag, Rubrik und gegebenenfalls Eingangsstatus der genannten eingefrorenen Eingabedatei.",
+  "pruefumfang": "Alle 103 Fälle separat je Rubrikreihenfolge; alle vollständigen Familienverträge und der abweichende technische Eingangsstatus gelesen. Keine weiteren fachlichen Dateien oder fremden Urteile gelesen.",
+  "formale_pruefung": [
+    "103 eindeutige Eingabe-IDs vollständig und ohne Zusatzfälle",
+    "Vektorlängen stimmen mit jeweiliger Eingaberubrik überein",
+    "Punkte ausschließlich 0, 1 oder bei technischer Nichtbeurteilbarkeit null",
+    "Status Offen genau bei mindestens einem null; sonst Vorschlag"
+  ],
+  "grenzen": [
+    "Kein Abgleich mit verdeckten erwarteten Kriterienvektoren, kein Schlüsselabgleich und keine Erfolgsquote.",
+    "Synthetische Fälle; kein Nachweis zur Bewertungsqualität echter Abgaben oder zum Produktbetrieb.",
+    "Nur die bezeichneten Fachkriterien; keine zusätzliche Sprachgesamtnote oder Schulnote.",
+    "Beim fiktiven technischen Kontrollfall fehlt der Originalwortlaut; die Hilfsfassung wurde nicht als Original bewertet.",
+    "Keine Git-, Produkt-, Provider- oder Deploymentaktionen; Koordinationslektüre START_HERE erfolgte lesend auf GitHub-main."
+  ]
+}

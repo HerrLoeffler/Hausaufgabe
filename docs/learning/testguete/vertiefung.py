@@ -24,6 +24,18 @@ def as_json(value):
     return json.dumps(value, ensure_ascii=False, sort_keys=True)
 
 
+def context_text(value):
+    """Lesbare Darstellung vollständiger fachlicher Angaben, ohne JSON im Lesefluss."""
+    if isinstance(value, dict):
+        return '\n\n'.join(k.replace('_', ' ').capitalize() + '\n' + context_text(v)
+                           for k, v in value.items())
+    if isinstance(value, list):
+        return '\n'.join('• ' + context_text(v) for v in value)
+    if value is None:
+        return 'Nicht verfügbar'
+    return str(value)
+
+
 def check(condition, message):
     if not condition:
         raise ValueError(message)
@@ -102,12 +114,24 @@ def build(db):
         CREATE TABLE referenzfall(id TEXT PRIMARY KEY, art TEXT, rolle TEXT, familie TEXT,
             kontext TEXT, auftrag TEXT, antwort TEXT, entscheidung TEXT,
             teilpunkte TEXT, daten TEXT, stand TEXT REFERENCES stand);
+        CREATE TABLE antwortfamilie(id TEXT PRIMARY KEY, fach TEXT, jahrgang TEXT, daten TEXT,
+            datei TEXT);
+        CREATE TABLE familienbeleg(familie TEXT REFERENCES antwortfamilie,
+            quelle TEXT REFERENCES quelle, PRIMARY KEY(familie,quelle));
+        CREATE TABLE antwortzuordnung(fall TEXT PRIMARY KEY REFERENCES referenzfall,
+            familie TEXT REFERENCES antwortfamilie);
         CREATE TABLE regelabdeckung(fall TEXT REFERENCES referenzfall, regel TEXT REFERENCES regel,
             PRIMARY KEY(fall,regel));
         CREATE TABLE schwierig(id TEXT PRIMARY KEY, status TEXT, astra_bereit INTEGER, daten TEXT);
         CREATE TABLE artefakt(pfad TEXT PRIMARY KEY, sha256 TEXT, inhalt TEXT);
+        CREATE TABLE pruefstand(id TEXT PRIMARY KEY, eingabe_sha256 TEXT,
+            schluessel_sha256 TEXT, pfad TEXT);
+        CREATE TABLE prueferwartung(stand TEXT REFERENCES pruefstand,
+            fall TEXT REFERENCES referenzfall, entscheidung TEXT, teilpunkte TEXT, daten TEXT,
+            PRIMARY KEY(stand,fall));
         CREATE TABLE gegenpruefung(durchgang TEXT, fall TEXT REFERENCES referenzfall,
-            entscheidung TEXT, teilpunkte TEXT, daten TEXT, PRIMARY KEY(durchgang,fall));
+            stand TEXT REFERENCES pruefstand, entscheidung TEXT, teilpunkte TEXT, daten TEXT,
+            PRIMARY KEY(durchgang,fall));
         CREATE VIEW abdeckung AS SELECT regel.id, regel.thema,
             count(DISTINCT regelabdeckung.fall) AS neue_faelle,
             count(DISTINCT fallregel.fall_id) AS alte_faelle
@@ -186,6 +210,28 @@ def build(db):
                      row['entwurf'], '', decision, [], dict(gruppe=group, variante=row))
             db.executemany('INSERT INTO regelabdeckung VALUES (?,?)',
                            [(case_id, r) for r in group['regeln']])
+    for file in sorted(DATA.glob('antwortbank-*/familien.json')):
+        for group in load(file):
+            metadata = {k: v for k, v in group.items() if k != 'antworten'}
+            db.execute('INSERT INTO antwortfamilie VALUES (?,?,?,?,?)',
+                       (group['id'], group['fach'], str(group['jahrgang']), as_json(metadata),
+                        str(file.relative_to(ROOT))))
+            db.executemany('INSERT INTO familienbeleg VALUES (?,?)',
+                           [(group['id'], q) for q in group['quellen']])
+            check(2 <= len(group['rubrik']) <= 4, 'Rubrikenanzahl ' + group['id'])
+            for row in group['antworten']:
+                points = row['erwarteter_kriterienvektor']
+                check(len(points) == len(group['rubrik']), 'Antwortkriterien ' + row['id'])
+                check(all(p is None or p <= r['max_punkte']
+                          for p, r in zip(points, group['rubrik'])), row['id'])
+                expected_sum = None if None in points else sum(points)
+                check(expected_sum == row['erwartete_summe'], 'Antwortsumme ' + row['id'])
+                add_case(db, row['id'], 'Antwortbank', 'Wilma', group['id'],
+                         group['kontext'], group['aufgabe'], row['antwort'],
+                         row['erwartete_handlung'], points, dict(gruppe=metadata, variante=row))
+                db.execute('INSERT INTO antwortzuordnung VALUES (?,?)', (row['id'], group['id']))
+                db.executemany('INSERT INTO regelabdeckung VALUES (?,?)',
+                               [(row['id'], r) for r in group['regeln']])
     pair_file = DATA / 'korrektur' / 'gegenpaare.json'
     if pair_file.exists():
         for group in load(pair_file)['paare']:
@@ -222,12 +268,29 @@ def build(db):
             check(status != 'astra_pruefen' or ready, 'Unbegründete Astra-Auswahl ' + row.get('id', '?'))
             db.execute('INSERT INTO schwierig VALUES (?,?,?,?)',
                        (row['id'], status, int(ready), as_json(row)))
-    for file in sorted(DATA.glob('pruefung/urteil-?.json')):
+    frozen = [('einzelprobe-40', DATA / 'pruefung' / 'unbekannt-eingaben.json',
+               DATA / 'pruefung' / 'unbekannt-schluessel.json')]
+    for file in sorted(DATA.glob('pruefung/antwortprobe-1/*-eingaben.json')):
+        name = file.name.removesuffix('-eingaben.json')
+        frozen.append(('antwortprobe-1-' + name, file,
+                       file.with_name(name + '-schluessel.json')))
+    for name, input_file, key_file in frozen:
+        db.execute('INSERT INTO pruefstand VALUES (?,?,?,?)',
+                   (name, hashlib.sha256(input_file.read_bytes()).hexdigest(),
+                    hashlib.sha256(key_file.read_bytes()).hexdigest(), str(input_file.relative_to(ROOT))))
+        for row in load(key_file):
+            db.execute('INSERT INTO prueferwartung VALUES (?,?,?,?,?)',
+                       (name, row['id'], row['status'], as_json(row['punkte']), as_json(row)))
+    review_files = list(DATA.glob('pruefung/urteil-?.json'))
+    review_files += list(DATA.glob('pruefung/antwortprobe-1/*-urteil-?.json'))
+    for file in sorted(review_files):
         review = load(file)
+        stage = ('antwortprobe-1-' + file.stem.rsplit('-urteil-', 1)[0]
+                 if file.parent.name == 'antwortprobe-1' else 'einzelprobe-40')
         for row in review:
             check(row['status'] in DECISIONS, 'Urteilsstatus ' + row['id'])
-            db.execute('INSERT INTO gegenpruefung VALUES (?,?,?,?,?)',
-                       (file.stem, row['id'], row['status'], as_json(row.get('punkte', [])), as_json(row)))
+            db.execute('INSERT INTO gegenpruefung VALUES (?,?,?,?,?,?)',
+                       (file.stem, row['id'], stage, row['status'], as_json(row.get('punkte', [])), as_json(row)))
     for file in sorted(DATA.rglob('*')):
         if file.is_file() and file.suffix in ('.md', '.json', '.tsv'):
             data = file.read_bytes()
@@ -240,7 +303,7 @@ def build(db):
 
 
 def inventory(db):
-    names = ('quelle', 'regel', 'profil', 'referenzfall', 'schwierig', 'gegenpruefung')
+    names = ('quelle', 'regel', 'profil', 'referenzfall', 'antwortfamilie', 'schwierig', 'gegenpruefung')
     return {name: db.execute('SELECT count(*) FROM ' + name).fetchone()[0] for name in names}
 
 
@@ -259,6 +322,8 @@ def main():
     cases.add_argument('--rule')
     cases.add_argument('--role', choices=fundus.ROLES)
     sub.add_parser('profiles')
+    families = sub.add_parser('answer-families')
+    families.add_argument('--subject')
     sources = sub.add_parser('sources')
     sources.add_argument('--id')
     problems = sub.add_parser('difficult')
@@ -300,6 +365,13 @@ def main():
         result = [dict(r) for r in db.execute(query, params)]
     elif args.command == 'profiles':
         result = [dict(r) for r in db.execute('SELECT * FROM profil ORDER BY art,name')]
+    elif args.command == 'answer-families':
+        query = 'SELECT * FROM antwortfamilie'
+        params = []
+        if args.subject:
+            query += ' WHERE fach=?'
+            params.append(args.subject)
+        result = [dict(r) for r in db.execute(query, params)]
     elif args.command == 'sources':
         query = 'SELECT * FROM quelle_aktuell'
         params = []

@@ -146,6 +146,38 @@ class VertiefungTest(unittest.TestCase):
             self.assertNotEqual(cards['KP16A']['body'], cards['KP16B']['body'])
             self.assertIn('Zu prüfender Vorschlag', cards['KP16B']['body'])
 
+    def test_open_criteria_are_not_numeric_hits(self):
+        cases = [dict(id='x', rolle='Wilma', rubrik=[{}, {}])]
+        key = [dict(id='x', status='Offen', punkte=[None, 1])]
+        wrong = [dict(id='x', status='Vorschlag', punkte=[0, 1])]
+        report = auswertung.evaluate(cases, key, wrong)
+        self.assertEqual(report['numerische_kriterien'], dict(treffer=1, anzahl=1))
+        self.assertEqual(report['offene_kriterien']['unbegruendet_festgelegt'], 1)
+
+    def test_new_frozen_inputs_keep_technical_context(self):
+        file = vertiefung.DATA / 'pruefung' / 'antwortprobe-1' / 'deutsch-gpg-eingaben.json'
+        rows = {r['id']: r for r in vertiefung.load(file)}
+        self.assertIn('Eingangsstatus dieser Antwort', rows['WB-DE04-11']['kontext'])
+        self.assertIn('nicht_verfuegbar', rows['WB-DE04-11']['kontext'])
+
+    def test_reference_snapshot_survives_later_adjudication(self):
+        with sqlite3.connect(':memory:') as db:
+            vertiefung.build(db)
+            original = db.execute('SELECT teilpunkte FROM prueferwartung WHERE stand=? AND fall=?',
+                                  ('antwortprobe-1-deutsch-gpg', 'WB-GP04-09')).fetchone()[0]
+            db.execute('UPDATE referenzfall SET teilpunkte=? WHERE id=?',
+                       ('[0,0,0,1]', 'WB-GP04-09'))
+            retained = db.execute('SELECT teilpunkte FROM prueferwartung WHERE stand=? AND fall=?',
+                                  ('antwortprobe-1-deutsch-gpg', 'WB-GP04-09')).fetchone()[0]
+            self.assertEqual(original, retained)
+
+    def test_frozen_bank_hashes(self):
+        for manifest_file in (vertiefung.DATA / 'pruefung' / 'antwortprobe-1').glob('*-manifest.json'):
+            record = vertiefung.load(manifest_file)
+            for name, expected in record['hashes'].items():
+                actual = hashlib.sha256((manifest_file.parent / name).read_bytes()).hexdigest()
+                self.assertEqual(actual, expected)
+
 
 if __name__ == '__main__':
     unittest.main()

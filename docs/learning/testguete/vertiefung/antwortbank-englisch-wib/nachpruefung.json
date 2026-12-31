@@ -1,0 +1,743 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "status": "Inhaltliche Eigenprüfung abgeschlossen, unabhängige Referenzprüfung offen",
+  "referenzstatus": "ReferenzENTWURF",
+  "zeit_utc": "2026-12-31T00:12:10.177644+00:00",
+  "familien_sha256": "8d7b9ed005285478ba071af711e21437f36d7d0acc4c84b43857b6adbed3fcf4",
+  "modell": {
+    "requested": "gpt-6.1-sol",
+    "requested_effort": "high",
+    "actual": "unknown",
+    "actual_effort": "unknown",
+    "hinweis": "Kein separater Provideraufruf und keine Behauptung eines beobachteten Sol- oder Astra-Modells."
+  },
+  "umfang": {
+    "gelesene_familien": 10,
+    "gelesene_antworten": 113,
+    "pruefeinheit": "Familie mit vollständigem Punktevertrag; Einzelvektoren, Summen, Kurzbelege und Grenzfälle im zweiten Lesedurchgang geprüft."
+  },
+  "praezisierungen": [
+    {
+      "familie": "WI03",
+      "gegenstand": "Das richtige, eindeutig R/N-zugeordnete Paar52/54 gilt als knapper Geldkostenvergleich; die Differenz 2 muss nicht zusätzlich ausgeschrieben sein.",
+      "punkteveraenderung": "Keine; Bewertungsvertrag an die vorhandenen knappen Referenzantworten angeglichen."
+    },
+    {
+      "familie": "WI04",
+      "gegenstand": "Richtiges Zeitargument für gewähltes Q reicht; zusätzliche Rechnung für P ist keine versteckte Pflicht.",
+      "punkteveraenderung": "Keine; zuvor unnötig breit formulierte Kriteriumsbeschreibung präzisiert."
+    },
+    {
+      "familie": "EN01",
+      "gegenstand": "Eigenständige Antwortvariante für explizit zurückgenommene Vorfassung ergänzt.",
+      "punkteveraenderung": "Neuer Fall WB-EN01-12, keine bestehende Wertung verändert."
+    },
+    {
+      "familie": "EN04",
+      "gegenstand": "Der Auftrag nennt nun ausdrücklich das Beibehalten der Ausgangsverben; das Formziel ist dadurch bereits im Auftrag sichtbar. KW14 ergänzt die vorhandene Regelverknüpfung für die offene Gesamtsumme.",
+      "punkteveraenderung": "Keine; alle erwarteten Vektoren unverändert."
+    }
+  ],
+  "kritische_pruefungen": [
+    {
+      "id": "EW-P01",
+      "antwort_ids": [
+        "WB-EN01-03",
+        "WB-EN01-09"
+      ],
+      "prueffrage": "Bleiben Lesebeleg und sprachliche Schönheit getrennt, ohne eine mehrdeutige Sachangabe großzügig zu ergänzen?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K02",
+        "K03",
+        "K06",
+        "KW07",
+        "KW24",
+        "SF01"
+      ],
+      "ergebnis": {
+        "WB-EN01-03": [
+          1,
+          1,
+          1
+        ],
+        "WB-EN01-09": [
+          1,
+          1,
+          0
+        ]
+      },
+      "kurzbefund": "Verständliche Schreibfehler ändern den Lesebeleg nicht. Book ohne notebook-Bezug bleibt dagegen sachlich mehrdeutig und erfüllt K3 nach dem vorher festgelegten Vertrag nicht.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P02",
+      "antwort_ids": [
+        "WB-EN01-06",
+        "WB-EN01-07",
+        "WB-EN01-08",
+        "WB-EN01-12"
+      ],
+      "prueffrage": "Wie unterscheiden sich Negation, unaufgelöste Alternativen und ausdrücklich zurückgenommene Vorfassung?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K07",
+        "K09",
+        "KW01",
+        "KW02"
+      ],
+      "ergebnis": {
+        "WB-EN01-06": [
+          1,
+          1,
+          0
+        ],
+        "WB-EN01-07": [
+          0,
+          1,
+          1
+        ],
+        "WB-EN01-08": [
+          0,
+          0,
+          1
+        ],
+        "WB-EN01-12": [
+          1,
+          1,
+          1
+        ]
+      },
+      "kurzbefund": "Negation oder unaufgelöste Alternativen ergeben nur am betroffenen Lesekriterium 0. Die ausdrücklich zurückgenommene alte Zeile in -12 bleibt außer Wertung; deren gültige Korrektur erhält alle drei Punkte.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P03",
+      "antwort_ids": [
+        "WB-EN02-04",
+        "WB-EN02-05",
+        "WB-EN02-10"
+      ],
+      "prueffrage": "Können richtige Textbelege trotz ungestützter Schlussfolgerung beziehungsweise bewusst ausgelassener Vermutung Punkte tragen?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K02",
+        "K07",
+        "KW01",
+        "KW03",
+        "KW07"
+      ],
+      "ergebnis": {
+        "WB-EN02-04": [
+          0,
+          1,
+          1
+        ],
+        "WB-EN02-05": [
+          0,
+          1,
+          1
+        ],
+        "WB-EN02-10": [
+          0,
+          1,
+          1
+        ]
+      },
+      "kurzbefund": "Die beiden Belegkriterien sind getrennt nachweisbar. Ein nicht erzählter Abschluss, Ausleihen statt Rückgeben und die ausdrücklich verweigerte Zweckvermutung erfüllen K1 nicht; K2/K3 bleiben richtig.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P04",
+      "antwort_ids": [
+        "WB-EN03-03",
+        "WB-EN03-07",
+        "WB-EN03-08",
+        "WB-EN03-11"
+      ],
+      "prueffrage": "Bleiben englischer Kommunikationsinhalt und die ausdrücklich verlangte direkte where-Frage analytisch getrennt?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K02",
+        "K06",
+        "K07",
+        "KW01",
+        "KW02",
+        "KW22",
+        "SF01"
+      ],
+      "ergebnis": {
+        "WB-EN03-03": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "WB-EN03-07": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "WB-EN03-08": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "WB-EN03-11": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "kurzbefund": "Eine verständliche fehlerhafte Frage kann K2 ohne K4 tragen. Die grammatisch richtige, inhaltlich falsche bag-Frage kann K4 ohne K2 tragen, weil K4 hier ausdrücklich nur die direkte Frageform bewertet. Die indirekte Frage verfehlt das benannte Formziel; zwei unaufgelöste Alternativformen ebenfalls. Dieses Raster ist eine bewusste eigene Operationalisierung, keine universelle Sprachbewertungsregel.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P05",
+      "antwort_ids": [
+        "WB-EN04-02",
+        "WB-EN04-06",
+        "WB-EN04-07",
+        "WB-EN04-08"
+      ],
+      "prueffrage": "Wird ein grammatisch gültiger Alternativweg anerkannt und zugleich ein explizit enger Formauftrag erhalten?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K03",
+        "K06",
+        "KW04",
+        "SF01"
+      ],
+      "ergebnis": {
+        "WB-EN04-02": [
+          1,
+          1,
+          1
+        ],
+        "WB-EN04-06": [
+          0,
+          1,
+          1
+        ],
+        "WB-EN04-07": [
+          1,
+          0,
+          1
+        ],
+        "WB-EN04-08": [
+          0,
+          1,
+          0
+        ]
+      },
+      "kurzbefund": "Did visit ist ein gültiger bejahender Simple-Past-Alternativweg. Visitted verfehlt die ausdrücklich bewertete Zielverbform. Bought no ticket ist semantisch negativ, erfüllt jedoch den ausdrücklich mit did not/didn't gestellten Auftrag nicht; eine negative Entscheidungsfrage ist nicht die verlangte neutrale Frage.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P06",
+      "antwort_ids": [
+        "WB-EN04-11"
+      ],
+      "prueffrage": "Ist die technisch nicht übertragene C-Zeile eine bewertbar falsche oder leere Antwort?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K01",
+        "K09",
+        "KW09",
+        "KW14"
+      ],
+      "ergebnis": {
+        "WB-EN04-11": [
+          1,
+          1,
+          null
+        ]
+      },
+      "kurzbefund": "Nein. Nur A/B liegen vor und sind bewertbar. C bleibt null, die Gesamtsumme null und die Handlung Offen. Keine Nullsumme und keine Rekonstruktion einer unbekannten C-Antwort.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P07",
+      "antwort_ids": [
+        "WB-EN05-04",
+        "WB-EN05-06",
+        "WB-EN05-09",
+        "WB-EN05-10",
+        "WB-EN05-11"
+      ],
+      "prueffrage": "Werden Anmeldepflicht, Frist, Zeitgenauigkeit und Zielsprachlichkeit getrennt beurteilt?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K03",
+        "K06",
+        "K07",
+        "KW02",
+        "KW03",
+        "SF06"
+      ],
+      "ergebnis": {
+        "WB-EN05-04": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "WB-EN05-06": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "WB-EN05-09": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "WB-EN05-10": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "WB-EN05-11": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "kurzbefund": "Ein ausdrücklich als deadline benanntes richtiges Datum trägt K4 trotz falscher Anmeldepflicht. On 19 June only ist nicht die Frist by 19 June. Start 2 bleibt nach dem vorab definierten Präzisionsvertrag unzureichend; zwei am Nachmittag ist eindeutig. Der reine deutsche Text verfehlt den englischsprachigen Adressaten, nicht eine Deutschstilnorm.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P08",
+      "antwort_ids": [
+        "WB-WI01-04",
+        "WB-WI01-05",
+        "WB-WI01-06",
+        "WB-WI01-10"
+      ],
+      "prueffrage": "Welche methodischen Punkte bleiben bei einer falschen Ausgangssumme oder falschem Rest erhalten?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K02",
+        "K04",
+        "K05",
+        "KW01",
+        "KW06",
+        "KW22"
+      ],
+      "ergebnis": {
+        "WB-WI01-04": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "WB-WI01-05": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "WB-WI01-06": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "WB-WI01-10": [
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "kurzbefund": "K1/K2 prüfen die richtigen Eingangssummen. K3 prüft die nachvollziehbare Subtraktion mit den eigenen Vorwerten; K4 die Reservemethode mit dem eigenen Rest. Auch K4=1 bei falschem Rest ist nur ein Methodenbeleg, keine Bestätigung der tatsächlichen Kaufkraft. Bei eigenem Rest −3 ist die Reserve um 18 unterschritten.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P09",
+      "antwort_ids": [
+        "WB-WI01-03",
+        "WB-WI01-08",
+        "WB-WI01-09"
+      ],
+      "prueffrage": "Darf ein richtiger Endbetrag ohne verlangten Beleg oder ein bloß zulässiger kleinerer Kauf als richtiges Maximum zählen?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K02",
+        "K05",
+        "K07",
+        "KW01",
+        "KW02",
+        "KW07"
+      ],
+      "ergebnis": {
+        "WB-WI01-03": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "WB-WI01-08": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "WB-WI01-09": [
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      "kurzbefund": "Nein. Vier richtige isolierte Beträge belegen nur die beiden reinen Ergebniskriterien. Ein zulässiger Kauf für 5 ist nicht der Höchstbetrag 10. Zwei unaufgelöste Mittelbeträge betreffen K1; eine ausdrücklich eindeutig verwendete Rechenkette kann dennoch K3/K4 belegen.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P10",
+      "antwort_ids": [
+        "WB-WI02-03",
+        "WB-WI02-05",
+        "WB-WI02-06",
+        "WB-WI02-09"
+      ],
+      "prueffrage": "Sind Grundpreis, verlangter Maßstab und tatsächliche Kaufzulässigkeit getrennt?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K03",
+        "K04",
+        "K05",
+        "KW02",
+        "KW03",
+        "SF07"
+      ],
+      "ergebnis": {
+        "WB-WI02-03": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "WB-WI02-05": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "WB-WI02-06": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "WB-WI02-09": [
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      "kurzbefund": "C hat den kleinsten Grundpreis, aber überschreitet das Gesamtbudget. Ein falscher Grundpreis bei B löscht die richtige Packungsprüfung nicht. Richtige reine Kilopreise zeigen noch nicht die ausdrücklich verlangten 100-g-Werte. Zwei unaufgelöste B-Grundpreise treffen nur K2.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P11",
+      "antwort_ids": [
+        "WB-WI03-01",
+        "WB-WI03-02",
+        "WB-WI03-03",
+        "WB-WI03-09",
+        "WB-WI03-10"
+      ],
+      "prueffrage": "Zählt eine begründete entgegengesetzte Präferenz genauso und wo endet die zulässige Alternativlösung?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K03",
+        "K07",
+        "K12",
+        "KW03",
+        "KW07",
+        "KW24",
+        "SF04",
+        "SF07"
+      ],
+      "ergebnis": {
+        "WB-WI03-01": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "WB-WI03-02": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "WB-WI03-03": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "WB-WI03-09": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "WB-WI03-10": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "kurzbefund": "Beide Richtungen und eine zielabhängige bedingte Wahl können volle Punkte tragen. Farbe als unbelegtes Entscheidungskriterium und angeblich längere Haltbarkeit sind keine materialgestützte Abwägung. Unterschiedliche Präferenzen werden anhand derselben Kriterien beurteilt.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P12",
+      "antwort_ids": [
+        "WB-WI03-08",
+        "WB-WI03-12"
+      ],
+      "prueffrage": "Ist die falsche Kostenaddition dasselbe wie die Verwechslung von Anschaffungsgrenze und Gesamtkosten?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K04",
+        "K05",
+        "KW03",
+        "SF07"
+      ],
+      "ergebnis": {
+        "WB-WI03-08": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "WB-WI03-12": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "kurzbefund": "Nein. Die eindeutig falsche Addition kann nach diesem Vertrag im Abwägungskriterium methodisch weitergeführt werden. Die Übertragung der Gesamtkosten auf die ausdrücklich anders definierte Anschaffungsgrenze ist dagegen ein neuer Sachfehler und trägt K4 nicht.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P13",
+      "antwort_ids": [
+        "WB-WI04-05",
+        "WB-WI04-06",
+        "WB-WI04-10"
+      ],
+      "prueffrage": "Ist eine unbelegte Garantie erwiesen wahr, erwiesen falsch oder zunächst nicht gesichert?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K02",
+        "K07",
+        "KW01",
+        "KW02",
+        "KW07"
+      ],
+      "ergebnis": {
+        "WB-WI04-05": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "WB-WI04-06": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "WB-WI04-10": [
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      "kurzbefund": "Nur nicht gesichert ist durch das Material belegt. Sichere Zustimmung, sichere Lügenbehauptung und der unaufgelöste Wahr-/Unwahr-Widerspruch erfüllen K3 nicht. Die anderen passenden Einzelbelege bleiben bewertbar.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P14",
+      "antwort_ids": [
+        "WB-WI04-03",
+        "WB-WI04-07",
+        "WB-WI04-09",
+        "WB-WI04-11"
+      ],
+      "prueffrage": "Sind Ankunftslimit, Interessensbezug, offene Beteiligungsfrage und unnötige Zusatzpflichten klar getrennt?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K02",
+        "K04",
+        "KW06",
+        "KW07",
+        "KW24",
+        "SF07"
+      ],
+      "ergebnis": {
+        "WB-WI04-03": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "WB-WI04-07": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "WB-WI04-09": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "WB-WI04-11": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "kurzbefund": "Beginn 9:00 ersetzt das gesetzte Ankunftslimit 8:50 nicht. 8:30+10 ist 8:40. Eine Nachfrage zur bekannten Platzzahl verfehlt die verlangte Beteiligungsfrage. Für Q reicht dessen richtige Zeitprüfung; der nicht gewählte Ort muss nicht zusätzlich berechnet werden. Deshalb ist die knappe Fassung -11 vollständig.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P15",
+      "antwort_ids": [
+        "WB-WI05-04",
+        "WB-WI05-05",
+        "WB-WI05-06"
+      ],
+      "prueffrage": "Welche Planfehler betreffen Abhängigkeit, Personenzuordnung oder Dauer?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K02",
+        "K04",
+        "K05",
+        "KW03",
+        "KW06",
+        "KW22"
+      ],
+      "ergebnis": {
+        "WB-WI05-04": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "WB-WI05-05": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "WB-WI05-06": [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      "kurzbefund": "D vor Ende B verletzt K1. B/C zugleich bei Noor verletzt K2. Ein nur15-minütiges B verletzt K3. Die übrigen Planaspekte bleiben jeweils getrennt prüfbar; neun vollständige Planungen wurden zusätzlich unabhängig von diesen Textbelegen rechnerisch ausgewertet.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    },
+    {
+      "id": "EW-P16",
+      "antwort_ids": [
+        "WB-WI05-03",
+        "WB-WI05-07",
+        "WB-WI05-08",
+        "WB-WI05-09",
+        "WB-WI05-10"
+      ],
+      "prueffrage": "Ist ein zulässiger Plan dasselbe wie eine richtige Untergrenzenbegründung?",
+      "kontextgrundlage": "Vollständige Familienfassung mit Kontext, Aufgabe, Rubrik, Punktevertrag und Originalantwort aus familien.json; an familien_sha256 gebunden. Keine Bewertung allein aus Stichworten oder isolierter Antwort.",
+      "regeln": [
+        "K02",
+        "K04",
+        "K05",
+        "KW02",
+        "KW06",
+        "KW22"
+      ],
+      "ergebnis": {
+        "WB-WI05-03": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "WB-WI05-07": [
+          1,
+          1,
+          1,
+          0
+        ],
+        "WB-WI05-08": [
+          1,
+          0,
+          0,
+          1
+        ],
+        "WB-WI05-09": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "WB-WI05-10": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "kurzbefund": "Nein. Ein später unzulässiger Serienplan kann die richtige theoretische Untergrenze 9:50 trotzdem nennen und belegen. Ein zulässiger Pufferplan 9:55 kann alle vier Kriterien erfüllen. Der C-Weg dauert 45, daher begründet er 9:50 nicht. Ein bloßer Ablauf ohne Person/Intervalle belegt K1 und ggf. K4, nicht K2/K3. Konkurrierende früheste Zeiten treffen K4.",
+      "astra_status": "Kein Kandidat: durch den vorliegenden fachlichen Kontext und Punktevertrag entscheidbar.",
+      "grenze": "Inhaltliche Eigenprüfung des Autors, keine unabhängige Sol-Gegenbewertung und keine schulisch bestätigte Referenz."
+    }
+  ],
+  "astra_kandidaten": 0,
+  "entscheidung_zur_weitergabe": "Keine verbleibende wichtige ungelöste Fachfrage aus dieser Eigenprüfung. Kandidaten werden nicht bloß wegen eines ungewöhnlichen Beispiels erzeugt. Eine spätere unabhängige Vektorabweichung muss mit vollständigem Vertrag neu geklärt werden.",
+  "grenzen": [
+    "Die Prüfung ist nicht unabhängig vom Autor der erwarteten Werte.",
+    "Es gibt keine vorab unabhängige Lehrkraftreferenz.",
+    "Keine Güte-, Treffer- oder Erfolgsquote aus dieser eigenen Generierung.",
+    "Selbstkorrektur und statistisch abhängige Antwortvarianten sind kein neuer Wirksamkeitsnachweis.",
+    "Der Hauptchat friert für getrennte Prüfer neue Eingaben ohne Erwartungsschlüssel ein; dieses offen geschlüsselte Material ist Entwicklungsbestand."
+  ]
+}
