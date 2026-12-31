@@ -1,7 +1,7 @@
 "use strict";
 
 const REGION = "europe-west1";
-const TEXT_MODEL = "gpt-5.6-luna";
+const TEXT_MODEL = require("./remy-profile").model;
 const IMAGE_MODEL = "gpt-image-2";
 const AUDIO_MODEL = "gpt-4o-mini-tts";
 const PROMPT_VERSION = "testify-ai-v17-visual-v2";
