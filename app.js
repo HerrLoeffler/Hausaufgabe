@@ -3664,6 +3664,34 @@ async function importAiJson() {
 }
 
 // ---------- Editor ----------
+function canInsertNativeTask() {
+  const quiz = state.currentQuiz;
+  return !!state.user?.uid && !!quiz?.id && !guestTourRepo &&
+    !(quiz.published && !quiz.ended) && !state.emmiRevisionRunning && !state.aiVariantsRunning &&
+    !$("editorView").classList.contains("hidden");
+}
+$("nativeTaskBtn")?.addEventListener("click", async () => {
+  if (!canInsertNativeTask()) return;
+  const uid=state.user.uid, quizId=state.currentQuiz.id;
+  const current=()=>canInsertNativeTask() && state.user.uid===uid && state.currentQuiz.id===quizId;
+  try {
+    const {openNativeChooser,nativeSelection}=await import("./visual/native-authoring.mjs");
+    if (!current()) return;
+    openNativeChooser({insert(entries) {
+      if (!current()) throw Error("Der Test wurde gewechselt oder geschlossen.");
+      const at=state.questions.length;
+      const incoming=nativeSelection(entries,state.questions).map((raw,i)=>{
+        const q=normalizeImportedQuestion(raw,at+i,{warnings:[],repairs:[]});
+        q.id=newQuestion("visual").id;
+        return q;
+      });
+      state.questions.push(...incoming);
+      renderQuestions();
+      markDirty();
+      requestAnimationFrame(()=>{if(current())focusEditorQuestion(at,".qText");});
+    }});
+  } catch { toast("Die interaktiven Aufgaben konnten nicht geladen werden.", "error"); }
+});
 $("addQuestionBtn").addEventListener("click", () => {
   state.questions.push(newQuestion());
   renderQuestions();
@@ -3932,11 +3960,19 @@ function bindQuestionTextEditor(node, q) {
   const typeInstruction = listening && q.type === "truefalse" && questionStudentAudioReady(q) ? assessmentContentLabels(state.currentQuiz?.contentLocale).listeningTrueFalseInstruction : "";
   text.value = listening ? (String(q.audioInstruction ?? q.audioIntent?.instruction ?? "").trim() || typeInstruction) : String(q.text || "");
   text.disabled = Boolean(state.currentQuiz?.published && !state.currentQuiz?.ended);
+  if (q.type === "visual") {
+    try {
+      if (JSON.parse(q.visualTask).spec.scene === "compass") {
+        text.readOnly = true;
+        text.title = "Ändere die Himmelsrichtung im Kartenfeld. Der Auftrag wird dabei angepasst.";
+      }
+    } catch { /* Invalid questions stay on the repair path. */ }
+  }
   if (listening) text.maxLength = 1000;
   else text.removeAttribute("maxlength");
   if (q.type === "gapfill") node.querySelector(".questionTextLabel").classList.add("hidden");
   text.oninput = event => {
-    if (text.disabled) return;
+    if (text.disabled || text.readOnly) return;
     if (q.audioPresentation === "listening-only") {
       q.audioInstruction = String(event.target.value).slice(0, 1000);
       if (q.audioIntent) q.audioIntent = { ...q.audioIntent, instruction: q.audioInstruction };
@@ -3951,6 +3987,7 @@ function bindQuestionTextEditor(node, q) {
 }
 
 function renderQuestions() {
+  if ($("nativeTaskBtn")) $("nativeTaskBtn").hidden = !canInsertNativeTask();
   $("editorView").dataset.quizId = state.currentQuiz?.id || "";
   $("editorView").dataset.ownerId = tourUid();
   $("editorView").dataset.variantAllowed = String(!state.newManualQuiz && !(state.currentQuiz?.published && !state.currentQuiz?.ended));
@@ -3982,6 +4019,15 @@ function renderQuestions() {
     bindQuestionTextEditor(node, q);
     type.value = q.type;
     points.value = Math.max(0.5, round1(q.points || 1));
+    if (q.type === "visual") {
+      try {
+        const {spec} = JSON.parse(q.visualTask);
+        if (["signal","article"].includes(spec.layout) || spec.scene === "compass") {
+          points.readOnly = true;
+          points.title = spec.layout === "article" ? "Bei vollständig ausgefüllter Tabelle zählt jede richtige Zuordnung einen Punkt." : "Diese Aufgabe zählt einen gemeinsamen Punkt.";
+        }
+      } catch { /* The visual editor handles invalid items below. */ }
+    }
 
     type.disabled = Boolean(q._typeChanging || (typeof crewTour !== "undefined" && crewTour?.ownsQuiz(state.currentQuiz?.id)) || state.currentQuiz?.published && !state.currentQuiz?.ended);
     type.addEventListener("change", e => {
@@ -9179,6 +9225,15 @@ function wholeTestRevisionFingerprint() {
 }
 
 function wholeTestRevisionLocked(question) {
+  // Preserve native tasks on broad rewrites. A deliberate single-question edit
+  // has its own topology, diagram and answer-key checks.
+  if (question?.type === "visual") {
+    try {
+      const t=JSON.parse(question.visualTask);
+      if (["signal","article"].includes(t.spec.layout) || t.spec.scene==="compass" ||
+          t.id?.startsWith("hsu-") || t.id?.startsWith("mathe-anteil")) return true;
+    } catch { return true; }
+  }
   return Boolean(question?.imageChoicesOnly || question?.options?.some(option => option?.imageDataUrl) || question?.audioScript || getQuestionAudioSrc(question));
 }
 

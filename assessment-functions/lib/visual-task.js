@@ -25,12 +25,12 @@ function inspect(value, depth = 0) {
   }
 }
 const SPEC_FIELDS = {
-  hotspot: "scene regions maxSelections", labeling: "scene regions items",
+  hotspot: "scene regions maxSelections north direction", labeling: "scene regions items",
   scale: "context min max step majorStep unit card", angle: "degrees instrument min max",
   grid: "rows columns", chart: "min max step unit categories",
   connections: "directed nodes", coordinate: "mode minX maxX minY maxY step labels",
   evidence: "tokens", range: "min max step majorStep unit context startInclusive endInclusive",
-  table: "columns rows answerMode numericForm layout", correction: "rows answerMode numericForm caseSensitive",
+  table: "columns rows answerMode numericForm layout circuit", correction: "rows answerMode numericForm caseSensitive",
   timeline: "min max unit ticks events", sequence: "family items"
 };
 const SOLUTION_FIELDS = {
@@ -39,7 +39,17 @@ const SOLUTION_FIELDS = {
   evidence: "selections", range: "start end", table: "cells", correction: "rowId accepted",
   timeline: "assignments", sequence: "order"
 };
-function parseVisualTask(raw, { points } = {}) {
+// Rebuild the private key from electrical connectivity. Never accept a key on trust.
+function signalSolution(circuit) {
+  if (!["parallel", "series"].includes(circuit)) throw new Error("Unbekannte Schaltung.");
+  const states = [[false, false], [true, false], [false, true], [true, true]];
+  const cells = states.map(([a, b], i) => {
+    const closed = circuit === "parallel" ? a || b : a && b;
+    return { id: "r" + i, accepted: [closed ? "an" : "aus"] };
+  });
+  return { cells };
+}
+function parseVisualTask(raw, { points, text, audioPresentation } = {}) {
   if (typeof raw !== "string" || !raw || raw.length > MAX_VISUAL_CHARS) throw new Error("Visuelle Aufgabe muss begrenzter JSON-Text sein.");
   let task;
   try { task = JSON.parse(raw); } catch { throw new Error("Visuelle Aufgabe enthält ungültiges JSON."); }
@@ -108,6 +118,24 @@ function parseVisualTask(raw, { points } = {}) {
   if (task.format === "angle" && (spec.min !== 0 || spec.max !== 180)) throw new Error("Ungültiger Winkelbereich.");
   const errors = core.validate(task);
   if (errors.length) throw new Error(errors.join(" "));
+  if (task.format === "table" && spec.layout === "signal") {
+    const expected = signalSolution(spec.circuit);
+    if (!expected.cells.every((c, i) => c.accepted[0] === solution.cells[i].accepted[0]))
+      throw new Error("Die Lampenzustände stimmen nicht mit der Schaltung überein.");
+    task.solution = expected;
+  }
+  if (task.format === "table" && spec.layout === "article") {
+    const articles = { Muschel:"die", Stein:"der", Kiesel:"der", Blatt:"das", Blume:"die", Zweig:"der" };
+    if (!spec.rows.every(([noun],i) => Object.hasOwn(articles,noun.text) &&
+        solution.cells[i].accepted[0] === articles[noun.text])) throw new Error("Unpassender Artikel.");
+  }
+  if (task.format === "hotspot" && spec.scene === "compass") {
+    if ((text !== undefined && text !== task.prompt) || audioPresentation === "listening-only")
+      throw new Error("Arbeitsauftrag und Himmelsrichtung stimmen nicht überein.");
+    const target = (spec.north + spec.direction) % 8;
+    if (solution.regions[0] !== "r"+(target+1) || solution.text !== "Insel "+"KBRFZPLH"[target])
+      throw new Error("Kompass und Zielinsel stimmen nicht überein.");
+  }
   if (points !== undefined && task.maxPoints !== Number(points)) throw new Error("Visuelle Punktzahl stimmt nicht mit Aufgabe überein.");
   return task;
 }
@@ -136,4 +164,4 @@ function decodeVisualAnswer(answer) {
   if (typeof answer !== "string") return answer;
   try { return JSON.parse(answer); } catch { return answer; }
 }
-module.exports = { core, VISUAL_FORMATS, MAX_VISUAL_CHARS, parseVisualTask, publicVisualTask, serializeVisualAnswer, decodeVisualAnswer, withQuestionPoints };
+module.exports = { signalSolution, core, VISUAL_FORMATS, MAX_VISUAL_CHARS, parseVisualTask, publicVisualTask, serializeVisualAnswer, decodeVisualAnswer, withQuestionPoints };

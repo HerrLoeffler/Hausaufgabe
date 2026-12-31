@@ -69,6 +69,45 @@ function dreisatzConsistent(q){
  else{const op=operation(String(read(r,oc))+' 1')?.op,n=number(r,fc);if(!op||n===null||f.control)return false;if(o.input&&(o.control!=='operator'||solution(o).answerMode!=='text'||!solution(o).accepted.includes(op)||solution(o).accepted.some(v=>operation(v+' 1')?.op!==op)))return false;ops=[{op,value:n}];}
  return ops.every(a=>{if(!a)return false;const out=a.op==='×'?from*a.value:a.op==='÷'?from/a.value:a.op==='+'?from+a.value:from-a.value;return Number.isFinite(out)&&Math.abs(out-to)<1e-8;});});
 }
+// Public diagram geometry only. Do not derive or expose the private grading key here.
+function compassPrompt(direction){
+ if(![0,2,4,6].includes(direction))throw Error('Ungültige Himmelsrichtung.');
+ return 'Tippe auf die Insel '+['nördlich','östlich','südlich','westlich'][direction/2]+' des Leuchtturms.';
+}
+function signalSpec(circuit){
+ if(!['parallel','series'].includes(circuit))throw Error('Schaltung unbekannt.');
+ const labels=['Beide offen','Nur A geschlossen','Nur B geschlossen','Beide geschlossen'];
+ return {layout:'signal',circuit,answerMode:'text',columns:['Schalter','Lampe'],
+  rows:labels.map((text,i)=>[{id:'state'+i,text,input:false},{id:'r'+i,text:'',input:true}])};
+}
+function signalShape(q,publicOnly){
+ const s=q.spec,reference=signalSpec(s.circuit);
+ return q.maxPoints===1&&closedFields(s,'layout circuit answerMode columns rows')&&s.answerMode==='text'&&
+  s.columns.length===2&&s.columns.every((name,i)=>name===reference.columns[i])&&
+  s.rows.length===4&&s.rows.every((row,i)=>row.every((cell,j)=>{
+   const target=reference.rows[i][j];
+   return closedFields(cell,'id text input')&&cell.id===target.id&&cell.input===target.input&&cell.text===target.text;
+  }))&&(publicOnly||q.solution.cells.every((cell,i)=>closedFields(cell,'id accepted')&&
+     cell.id==='r'+i&&cell.accepted.length===1&&['an','aus'].includes(cell.accepted[0])));
+}
+function articleShape(q,publicOnly){
+ const s=q.spec,nouns=s.rows.map(row=>row[0].text);
+ return q.maxPoints===3&&closedFields(s,'layout answerMode columns rows')&&s.answerMode==='text'&&
+  s.columns.length===2&&s.columns[0]==='Fundstück'&&s.columns[1]==='Artikel'&&
+  s.rows.length===3&&['Muschel Stein Blatt','Muschel Kiesel Blume','Muschel Stein Zweig'].includes(nouns.join(' '))&&
+  s.rows.every(([noun,entry],i)=>closedFields(noun,'id text input')&&noun.id==='noun'+i&&noun.input===false&&
+    closedFields(entry,'id text input')&&entry.id==='r'+i&&entry.input===true&&entry.text==='')&&
+  (publicOnly||q.solution.cells.every((cell,i)=>closedFields(cell,'id accepted')&&
+    cell.id==='r'+i&&cell.accepted.length===1&&['der','die','das'].includes(cell.accepted[0])));
+}
+function articleAnswered(a){
+ return plain(a)&&Object.keys(a).length===3&&[0,1,2].every(i=>
+   Object.hasOwn(a,'r'+i)&&['der','die','das'].includes(a['r'+i]));
+}
+function signalAnswered(a){
+ return plain(a)&&Object.keys(a).length===4&&[0,1,2,3].every(i=>
+   Object.hasOwn(a,'r'+i)&&['an','aus'].includes(a['r'+i]));
+}
 function validate(q,{publicOnly=false}={}){
  const errors=[];const check=(ok,msg)=>{if(!ok)errors.push(msg)};if(!plain(q))return ['Aufgabe fehlt.'];
  if(['timeline','sequence'].includes(q.format)){check(closedFields(q,'schemaVersion id revision format title subject grade prompt hint maxPoints objective rationale sourceNote spec solution provenance review'),'Unbekannte Aufgabenfelder.');check(safeId(q.id)&&Number.isInteger(q.revision)&&q.revision>=0&&q.revision<=1000000,'Ungültige Aufgaben-ID oder Revision.');}
@@ -93,6 +132,13 @@ function validate(q,{publicOnly=false}={}){
   check(arr(a.order,4,4)&&equalSet(a.order,s.items.map(item=>item.id)),'Bilderfolgenlösung muss jedes Bild genau einmal enthalten.');break;
  }
  case 'hotspot':case 'labeling':{
+  if(s.scene==='compass'){
+   check(q.format==='hotspot'&&q.maxPoints===1&&q.prompt===compassPrompt(s.direction)&&closedFields(s,'scene north direction regions maxSelections')&&
+    [2,4,6].includes(s.north)&&[0,2,4,6].includes(s.direction)&&s.maxSelections===1&&
+    arr(s.regions,8,8)&&s.regions.every((id,i)=>id==='r'+(i+1))&&arr(a.regions,1,1)&&
+    s.regions.includes(a.regions[0]),'Ungültige Kompasskarte.');break;
+  }
+  check(!Object.hasOwn(s,'north')&&!Object.hasOwn(s,'direction'),'Keine Kompasskarte.');
   check(Object.hasOwn(L.scenes,s.scene),'Nur hinterlegte Fachgrafiken sind erlaubt.');check(arr(s.regions,4,4)&&equalSet(s.regions,['r1','r2','r3','r4']),'Grafikbereiche ungültig.');
   if(q.format==='hotspot'){check(s.maxSelections===1&&arr(a.regions,1,1)&&s.regions.includes(a.regions[0]),'Hotspot-Lösung ungültig.');}
   else{check(ids(s.items)&&s.items.length===4,'Beschriftungen ungültig.');check(plain(a.assignments)&&Object.keys(a.assignments).length===4&&s.regions.every(id=>s.items.some(x=>x.id===a.assignments[id]))&&new Set(Object.values(a.assignments)).size===4,'Beschriftungszuordnung ungültig.');}break;
@@ -105,7 +151,12 @@ function validate(q,{publicOnly=false}={}){
  case 'coordinate':check(['points','segment'].includes(s.mode),'Koordinatenmodus ungültig.');check([s.minX,s.maxX,s.minY,s.maxY,s.step].every(Number.isFinite)&&s.minX<s.maxX&&s.minY<s.maxY&&s.step>0&&(s.maxX-s.minX)/s.step<=10000&&(s.maxY-s.minY)/s.step<=10000&&onGrid(s.maxX,s.minX,s.step)&&onGrid(s.maxY,s.minY,s.step),'Koordinatenraster ungültig.');check(arr(a.points,s.mode==='segment'?2:1,s.mode==='segment'?2:4)&&arr(s.labels,a.points.length,a.points.length)&&a.points.every(p=>inRange(p.x,s.minX,s.maxX)&&inRange(p.y,s.minY,s.maxY)&&onGrid(p.x,s.minX,s.step)&&onGrid(p.y,s.minY,s.step)),'Punkte sind nicht erreichbar.');if(s.mode==='segment')check(a.points[0].x!==a.points[1].x||a.points[0].y!==a.points[1].y,'Strecke darf nicht Länge null haben.');break;
  case 'evidence':check(ids(s.tokens)&&s.tokens.length<=60&&s.tokens.every(t=>typeof t.text==='string'&&t.text.length<=700),'Textbeleg-Einheiten ungültig.');check(arr(a.selections,1,8)&&a.selections.every(ss=>arr(ss)&&new Set(ss).size===ss.length&&ss.every(id=>s.tokens.some(t=>t.id===id))&&ss.length<s.tokens.length),'Akzeptierte Belegstellen ungültig.');break;
  case 'range':scale();check(inRange(a.start,s.min,s.max)&&inRange(a.end,s.min,s.max)&&a.start<a.end&&onGrid(a.start,s.min,s.step)&&onGrid(a.end,s.min,s.step),'Bereichsgrenzen ungültig.');check(s.startInclusive===true&&s.endInclusive===true,'Im Prototyp werden geschlossene Intervalle unterstützt.');break;
- case 'table':{check(arr(s.columns,1,6)&&arr(s.rows,1,12)&&s.rows.every(row=>arr(row,s.columns.length,s.columns.length)),'Tabellenmaße ungültig.');const cells=s.rows.flat();check(ids(cells),'Tabellenzellen benötigen eindeutige IDs.');const inputs=cells.filter(c=>c.input);check(inputs.length>0&&arr(a.cells,inputs.length,inputs.length)&&new Set(a.cells.map(c=>c.id)).size===a.cells.length&&a.cells.every(c=>inputs.some(i=>i.id===c.id)&&arr(c.accepted,1,8)&&c.accepted.every(v=>typeof v==='string')),'Tabellenlösungen ungültig.');check(['numeric','text'].includes(s.answerMode),'Tabellen-Antwortmodus ungültig.');check(a.cells.every(c=>c.answerMode===undefined||['numeric','text','operation'].includes(c.answerMode)),'Ungültiger Feldmodus.');check(a.cells.every(c=>c.accepted.every(v=>(c.answerMode||s.answerMode)==='numeric'?numeric(v)!==null:(c.answerMode||s.answerMode)==='operation'?operation(v)!==null:true)),'Ungültige Tabellenlösung.');check(s.layout===undefined||s.layout==='dreisatz','Ungültiges Tabellenlayout.');if(s.layout==='dreisatz')check(s.columns.length===6&&s.rows.length===5&&s.rows.every((row,r)=>row.every((c,i)=>{const shown=[0,2,4].includes(r)?[2,3].includes(i):[0,1,4,5].includes(i);return shown?(!c.control||[1,3].includes(r)&&(c.control==='operator'?[0,4].includes(i):[1,5].includes(i))):!c.input&&c.text==='';})),'Dreisatzfelder passen nicht zum Layout.');check(cells.every(c=>c.control===undefined||['operator','operation'].includes(c.control)),'Ungültige Eingabeart.');if(s.layout==='dreisatz'&&!publicOnly)check(dreisatzConsistent(q),'Rechenpfeile und Zahlen widersprechen sich.');break;}
+ case 'table':{check(arr(s.columns,1,6)&&arr(s.rows,1,12)&&s.rows.every(row=>arr(row,s.columns.length,s.columns.length)),'Tabellenmaße ungültig.');const cells=s.rows.flat();check(ids(cells),'Tabellenzellen benötigen eindeutige IDs.');const inputs=cells.filter(c=>c.input);check(inputs.length>0&&arr(a.cells,inputs.length,inputs.length)&&new Set(a.cells.map(c=>c.id)).size===a.cells.length&&a.cells.every(c=>inputs.some(i=>i.id===c.id)&&arr(c.accepted,1,8)&&c.accepted.every(v=>typeof v==='string')),'Tabellenlösungen ungültig.');check(['numeric','text'].includes(s.answerMode),'Tabellen-Antwortmodus ungültig.');check(a.cells.every(c=>c.answerMode===undefined||['numeric','text','operation'].includes(c.answerMode)),'Ungültiger Feldmodus.');check(a.cells.every(c=>c.accepted.every(v=>(c.answerMode||s.answerMode)==='numeric'?numeric(v)!==null:(c.answerMode||s.answerMode)==='operation'?operation(v)!==null:true)),'Ungültige Tabellenlösung.');if(s.layout==='signal'){
+  check(signalShape(q,publicOnly),'Die Signaltabelle benötigt vier feste Fälle und genau einen gemeinsamen Punkt.');
+ }else if(s.layout==='article'){
+  check(articleShape(q,publicOnly),'Die Artikeltabelle benötigt drei bekannte Fundstücke und drei Punkte.');
+ }else check(s.circuit===undefined&&(s.layout===undefined||s.layout==='dreisatz'),'Ungültiges Tabellenlayout.');
+ if(s.layout==='dreisatz')check(s.columns.length===6&&s.rows.length===5&&s.rows.every((row,r)=>row.every((c,i)=>{const shown=[0,2,4].includes(r)?[2,3].includes(i):[0,1,4,5].includes(i);return shown?(!c.control||[1,3].includes(r)&&(c.control==='operator'?[0,4].includes(i):[1,5].includes(i))):!c.input&&c.text==='';})),'Dreisatzfelder passen nicht zum Layout.');check(cells.every(c=>c.control===undefined||['operator','operation'].includes(c.control)),'Ungültige Eingabeart.');if(s.layout==='dreisatz'&&!publicOnly)check(dreisatzConsistent(q),'Rechenpfeile und Zahlen widersprechen sich.');break;}
  case 'correction':check(ids(s.rows)&&s.rows.length>=2&&s.rows.length<=8,'Fehlerzeilen ungültig.');check(s.rows.some(r=>r.id===a.rowId)&&arr(a.accepted,1,10),'Fehlerkorrektur-Lösung ungültig.');check(['numeric','text'].includes(s.answerMode),'Korrekturmodus ungültig.');if(s.answerMode==='numeric')check(a.accepted.every(v=>numeric(v)!==null),'Ungültige numerische Korrektur.');break;
  case 'single':case 'multi':check(ids(s.options)&&s.options.length>=2&&s.options.length<=8,'Auswahloptionen ungültig.');check(arr(a.ids,1,q.format==='single'?1:s.options.length-1)&&new Set(a.ids).size===a.ids.length&&a.ids.every(id=>s.options.some(o=>o.id===id)),'Auswahllösung ungültig.');break;
  case 'number':check(Number.isFinite(s.min)&&Number.isFinite(s.max)&&s.min<s.max&&inRange(a.value,s.min,s.max)&&Number.isFinite(a.tolerance)&&a.tolerance>=0&&a.tolerance<=1,'Zahlenlösung ungültig.');break;
@@ -131,7 +182,17 @@ function grade(q,answer){const errors=validate(q);if(errors.length)throw new Err
  case'coordinate':if(Array.isArray(answer)&&answer.length===a.points.length&&answer.every(p=>plain(p)&&numeric(p.x)!==null&&numeric(p.y)!==null)){const eq=(p,r)=>Math.abs(numeric(p.x)-r.x)<1e-8&&Math.abs(numeric(p.y)-r.y)<1e-8;ratio=answer.every((p,i)=>eq(p,a.points[i]))||(s.mode==='segment'&&answer.every((p,i)=>eq(p,a.points[1-i])))?1:0;}break;
  case'evidence':ratio=Array.isArray(answer)&&a.selections.some(ss=>equalSet(answer,ss))?1:0;break;
  case'range':ratio=plain(answer)&&numeric(answer.start)!==null&&numeric(answer.end)!==null&&Math.abs(numeric(answer.start)-a.start)<1e-8&&Math.abs(numeric(answer.end)-a.end)<1e-8?1:0;break;
- case'table':if(plain(answer)&&Object.keys(answer).every(id=>a.cells.some(c=>c.id===id))){for(const c of a.cells)detail('Feld '+c.id,c.accepted.join(' / '),accepted(answer[c.id],c.accepted,c.answerMode||s.answerMode,s.numericForm));ratio=details.filter(d=>d.correct).length/a.cells.length;}break;
+ case'table':if(s.layout==='signal'){
+  const correct=signalAnswered(answer)&&a.cells.every(c=>answer[c.id]===c.accepted[0]);
+  detail('Alle vier Schalterstellungen',a.cells.map((c,i)=>s.rows[i][0].text+' – '+c.accepted[0]).join(' · '),correct);
+  ratio=correct?1:0;break;
+ }if(s.layout==='article'){
+  if(articleAnswered(answer)){
+   for(const [i,c] of a.cells.entries())detail(s.rows[i][0].text,c.accepted[0],answer[c.id]===c.accepted[0]);
+   ratio=details.filter(d=>d.correct).length/3;
+  }
+  break;
+ }if(plain(answer)&&Object.keys(answer).every(id=>a.cells.some(c=>c.id===id))){for(const c of a.cells)detail('Feld '+c.id,c.accepted.join(' / '),accepted(answer[c.id],c.accepted,c.answerMode||s.answerMode,s.numericForm));ratio=details.filter(d=>d.correct).length/a.cells.length;}break;
  case'correction':if(plain(answer)){const hit=answer.id===a.rowId,correct=hit&&accepted(answer.text,a.accepted,s.answerMode,s.numericForm,s.caseSensitive===true);detail('Fehlerstelle',s.rows.find(r=>r.id===a.rowId).text,hit);detail('Berichtigung',a.accepted.join(' / '),correct);ratio=(Number(hit)+Number(correct))/2;}break;
  case'single':ratio=Array.isArray(answer)&&equalSet(answer,a.ids)?1:0;break;
  case'multi':if(Array.isArray(answer)&&new Set(answer).size===answer.length&&answer.every(id=>s.options.some(o=>o.id===id))){ratio=Math.max(0,(answer.filter(id=>a.ids.includes(id)).length-answer.filter(id=>!a.ids.includes(id)).length)/a.ids.length);}break;
@@ -139,8 +200,8 @@ function grade(q,answer){const errors=validate(q);if(errors.length)throw new Err
  ratio=Math.max(0,Math.min(1,ratio));const points=Math.floor((q.maxPoints*ratio+1e-8)*2)/2;if(!details.length)detail('Lösung',solutionText(q),ratio===1);return {points,maxPoints:q.maxPoints,correct:ratio===1,details,message:ratio===1?'Richtig.':points>0?'Teilweise richtig.':'Noch nicht richtig oder nicht beantwortet.'};
 }
 function solutionText(q){const s=q.spec,a=q.solution;switch(q.format){case'timeline':return s.ticks.map(t=>t.label+': '+s.events.find(e=>e.id===a.assignments[t.id]).text).join(' · ');case'sequence':return a.order.map(id=>s.items.find(item=>item.id===id).caption).join(' → ');case'hotspot':return a.text||a.regions.join(', ');case'labeling':return s.regions.map(id=>'Feld '+id.slice(1)+': '+s.items.find(i=>i.id===a.assignments[id])?.text).join(' · ');case'scale':case'number':return num(a.value)+(s.unit?' '+s.unit:'');case'angle':return num(a.value)+'° (±'+num(a.tolerance)+'°)';case'grid':return a.count+' von '+s.rows*s.columns+' gleich großen Feldern';case'chart':return s.categories.map(c=>c.label+': '+num(a.values[c.id])+' '+s.unit).join(' · ');case'connections':return a.edges.map(e=>e.map(id=>s.nodes.find(n=>n.id===id).label).join(s.directed?' → ':' — ')).join('; ');case'coordinate':return a.points.map((p,i)=>(s.labels[i]||'P')+'('+num(p.x)+' | '+num(p.y)+')').join('; ');case'evidence':return a.selections.map(ss=>ss.map(id=>s.tokens.find(t=>t.id===id).text).join(' ')).join(' ODER ');case'range':return '['+num(a.start)+'; '+num(a.end)+'] '+s.unit;case'table':return a.cells.map(c=>c.id+': '+c.accepted.join(' / ')).join(' · ');case'correction':return 'Zeile '+a.rowId+': '+a.accepted.join(' / ');case'single':case'multi':return a.ids.map(id=>s.options.find(o=>o.id===id).text).join(' · ');}}
-function isAnswered(q,a){if(a===null||a===undefined)return false;const s=q.spec;switch(q.format){case'timeline':return timelineAnswer(s,a)&&Object.keys(a).length===s.ticks.length&&s.ticks.every(t=>Object.hasOwn(a,t.id)&&a[t.id]!==null);case'sequence':return sequenceAnswer(s,a)&&a.length===s.items.length&&Array.from(a).every(id=>id!==null);case'angle':case'scale':case'number':return numeric(a)!==null;case'labeling':return plain(a)&&s.regions.every(id=>a[id]);case'chart':return plain(a)&&s.categories.every(c=>numeric(a[c.id])!==null);case'table':return plain(a)&&s.rows.flat().filter(c=>c.input).every(c=>String(a[c.id]??'').trim());case'correction':return plain(a)&&!!a.id&&String(a.text??'').trim().length>0;case'range':return plain(a)&&numeric(a.start)!==null&&numeric(a.end)!==null;case'coordinate':return Array.isArray(a)&&a.length===s.labels.length&&a.every(p=>numeric(p.x)!==null&&numeric(p.y)!==null);default:return Array.isArray(a)&&a.length>0;}}
+function isAnswered(q,a){if(a===null||a===undefined)return false;const s=q.spec;switch(q.format){case'timeline':return timelineAnswer(s,a)&&Object.keys(a).length===s.ticks.length&&s.ticks.every(t=>Object.hasOwn(a,t.id)&&a[t.id]!==null);case'sequence':return sequenceAnswer(s,a)&&a.length===s.items.length&&Array.from(a).every(id=>id!==null);case'angle':case'scale':case'number':return numeric(a)!==null;case'labeling':return plain(a)&&s.regions.every(id=>a[id]);case'chart':return plain(a)&&s.categories.every(c=>numeric(a[c.id])!==null);case'table':if(s.layout==='signal')return signalAnswered(a);if(s.layout==='article')return articleAnswered(a);return plain(a)&&s.rows.flat().filter(c=>c.input).every(c=>String(a[c.id]??'').trim());case'correction':return plain(a)&&!!a.id&&String(a.text??'').trim().length>0;case'range':return plain(a)&&numeric(a.start)!==null&&numeric(a.end)!==null;case'coordinate':return Array.isArray(a)&&a.length===s.labels.length&&a.every(p=>numeric(p.x)!==null&&numeric(p.y)!==null);default:return Array.isArray(a)&&a.length>0;}}
 function publicTask(q){const p=clone(q);delete p.solution;delete p.review;delete p.rationale;delete p.provenance;return p;}
 function exportBundle(tasks,extra={}){return {application:'GradeCrew Prototyp',schemaVersion:2,productionImportCompatible:false,exportedAt:new Date().toISOString(),tasks:clone(tasks),...extra};}
-return {formats,names,scenes:L.scenes,clone,numeric,operation,num,example,examples,validate,grade,solutionResponse,solutionText,isAnswered,publicTask,exportBundle};
+return {compassPrompt,signalSpec,formats,names,scenes:L.scenes,clone,numeric,operation,num,example,examples,validate,grade,solutionResponse,solutionText,isAnswered,publicTask,exportBundle};
 });

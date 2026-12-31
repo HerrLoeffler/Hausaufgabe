@@ -199,7 +199,7 @@ function buildPublicQuestion(question, secret, { shuffleAnswers = false } = {}) 
     q.imageChoicesOnly = options.length >= 2 && options.every(option => option.image?.src) &&
       (question.imageChoicesOnly === true || (question.options || []).every(option => /^Abbildung:\s*/i.test(option.imageAlt || "")));
   } else if (type === "visual") {
-    q.visualTask = visual.publicVisualTask(question.visualTask, { points: q.points });
+    q.visualTask = visual.publicVisualTask(question.visualTask, { points: q.points, text: q.text, audioPresentation: question.audioPresentation });
   } else if (type === "number") {
     q.unit = clampString(question.unit, 60);
   } else if (type === "gapfill") {
@@ -262,7 +262,7 @@ function buildGradingKey(question, secret) {
       .map((option, index) => option?.correct ? opaqueId(secret, question.id, "option", index) : null)
       .filter(Boolean);
   } else if (type === "visual") {
-    visual.parseVisualTask(question.visualTask, { points: key.points });
+    visual.parseVisualTask(question.visualTask, { points: key.points, text: String(question.text || ""), audioPresentation: question.audioPresentation });
     key.visualTask = question.visualTask;
   } else if (type === "text") {
     key.acceptedAnswers = (Array.isArray(question.acceptedAnswers) ? question.acceptedAnswers : [])

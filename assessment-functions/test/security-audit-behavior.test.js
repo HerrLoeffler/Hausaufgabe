@@ -527,3 +527,29 @@ test('unresolved submissions from a lost Classroom deployment block another pers
  f.docs.get(`quizzes/${f.quizId}/submissions/orphan`).classroomResolution={disposition:'retained'};
  const a=await f.startPersonal();assert.ok(a.attemptId);
 });
+
+test('native signal table survives reload, strips its key and preserves the first submitted score', async () => {
+  const visual = require('../lib/visual-task');
+  for (const circuit of ['parallel', 'series']) {
+    const task = { ...visual.core.example('table'), spec:visual.core.signalSpec(circuit),
+      solution:visual.signalSolution(circuit), prompt:'Wann leuchtet die Lampe?', maxPoints:1 };
+    const correct = {r0:'aus', r1:circuit==='parallel'?'an':'aus', r2:circuit==='parallel'?'an':'aus', r3:'an'};
+    const allOn = {r0:'an', r1:'an', r2:'an', r3:'an'};
+    for (const [first,expected] of [[allOn,0],[correct,1],[{},0]]) {
+      const f=fixture();
+      f.docs.set(`quizzes/${f.quizId}/questions/q1`, {id:'q1',position:1,type:'visual',
+        text:task.prompt,points:1,visualTask:JSON.stringify(task)});
+      const attempt=await f.start('student');
+      const resumed=await f.exports.resumeAssessmentAttempt(f.request({attemptId:attempt.attemptId,attemptToken:f.token}));
+      assert.deepEqual(resumed.paper,attempt.paper);
+      const q=attempt.paper[0], paper=JSON.parse(q.visualTask);
+      assert.equal(paper.spec.circuit,circuit);
+      for(const field of ['solution','rationale','review','provenance'])assert.ok(!(field in paper));
+      const firstSubmit=await f.submit(attempt.attemptId,{[q.id]:first});
+      assert.equal(firstSubmit.receipt.totalPoints,expected);
+      const retry=await f.submit(attempt.attemptId,{[q.id]:expected?allOn:correct});
+      assert.equal(retry.receipt.totalPoints,expected);
+      assert.equal((await f.receipt(attempt.attemptId)).receipt.totalPoints,expected);
+    }
+  }
+});

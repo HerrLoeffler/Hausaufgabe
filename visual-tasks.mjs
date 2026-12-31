@@ -44,7 +44,7 @@ function geometryKey(t) {
     default:fail();
   }
 }
-const specFields={hotspot:'scene regions maxSelections',labeling:'scene regions items',scale:'context min max step majorStep unit card',angle:'degrees instrument min max',grid:'rows columns',chart:'min max step unit categories',connections:'directed nodes',coordinate:'mode minX maxX minY maxY step labels',evidence:'tokens',range:'min max step majorStep unit context startInclusive endInclusive',table:'columns rows answerMode numericForm layout',correction:'rows answerMode numericForm caseSensitive',timeline:'min max unit ticks events',sequence:'family items'};
+const specFields={hotspot:'scene regions maxSelections north direction',labeling:'scene regions items',scale:'context min max step majorStep unit card',angle:'degrees instrument min max',grid:'rows columns',chart:'min max step unit categories',connections:'directed nodes',coordinate:'mode minX maxX minY maxY step labels',evidence:'tokens',range:'min max step majorStep unit context startInclusive endInclusive',table:'columns rows answerMode numericForm layout circuit',correction:'rows answerMode numericForm caseSensitive',timeline:'min max unit ticks events',sequence:'family items'};
 const solutionFields={hotspot:'regions text',labeling:'assignments',scale:'value tolerance',angle:'value tolerance',grid:'count',chart:'values',connections:'edges',coordinate:'points',evidence:'selections',range:'start end',table:'cells',correction:'rowId accepted',timeline:'assignments',sequence:'order'};
 function closed(value,fields){if(!plain(value)||Object.keys(value).some(key=>!fields.split(' ').includes(key)))fail();}
 export function parseVisualTask(question, { publicOnly = false } = {}) {
@@ -59,6 +59,7 @@ export function parseVisualTask(question, { publicOnly = false } = {}) {
   if(t.provenance!==undefined)closed(t.provenance,'kind offline model createdAt requestId');
   if(t.review!==undefined)closed(t.review,'status summary warnings teacherApprovalRequired');
   const s=t.spec;
+  if(s.scene==='compass'&&((question.text!==undefined&&question.text!==t.prompt)||question.audioPresentation==='listening-only'))fail();
   if(Object.hasOwn(s,'caseSensitive')&&typeof s.caseSensitive!=='boolean')fail();
   const records=(values,fields)=>{if(!Array.isArray(values))fail();values.forEach(v=>closed(v,fields));};
   if(s.items)records(s.items,t.format==='sequence'?'id illustration caption':'id text');
@@ -98,7 +99,7 @@ export function evaluateVisual(q,value) {
   const result=core().grade(task,decodeVisualAnswer(value));
   return {awarded:result.points,max:result.maxPoints,needsReview:false,correct:result.correct};
 }
-export function visualSolution(q) { try{const t=parseVisualTask(q);if(t.format==='table')return t.solution.cells.map(cell=>{const ri=t.spec.rows.findIndex(r=>r.some(c=>c.id===cell.id)),ci=t.spec.rows[ri].findIndex(c=>c.id===cell.id);let label='Zeile '+(ri+1)+' · '+t.spec.columns[ci];if(t.spec.layout==='dreisatz')label=[1,3].includes(ri)?(ci<2?'Links':'Rechts')+' · '+(ri===1?'erster':'zweiter')+' Rechenschritt'+([0,4].includes(ci)?' · Zeichen':''):(ri===0?'Ausgangswert':ri===2?'Zwischenschritt':'Ergebnis')+' · '+t.spec.columns[ci];return label+': '+cell.accepted.join(' / ');}).join(' · ');return core().solutionText(t);}catch{return 'Aufgabe prüfen';} }
+export function visualSolution(q) { try{const t=parseVisualTask(q);if(t.format==='table')return t.solution.cells.map(cell=>{const ri=t.spec.rows.findIndex(r=>r.some(c=>c.id===cell.id)),ci=t.spec.rows[ri].findIndex(c=>c.id===cell.id);let label='Zeile '+(ri+1)+' · '+t.spec.columns[ci];if(['article','signal'].includes(t.spec.layout))label=t.spec.rows[ri][0].text;if(t.spec.layout==='dreisatz')label=[1,3].includes(ri)?(ci<2?'Links':'Rechts')+' · '+(ri===1?'erster':'zweiter')+' Rechenschritt'+([0,4].includes(ci)?' · Zeichen':''):(ri===0?'Ausgangswert':ri===2?'Zwischenschritt':'Ergebnis')+' · '+t.spec.columns[ci];return label+': '+cell.accepted.join(' / ');}).join(' · ');return core().solutionText(t);}catch{return 'Aufgabe prüfen';} }
 const controllers=new WeakMap();
 const mounted=new Set();
 let detachObserver;
@@ -144,7 +145,7 @@ export function renderVisualEditor(container, q, onChange, {onFormatChange} = {}
   const preview=document.createElement('div');container.append(preview);
   const solution=document.createElement('p');solution.className='hint';container.append(solution);
   function show(){mountVisualQuestion(preview,q);solution.textContent='Lösung: '+visualSolution(q);}
-  function editFields(){fields.replaceChildren();renderAuthoringFields(fields,task,next=>{task=next;q.visualTask=JSON.stringify(task);q.text=task.prompt;onChange(true);editFields();show();},{getPrompt:()=>q.text,validateDraft:next=>normalizeVisualTask({...q,visualTask:JSON.stringify(next)})});}
+  function editFields(){fields.replaceChildren();renderAuthoringFields(fields,task,next=>{task=next;q.visualTask=JSON.stringify(task);q.text=task.prompt;onChange(true);editFields();show();},{getPrompt:()=>q.text,validateDraft:next=>normalizeVisualTask({...q,text:next.prompt,visualTask:JSON.stringify(next)})});}
   select.addEventListener('change',async()=>{const requested=select.value;select.value=task.format;if(!ACTIVE_VISUAL_FORMATS.includes(requested)||select.disabled)return;select.disabled=true;try{await onFormatChange?.(requested);}finally{select.disabled=false;}});
   editFields();show();
 }

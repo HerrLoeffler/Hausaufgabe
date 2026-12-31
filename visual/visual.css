@@ -142,3 +142,24 @@
 .gc-dreisatz-settings{padding:14px;background:#f4f7fb;border:1px solid #d9e2ef;border-radius:10px;margin:12px 0}
 .gc-dreisatz-settings summary{font-weight:650;cursor:pointer}.gc-dreisatz-settings .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.gc-dreisatz-settings label{display:flex;flex-direction:column;gap:5px;font-size:13px}.gc-dreisatz-settings .given-toggle{flex-direction:row;align-items:center}.gc-dreisatz-settings select{min-height:44px;width:100%}
 @media(max-width:600px){.gc-visual .dreisatz-board.independent{padding:18px 82px}.gc-visual .dreisatz-side-arrow{width:80px;gap:2px}.gc-visual .dreisatz-side-arrow svg{width:19px}.gc-visual .dreisatz-calculation{flex-wrap:wrap;gap:2px;justify-content:center;font-size:14px}.gc-visual .dreisatz-calculation input{width:48px}.gc-visual .dreisatz-calculation select{width:48px}.gc-visual .dreisatz-calculation input[inputmode=text]{width:64px}.gc-visual .independent .dreisatz-headings,.gc-visual .independent .dreisatz-values{gap:10px}.gc-visual .independent .dreisatz-value{min-width:0;font-size:19px}.gc-visual .independent .dreisatz-value input{height:54px}.gc-visual .independent .dreisatz-caption{margin-left:-70px;margin-right:-70px}.gc-dreisatz-settings .settings-grid{grid-template-columns:1fr}}
+
+/* The diagram stays neutral during all four predictions. */
+.gc-visual .signal-layout{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,302px),1fr));align-items:center;gap:12px;padding:clamp(8px,2%,18px)}
+.gc-visual .signal-layout figure{margin:0;text-align:center;min-width:0}
+.gc-visual .signal-layout figure svg{display:block;width:100%;margin:auto;max-width:520px}
+.gc-visual .signal-layout figcaption,.gc-visual .signal-note{color:#405978;font-size:.88rem;margin:6px 0 0}
+.gc-visual .signal-note{grid-column:1/-1;text-align:center;margin:0}
+.gc-visual .signal-table{border-collapse:collapse;line-height:1.35;color:#193653;font-size:.93rem}
+.gc-visual .signal-table :is(th,td){padding:6px 3px;border-bottom:1px solid #d6dfeb;text-align:left}
+.gc-visual .signal-table tbody th{font-weight:500;overflow-wrap:anywhere}
+.gc-visual .signal-table td{width:44%;min-width:104px}
+.gc-visual .signal-options{display:flex;gap:5px}
+.gc-visual .signal-options .answer-button{font-size:.94rem;flex:1;min-width:44px;text-align:center;padding:7px 3px}
+.gc-visual .signal-options .answer-button[aria-pressed=true]{color:white;background:#2050ab;font-weight:700;box-shadow:none;text-decoration:underline;text-underline-offset:3px}
+.gc-visual .signal-options .answer-button:focus-visible{outline:3px solid #0e7893;outline-offset:1px}
+.gc-visual .compass-map{display:block;width:100%;max-width:550px;margin:auto}
+.gc-visual .compass-map .scene-hit:is(.is-selected,:focus-visible) .selection-outline{stroke:#fff;stroke-width:6}
+.gc-visual .compass-map .scene-hit:focus-visible .selection-outline{stroke-dasharray:9 4}
+.gc-visual .article-table{width:min(96%,540px);margin:10px auto}
+.gc-visual .article-table svg{display:block}
+.gc-visual .article-table td{min-width:145px;width:62%}

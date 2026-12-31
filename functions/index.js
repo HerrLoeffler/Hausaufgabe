@@ -39,6 +39,7 @@ const { buildPrepareResult } = require("./lib/quick-remy-contract");
 const { loadVariantInput, variantPrompt, requireVariantMediaReady } = require("./lib/test-variant");
 
 const recipePlan = require('./lib/recipe-plan');
+const signalRecipe = require('./lib/signal-recipe');
 const recipeQuality = require('./lib/recipe-quality');
 initializeApp();
 const OPENAI_API_KEY = defineSecret("OPENAI_API_KEY");
@@ -302,7 +303,7 @@ async function generateTestForUser(uid, data, onProgress = async () => {}) {
     const memory = await loadQualityMemory({ subject: input.subject, grade: input.grade }, uid);
     const memoryGuide = learningPrompt(memory);
     const personalGuide = teacherQualityGuide(memory);
-    const plan = recipePlan.prepare(input);
+    const plan = recipePlan.prepare({ ...input, materialIds });
     const planGuide = recipePlan.planPrompt(plan);
     const systemPrompt = buildSystemPrompt(input);
     const blindCache = new Map();
@@ -752,6 +753,7 @@ exports.regenerateQuestion = onCall(callableOpts, async request => {
   const mediaKind = request.data?.mediaKind;
   if (mediaKind !== undefined && !["none", "ai_generated"].includes(mediaKind)) throw new HttpsError("invalid-argument", "Ungültige Bildauswahl.");
   const audioKind = question?.audioIntent?.kind === "ai_generated" ? "ai_generated" : "none";
+  const signalEdit = signalRecipe.revisionPlan(request.data, allowedTypes, allowedVisualFormats);
   const basePrompt = questionUserPrompt({ mediaKind, audioKind, question, targetType, instruction: String(request.data?.instruction || "").slice(0, LIMITS.maxPromptChars), testContext: request.data?.testContext || {}, variant: Boolean(request.data?.variant), requireDifferent: Boolean(request.data?.requireDifferent) });
   const existing = Array.isArray(request.data?.testContext?.existingQuestions) ? request.data.testContext.existingQuestions.slice(0, LIMITS.maxQuestions) : [];
   const memory = await loadQualityMemory({ subject: request.data?.testContext?.subject || "", grade: request.data?.testContext?.grade || "", questionType: question.type || "" }, uid);
@@ -779,8 +781,11 @@ exports.regenerateQuestion = onCall(callableOpts, async request => {
     if (attempt === 0 && memory.learning?.sources?.length) feedbackLearning = await recordLearningUseSafe(getFirestore(), memory, {uid, operation:"regenerateQuestion"});
     if (result.usage.providerRequests?.length) usage.providerRequests = [...(usage.providerRequests || []), ...result.usage.providerRequests].slice(-100);
     for (const key of ["input_tokens", "output_tokens", "total_tokens"]) usage[key] = Number(usage[key] || 0) + Number(result.usage[key] || 0);
-    normalized = normalizeQuestion(recipePlan.materialize(result.data,{...request.data?.testContext,notes:request.data?.testContext?.notes},0));
+    normalized = normalizeQuestion(signalEdit?.target
+      ? signalRecipe.signalQuestion(signalEdit.target, { previous: question })
+      : recipePlan.materialize(result.data,{...request.data?.testContext,notes:request.data?.testContext?.notes},0));
     errors = validateQuestion(normalized, { allowedTypes, allowedVisualFormats, allowImages: request.data?.allowImages !== false, allowImageChoices: false, materialIds, requiredMediaKind: mediaKind, allowAudio: true, requiredAudioKind: audioKind });
+    errors.push(...signalRecipe.revisionErrors(signalEdit, normalized));
     if (request.data?.variant) {
       if ([question, ...existing].some(other => variantRepeats(other, normalized))) errors.push("Die neue Variante ist der bestehenden Aufgabe noch zu ähnlich.");
     } else if (request.data?.requireDifferent) {

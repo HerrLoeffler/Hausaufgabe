@@ -135,11 +135,88 @@ function renderAngle(q){
   const arrows=r=>`<div class="dreisatz-arrows">${arrow(r,false)}${arrow(r,true)}</div>`;
   return `<div class="dreisatz-board independent"><div class="dreisatz-headings">${[2,3].map(c=>`<strong class="dreisatz-heading">${esc(s.columns[c])}</strong>`).join('')}</div>${values(0,0)}${arrows(1)}${values(2,1)}${arrows(3)}${values(4,2)}<p class="dreisatz-caption">Rechne in Pfeilrichtung. ${q.maxPoints===s.rows.flat().filter(c=>c.input).length*.5?'Jedes offene Feld: 0,5 Punkte.':num(q.maxPoints)+' Punkte insgesamt.'}</p></div>`;
  }
+ function articleTable(){
+  const shapes={
+   Muschel:'<path fill="#f1aba4" d="M37 73Q6 61 10 34Q18 12 33 23Q44 3 62 22Q84 7 92 34Q95 56 60 73Z"/><path d="M50 72 22 33M50 72 42 21M50 72 64 24M50 72 80 37" fill="none"/>',
+   Stein:'<path fill="#a3bdcc" d="M6 57 21 29 60 15 89 38 94 58 63 75 20 72Z"/><path fill="#6c8c9e" d="M6 57 30 49 63 61 89 38 94 58 63 75 20 72Z"/>',
+   Blatt:'<path fill="#81c85f" d="M14 73Q3 16 89 10Q85 79 14 73Z"/><path d="M7 81 72 25M31 60 34 31M47 46 69 48" fill="none"/>',
+   Blume:'<path fill="none" d="M50 43V91"/>'+Array.from({length:6},(_,i)=>`<circle cx="50" cy="21" r="13" fill="#fbabb1" transform="rotate(${i*60} 50 42)"/>`).join('')+'<circle cx="50" cy="42" r="12" fill="#fdcf67"/>',
+   Zweig:'<path fill="none" stroke="#8c542d" stroke-width="8" d="M10 80 84 19M30 62 23 25M60 39 85 51"/><path fill="#87c875" d="M65 36Q59 7 95 8Q95 34 65 36Z"/>'
+  };
+  shapes.Kiesel=shapes.Stein;
+  const rows=q.spec.rows.map(([noun,cell])=>{
+   const options=['der','die','das'].map(value=>button(value,`data-signal="${cell.id}" data-mode="${value}" aria-label="${esc(noun.text)} · ${value}"`,obj()[cell.id]===value)).join('');
+   return `<tr><th scope="row"><svg viewBox="0 0 100 100" width="60" height="60" stroke="#334d64" stroke-width="3" aria-hidden="true">${shapes[noun.text]}</svg>${esc(noun.text)}</th><td><div class="signal-options">${options}</div></td></tr>`;
+  }).join('');
+  return '<table class="signal-table article-table"><thead><tr><th scope="col">Fundstück</th><th scope="col">Artikel</th></tr></thead><tbody>'+rows+'</tbody></table><p class="signal-note">Fülle alle drei Zeilen aus. Dann zählt jede richtige Antwort einen Punkt.</p>';
+ }
+ function signalTable(){
+  const parallel=q.spec.circuit==='parallel';
+  const sw=(x,y,label)=>`<g transform="translate(${x} ${y})">
+    <text stroke="none" fill="#13365a" x="0" y="-35" font-size="24" font-weight="700" text-anchor="middle">${label}</text>
+    <path d="M-39 0 29-25"/><circle cx="-39" r="6" fill="white"/><circle cx="39" r="6" fill="white"/></g>`;
+  const branches=parallel?
+    '<path d="M127 76H190 M268 76H383 M150 76V168H190 M268 168H309V76"/><circle fill="#25476a" cx="150" cy="76" r="5"/><circle fill="#25476a" cx="309" cy="76" r="5"/>'+sw(229,76,'A')+sw(229,168,'B'):
+    '<path d="M127 76H132 M210 76H258 M336 76H383"/>'+sw(171,76,'A')+sw(297,76,'B');
+  const description='Batterie und Lampe. Die Schalter A und B liegen '+(parallel?'in zwei parallelen Zweigen.':'im selben Zweig hintereinander.');
+  const rows=q.spec.rows.map(([label,cell])=>{
+   const keys=['an','aus'].map(value=>button(value,`data-signal="${cell.id}" data-mode="${value}" aria-label="${esc(label.text)} · Lampe ${value}"`,obj()[cell.id]===value)).join('');
+   return `<tr><th scope="row">${esc(label.text)}</th><td><div class="signal-options">${keys}</div></td></tr>`;
+  }).join('');
+  return `<section class="signal-layout"><figure>
+    <svg role="img" aria-label="${description}" viewBox="0 0 520 254">
+     <rect width="520" height="254" rx="18" fill="#edf5fc"/>
+     <g fill="none" stroke="#25476a" stroke-linecap="round" stroke-linejoin="round" stroke-width="5">
+      <path d="M127 76H61V134 M61 150V219H467V76H445M35 134H87M46 150H76"/>
+      ${branches}
+      <circle cx="414" cy="76" r="31" fill="#fff"/><path d="m392 54 44 44m-44 0 44-44"/>
+     </g>
+     <g fill="#25476a" text-anchor="middle" font-size="22" font-weight="600">
+      <text x="414" y="140">Lampe</text><text x="35" y="121">+</text><text x="35" y="173">−</text>
+     </g>
+    </svg>
+    <figcaption>Im Plan sind beide Schalter offen.</figcaption>
+   </figure><table class="signal-table"><thead><tr><th scope="col">Schalter</th><th scope="col">Lampe</th></tr></thead>
+    <tbody>${rows}</tbody></table>
+    <p class="signal-note">Alle vier Zeilen zusammen zählen einen Punkt.</p></section>`;
+ }
+ function compassMap(){
+  const pos=['oben','oben rechts','rechts','unten rechts','unten','unten links','links','oben links'];
+  const location=(i,r)=>[Math.round(r*Math.sin(i*Math.PI/4)),Math.round(-r*Math.cos(i*Math.PI/4))];
+  const islands=q.spec.regions.map((id,i)=>{
+   const [x,y]=location(i,138);
+   return `<g data-hit="${id}" tabindex="${readOnly()?'-1':'0'}" class="scene-hit" role="button"
+     aria-label="Insel ${'KBRFZPLH'[i]}, auf dem Blatt ${pos[i]}" transform="translate(${x} ${y})">
+    <circle r="49" fill="transparent"/>
+    <path d="M-32 6Q-37-15-17-24Q-12-33 10-28T33-3Q37 19 14 25T-32 6" fill="#ffe1a3" stroke="#7ee4d9" stroke-width="6"/>
+    <path d="M-26-8Q-15-26 8-20L23-17L8-10L-12-6Z" fill="#83b94a"/>
+    <text y="11" text-anchor="middle" fill="#102f4a" font-size="26" font-weight="800">${'KBRFZPLH'[i]}</text>
+    <circle class="selection-outline" r="41"/>
+   </g>`;
+  }).join('');
+  const [nx,ny]=location(q.spec.north,46);
+  const beam=q.spec.regions.indexOf(arr()[0]);
+  return `<svg class="compass-map" viewBox="0 0 530 390" role="group" aria-label="Acht Inseln. Norden liegt auf dem Blatt ${pos[q.spec.north]}.">
+   <rect width="530" height="390" rx="18" fill="#0b435f"/>
+   <path d="${Array.from({length:34},(_,i)=>'M'+(13+i*83%489)+' '+(17+i*53%359)+'q6 5 12 0 t12 0').join(' ')}" fill="none" stroke="#4194aa" stroke-width="2"/>
+   <g transform="translate(202 195)">
+    ${islands}
+    ${beam<0?'':`<path d="M0 0L-14-87H14Z" fill="#ffdd8a" transform="rotate(${beam*45})"/>`}
+    <ellipse cy="41" rx="43" ry="12" fill="#3ba5a8"/>
+    <path d="M-24 40L-13-24H13L24 40Z" fill="#fff"/><path d="M-16-9H16L19 10H-19Z" fill="#ed7355"/>
+    <rect x="-13" y="-40" width="26" height="16" fill="#ffca67"/><path d="M-22-40L0-56L22-40ZM-24-24H24" fill="#ec7354" stroke="#112c49" stroke-width="5"/>
+   </g>
+   <g transform="translate(454 90)"><circle r="66" fill="#092f47" stroke="#529faf" stroke-width="2"/>
+    <path d="M0-30L13 19L0 8L-13 19Z" fill="#ffcf65" transform="rotate(${q.spec.north*45})"/>
+    <text x="${nx}" y="${ny+8}" fill="#fff" font-weight="800" font-size="25" text-anchor="middle">N</text>
+   </g>
+  </svg>`;
+ }
  function draw(){const active=document.activeElement,focusData=host.contains(active)?Object.entries(active.dataset||{}):[];let h='';const s=q.spec;
  switch(q.format){
  case'timeline':h=timeline();break;
  case'sequence':h=sequence();break;
- case'hotspot':case'labeling':h=(q.format==='labeling'?`<div class="chiptray">${s.items.map(i=>`<button type="button" class="chip${selectedClass(selected===i.id)}" data-chip="${esc(i.id)}" draggable="${!readOnly()}" ${disabled()} aria-pressed="${selected===i.id}">${esc(i.text)}</button>`).join('')}</div>`:'')+renderScene(q);if(q.format==='labeling')h+=`<div class="slot-list">${s.regions.map((id,i)=>button((i+1)+' · '+(s.items.find(x=>x.id===obj()[id])?.text||'Begriff wählen'),`data-slot="${id}"`,!!obj()[id])).join('')}</div>`;break;
+ case'hotspot':case'labeling':if(s.scene==='compass'){h=compassMap();break;}h=(q.format==='labeling'?`<div class="chiptray">${s.items.map(i=>`<button type="button" class="chip${selectedClass(selected===i.id)}" data-chip="${esc(i.id)}" draggable="${!readOnly()}" ${disabled()} aria-pressed="${selected===i.id}">${esc(i.text)}</button>`).join('')}</div>`:'')+renderScene(q);if(q.format==='labeling')h+=`<div class="slot-list">${s.regions.map((id,i)=>button((i+1)+' · '+(s.items.find(x=>x.id===obj()[id])?.text||'Begriff wählen'),`data-slot="${id}"`,!!obj()[id])).join('')}</div>`;break;
  case'scale':case'range':h=scale();break;
  case'angle':h=renderAngle(q)+`<div class="answer-tools"><label class="field">Dein abgelesener Winkel α<input data-answer-number type="text" inputmode="decimal" autocomplete="off" value="${esc(answer??'')}" placeholder="Messwert in Grad" ${disabled()}></label><span>°</span></div>`;break;
  case'number':h=`<div class="numeric-answer"><label class="field">Deine Antwort${s.unit?' ('+esc(s.unit)+')':''}<input data-answer-number type="text" autocomplete="off" value="${esc(answer??'')}" placeholder="Zahl oder Bruch, z. B. 3/4" ${disabled()}></label></div>`;break;
@@ -148,17 +225,22 @@ function renderAngle(q){
  case'connections':h=connections();break;
  case'coordinate':h=coordinate();break;
  case'evidence':h=`<div class="passage" aria-label="Textbelege auswählen">${s.tokens.map((t,i)=>button(t.text,`data-token="${esc(t.id)}"`,arr().includes(t.id))).join('')}</div>`;break;
- case'table':if(s.layout==='dreisatz'){h=independentDreisatz();break;}h=`<div class="table-scroll"><table class="answer-table"><thead><tr>${s.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.rows.map((row,ri)=>`<tr>${row.map((c,ci)=>`<td>${c.input?`<input data-table="${esc(c.id)}" aria-label="Zeile ${ri+1}, ${esc(s.columns[ci])}" type="text" value="${esc(obj()[c.id]??'')}" ${disabled()}>`:esc(c.text)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;break;
+ case'table':if(s.layout==='article'){h=articleTable();break;}if(s.layout==='signal'){h=signalTable();break;}if(s.layout==='dreisatz'){h=independentDreisatz();break;}h=`<div class="table-scroll"><table class="answer-table"><thead><tr>${s.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${s.rows.map((row,ri)=>`<tr>${row.map((c,ci)=>`<td>${c.input?`<input data-table="${esc(c.id)}" aria-label="Zeile ${ri+1}, ${esc(s.columns[ci])}" type="text" value="${esc(obj()[c.id]??'')}" ${disabled()}>`:esc(c.text)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;break;
  case'correction':h=`<div class="passage">${s.rows.map((r,i)=>button(r.text,`data-error-row="${esc(r.id)}"`,obj().id===r.id)).join('')}</div><div class="answer-tools"><label class="field">Berichtigung<input data-correction-text type="text" value="${esc(obj().text??'')}" placeholder="Richtigen Wert oder Text eintragen" ${disabled()}></label></div>`;break;
  case'single':case'multi':h=`<div class="passage">${s.options.map(o=>button(o.text,`data-option="${esc(o.id)}"`,arr().includes(o.id))).join('')}</div>`;break;
  }
  host.innerHTML=h;
- if(focusData.length){const next=[...host.querySelectorAll('[data-timeline-event],[data-timeline-tick],[data-timeline-slot],[data-sequence-item],[data-sequence-move],[data-cell],[data-chip],[data-slot],[data-token],[data-node],[data-edge],[data-end],[data-point],[data-error-row],[data-coord],[data-chart-input],[data-surface],[data-bar]')].find(el=>focusData.every(([key,value])=>el.dataset[key]===value));next?.focus({preventScroll:true});}
+ if(focusData.length){const next=[...host.querySelectorAll('[data-signal],[data-hit],[data-timeline-event],[data-timeline-tick],[data-timeline-slot],[data-sequence-item],[data-sequence-move],[data-cell],[data-chip],[data-slot],[data-token],[data-node],[data-edge],[data-end],[data-point],[data-error-row],[data-coord],[data-chart-input],[data-surface],[data-bar]')].find(el=>focusData.every(([key,value])=>el.dataset[key]===value));next?.focus({preventScroll:true});}
  if(q.format==='hotspot')host.querySelectorAll('[data-hit]').forEach(el=>{const on=arr().includes(el.dataset.hit);el.classList.toggle('is-selected',on);el.setAttribute('aria-pressed',String(on));});
  if(q.format==='labeling')host.querySelectorAll('g[data-slot]').forEach(el=>{const val=obj()[el.dataset.slot],item=s.items.find(x=>x.id===val),index=s.regions.indexOf(el.dataset.slot)+1;el.classList.toggle('filled',!!item);el.setAttribute('aria-label',item?`Feld ${index}: ${item.text}, zum Entfernen antippen`:`Feld ${index}: Begriff zuordnen`);slotText(el,item?item.text:`${index} · Begriff wählen`);});
  }
  function assign(id){if(!selected){const a={...obj()};if(a[id]){delete a[id];emit(a);}else draw();return;}const a={...obj()};for(const k of Object.keys(a))if(a[k]===selected)delete a[k];a[id]=selected;selected=null;emit(a);}
- function click(e){if(readOnly())return;const el=e.target.closest('[data-timeline-event],[data-timeline-tick],[data-timeline-slot],[data-sequence-item],[data-sequence-move],[data-hit],[data-chip],[data-slot],[data-cell],[data-token],[data-option],[data-node],[data-edge],[data-end],[data-point],[data-error-row]');if(!el)return;const d=el.dataset;
+ function click(e){if(readOnly())return;const el=e.target.closest('[data-signal],[data-timeline-event],[data-timeline-tick],[data-timeline-slot],[data-sequence-item],[data-sequence-move],[data-hit],[data-chip],[data-slot],[data-cell],[data-token],[data-option],[data-node],[data-edge],[data-end],[data-point],[data-error-row]');if(!el)return;const d=el.dataset;
+ if(d.signal){
+  const next={...obj()};
+  if(next[d.signal]===d.mode)delete next[d.signal];else next[d.signal]=d.mode;
+  emit(next);return;
+ }
  if(d.timelineEvent){selected=selected===d.timelineEvent?null:d.timelineEvent;draw();}else if(d.timelineTick||d.timelineSlot)assign(d.timelineTick||d.timelineSlot);else if(d.sequenceMove)moveSequence(d.sequenceMove,Number(d.direction));else if(d.sequenceItem)swapSequence(d.sequenceItem);else if(d.hit)emit(arr().includes(d.hit)?[]:[d.hit]);else if(d.chip){selected=selected===d.chip?null:d.chip;draw();}else if(d.slot)assign(d.slot);else if(d.cell!==undefined){const i=Number(d.cell);emit(arr().includes(i)?arr().filter(x=>x!==i):[...arr(),i]);}else if(d.token)emit(arr().includes(d.token)?arr().filter(x=>x!==d.token):[...arr(),d.token]);else if(d.option)emit(q.format==='single'?[d.option]:arr().includes(d.option)?arr().filter(x=>x!==d.option):[...arr(),d.option]);else if(d.node){if(selected&&selected!==d.node){const pair=[selected,d.node],exists=arr().findIndex(e=>e[0]===pair[0]&&e[1]===pair[1]||!q.spec.directed&&e[0]===pair[1]&&e[1]===pair[0]);selected=null;emit(exists>=0?arr().filter((_,i)=>i!==exists):[...arr(),pair]);}else{selected=selected===d.node?null:d.node;draw();}}else if(d.edge!==undefined)emit(arr().filter((_,i)=>i!==Number(d.edge)));else if(d.end){activeEnd=d.end;draw();}else if(d.point!==undefined){activePoint=Number(d.point);draw();}else if(d.errorRow)emit({...obj(),id:d.errorRow});
  }
  function updateInstrument(){host.querySelector('[data-instrument]')?.setAttribute('transform',`translate(${instrument.x} ${instrument.y}) rotate(${instrument.rotation} 350 315)`);host.querySelectorAll('[data-instrument-axis]').forEach(el=>{el.value=instrument[el.dataset.instrumentAxis];});}

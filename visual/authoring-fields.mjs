@@ -1,6 +1,13 @@
 // Teacher-only structured editing. Drafts are committed only after joint validation.
 export function renderAuthoringFields(host, source, commit, options={}) {
   const C=globalThis.GC2, task=C.clone(source), d=host.ownerDocument;
+  if(task.spec.layout==='signal'||task.spec.scene==='compass'){
+    // Keep answer builders out of the student dependency graph.
+    const marker=d.createElement('span');marker.textContent='Bearbeitung wird geladen …';host.append(marker);
+    return import('./native-authoring.mjs').then(({renderNativeFields})=>{
+      if(marker.parentNode===host)renderNativeFields(host,task,commit,options);
+    }).catch(()=>{marker.textContent='Bearbeitung konnte nicht geladen werden. Bitte erneut öffnen.';});
+  }
   if(!['timeline','sequence','coordinate','angle','hotspot','labeling'].includes(task.format))return;
   const box=d.createElement('fieldset');box.className='visualAuthoringFields';
   const legend=d.createElement('legend');legend.textContent='Aufgabe anpassen';box.append(legend);

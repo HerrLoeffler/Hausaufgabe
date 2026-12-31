@@ -167,7 +167,7 @@ function validateQuestion(q, { allowedTypes = QUESTION_TYPES, allowedVisualForma
     }
   }
   if (q.type === "visual") {
-    try { const task = parseVisualTask(q.visualTask, { points: q.points }); if (allowedVisualFormats && !allowedVisualFormats.includes(task.format)) errors.push(`Visuelles Format ${task.format} ist nicht erlaubt.`); } catch (error) { errors.push(error.message); }
+    try { const task = parseVisualTask(q.visualTask, { points: q.points, text: q.text, audioPresentation: q.audioPresentation }); if (allowedVisualFormats && !allowedVisualFormats.includes(task.format)) errors.push(`Visuelles Format ${task.format} ist nicht erlaubt.`); } catch (error) { errors.push(error.message); }
   }
   if (q.type === "number" && (q.numericAnswer === null || q.numericAnswer === undefined || typeof q.numericAnswer === "boolean" || !String(q.numericAnswer).trim() || !Number.isFinite(Number(q.numericAnswer)))) errors.push("Numerische Lösung fehlt.");
   if (q.type === "number" && /\b(?:wie viele|anzahl der)\s+komma(?:s|ta)?\b/i.test(q.text || "")) {
