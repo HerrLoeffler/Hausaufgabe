@@ -3,8 +3,12 @@ import copy
 import hashlib
 import json
 import sqlite3
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
+import antwortprobe
 import auswertung
 import paket
 import vertiefung
@@ -51,7 +55,7 @@ class VertiefungTest(unittest.TestCase):
         self.assertEqual(row[1], 'Offen')
 
     def test_assessment_swap_is_detected(self):
-        inputs = [dict(id='x', rolle='Wilma', rubrik=[{}, {}])]
+        inputs = [dict(id='x', rolle='Wilma', rubrik=[dict(max=1), dict(max=1)])]
         key = [dict(id='x', status='Vorschlag', punkte=[1, 0])]
         wrong = [dict(id='x', status='Vorschlag', punkte=[0, 1])]
         report = auswertung.evaluate(inputs, key, wrong)
@@ -147,7 +151,7 @@ class VertiefungTest(unittest.TestCase):
             self.assertIn('Zu prüfender Vorschlag', cards['KP16B']['body'])
 
     def test_open_criteria_are_not_numeric_hits(self):
-        cases = [dict(id='x', rolle='Wilma', rubrik=[{}, {}])]
+        cases = [dict(id='x', rolle='Wilma', rubrik=[dict(max=1), dict(max=1)])]
         key = [dict(id='x', status='Offen', punkte=[None, 1])]
         wrong = [dict(id='x', status='Vorschlag', punkte=[0, 1])]
         report = auswertung.evaluate(cases, key, wrong)
@@ -177,6 +181,46 @@ class VertiefungTest(unittest.TestCase):
             for name, expected in record['hashes'].items():
                 actual = hashlib.sha256((manifest_file.parent / name).read_bytes()).hexdigest()
                 self.assertEqual(actual, expected)
+
+    def test_invalid_point_values_cannot_enter_metrics(self):
+        cases = [dict(id='x', rolle='Wilma', rubrik=[dict(max=1)])]
+        key = [dict(id='x', status='Vorschlag', punkte=[1])]
+        for value in (True, False, -1, 2, float('nan'), float('inf'), '1'):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                auswertung.evaluate(cases, key, [dict(id='x', status='Vorschlag', punkte=[value])])
+        with self.assertRaises(ValueError):
+            auswertung.evaluate(cases, [dict(id='x', status='Vorschlag', punkte=[True])], key)
+
+    def test_report_rejects_changed_frozen_file(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            for name in ('mathe-nt-eingaben.json', 'mathe-nt-schluessel.json', 'mathe-nt-manifest.json'):
+                (base / name).write_bytes((antwortprobe.PROBE / name).read_bytes())
+            path = base / 'mathe-nt-schluessel.json'
+            path.write_bytes(path.read_bytes() + b' ')
+            with patch.object(antwortprobe, 'PROBE', base), self.assertRaises(ValueError):
+                antwortprobe.reports()
+
+    def test_review_metadata_cannot_claim_other_input_hash(self):
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            inp = base / 'eingaben.json'
+            inp.write_text('[]', encoding='utf-8')
+            review = base / 'urteil-a.json'
+            (base / 'urteil-a-meta.json').write_text(json.dumps(dict(
+                gelesene_fachliche_datei='eingaben.json', sha256='0' * 64)), encoding='utf-8')
+            with self.assertRaises(ValueError):
+                auswertung.verify_review_metadata(inp, review)
+
+    def test_current_reference_correction_preserves_original_comparison(self):
+        current = json.loads(self.db.execute('SELECT teilpunkte FROM referenzfall WHERE id=?',
+                                            ('WB-GP04-09',)).fetchone()[0])
+        original = json.loads(self.db.execute('SELECT teilpunkte FROM prueferwartung WHERE stand=? AND fall=?',
+                                             ('antwortprobe-1-deutsch-gpg', 'WB-GP04-09')).fetchone()[0])
+        self.assertEqual(current, [0, 0, 0, 1])
+        self.assertEqual(original, [0, 0, 0, 0])
+        report = antwortprobe.reports()['deutsch-gpg-urteil-a']
+        self.assertEqual(report['kriterienvektoren'], dict(treffer=102, anzahl=103))
 
 
 if __name__ == '__main__':

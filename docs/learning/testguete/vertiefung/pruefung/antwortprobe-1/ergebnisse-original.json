@@ -1,0 +1,372 @@
+{
+  "mathe-nt-urteil-a": {
+    "status": {
+      "treffer": 120,
+      "anzahl": 120
+    },
+    "kriterienvektoren": {
+      "treffer": 120,
+      "anzahl": 120
+    },
+    "einzelkriterien": {
+      "treffer": 372,
+      "anzahl": 372
+    },
+    "numerische_kriterien": {
+      "treffer": 368,
+      "anzahl": 368
+    },
+    "offene_kriterien": {
+      "referenz_offen": 4,
+      "urteil_offen": 4,
+      "passend_offen": 4,
+      "unbegruendet_festgelegt": 0
+    },
+    "gesamtpunkte": {
+      "numerisch_beurteilt": 118,
+      "mittlere_absolute_abweichung": 0.0,
+      "mittlere_gerichtete_abweichung": 0.0,
+      "gleiche_summe_falscher_vektor": 0
+    },
+    "verwechslungen": [
+      {
+        "rolle": "Wilma",
+        "referenz": "Offen",
+        "urteil": "Offen",
+        "anzahl": 2
+      },
+      {
+        "rolle": "Wilma",
+        "referenz": "Vorschlag",
+        "urteil": "Vorschlag",
+        "anzahl": 118
+      }
+    ],
+    "abweichungen": [],
+    "grenze": "Synthetische neue Einzelbeispiele mit verwandten Aufgabenfamilien und Referenzentwurf des Fachchats. Keine Produkt- oder Schulgenauigkeit."
+  },
+  "mathe-nt-urteil-b": {
+    "status": {
+      "treffer": 120,
+      "anzahl": 120
+    },
+    "kriterienvektoren": {
+      "treffer": 120,
+      "anzahl": 120
+    },
+    "einzelkriterien": {
+      "treffer": 372,
+      "anzahl": 372
+    },
+    "numerische_kriterien": {
+      "treffer": 368,
+      "anzahl": 368
+    },
+    "offene_kriterien": {
+      "referenz_offen": 4,
+      "urteil_offen": 4,
+      "passend_offen": 4,
+      "unbegruendet_festgelegt": 0
+    },
+    "gesamtpunkte": {
+      "numerisch_beurteilt": 118,
+      "mittlere_absolute_abweichung": 0.0,
+      "mittlere_gerichtete_abweichung": 0.0,
+      "gleiche_summe_falscher_vektor": 0
+    },
+    "verwechslungen": [
+      {
+        "rolle": "Wilma",
+        "referenz": "Offen",
+        "urteil": "Offen",
+        "anzahl": 2
+      },
+      {
+        "rolle": "Wilma",
+        "referenz": "Vorschlag",
+        "urteil": "Vorschlag",
+        "anzahl": 118
+      }
+    ],
+    "abweichungen": [],
+    "grenze": "Synthetische neue Einzelbeispiele mit verwandten Aufgabenfamilien und Referenzentwurf des Fachchats. Keine Produkt- oder Schulgenauigkeit."
+  },
+  "deutsch-gpg-urteil-a": {
+    "status": {
+      "treffer": 103,
+      "anzahl": 103
+    },
+    "kriterienvektoren": {
+      "treffer": 102,
+      "anzahl": 103
+    },
+    "einzelkriterien": {
+      "treffer": 359,
+      "anzahl": 360
+    },
+    "numerische_kriterien": {
+      "treffer": 356,
+      "anzahl": 357
+    },
+    "offene_kriterien": {
+      "referenz_offen": 3,
+      "urteil_offen": 3,
+      "passend_offen": 3,
+      "unbegruendet_festgelegt": 0
+    },
+    "gesamtpunkte": {
+      "numerisch_beurteilt": 102,
+      "mittlere_absolute_abweichung": 0.00980392156862745,
+      "mittlere_gerichtete_abweichung": 0.00980392156862745,
+      "gleiche_summe_falscher_vektor": 0
+    },
+    "verwechslungen": [
+      {
+        "rolle": "Wilma",
+        "referenz": "Offen",
+        "urteil": "Offen",
+        "anzahl": 1
+      },
+      {
+        "rolle": "Wilma",
+        "referenz": "Vorschlag",
+        "urteil": "Vorschlag",
+        "anzahl": 102
+      }
+    ],
+    "abweichungen": [
+      {
+        "id": "WB-GP04-09",
+        "referenz": {
+          "id": "WB-GP04-09",
+          "status": "Vorschlag",
+          "punkte": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "grund": "Zahlen-/Wortliste ohne Zuordnung, Vergleich, begründete Entscheidung oder Aussage zur Erkenntnisart.",
+          "regeln": [
+            "R08",
+            "K01",
+            "K02",
+            "K03",
+            "K06",
+            "K07",
+            "K09",
+            "K12",
+            "KW01",
+            "KW02",
+            "KW03",
+            "KW04",
+            "KW06",
+            "KW07",
+            "KW22",
+            "KW24",
+            "SF01",
+            "SF04",
+            "SF14"
+          ]
+        },
+        "urteil": {
+          "id": "WB-GP04-09",
+          "status": "Vorschlag",
+          "punkte": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Unzugeordnete Zahlen und Rollstuhl liefern keinen Kosten-/Budget- oder Zugangsvergleich; Schönheit ist kein Sachgrund. Prognose benennt knapp die richtige Erkenntnisart der abgefragten Nutzung."
+        }
+      }
+    ],
+    "grenze": "Synthetische neue Einzelbeispiele mit verwandten Aufgabenfamilien und Referenzentwurf des Fachchats. Keine Produkt- oder Schulgenauigkeit."
+  },
+  "deutsch-gpg-urteil-b": {
+    "status": {
+      "treffer": 103,
+      "anzahl": 103
+    },
+    "kriterienvektoren": {
+      "treffer": 102,
+      "anzahl": 103
+    },
+    "einzelkriterien": {
+      "treffer": 359,
+      "anzahl": 360
+    },
+    "numerische_kriterien": {
+      "treffer": 356,
+      "anzahl": 357
+    },
+    "offene_kriterien": {
+      "referenz_offen": 3,
+      "urteil_offen": 3,
+      "passend_offen": 3,
+      "unbegruendet_festgelegt": 0
+    },
+    "gesamtpunkte": {
+      "numerisch_beurteilt": 102,
+      "mittlere_absolute_abweichung": 0.00980392156862745,
+      "mittlere_gerichtete_abweichung": 0.00980392156862745,
+      "gleiche_summe_falscher_vektor": 0
+    },
+    "verwechslungen": [
+      {
+        "rolle": "Wilma",
+        "referenz": "Offen",
+        "urteil": "Offen",
+        "anzahl": 1
+      },
+      {
+        "rolle": "Wilma",
+        "referenz": "Vorschlag",
+        "urteil": "Vorschlag",
+        "anzahl": 102
+      }
+    ],
+    "abweichungen": [
+      {
+        "id": "WB-GP04-09",
+        "referenz": {
+          "id": "WB-GP04-09",
+          "status": "Vorschlag",
+          "punkte": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "grund": "Zahlen-/Wortliste ohne Zuordnung, Vergleich, begründete Entscheidung oder Aussage zur Erkenntnisart.",
+          "regeln": [
+            "R08",
+            "K01",
+            "K02",
+            "K03",
+            "K06",
+            "K07",
+            "K09",
+            "K12",
+            "KW01",
+            "KW02",
+            "KW03",
+            "KW04",
+            "KW06",
+            "KW07",
+            "KW22",
+            "KW24",
+            "SF01",
+            "SF04",
+            "SF14"
+          ]
+        },
+        "urteil": {
+          "id": "WB-GP04-09",
+          "status": "Vorschlag",
+          "punkte": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "begruendung": "Die einzelnen Kostenwörter und Rollstuhl ersetzen keine Vergleiche; Schönheit ist kein tragfähiger Materialgrund. Prognose benennt knapp die Erkenntnisart der erfragten Nutzungszahl."
+        }
+      }
+    ],
+    "grenze": "Synthetische neue Einzelbeispiele mit verwandten Aufgabenfamilien und Referenzentwurf des Fachchats. Keine Produkt- oder Schulgenauigkeit."
+  },
+  "englisch-wib-urteil-a": {
+    "status": {
+      "treffer": 113,
+      "anzahl": 113
+    },
+    "kriterienvektoren": {
+      "treffer": 113,
+      "anzahl": 113
+    },
+    "einzelkriterien": {
+      "treffer": 419,
+      "anzahl": 419
+    },
+    "numerische_kriterien": {
+      "treffer": 418,
+      "anzahl": 418
+    },
+    "offene_kriterien": {
+      "referenz_offen": 1,
+      "urteil_offen": 1,
+      "passend_offen": 1,
+      "unbegruendet_festgelegt": 0
+    },
+    "gesamtpunkte": {
+      "numerisch_beurteilt": 112,
+      "mittlere_absolute_abweichung": 0.0,
+      "mittlere_gerichtete_abweichung": 0.0,
+      "gleiche_summe_falscher_vektor": 0
+    },
+    "verwechslungen": [
+      {
+        "rolle": "Wilma",
+        "referenz": "Offen",
+        "urteil": "Offen",
+        "anzahl": 1
+      },
+      {
+        "rolle": "Wilma",
+        "referenz": "Vorschlag",
+        "urteil": "Vorschlag",
+        "anzahl": 112
+      }
+    ],
+    "abweichungen": [],
+    "grenze": "Synthetische neue Einzelbeispiele mit verwandten Aufgabenfamilien und Referenzentwurf des Fachchats. Keine Produkt- oder Schulgenauigkeit."
+  },
+  "englisch-wib-urteil-b": {
+    "status": {
+      "treffer": 113,
+      "anzahl": 113
+    },
+    "kriterienvektoren": {
+      "treffer": 113,
+      "anzahl": 113
+    },
+    "einzelkriterien": {
+      "treffer": 419,
+      "anzahl": 419
+    },
+    "numerische_kriterien": {
+      "treffer": 418,
+      "anzahl": 418
+    },
+    "offene_kriterien": {
+      "referenz_offen": 1,
+      "urteil_offen": 1,
+      "passend_offen": 1,
+      "unbegruendet_festgelegt": 0
+    },
+    "gesamtpunkte": {
+      "numerisch_beurteilt": 112,
+      "mittlere_absolute_abweichung": 0.0,
+      "mittlere_gerichtete_abweichung": 0.0,
+      "gleiche_summe_falscher_vektor": 0
+    },
+    "verwechslungen": [
+      {
+        "rolle": "Wilma",
+        "referenz": "Offen",
+        "urteil": "Offen",
+        "anzahl": 1
+      },
+      {
+        "rolle": "Wilma",
+        "referenz": "Vorschlag",
+        "urteil": "Vorschlag",
+        "anzahl": 112
+      }
+    ],
+    "abweichungen": [],
+    "grenze": "Synthetische neue Einzelbeispiele mit verwandten Aufgabenfamilien und Referenzentwurf des Fachchats. Keine Produkt- oder Schulgenauigkeit."
+  }
+}

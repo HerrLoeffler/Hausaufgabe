@@ -141,7 +141,7 @@
     "punktevertrag": "Zwei freie Verbformen, maximal 2 Punkte. Der vollständige Auftrag lautet Setze zu den vorgegebenen Infinitiven gehen und schreiben die Präteritumsformen ein. Gestern ___ Mia nach Hause und ___ einen Brief. Pro richtig gebildeter Form ging beziehungsweise schrieb 1 Punkt, leer oder falsche Form 0. Weil hier die Formbildung dieser zwei Verben geprüft wird, ersetzen fuhr und las die geforderten Formen nicht. Ohne vorgegebene Verben wäre dieser Schlüssel zu eng. Für ein Wortangebot werden Punktgewicht und Aussagekraft neu geprüft, nicht unverändert aus der freien Fassung übernommen.",
     "barrierefreiheit": "Jedes Feld hat eine auslesbare Nummer und genügend Satzkontext. Zusammenhängender Text bleibt auch mit Screenreader verständlich. Bei Dropdowns müssen alle Optionen erreichbar sein. Rückkehr zum Satzanfang darf Antworten nicht löschen.",
     "geraete": "Bildschirmtastatur darf das nächste Feld und den nötigen Kontext nicht vollständig verdecken. Tabreihenfolge folgt der Leserichtung. Feldwechsel, Zoom und Rücknahme gesondert prüfen.",
-    "passendes_beispiel": "Die Stämme gehen und schreiben sind genannt. Ziel ist die im Unterricht geübte Präteritumbildung in einem verständlichen Zusammenhang. Genau diese Formen werden beurteilt.",
+    "passendes_beispiel": "Die Infinitive gehen und schreiben sind genannt. Ziel ist die im Unterricht geübte Präteritumbildung in einem verständlichen Zusammenhang. Genau diese Formen werden beurteilt.",
     "gegenbeispiel": "Eine Sachprobe verlangt historische Fachwörter, aber für volle Punkte reicht das Verteilen von eindeutig passenden Artikeln und Wortlängen. Der Sachzusammenhang bleibt ungeprüft.",
     "pruefschritte": [
       "Remy entscheidet für jede Lücke, ob Formbildung, Bedeutung oder Auswahl das Ziel ist.",
@@ -500,7 +500,7 @@
     "ungeeignet": "Mit einer globalen Schönheitsnote mehrere fachliche Merkmale unsichtbar vermischen. Textlänge, Handschrift oder Tippmenge als Ersatz für Argumentqualität werten. Fremdforschung rechtfertigt keine autonome KI-Note.",
     "fremde_anforderungen": "Tastaturflüssigkeit, Planungswerkzeuge, Scrollen zwischen Quellen und Antwort, Ausdauer und Sprachbeherrschung können stark wirken. Unterschiedliche Autokorrektur und KI-Hilfen verändern die Bedingungen.",
     "ratewege": "Lange allgemeine Floskeln oder wiederholte Aufgabentexte können ein oberflächliches Bewertungssystem täuschen. Ein automatisches Längenminimum kann Leerformeln belohnen und knappe hochwertige Texte benachteiligen.",
-    "punktevertrag": "Eine eigene Erörterung zur Gestaltung eines fiktiven Schulhofs nutzt zwei kurze Materialien. Maximal 6 Punkte. Je 1 für zwei sachlich passende Argumente, je 1 für deren nachvollziehbare Stützung am bereitgestellten Material, 1 für die begründete Abwägung und 1 für eine verständliche zusammenhängende Gliederung. Alternative Positionen sind gleichberechtigt. Sprache erhält nur das genannte Verständlichkeitskriterium, sofern kein zusätzlicher Sprachlernzweck vereinbart ist. Widersprüche werden nach Kriterien statt durch pauschalen Gesamtabzug behandelt.",
+    "punktevertrag": "Eine eigene Erörterung zur Gestaltung eines fiktiven Schulhofs nutzt zwei kurze Materialien. Maximal 6 Punkte. Je 1 für zwei sachlich passende Argumente, je 1 für deren nachvollziehbare Stützung am bereitgestellten Material, 1 für die begründete Abwägung und 1 für eine verständliche zusammenhängende Gliederung. Alternative Positionen sind gleichberechtigt. Innerhalb dieses Beispielrasters wird Sprache nur über das genannte Verständlichkeitskriterium erfasst. Die sechs Punkte sind kein vollständiger schulischer Gesamtnotenschlüssel. Eine nach Schulart, Fach und Prüfungsform erforderliche zusätzliche Sprachbewertung ist gesondert unter Beachtung bewilligten Notenschutzes festzulegen. Widersprüche werden nach Kriterien statt durch pauschalen Gesamtabzug behandelt.",
     "barrierefreiheit": "Gut beschrifteter Editor, erkennbare Absätze, nutzbarer Fokus und erreichbare Quellen. Hilfsmittel und Nachteilsausgleich vorab bestimmen. Eine mündliche Antwort kann Inhalt zeigen, aber nicht ohne Prüfung dieselbe schriftliche Textkompetenz.",
     "geraete": "Lange Antwort auf der tatsächlichen Tastatur erproben. Bildschirmtastatur, externe Tastatur, Zwischenablage, Rechtschreibhilfe und Wiederaufnahme prüfen. Speicherrückmeldung muss den tatsächlichen Textstand bestätigen.",
     "passendes_beispiel": "Die Aufgabe bietet kurze verständliche Materialien und nennt Zweck, Adressat und die zu beurteilenden Leistungen. Verschiedene begründete Entscheidungen zum Schulhof sind zulässig.",
@@ -516,7 +516,9 @@
       "W22",
       "A27",
       "I01",
-      "I15"
+      "I15",
+      "D22",
+      "D18"
     ],
     "nachweisgrenze": "Eigene analytische Rubrik. Keine gemessene Zuverlässigkeit, kein pauschal optimaler Punktumfang und keine Gleichwertigkeit von Handschrift und beliebiger Tastatureingabe behauptet."
   },

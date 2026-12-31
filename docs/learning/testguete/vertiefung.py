@@ -8,10 +8,11 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import fundus
+import auswertung
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'vertiefung'
-VERSION = '2026-12-31.1'
+VERSION = '2026-12-31.2'
 DOMAINS = ('messung', 'formate', 'korrektur', 'faecher')
 DECISIONS = ('Beibehalten', 'Ändern', 'Kontext fehlt', 'Vorschlag', 'Offen')
 
@@ -68,7 +69,7 @@ def add_rule(db, row):
 
 def add_case(db, case_id, kind, role, family, context, task, response, decision, points, details):
     check(role in fundus.ROLES and decision in DECISIONS, 'Fallstatus ' + case_id)
-    check(all(v is None or (isinstance(v, (int, float)) and math.isfinite(v) and 0 <= v)
+    check(all(v is None or (not isinstance(v, bool) and isinstance(v, (int, float)) and math.isfinite(v) and 0 <= v)
               for v in points), 'Teilpunkte ' + case_id)
     check(None not in points or decision == 'Offen', 'Offene Teilpunkte ' + case_id)
     db.execute('INSERT INTO referenzfall VALUES (?,?,?,?,?,?,?,?,?,?,?)',
@@ -120,6 +121,8 @@ def build(db):
             quelle TEXT REFERENCES quelle, PRIMARY KEY(familie,quelle));
         CREATE TABLE antwortzuordnung(fall TEXT PRIMARY KEY REFERENCES referenzfall,
             familie TEXT REFERENCES antwortfamilie);
+        CREATE TABLE referenzklaerung(id TEXT PRIMARY KEY, fall TEXT REFERENCES referenzfall,
+            daten TEXT);
         CREATE TABLE regelabdeckung(fall TEXT REFERENCES referenzfall, regel TEXT REFERENCES regel,
             PRIMARY KEY(fall,regel));
         CREATE TABLE schwierig(id TEXT PRIMARY KEY, status TEXT, astra_bereit INTEGER, daten TEXT);
@@ -210,6 +213,10 @@ def build(db):
                      row['entwurf'], '', decision, [], dict(gruppe=group, variante=row))
             db.executemany('INSERT INTO regelabdeckung VALUES (?,?)',
                            [(case_id, r) for r in group['regeln']])
+    clarifications_file = DATA / 'pruefung' / 'antwortprobe-1' / 'klaerungen.json'
+    clarifications = load(clarifications_file) if clarifications_file.exists() else []
+    corrections = {r['fall']: r for r in clarifications}
+    check(len(corrections) == len(clarifications), 'Doppelte Referenzklärung')
     for file in sorted(DATA.glob('antwortbank-*/familien.json')):
         for group in load(file):
             metadata = {k: v for k, v in group.items() if k != 'antworten'}
@@ -220,7 +227,19 @@ def build(db):
                            [(group['id'], q) for q in group['quellen']])
             check(2 <= len(group['rubrik']) <= 4, 'Rubrikenanzahl ' + group['id'])
             for row in group['antworten']:
+                if row['id'] in corrections:
+                    clarification = corrections[row['id']]
+                    check(clarification['status'] == 'Sol-geklärt', 'Ungeklärter Referenzwechsel ' + row['id'])
+                    check(row['erwarteter_kriterienvektor'] == clarification['vorher']['punkte'],
+                          'Unpassende Ausgangsreferenz ' + row['id'])
+                    row = dict(row, erwarteter_kriterienvektor=clarification['nachher']['punkte'],
+                               erwartete_summe=clarification['nachher']['summe'],
+                               erwartete_handlung=clarification['nachher']['status'],
+                               kurzbeleg=clarification['begruendung'], referenzklaerung=clarification)
                 points = row['erwarteter_kriterienvektor']
+                auswertung.validate_vector(dict(id=row['id'], rubrik=[dict(max=r['max_punkte'])
+                                           for r in group['rubrik']]),
+                                           dict(status=row['erwartete_handlung'], punkte=points))
                 check(len(points) == len(group['rubrik']), 'Antwortkriterien ' + row['id'])
                 check(all(p is None or p <= r['max_punkte']
                           for p, r in zip(points, group['rubrik'])), row['id'])
@@ -230,13 +249,22 @@ def build(db):
                          group['kontext'], group['aufgabe'], row['antwort'],
                          row['erwartete_handlung'], points, dict(gruppe=metadata, variante=row))
                 db.execute('INSERT INTO antwortzuordnung VALUES (?,?)', (row['id'], group['id']))
+                if row['id'] in corrections:
+                    clarification = corrections[row['id']]
+                    db.execute('INSERT INTO referenzklaerung VALUES (?,?,?)',
+                               (clarification['id'], row['id'], as_json(clarification)))
                 db.executemany('INSERT INTO regelabdeckung VALUES (?,?)',
                                [(row['id'], r) for r in group['regeln']])
+    check(db.execute('SELECT count(*) FROM referenzklaerung').fetchone()[0] == len(clarifications),
+          'Referenzklärung ohne passende Antwort')
     pair_file = DATA / 'korrektur' / 'gegenpaare.json'
     if pair_file.exists():
         for group in load(pair_file)['paare']:
             for row in group['varianten']:
                 points = row['erwarteter_kriterienvektor']
+                auswertung.validate_vector(dict(id=row['id'], rubrik=[dict(max=r['max_punkte'])
+                                           for r in group['rubrik']]),
+                                           dict(status=row['erwartete_handlung'], punkte=points))
                 check(len(points) == len(group['rubrik']), 'Korrekturraster ' + row['id'])
                 check(all(p is None or p <= r['max_punkte']
                           for p, r in zip(points, group['rubrik'])), row['id'])
@@ -247,8 +275,10 @@ def build(db):
                          row['erwartete_handlung'], points, dict(gruppe=group, variante=row))
                 db.executemany('INSERT INTO regelabdeckung VALUES (?,?)',
                                [(row['id'], r) for r in group['regeln']])
-    key = {r['id']: r for r in load(DATA / 'pruefung' / 'unbekannt-schluessel.json')}
-    inputs = load(DATA / 'pruefung' / 'unbekannt-eingaben.json')
+    inputs, original_key = auswertung.frozen_pair(DATA / 'pruefung' / 'unbekannt-eingaben.json',
+                                                 DATA / 'pruefung' / 'unbekannt-schluessel.json')
+    auswertung.evaluate(inputs, original_key, original_key)
+    key = {r['id']: r for r in original_key}
     check(set(key) == {r['id'] for r in inputs}, 'Unvollständiger Referenzschlüssel')
     for row in inputs:
         expected = key[row['id']]
@@ -274,19 +304,34 @@ def build(db):
         name = file.name.removesuffix('-eingaben.json')
         frozen.append(('antwortprobe-1-' + name, file,
                        file.with_name(name + '-schluessel.json')))
+    frozen_data = {}
+    frozen_paths = {}
     for name, input_file, key_file in frozen:
+        manifest_file = (input_file.with_name(input_file.name.replace('-eingaben.json', '-manifest.json'))
+                         if name.startswith('antwortprobe-1-') else None)
+        frozen_inputs, frozen_key = auswertung.frozen_pair(input_file, key_file, manifest_file)
+        auswertung.evaluate(frozen_inputs, frozen_key, frozen_key)
+        frozen_data[name] = (frozen_inputs, frozen_key)
+        frozen_paths[name] = input_file
         db.execute('INSERT INTO pruefstand VALUES (?,?,?,?)',
                    (name, hashlib.sha256(input_file.read_bytes()).hexdigest(),
                     hashlib.sha256(key_file.read_bytes()).hexdigest(), str(input_file.relative_to(ROOT))))
-        for row in load(key_file):
+        for row in frozen_key:
             db.execute('INSERT INTO prueferwartung VALUES (?,?,?,?,?)',
                        (name, row['id'], row['status'], as_json(row['punkte']), as_json(row)))
+    for row in clarifications:
+        stage = db.execute('SELECT eingabe_sha256,schluessel_sha256 FROM pruefstand WHERE id=?',
+                           (row['pruefstand'],)).fetchone()
+        check(stage == (row['eingabe_sha256'], row['schluessel_sha256']),
+              'Referenzklärung gehört zu anderem Prüfstand ' + row['id'])
     review_files = list(DATA.glob('pruefung/urteil-?.json'))
     review_files += list(DATA.glob('pruefung/antwortprobe-1/*-urteil-?.json'))
     for file in sorted(review_files):
         review = load(file)
         stage = ('antwortprobe-1-' + file.stem.rsplit('-urteil-', 1)[0]
                  if file.parent.name == 'antwortprobe-1' else 'einzelprobe-40')
+        auswertung.verify_review_metadata(frozen_paths[stage], file)
+        auswertung.evaluate(*frozen_data[stage], review)
         for row in review:
             check(row['status'] in DECISIONS, 'Urteilsstatus ' + row['id'])
             db.execute('INSERT INTO gegenpruefung VALUES (?,?,?,?,?,?)',

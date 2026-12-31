@@ -1,6 +1,6 @@
 # Quellen im aktuellen Wissensstand
 
-Fassung 2026-12-31.1. 170 Karten. Gezielte Nachprüfungen sind berücksichtigt. Der historische Ausgangsbestand bleibt in quellen.json und der Git-Historie erhalten.
+Fassung 2026-12-31.2. 170 Karten. Gezielte Nachprüfungen sind berücksichtigt. Der historische Ausgangsbestand bleibt in quellen.json und der Git-Historie erhalten.
 
 ## A01
 

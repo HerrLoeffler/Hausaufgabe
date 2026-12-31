@@ -1,0 +1,63 @@
+[
+  {
+    "id": "RK-GP04-09-20261231",
+    "fall": "WB-GP04-09",
+    "status": "Sol-geklärt",
+    "festgehalten_am": "2026-12-31T00:34:08Z",
+    "pruefstand": "antwortprobe-1-deutsch-gpg",
+    "vorher": {
+      "punkte": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "summe": 0,
+      "status": "Vorschlag"
+    },
+    "nachher": {
+      "punkte": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "summe": 1,
+      "status": "Vorschlag"
+    },
+    "begruendung": "„Prognose“ ordnet die erfragte Zahl im eindeutigen Materialkontext richtig als erwarteten Zukunftswert ein. Der vollständige Punktevertrag erlaubt Kurzantworten und verlangt für K4 nur richtige Erkenntnisart und Zeitrichtung. Eine zusätzliche ausgeschriebene Verneinung war nicht als Punktbedingung vereinbart. Die Zahlen- und Wortliste erfüllt die übrigen drei Vergleichs- und Begründungskriterien weiterhin nicht.",
+    "belege": [
+      "antwortbank-deutsch-gpg/GP04-09-klaerung.json",
+      "pruefung/antwortprobe-1/deutsch-gpg-eingaben.json",
+      "pruefung/antwortprobe-1/deutsch-gpg-schluessel.json",
+      "pruefung/antwortprobe-1/deutsch-gpg-urteil-a.json",
+      "pruefung/antwortprobe-1/deutsch-gpg-urteil-b.json"
+    ],
+    "eingabe_sha256": "8099b5968d64f27e9ccb1e1a2c8d1a1bac36b5e962ab69ec1c0653991ce66275",
+    "schluessel_sha256": "fc5a14e6a90cc5c92865b76408f9182f1fe0b73c0e1bd2f6445458dd6c910da7",
+    "urteile": [
+      {
+        "durchgang": "deutsch-gpg-urteil-a",
+        "punkte": [
+          0,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "durchgang": "deutsch-gpg-urteil-b",
+        "punkte": [
+          0,
+          0,
+          0,
+          1
+        ]
+      }
+    ],
+    "astra_benoetigt": false,
+    "astra_begruendung": "Beide getrennten Prüfer, die anschließende Herkunftsklärung und der Vertragsabgleich im Hauptchat stimmen begründet überein. Keine nach Sol ungelöste wichtige Frage.",
+    "historie": "Originalbank, eingefrorene Eingaben, Schlüssel und Urteilsdateien bleiben unverändert. Nur der aktuelle Referenzfall erhält die belegte Berichtigung. Ursprüngliche Vergleichswerte bleiben 102/103 Vektoren im Bereich Deutsch/GPG pro Durchgang.",
+    "grenze": "Nachträgliche informierte Adjudikation innerhalb derselben angeforderten Modellfamilie. Keine neue unabhängige Gegenprüfung, Lehrkraftreferenz oder Schulvalidierung."
+  }
+]

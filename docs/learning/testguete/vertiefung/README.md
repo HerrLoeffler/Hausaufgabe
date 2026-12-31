@@ -1,19 +1,21 @@
 # Vertiefter Wissensfundus für digitale Leistungsnachweise
 
-GC-PEDAGOGY-KB-01, Fassung 2026-12-31.1. Die Vertiefung ergänzt den bisherigen Fundus um fachbezogene Anforderungen, Formatprofile, Quellenprüfungen und konkrete Gegenfälle. Sämtliche Aufgaben, Antworten und Zahlenbeispiele sind eigene synthetische Entwürfe. Ihre fachliche Erprobung ist von einer Messung der Produktqualität und einer schulischen Abnahme zu unterscheiden.
+GC-PEDAGOGY-KB-01, Fassung 2026-12-31.2. Die Vertiefung ergänzt den bisherigen Fundus um fachbezogene Anforderungen, Formatprofile, Quellenprüfungen und konkrete Gegenfälle. Sämtliche Aufgaben, Antworten und Zahlenbeispiele sind eigene synthetische Entwürfe. Ihre fachliche Erprobung ist von einer Messung der Produktqualität und einer schulischen Abnahme zu unterscheiden.
 
-Der Bestand enthält 170 Quellenkarten, 160 ausdrücklich fallgestützte Regeln, 20 Formate und sechs Fachprofile. Die neuen 356 Fälle bestehen aus 158 offen geschlüsselten Gegenpaaren mit 316 Varianten und 40 neuen Einzelbeispielen. Die 30 historischen T-Fälle bleiben zusätzlich erhalten. Verwandte Antworten derselben Aufgabe sind keine unabhängigen neuen Schülerleistungen.
+Der Bestand enthält 170 Quellenkarten, 160 ausdrücklich fallgestützte Regeln, 20 Formate und sechs Fachprofile. Die 692 neuen Fälle bestehen aus 158 offen geschlüsselten Gegenpaaren mit 316 Varianten, 40 neuen Einzelbeispielen und 336 weiteren Antwortvarianten aus 30 Aufgabenfamilien. Die 30 historischen T-Fälle bleiben zusätzlich erhalten. Verwandte Antworten derselben Aufgabe sind keine unabhängigen neuen Schülerleistungen.
 
 ## Was zuerst lesen
 
 | Anliegen | Einstieg |
 |---|---|
+| Ergebnis und Grenzen der Vertiefung verstehen | [Abnahme des Wissensstands](ABNAHME.md) |
 | Einen Test vorbereiten | [Lernziele, Belege und Punktverteilung](../praxis.md), danach das passende [Fachprofil](faecher/faecher.json) |
 | Ein digitales Format auswählen | [20 Formatprofile](formate/formate.json) und [Begründungen](formate/vertiefung.md) |
 | Zuverlässigkeit und Notengrenzen verstehen | [Vertiefung zur Messung](messung/vertiefung.md) |
 | Teilpunkte und Freitext korrigieren | [Korrekturgrundlagen](korrektur/vertiefung.md) und [Evaluationsprotokoll](korrektur/evaluationsprotokoll.md) |
 | Eine Regel hinterfragen | [Entwicklungsgegenpaare](pruefung/regelgegenpaare.json), [Vertiefungsgegenpaare](pruefung/spezialgegenpaare.json) und Quellenkarten |
 | Gegenprüfungen nachvollziehen | [Prüfprotokoll](pruefung/PRUEFPROTOKOLL.md), [Ergebnisse](pruefung/ergebnisse.json), [Quellenaudit](audit/audit.md) und [Fallabnahme](fallabnahme/audit.md) |
+| Fachliche Antwortvarianten prüfen | [30 Aufgabenfamilien und sechs getrennte Gegenprüfungen](pruefung/antwortprobe-1/README.md) mit unveränderten Schlüsseln und dokumentierter Referenzberichtigung |
 | Schwierige Fälle einordnen | [Auswahlverfahren](ASTRA_VERFAHREN.md) und [aktuelle Liste](pruefung/schwierige-faelle.json) |
 | Künftige Figuren anschließen | [Nutzungsvertrag](NUTZUNGSVERTRAG.md) und der lokale Builder `../vertiefung.py` |
 
@@ -57,6 +59,10 @@ Unsicherheitswerte und wiederholte Einigkeit werden am konkreten Auftrag geprüf
 Die zwei getrennten Sol-Aufträge erhielten nur die 40 neuen Eingaben und keinen Schlüssel oder lösungsverratende Kapitel. Beide stimmen bei 40 Handlungskategorien, 24 vollständigen Kriterienvektoren und 56 Einzelkriterien mit dem vorher festgelegten Referenzentwurf überein. Für Emmi sind geeignete Entwürfe, mangelhafte Entwürfe und fehlender Kontext mit je vier Fällen vertreten. Ständiges „Ändern“ träfe deshalb vier von zwölf Kategorien.
 
 Die eigens angefertigten Referenzen sind fachliche Entwürfe des Fachchats. Eine unabhängig vorab angefertigte Lehrkraftreferenz fehlt weiterhin. Alle 356 neuen Varianten wurden zusätzlich mit offenem Schlüssel inhaltlich gelesen. Drei Präzisierungen an Entwicklungsbeispielen wurden übernommen. Diese Inhaltsabnahme ist keine weitere verdeckte Erfolgsquote.
+
+Die anschließenden 30 Aufgabenfamilien haben je zwei getrennte Prüfungen ihrer 336 Antworten erhalten. Pro Durchgang sind das 1.151 Kriterienentscheidungen, davon 1.143 numerische und acht offene. Gegen den eingefrorenen Entwurf stimmen jeweils 335 vollständige Vektoren und 1.142 numerische Kriterien überein. Alle Handlungskategorien und offenen Kriterien stimmen überein. Die einzige Abweichung ist derselbe Referenzfehler in WB-GP04-09. Beide Prüfer erkannten „Prognose“ als richtige knappe Erkenntnisbezeichnung. Eine anschließende Klärung am vollständigen Vertrag bestätigt diesen Punkt. Die aktuelle Referenz enthält [0,0,0,1], der historische Schlüssel behält [0,0,0,0]. Die ursprünglichen Vergleichswerte werden dadurch nicht rückwirkend erhöht. [Protokoll, Nenner und Berichtigung](pruefung/antwortprobe-1/README.md).
+
+Diese Prüfung verwendet vollständige bekannte Bewertungsverträge, die gleiche angeforderte Modellfamilie und künstlich entworfene Antwortausprägungen. Sie kann weder gemeinsame Modellfehler ausschließen noch Schwierigkeit, Notengrenzen oder Fairness in einer Schulklasse messen. Eine Lehrkraftreferenz und die anschließende Erprobung sind eigenständige nächste Nachweise.
 
 Für den nächsten Praxisschritt ist ein kleines geeignetes Pilotdesign vorbereitet. Dabei werden Erzeugung, Überarbeitung, Korrektur und menschliche Kontrolle jeweils an der beobachteten Aufgabe geprüft. Zahlen aus synthetischen Fällen werden nicht als Schulgenauigkeit ausgegeben.
 

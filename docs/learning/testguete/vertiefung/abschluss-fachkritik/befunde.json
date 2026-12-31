@@ -1,0 +1,133 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "fachauftrag": "/root/abschluss_fachkritik",
+  "stand_utc": "2026-12-31T00:33:48.702636+00:00",
+  "requested": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "actual": {
+    "model": "unknown",
+    "reasoning_effort": "unknown"
+  },
+  "bewertung": {
+    "wert": 9,
+    "skala": 10,
+    "umfang": "Fachliche Eignung des gelesenen Dokumentationsbestands als Wissensgrundlage nach kleinen Profilpräzisierungen; keine Bewertung des GradeCrew-Gesamtprojekts oder einer Produktversion",
+    "grund": "Tragfähige Kerndefinitionen, konkrete Gegenbeispiele und Betriebsentscheidungen; unabhängige schulische Referenz und reale Erprobung bleiben ausdrücklich offen."
+  },
+  "schwere_neue_befunde": [],
+  "befunde": [
+    {
+      "id": "AF01",
+      "prioritaet": "P2",
+      "art": "Wiederverwendungsrisiko im eigenständig abrufbaren Profil",
+      "datei": "docs/learning/testguete/vertiefung/formate/formate.json",
+      "zeile": 503,
+      "stelle": "F18.punktevertrag",
+      "aktueller_wortlaut": "Eine eigene Erörterung zur Gestaltung eines fiktiven Schulhofs nutzt zwei kurze Materialien. Maximal 6 Punkte. Je 1 für zwei sachlich passende Argumente, je 1 für deren nachvollziehbare Stützung am bereitgestellten Material, 1 für die begründete Abwägung und 1 für eine verständliche zusammenhängende Gliederung. Alternative Positionen sind gleichberechtigt. Sprache erhält nur das genannte Verständlichkeitskriterium, sofern kein zusätzlicher Sprachlernzweck vereinbart ist. Widersprüche werden nach Kriterien statt durch pauschalen Gesamtabzug behandelt.",
+      "befund": "Die Beschränkung der Sprachbewertung ist nur von einem zusätzlichen vereinbarten Sprachlernzweck abhängig gemacht. Als isoliert übernommener vollständiger Bewertungsvertrag kann das in einem benoteten schriftlichen Leistungsnachweis der bayerischen Mittelschule eine vorgeschriebene gesonderte Sprachbewertung verdrängen. Das Hauptkapitel digital.md Abschnitt 6 und Regel K06 behandeln diesen Vorrang bereits richtig. Es fehlt kein allgemeines Rechtskapitel.",
+      "konkreter_gegenfall": "F18 wird als gesamter Schlüssel einer benoteten schriftlichen Deutsch-Erörterung übernommen; außer Verständlichkeit wird keine Sprachrichtigkeit berücksichtigt, weil kein weiterer Sprachlernzweck vereinbart wurde.",
+      "beleg": [
+        {
+          "id": "D22",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BayMSO-13",
+          "fundstelle": "§ 13 Abs. 1 Satz 2; amtlicher Text ab 15.12.2026, am 31.12.2026 gezielt geöffnet"
+        },
+        {
+          "id": "D18",
+          "url": "https://www.gesetze-bayern.de/Content/Document/BaySchO2016-34",
+          "fundstelle": "§ 34, besonders Abs. 7; amtlicher Text ab 17.11.2026, am 31.12.2026 gezielt geöffnet"
+        }
+      ],
+      "vorgeschlagener_feldersatz": "Eine eigene Erörterung zur Gestaltung eines fiktiven Schulhofs nutzt zwei kurze Materialien. Maximal 6 Punkte. Je 1 für zwei sachlich passende Argumente, je 1 für deren nachvollziehbare Stützung am bereitgestellten Material, 1 für die begründete Abwägung und 1 für eine verständliche zusammenhängende Gliederung. Alternative Positionen sind gleichberechtigt. Innerhalb dieses Beispielrasters wird Sprache nur über das genannte Verständlichkeitskriterium erfasst. Die sechs Punkte sind kein vollständiger schulischer Gesamtnotenschlüssel. Eine nach Schulart, Fach und Prüfungsform erforderliche zusätzliche Sprachbewertung ist gesondert unter Beachtung bewilligten Notenschutzes festzulegen. Widersprüche werden nach Kriterien statt durch pauschalen Gesamtabzug behandelt.",
+      "zusaetzliche_kleine_aenderung": {
+        "feld": "F18.quellen",
+        "bestehend": [
+          "W01",
+          "W13",
+          "W22",
+          "A27",
+          "I01",
+          "I15"
+        ],
+        "ergaenzen_vorhandene_ids": [
+          "D22",
+          "D18"
+        ]
+      },
+      "abnahme": "F18 eigenständig lesen: analytische Beispielpunkte bleiben erhalten; zusätzliche schulische Sprachbewertung und bewilligter Notenschutz sind ausdrücklich getrennt. Keine automatische Abzugsregel ableiten.",
+      "status": "Vorschlag an Hauptchat; hier keine Quelldatei verändert",
+      "astra_bedarf": false
+    },
+    {
+      "id": "AF02",
+      "prioritaet": "P3",
+      "art": "Redaktionelle Konsistenz zwischen Musterauftrag und Raster",
+      "datei": "docs/learning/testguete/vertiefung/faecher/faecher.json",
+      "zeile": 60,
+      "stelle": "SB04.beispiel, im Verhältnis zu SB04.punktevertrag Zeile 59",
+      "aktueller_wortlaut": "Schreibe deiner Austauschpartnerin eine kurze Nachricht. Dein Bus hat Verspätung. Frage, wo ihr euch später trefft. „Hi Mia, my bus is late. Where can we meet later?“ erfüllt die drei genannten Inhalts-/Adressatenkriterien.",
+      "zugehoeriger_punktevertrag_wortlaut": "Eigener Vorschlag. EN1 ist die verständliche Mitteilung der Verspätung, EN2 die konkrete Rückfrage nach einem neuen Treffpunkt und EN3 die in der Aufgabe verlangte passende Anrede. Sprachliche Mittel erhalten nur nach offenem Raster weitere Punkte.",
+      "befund": "Der Punktevertrag bezeichnet die passende Anrede als in der Aufgabe verlangt. Der Musterauftrag nennt sie nicht ausdrücklich. Bei mitgegebenem Raster kann sie trotzdem transparent sein; ein tatsächlich verborgener Punkt oder falsches Schülerurteil ist damit nicht bewiesen. Beim Kopieren nur des Musterauftrags entsteht eine vermeidbare Lücke.",
+      "konkreter_gegenfall": "Eine knappe Nachricht ohne Anrede erfüllt den allein kopierten Auftrag; das später verwendete Raster verlangt dennoch EN3.",
+      "beleg": [
+        {
+          "id": "M01",
+          "url": "https://www.testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf",
+          "fundstelle": "Standard 4.16, gedruckte S. 90–91, am 31.12.2026 gezielt geöffnet; Aufgabenanweisung und zugängliche Bewertungskriterien gemeinsam betrachten"
+        }
+      ],
+      "vorgeschlagener_feldersatz": "Schreibe deiner Austauschpartnerin eine kurze Nachricht. Beginne mit einer passenden persönlichen Anrede. Dein Bus hat Verspätung. Frage, wo ihr euch später trefft. „Hi Mia, my bus is late. Where can we meet later?“ erfüllt die drei genannten Inhalts-/Adressatenkriterien.",
+      "abnahme": "Musterauftrag und drei Kriterien nennen dieselben Handlungen. Die in der Antwortbank EN03 bereits ausdrücklich verlangte Begrüßung braucht keine Änderung.",
+      "status": "Vorschlag an Hauptchat; hier keine Quelldatei verändert",
+      "astra_bedarf": false
+    },
+    {
+      "id": "AF03",
+      "prioritaet": "P3",
+      "art": "Falscher grammatischer Fachbegriff in einem Beispielfeld",
+      "datei": "docs/learning/testguete/vertiefung/formate/formate.json",
+      "zeile": 144,
+      "stelle": "F06.passendes_beispiel",
+      "aktueller_wortlaut": "Die Stämme gehen und schreiben sind genannt. Ziel ist die im Unterricht geübte Präteritumbildung in einem verständlichen Zusammenhang. Genau diese Formen werden beurteilt.",
+      "befund": "gehen und schreiben sind Infinitive, keine Wortstämme. Der Punktevertrag F06 nennt sie bereits korrekt als Infinitive; der Restfehler steht nur im Beispielfeld. Die Präteritumsformen ging und schrieb sind richtig.",
+      "konkreter_gegenfall": "Das eigenständig gelesene Profil übernimmt die falsche Bezeichnung in eine Grammatikaufgabe.",
+      "beleg": [
+        {
+          "id": "lokaler Sprachbefund",
+          "fundstelle": "F06.punktevertrag nennt die vorgegebenen Infinitive korrekt; für diese elementare Begriffskorrektur keine neue Quellenkarte erforderlich"
+        }
+      ],
+      "vorgeschlagener_feldersatz": "Die Infinitive gehen und schreiben sind genannt. Ziel ist die im Unterricht geübte Präteritumbildung in einem verständlichen Zusammenhang. Genau diese Formen werden beurteilt.",
+      "abnahme": "In F06 stehen in Punktevertrag und Beispielfeld übereinstimmend Infinitive; keine Änderung an Punktwerten oder eingefrorenen Gegenprüfungen.",
+      "status": "Vorschlag an Hauptchat; hier keine Quelldatei verändert",
+      "astra_bedarf": false
+    }
+  ],
+  "bekannter_befund": {
+    "fall": "WB-GP04-09",
+    "aktueller_gelesener_schluessel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "begruendete_klaerung": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "status": "Bereits vom Hauptchat mitgeteilt und in GP04-09-klaerung.json begründet. Keine neue Entdeckung; historische Schlüssel und ursprüngliche Ergebnisse unverändert erhalten. Übernahme der neuen Referenz durch Hauptchat noch zu belegen."
+  },
+  "astra_kandidaten": [],
+  "grenzen": [
+    "Offene Inhaltskritik mit bekannten Schlüsseln, keine zusätzliche Blindprobe oder Erfolgsquote.",
+    "Keine Volltext-Neuprüfung sämtlicher Quellenkarten.",
+    "Keine neue Literatur-Stückzahlrecherche.",
+    "Keine empirische Prüfung von Lernenden, Lehrkräften, Produktfiguren oder Geräten.",
+    "Kein Git-, Runtime-, CI-, Integrations- oder Deploymentvorgang in diesem Unterauftrag.",
+    "Nur neue Dateien unter vertiefung/abschluss-fachkritik/ geschrieben."
+  ]
+}

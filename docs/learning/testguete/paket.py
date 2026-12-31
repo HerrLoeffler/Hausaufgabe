@@ -49,7 +49,8 @@ def catalogue(db):
         rubric = data.get('eingabe', {}).get('rubrik', data.get('gruppe', {}).get('rubrik', []))
         if rubric:
             parts.append('Rubrik\n' + '\n'.join(
-                r['id'] + ' — ' + r.get('regel', r.get('kriterium', '')) for r in rubric))
+                r['id'] + ' · höchstens ' + str(r.get('max', r.get('max_punkte'))) + ' Punkte — '
+                + r.get('regel', r.get('kriterium', '')) for r in rubric))
         contract = data.get('gruppe', {}).get('punktevertrag')
         if contract:
             parts.append('Bewertungsvertrag\n' + vertiefung.context_text(contract))
@@ -71,6 +72,12 @@ def catalogue(db):
         vector = json.loads(row['teilpunkte'])
         if vector:
             detail = 'Kriterienpunkte ' + json.dumps(vector, ensure_ascii=False) + '\n\n' + detail
+        clarification = variant.get('referenzklaerung')
+        if clarification:
+            detail += ('\n\nDokumentierte Referenzberichtigung\nUrsprünglicher eingefrorener Vektor '
+                       + json.dumps(clarification['vorher']['punkte'])
+                       + '\nDie ursprünglichen Prüfergebnisse bleiben gegen diesen historischen Schlüssel erhalten. '
+                       + clarification['id'])
         refs = [r[0] for r in db.execute('SELECT regel FROM regelabdeckung WHERE fall=? ORDER BY regel', (row['id'],))]
         subject = data.get('eingabe', {}).get('fach', data.get('gruppe', {}).get('fach', ''))
         title = ' · '.join(v for v in (row['art'], subject, row['familie']) if v)
@@ -202,7 +209,8 @@ def export(output, revision):
         writer.writerow(['Fall-ID', 'Rolle', 'Fach', 'Auftrag', 'Kontext', 'Rubrik', 'Antwort oder Entwurf',
                          'Eigenes Urteil', 'K1', 'K2', 'K3', 'K4', 'Belege und offene Fragen'])
         for row in vertiefung.load(vertiefung.DATA / 'pruefung' / 'unbekannt-eingaben.json'):
-            rubric = '\n'.join(r['id'] + ' — ' + r['regel'] for r in row.get('rubrik', []))
+            rubric = '\n'.join(r['id'] + ' · höchstens ' + str(r['max']) + ' Punkte — ' + r['regel']
+                               for r in row.get('rubrik', []))
             writer.writerow([row['id'], row['rolle'], row['fach'], row['auftrag'], row['kontext'], rubric,
                              row.get('antwort', row.get('entwurf', '')), '', '', '', '', '', ''])
     bank_csv = output / 'Antwortbank-Lehrkraftbogen.csv'
@@ -213,7 +221,8 @@ def export(output, revision):
         for row in bank_rows:
             data = json.loads(row['daten'])
             group, answer = data['gruppe'], data['variante']
-            rubric = '\n'.join(r['id'] + ' — ' + r['kriterium'] for r in group['rubrik'])
+            rubric = '\n'.join(r['id'] + ' · höchstens ' + str(r['max_punkte']) + ' Punkte — ' + r['kriterium']
+                               for r in group['rubrik'])
             writer.writerow([row['id'], row['familie'], group['fach'], row['auftrag'], row['kontext'],
                              vertiefung.context_text(group['punktevertrag']), rubric, row['antwort'],
                              vertiefung.context_text(answer.get('eingangsstatus', 'Vollständige synthetische Antwort laut Material')),
@@ -225,7 +234,7 @@ def export(output, revision):
               'Lehrkraft-Referenzbogen.csv ist ein leerer Bogen ohne Erwartungsschlüssel.\n\n'
               'Antwortbank-Lehrkraftbogen.csv enthält zusätzlich die neuen Antwortfamilien ohne Erwartungspunkte.\n\n'
               f"{inventory['quelle']} Quellenkarten, {inventory['regel']} Regeln, {formats} Formate, {subjects} Fächer.\n"
-              f"{inventory['referenzfall']} neue Fälle, {old_cases} historische Fälle, {answers} zusätzliche Antwortvarianten.\n"
+              f"{inventory['referenzfall']} neue Fälle einschließlich {answers} Antwortvarianten, zusätzlich {old_cases} historische Fälle.\n"
               'Synthetische Entwicklungsfälle und Modellgegenprüfungen ergeben keine Schulgenauigkeit.\n'
               'Eine unabhängige Lehrkraftreferenz und Produktanbindung stehen weiterhin aus.\n'
               'Quellstand ' + revision + '. Stufe branch_only.\n')

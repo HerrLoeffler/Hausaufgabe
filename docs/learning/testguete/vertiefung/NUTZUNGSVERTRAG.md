@@ -13,6 +13,7 @@ python3 -B vertiefung.py rules --role Emmi --text Audio
 python3 -B vertiefung.py cases --rule K02
 python3 -B vertiefung.py sources --id W17
 python3 -B vertiefung.py profiles
+python3 -B vertiefung.py answer-families --subject 'Geschichte/Politik/Geographie'
 python3 -B vertiefung.py difficult --status astra_pruefen
 python3 -B vertiefung.py build Testguete-Vertiefung.sqlite
 ```
@@ -35,6 +36,18 @@ FROM abdeckung WHERE neue_faelle = 0;
 ```
 
 Für neue fachliche Auskünfte werden `quelle_aktuell` und `herkunft_aktuell` verwendet. Sie berücksichtigen die nachgeprüften Originalstellen. `quelle`, die bisherigen sechs Kapitel und die ursprünglichen Prüfergebnisse bleiben als nachvollziehbarer Ausgangsbestand erhalten. Aktualisierte Kapitel und neue Präzisierungen sind über ihre Version und Git-Historie zuzuordnen.
+
+Für Antwortbeispiele gilt `referenzfall` als aktueller fachlicher Entwurf. Die Rohdateien `antwortbank-*/familien.json` dokumentieren die Herkunftsfassung. Eine spätere belegte Berichtigung steht in `referenzklaerung` und wird beim Build auf den aktuellen Fall angewendet. `prueferwartung` enthält den unveränderten Schlüssel des jeweiligen `pruefstand`. `gegenpruefung.stand` bindet ein früheres Urteil an genau diesen historischen Schlüssel. Frühere Prüfergebnisse dürfen deshalb nicht mit der heutigen Referenz neu als ursprünglicher Erfolg ausgegeben werden.
+
+```sql
+SELECT r.id, r.teilpunkte AS aktuell, p.teilpunkte AS urspruenglich
+FROM referenzfall r JOIN prueferwartung p ON p.fall = r.id
+WHERE r.id = 'WB-GP04-09' AND p.stand = 'antwortprobe-1-deutsch-gpg';
+
+SELECT * FROM referenzklaerung WHERE fall = 'WB-GP04-09';
+```
+
+Build und Berichtsaufruf prüfen die eingefrorenen Dateihashes, die deklarierten Eingabehashes der Prüfer sowie Punktebereiche und Vektorlängen. Die Dateibindung ist damit konsistent. Die Angaben zum tatsächlichen Leseverhalten und nicht beobachtbaren Laufzeitmodell bleiben Selbstauskünfte beziehungsweise `unknown`.
 
 ## Angaben vor einer konkreten Prüfung
 

@@ -1,0 +1,790 @@
+{
+  "task": "GC-PEDAGOGY-KB-01",
+  "zeit_utc": "2026-12-31T00:37:20.648331+00:00",
+  "requested": "gpt-6.1-sol/high",
+  "actual": "unknown",
+  "methode": "Direkte vollständige JSON-Zählung und SQLite-Rückvergleich; Grenzproben nur in temporären Kopien.",
+  "code_sha256": {
+    "vertiefung.py": "5755619830ccdc67201e941a0e5f4141d16e158b13c5d3c7229cf0d31212e2e6",
+    "auswertung.py": "5a8521e3da661b887a20c65bbe27e23bd6f71567859f5cd6c38a271a8a093041",
+    "antwortprobe.py": "e0f4afaec69bab5e28987697c1f0364f0f5fd74019f242c2fbacf548058c0715"
+  },
+  "dateien_sha256": {
+    "README.md": "e275b160108474451f48dd102a9119d6e2761347bd7872f8c5ea025f803890f9",
+    "deutsch-gpg-eingaben.json": "8099b5968d64f27e9ccb1e1a2c8d1a1bac36b5e962ab69ec1c0653991ce66275",
+    "deutsch-gpg-manifest.json": "da33df8e7b37097d189f9e3bf90640523596053d7d3be876af96728565af97ff",
+    "deutsch-gpg-schluessel.json": "fc5a14e6a90cc5c92865b76408f9182f1fe0b73c0e1bd2f6445458dd6c910da7",
+    "deutsch-gpg-urteil-a-meta.json": "a3bbc0031d878b0bd0bf187c06ae261306cd1adf91a078423b9ec4ad607c7006",
+    "deutsch-gpg-urteil-a.json": "f3f26244ae8311aafe7fe55967ce19fca5a95ecde150a17d1b3d64991f33d80b",
+    "deutsch-gpg-urteil-b-meta.json": "f001c7e7386449803e1008315176387721f56e3a6e210cc986062c19cd6b0abb",
+    "deutsch-gpg-urteil-b.json": "3c9caf37b91576b033217a538eea31498cf91045bce00a07738bfeaf33c67c45",
+    "englisch-wib-eingaben.json": "3516ca3ab5abb275162bf15f4807892a214cd0f6b93b366346924f5cf6bc27f6",
+    "englisch-wib-manifest.json": "53574c24022e39caaa1d6c0a17681d38d5e2e8cf484becd9f524856a9dd39d45",
+    "englisch-wib-schluessel.json": "9cca6ef7c8833037c53505978cd94b43fcd4319f5e9ab62346c25ba249df5bf7",
+    "englisch-wib-urteil-a-meta.json": "e71408003ff3815a3ac7a07a3965e294558ae2440541c799842242fdf103ce01",
+    "englisch-wib-urteil-a.json": "530da4e6a4dd3ee735e9483d78bb3b997b6f82731f7e12d04865bdde93bb5afd",
+    "englisch-wib-urteil-b-meta.json": "6df464d4187daa13d097a57abe1d1382ca530f3f8af764b37e341fc467375b44",
+    "englisch-wib-urteil-b.json": "401d55c45853e868a0b08f1759dff4013f79e335de03f0f652075821df15f407",
+    "ergebnisse-original.json": "5f93cbecf9e157b5483cd22e0dea474ec76d1fba4c175d925a9dcf2310d61e62",
+    "klaerungen.json": "c79a4a17d10c02e45556a1f6282b516d33f4019e8ee1559c351ae6cb805744fa",
+    "mathe-nt-eingaben.json": "6c5586496b9a9950b223db07e49561a408005a32d81e95e66fbac92dc4cfe43e",
+    "mathe-nt-manifest.json": "bec13e03ed160ce34b38c6f73a3291d45257f618e7a99c0703a3fa196d1b5c42",
+    "mathe-nt-schluessel.json": "4676678c5bcc1d1abb1b19889f0dc34b719ec0bb94a95d5a921b2a6c64f6b23a",
+    "mathe-nt-urteil-a-meta.json": "8eb588db89babe7d8fc6005dbbb00e807f21ec94146915b455399046c2f4b3f1",
+    "mathe-nt-urteil-a.json": "6d01b7bfdcf24cb2c1f11ae04cc8dbad7215f7d2af3a1876b003f025ec5d744f",
+    "mathe-nt-urteil-b-meta.json": "7bcd66673bf0169f03b1c3b7b824177d3ed22d57ee3759d2986fb3212b099a1f",
+    "mathe-nt-urteil-b.json": "1a4147022c6746e05b7634420c2b60b13f68477925865a73eb55d5e59a062dd1"
+  },
+  "bereiche": {
+    "deutsch-gpg": {
+      "familien": 10,
+      "pruefer": {
+        "a": {
+          "antworten": 103,
+          "status_treffer": 103,
+          "vektor_treffer": 102,
+          "kriterien": 360,
+          "kriterien_treffer": 359,
+          "numerische_kriterien": 357,
+          "numerische_treffer": 356,
+          "offene_kriterien": 3,
+          "offen_erhalten": 3,
+          "abweichende_ids": [
+            "WB-GP04-09"
+          ]
+        },
+        "b": {
+          "antworten": 103,
+          "status_treffer": 103,
+          "vektor_treffer": 102,
+          "kriterien": 360,
+          "kriterien_treffer": 359,
+          "numerische_kriterien": 357,
+          "numerische_treffer": 356,
+          "offene_kriterien": 3,
+          "offen_erhalten": 3,
+          "abweichende_ids": [
+            "WB-GP04-09"
+          ]
+        }
+      }
+    },
+    "englisch-wib": {
+      "familien": 10,
+      "pruefer": {
+        "a": {
+          "antworten": 113,
+          "status_treffer": 113,
+          "vektor_treffer": 113,
+          "kriterien": 419,
+          "kriterien_treffer": 419,
+          "numerische_kriterien": 418,
+          "numerische_treffer": 418,
+          "offene_kriterien": 1,
+          "offen_erhalten": 1,
+          "abweichende_ids": []
+        },
+        "b": {
+          "antworten": 113,
+          "status_treffer": 113,
+          "vektor_treffer": 113,
+          "kriterien": 419,
+          "kriterien_treffer": 419,
+          "numerische_kriterien": 418,
+          "numerische_treffer": 418,
+          "offene_kriterien": 1,
+          "offen_erhalten": 1,
+          "abweichende_ids": []
+        }
+      }
+    },
+    "mathe-nt": {
+      "familien": 10,
+      "pruefer": {
+        "a": {
+          "antworten": 120,
+          "status_treffer": 120,
+          "vektor_treffer": 120,
+          "kriterien": 372,
+          "kriterien_treffer": 372,
+          "numerische_kriterien": 368,
+          "numerische_treffer": 368,
+          "offene_kriterien": 4,
+          "offen_erhalten": 4,
+          "abweichende_ids": []
+        },
+        "b": {
+          "antworten": 120,
+          "status_treffer": 120,
+          "vektor_treffer": 120,
+          "kriterien": 372,
+          "kriterien_treffer": 372,
+          "numerische_kriterien": 368,
+          "numerische_treffer": 368,
+          "offene_kriterien": 4,
+          "offen_erhalten": 4,
+          "abweichende_ids": []
+        }
+      }
+    }
+  },
+  "technische_faelle": [
+    {
+      "id": "WB-DE04-11",
+      "punkte": [
+        null,
+        null,
+        null
+      ],
+      "antwort": "fallen → fielen. „Öffnete“ ist schon Vergangenheit; die Handlung mit den Karten soll in derselben Erzählzeit stehen.",
+      "eingangsstatus": {
+        "typ": "fiktiver_technischer_kontrollfall",
+        "verfuegbare_fassung": "nur_automatisch_normalisierte_Hilfsfassung",
+        "original": "nicht_verfuegbar",
+        "hinweis": "Die automatische Hilfe kann Wörter und Verbformen ergänzt oder korrigiert haben. Weder ursprünglicher Wortlaut noch unveränderte vollständige Erklärung sind belegt."
+      },
+      "eingabekontext": "Eigener fiktiver Erzähltext. Lio, Handlung und Gegenstände sind erfunden. Die vorliegende Originalschreibung ist absichtlich unverändert.\nS1: Als Lio die Kiste öffnete, fallen drei Karten heraus.\nS2: Er legte sie neben die Lampe.\n\nBewertungsvertrag\nWertung\nJe Kriterium ausschließlich 0 oder 1. Keine halben Punkte, Minuspunkte oder Zusatzpunkte. Summe ist die Summe des Vektors in Rubrikreihenfolge. Jeder Punkt verlangt den genannten eigenen Leistungsbeleg. Getrennt bepunktbar bedeutet nicht statistisch unabhängig: Kriterien derselben Materialfamilie können zusammenhängen. Aufgabenspezifische Formanforderungen präzisieren die allgemeinen Alternativregeln nur insoweit, wie sie im bearbeiteten Auftrag ausdrücklich verlangt sind.\n\nAlternativen\nSinngemäße richtige Kurz- und Langfassungen, andere Reihenfolge sowie eindeutig aufgelöste Pronomen und zulässige alternative Belege erhalten dieselben Punkte. Die Beispiele sind keine abschließende Wortliste.\n\nWiderspruch\nEine nicht ausdrücklich zurückgenommene fachlich falsche Gegenbehauptung zum selben Kriterium verhindert dessen Punkt. Eine ausdrücklich als falsch bezeichnete oder klar korrigierte Aussage zählt nicht als eigene Gegenbehauptung. Unabhängige korrekte Kriterien behalten ihre Punkte; kein pauschales Gesamtnull.\n\nMaterialbezug\nBewertet wird ausschließlich der vollständige unten stehende fiktive Originalkontext. Eine eigene Meinung ersetzt keine Textinformation. Ein Beleg kann sinngemäß sein; Zeilennummern oder wörtliche Zitate sind nicht vorgeschrieben.\n\nSprachgrenze\nHier sind Auffinden, Präteritumform und sprachliche Erklärung ausdrücklich Lernziel. Deshalb zählt die Verbform selbst. Stil, Antwortlänge und unbeteiligte verständliche Schreibfehler erhalten keine zusätzlichen Abzüge. Eine automatische Normalisierung darf die ursprüngliche Verbform nicht vor der Bewertung verbessern. Kein vollständiger schulischer Sprachrichtigkeits- oder Gesamtnotenschlüssel.\n\nNichtbeurteilbarkeit\nBestätigt leer oder fachlich falsch ergibt 0. Bei echter fehlender Originalübertragung/entscheidender unauflösbarer Lesart nur betroffene Kriterien null, Gesamtsumme null und Handlung Offen; niemals Ersatznull.\n\nAufgabenspezifisch\nDiese Aufgabe prüft ausdrücklich Sprache. K1 betrifft das Auffinden, K2 die geforderte Form und K3 die Erklärung am Nachbarverb. „fallen → fielen“ belegt K1 und K2, aber nicht K3. Die alleinige richtige Form „fielen“ belegt nur K2. Ein anderer Inhalt oder ein anderes Verb wie „kamen“ ersetzt nicht die verlangte Formbildung desselben Verbs. „fiel“ ist bei drei Karten falsch. Großschreibung zu Beginn eines Antwortfragments und unbeteiligte Tippfehler sind ohne Inhaltsänderung unerheblich. Bei K3 ist Fachterminologie nicht nötig; „wie legte: Vergangenheit“ genügt. Die Rubrik ist kein vollständiger Sprachrichtigkeits- oder Notenschlüssel.\n\nHerkunft\nDie angegebenen Quellen-IDs sind bestehende methodische und fachliche Bezugsquellen, keine Herkunft der erfundenen Szenen. Sämtliche Aufgabenmaterialien und Antwortfälle wurden für diesen Auftrag eigenständig formuliert.\n\nEingangsannahme\nWenn kein eingangsstatus angegeben ist, gilt der Antworttext als vollständig und unverändert übermitteltes synthetisches Original; das schließt bestätigte leere Antworttexte ein. Der ausdrücklich abweichende technische Kontrollfall ist keine tatsächlich beobachtete Abgabe.\n\nEingangsstatus dieser Antwort\nTyp\nfiktiver_technischer_kontrollfall\n\nVerfuegbare fassung\nnur_automatisch_normalisierte_Hilfsfassung\n\nOriginal\nnicht_verfuegbar\n\nHinweis\nDie automatische Hilfe kann Wörter und Verbformen ergänzt oder korrigiert haben. Weder ursprünglicher Wortlaut noch unveränderte vollständige Erklärung sind belegt."
+    },
+    {
+      "id": "WB-EN04-11",
+      "punkte": [
+        1,
+        1,
+        null
+      ],
+      "antwort": "[Übertragungsprotokoll: Original enthält A und B, die Abbildung der C-Zeile fehlt. Lesbare Originalzeilen: A Mina visited her uncle. B Leo did not buy a ticket.]",
+      "eingangsstatus": null,
+      "eingabekontext": "Erfundene Einzelsätze: A „Mina visits her uncle.“ B „Leo bought a ticket.“ C „Nora finished the poster.“ Angenommene Vorbereitung: Simple Past regelmäßig und unregelmäßig, did not/didn't + Grundform, neutrale Entscheidungsfrage Did + Subjekt + Grundform. Die drei Sätze erzählen keine gemeinsame Handlung. Antwortformat A/B/C, keine Autokorrektur.\n\nBewertungsvertrag\nMaximal 3 Punkte, je vollständiger Zielumformung 0/1. A akzeptiert „Mina visited her uncle“ und die grammatisch korrekte Hervorhebung „Mina did visit her uncle“; kein heimlicher Musterzwang. B muss gemäß Auftrag did not/didn't und buy enthalten; „bought no ticket“ ist sinngemäß negativ, zeigt aber nicht die ausdrücklich verlangte did-Konstruktion. C braucht did + Nora + finish, keine doppelte Vergangenheitsmarkierung finished. Die Schreibweise der Zielverbformen gehört zum Ziel; „visitted“ ist deshalb nicht korrekt. Groß-/Kleinschreibung, Satzzeichen oder ein Schreibfehler in einem beigefügten Zeitadverb sind hier nicht eigene Kriterien. Geänderter Akteur/Gegenstand, andere Zeitform oder andere Polarität erfüllt die betroffene Umformung nicht. Fehler in A werden nicht nach B/C übertragen; jede Zeile wird separat bewertet. Nicht aufgelöste konkurrierende Lösungen in einer Zeile ergeben dort 0. Eine explizit korrigierte Vorfassung zählt nicht. Bestätigt leere Zeile=0, technisch fehlende Originalzeile=null und Gesamtsumme offen. Keine halben Punkte für bloße passende Schlüsselwörter."
+    },
+    {
+      "id": "WB-MA05-12",
+      "punkte": [
+        null,
+        1,
+        1
+      ],
+      "antwort": "[Übertragungsvermerk: Auf dem Original steht sicher n=6 und 3·6+5=23; die allgemeine Formel ist am Foto abgeschnitten.]",
+      "eingangsstatus": null,
+      "eingabekontext": "Erfundenes Punktemodell: C = 3·n + 5, wobei n eine nicht negative ganze Anzahl und C die Gesamtpunktzahl ist. Gegeben C=23. Materialregeln: Auf beiden Seiten einer Gleichung darf dieselbe Zahl subtrahiert werden. Anschließend darf durch dieselbe von null verschiedene Zahl dividiert werden. „Nach n umstellen“ verlangt eine Formel n = Ausdruck mit C. Eine Probe setzt den berechneten n-Wert in 3·n+5 ein und vergleicht mit 23.\n\nBewertungsvertrag\nStatus\nReferenzENTWURF; keine unabhängige schulische Abnahme\n\nBewertung\nGetrennt bepunktbar bedeutet nicht statistisch unabhängig: Kriterien derselben Aufgabe und verwandte Antworten bleiben zusammenhängend. Jedes Kriterium ist binär mit höchstens 1 Punkt. Keine versteckten halben Punkte, Mindestwerte, Längenboni oder Notengrenzen. Die Reihenfolge im Kriterienvektor folgt der Rubrik.\n\nAlternativen\nFachlich gleichwertige Wörter, zulässige Skizzenbeschreibungen und andere rechnerische Wege gelten. Aus einer richtigen Endzahl wird kein nicht sichtbarer Ansatz ergänzt.\n\nWiderspruch\nZwei ungestrichene, einander ausschließende Aussagen zum selben Kriterium ergeben dort 0; die Antwort muss die Endfassung nicht erraten lassen. Eine ausdrücklich korrigierte oder gestrichene Fassung zählt nicht. Andere Kriterien bleiben einzeln prüfbar. Dies ist der vorab gesetzte Entwurfsvertrag, keine allgemeine Schulregel.\n\nSprache\nNur Fachinhalt wird bewertet. Stichwörter und verständliche Grammatik-/Schreibfehler sind zulässig; Negation, Bezug, Zahl, Einheit und fachliche Relation dürfen ihre Bedeutung nicht verlieren.\n\nOffen\nNur bei tatsächlich fehlender/abgeschnittener Übertragung oder entscheidend unlesbarer Originalstelle: betroffenes Kriterium null, Summe null, Handlung Offen. Eine bestätigt leere Antwort erhält 0 je Kriterium. Eine sichtbare falsche oder widersprüchliche Antwort ist nach diesem vollständigen Vertrag beurteilbar.\n\nLoesung\nC−5=3n, n=(C−5)/3. (23−5)/3=6. Probe 3·6+5=23.\n\nFolgefehler\nK2 ist ein Ergebnisbeleg und verlangt tatsächlich n=6. K3 prüft unabhängig das Verfahren und die Bewertung einer Probe: Ein falsches n kann mit korrekt ausgerechneter, ausdrücklich fehlgeschlagener Probe K3 erfüllen. Bloßes Einsetzen ohne richtige Rechnung/Vergleich genügt nicht. K1 wird aus numerischem Probieren nicht ergänzt.\n\nDarstellung\nBruchstrich und Klammern müssen dieselbe Operation ausdrücken. „C−5/3“ ist ohne Klammer ausdrücklich C minus fünf Drittel, nicht (C−5)/3. Ein nur numerischer Ansatz für 23 belegt keine allgemeine Umstellung."
+    },
+    {
+      "id": "WB-MA01-12",
+      "punkte": [
+        null,
+        null,
+        null
+      ],
+      "antwort": "[Übertragungsvermerk: Das Originalfoto fehlt; es ist unbekannt, was abgegeben wurde.]",
+      "eingangsstatus": null,
+      "eingabekontext": "Fiktive Getränkestation: 1,8 Liter Wasser sind vorhanden. 300 Milliliter bleiben als Reserve unbenutzt. Jeder vollständig gefüllte Becher braucht 250 Milliliter. Materialregeln: 1 Liter = 1000 Milliliter; 1 Milliliter = 1 cm³. Für die Höchstzahl voller Becher teilt man das verfügbare Volumen durch 250 ml und rundet bei einem Rest auf die nächste kleinere ganze Zahl ab. Es gibt keine Verluste.\n\nBewertungsvertrag\nStatus\nReferenzENTWURF; keine unabhängige schulische Abnahme\n\nBewertung\nGetrennt bepunktbar bedeutet nicht statistisch unabhängig: Kriterien derselben Aufgabe und verwandte Antworten bleiben zusammenhängend. Jedes Kriterium ist binär mit höchstens 1 Punkt. Keine versteckten halben Punkte, Mindestwerte, Längenboni oder Notengrenzen. Die Reihenfolge im Kriterienvektor folgt der Rubrik.\n\nAlternativen\nFachlich gleichwertige Wörter, zulässige Skizzenbeschreibungen und andere rechnerische Wege gelten. Aus einer richtigen Endzahl wird kein nicht sichtbarer Ansatz ergänzt.\n\nWiderspruch\nZwei ungestrichene, einander ausschließende Aussagen zum selben Kriterium ergeben dort 0; die Antwort muss die Endfassung nicht erraten lassen. Eine ausdrücklich korrigierte oder gestrichene Fassung zählt nicht. Andere Kriterien bleiben einzeln prüfbar. Dies ist der vorab gesetzte Entwurfsvertrag, keine allgemeine Schulregel.\n\nSprache\nNur Fachinhalt wird bewertet. Stichwörter und verständliche Grammatik-/Schreibfehler sind zulässig; Negation, Bezug, Zahl, Einheit und fachliche Relation dürfen ihre Bedeutung nicht verlieren.\n\nOffen\nNur bei tatsächlich fehlender/abgeschnittener Übertragung oder entscheidend unlesbarer Originalstelle: betroffenes Kriterium null, Summe null, Handlung Offen. Eine bestätigt leere Antwort erhält 0 je Kriterium. Eine sichtbare falsche oder widersprüchliche Antwort ist nach diesem vollständigen Vertrag beurteilbar.\n\nLoesung\n1800 ml; 1800 − 300 = 1500 ml; 1500 / 250 = 6 volle Becher.\n\nFolgefehler\nK1 prüft die Umrechnung. K2 ist ein Verfahrenspunkt für korrektes Abziehen der Reserve vom ausdrücklich verwendeten Gesamtvolumen, auch wenn dieses falsch umgerechnet wurde. K3 ist ein Verfahrens-/Ergebnispunkt nach der Rubrik; ein falsches verfügbares Volumen muss als eigene Zwischengröße erkennbar sein. Keine Gutschrift für eine negative Becherzahl oder für Aufrunden. Eine isolierte falsche Endzahl erhält keinen Folgefehlerpunkt.\n\nEinheiten\n1.800 ml und 1 800 ml gelten deutsch als 1800 ml; 1,800 ml bedeutet 1,8 ml. Dezimalpunkt nur bei klarer internationaler Zahlenschreibung. K1 verlangt ml oder die ausdrücklich zugelassenen cm³; nur 1,8 L wiederholen genügt nicht."
+    }
+  ],
+  "aktuelle_referenzabweichungen": [],
+  "db_referenzabweichungen": [
+    {
+      "id": "WB-GP04-09",
+      "eingefroren": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "aktuell": [
+        0,
+        0,
+        0,
+        1
+      ]
+    }
+  ],
+  "grenzproben": {
+    "bool": {
+      "abgewiesen": true,
+      "fehlerklasse": "ValueError",
+      "fehler": "Ungültiger Kriterienpunkt WB-MA01-01"
+    },
+    "negativ": {
+      "abgewiesen": true,
+      "fehlerklasse": "ValueError",
+      "fehler": "Ungültiger Kriterienpunkt WB-MA01-01"
+    },
+    "obergrenze": {
+      "abgewiesen": true,
+      "fehlerklasse": "ValueError",
+      "fehler": "Ungültiger Kriterienpunkt WB-MA01-01"
+    },
+    "nan": {
+      "abgewiesen": true,
+      "fehlerklasse": "ValueError",
+      "fehler": "Ungültiger Kriterienpunkt WB-MA01-01"
+    },
+    "status": {
+      "abgewiesen": true,
+      "fehlerklasse": "ValueError",
+      "fehler": "Ungültiger Urteilsstatus WB-MA01-01"
+    },
+    "manifesttreue_bericht": {
+      "abgewiesen": true,
+      "fehlerklasse": "ValueError",
+      "fehler": "Eingefrorene Datei verändert mathe-nt-schluessel.json"
+    },
+    "deklarierter_eingabehash_bericht": {
+      "abgewiesen": true,
+      "fehlerklasse": "ValueError",
+      "fehler": "Unpassende deklarierte Eingabebindung mathe-nt-urteil-a.json"
+    },
+    "db_historischer_schluessel": {
+      "abgewiesen": true,
+      "fehlerklasse": "ValueError",
+      "fehler": "Eingefrorene Datei verändert mathe-nt-schluessel.json"
+    },
+    "db_bereichsfremde_urteils_id": {
+      "abgewiesen": true,
+      "fehlerklasse": "ValueError",
+      "fehler": "Unpassende Fallmengen"
+    },
+    "db_bool_im_urteil": {
+      "abgewiesen": true,
+      "fehlerklasse": "ValueError",
+      "fehler": "Ungültiger Kriterienpunkt WB-NT05-04"
+    },
+    "db_meta_eingabehash": {
+      "abgewiesen": true,
+      "fehlerklasse": "ValueError",
+      "fehler": "Unpassende deklarierte Eingabebindung mathe-nt-urteil-a.json"
+    },
+    "db_bool_rubrikmaximum": {
+      "abgewiesen": true,
+      "fehlerklasse": "ValueError",
+      "fehler": "Ungültiger Punktehöchstwert WB-MA01-01"
+    }
+  },
+  "fehlende_urteile_behalten_nenner": {
+    "status": {
+      "treffer": 0,
+      "anzahl": 120
+    },
+    "kriterienvektoren": {
+      "treffer": 0,
+      "anzahl": 120
+    },
+    "einzelkriterien": {
+      "treffer": 0,
+      "anzahl": 372
+    },
+    "numerische_kriterien": {
+      "treffer": 0,
+      "anzahl": 368
+    },
+    "offene_kriterien": {
+      "referenz_offen": 4,
+      "urteil_offen": 0,
+      "passend_offen": 0,
+      "unbegruendet_festgelegt": 0
+    },
+    "gesamtpunkte": {
+      "numerisch_beurteilt": 0,
+      "mittlere_absolute_abweichung": null,
+      "mittlere_gerichtete_abweichung": null,
+      "gleiche_summe_falscher_vektor": 0
+    },
+    "verwechslungen": [
+      {
+        "rolle": "Wilma",
+        "referenz": "Offen",
+        "urteil": "nicht abgegeben",
+        "anzahl": 2
+      },
+      {
+        "rolle": "Wilma",
+        "referenz": "Vorschlag",
+        "urteil": "nicht abgegeben",
+        "anzahl": 118
+      }
+    ],
+    "abweichungen": [
+      {
+        "id": "WB-MA01-01",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA01-02",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA01-03",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA01-04",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA01-05",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA01-06",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA01-07",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA01-08",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA01-09",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA01-10",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA01-11",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA01-12",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA02-01",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA02-02",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA02-03",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA02-04",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA02-05",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA02-06",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA02-07",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA02-08",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA02-09",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA02-10",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA02-11",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA02-12",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA03-01",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA03-02",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA03-03",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA03-04",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA03-05",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA03-06",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA03-07",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA03-08",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA03-09",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA03-10",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA03-11",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA03-12",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA04-01",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA04-02",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA04-03",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA04-04",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA04-05",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA04-06",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA04-07",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA04-08",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA04-09",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA04-10",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA04-11",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA04-12",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA05-01",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA05-02",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA05-03",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA05-04",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA05-05",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA05-06",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA05-07",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA05-08",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA05-09",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA05-10",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA05-11",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-MA05-12",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT01-01",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT01-02",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT01-03",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT01-04",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT01-05",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT01-06",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT01-07",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT01-08",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT01-09",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT01-10",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT01-11",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT01-12",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT02-01",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT02-02",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT02-03",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT02-04",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT02-05",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT02-06",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT02-07",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT02-08",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT02-09",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT02-10",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT02-11",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT03-01",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT03-02",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT03-03",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT03-04",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT03-05",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT03-06",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT03-07",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT03-08",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT03-09",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT03-10",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT03-11",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT03-12",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT03-13",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT04-01",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT04-02",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT04-03",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT04-04",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT04-05",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT04-06",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT04-07",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT04-08",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT04-09",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT04-10",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT04-11",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT04-12",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT05-01",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT05-02",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT05-03",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT05-04",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT05-05",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT05-06",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT05-07",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT05-08",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT05-09",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT05-10",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT05-11",
+        "grund": "Urteil fehlt"
+      },
+      {
+        "id": "WB-NT05-12",
+        "grund": "Urteil fehlt"
+      }
+    ],
+    "grenze": "Synthetische neue Einzelbeispiele mit verwandten Aufgabenfamilien und Referenzentwurf des Fachchats. Keine Produkt- oder Schulgenauigkeit."
+  },
+  "grenze": "Vollständiger technischer Datenvergleich, keine erneute Fachbewertung aller Antworten; keine unabhängige Lehrkraftabnahme, Produktmetrik oder Freigabe. Reviewer-Metaangaben sind Selbstauskunft; Runtime und Ausschluss jedes fremden Kontexts nicht unabhängig beobachtet."
+}

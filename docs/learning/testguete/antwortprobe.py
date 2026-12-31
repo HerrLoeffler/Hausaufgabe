@@ -83,9 +83,10 @@ def reports():
         input_path = PROBE / (area + '-eingaben.json')
         if not input_path.exists():
             continue
-        inputs = vertiefung.load(input_path)
-        key = vertiefung.load(PROBE / (area + '-schluessel.json'))
+        inputs, key = auswertung.frozen_pair(input_path, PROBE / (area + '-schluessel.json'),
+                                             PROBE / (area + '-manifest.json'))
         for file in sorted(PROBE.glob(area + '-urteil-?.json')):
+            auswertung.verify_review_metadata(input_path, file)
             result[file.stem] = auswertung.evaluate(inputs, key, vertiefung.load(file))
     return result
 

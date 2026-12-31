@@ -1,0 +1,26 @@
+[
+  {
+    "befund": "AF01",
+    "datei": "docs/learning/testguete/vertiefung/formate/formate.json",
+    "feld": "punktevertrag",
+    "status": "übernommen",
+    "vorher_sha256": "76373c23fc1c060175610ba31894577f8e286ad2eca80b84f87c607c0a7afdb0",
+    "nachher_sha256": "b4301582e27aa74f11fbb3e21ab983cb0d1811ccd315fd99ccb8c9450bca91d4"
+  },
+  {
+    "befund": "AF02",
+    "datei": "docs/learning/testguete/vertiefung/faecher/faecher.json",
+    "feld": "beispiel",
+    "status": "übernommen",
+    "vorher_sha256": "086c2e5e3cf66ac3daa692fbc5410fe93ce2b9c0f212671dc6f41e9ab684225d",
+    "nachher_sha256": "c596652d88973cf3da50a8722cb1839eca8dbf793b2980d53ec9643275786514"
+  },
+  {
+    "befund": "AF03",
+    "datei": "docs/learning/testguete/vertiefung/formate/formate.json",
+    "feld": "passendes_beispiel",
+    "status": "übernommen",
+    "vorher_sha256": "b4301582e27aa74f11fbb3e21ab983cb0d1811ccd315fd99ccb8c9450bca91d4",
+    "nachher_sha256": "d79ebfeb06b9b37ee24c2266792c50fe47756cbdab7a451017a2fbb24fe43550"
+  }
+]
