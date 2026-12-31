@@ -4809,7 +4809,16 @@
         "app_commit": "f2ceaf061036fec88e91aa266cc325ebd5005bb6",
         "app_local_tests": 366,
         "app_pr": 488,
-        "app_ci_run": 52868694352
+        "app_ci_run": 52868694352,
+        "production_operations": {
+          "processAiTestJob": "operation-1798676147605-663e2ecd81026-1ed3d3c4-003c3c7b",
+          "generateTest": "operation-1798676147610-663e2ecd823c8-6efbf652-813e5e61",
+          "prepareQuickRemy": "operation-1798676147497-663e2ecd669d4-5ee1a386-f567cebe"
+        },
+        "production_rollout": "started",
+        "server_ci": 163667667201,
+        "server_ci_status": "success",
+        "ui_ci_status": "in_progress"
       },
       "worker_memory_incident_20261109": {
         "stage": "production",
