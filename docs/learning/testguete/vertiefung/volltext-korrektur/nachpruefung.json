@@ -1,0 +1,132 @@
+[
+  {
+    "id": "W17",
+    "access": "Original-Volltext-PDF an Methoden, Ergebnissen, Tabelle 1 und Grenzen geprüft",
+    "fulltext_url": "https://aclanthology.org/2026.bea-1.29.pdf",
+    "locator": "S. 434–439, Abschnitte 3.1–3.3, Abschnitt 4, Tabelle 1 auf S. 438 und Limitations",
+    "finding": "Bei GPT-4o und GPT-5.2 waren im mittleren Referenzbereich mehr binäre Rubrikentscheidungen abweichend als an den Extremen. DictaBERT zeigte dies schwächer. Claude Opus 4.5 war bei Aufgabe 2 eine ausdrückliche Ausnahme. Seine mittlere L1-Abweichung betrug bei Referenzscore 0 bereits 5,57 und bei 10 noch 2,18. Eine pauschale U-Form aller Modelle ist daher unzutreffend.",
+    "limit": "Zwei verwandte Biologieaufgaben auf Hebräisch. Referenz einer Fachperson, keine fehlerfreie Wahrheit. GPT-4o-Prompts wurden auf andere Modelle übertragen. Keine Wilma-Genauigkeit oder Freigabe automatisch erkannter Extremantworten belegt.",
+    "umfang": "304 Testantworten von 152 Jugendlichen. Vorlauf mit 669 Jugendlichen aus Klassen 10–12, Testsatz mit ähnlicher Demografie. Zehn binäre Kriterien pro Antwort. DictaBERT mit 20 Klassifikatoren. GPT-4o mit 2 bis 10 Beispielen, GPT-5.2 und Claude mit 10. Drei Aufrufe je Kategorie mit Mehrheitsentscheidung. L1 zählt abweichende Kriterien, nicht den Endpunktfehler.",
+    "status": "volltext_geprueft_praezisieren"
+  },
+  {
+    "id": "W14",
+    "access": "Institutionell bereitgestelltes Original-PDF an Methode, Ergebnissen und Diskussion geprüft",
+    "fulltext_url": "https://epub.ub.uni-muenchen.de/126938/1/Paper_in_Proceedings.pdf",
+    "locator": "S. 464–469, Abschnitte 3.1–3.4 und 4.1–4.4, Tabellen 1–3 und 5",
+    "finding": "Die Korrelation von o1 mit dem mittleren Lehrerurteil betrug im Gesamturteil 0,74. GPT-4, o1 und Mixtral vergaben zugleich signifikant höhere Bewertungen als die Lehrkräfte. Rangähnlichkeit bedeutet hier keine gleichen Punkte. Der im Artikel GPT-4 genannte API-Stand war tatsächlich gpt-4o-2024-05-13.",
+    "limit": "20 Erzähltexte aus Gymnasium und Realschule. Keine Mittelschulvalidierung. Pro Text drei bis sieben Lehrerurteile. Die Modellvergleiche beruhen auf Mittelwerten aus zehn Läufen. Das ist kein Nachweis der Güte eines einzelnen Vorschlags. 169 ungültige offene Modelloutputs wurden ausgefiltert.",
+    "umfang": "37 Lehrkräfte, je zehn Texte aus Klasse 7 und 8. Zehn Kategorien einschließlich Gesamturteil auf einer Skala von 1 bis 6. GPT-3.5, gpt-4o-2024-05-13, o1-preview, LLaMA 3-70B und Mixtral 8x7B. Einheitlicher Zero-shot-Prompt und zehn Wiederholungen, laut Methodenteil Temperatur 0,7.",
+    "status": "volltext_geprueft_praezisieren"
+  },
+  {
+    "id": "W16",
+    "access": "Original-Volltext-PDF an Auswahl, Umformulierung, Modellen und Ergebnissen geprüft",
+    "fulltext_url": "https://aclanthology.org/2026.aimecon-sessions.16.pdf",
+    "locator": "S. 147–151, Abschnitte 3.1–3.5 und 4.3–4.5, Anhang A sowie Tabellen 5–7",
+    "finding": "Sprachliche Überarbeitung veränderte Bewertungen modellabhängig. Im Basismodell reagierten unter anderem GPT-4.1 und GPT-5.1 negativ, Llama-3.3 positiv. Nach statistischer Berücksichtigung sprachlicher Änderungen waren die negativen GPT-Koeffizienten nicht mehr signifikant. Eine allgemeine Belohnung komplexer Sprache ist nicht belegt.",
+    "limit": "Nur eine englische naturwissenschaftliche Aufgabe. 743 von 1.672 Antworten bestanden alle Auswahlkriterien. Die behaltenen Antworten waren kürzer. Automatische Ähnlichkeits- und Formprüfungen garantieren keine fachliche Bedeutungsgleichheit jedes Paares. Referenzscores der Originale wurden auf Varianten übertragen.",
+    "umfang": "743 Originale mit je drei unabhängig durch GPT-4.1-mini erzeugten Varianten, insgesamt 2.229 Überarbeitungen. Sechs feinabgestimmte Encoder mit fünffachem Cross-Fitting ohne das jeweilige Testoriginal im Training. Elf LLMs mit gemeinsamem Zero-shot-Prompt. Skala 0–3. Innerhalb-Antwort-Vergleiche mit gemischten Modellen, 14 sprachlichen Änderungsmaßen und korrigierten Signifikanztests.",
+    "status": "volltext_geprueft_praezisieren"
+  },
+  {
+    "id": "W18",
+    "access": "Original-Volltext-PDF an Annotation und Bewertungsversuch geprüft",
+    "fulltext_url": "https://aclanthology.org/2021.unimplicit-1.2.pdf",
+    "locator": "S. 13–17, Abschnitte 3.1–3.3 und 4.1–4.4, Tabellen 1 und 4–5",
+    "finding": "Das Auflösen impliziter Formulierungen verbesserte die Übereinstimmung meistens, aber nicht ausnahmslos. Bei numerischen Auslassungen sank Kappa für einen Prompt um 0,03 und stieg für einen anderen um 0,17. Trainiert und geprüft wurde jeweils auf der entsprechend veränderten Fassung.",
+    "limit": "Gezielt ausgewählte englische Prompts und ein älterer SVM-Klassifikator. Keine LLM- oder Wilma-Prüfung. Das Verfahren löst vorhandene Rückbezüge auf. Es belegt keine Erlaubnis, eine fehlende Fachbegründung zu erfinden.",
+    "umfang": "Sechs Prompts mit insgesamt 360 Antworten aus ASAP und SRA. Zwei ASAP-Prompts mit je 100, vier SRA-Prompts mit je 40 Antworten. Doppelte Annotation von Koreferenz, Bridging, Ellipse und Zahlbezügen. Weka-SMO mit Wort- und Wortart-n-Grammen, pro Prompt Leave-one-out-Auswertung.",
+    "status": "volltext_geprueft_praezisieren"
+  },
+  {
+    "id": "W19",
+    "access": "Original-Volltext-PDF an Stichprobe, Auswertung und Grenzen geprüft",
+    "fulltext_url": "https://aclanthology.org/2026.aimecon-sessions.3.pdf",
+    "locator": "S. 24–29, Abschnitte 3–5, Tabellen 1–3 und A1, Einschränkungen auf S. 29",
+    "finding": "Die automatische Bewertung lag bei Schreibdomänen näher am Backread-Urteil, bei Lese- und Naturwissenschafts-Kurzantworten weiter davon entfernt als die reguläre Menschenbewertung. Bei naturwissenschaftlichem Referenzscore 1 betrug exakte Übereinstimmung 65,2 Prozent automatisch gegenüber 91,5 Prozent menschlich. Wiederholte Aufgaben zeigten lokale Veränderungen trotz stabilerer Gesamtwerte.",
+    "limit": "Fach und Format sind gekoppelt. Schreibtexte liefern je vier abhängige Domänenwerte. Backread ist nicht fehlerfrei. Kleine lokale Zellen und wechselnde Kontexte begrenzen Jahresvergleiche. Keine isolierte Kausalwirkung des Formats oder neue LLM-Validierung.",
+    "umfang": "US-Schulprogramm. Hauptvergleich aus Klassen 5, 8 und 10 über vier Erhebungen. 6.359 Leseantworten, 25.629 Naturwissenschaftsantworten und 12.598 Schreibtexte mit 50.392 Domänenwerten. Nur vollständige Dreifachbewertungen. Skalen 0–2 beziehungsweise 1–5, Differenzen auf Skalenbreite normiert und Abhängigkeiten über GEE berücksichtigt.",
+    "status": "volltext_geprueft_bestaetigt"
+  },
+  {
+    "id": "W20",
+    "access": "Original-Volltext-PDF an Datensatz, Zielmerkmalen, Training und Untergruppen geprüft",
+    "fulltext_url": "https://aclanthology.org/2024.bea-1.18.pdf",
+    "locator": "S. 212–218, Abschnitte 3, 4.1–4.3 und 5.1–5.2, Tabellen 4–5 und Abbildung 1",
+    "finding": "Untersucht wird das Erkennen argumentativer Elemente, nicht einfach die holistische Aufsatznote. Trotz unauffälliger systematischer Fairnessmaße konnte die Treffergüte für nicht im Training vertretene Fähigkeitsgruppen gering sein. Das Quartil-Training wurde ausdrücklich nur mit SVM und BERT durchgeführt, nicht mit dem Zero-shot-GPT-4.",
+    "limit": "Die gezielte Unterrepräsentation ist ein Forschungsdesign und keine Aussage über heutige generative Korrektur. Keine Empfehlung, neue personenbezogene Merkmale im Unterricht zu erheben. Genauigkeit und gerichtete Gruppenabweichung müssen getrennt gelesen werden.",
+    "umfang": "DARIUS mit 4.589 deutschen argumentativen Texten von 1.839 Jugendlichen, 114 Klassen und 33 Schulen, Jahrgänge 9–12. Zwei Themen. Fester 80/20-Split. SVM, deutsches BERT und GPT-4. Sonderversuch mit oberstem, unterstem und gleich großem gemischtem kognitivem Quartil. Zielgrößen unter anderem Hauptthese, Position und Begründungsverbindung.",
+    "status": "volltext_geprueft_praezisieren"
+  },
+  {
+    "id": "W21",
+    "access": "Original-Volltext-PDF an Diagnoseauswahl, Modellen und Nullbefund geprüft",
+    "fulltext_url": "https://aclanthology.org/2024.caldpseudo-1.10.pdf",
+    "locator": "S. 84–87, Abschnitte 3.1–3.3, 4 und 5, Tabellen 1–4",
+    "finding": "Das Austauschen von Vornamen im Text veränderte die zugewiesene Sprachstufe bei beiden geprüften Verfahren nicht. Der Nullbefund ist zu erhalten. Er stammt jedoch von nur sieben Ausgangstexten und deckt die höheren Niveaus C1 und C2 nicht ab.",
+    "limit": "Namen innerhalb schwedischer Lernertexte. Keine systematische Prüfung der Autorenidentität, deutscher Noten oder heutiger LLMs. 560 Namensvarianten sind keine 560 unabhängigen Aufsätze. Sieben Ausgangstexte begrenzen die Übertragbarkeit stark.",
+    "umfang": "SweLL-pilot als Ausgangskorpus. Diagnosemenge mit zwei Texten je A1, A2 und B1 sowie einem B2-Text. 560 Varianten mit schwedischen, finnischen, angloamerikanischen und arabischen Vornamen. Merkmalsbasierte SVM und schwedisches BERT zur CEFR-Klassifikation.",
+    "status": "volltext_geprueft_praezisieren"
+  },
+  {
+    "id": "W22",
+    "access": "Verlagsvolltext an beiden Studien, Auswahl und Grenzen geprüft",
+    "fulltext_url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2020.562462/full",
+    "locator": "Study 1, Materials and Methods, Results und Discussion. Study 2, Auswahlverfahren, Results und Discussion. Tabellen 1–3",
+    "finding": "Im Beobachtungsteil erklärte Länge über erfasste Sprachfähigkeit hinaus zusätzliche Bewertungsvarianz. Im zweiten Versuch erhielten kürzere Texte bei gleichem Expertenniveau höhere Urteile. Besonders schwache längere Texte wurden niedriger eingeschätzt. Die frühere Formulierung geringerer Gewichtung beschreibt diese Richtung zu ungenau.",
+    "limit": "Englische TOEFL-Aufsätze aus der gymnasialen Oberstufe. Im Versuch wurden unterschiedliche vorhandene Texte nach Expertenurteil ausgewählt, nicht derselbe Inhalt nur verlängert. Expertenurteile sind selbst möglicherweise längenbeeinflusst. Kein isolierter kausaler Nachweis eines allgemeinen Längenvorteils.",
+    "umfang": "Studie 1 mit 2.722 Jugendlichen der Jahrgangsstufe 11 aus Deutschland und der Schweiz. Studie 2 mit 84 unerfahrenen Lehramtsstudierenden und 45 ausgewählten Texten. Jede Person bewertete neun Texte. Drei Längen- und drei Qualitätsgruppen mit fünf Texten je Kombination. Rubrik 0–5.",
+    "status": "volltext_geprueft_praezisieren"
+  },
+  {
+    "id": "W24",
+    "access": "Abstract erneut geprüft. Kein zugänglicher Original- oder Autoren-Volltext in der gezielten Suche gefunden",
+    "fulltext_url": null,
+    "locator": "PubMed PMID 25090041, Abstract mit Objective, Method, Results und Conclusions. APA-Verlagsabruf nicht verfügbar",
+    "finding": "Die vorhandene Aussage zur Empfindlichkeit von Kappa bei seltenen Kategorien bleibt ein Abstractbeleg. Der Abstract beschreibt Monte-Carlo-Vergleiche mit fünf Alternativen, variierten Basisraten, Bewertungsverzerrung, Rohübereinstimmung und Stichprobengröße.",
+    "limit": "Die genauen Simulationsstufen, Replikationszahl und Ergebnisse der einzelnen Bedingungen wurden nicht am Volltext geprüft. Keine neue Volltextbestätigung oder schulische Schwelle. Zugangslücke ist separat erfasst und kein Astra-Fall.",
+    "umfang": "PubMed-Datensatz, APA-Link und Supplementseite sowie gezielte Titel-, DOI- und Autorensuche nach öffentlichen Volltexten. Das erreichbare Supplementverzeichnis ersetzt den Hauptartikel nicht.",
+    "status": "zugangsluecke"
+  },
+  {
+    "id": "W25",
+    "access": "Öffentlicher Originalvolltext über PMC an Auswahl, Berichtsregeln und Grenzen geprüft",
+    "fulltext_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4913118/",
+    "locator": "Selecting the correct ICC form, How to Report ICC und Tabelle 4",
+    "finding": "Die Wahl zwischen Modell, Einzel- oder Mittelwert und Konsistenz oder absoluter Übereinstimmung richtet sich nach Fragestellung und Einsatz. Für einen späteren Einzelvorschlag ist die Reliabilität des Mittelwerts mehrerer Urteile kein gleichwertiger Beleg. ICC samt Konfidenzintervall und genauer Form berichten.",
+    "limit": "Methodenleitfaden aus der klinischen Forschung. Tabelle 4 ist ein hypothetisches Rechenbeispiel mit 30 Personen und drei Beurteilenden. Die vorgeschlagenen Qualitätsgrenzen sind keine schulischen Abnahmegrenzen. ICC setzt eine passende quantitative Messmodellierung voraus.",
+    "umfang": "Methodischer Leitfaden ohne neue Schulstichprobe. Auswahlgrafik, Modell- und Definitionsabschnitte sowie Berichtsbeispiel im Haupttext geprüft. Der bisherige Abstractstatus kann für diese Abschnitte durch Volltextstatus ersetzt werden.",
+    "status": "volltext_geprueft_bestaetigt"
+  },
+  {
+    "id": "W26",
+    "access": "Öffentlicher vom Autor hochgeladener Originalvolltext als HTML-Transkription geprüft",
+    "fulltext_url": "https://www.researchgate.net/publication/227596189_Some_Paradoxical_Results_for_the_Quadratically_Weighted_Kappa",
+    "locator": "Originaldruck S. 318–322, Abschnitt 3, Theorem 1 mit Beweis und Beispiel 2, Abschnitt 4",
+    "finding": "Bei ungerader Kategorienzahl und symmetrischen Randhäufigkeiten mindestens einer beurteilenden Person kann QWK zusätzliche Übereinstimmungen in der mittleren Zelle unberücksichtigt lassen. Beispiel 2 zeigt Rohübereinstimmungen von 0,448, 0,680 und 0,840 bei unverändertem QWK von 0,500.",
+    "limit": "Mathematische Aussagen und konstruierte Tabellen, keine gemessenen Schülerfehler. Der Sonderfall macht QWK nicht für jeden Datensatz wertlos. Die konkrete Randverteilung und Fehlertabelle bleiben zu prüfen. Die Transkription nennt den Originaldruck 2012 trotz abweichender Plattformdatierung.",
+    "umfang": "Originalartikel mit Theorie und Beispielen, keine empirische Stichprobe. Verlagsfassung nur als Vorschau erreichbar und Leiden-Repositorium im Abruf nicht verfügbar. Öffentliche Autorenfassung auf ResearchGate bestätigt Autorupload und Originaldruck mit DOI.",
+    "status": "volltext_geprueft_bestaetigt"
+  },
+  {
+    "id": "W27",
+    "access": "Verlagsvolltext an Definitionen, Simulation und Analysevorschlag geprüft",
+    "fulltext_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0219854",
+    "locator": "Abschnitte 2.4.3–2.4.5, 4.2 und 5, besonders Abbildung 9",
+    "finding": "Die Simulation trennt Zufallsfehler und systematische Strenge. Bei wachsender Strengevarianz bleibt die Populations-Konsistenz-ICC im gezeigten Beispiel 0,80, während absolute Übereinstimmung etwa von 0,80 auf 0,67 und 0,44 fällt. Ein hoher Konsistenzwert kann daher systematische Punktverschiebungen verdecken.",
+    "limit": "Quantitative Modell- und Simulationsarbeit. Das Beispiel mit 20 Fällen und drei Messungen ist keine Schulstichprobe. Auf ordinale Noten nicht ungeprüft übertragen. Ein kleiner Unterschied zwischen den ICC-Formen beweist bei kleiner Stichprobe keine Verzerrungsfreiheit.",
+    "umfang": "Modelle mit und ohne zufällige oder feste Beurteilerunterschiede. Geprüft wurden Formelaussagen, Bias-Simulation mit n gleich 20 und k gleich 3 sowie der gemeinsame Bericht von ICC(A,1), ICC(C,1) und Unsicherheit.",
+    "status": "volltext_geprueft_bestaetigt"
+  },
+  {
+    "id": "W28",
+    "access": "Frei zugänglicher Verlagsvolltext an Datengrundlage, Verfahren und Diskussion geprüft",
+    "fulltext_url": "https://onlinelibrary.wiley.com/doi/full/10.1002/ets2.12005",
+    "locator": "Methodology, Description of the Data, Essay-Level Agreements and Consistency, Summary und Discussion",
+    "finding": "Aufgabenbezogene Mittelwert-, Streuungs- und Übereinstimmungsprüfungen sowie Kontrollkarten können Auffälligkeiten menschlicher und automatischer Bewertung sichtbar machen. Die Analysen verwenden unterschiedliche Vergleiche. Eine auffällige Abweichung allein entscheidet nicht, welches Urteil falsch ist.",
+    "limit": "e-rater 11.1 und Englisch-Schreibprüfung aus 2010/2011. Kein generatives LLM. Zweite Menschenurteile stammen aus einer zufälligen Zehn-Prozent-Stichprobe, nicht aus der nach großen Abweichungen angeforderten Nachkorrektur. Berichtete Grenzwerte und Alarmregeln gelten für diesen Kontext, nicht automatisch für Wilma.",
+    "umfang": "352.895 Prüfungsteilnehmende über fünf Monate, 31 Schreibprompts, integrierte und unabhängige Schreibaufgaben auf Skala 0–5. Jeder Text mit erstem Menschen- und e-rater-Urteil. Zweites Menschenurteil bei zufällig gezogenen zehn Prozent. Verfahren dienen im Artikel der Illustration operativer Überwachung.",
+    "status": "volltext_geprueft_bestaetigt"
+  }
+]

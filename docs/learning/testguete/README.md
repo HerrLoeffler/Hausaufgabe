@@ -2,7 +2,9 @@
 
 **Was darf eine Lehrkraft aus den Punkten schließen?** Diese Frage verbindet den Entwurf von Remy, die Bearbeitung durch Emmi und die Bewertung durch Wilma. Ein einfaches Beispiel zeigt die Grenze. Wer „60 €“ richtig nennt, hat den Preis gefunden. Für einen Punkt auf den Rechenweg muss auch der Ansatz zu sehen sein. Wird nur die Gesamtpunktzahl geprüft, kann die Korrektur den richtigen Wert aus den falschen Gründen vergeben.
 
-**Stand 30.12.2026 · GC-PEDAGOGY-KB-01 · Version 2026-12-30.2.** Fachwissen und Prüfvorschläge für die Unterrichtspraxis. Die Sammlung enthält weder echte Schülerarbeiten noch Messwerte über die Güte der GradeCrew-Produkte. Sie aktiviert keine Bewertung, keine KI-Anfrage und keine automatische Übernahme in laufende Prüfungen.
+**Stand 31.12.2026 · GC-PEDAGOGY-KB-01 · Version 2026-12-31.1.** Der [vertiefte Fundus](vertiefung/README.md) umfasst 170 Quellenkarten, 160 ausdrücklich fallgestützte Regeln, 20 Formate, sechs Fachprofile und 356 neue synthetische Fälle. Die 30 bisherigen T-Fälle bleiben zusätzlich erhalten. Fachwissen und Prüfvorschläge sind von einem Nachweis der Produktqualität und einer schulischen Abnahme zu unterscheiden.
+
+Neu sind die [selektive Einordnung schwieriger Astra-Fälle](vertiefung/ASTRA_VERFAHREN.md), [unabhängige Kriteriengegenprüfungen](vertiefung/pruefung/PRUEFPROTOKOLL.md), [gezielter Abruf für die Figuren](vertiefung/NUTZUNGSVERTRAG.md) und ein [vorbereiteter Pilotvergleich](vertiefung/PILOTPLAN.md). Für den neuen Gesamtbestand den Builder `vertiefung.py` verwenden. Die unten aufgeführten Stammdateien und `fundus.py` dokumentieren den ursprünglichen Bestand mit 111 Karten und 58 Regeln.
 
 ## Direkt einsteigen
 
@@ -13,8 +15,8 @@
 | Ich brauche eine vollständige Musteraufgabe | [Vier Aufgaben mit zwölf Punkten, Varianten und Gegenbeispielen](aufgaben.md) |
 | Ich prüfe am Gerät oder zu Hause | [Zugänglichkeit, Hilfen, Zeit, Ausfälle, Eigenleistung und Bayern](digital.md) |
 | Ich korrigiere mit Wilma | [Teilpunkte, Ankerantworten, Zweitkorrektur und KI-Fehler](korrektur.md) |
-| Ich suche gezielt einen Beleg | [Rechercheweg](methode.md) und [111 Quellen mit Fundstelle und Grenze](quellen.md) |
-| Ich möchte die Regeln oder Beispiele wiederverwenden | [58 Prüfregeln](regeln.json) und [30 erfundene Prüffälle](prueffaelle.json) |
+| Ich suche gezielt einen Beleg | [Rechercheweg](methode.md), [aktueller Quellenindex](quellen-aktuell.md) und [ursprünglicher Quellenindex](quellen.md) |
+| Ich möchte die Regeln oder Beispiele wiederverwenden | [Gesamtbestand abrufen](vertiefung/NUTZUNGSVERTRAG.md), [58 ursprüngliche Regeln](regeln.json) und [30 historische Prüffälle](prueffaelle.json) |
 
 ### Was in die erste Prüfung gehört
 
@@ -26,7 +28,18 @@ Erst die Regeln der Stufe **Kern** für die jeweilige Rolle ansehen. **Bedingt**
 
 > Lies die aktuelle Projektübergabe und diesen Fundus. Benenne Fach, Klasse, tatsächlichen Unterricht, Ziel und Verwendungszweck. Wähle die relevanten Regeln für die angesprochene Rolle. Verknüpfe jede Änderung mit ihrem Beleg und einem Gegenbeispiel. Zeige offene oder widersprüchliche Angaben. Erkläre abschließend, welche Aussage der Test trägt und welche offenbleibt. Füge keine Schülerdaten in den Fundus ein.
 
-Aus diesem Verzeichnis mit Python ab 3.9 und SQLite, ohne zusätzliche Pakete oder Netzwerkzugriff
+Den aktuellen Gesamtbestand aus diesem Verzeichnis mit Python ab 3.9 und SQLite abrufen, ohne zusätzliche Pakete oder Netzwerkzugriff
+
+```sh
+python3 -B test_vertiefung.py -v
+python3 -B vertiefung.py inventory
+python3 -B vertiefung.py rules --role Wilma --text Teilpunkte
+python3 -B vertiefung.py sources --id W17
+python3 -B vertiefung.py difficult --status astra_pruefen
+python3 -B vertiefung.py build Testguete-Vertiefung.sqlite
+```
+
+Die folgenden Befehle gelten für den ursprünglichen Bestand
 
 ```sh
 python3 -B test_fundus.py -v

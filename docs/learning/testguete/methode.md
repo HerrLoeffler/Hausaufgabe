@@ -1,5 +1,7 @@
 # Wie der Fundus entstanden ist
 
+Die folgenden Suchzahlen und die erste 30-Fälle-Gegenprobe dokumentieren den Ausgangsstand vom 30. Dezember. Die [Vertiefung vom 31. Dezember](vertiefung/README.md) ergänzt 59 Quellenkarten, Originaltextprüfungen, Format-/Fachprofile und neue Kriteriengegenproben. Quellenstand, offener Erwartungsschlüssel, unbekannte Einzelbeispiele und fachliche Inhaltsabnahme werden getrennt geführt. Die neue Runde ist eine gezielte Vertiefung und keine systematische Literaturübersicht mit Vollständigkeitsanspruch.
+
 Stand 30. Dezember 2026. Deutsch- und englischsprachige Recherche für schulische Leistungsnachweise. Vorrang hatten die Anwendbarkeit für den Unterricht, digitale Prüfungsbedingungen und nachvollziehbare Korrektur. Der regionale Teil behandelt die bayerische Mittelschule. Er ersetzt keine schulische oder rechtliche Einzelfallprüfung.
 
 ## Was die Zahlen bedeuten

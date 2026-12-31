@@ -6,6 +6,7 @@ import sqlite3
 import unittest
 
 import auswertung
+import paket
 import vertiefung
 
 
@@ -95,6 +96,22 @@ class VertiefungTest(unittest.TestCase):
             rows = self.db.execute('SELECT id FROM einsatz WHERE figur=? AND length(id)>3', (role,)).fetchall()
             self.assertTrue(rows, role)
 
+    def test_source_updates_preserve_history(self):
+        original = self.db.execute('SELECT befund FROM quelle WHERE id=?', ('W17',)).fetchone()[0]
+        latest = self.db.execute('SELECT befund FROM quelle_aktuell WHERE id=?', ('W17',)).fetchone()[0]
+        self.assertNotEqual(original, latest)
+        self.assertIn('Claude', latest)
+        self.assertIn('Rubrikentscheidungen', latest)
+
+    def test_access_gap_does_not_replace_scientific_finding(self):
+        original = self.db.execute('SELECT befund FROM quelle WHERE id=?', ('M02',)).fetchone()[0]
+        latest = self.db.execute('SELECT befund FROM quelle_aktuell WHERE id=?', ('M02',)).fetchone()[0]
+        self.assertEqual(original, latest)
+
+    def test_skipped_duplicate_review_keeps_actual_locator(self):
+        locator = self.db.execute('SELECT fundstelle FROM quelle_aktuell WHERE id=?', ('M21',)).fetchone()[0]
+        self.assertNotIn('altquellen-pruefung.json', locator)
+
     def test_astra_requires_real_disagreement(self):
         row = dict(id='test', anlass='Bewertungsabweichung', frage='Welches Kriterium ist erfüllt?',
                    auswirkung='Unterschiedliche Kriterienpunkte', kontext='Auftrag und Rubrik liegen vor.',
@@ -119,6 +136,15 @@ class VertiefungTest(unittest.TestCase):
         self.assertEqual(10 / 500 * 100, 2.0)
         self.assertLess(19 / 24 * 100, 80)
         self.assertLess(4.749, 4.75)
+
+    def test_reader_preserves_contract_and_proposal(self):
+        with sqlite3.connect(':memory:') as db:
+            vertiefung.build(db)
+            cards = {r['id']: r for r in paket.catalogue(db)}
+            self.assertIn('Bewertungsvertrag', cards['KP10B']['body'])
+            self.assertIn('Lehrkraft', cards['KP10B']['body'])
+            self.assertNotEqual(cards['KP16A']['body'], cards['KP16B']['body'])
+            self.assertIn('Zu prüfender Vorschlag', cards['KP16B']['body'])
 
 
 if __name__ == '__main__':

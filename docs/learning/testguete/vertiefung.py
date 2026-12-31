@@ -113,6 +113,18 @@ def build(db):
             count(DISTINCT fallregel.fall_id) AS alte_faelle
             FROM regel LEFT JOIN regelabdeckung ON regel.id=regelabdeckung.regel
             LEFT JOIN fallregel ON regel.id=fallregel.regel GROUP BY regel.id;
+        CREATE VIEW quelle_aktuell AS SELECT q.id,q.titel,q.url,q.jahr,q.herausgeber,
+            COALESCE(json_extract(p.daten,'$.locator'),q.fundstelle) AS fundstelle,
+            CASE WHEN json_extract(p.daten,'$.status') IN ('zugangsproblem','zugangsluecke') THEN q.befund
+                ELSE COALESCE(NULLIF(json_extract(p.daten,'$.finding'),''),q.befund) END AS befund,
+            COALESCE(json_extract(p.daten,'$.limit'),q.grenze) AS grenze,q.art,
+            COALESCE(json_extract(p.daten,'$.access'),m.zugang,'Zugang siehe historische Quellenkarte') AS zugang,
+            COALESCE(p.datei,m.datei,'quellen.json') AS nachweisdatei
+            FROM quelle q LEFT JOIN quelle_meta m ON m.quelle=q.id
+            LEFT JOIN quellenpruefung p ON p.rowid=(SELECT max(p2.rowid)
+                FROM quellenpruefung p2 WHERE p2.quelle=q.id);
+        CREATE VIEW herkunft_aktuell AS SELECT r.id AS regel_id,r.thema,q.* FROM regel r
+            JOIN beleg b ON r.id=b.regel JOIN quelle_aktuell q ON b.quelle=q.id;
     ''')
     db.execute('INSERT INTO stand VALUES (?,?)',
                (VERSION, 'Vertiefter Wissensfundus, synthetische Referenzentwürfe und getrennte Gegenprüfungen'))
@@ -126,12 +138,20 @@ def build(db):
             for row in load(file):
                 add_rule(db, row)
     for domain, name in (('messung', 'altquellen-pruefung.json'),
-                         ('korrektur', 'quellen_nachpruefung.json')):
+                         ('korrektur', 'quellen_nachpruefung.json'),
+                         ('volltext-messung', 'nachpruefung.json'),
+                         ('volltext-korrektur', 'nachpruefung.json')):
         file = DATA / domain / name
         if file.exists():
             for row in load(file):
+                if row.get('status') == 'bereits_geprueft_ausgelassen':
+                    continue
                 db.execute('INSERT INTO quellenpruefung VALUES (?,?,?)',
                            (row['id'], str(file.relative_to(ROOT)), as_json(row)))
+    file = DATA / 'faecher' / 'nachpruefung.json'
+    for row in load(file)['nachpruefungen']:
+        db.execute('INSERT INTO quellenpruefung VALUES (?,?,?)',
+                   (row['id'], str(file.relative_to(ROOT)), as_json(row)))
     file = DATA / 'messung' / 'befundpruefung.json'
     if file.exists():
         for row in load(file):
@@ -239,6 +259,8 @@ def main():
     cases.add_argument('--rule')
     cases.add_argument('--role', choices=fundus.ROLES)
     sub.add_parser('profiles')
+    sources = sub.add_parser('sources')
+    sources.add_argument('--id')
     problems = sub.add_parser('difficult')
     problems.add_argument('--status')
     args = parser.parse_args()
@@ -278,6 +300,13 @@ def main():
         result = [dict(r) for r in db.execute(query, params)]
     elif args.command == 'profiles':
         result = [dict(r) for r in db.execute('SELECT * FROM profil ORDER BY art,name')]
+    elif args.command == 'sources':
+        query = 'SELECT * FROM quelle_aktuell'
+        params = []
+        if args.id:
+            query += ' WHERE id=?'
+            params.append(args.id)
+        result = [dict(r) for r in db.execute(query, params)]
     else:
         query = 'SELECT * FROM schwierig'
         params = []

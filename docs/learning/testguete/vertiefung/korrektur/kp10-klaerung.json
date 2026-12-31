@@ -1,0 +1,18 @@
+{
+  "fall": "KP10B",
+  "pruefung": "Gezielte erneute Sol-Prüfung aller KP10-Felder sowie der zugeordneten Regeln KW02 und KW14",
+  "festlegung_fuer_den_vollstaendigen_vorliegenden_fall": "Offen",
+  "kriterienvektor": [
+    null,
+    1
+  ],
+  "summe": null,
+  "kurze_ergebnisbegruendung": "Der Punktevertrag ordnet für genau die vorliegende Konstellation ausdrücklich an, K1 offenzulassen und an die Lehrkraft zu geben. Diese spezielle Anweisung darf bei der Bewertung des vollständigen Falls nicht übergangen werden. K2 ist unabhängig durch den Februarwert 10 erfüllt.",
+  "einordnung_des_gegenurteils": "Aus K1 allein folgt fachlich nachvollziehbar 0, denn zwei gegensätzliche ungestrichene Richtungen sind kein eindeutiger Anstieg. Ohne die ausdrückliche Offenlassensanweisung wäre [0,1] und Vorschlag meine Wertung.",
+  "erkannter_mangel": "Der Fall behauptet eine Regelungslücke, enthält aber bereits das Eindeutigkeitskriterium und zusätzlich eine ausdrückliche Offenlassensanweisung. Er ist deshalb kein sauberer Prüfbeleg dafür, dass fehlende Regeln fachliche Ungewissheit erzeugen.",
+  "verbleibende_redaktionelle_entscheidung": "Für eine spätere bereinigte Fassung entscheiden, ob das vorhandene Eindeutigkeitskriterium gelten soll. Dann die entgegenstehende Offenlassensanweisung entfernen und [0,1] verwenden. Die unveränderte vollständige Fassung verlangt weiterhin Offen.",
+  "astra_noetig": false,
+  "grenze": "Keine Schlüsseldatei geändert, keine andere Klärungsdatei gelesen, keine neuen Fälle, keine Erfolgsquote und keine Runtime-, Git- oder Produktaktion.",
+  "requested": "gpt-6.1-sol high",
+  "actual": "nicht unabhängig beobachtbar"
+}

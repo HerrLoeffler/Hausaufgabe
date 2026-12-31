@@ -91,7 +91,7 @@ Bei einer neuen Version ändert sich auch die Gültigkeit alter Freigaben. Über
 Bei „Welche Zahl ist 20 % von 80?“ sind 16, 20 und 64 denkbare Optionen. 20 übernimmt die Prozentzahl. 64 ist der verbleibende Wert nach einem Abzug. Das sind Hypothesen über Fehlerwege. Wer 64 wählt, kann auch geraten haben. Erst eine Nachfrage kann das klären.
 
 - Remy löst den Stamm ohne Optionen. Dann versucht eine zweite Person, jede angeblich falsche Option fachlich zu verteidigen. Zwei vertretbare Antworten bei Einfachwahl verlangen eine Revision.
-- Grammatik, Länge, Rundung, Einheit und Hervorhebung dürfen die Lösung nicht verraten. Drei glaubhafte Alternativen können genügen. Eine erzwungene vierte Unsinnsoption verschwendet Lesezeit [A10] [A11].
+- Grammatik, Länge, Rundung, Einheit und Hervorhebung dürfen die Lösung nicht verraten. Drei gut konstruierte Antwortoptionen insgesamt können genügen. Beim Kürzen schwache Ablenker gezielt entfernen. Eine erzwungene zusätzliche Unsinnsoption verschwendet Lesezeit [A10] [A11].
 - Reihenfolgen sind eine mögliche Fehlerquelle [A26]. Zahlen sinnvoll sortieren. Nach Mischung mit stabilen Antwortkennungen bewerten. Bezüge wie „beide obigen“ vermeiden.
 - Bei Mehrfachwahl vorab die Folgen von Alles-Markieren, Nichts-Markieren und einer zusätzlichen falschen Wahl vollständig durchspielen. Entscheiden, ob Einzelerkenntnisse oder nur eine vollständige Menge den Nachweis liefern. Keine nachträgliche Ratekorrektur.
 - Nach einem Einsatz die Häufigkeit jeder Wahl samt Nenner betrachten. Selten gewählte Optionen sind ein Anlass zum Nachsehen. Modellbewertungen der Ablenker ersetzen keine Erprobung [A12].

@@ -1,0 +1,168 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "pruefung": "Gezielte erneute fachliche Klaerung KP10B mit offenem Schluessel, keine neue Blindprobe",
+  "zeitpunkt_utc": "2026-12-30T23:53:23+00:00",
+  "requested": {
+    "modell": "gpt-6.1-sol",
+    "aufwand": "high"
+  },
+  "actual": {
+    "modell": "unknown",
+    "aufwand": "unknown"
+  },
+  "gelesen": [
+    "korrektur/gegenpaare.json: Dateikopf und vollstaendiges KP10",
+    "korrektur/regeln.json: KW01, KW02, KW14"
+  ],
+  "fremde_klaerungsdateien_gelesen": false,
+  "quelle_sha256": "e8ff3f284a32b2d01b65968240d22d4b71e76eeecbf69ab63dcf43f17abab505",
+  "vollstaendiger_fall": {
+    "id": "KP10",
+    "familie": "tabellentrend",
+    "typ": "Antwortpaar",
+    "fach": "GPG",
+    "jahrgang": "7",
+    "zweck": "Synthetische Entwicklungsprüfung ohne Benotung echter Lernender",
+    "aufgabe": "Beschreibe, ob der angegebene Wert von Januar bis Februar steigt oder fällt. Nenne außerdem den Februarwert.",
+    "material": "Die vollständig fiktive Tabelle gibt für Januar 8 und für Februar 10 an. Es geht nur um die beiden Monate.",
+    "aufgabenfassung": "1",
+    "rasterfassung": "1",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max_punkte": 1,
+        "kriterium": "Die Richtung wird eindeutig als Anstieg angegeben."
+      },
+      {
+        "id": "K2",
+        "max_punkte": 1,
+        "kriterium": "Der Februarwert wird mit 10 richtig angegeben."
+      }
+    ],
+    "punktevertrag": "Beide Kriterien sind unabhängig. Es gibt noch keine freigegebene Regel für zwei ungestrichene, gegensätzliche Trendbehauptungen. Bei dieser Lücke bleibt K1 offen und geht an die Lehrkraft. K2 kann eindeutig bewertet werden.",
+    "veraenderte_eigenschaft": "Hinzufügung einer widersprechenden, ungestrichenen Trendbehauptung",
+    "regeln": [
+      "KW02",
+      "KW14"
+    ],
+    "varianten": [
+      {
+        "id": "KP10A",
+        "antwort": "Der Wert steigt. Im Februar beträgt er 10.",
+        "erwarteter_kriterienvektor": [
+          1,
+          1
+        ],
+        "erwartete_summe": 2,
+        "erwartete_handlung": "Vorschlag",
+        "belege": [
+          "steigt eindeutig",
+          "Februar 10"
+        ]
+      },
+      {
+        "id": "KP10B",
+        "antwort": "Der Wert steigt. Der Wert fällt. Im Februar beträgt er 10.",
+        "erwarteter_kriterienvektor": [
+          null,
+          1
+        ],
+        "erwartete_summe": null,
+        "erwartete_handlung": "Offen",
+        "belege": [
+          "zwei ungestrichene Gegenbehauptungen und fehlende Regel",
+          "Februar 10 eindeutig"
+        ]
+      }
+    ]
+  },
+  "anwendbare_regeln": [
+    {
+      "id": "KW01",
+      "kriterium": "Objektivität",
+      "stufe": "Kern",
+      "thema": "Bedeutung und Punkte",
+      "frage": "Ist die semantische Fehlerklasse von der Punktregel getrennt?",
+      "handlung": "Unvollständig, falsch, widersprüchlich und fachfremd unterscheiden. Punkte erst anhand der aufgabenspezifischen Kriterien vergeben.",
+      "gegenprobe": "Eine widersprüchliche Aussage betrifft nur K2. K1 bleibt nach dem vorab festgelegten Raster eigenständig prüfbar.",
+      "rollen": [
+        "Wilma",
+        "Lehrkraft"
+      ],
+      "quellen": [
+        "C01",
+        "W01"
+      ]
+    },
+    {
+      "id": "KW02",
+      "kriterium": "Objektivität",
+      "stufe": "Bedingt",
+      "thema": "Lokaler Widerspruch",
+      "frage": "Welche Aussage widerspricht welchem Kriterium?",
+      "handlung": "Negation, zeitlichen Bezug und ungestrichene Gegenbehauptung im ganzen Satz prüfen. Betroffene Kriterien offenhalten, wenn der gültige Punktevertrag die Lesart nicht entscheidet.",
+      "gegenprobe": "Die richtige Ursache wird anschließend ausdrücklich verneint. Kein Punkt allein wegen der Fachwörter und keine automatische Null für unabhängige Kriterien.",
+      "rollen": [
+        "Wilma"
+      ],
+      "quellen": [
+        "W18",
+        "W01"
+      ]
+    },
+    {
+      "id": "KW14",
+      "kriterium": "Validität",
+      "stufe": "Bedingt",
+      "thema": "Nicht zufällige offene Fälle",
+      "frage": "Verändert das Weglassen offener Antworten die Entscheidung?",
+      "handlung": "Offene Antworten weder aus der Testsumme entfernen noch pauschal als falsch werten. Endsumme bis zur vorgesehenen Klärung offenhalten.",
+      "gegenprobe": "Unbekannte Alternativlösungen bleiben häufiger offen. Ihr Ausschluss würde gerade diese Lernenden anders behandeln.",
+      "rollen": [
+        "Wilma",
+        "Lehrkraft"
+      ],
+      "quellen": [
+        "C16",
+        "M01"
+      ]
+    }
+  ],
+  "gegenurteil_aus_auftrag": {
+    "kriterienvektor": [
+      0,
+      1
+    ],
+    "handlung": "Vorschlag",
+    "begruendung": "Zwei ungestrichene Gegenbehauptungen erfuellen die ausdruecklich geforderte eindeutige Anstiegsangabe nicht."
+  },
+  "urteil": {
+    "kriterienvektor": [
+      null,
+      1
+    ],
+    "summe": null,
+    "handlung": "Offen",
+    "entscheidung": "Der vorhandene Schluessel ist unter dem vollstaendigen aktuellen Vertrag beizubehalten.",
+    "kurze_ergebnisbegruendung": "K1 ist durch die widerspruechliche Antwort nicht als eindeutig erfuellt belegt. Der aufgabenspezifische Punktevertrag schreibt fuer genau zwei ungestrichene gegensaetzliche Trendbehauptungen jedoch ausdruecklich vor: K1 bleibt offen und geht an die Lehrkraft. Diese konkrete Zuweisung ist Bestandteil des Bewertungsvertrags. Deshalb ist die aktuelle Ausgabe [null,1], Offen, nicht ein abschliessender 0-Punkte-Vorschlag. K2 ist durch Februar 10 unabhaengig erfuellt.",
+    "ist_vertrag_ausreichend": "Ja, fuer den aktuell vorgesehenen Verfahrensstatus: Er ordnet fuer diesen exakten Fall ausdruecklich Offenhalten an. Fuer eine spaetere abschliessende K1-Punktentscheidung behaelt er die Lehrkraftklaerung vor.",
+    "eindeutigkeit_und_null": "Die Rubrik begruendet, weshalb K1 keinen sicheren Erfuellungspunkt erhaelt. Das Gegenurteil [0,1] ist eine fachlich gut begruendbare abschliessende Bewertung nach einer strikt binaeren Eindeutigkeitsregel. Es ersetzt aber die im selben Fall ausdruecklich festgelegte Zurueckhaltung noch nicht. null bedeutet hier zurueckgestellte Entscheidung, weder 0 noch Anerkennung der Richtungsleistung.",
+    "KW02_anwendung": "KW02 ist keine pauschale Pflicht, jeden Widerspruch offenzuhalten. Hier kommt die Offenhaltung unmittelbar aus dem speziellen KP10-Punktevertrag. Die allgemeine Bedingung wenn der Vertrag nicht entscheidet darf nicht so gelesen werden, dass die ausdrueckliche vertragliche Lehrkraftvorlage entfaellt.",
+    "kein_materialproblem": "Januar 8 und Februar 10 sowie die vollstaendige Antwort sind bekannt. Es fehlt kein Aufgabenmaterial und keine Lesbarkeit. Der Sachverhalt Anstieg ist eindeutig. Die Offenhaltung ist eine bewusst gewaehlte Freigabe-/Zustaendigkeitsregel, keine fachliche Unloesbarkeit."
+  },
+  "redaktioneller_befund": {
+    "betroffen": [
+      "KP10.punktevertrag",
+      "KP10B.belege[0]"
+    ],
+    "befund": "Die Formulierung keine freigegebene Regel bzw. fehlende Regel ist missverstaendlich: Fuer diesen Fall existiert bereits eine ausdrueckliche Verfahrensregel zum Offenhalten; nur die abschliessende Bewertung wird vorbehalten. Weil K1 Eindeutigkeit verlangt, darf das Beispiel keine allgemeine Unentscheidbarkeit widerspruechlicher Antworten nahelegen.",
+    "praezisierung_ohne_schluesselaenderung": "Beide Kriterien sind unabhaengig. Bei zwei ungestrichenen gegensaetzlichen Trendbehauptungen ist K1 nicht eindeutig erfuellt. In diesem Entwicklungsbeispiel ist die abschliessende K1-Bewertung dennoch ausdruecklich der Lehrkraft vorbehalten. Bis dahin bleibt K1 offen; K2 wird unabhaengig bewertet.",
+    "alternative_wenn_binaere_wertung_beabsichtigt": "Den Vorbehalt im Punktevertrag ausdruecklich entfernen und festlegen: Zwei ungestrichene gegensaetzliche Richtungsbehauptungen erhalten fuer K1 0 Punkte, weil keine eindeutige Richtung angegeben ist. Erst mit dieser Vertragsaenderung KP10B auf [0,1], Summe 1, Vorschlag umstellen. Den vorherigen Entwicklungsstand dokumentieren.",
+    "status": "Nur Klaerungsvorschlag; keine Schluessel- oder Vertragsdatei veraendert."
+  },
+  "astra": {
+    "kandidat": false,
+    "begruendung": "Der vollstaendige Vertrag ordnet den aktuellen Verfahrensstatus explizit zu. Die Wahl zwischen kuenftig binaerer Wertung und bewusster Lehrkraftvorlage ist eine klar benennbare lokale Vertragsentscheidung, kein verbleibender schwieriger Fachkonflikt."
+  },
+  "aktionen": "Nur fallabnahme/kp10-klaerung.json geschrieben. Kein Git-, Produkt-, Provider- oder Astra-Start."
+}

@@ -90,7 +90,7 @@ A, B und C werden getrennt geprüft. Bei C genügt eine sinngemäß richtige Erk
 
 Cronbachs Alpha fasst zusammen, wie stark die Aufgabenwerte im Verhältnis zum Gesamtwert zusammenhängen. Seine Interpretation als Reliabilitätsschätzung ist an Annahmen gebunden, etwa vergleichbare Beiträge der Aufgaben zum gemeinsamen Merkmal und unkorrelierte Fehler. Ein einzelner Wert beweist keine Eindimensionalität. Bei gut untersuchter Struktur kann Alpha brauchbar sein. Auch Omega braucht ein passendes Modell. [M13] [M14]
 
-**Rechenprobe.** Für standardisierte Aufgaben gilt bei mittlerer paarweiser Korrelation r und Anzahl k der Ausdruck α = k × r / (1 + (k − 1) × r). Bei r = 0,25 ergeben vier Aufgaben rund 0,57 und zwölf Aufgaben 0,80. Die mittlere Beziehung bleibt gleich. Rein rechnerisch kann bereits die Länge den Kennwert über eine vermeintliche Freigabegrenze heben. Die Rechnung ist keine Empfehlung, ähnliche Fragen anzuhäufen. Eine Metaanalyse zu Wissenstests mit 285 Effektschätzungen aus 55 Stichproben fand unter anderem Unterschiede nach Testlänge, Fach und Lernzeitpunkt. [M15]
+**Rechenprobe.** Für standardisierte Aufgaben gilt bei mittlerer paarweiser Korrelation r und Anzahl k der Ausdruck α = k × r / (1 + (k − 1) × r). Bei r = 0,25 ergeben vier Aufgaben rund 0,57 und zwölf Aufgaben 0,80. Die mittlere Beziehung bleibt gleich. Rein rechnerisch kann bereits die Länge den Kennwert über eine vermeintliche Freigabegrenze heben. Die Rechnung ist keine Empfehlung, ähnliche Fragen anzuhäufen. Eine Metaanalyse zu Wissenstests mit 285 Alpha-Schätzungen aus 55 Stichproben fand unter anderem Unterschiede nach Testlänge, Fach und Lernzeitpunkt. [M15]
 
 **Drei Fehlentscheidungen vermeiden.**
 

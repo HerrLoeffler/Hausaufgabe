@@ -575,7 +575,7 @@
           "kriterium": "Der Februarwert wird mit 10 richtig angegeben."
         }
       ],
-      "punktevertrag": "Beide Kriterien sind unabhängig. Es gibt noch keine freigegebene Regel für zwei ungestrichene, gegensätzliche Trendbehauptungen. Bei dieser Lücke bleibt K1 offen und geht an die Lehrkraft. K2 kann eindeutig bewertet werden.",
+      "punktevertrag": "Beide Kriterien sind unabhängig. Für zwei ungestrichene, gegensätzliche Trendbehauptungen ist die abschließende binäre K1-Bewertung ausdrücklich der Lehrkraft vorbehalten. Bis zu deren Entscheidung bleibt K1 offen. Dies ist eine vorgegebene Verfahrensregel und kein Nachweis mathematischer Unentscheidbarkeit. K2 kann eindeutig bewertet werden.",
       "veraenderte_eigenschaft": "Hinzufügung einer widersprechenden, ungestrichenen Trendbehauptung",
       "regeln": [
         "KW02",
@@ -606,7 +606,7 @@
           "erwartete_summe": null,
           "erwartete_handlung": "Offen",
           "belege": [
-            "zwei ungestrichene Gegenbehauptungen und fehlende Regel",
+            "Zwei ungestrichene Gegenbehauptungen. Der geltende Vertrag behält die abschließende K1-Bewertung ausdrücklich der Lehrkraft vor.",
             "Februar 10 eindeutig"
           ]
         }
