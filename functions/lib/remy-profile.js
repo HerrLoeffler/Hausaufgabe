@@ -21,6 +21,8 @@ function recordTokens(request, response) {
     effort: request.reasoning?.effort || null,
     input: count(usage.input_tokens),
     cached: count(usage.input_tokens_details?.cached_tokens),
+    ...(Number.isSafeInteger(usage.input_tokens_details?.cache_write_tokens)
+      ? { written: count(usage.input_tokens_details.cache_write_tokens) } : {}),
     output: count(usage.output_tokens),
     reasoning: count(usage.output_tokens_details?.reasoning_tokens)
   }));
