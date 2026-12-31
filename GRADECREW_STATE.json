@@ -4806,10 +4806,10 @@
         "production_approval": "explicit by Martin, gradecrew.de, all accounts",
         "handoff": "workstreams/remy-astra-max-20261231.md",
         "live_patch_pr": 489,
-        "app_commit": "f2ceaf061036fec88e91aa266cc325ebd5005bb6",
-        "app_local_tests": 366,
+        "app_commit": "3117c7870d718874554f1577bea85e20bea27420",
+        "app_local_tests": 367,
         "app_pr": 488,
-        "app_ci_run": 52868694352,
+        "app_ci_run": 52870776839,
         "production_operations": {
           "processAiTestJob": "operation-1798676147605-663e2ecd81026-1ed3d3c4-003c3c7b",
           "generateTest": "operation-1798676147610-663e2ecd823c8-6efbf652-813e5e61",
@@ -4818,7 +4818,7 @@
         "production_rollout": "active",
         "server_ci": 163667667201,
         "server_ci_status": "success",
-        "ui_ci_status": "in_progress",
+        "ui_ci_status": "success",
         "verified_sources": {
           "processAiTestJob": {
             "before": "1794313232457984",
@@ -4847,21 +4847,30 @@
         },
         "other_functions_unchanged": 59,
         "live_admin_drafts_started": 0,
-        "live_admin_draft_result": "first submission failed before saving any draft",
-        "app_ci_status": "success",
-        "admin_form_submissions": 1,
+        "live_admin_draft_result": "second running, no further start",
+        "app_ci_status": "in_progress",
+        "admin_form_submissions": 2,
         "first_submission": {
           "phase": "testify_test_v2",
           "seconds": 542.17,
           "reason": "unavailable; duration consistent with 3 × 180 s timeout plus backoff, no token receipts, invoice unknown"
         },
         "timeout_candidate": {
+          "before": "1798676148588285",
+          "source": "1798676943337832",
+          "files": 144,
+          "sha256": "88db0e7d5f0bafe7b41d8b441323ac324f69757304fca42bebb6a4d8df5dc3f9",
+          "revision": "processaitestjob-00092-wuv",
+          "traffic_percent": 100,
+          "operation": "operation-1798676942459-663e31c389138-f7fef30e-7804c75e",
           "commit": "232bba34aa4cafeb54d16ba605e67178b5f91257",
-          "scope": "first background test block request only, 600000 ms, maxRetries 0",
+          "scope": "first background draft per block only, 600000 ms, maxRetries 0",
           "tests": 490,
+          "ci": 52870079640,
           "server_ci": 163673094213,
           "server_ci_status": "success",
-          "rollout": "blocked by auto review, awaiting explicit decision for separate timeout adjustment"
+          "rollout": "active after explicit additional user approval",
+          "pr": 490
         }
       },
       "worker_memory_incident_20261109": {
