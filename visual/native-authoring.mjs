@@ -61,7 +61,7 @@ export function nativeQuestion(draft, C=globalThis.GC2) {
       return asQuestion({schemaVersion:2,id:'de-artikel',revision:0,format:'table',title:'Drei Fundstücke',
         grade:'4',subject:'Deutsch',prompt:'Wähle zu jedem Fundstück den bestimmten Artikel. Verwende die Einzahl.',
         maxPoints:3,hint:'Wähle für jede Zeile der, die oder das.',objective:'Den bestimmten Artikel im Nominativ Singular wählen.',
-        rationale:'Bewertet wird jede Zuordnung in der vollständigen Tabelle.',
+        rationale:'Jede Zuordnung wird unabhängig bewertet. Eine fehlende Antwort zählt null Punkte.',
         spec:{layout:'article',answerMode:'text',columns:['Fundstück','Artikel'],rows},
         solution:{cells:keys.map((v,i)=>({id:'r'+i,accepted:[v]}))}}, C);
     }

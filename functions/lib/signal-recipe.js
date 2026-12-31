@@ -4,7 +4,6 @@ const { core, signalSolution, parseVisualTask } = require("./visual-task");
 const { extractContentLocale } = require("./content-locale");
 
 const ID = "nt-signal";
-const circuits = ["parallel", "series"];
 const prompt = "Ein geschlossener Schalter verbindet seine Kontakte. Wann leuchtet die Lampe?";
 
 function signalQuestion(circuit, { index = 0, grade = "6", subject = "Natur und Technik", previous } = {}) {
@@ -27,15 +26,23 @@ function signalQuestion(circuit, { index = 0, grade = "6", subject = "Natur und 
 // Plan a single native slot for an explicit subject request. Never silently
 // use the one-point task to replace arbitrary science, media or variant work.
 function prepareSignal(input, plan, version) {
+  const requestedMedia = ["imageQuestionCount", "imageAnswerQuestionCount", "audioQuestionCount",
+    "solutionAudioQuestionCount", "audioAnswerQuestionCount"].some(k => Number(input[k] || 0) !== 0);
+  // Only an explicit grade and the supported learning goal select this pilot.
+  // Leave free teacher notes to the ordinary planner rather than guessing intent.
   if (!input.allowedTypes?.includes("visual") || !(input.allowedVisualFormats || ["table"]).includes("table") ||
-      input.materials?.length || input.materialIds?.length || input.solutionAudioQuestionCount || input.generationMode === "variant" ||
+      input.materials?.length || input.materialIds?.length || requestedMedia || input.generationMode === "variant" ||
       extractContentLocale(input.notes, input.contentLocale) !== "de-DE" ||
-      !/^(?:nt|natur (?:und|&) technik|physik|hsu|sachunterricht)$/iu.test(String(input.subject || "").trim())) return plan;
-  const goal = [input.topic, ...(input.learningGoals || [])].join(" ");
-  const parallel = /parallelschaltung|parallele[nr]? schalter/iu.test(goal);
-  const series = /reihenschaltung|serienschaltung|schalter in reihe/iu.test(goal);
-  if (parallel && series || !parallel && !series && !/das gemeinsame signal/iu.test(goal)) return plan;
-  if (!/das gemeinsame signal|schalter|schaltzust[äa]nd/iu.test(goal) || /kein[e]? |nicht |ohne |widerst[äa]nd|spannung|stromst[äa]rke/iu.test(goal)) return plan;
+      !/^(?:\[\[GRADECREW_CONTENT_LOCALE=de-DE\]\])?$/.test(String(input.notes || "").trim()) ||
+      !/^(?:6\.?|6\.?\s*(?:klasse|jahrgangsstufe|schuljahr)|(?:klasse|jahrgangsstufe|jahrgang)\s*6)$/iu.test(String(input.grade || "").trim()) ||
+      !/^(?:nt|natur (?:und|&) technik|physik)$/iu.test(String(input.subject || "").trim())) return plan;
+  const goal = [input.topic, ...(input.learningGoals || [])].join(" ").trim().replace(/\s+/gu, " ").replace(/[.!?]$/u, "");
+  // Only the supported topology is safe to infer. In particular do not replace
+  // a request for more switches, more lamps or a different circuit diagram.
+  const direct = /^(?:parallel|reihen|serien)schaltung mit (?:(?:zwei|2) )?schaltern(?: und (?:einer|1) lampe)?$/iu;
+  const inverse = /^(?:(?:zwei|2) )?schalter in (?:reihe|(?:reihen|parallel|serien)schaltung)(?: mit (?:einer|1) lampe)?$/iu;
+  if (!/^das gemeinsame signal$/iu.test(goal) && !direct.test(goal) && !inverse.test(goal)) return plan;
+  const series = /reihe|serienschaltung/iu.test(goal);
   const slot = plan.slots.find(s => !s.recipeId && s.points === 1);
   if (!slot) return plan;
   const profile = { id: ID, format: "table", version, goal: "Schalterstellungen und Lampenzustand verknüpfen.",

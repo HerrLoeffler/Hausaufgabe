@@ -100,6 +100,12 @@ function articleShape(q,publicOnly){
   (publicOnly||q.solution.cells.every((cell,i)=>closedFields(cell,'id accepted')&&
     cell.id==='r'+i&&cell.accepted.length===1&&['der','die','das'].includes(cell.accepted[0])));
 }
+// A missing choice stays open in the progress meter. If a student submits
+// anyway, grade each independent word. Reject unknown keys and invalid values.
+function articleResponse(a){
+ return plain(a)&&Object.entries(a).every(([key,v])=>
+   ['r0','r1','r2'].includes(key)&&[null,'','der','die','das'].includes(v));
+}
 function articleAnswered(a){
  return plain(a)&&Object.keys(a).length===3&&[0,1,2].every(i=>
    Object.hasOwn(a,'r'+i)&&['der','die','das'].includes(a['r'+i]));
@@ -187,8 +193,8 @@ function grade(q,answer){const errors=validate(q);if(errors.length)throw new Err
   detail('Alle vier Schalterstellungen',a.cells.map((c,i)=>s.rows[i][0].text+' – '+c.accepted[0]).join(' · '),correct);
   ratio=correct?1:0;break;
  }if(s.layout==='article'){
-  if(articleAnswered(answer)){
-   for(const [i,c] of a.cells.entries())detail(s.rows[i][0].text,c.accepted[0],answer[c.id]===c.accepted[0]);
+  if(articleResponse(answer)){
+   for(const [i,c] of a.cells.entries())detail(s.rows[i][0].text,c.accepted[0],Object.hasOwn(answer,c.id)&&answer[c.id]===c.accepted[0]);
    ratio=details.filter(d=>d.correct).length/3;
   }
   break;

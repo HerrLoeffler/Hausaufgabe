@@ -148,7 +148,7 @@ function renderAngle(q){
    const options=['der','die','das'].map(value=>button(value,`data-signal="${cell.id}" data-mode="${value}" aria-label="${esc(noun.text)} · ${value}"`,obj()[cell.id]===value)).join('');
    return `<tr><th scope="row"><svg viewBox="0 0 100 100" width="60" height="60" stroke="#334d64" stroke-width="3" aria-hidden="true">${shapes[noun.text]}</svg>${esc(noun.text)}</th><td><div class="signal-options">${options}</div></td></tr>`;
   }).join('');
-  return '<table class="signal-table article-table"><thead><tr><th scope="col">Fundstück</th><th scope="col">Artikel</th></tr></thead><tbody>'+rows+'</tbody></table><p class="signal-note">Fülle alle drei Zeilen aus. Dann zählt jede richtige Antwort einen Punkt.</p>';
+  return '<table class="signal-table article-table"><thead><tr><th scope="col">Fundstück</th><th scope="col">Artikel</th></tr></thead><tbody>'+rows+'</tbody></table><p class="signal-note">Jeder richtige Artikel zählt einen Punkt. Eine leere Zeile gibt keinen Punkt.</p>';
  }
  function signalTable(){
   const parallel=q.spec.circuit==='parallel';

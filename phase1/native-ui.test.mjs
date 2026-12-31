@@ -155,3 +155,25 @@ test('Visible editor action inserts all five families without raw JSON and rejec
   input.value=JSON.stringify([{recipe:'scale',value:8}]);submit(dialog);
   assert.equal(items.length,8);
 });
+
+test('Insertion remains visible during work, and re-enables after both kinds of pending edit', t=>{
+  const host=setup(t);
+  host.innerHTML='<div id="editorView"><button id="nativeTaskBtn">Interaktive Aufgabe</button></div>';
+  const state={currentQuiz:{id:'draft'},user:{uid:'demo'}};
+  const ctx=actual('app.js',['nativeTaskVisible','canInsertNativeTask','syncNativeTaskButton'],
+    {state,guestTourRepo:null,$:id=>document.getElementById(id)});
+  const button=ctx.$('nativeTaskBtn');
+  for(const key of ['emmiRevisionRunning','aiVariantsRunning']){
+    state[key]=true;
+    ctx.syncNativeTaskButton();
+    ctx.syncNativeTaskButton(); // e.g. a second refresh on applying the revised test
+    assert.ok(!button.hidden && button.disabled && !ctx.canInsertNativeTask());
+    state[key]=false;
+    ctx.syncNativeTaskButton();
+    assert.ok(!button.hidden && !button.disabled && ctx.canInsertNativeTask());
+    assert.match(source('app.js'),new RegExp('state[.]'+key+' = false;\\s*syncNativeTaskButton[(][)]'));
+  }
+  state.currentQuiz.published=true;
+  ctx.syncNativeTaskButton();
+  assert.ok(button.hidden && button.disabled && !ctx.canInsertNativeTask());
+});

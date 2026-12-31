@@ -146,3 +146,28 @@ test('Changing the direction in free text or changing both prompt copies cannot 
   assert.throws(()=>publish({...altered,visualTask:JSON.stringify(t)}));
   assert.throws(()=>publish({...q,audioPresentation:'listening-only',audioInstruction:other}));
 });
+
+test('Automatic pilot needs explicit year six, no conflicting teacher notes and no reserved media slots',()=>{
+  const hasSignal=delta=>plan.prepare({...input,...delta}).slots.some(s=>s.recipeId===signal.ID);
+  for(const grade of [6,'6. Klasse','Klasse 6','6. Jahrgangsstufe'])assert.ok(hasSignal({grade,notes:'[[GRADECREW_CONTENT_LOCALE=de-DE]]'}));
+  for(const grade of [undefined,'','5','7','16','5/6','6 und 7','Klasse 10'])assert.ok(!hasSignal({grade}));
+  for(const notes of ['keine Schalteraufgabe','nur Freitext','Statt der Tabelle bitte eine Zeichnung','[[GRADECREW_CONTENT_LOCALE=de-DE]] Ohne Bilder'])assert.ok(!hasSignal({notes}));
+  for(const key of ['imageQuestionCount','imageAnswerQuestionCount','audioQuestionCount','solutionAudioQuestionCount','audioAnswerQuestionCount'])assert.ok(!hasSignal({[key]:1}));
+  for(const topic of ['Das gemeinsame Signal eines Zuges','Schalter in Reihenschaltung mit Widerständen','Schalter im Alltag','Schaltung ohne Lampen'])assert.ok(!hasSignal({topic}));
+  for(const topic of ['Parallelschaltung mit vier Schaltern','Reihenschaltung mit 10 Schaltern','Parallelschaltung mit zwei Schaltern und zwei Lampen','Schalter in Reihe mit 2 Lampen'])assert.ok(!hasSignal({topic}));
+  for(const topic of ['Schalter in Reihe','2 Schalter in Parallelschaltung mit 1 Lampe','Reihenschaltung mit zwei Schaltern und einer Lampe'])assert.ok(hasSignal({topic}));
+  assert.ok(draft('parallel').visualTask);
+});
+
+test('Article points survive partial submission without marking empty fields complete',()=>{
+  const q=nativeQuestion({recipe:'article',variant:0});
+  const {paper,gradingKey}=publish(q);
+  for(const [a,expected] of [[{},0],[{r0:'die'},1],[{r0:'die',r1:'der'},2],[{r0:'die',r1:'der',r2:''},2],
+    [{r0:null,r1:'der',r2:'das'},2],[{r0:'der',r1:'der'},1],[{r0:['die'],r1:'der'},0],[{r0:'die',other:'das'},0]]){
+    assert.equal(editor.visualAnswered(paper[0],a),false);
+    assert.equal(editor.evaluateVisual(q,a).awarded,expected);
+    const stored=assessment.sanitizeAnswersForStorage(gradingKey,{q1:a});
+    assert.equal(assessment.gradeSubmission(gradingKey,stored).totalPoints,expected);
+  }
+  assert.equal(assessment.gradeQuestion(gradingKey[0],{r0:'die',r1:'der',r2:'das'}).autoPoints,3);
+});

@@ -3664,11 +3664,19 @@ async function importAiJson() {
 }
 
 // ---------- Editor ----------
-function canInsertNativeTask() {
+function nativeTaskVisible() {
   const quiz = state.currentQuiz;
   return !!state.user?.uid && !!quiz?.id && !guestTourRepo &&
-    !(quiz.published && !quiz.ended) && !state.emmiRevisionRunning && !state.aiVariantsRunning &&
-    !$("editorView").classList.contains("hidden");
+    !(quiz.published && !quiz.ended) && !$("editorView").classList.contains("hidden");
+}
+function canInsertNativeTask() {
+  return nativeTaskVisible() && !state.emmiRevisionRunning && !state.aiVariantsRunning;
+}
+function syncNativeTaskButton() {
+  const button = $("nativeTaskBtn");
+  if (!button) return;
+  button.hidden = !nativeTaskVisible();
+  button.disabled = !canInsertNativeTask();
 }
 $("nativeTaskBtn")?.addEventListener("click", async () => {
   if (!canInsertNativeTask()) return;
@@ -3987,7 +3995,7 @@ function bindQuestionTextEditor(node, q) {
 }
 
 function renderQuestions() {
-  if ($("nativeTaskBtn")) $("nativeTaskBtn").hidden = !canInsertNativeTask();
+  syncNativeTaskButton();
   $("editorView").dataset.quizId = state.currentQuiz?.id || "";
   $("editorView").dataset.ownerId = tourUid();
   $("editorView").dataset.variantAllowed = String(!state.newManualQuiz && !(state.currentQuiz?.published && !state.currentQuiz?.ended));
@@ -4024,7 +4032,7 @@ function renderQuestions() {
         const {spec} = JSON.parse(q.visualTask);
         if (["signal","article"].includes(spec.layout) || spec.scene === "compass") {
           points.readOnly = true;
-          points.title = spec.layout === "article" ? "Bei vollständig ausgefüllter Tabelle zählt jede richtige Zuordnung einen Punkt." : "Diese Aufgabe zählt einen gemeinsamen Punkt.";
+          points.title = spec.layout === "article" ? "Jeder richtige Artikel zählt einen Punkt, auch wenn eine andere Zeile offen bleibt." : "Diese Aufgabe zählt einen gemeinsamen Punkt.";
         }
       } catch { /* The visual editor handles invalid items below. */ }
     }
@@ -4418,6 +4426,7 @@ async function createQuestionVariants(q, { count, mediaKind, instruction = "" })
   const task = { quizId, uid, sourceId: q.id, anchorId: q.id, questions: [], running: true, message: "Varianten werden erstellt …" };
   state.variantTask = task;
   state.aiVariantsRunning = true;
+  syncNativeTaskButton();
   const ensureOwner = () => {
     if (tourUid() !== uid || state.variantTask !== task) throw new Error("Varianten nach dem Abmelden gestoppt.");
   };
@@ -4463,6 +4472,7 @@ async function createQuestionVariants(q, { count, mediaKind, instruction = "" })
   } finally {
     task.running = false;
     if (state.variantTask === task || !state.variantTask) state.aiVariantsRunning = false;
+    syncNativeTaskButton();
     if (tourUid() !== uid && state.variantTask === task) state.variantTask = null;
     renderVariantProgress();
   }
@@ -9274,6 +9284,7 @@ async function handleEmmiWholeTestRequest(event) {
   const previousReport = state.pendingImportReport ? deepClone(state.pendingImportReport) : null;
   request.accepted = true;
   state.emmiRevisionRunning = true;
+  syncNativeTaskButton();
 
   try {
     const response = await aiApi.reviseWholeTest({ instruction, test: wholeTestRevisionSource() });
@@ -9321,6 +9332,7 @@ async function handleEmmiWholeTestRequest(event) {
     document.dispatchEvent(new CustomEvent("gradecrew:emmi-whole-test-error", { detail: { message } }));
   } finally {
     state.emmiRevisionRunning = false;
+    syncNativeTaskButton();
   }
 }
 
