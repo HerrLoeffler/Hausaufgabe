@@ -1,5 +1,7 @@
 # GradeCrew – gemeinsame To-do-Liste
 
+- [x] **GC-EXTENDED-QUESTION-TYPES-01 · Remy allgemein auf Astra Max** · Auf gradecrew.de verifiziert. Ein unveröffentlichter Admin-Entwurf mit 20 Aufgaben, zwei Bildern und zwei Hörfragen. Übernahme in die nächste App-Version separat in #488 offen. [Kosten, Grenzen und Live-Nachweise](workstreams/remy-astra-max-20261231.md).
+
 - [x] **GC-PEDAGOGY-KB-01 · Automatische Wilma-Vorschläge Live und angenommen:** Quelle694/Hosting69a993a0, beide Origins215/215 Hashes,213 Dateien/Config und Tutorial ec7 erhalten; exakte CI40959952965 grün. Martin bestätigt Vorschläge ohne KI-Start; C1/2 per KI und D2/2 ohne API sind bestätigt gespeichert. Nur A/C haben Providerbelege: insgesamt2, konservativ2178MikroEUR, Reserve0. Neue Freitexte bleiben lehrerpflichtig. Weiterführende Qualitätstests und physische Geräteabnahme sind separat offen. [Beleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md).
 
 - [x] **GC-PEDAGOGY-KB-01 · Wilma Server-Präzisierung:** Backend54f ist veröffentlicht und durch den angenommenen Frontendstand694 ergänzt. Früherer Zwischenstand wird durch den aktuellen [Productionbeleg](docs/evidence/wilma-budget-fundus-live-20261029/REPORT.md) abgelöst.

@@ -4793,6 +4793,136 @@
         ],
         "production": "unchanged"
       },
+      "remy_astra_max_20261231": {
+        "branch": "fix/remy-astra-max-live-20261231",
+        "commit": "0f8a3200181f474a1512bd719d237113d5f26f14",
+        "stage": "production",
+        "scope": "Remy generation, variants, direct call, quick preparation, in-job image checks",
+        "model": "gpt-6.3-astra",
+        "effort": "max",
+        "local_functions_tests": 489,
+        "checks": "lint, syntax, independent scoped read review",
+        "ci_run": 52868494072,
+        "production_approval": "explicit by Martin, gradecrew.de, all accounts",
+        "handoff": "workstreams/remy-astra-max-20261231.md",
+        "live_patch_pr": 489,
+        "app_commit": "96564b45e050644be5ff388e5df4fc7a215e492f",
+        "app_local_tests": 371,
+        "app_pr": 488,
+        "app_ci_run": 52872192985,
+        "production_operations": {
+          "processAiTestJob": "operation-1798676147605-663e2ecd81026-1ed3d3c4-003c3c7b",
+          "generateTest": "operation-1798676147610-663e2ecd823c8-6efbf652-813e5e61",
+          "prepareQuickRemy": "operation-1798676147497-663e2ecd669d4-5ee1a386-f567cebe"
+        },
+        "production_rollout": "active",
+        "server_ci": 163667667201,
+        "server_ci_status": "success",
+        "ui_ci_status": "success",
+        "verified_sources": {
+          "processAiTestJob": {
+            "before": "1794313232457984",
+            "source": "1798676148588285",
+            "files": 144,
+            "sha256": "c30d6f08960662d382a5f2130d6d3206ab115e4893d158e8d8bf3b544c8e02b8",
+            "revision": "processaitestjob-00091-fuy",
+            "traffic_percent": 100
+          },
+          "generateTest": {
+            "before": "1794182455571487",
+            "source": "1798676148451907",
+            "files": 113,
+            "sha256": "8b1d5b874de6933ca3be8ff6746131844f7e2013e748e63106ceef85246c1316",
+            "revision": "generatetest-00102-gor",
+            "traffic_percent": 100
+          },
+          "prepareQuickRemy": {
+            "before": "1791896629908941",
+            "source": "1798676148374972",
+            "files": 90,
+            "sha256": "0c0647d721a2c6b556935ed4d672857eda2b7f0da0f9529722b3495cca124ee5",
+            "revision": "preparequickremy-00013-qif",
+            "traffic_percent": 100
+          }
+        },
+        "other_functions_unchanged": 59,
+        "live_admin_drafts_started": 1,
+        "live_admin_draft_result": "ready and saved in editor, unpublished, sharing off",
+        "app_ci_status": "success",
+        "admin_form_submissions": 3,
+        "first_submission": {
+          "phase": "testify_test_v2",
+          "seconds": 542.17,
+          "reason": "unavailable; duration consistent with 3 × 180 s timeout plus backoff, no token receipts, invoice unknown"
+        },
+        "timeout_candidate": {
+          "before": "1798676148588285",
+          "source": "1798676943337832",
+          "files": 144,
+          "sha256": "88db0e7d5f0bafe7b41d8b441323ac324f69757304fca42bebb6a4d8df5dc3f9",
+          "revision": "processaitestjob-00092-wuv",
+          "traffic_percent": 100,
+          "operation": "operation-1798676942459-663e31c389138-f7fef30e-7804c75e",
+          "commit": "232bba34aa4cafeb54d16ba605e67178b5f91257",
+          "scope": "first background draft per block only, 600000 ms, maxRetries 0",
+          "tests": 490,
+          "ci": 52870079640,
+          "server_ci": 163673094213,
+          "server_ci_status": "success",
+          "rollout": "active after explicit additional user approval",
+          "pr": 490
+        },
+        "second_submission": {
+          "phase": "testify_test_v2",
+          "seconds": 301.536,
+          "reason": "unavailable; consistent with a header timeout, no provider status or token receipts, invoice unknown"
+        },
+        "streaming": {
+          "commit": "5e0a35e3e3c563e7f4027b29bb998d39d6c49714",
+          "scope": "Streaming at first background draft per block only, one shared 1800 s job limit, 15 s reserve, no SDK retries",
+          "server_ci": 163679708140,
+          "ci": 52872061951,
+          "tests": 494,
+          "pr": 490,
+          "approval": "Martin approved one last live attempt with up to 30 minutes total",
+          "before": "1798676943337832",
+          "source": "1798677684060685",
+          "files": 144,
+          "sha256": "eab4a9f361d2eda0f0068ee09b08018c1ab5e0b108567e9f4ec78b0ed9b1b4b0",
+          "revision": "processaitestjob-00093-mel",
+          "traffic_percent": 100,
+          "operation": "operation-1798677683243-663e348600915-9ce40150-ee22bee4",
+          "other_functions_unchanged": 61,
+          "stage": "production",
+          "server_ci_status": "success",
+          "ci_status": "success"
+        },
+        "approved_runs_remaining": 0,
+        "measurement": {
+          "draft_seconds": 514.061,
+          "total_seconds": 572.676,
+          "questions": 20,
+          "points": 40,
+          "images": 2,
+          "mp3_seconds": [
+            12.12,
+            10.704
+          ],
+          "astra_max_responses": 4,
+          "input": 11925,
+          "cached": 5742,
+          "written": 6171,
+          "output": 27149,
+          "reasoning": 23693,
+          "image_input": 1284,
+          "image_output": 392,
+          "review_passes": 1,
+          "repair_attempts": 0,
+          "estimated_usd": 1.174,
+          "estimated_eur": 1.11,
+          "scope": "successful run only; synthesized speech estimated; excluded prior failures, tax and infrastructure"
+        }
+      },
       "worker_memory_incident_20261109": {
         "stage": "production",
         "incident": "50-question Live job exceeded the 1024 MiB worker limit during quality review",
