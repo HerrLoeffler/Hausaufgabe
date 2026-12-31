@@ -1,0 +1,132 @@
+{
+  "status": "Gezielter Bezug auf bestehenden Fundus; keine neue Quelle und keine neue Regel",
+  "fachprofile": [
+    {
+      "id": "SB01",
+      "pfad": "vertiefung/faecher/faecher.json",
+      "verwendung": "Modell/Ansatz, Rechenhandlung, Ergebnis und Kontrolle unterscheiden; gleichwertige Lösungswege zulassen."
+    },
+    {
+      "id": "SB05",
+      "pfad": "vertiefung/faecher/faecher.json",
+      "verwendung": "Datenbezug, Variablenkontrolle und Reichweite des Schlusses unterscheiden; keine praktische Fertigkeit aus einer Textantwort ableiten."
+    }
+  ],
+  "verwendung": [
+    {
+      "ids": [
+        "S01",
+        "S04"
+      ],
+      "zweck": "Fachliche Beobachtungsziele und begrenzte Teilkompetenzen; keine konkrete Jahrgangs-/Punktnorm."
+    },
+    {
+      "ids": [
+        "W05",
+        "W07"
+      ],
+      "zweck": "Vorab geklärte Ergebnis-/Methodenpunkte, gleichwertige Alternativen und auftragsspezifische Bewertung; fremde Test-/Abiturregeln werden nicht pauschal übernommen."
+    },
+    {
+      "ids": [
+        "C01",
+        "W18"
+      ],
+      "zweck": "Fehlerklasse, Negation, Bezug und Auslassung unterscheiden; die Punktregel bleibt Aufgabe des hiesigen Entwurfsvertrags."
+    },
+    {
+      "ids": [
+        "C11"
+      ],
+      "zweck": "Gezielte Kriteriumsänderungen und Kriterienvektoren getrennt prüfen; kein Qualitätswert für Wilma aus der Fremdstudie."
+    },
+    {
+      "ids": [
+        "W16"
+      ],
+      "zweck": "Knappe und lange Fachantworten nach Bedeutung prüfen; Länge allein weder belohnen noch bestrafen."
+    }
+  ],
+  "quellen": [
+    {
+      "id": "W05",
+      "bestandspfad": "quellen.json",
+      "titel": "Kriterien für Aufgaben, Erwartungshorizonte und Bewertungshinweise · Biologie, Chemie und Physik",
+      "url": "https://www.iqb.hu-berlin.de/media/documents/N_Kriterien_fuer_Aufgaben_Erwartungshorizonte_und_Bewertungshinweise.pdf",
+      "fundstelle_im_fundus": "S. 3, Abschnitte 2.2 und 2.3",
+      "uebernommener_befund": "Das Raster soll die verlangte Handlung abbilden. Auch nicht aufgeführte fachlich gleichwertige Lösungswege sind anzuerkennen. Unabhängige Bewertungen sollen zu ähnlichen Ergebnissen führen.",
+      "grenze": "Vorgaben für die naturwissenschaftlichen Abituraufgaben. Als Prinzip auf Unterrichtsaufgaben übertragbar, kein verbindlicher universeller Notenschlüssel.",
+      "neue_volltextpruefung_in_diesem_auftrag": false
+    },
+    {
+      "id": "W07",
+      "bestandspfad": "quellen.json",
+      "titel": "2026 key stage 2 mathematics test mark schemes Paper 1: arithmetic, Paper 2: reasoning and Paper 3: reasoning",
+      "url": "https://assets.publishing.service.gov.uk/media/6a0af983279ebb7d24f8f3b2/2026_KS2_mathematics_mark_schemes.pdf",
+      "fundstelle_im_fundus": "S. 5–11, allgemeine Bewertungsregeln und Methodenpunkte",
+      "uebernommener_befund": "Die Korrekturanleitung unterscheidet Ergebnis und dokumentiertes Vorgehen und behandelt auch ungewöhnliche Antwortformen und mehrere Lösungswege.",
+      "grenze": "Konkrete englische Prüfungsregeln. Übertragbar ist die Vorabklärung solcher Fälle, die Einzelregeln gelten für diesen Test.",
+      "neue_volltextpruefung_in_diesem_auftrag": false
+    },
+    {
+      "id": "W16",
+      "bestandspfad": "quellen.json",
+      "titel": "When Language Becomes a Shortcut in Automated Short-Answer Scoring",
+      "url": "https://aclanthology.org/2026.aimecon-sessions.16/",
+      "fundstelle_im_fundus": "Abstract, Abschnitte 3.1–3.2 und 4.1–4.5",
+      "uebernommener_befund": "Kontrollierte Umformulierungen von 743 Antworten aus einem Aufgabensatz zeigten modellabhängige Einflüsse sprachlicher Komplexität auf die Bewertung fachlicher Inhalte.",
+      "grenze": "Eine Aufgabe und künstlich variierte Antworten. Bei jeder eigenen Paarprüfung muss der fachliche Gehalt tatsächlich erhalten bleiben.",
+      "neue_volltextpruefung_in_diesem_auftrag": false
+    },
+    {
+      "id": "W18",
+      "bestandspfad": "quellen.json",
+      "titel": "Implicit Phenomena in Short-answer Scoring Data",
+      "url": "https://aclanthology.org/2021.unimplicit-1.2/",
+      "fundstelle_im_fundus": "Abstract und Abschnitte 2–4",
+      "uebernommener_befund": "Ellipsen und Rückverweise sind je nach Frage unterschiedlich häufig. Ausformulierte Fassungen erleichterten tendenziell die automatische Bewertung.",
+      "grenze": "Englische Kurzantwortdaten und ältere Verfahren. Ein System darf fehlende fachliche Begründungen nicht eigenmächtig ergänzen.",
+      "neue_volltextpruefung_in_diesem_auftrag": false
+    },
+    {
+      "id": "S01",
+      "bestandspfad": "vertiefung/faecher/quellen.json",
+      "titel": "Mittelschule Mathematik · Fachprofil",
+      "url": "https://www.lehrplanplus.bayern.de/fachprofil/mittelschule/mathematik",
+      "fundstelle_im_fundus": "Abschnitte 2.1 und 2.2, insbesondere Argumentieren, Modellieren und Kommunizieren",
+      "uebernommener_befund": "Prozessbezogene und inhaltsbezogene Kompetenzen werden miteinander verbunden. Lösungswege zu begründen und passende Darstellungen zu verwenden gehört zum Fach.",
+      "grenze": "Das Fachprofil bestimmt weder die Punktverteilung einer Aufgabe noch die konkrete Unterrichtsvorbereitung.",
+      "neue_volltextpruefung_in_diesem_auftrag": false
+    },
+    {
+      "id": "S04",
+      "bestandspfad": "vertiefung/faecher/quellen.json",
+      "titel": "Mittelschule Natur und Technik · Fachprofil",
+      "url": "https://www.lehrplanplus.bayern.de/fachprofil/mittelschule/nt",
+      "fundstelle_im_fundus": "Abschnitt 2.2 Erkenntnisse gewinnen, Kommunizieren, Bewerten sowie Abschnitt 3",
+      "uebernommener_befund": "Naturwissenschaftliches Arbeiten umfasst unter anderem Beobachtung, Experiment, Modelle, Erklärung und Bewertung. Eigene Versuche haben einen besonderen Stellenwert.",
+      "grenze": "Eine digitale Simulation belegt für sich keine praktische Versuchsdurchführung. Das Fachprofil liefert keine Effektstärke digitaler Formate.",
+      "neue_volltextpruefung_in_diesem_auftrag": false
+    },
+    {
+      "id": "C01",
+      "bestandspfad": "vertiefung/korrektur/quellen.json",
+      "titel": "SemEval-2013 Task 7. The Joint Student Response Analysis and 8th Recognizing Textual Entailment Challenge",
+      "url": "https://aclanthology.org/S13-2045/",
+      "fundstelle_im_fundus": "S. 264–266, Abschnitte 2 und 3, Abschnitt 5",
+      "uebernommener_befund": "Die Analyse trennt korrekte, unvollständige, widersprüchliche, irrelevante und fachfremde Antworten. Teilentailment wird zusätzlich auf Bedeutungsbestandteile bezogen.",
+      "grenze": "Englische Kurzantwortkorpora und NLP-Kategorien. Daraus folgt keine allgemeine schulische Teilpunkt- oder Widerspruchsregel.",
+      "neue_volltextpruefung_in_diesem_auftrag": false
+    },
+    {
+      "id": "C11",
+      "bestandspfad": "vertiefung/korrektur/quellen.json",
+      "titel": "CreditTrace-LLM. Auditing Rubric-Point Responsiveness and Credit Locality in LLM-Based Automated Grading",
+      "url": "https://www.mdpi.com/2073-431x/15/9/571",
+      "fundstelle_im_fundus": "Abschnitte 2.1–2.4, Ergebnisse zur CP-Bedingung, Abschnitt 4.6 und Tabelle zur Profilstabilität",
+      "uebernommener_befund": "Der Audit trennt richtige Änderungsrichtung, Zuordnung zum betroffenen Kriterium und Stabilität bei Paraphrasen. Gleiche Endpunkte können umverteilte Kriterienpunkte verdecken.",
+      "grenze": "Gezielt ausgewählte 500 Hochschulantworten mit 2.000 verwandten Varianten. Kurze und unzureichend ausgeführte Antworten ausgeschlossen. Kein repräsentativer Häufigkeitsnachweis und keine Wilma-Messung.",
+      "neue_volltextpruefung_in_diesem_auftrag": false
+    }
+  ]
+}

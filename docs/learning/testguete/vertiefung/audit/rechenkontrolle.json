@@ -1,0 +1,149 @@
+{
+  "art": "eigene synthetische Rechenkontrolle",
+  "F02": [
+    {
+      "auswahl": [],
+      "punkte": 0
+    },
+    {
+      "auswahl": [
+        "D"
+      ],
+      "punkte": 0
+    },
+    {
+      "auswahl": [
+        "C"
+      ],
+      "punkte": 1
+    },
+    {
+      "auswahl": [
+        "C",
+        "D"
+      ],
+      "punkte": 0
+    },
+    {
+      "auswahl": [
+        "B"
+      ],
+      "punkte": 0
+    },
+    {
+      "auswahl": [
+        "B",
+        "D"
+      ],
+      "punkte": 0
+    },
+    {
+      "auswahl": [
+        "B",
+        "C"
+      ],
+      "punkte": 0
+    },
+    {
+      "auswahl": [
+        "B",
+        "C",
+        "D"
+      ],
+      "punkte": 0
+    },
+    {
+      "auswahl": [
+        "A"
+      ],
+      "punkte": 1
+    },
+    {
+      "auswahl": [
+        "A",
+        "D"
+      ],
+      "punkte": 0
+    },
+    {
+      "auswahl": [
+        "A",
+        "C"
+      ],
+      "punkte": 2
+    },
+    {
+      "auswahl": [
+        "A",
+        "C",
+        "D"
+      ],
+      "punkte": 1
+    },
+    {
+      "auswahl": [
+        "A",
+        "B"
+      ],
+      "punkte": 0
+    },
+    {
+      "auswahl": [
+        "A",
+        "B",
+        "D"
+      ],
+      "punkte": 0
+    },
+    {
+      "auswahl": [
+        "A",
+        "B",
+        "C"
+      ],
+      "punkte": 1
+    },
+    {
+      "auswahl": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "punkte": 0
+    }
+  ],
+  "F08": [
+    {
+      "ordnung": "ABC",
+      "punkte": 2
+    },
+    {
+      "ordnung": "ACB",
+      "punkte": 2
+    },
+    {
+      "ordnung": "BAC",
+      "punkte": 1
+    },
+    {
+      "ordnung": "BCA",
+      "punkte": 0
+    },
+    {
+      "ordnung": "CAB",
+      "punkte": 1
+    },
+    {
+      "ordnung": "CBA",
+      "punkte": 0
+    }
+  ],
+  "MB25": {
+    "Var_T": 16,
+    "Var_E": 9,
+    "RelX": 0.64,
+    "rXY": 0.8
+  },
+  "F02_erwartungswert_bei_gleichverteilten_teilmengen": 0.375
+}

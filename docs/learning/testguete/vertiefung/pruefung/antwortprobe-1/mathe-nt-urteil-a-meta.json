@@ -1,0 +1,45 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "pruefung": "Kriteriumsweise unabhängige Gegenprüfung A; mathematisch-naturwissenschaftliche Antwortprobe 1",
+  "gelesene_fachliche_dateien": [
+    {
+      "pfad": "docs/learning/testguete/vertiefung/pruefung/antwortprobe-1/mathe-nt-eingaben.json",
+      "sha256": "6c5586496b9a9950b223db07e49561a408005a32d81e95e66fbac92dc4cfe43e",
+      "anzahl_faelle": 120
+    }
+  ],
+  "administrative_einstiege": [
+    "START_HERE.md auf aktuellem GitHub-main HerrLoeffler/Hausaufgabe (Inhalts-SHA 29d84403a3f4021086388b6b66dba3f9e7fe6007)",
+    "lokale AGENTS.md",
+    "lokale docs/CHAT_CONTRACT.md",
+    "übergebene AGENTS.md-Anweisungen des Projektverzeichnisses"
+  ],
+  "requested": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "grund": "Vom Auftrag ausdrücklich angeforderte unabhängige Prüfung aller 120 Antworten mit kriteriumsweisen Alternativ-, Folgefehler-, Widerspruchs- und Übertragungsregeln."
+  },
+  "actual": {
+    "model": "unknown",
+    "reasoning_effort": "unknown",
+    "beobachtungsgrenze": "Die tatsächlichen Runtime-Werte sind in diesem Prüfturn nicht separat verifizierbar; die Anforderung allein gilt nicht als Runtime-Nachweis."
+  },
+  "pruefmethode": "Alle 120 Antworten anhand des jeweils in der Eingabedatei vollständig mitgelieferten Aufgaben- und Bewertungsvertrags einzeln in Rubrikreihenfolge bepunktet. Vertragsgleichheit innerhalb jeder Familie und Rechenwerte kontrolliert. Ausgabe erhält die Reihenfolge der Eingabedatei.",
+  "validierung": [
+    "120 eindeutige Eingabe-IDs vollständig und ohne zusätzliche IDs übernommen",
+    "Vektorlängen stimmen mit den jeweiligen Rubriken überein",
+    "Nur 0/1 und bei echter Übertragungsgrenze null verwendet",
+    "Status Offen genau bei mindestens einem technisch nicht beurteilbaren Kriterium",
+    "Eingabe-SHA-256 vor Ausgabe erneut geprüft",
+    "Rechnerische Kontrolle der Folgefehlerfälle und abweichenden Gegenbeispiele"
+  ],
+  "grenzen": [
+    "Ausschließlich mathe-nt-eingaben.json als fachliche Datei gelesen; keine familien.json, Erwartungsvektoren, weiteren Kapitel/Regeln im Testgüte-Verzeichnis oder Urteile anderer Prüfer gelesen.",
+    "Die in der Eingabe enthaltenen Sachlösungen sind bekannte Korrekturvorgabe; die erwarteten Antwortvektoren blieben verdeckt.",
+    "Bewertung nach vorgegebenem Referenzentwurf; keine unabhängige schulische Abnahme oder Neuerfindung einer Schulrubrik.",
+    "Synthetische Antworten; keine Schlussfolgerung über reale Lernleistungen oder Bewertungsgüte.",
+    "Bestätigt leere, sichtbare falsche und widersprüchliche Antworten sind beurteilbar; fehlendes Originalfoto beziehungsweise abgeschnittene allgemeine Formel bleiben kriteriumsweise technisch offen.",
+    "Kein Schlüsselabgleich, keine Erfolgsquote, keine privaten Denkprotokolle.",
+    "Keine weiteren Agenten sowie keine Git-Schreib-, Produkt-, Provider- oder Deploymentaktionen ausgeführt; nur autorisierte lokale Urteilsdateien geschrieben."
+  ]
+}

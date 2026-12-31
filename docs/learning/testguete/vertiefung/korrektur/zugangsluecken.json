@@ -1,0 +1,52 @@
+[
+  {
+    "id": "CZ01",
+    "kategorie": "Volltext_nicht_zugaenglich",
+    "quellen": ["C14"],
+    "frage": "Welche konkreten Evaluations- und Umsetzungsempfehlungen stehen über das zugängliche Abstract hinaus im Framework?",
+    "vorliegend": "Verlagsabstract und bibliografische Angaben",
+    "grenze": "Keine numerischen Schwellen oder Detailregeln aus dem nicht geprüften Volltext übernommen.",
+    "naechster_schritt": "Berechtigten Volltextzugang oder autorisierte Manuskriptfassung prüfen, wenn konkrete Detailregeln daraus benötigt werden.",
+    "astra_geeignet": false
+  },
+  {
+    "id": "CZ02",
+    "kategorie": "Volltext_nur_abschnittsweise_zugaenglich",
+    "quellen": ["C15", "C16"],
+    "frage": "Lassen sich die ausgewerteten indexierten Originalabschnitte später am direkt zugänglichen Gesamtdokument samt Anhängen nachprüfen?",
+    "vorliegend": "Für C15 Methodenabschnitte, Ergebnisse und Angaben zu Hochschulanforderungen im Anhang. Für C16 Verlagsabschnitte zu Methoden und Diskussion.",
+    "grenze": "Keine vollständige Prüfung sämtlicher Anhänge oder Reproduktionsdaten behauptet. Direkte Originalabrufe scheiterten.",
+    "naechster_schritt": "Direktzugriff bei späterer Quellenpflege prüfen. Bis dahin den begrenzten Zugang ausdrücklich mitführen.",
+    "astra_geeignet": false
+  },
+  {
+    "id": "CZ03",
+    "kategorie": "Metadaten_unstimmig",
+    "quellen": ["C10"],
+    "frage": "Welche Datumsangabe ist für die zitierte Preprintfassung maßgeblich?",
+    "vorliegend": "Preprintkennung 2601.08843 mit HTML-Zeile 21 Dec 2025",
+    "grenze": "Inhaltliche Befunde sind als Preprint eingeordnet. Keine formale begutachtete Publikation behauptet.",
+    "naechster_schritt": "Bei bibliografischer Endredaktion die Versionshistorie mit der Kennung abgleichen.",
+    "astra_geeignet": false
+  },
+  {
+    "id": "CZ04",
+    "kategorie": "Fehlender_Bewertungsvertrag",
+    "faelle": ["KP10B", "KP11B"],
+    "frage": "Welche Regel soll bei widersprüchlichen ungestrichenen Endbehauptungen gelten?",
+    "vorliegend": "Vollständige synthetische Antwort, aber ausdrücklich keine freigegebene Auswahl- oder Widerspruchsregel",
+    "grenze": "Die offenen Einzelpunkte sind kein nach vollständiger fachlicher Erstprüfung ungelöster Konflikt zwischen geeigneten Quellen.",
+    "naechster_schritt": "Lehrkraft legt eine fachlich geeignete einheitliche Regel fest. Vergleichbare Antworten anschließend gemeinsam prüfen.",
+    "astra_geeignet": false
+  },
+  {
+    "id": "CZ05",
+    "kategorie": "Fehlender_Originalkontext",
+    "faelle": ["KP12B", "KP13B"],
+    "frage": "Was stand im unklaren Zeichen beziehungsweise im tatsächlich bearbeiteten Originalmaterial?",
+    "vorliegend": "Synthetische Lesemehrdeutigkeit oder fehlende Aufgabenfassung",
+    "grenze": "Ein stärkeres Modell kann den fehlenden Originalbeleg nicht ersetzen.",
+    "naechster_schritt": "Originalzugang oder autorisierte Klärung beschaffen. Unabhängig gesicherte Kriterien erhalten und Gesamtsumme offenlassen.",
+    "astra_geeignet": false
+  }
+]

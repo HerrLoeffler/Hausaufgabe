@@ -1,0 +1,98 @@
+[
+  {
+    "id": "SB01",
+    "fach": "Mathematik",
+    "ziel": "Mathematisches Modell auswählen, ausführen und prüfen.",
+    "vorbereitung": "Jahrgang und R-/M-Klasse festhalten. Belegen, dass die Grundwertberechnung und das Begründen eines Ansatzes vorbereitet wurden. A05 ist ein Beispiel für Jahrgangsbezug, keine Freigabe für alle Klassen.",
+    "beobachtung": "Zwischen Ansatz, Rechnung, Ergebnis und Plausibilitätskontrolle unterscheiden.",
+    "digital": "Taschenrechner und Formeleditor müssen zum Lernziel passen. Nennt die Aufgabe ausdrücklich Kopfrechnen, verändert ein Rechner die Anforderung. Beim Modellieren kann er eine angemessene Hilfe sein.",
+    "punktevertrag": "Eigener Vorschlag mit drei Kriterien zu je einem Punkt. M1 ist die fachlich richtige Relation, M2 der korrekte Grundwert und M3 die nachvollziehbare Kontrolle. Gleichwertige Wege zulassen.",
+    "beispiel": "Nach 25 % Rabatt kostet ein Gegenstand 72 €. Bestimme den ursprünglichen Preis und prüfe dein Ergebnis. 72 = 0,75 · G, G = 96 €, Kontrolle 96 · 0,75 = 72. Nur „96 €“ belegt M2. Die Skizze „3 Teile sind 72, 4 Teile sind 96“ kann M1 und M2 belegen.",
+    "gegenbeispiel": "Alle drei Punkte allein für die richtige Zahl vergeben, obwohl Modellierung und Kontrolle verlangt werden.",
+    "grenze": "Dieses Raster ist ein eigener Aufgabenentwurf. Fachliche Sprachpräzision kann verlangt sein. Eine zusätzliche schulische Sprachbewertung ist gesondert zu klären.",
+    "quellen": [
+      "S01",
+      "A04",
+      "A05"
+    ]
+  },
+  {
+    "id": "SB02",
+    "fach": "Deutsch",
+    "ziel": "Informationen aus einem Text erschließen und eine Schlussfolgerung belegen.",
+    "vorbereitung": "Passenden Jahrgang, Textart, Lesestrategien und die gesondert geprüften Sprachbereiche benennen. Für eine Schreibprüfung eigene Kriterien statt eines Lese-Rasters verwenden.",
+    "beobachtung": "Textinformation, Schlussfolgerung, Beleg und sprachliche Gestaltung als unterscheidbare Merkmale behandeln.",
+    "digital": "Bei ausgewiesenem selbstständigem Lesen kann Vorlesen die Anforderung verändern. Bei Hörverstehen ist Audio Teil des Gegenstands. Eingabe- und Navigationshilfen einzeln auf den Zweck beziehen.",
+    "punktevertrag": "Eigener Vorschlag für eine Leseaufgabe. D1 ist die zutreffende Information, D2 der passende Textbeleg, je ein Punkt. Ob und wie Rechtschreibung in die Gesamtnote eingeht, hängt vom angekündigten Kontext und einschlägigen Schulregeln ab.",
+    "beispiel": "Eigener Kurztext. „Am Dienstag trifft sich die Klasse um 15 Uhr in der Turnhalle. Der Parktermin entfällt wegen Dauerregens.“ Frage „Warum findet der Termin in der Turnhalle statt? Nenne die Textstelle.“ „Weil es regnet, im Text steht Dauerregen“ belegt D1 und D2.",
+    "gegenbeispiel": "Der korrigierende Dienst zieht beide Lesepunkte wegen „regnät“ ab oder vergibt sie für einen stilistisch schönen Satz ohne richtige Textinformation.",
+    "grenze": "Ein kurzer Text deckt nur eine enge Leseanforderung ab. Das Ergebnis erlaubt keine Gesamtdiagnose in Deutsch.",
+    "quellen": [
+      "S02",
+      "S07",
+      "D22"
+    ]
+  },
+  {
+    "id": "SB03",
+    "fach": "Geschichte/Politik/Geographie",
+    "ziel": "Eine Quelle erschließen, Aussagen prüfen und ein Urteil begründen.",
+    "vorbereitung": "Historische, geographische oder politische Perspektive, behandelte Methoden und konkrete Materialstellen angeben. Quellenherkunft und Zeitbezug bereitstellen.",
+    "beobachtung": "Aussage einer Quelle und eigene Schlussfolgerung auseinanderhalten. Sachbezug, Perspektive und tragfähige Gründe beurteilen.",
+    "digital": "Bildunterschrift, Alternativtext oder Hover-Hilfe dürfen die verlangte Quelleninterpretation nicht vorwegnehmen. Kartenmaßstab, Legende und Quellenansicht auf dem Gerät erhalten.",
+    "punktevertrag": "Eigener Vorschlag. G1 erfasst eine korrekte Materialinformation, G2 einen begründeten Zusammenhang, G3 ein mit Material gestütztes Urteil. Eine andere sachlich begründete Position kann dieselben Punkte erhalten.",
+    "beispiel": "Erfundene Quellen für eine Unterrichtsübung. Eine Umfrage nennt 30 von 50 Befragten für einen Radweg. Eine Ladenvertretung fürchtet den Verlust zweier Parkplätze. Auftrag „Beurteile den Plan mit einem Pro- und einem Gegenargument und erkläre die Grenze der Umfrage.“ Ein begründetes zustimmendes oder ablehnendes Urteil kann fachlich überzeugen.",
+    "gegenbeispiel": "Punkte für Zustimmung zur Lehrkraft vergeben oder „60 % der Befragten“ als nachgewiesene Meinung aller Einwohner behandeln.",
+    "grenze": "Die Daten sind erfunden. Unterschiedliche Urteile entbinden nicht von Faktenprüfung, Menschenwürde und demokratischen Grundsätzen.",
+    "quellen": [
+      "A07",
+      "S10"
+    ]
+  },
+  {
+    "id": "SB04",
+    "fach": "Englisch",
+    "ziel": "Eine konkrete kommunikative Aufgabe situationsangemessen erfüllen.",
+    "vorbereitung": "Hören, Lesen, Sprechen, Schreiben und Sprachmittlung ausdrücklich auswählen. Jahrgang, Kommunikationssituation und bekannte sprachliche Mittel dokumentieren.",
+    "beobachtung": "Erfüllte Mitteilungsabsicht, relevante Informationen und Verständlichkeit anhand eigener Kriterien feststellen.",
+    "digital": "Ein Hörtext mit gleichzeitig eingeblendetem Transkript erfasst zusätzlich Lesen. Eine Sprechleistung braucht das Audio. Transkripte belegen Aussprache oder Intonation nicht vollständig.",
+    "punktevertrag": "Eigener Vorschlag. EN1 ist die verständliche Mitteilung der Verspätung, EN2 die konkrete Rückfrage nach einem neuen Treffpunkt und EN3 die in der Aufgabe verlangte passende Anrede. Sprachliche Mittel erhalten nur nach offenem Raster weitere Punkte.",
+    "beispiel": "Schreibe deiner Austauschpartnerin eine kurze Nachricht. Beginne mit einer passenden persönlichen Anrede. Dein Bus hat Verspätung. Frage, wo ihr euch später trefft. „Hi Mia, my bus is late. Where can we meet later?“ erfüllt die drei genannten Inhalts-/Adressatenkriterien.",
+    "gegenbeispiel": "Eine korrekte Mitteilung wegen anderer zulässiger Wortwahl abweisen oder eine wortgetreue Übersetzung verlangen, obwohl sinngemäße Sprachmittlung beauftragt ist.",
+    "grenze": "Die vorgeschlagenen Kriterien sind kein amtlicher Notenschlüssel. Sprachrichtigkeit kann selbst Bewertungsziel sein und muss dann nachvollziehbar gewichtet werden.",
+    "quellen": [
+      "S03",
+      "S08"
+    ]
+  },
+  {
+    "id": "SB05",
+    "fach": "Natur und Technik",
+    "ziel": "Eine Untersuchung planen, Daten auswerten und eine Erklärung begrenzen.",
+    "vorbereitung": "Behandelte Begriffe, Versuchsmethoden und die Rolle realer Durchführung festhalten. Dateninterpretation und praktisches Arbeiten jeweils sichtbar machen.",
+    "beobachtung": "Variablenkontrolle, Datenbezug und Reichweite des Schlusses unterscheiden.",
+    "digital": "Eine Simulation kann geeignete Daten bereitstellen. Soll praktische Messung geprüft werden, ist zusätzlich ein beobachtbarer praktischer Nachweis nötig.",
+    "punktevertrag": "Eigener Vorschlag. NT1 ist eine kontrollierte Vergleichsbedingung, NT2 ein korrekter Datenvergleich und NT3 eine durch die Daten gedeckte Schlussfolgerung, je ein Punkt.",
+    "beispiel": "In einem vorgegebenen Datensatz schmilzt ein gleich großer Eiswürfel auf Unterlage A nach 8 Minuten, auf B nach 12 Minuten. Die Umgebung ist gleich. Frage „Was darfst du aus diesem Versuch schließen und was müsstest du für einen fairen Vergleich konstant halten?“ Ein Schluss auf diesen Vergleich mit Bezug auf die gleiche Anfangsgröße ist gedeckt.",
+    "gegenbeispiel": "Aus einem Durchgang eine allgemeingültige Materialrangfolge ableiten oder das Verschieben eines virtuellen Messgeräts als Beleg tatsächlicher Messfertigkeit ausgeben.",
+    "grenze": "Eigener ungefährlicher Papier-/Digitalfall. Er ersetzt keine Anleitung oder Sicherheitsfreigabe für reale Schulversuche.",
+    "quellen": [
+      "S04"
+    ]
+  },
+  {
+    "id": "SB06",
+    "fach": "Wirtschaft und Beruf",
+    "ziel": "Eine Entscheidung anhand offengelegter Kriterien und Daten abwägen.",
+    "vorbereitung": "Handlungssituation, verfügbare Informationen, Ziele und eingeübte Arbeitsweisen angeben. Eine persönliche Präferenz allein ist kein fachlicher Leistungsnachweis.",
+    "beobachtung": "Berechnung, Kriterienwahl, Zielkonflikt und Entscheidung nachvollziehbar beurteilen.",
+    "digital": "Vergleichstabellen müssen dieselben Angaben und Einheiten zeigen. Ein Rechner kann die Anwendung unterstützen, wenn die eigentliche Anforderung das begründete Entscheiden ist.",
+    "punktevertrag": "Eigener Vorschlag. W1 ist der korrekte Preis je 100 g, W2 die Berücksichtigung des Budgets, W3 die begründete Entscheidung. Mehrere Entscheidungen können bei unterschiedlichen ausgewiesenen Zielen tragfähig sein.",
+    "beispiel": "A enthält 500 g für 9 €, B 750 g für 12 €. Das Budget beträgt 10 €. A kostet 1,80 € je 100 g, B 1,60 €. B ist günstiger je Menge, A bleibt innerhalb des Budgets. Für diesen Auftrag ist die Wahl A mit beiden Begründungen nachvollziehbar.",
+    "gegenbeispiel": "Automatisch nur B als richtig speichern, weil der Grundpreis geringer ist, obwohl B das angegebene Budget überschreitet.",
+    "grenze": "Das Beispiel ist vollständig erfunden und behandelt keinen aktuellen Marktpreis. Berufswahl und persönliche Ressourcen fair behandeln.",
+    "quellen": [
+      "S05"
+    ]
+  }
+]

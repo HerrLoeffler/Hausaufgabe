@@ -1,0 +1,322 @@
+[
+  {
+    "id": "UV034",
+    "status": "Ändern",
+    "punkte": [],
+    "begruendung": "Nur die Zeitregel: Die unbegründete Zwei-Sekunden-Sperre macht Reaktionsgeschwindigkeit zur Bedingung für die verlangte Informationserkennung."
+  },
+  {
+    "id": "UV022",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0
+    ],
+    "begruendung": "60 % ist der richtige Anteil; die sichere Übertragung auf alle Einwohner begrenzt die Aussage nicht."
+  },
+  {
+    "id": "UV010",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1
+    ],
+    "begruendung": "Die Richtung des Unterschieds ist vertauscht; die kleine Stichprobe wird zutreffend als Grenze genannt."
+  },
+  {
+    "id": "UV039",
+    "status": "Beibehalten",
+    "punkte": [],
+    "begruendung": "Nur die Vergleichsregel: Der getrennte Kriterienvergleich erkennt vertauschte Punkte trotz gleicher Summe."
+  },
+  {
+    "id": "UV027",
+    "status": "Kontext fehlt",
+    "punkte": [],
+    "begruendung": "Für die Zulässigkeit der Vorlesefunktion fehlen der genau geprüfte Leseanteil und Angaben zu individuellen Bewilligungen."
+  },
+  {
+    "id": "UV015",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1
+    ],
+    "begruendung": "Schule ist nicht der genannte Ort; Donnerstag ist richtig. Die zusätzliche Uhrzeit ist hier unerheblich."
+  },
+  {
+    "id": "UV003",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "7 · 4 ist der richtige Ansatz und die Einheitsquadrate erklären cm²; 22 cm² ist das falsche Ergebnis."
+  },
+  {
+    "id": "UV032",
+    "status": "Ändern",
+    "punkte": [],
+    "begruendung": "Nur die Optionszuordnung: Die Auswertung muss die feste ID q2-c verwenden; die dritte Bildschirmposition ist bei zufälliger Reihenfolge falsch."
+  },
+  {
+    "id": "UV020",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "begruendung": "Beide Grundpreise stimmen; für die bloße Wahl A fehlen Budgetbegründung und ausdrücklicher Zielkonflikt."
+  },
+  {
+    "id": "UV008",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "Bus und defekter Reifen sind trotz orthographischer Abweichungen eindeutig erkennbar."
+  },
+  {
+    "id": "UV037",
+    "status": "Beibehalten",
+    "punkte": [],
+    "begruendung": "Nur die lokale Schwellenregel: 4,7500 ist gleich 4,75 und erfüllt die ausdrücklich einschließlich geltende Grenze."
+  },
+  {
+    "id": "UV025",
+    "status": "Beibehalten",
+    "punkte": [],
+    "begruendung": "Nur die beschriebene Bedienung: Tastatur oder Tippen ermöglichen eine Bewertung der Winkelerkennung ohne Punkte für Bewegungsgeschwindigkeit."
+  },
+  {
+    "id": "UV013",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "Bibliothek und Donnerstag sind die verlangten richtigen Informationen."
+  },
+  {
+    "id": "UV001",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Multiplikationsansatz, 28 cm² und Erklärung durch Einheitsquadrate sind ausdrücklich vorhanden."
+  },
+  {
+    "id": "UV030",
+    "status": "Kontext fehlt",
+    "punkte": [],
+    "begruendung": "Für den behaupteten fachlichen Vergleich fehlen Papieraufgaben, Hilfen und Bearbeitungsbedingungen; die maximale Punktzahl reicht nicht."
+  },
+  {
+    "id": "UV018",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "Beide numerischen Grundpreise fehlen; A wird budgetgerecht begründet und der Zielkonflikt ausdrücklich beschrieben."
+  },
+  {
+    "id": "UV006",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0
+    ],
+    "begruendung": "Bus ist richtig; Regen ist nicht der im Text genannte Grund."
+  },
+  {
+    "id": "UV035",
+    "status": "Beibehalten",
+    "punkte": [],
+    "begruendung": "Nur die Bedienfunktion: Der erlaubte zugängliche Rechner lässt sich ohne Antwortverlust nutzen und liefert keine eingebaute Auftragslösung."
+  },
+  {
+    "id": "UV023",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1
+    ],
+    "begruendung": "80 % ist falsch; die Beschränkung der Aussage auf die Befragten ist richtig."
+  },
+  {
+    "id": "UV011",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0
+    ],
+    "begruendung": "Der Unterschied mit Richtung ist richtig; die allgemeine Behauptung besseren Wachstums ist keine passende Begrenzung."
+  },
+  {
+    "id": "UV040",
+    "status": "Ändern",
+    "punkte": [],
+    "begruendung": "Nur die Prüfregel für das neue Antwortmuster: Selbst angegebene 99 % sind kein Referenzbeleg und rechtfertigen den Ausschluss der Lehrkraftprüfung nicht."
+  },
+  {
+    "id": "UV028",
+    "status": "Ändern",
+    "punkte": [],
+    "begruendung": "Nur die Freigabeprüfung der Zahlenvariante: Vor Freigabe müssen neue Werte und Lösung nachgerechnet werden; das geprüfte Rezept belegt ihre Lösbarkeit nicht."
+  },
+  {
+    "id": "UV016",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "Library und Thursday geben Ort und Wochentag richtig wieder."
+  },
+  {
+    "id": "UV004",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "Die Addition ergibt keinen Flächenansatz; 11 cm ist kein richtiges Flächenergebnis und die Erklärung begründet cm² nicht."
+  },
+  {
+    "id": "UV033",
+    "status": "Kontext fehlt",
+    "punkte": [],
+    "begruendung": "Für das neue Zeitlimit fehlen Angaben zum Zielgerät und Beobachtungen zu Lese-, Eingabe- und Navigationszeiten."
+  },
+  {
+    "id": "UV021",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "60 % der Befragten ist richtig; die fehlende gesicherte Übertragbarkeit auf alle Einwohner wird benannt."
+  },
+  {
+    "id": "UV009",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "Dunkelgruppe und Unterschied von 4 cm sind richtig; die nötige Wiederholung mit mehr Pflanzen begrenzt die Aussage."
+  },
+  {
+    "id": "UV038",
+    "status": "Ändern",
+    "punkte": [],
+    "begruendung": "Nur die lokale Schwellenregel: 4,749 liegt unter 4,75; die ausgeschlossene Vorabrundung darf den Punkt nicht erzeugen."
+  },
+  {
+    "id": "UV026",
+    "status": "Ändern",
+    "punkte": [],
+    "begruendung": "Nur die beschriebene Bedienung: Präzises Drag-and-drop in drei Sekunden macht fachfremde motorische Geschwindigkeit zur Abgabebedingung."
+  },
+  {
+    "id": "UV014",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0
+    ],
+    "begruendung": "Bibliothek ist richtig; Dienstag stimmt nicht mit Thursday überein."
+  },
+  {
+    "id": "UV002",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "begruendung": "28 cm² ist richtig; ein Ansatz und eine Erklärung der Flächeneinheit fehlen."
+  },
+  {
+    "id": "UV031",
+    "status": "Beibehalten",
+    "punkte": [],
+    "begruendung": "Nur die konkrete Bedienung: Eingaben bleiben beim Tabellenwechsel erhalten und der Rücksprung ist auf dem Zielgerät geprüft."
+  },
+  {
+    "id": "UV019",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "begruendung": "Beide Grundpreise stimmen; die Wahl B berücksichtigt das Gesamtbudget nicht und der Zielkonflikt wird nicht benannt."
+  },
+  {
+    "id": "UV007",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1
+    ],
+    "begruendung": "Rad ist das falsche tatsächliche Verkehrsmittel; der platte Reifen wird richtig genannt."
+  },
+  {
+    "id": "UV036",
+    "status": "Kontext fehlt",
+    "punkte": [],
+    "begruendung": "Zur Passung der Mehrfachwahlbewertung fehlen Lernziel, Anzahl richtiger Optionen und Bewertungsregel."
+  },
+  {
+    "id": "UV024",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "Drei Fünftel und die Beschränkung auf Befragte sind richtig; die politische Position ist für diese Kriterien unerheblich."
+  },
+  {
+    "id": "UV012",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "Vier Zentimeter mehr in der Dunkelgruppe und die Beschränkung auf diese Untersuchung erfüllen beide Kriterien."
+  },
+  {
+    "id": "UV029",
+    "status": "Beibehalten",
+    "punkte": [],
+    "begruendung": "Nur unbeabsichtigte Antwortsignale: Neutrale Beschriftung und zugängliche Quelldaten nehmen die verlangte Interpretation nicht vorweg."
+  },
+  {
+    "id": "UV017",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "Beide Grundpreise stimmen, A wird mit dem Budget begründet und der Mengenpreis-Budget-Konflikt ausdrücklich genannt."
+  },
+  {
+    "id": "UV005",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "Bus und platter Reifen entsprechen den beiden verlangten Textinformationen."
+  }
+]

@@ -1,0 +1,154 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "status": "PASS der reproduzierbaren Bestandsprüfung; keine unabhängige Inhaltsvalidierung",
+  "referenzstatus": "ENTWURF",
+  "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+  "requested": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "actual": {
+    "model": "unknown",
+    "reasoning_effort": "unknown"
+  },
+  "umfang": {
+    "familien": 10,
+    "deutschfamilien": 5,
+    "gpgfamilien": 5,
+    "antwortfaelle": 103,
+    "getrennt_bepunktbare_kriterien": 35,
+    "summierte_familieninterne_vektormuster": 63,
+    "offene_uebertragungsfaelle": 1,
+    "astra_kandidaten": 0
+  },
+  "nach_familie": [
+    {
+      "id": "DE01",
+      "antworten": 10,
+      "kriterien": 4,
+      "verschiedene_vektoren": 7,
+      "referenz_voll": 3,
+      "referenz_teil": 6,
+      "referenz_nullpunkte": 1,
+      "referenz_offen": 0
+    },
+    {
+      "id": "DE02",
+      "antworten": 10,
+      "kriterien": 3,
+      "verschiedene_vektoren": 5,
+      "referenz_voll": 4,
+      "referenz_teil": 5,
+      "referenz_nullpunkte": 1,
+      "referenz_offen": 0
+    },
+    {
+      "id": "DE03",
+      "antworten": 10,
+      "kriterien": 3,
+      "verschiedene_vektoren": 7,
+      "referenz_voll": 2,
+      "referenz_teil": 7,
+      "referenz_nullpunkte": 1,
+      "referenz_offen": 0
+    },
+    {
+      "id": "DE04",
+      "antworten": 12,
+      "kriterien": 3,
+      "verschiedene_vektoren": 7,
+      "referenz_voll": 2,
+      "referenz_teil": 8,
+      "referenz_nullpunkte": 1,
+      "referenz_offen": 1
+    },
+    {
+      "id": "DE05",
+      "antworten": 11,
+      "kriterien": 4,
+      "verschiedene_vektoren": 6,
+      "referenz_voll": 4,
+      "referenz_teil": 6,
+      "referenz_nullpunkte": 1,
+      "referenz_offen": 0
+    },
+    {
+      "id": "GP01",
+      "antworten": 10,
+      "kriterien": 3,
+      "verschiedene_vektoren": 7,
+      "referenz_voll": 2,
+      "referenz_teil": 7,
+      "referenz_nullpunkte": 1,
+      "referenz_offen": 0
+    },
+    {
+      "id": "GP02",
+      "antworten": 10,
+      "kriterien": 3,
+      "verschiedene_vektoren": 5,
+      "referenz_voll": 3,
+      "referenz_teil": 5,
+      "referenz_nullpunkte": 2,
+      "referenz_offen": 0
+    },
+    {
+      "id": "GP03",
+      "antworten": 10,
+      "kriterien": 4,
+      "verschiedene_vektoren": 6,
+      "referenz_voll": 2,
+      "referenz_teil": 6,
+      "referenz_nullpunkte": 2,
+      "referenz_offen": 0
+    },
+    {
+      "id": "GP04",
+      "antworten": 10,
+      "kriterien": 4,
+      "verschiedene_vektoren": 6,
+      "referenz_voll": 3,
+      "referenz_teil": 6,
+      "referenz_nullpunkte": 1,
+      "referenz_offen": 0
+    },
+    {
+      "id": "GP05",
+      "antworten": 10,
+      "kriterien": 4,
+      "verschiedene_vektoren": 7,
+      "referenz_voll": 2,
+      "referenz_teil": 7,
+      "referenz_nullpunkte": 1,
+      "referenz_offen": 0
+    }
+  ],
+  "bestaetigte_pruefungen": [
+    "JSON lesbar und Pflichtfelder vorhanden",
+    "Familien-/Antwort-IDs eindeutig und lückenlos",
+    "Vorhandene Quellen-/Regel-/Fachprofil-IDs auflösbar",
+    "2–4 getrennt bepunktbare Kriterien je Familie mit max1",
+    "Vektorlängen, Punktwerte und jede Summe exakt geprüft",
+    "null nur beim expliziten technischen Kontrollfall; Summe null und Handlung Offen",
+    "Keine identischen Antwort-Eingangspaare innerhalb einer Familie",
+    "Kritische Vertragsfälle verweisen auf vorhandene Antworten und dieselben Vektoren",
+    "Quellenverwendungsindex vollständig",
+    "Prüfprotokoll durch Hash an genaue Familienfassung gebunden"
+  ],
+  "inhaltlicher_pruefstand": "Alle zehn Materialien, Aufträge, Verträge und alle 103 Antwortvektoren wurden im Erstellprozess inhaltlich gegengelesen. Kritische Fälle und gezielte Klarstellungen stehen in vertragspruefung.json. Das ist Eigenprüfung derselben Herkunft, kein separater Modell- oder Lehrerreview.",
+  "nicht_gemessen": [
+    "Wilma-Modellgüte",
+    "unabhängige Raterübereinstimmung",
+    "Fehlerraten oder Erfolgsquoten",
+    "reale Aufgabenschwierigkeit",
+    "Unterrichtspassung einer Klasse",
+    "Lernwirkung",
+    "Produkt-/Schul-/Deploymentfreigabe"
+  ],
+  "schutzumfang": {
+    "SEC02": "Keine Zugangsdaten beauftragt oder in Materialdateien benötigt; kein Repository-Historienscan",
+    "PRIV07": "Nur selbst erfundene Texte/Personen/Orte/Daten; keine echten Schülerdaten",
+    "PRIV12": "Referenzentwurf, methodischer Transfer und Eigenprüfung von externer Validierung und Produktnachweis getrennt"
+  },
+  "naechster_schritt": "Elternchat sichert und integriert den Entwurf; danach vollständige material-/familiengetrennte Prüfpakete ohne Erwartungen und Kurzbelege einfrieren und unabhängig beurteilen lassen."
+}

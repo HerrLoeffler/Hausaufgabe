@@ -1,0 +1,597 @@
+{
+  "task": "GC-PEDAGOGY-KB-01",
+  "status": "ReferenzENTWURF",
+  "geprueft_am": "2026-12-31T00:08:51.619884+00:00",
+  "modell": {
+    "requested": "gpt-6.1-sol",
+    "requested_effort": "high",
+    "actual": "unknown",
+    "actual_effort": "unknown",
+    "unabhaengige_modellpruefung": false,
+    "providerstarts": 0,
+    "grenze": "Selbstprüfung des erstellenden Fachagenten mit vollständigem Aufgaben-/Punktevertrag; kein belegter separater Sol- oder Astra-Lauf."
+  },
+  "umfang": {
+    "familien": 10,
+    "antworten": 120,
+    "offene_uebertragungsfaelle": 2,
+    "familieninventar": [
+      {
+        "familie": "MA01",
+        "antworten": 12,
+        "kriterien": 3,
+        "offen": 1,
+        "fachprofil": "SB01"
+      },
+      {
+        "familie": "MA02",
+        "antworten": 12,
+        "kriterien": 3,
+        "offen": 0,
+        "fachprofil": "SB01"
+      },
+      {
+        "familie": "MA03",
+        "antworten": 12,
+        "kriterien": 3,
+        "offen": 0,
+        "fachprofil": "SB01"
+      },
+      {
+        "familie": "MA04",
+        "antworten": 12,
+        "kriterien": 4,
+        "offen": 0,
+        "fachprofil": "SB01"
+      },
+      {
+        "familie": "MA05",
+        "antworten": 12,
+        "kriterien": 3,
+        "offen": 1,
+        "fachprofil": "SB01"
+      },
+      {
+        "familie": "NT01",
+        "antworten": 12,
+        "kriterien": 3,
+        "offen": 0,
+        "fachprofil": "SB05"
+      },
+      {
+        "familie": "NT02",
+        "antworten": 11,
+        "kriterien": 3,
+        "offen": 0,
+        "fachprofil": "SB05"
+      },
+      {
+        "familie": "NT03",
+        "antworten": 13,
+        "kriterien": 3,
+        "offen": 0,
+        "fachprofil": "SB05"
+      },
+      {
+        "familie": "NT04",
+        "antworten": 12,
+        "kriterien": 3,
+        "offen": 0,
+        "fachprofil": "SB05"
+      },
+      {
+        "familie": "NT05",
+        "antworten": 12,
+        "kriterien": 3,
+        "offen": 0,
+        "fachprofil": "SB05"
+      }
+    ]
+  },
+  "sha256_familien_json": "6ab0e3524b528cc0257b84db3d40803118e5e943e18a9d314bcafe807fed32a4",
+  "pruefungen": [
+    {
+      "pruefung": "Genau MA01–MA05 und NT01–NT05",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA01: fachlich erforderlicher Kontext vorhanden",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA01: zwei bis vier binäre Rubrikkriterien",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA01: alle zugeordneten Regel-/Quellen-IDs bestehen",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA01: vollständiger Punktevertrag",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA01: 8 bis 16 vorhandene Antworten (kein Qualitätsbeleg)",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA01: IDs, Kriterienvektoren, Summen, null/Offen, Belege und keine Textduplikate",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA02: fachlich erforderlicher Kontext vorhanden",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA02: zwei bis vier binäre Rubrikkriterien",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA02: alle zugeordneten Regel-/Quellen-IDs bestehen",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA02: vollständiger Punktevertrag",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA02: 8 bis 16 vorhandene Antworten (kein Qualitätsbeleg)",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA02: IDs, Kriterienvektoren, Summen, null/Offen, Belege und keine Textduplikate",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA03: fachlich erforderlicher Kontext vorhanden",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA03: zwei bis vier binäre Rubrikkriterien",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA03: alle zugeordneten Regel-/Quellen-IDs bestehen",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA03: vollständiger Punktevertrag",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA03: 8 bis 16 vorhandene Antworten (kein Qualitätsbeleg)",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA03: IDs, Kriterienvektoren, Summen, null/Offen, Belege und keine Textduplikate",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA04: fachlich erforderlicher Kontext vorhanden",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA04: zwei bis vier binäre Rubrikkriterien",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA04: alle zugeordneten Regel-/Quellen-IDs bestehen",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA04: vollständiger Punktevertrag",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA04: 8 bis 16 vorhandene Antworten (kein Qualitätsbeleg)",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA04: IDs, Kriterienvektoren, Summen, null/Offen, Belege und keine Textduplikate",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA05: fachlich erforderlicher Kontext vorhanden",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA05: zwei bis vier binäre Rubrikkriterien",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA05: alle zugeordneten Regel-/Quellen-IDs bestehen",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA05: vollständiger Punktevertrag",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA05: 8 bis 16 vorhandene Antworten (kein Qualitätsbeleg)",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA05: IDs, Kriterienvektoren, Summen, null/Offen, Belege und keine Textduplikate",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT01: fachlich erforderlicher Kontext vorhanden",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT01: zwei bis vier binäre Rubrikkriterien",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT01: alle zugeordneten Regel-/Quellen-IDs bestehen",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT01: vollständiger Punktevertrag",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT01: 8 bis 16 vorhandene Antworten (kein Qualitätsbeleg)",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT01: IDs, Kriterienvektoren, Summen, null/Offen, Belege und keine Textduplikate",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT02: fachlich erforderlicher Kontext vorhanden",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT02: zwei bis vier binäre Rubrikkriterien",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT02: alle zugeordneten Regel-/Quellen-IDs bestehen",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT02: vollständiger Punktevertrag",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT02: 8 bis 16 vorhandene Antworten (kein Qualitätsbeleg)",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT02: IDs, Kriterienvektoren, Summen, null/Offen, Belege und keine Textduplikate",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT03: fachlich erforderlicher Kontext vorhanden",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT03: zwei bis vier binäre Rubrikkriterien",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT03: alle zugeordneten Regel-/Quellen-IDs bestehen",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT03: vollständiger Punktevertrag",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT03: 8 bis 16 vorhandene Antworten (kein Qualitätsbeleg)",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT03: IDs, Kriterienvektoren, Summen, null/Offen, Belege und keine Textduplikate",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT04: fachlich erforderlicher Kontext vorhanden",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT04: zwei bis vier binäre Rubrikkriterien",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT04: alle zugeordneten Regel-/Quellen-IDs bestehen",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT04: vollständiger Punktevertrag",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT04: 8 bis 16 vorhandene Antworten (kein Qualitätsbeleg)",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT04: IDs, Kriterienvektoren, Summen, null/Offen, Belege und keine Textduplikate",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT05: fachlich erforderlicher Kontext vorhanden",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT05: zwei bis vier binäre Rubrikkriterien",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT05: alle zugeordneten Regel-/Quellen-IDs bestehen",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT05: vollständiger Punktevertrag",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT05: 8 bis 16 vorhandene Antworten (kein Qualitätsbeleg)",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT05: IDs, Kriterienvektoren, Summen, null/Offen, Belege und keine Textduplikate",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MN-GP01: geplante Kriteriumslokalität",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MN-GP02: geplante Kriteriumslokalität",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MN-GP03: geplante Kriteriumslokalität",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MN-GP04: geplante Kriteriumslokalität",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MN-GP05: geplante Kriteriumslokalität",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MN-GP06: geplante Kriteriumslokalität",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MN-GP07: geplante Kriteriumslokalität",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MN-GP08: geplante Kriteriumslokalität",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MN-GP09: geplante Kriteriumslokalität",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MN-GP10: geplante Kriteriumslokalität",
+      "bestanden": true
+    },
+    {
+      "pruefung": "Quellenbezug enthält genau die verwendeten bestehenden IDs",
+      "bestanden": true
+    },
+    {
+      "pruefung": "Keine ungeprüfte neue Volltextbehauptung",
+      "bestanden": true
+    },
+    {
+      "pruefung": "Fachliche Selbstprüfung nennt alle Familien und gültige Fall-IDs",
+      "bestanden": true
+    },
+    {
+      "pruefung": "Keine unbegründete Astra-Mengenweitergabe",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA01 Liter→ml / Reserve / Becher",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA01 Folgevolumina 700/2100/1600",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA02 Original und drei Gegenbeispiele",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA03 Rate / Preis / Faktor",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA03 explizite falsche Preise korrekt fortgeführt",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA04 alte/neue Mittel und Mediane",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA05 Zielwert / wahre und falsche Probe",
+      "bestanden": true
+    },
+    {
+      "pruefung": "MA05 Äquivalenz der allgemeinen Formel an drei Kontrollwerten",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT01 Temperaturdifferenzen",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT02 Modellfiltergrößen",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT03 Zuwachs / beide Größen geändert",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT04 Verdopplung / neue Masse",
+      "bestanden": true
+    },
+    {
+      "pruefung": "NT05 Tabellenrichtung / Temperaturunterschied",
+      "bestanden": true
+    }
+  ],
+  "fehler": [],
+  "fachliche_selbstpruefung": {
+    "task": "GC-PEDAGOGY-KB-01",
+    "status": "ReferenzENTWURF; fachliche Selbstprüfung",
+    "requested": {
+      "model": "gpt-6.1-sol",
+      "effort": "high"
+    },
+    "actual": {
+      "model": "unknown",
+      "effort": "unknown"
+    },
+    "pruefmodus": "Erstellender Fachagent prüfte sämtliche 120 Antworten gegen vollständigen Auftrag, Material und gültigen Punktevertrag. Keine unabhängige Gegenprüfung, kein separater Provideraufruf und keine empirische Trefferquote.",
+    "vollstaendig_gepruefte_familien": [
+      "MA01",
+      "MA02",
+      "MA03",
+      "MA04",
+      "MA05",
+      "NT01",
+      "NT02",
+      "NT03",
+      "NT04",
+      "NT05"
+    ],
+    "kritische_klaerungen": [
+      {
+        "id": "SV-MN01",
+        "faelle": [
+          "WB-MA01-06",
+          "WB-MA01-07"
+        ],
+        "frage": "Gibt ein falsch umgerechnetes Gesamtvolumen oder ein falscher Reserveansatz automatisch null für spätere Verfahren?",
+        "ergebnis": "Nein. Laut vollständigem Entwurfsvertrag ist K2 das korrekte Abziehen und K3 die korrekte ganze Portionierung aus einem ausdrücklich eigenen positiven Restvolumen. Deshalb [0,1,1] bzw. [1,0,1]. Das ist keine universelle Folgefehlerregel.",
+        "status": "im_vertrag_geklaert"
+      },
+      {
+        "id": "SV-MN02",
+        "faelle": [
+          "WB-MA02-12"
+        ],
+        "frage": "Muss der ursprüngliche Umfang an einer bestimmten Stelle wiederholt sein?",
+        "ergebnis": "Nein. „22 cm statt 20 cm“ ordnet dem ursprünglichen Rechteck eindeutig 20 cm zu. K2=1; dessen Fläche wird in dieser Antwort nicht eigenständig belegt, daher K1=0.",
+        "status": "eindeutiger_bezug_geklaert"
+      },
+      {
+        "id": "SV-MN03",
+        "faelle": [
+          "WB-MA04-12"
+        ],
+        "frage": "Belegt „bleibt sie 5“ den alten Median ohne erneute Beschriftung?",
+        "ergebnis": "Ja, im Kontext der beiden geordneten Listen ist der unveränderte Median 5 eindeutig. Der Entwurfsvektor wurde von [0,0,0,1] auf [0,1,0,1] korrigiert. Keine erfundene Mittelwertberechnung.",
+        "status": "selbstpruefung_korrigiert"
+      },
+      {
+        "id": "SV-MN04",
+        "faelle": [
+          "WB-MA05-06",
+          "WB-MA05-07"
+        ],
+        "frage": "Kann eine korrekt berechnete und als fehlgeschlagen erkannte Probe einen Punkt erhalten, obwohl n falsch ist?",
+        "ergebnis": "Ja. K3 prüft nach offenem Vertrag die Einsetzprüfung samt Vergleich. 3·7+5=26 und 3·(28/3)+5=33 sind korrekt als nicht gleich 23 erkannt. K2 verlangt weiterhin n=6 und ist 0.",
+        "status": "im_vertrag_geklaert"
+      },
+      {
+        "id": "SV-MN05",
+        "faelle": [
+          "WB-NT02-02"
+        ],
+        "frage": "Ist „der Rest“ ein beurteilbarer Stoffbezug?",
+        "ergebnis": "Nach der vollständigen dreiteiligen Mischung und ausdrücklich zurückgehaltenem Rot bezeichnet der Rest eindeutig Blau und D. K2=1. Kein Zwang zur wörtlichen Musterantwort.",
+        "status": "eindeutiger_bezug_geklaert"
+      },
+      {
+        "id": "SV-MN06",
+        "faelle": [
+          "WB-NT03-09"
+        ],
+        "frage": "War die entworfene Negation über die alleinige Lichtursache eindeutig?",
+        "ergebnis": "Die erste Fassung „Nicht nur Licht ist eindeutig bewiesen“ war mehrdeutig. Vor Einfrieren auf „Ein Einfluss nur des Lichts ist nicht eindeutig bewiesen“ präzisiert. Dies ist eine dokumentierte Entwurfsreparatur, kein Urteil über eine reale Schülerantwort.",
+        "status": "entwurf_praezisiert"
+      },
+      {
+        "id": "SV-MN07",
+        "faelle": [
+          "WB-NT04-08"
+        ],
+        "frage": "Darf die richtige Zahl mit ausdrücklich falscher Dimension volle Anwendungspunkte erhalten?",
+        "ergebnis": "Nein. Hier verlangt K2 Beschleunigung in m/s²; ausdrücklich m/s wird nicht still korrigiert. Der Tabellenpunkt und die Modellgrenze bleiben 1.",
+        "status": "im_vertrag_geklaert"
+      },
+      {
+        "id": "SV-MN08",
+        "faelle": [
+          "WB-NT05-09"
+        ],
+        "frage": "Behauptet die doppelte Negation einen Kausalbeweis?",
+        "ergebnis": "Nein. Die Antwort verneint sowohl den Beweis der Wirkungslosigkeit als auch den Beweis der behaupteten Ursache und nennt den Temperaturunterschied. Sie trennt Beobachtung und Kausalität korrekt.",
+        "status": "am_volltext_geklaert"
+      },
+      {
+        "id": "SV-MN09",
+        "faelle": [
+          "WB-MA01-12",
+          "WB-MA05-12",
+          "WB-NT03-13"
+        ],
+        "frage": "Wann ist null statt 0 nötig?",
+        "ergebnis": "Fehlendes Original: alle Kriterien null. Abgeschnittene allgemeine Formel bei gesicherten übrigen Belegen: [null,1,1], Summe null. Bestätigt leere Textabgabe: [0,0,0], Vorschlag. Fachliche Falschheit und Übertragungsunsicherheit werden getrennt.",
+        "status": "im_vertrag_geklaert"
+      },
+      {
+        "id": "SV-MN10",
+        "faelle": [
+          "WB-MA01-09",
+          "WB-MA04-09",
+          "WB-NT02-08",
+          "WB-NT03-08",
+          "WB-NT04-09",
+          "WB-NT05-08"
+        ],
+        "frage": "Muss jeder sichtbare Widerspruch zwingend Offen auslösen?",
+        "ergebnis": "Hier nein: Der vollständige vorab gesetzte Entwurfsvertrag entscheidet ausdrücklich für 0 im betroffenen Kriterium bei unaufgelöster Gegenbehauptung. Andere Kriterien werden getrennt bewertet. Bei fehlendem oder nicht entscheidendem Vertrag könnte Offen erforderlich sein; diese Fälle werden nicht als allgemeines Schulrecht ausgegeben.",
+        "status": "lokaler_vertrag_geklaert"
+      }
+    ],
+    "entwurfsreparaturen_ohne_neue_forschungsbehauptung": [
+      "K2 in MA01 um den eindeutigen korrekten Restwert 1500 ml ergänzt; keine künstliche Pflicht zur ausgeschriebenen Subtraktion.",
+      "Eine NT02-Antwort mit bloß fehlender Begründungskonjunktion entfernt, statt eine künstliche fehlende Bedeutung zu unterstellen. Daher NT02 elf Antworten.",
+      "Eine bestätigt leere Abgabe in NT03 als gesonderter technischer/inhaltlicher Grenzfall ergänzt. Daher NT03 dreizehn Antworten.",
+      "ml/cm³-Äquivalenz und gleiche Zahlenwerte bei Temperaturdifferenzen in K/°C zusätzlich in das sichtbare Material aufgenommen.",
+      "Getrennt bepunktbar ausdrücklich von statistisch unabhängig unterschieden."
+    ],
+    "astra": {
+      "kandidaten": 0,
+      "gestartet": false,
+      "grund": "Nach Klärung am vollständigen Vertrag bleibt keine konkrete wichtige ungelöste Quellen-/Regel-/Punktefrage in dieser Selbstprüfung. Unabhängige Gegenprüfung bleibt offen; unbekannte Fehler sind damit nicht ausgeschlossen."
+    },
+    "offen": [
+      "Getrennte unbekannte Gegenprüfung durch Hauptchat, ohne Erwartungsschlüssel für Prüfende.",
+      "Schulische Referenzabnahme und tatsächlicher Unterrichtsbezug vor realer Nutzung."
+    ]
+  },
+  "sha256_fachpruefung_json": "8f5161074e35d75bf0e6555a808339b274d8df56036212bb762620a92c315cd0",
+  "grenzen": [
+    "Struktur- und Rechenkontrolle bestätigt nicht automatisch alle semantischen Urteile. Die ergänzende dokumentierte Selbstprüfung ist nicht unabhängig.",
+    "Keine empirische Erfolgsquote: Die hier erzeugten Antworten und Schlüssel sind bekannt.",
+    "Antworten sind in Familien gruppiert; weder die Antworten noch die Kriterien derselben Familie sind statistisch unabhängig.",
+    "Keine Quellenvolltext-Neuprüfung; vorhandene Fundus-Fundstellen und deren Grenzen werden gezielt wiederverwendet.",
+    "Keine Produkt-, Laufzeit-, Lehrkraft-, Praxis- oder Schulabnahme."
+  ]
+}

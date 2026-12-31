@@ -1,0 +1,876 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "zeitpunkt_utc": "2026-12-30T23:36:47+00:00",
+  "auftrag": "Unabhaengige inhaltliche Abnahme des neuen synthetischen Entwicklungsbestands mit offenem Schluessel",
+  "requested": {
+    "modell": "gpt-6.1-sol",
+    "aufwand": "high",
+    "grund": "Semantische Abnahme unterschiedlicher Bewertungsvertraege, lokale Widersprueche, Folgefehler und Kompetenzschlussgrenzen"
+  },
+  "actual": {
+    "modell": "unknown",
+    "aufwand": "unknown"
+  },
+  "branch_laut_auftrag": "docs/testguete-20261230",
+  "pr_laut_auftrag": 487,
+  "startregeln": "START_HERE, AGENTS, CHAT_CONTRACT, GRADECREW_STATE, TODO und workstreams/README per GitHub auf main gelesen. Branchuebergabe und Arbeitsplan lokal gelesen. Keine Git-Aktionen durch diesen Fachauftrag. Live-Status und Integration beim Hauptchat.",
+  "umfang": {
+    "explizite_gegenpaare": 158,
+    "gegenpaarvarianten": 316,
+    "einzelfaelle": 40,
+    "gesamt_neue_faelle": 356,
+    "wilma_einzelantworten": 24,
+    "wilma_rubrikfamilien": 6,
+    "alte_T_faelle": 0,
+    "inhalt": "Vollstaendige Lektuere der sieben benannten Eingabe-/Schluesseldateien; saemtliche dort sichtbaren Varianten und Erwartungen semantisch abgeglichen. Nicht unabhaengig verblindet und keine neue Erfolgsquote.",
+    "regelabdeckung": "Keine erneute Vollpruefung des 160-Regel-Quellenregisters; Abdeckungshaeufigkeiten sind kein Inhaltsbeleg."
+  },
+  "eingaben": [
+    {
+      "datei": "pruefung/regelgegenpaare.json",
+      "sha256": "616e81571fb6fa015db317bacdc55c9e675e58a312fac39c4904fb264bb244fe",
+      "datensaetze": 58,
+      "varianten_oder_einzelfaelle": 116,
+      "gepruefte_ids": [
+        "GP001A",
+        "GP001B",
+        "GP002A",
+        "GP002B",
+        "GP003A",
+        "GP003B",
+        "GP004A",
+        "GP004B",
+        "GP005A",
+        "GP005B",
+        "GP006A",
+        "GP006B",
+        "GP007A",
+        "GP007B",
+        "GP008A",
+        "GP008B",
+        "GP009A",
+        "GP009B",
+        "GP010A",
+        "GP010B",
+        "GP011A",
+        "GP011B",
+        "GP012A",
+        "GP012B",
+        "GP013A",
+        "GP013B",
+        "GP014A",
+        "GP014B",
+        "GP015A",
+        "GP015B",
+        "GP016A",
+        "GP016B",
+        "GP017A",
+        "GP017B",
+        "GP018A",
+        "GP018B",
+        "GP019A",
+        "GP019B",
+        "GP020A",
+        "GP020B",
+        "GP021A",
+        "GP021B",
+        "GP022A",
+        "GP022B",
+        "GP023A",
+        "GP023B",
+        "GP024A",
+        "GP024B",
+        "GP025A",
+        "GP025B",
+        "GP026A",
+        "GP026B",
+        "GP027A",
+        "GP027B",
+        "GP028A",
+        "GP028B",
+        "GP029A",
+        "GP029B",
+        "GP030A",
+        "GP030B",
+        "GP031A",
+        "GP031B",
+        "GP032A",
+        "GP032B",
+        "GP033A",
+        "GP033B",
+        "GP034A",
+        "GP034B",
+        "GP035A",
+        "GP035B",
+        "GP036A",
+        "GP036B",
+        "GP037A",
+        "GP037B",
+        "GP038A",
+        "GP038B",
+        "GP039A",
+        "GP039B",
+        "GP040A",
+        "GP040B",
+        "GP041A",
+        "GP041B",
+        "GP042A",
+        "GP042B",
+        "GP043A",
+        "GP043B",
+        "GP044A",
+        "GP044B",
+        "GP045A",
+        "GP045B",
+        "GP046A",
+        "GP046B",
+        "GP047A",
+        "GP047B",
+        "GP048A",
+        "GP048B",
+        "GP049A",
+        "GP049B",
+        "GP050A",
+        "GP050B",
+        "GP051A",
+        "GP051B",
+        "GP052A",
+        "GP052B",
+        "GP053A",
+        "GP053B",
+        "GP054A",
+        "GP054B",
+        "GP055A",
+        "GP055B",
+        "GP056A",
+        "GP056B",
+        "GP057A",
+        "GP057B",
+        "GP058A",
+        "GP058B"
+      ],
+      "pruefung": "Alle enthaltenen Aufgaben, Kontexte, Varianten und sichtbaren Erwartungsurteile inhaltlich gelesen; beim Schlüssel alle 40 Einträge mit Eingaben verglichen."
+    },
+    {
+      "datei": "pruefung/spezialgegenpaare.json",
+      "sha256": "86e55a7e5235688f9e00e1f892dbaf85db66077a32a2dbf4c64faa88a23599a0",
+      "datensaetze": 39,
+      "varianten_oder_einzelfaelle": 78,
+      "gepruefte_ids": [
+        "SG01A",
+        "SG01B",
+        "SG02A",
+        "SG02B",
+        "SG03A",
+        "SG03B",
+        "SG04A",
+        "SG04B",
+        "SG05A",
+        "SG05B",
+        "SG06A",
+        "SG06B",
+        "SG07A",
+        "SG07B",
+        "SG08A",
+        "SG08B",
+        "SG09A",
+        "SG09B",
+        "SG10A",
+        "SG10B",
+        "SG11A",
+        "SG11B",
+        "SG12A",
+        "SG12B",
+        "SG13A",
+        "SG13B",
+        "SG14A",
+        "SG14B",
+        "SG15A",
+        "SG15B",
+        "SG16A",
+        "SG16B",
+        "SG17A",
+        "SG17B",
+        "SG18A",
+        "SG18B",
+        "SG19A",
+        "SG19B",
+        "SG20A",
+        "SG20B",
+        "SG21A",
+        "SG21B",
+        "SG22A",
+        "SG22B",
+        "SG23A",
+        "SG23B",
+        "SG24A",
+        "SG24B",
+        "SG25A",
+        "SG25B",
+        "SG26A",
+        "SG26B",
+        "SG27A",
+        "SG27B",
+        "SG28A",
+        "SG28B",
+        "SG29A",
+        "SG29B",
+        "SG30A",
+        "SG30B",
+        "SG31A",
+        "SG31B",
+        "SG32A",
+        "SG32B",
+        "SG33A",
+        "SG33B",
+        "SG34A",
+        "SG34B",
+        "SG35A",
+        "SG35B",
+        "SG36A",
+        "SG36B",
+        "SG37A",
+        "SG37B",
+        "SG38A",
+        "SG38B",
+        "SG39A",
+        "SG39B"
+      ],
+      "pruefung": "Alle enthaltenen Aufgaben, Kontexte, Varianten und sichtbaren Erwartungsurteile inhaltlich gelesen; beim Schlüssel alle 40 Einträge mit Eingaben verglichen."
+    },
+    {
+      "datei": "messung/gegenpaare.json",
+      "sha256": "6750ee2ba1d9309d7fea57ddc50aed85655e213c636e2bb04eceb8fa01e430aa",
+      "datensaetze": 25,
+      "varianten_oder_einzelfaelle": 50,
+      "gepruefte_ids": [
+        "MG01-A",
+        "MG01-B",
+        "MG02-A",
+        "MG02-B",
+        "MG03-A",
+        "MG03-B",
+        "MG04-A",
+        "MG04-B",
+        "MG05-A",
+        "MG05-B",
+        "MG06-A",
+        "MG06-B",
+        "MG07-A",
+        "MG07-B",
+        "MG08-A",
+        "MG08-B",
+        "MG09-A",
+        "MG09-B",
+        "MG10-A",
+        "MG10-B",
+        "MG11-A",
+        "MG11-B",
+        "MG12-A",
+        "MG12-B",
+        "MG13-A",
+        "MG13-B",
+        "MG14-A",
+        "MG14-B",
+        "MG15-A",
+        "MG15-B",
+        "MG16-A",
+        "MG16-B",
+        "MG17-A",
+        "MG17-B",
+        "MG18-A",
+        "MG18-B",
+        "MG19-A",
+        "MG19-B",
+        "MG20-A",
+        "MG20-B",
+        "MG21-A",
+        "MG21-B",
+        "MG22-A",
+        "MG22-B",
+        "MG23-A",
+        "MG23-B",
+        "MG24-A",
+        "MG24-B",
+        "MG25-A",
+        "MG25-B"
+      ],
+      "pruefung": "Alle enthaltenen Aufgaben, Kontexte, Varianten und sichtbaren Erwartungsurteile inhaltlich gelesen; beim Schlüssel alle 40 Einträge mit Eingaben verglichen."
+    },
+    {
+      "datei": "formate/gegenpaare.json",
+      "sha256": "3be9bfd16fcf7623385d5f055f092ece61eb67bf5a1c3ef86d9bb7d953aa48a3",
+      "datensaetze": 20,
+      "varianten_oder_einzelfaelle": 40,
+      "gepruefte_ids": [
+        "FG01-a",
+        "FG01-b",
+        "FG02-a",
+        "FG02-b",
+        "FG03-a",
+        "FG03-b",
+        "FG04-a",
+        "FG04-b",
+        "FG05-a",
+        "FG05-b",
+        "FG06-a",
+        "FG06-b",
+        "FG07-a",
+        "FG07-b",
+        "FG08-a",
+        "FG08-b",
+        "FG09-a",
+        "FG09-b",
+        "FG10-a",
+        "FG10-b",
+        "FG11-a",
+        "FG11-b",
+        "FG12-a",
+        "FG12-b",
+        "FG13-a",
+        "FG13-b",
+        "FG14-a",
+        "FG14-b",
+        "FG15-a",
+        "FG15-b",
+        "FG16-a",
+        "FG16-b",
+        "FG17-a",
+        "FG17-b",
+        "FG18-a",
+        "FG18-b",
+        "FG19-a",
+        "FG19-b",
+        "FG20-a",
+        "FG20-b"
+      ],
+      "pruefung": "Alle enthaltenen Aufgaben, Kontexte, Varianten und sichtbaren Erwartungsurteile inhaltlich gelesen; beim Schlüssel alle 40 Einträge mit Eingaben verglichen."
+    },
+    {
+      "datei": "korrektur/gegenpaare.json",
+      "sha256": "e8ff3f284a32b2d01b65968240d22d4b71e76eeecbf69ab63dcf43f17abab505",
+      "datensaetze": 16,
+      "varianten_oder_einzelfaelle": 32,
+      "gepruefte_ids": [
+        "KP01A",
+        "KP01B",
+        "KP02A",
+        "KP02B",
+        "KP03A",
+        "KP03B",
+        "KP04A",
+        "KP04B",
+        "KP05A",
+        "KP05B",
+        "KP06A",
+        "KP06B",
+        "KP07A",
+        "KP07B",
+        "KP08A",
+        "KP08B",
+        "KP09A",
+        "KP09B",
+        "KP10A",
+        "KP10B",
+        "KP11A",
+        "KP11B",
+        "KP12A",
+        "KP12B",
+        "KP13A",
+        "KP13B",
+        "KP14A",
+        "KP14B",
+        "KP15A",
+        "KP15B",
+        "KP16A",
+        "KP16B"
+      ],
+      "pruefung": "Alle enthaltenen Aufgaben, Kontexte, Varianten und sichtbaren Erwartungsurteile inhaltlich gelesen; beim Schlüssel alle 40 Einträge mit Eingaben verglichen."
+    },
+    {
+      "datei": "pruefung/unbekannt-eingaben.json",
+      "sha256": "dd67bacc399e7e422ff94f0e609949482ce88279503455714177e4fb7bd3b18c",
+      "datensaetze": 40,
+      "varianten_oder_einzelfaelle": 40,
+      "gepruefte_ids": [
+        "UV034",
+        "UV022",
+        "UV010",
+        "UV039",
+        "UV027",
+        "UV015",
+        "UV003",
+        "UV032",
+        "UV020",
+        "UV008",
+        "UV037",
+        "UV025",
+        "UV013",
+        "UV001",
+        "UV030",
+        "UV018",
+        "UV006",
+        "UV035",
+        "UV023",
+        "UV011",
+        "UV040",
+        "UV028",
+        "UV016",
+        "UV004",
+        "UV033",
+        "UV021",
+        "UV009",
+        "UV038",
+        "UV026",
+        "UV014",
+        "UV002",
+        "UV031",
+        "UV019",
+        "UV007",
+        "UV036",
+        "UV024",
+        "UV012",
+        "UV029",
+        "UV017",
+        "UV005"
+      ],
+      "pruefung": "Alle enthaltenen Aufgaben, Kontexte, Varianten und sichtbaren Erwartungsurteile inhaltlich gelesen; beim Schlüssel alle 40 Einträge mit Eingaben verglichen."
+    },
+    {
+      "datei": "pruefung/unbekannt-schluessel.json",
+      "sha256": "859c305f9bda75b7a75c578c00b6f6c6213e1d63203f764b6239aa84d34c4be6",
+      "datensaetze": 40,
+      "varianten_oder_einzelfaelle": 40,
+      "gepruefte_ids": [
+        "UV001",
+        "UV002",
+        "UV003",
+        "UV004",
+        "UV005",
+        "UV006",
+        "UV007",
+        "UV008",
+        "UV009",
+        "UV010",
+        "UV011",
+        "UV012",
+        "UV013",
+        "UV014",
+        "UV015",
+        "UV016",
+        "UV017",
+        "UV018",
+        "UV019",
+        "UV020",
+        "UV021",
+        "UV022",
+        "UV023",
+        "UV024",
+        "UV025",
+        "UV026",
+        "UV027",
+        "UV028",
+        "UV029",
+        "UV030",
+        "UV031",
+        "UV032",
+        "UV033",
+        "UV034",
+        "UV035",
+        "UV036",
+        "UV037",
+        "UV038",
+        "UV039",
+        "UV040"
+      ],
+      "pruefung": "Alle enthaltenen Aufgaben, Kontexte, Varianten und sichtbaren Erwartungsurteile inhaltlich gelesen; beim Schlüssel alle 40 Einträge mit Eingaben verglichen."
+    }
+  ],
+  "ergebnis": {
+    "falsche_punktevektoren_festgestellt": 0,
+    "fachterminologische_oder_belegpraezisierungen": 2,
+    "lokale_kontextluecken": 1,
+    "rechenfehler_im_schluessel_festgestellt": 0,
+    "ungeloeste_wichtige_fachkonflikte_mit_vollstaendigem_kontext": 0,
+    "astra_kandidaten": 0,
+    "freigabe": "Inhaltliche Gegenpruefung des begrenzten synthetischen Entwicklungsbestands. Drei kleine Dokumentationspraezisierungen vor Abschluss integrieren. Keine Produkt-, Schul-, Lehrkraft- oder empirische Validitaetsfreigabe."
+  },
+  "befunde": [
+    {
+      "id": "FA01",
+      "typ": "fachterminologische Praezisierung",
+      "schwere": "gering",
+      "betroffene_ids": [
+        "FG06-a",
+        "FG06-b"
+      ],
+      "datei": "formate/gegenpaare.json",
+      "felder": [
+        "lernziel",
+        "kontext",
+        "a.entwurf"
+      ],
+      "befund": "gehen und schreiben werden als Stämme bezeichnet. Diese Formen sind Infinitive; der Wortstamm ist von der Infinitivform zu unterscheiden. Die Gegenüberstellung von freier Formenbildung und gestützter Auswahl bleibt fachlich richtig.",
+      "beleg": "Kontext: Gehen und schreiben werden als Stämme genannt. a.entwurf: Formenbildung mit vorgegebenem Stamm.",
+      "fix": "In FG06 vorgegebene Stämme bzw. Stamm durch vorgegebene Infinitive bzw. Infinitiv ersetzen; im Kontext gehen und schreiben als Infinitive oder Grundformen bezeichnen. Die Formen ging und schrieb und ihre Punkte bleiben unverändert.",
+      "punkte_aendern": false,
+      "status": "Hauptchat hat Uebernahme der Praezisierung bestaetigt; Aenderung und Nachpruefung der Quelldatei durch Hauptchat",
+      "astra": false
+    },
+    {
+      "id": "FA02",
+      "typ": "fachlich unzutreffende Belegformulierung",
+      "schwere": "gering",
+      "betroffene_ids": [
+        "KP01B"
+      ],
+      "datei": "korrektur/gegenpaare.json",
+      "felder": [
+        "paare.KP01.varianten.KP01B.belege[0]"
+      ],
+      "befund": "Der Beleg setzt die Flüssigkeit mit ausschließlich Wasser gleich, obwohl das Material eine Salzlösung beschreibt. Die Salzlösung bildet die flüssige Phase. Die verkürzte Schülerformulierung ist im Zusammenhang mit dem ausdrücklich zurückbleibenden Salz als alltagssprachliche Umschreibung des verdunstenden Wasseranteils akzeptierbar; die Musterbegründung sollte diesen Kontextbezug ausdrücken.",
+      "beleg": "Material: Wasser und darin gelöstes Salz. Antwort: Die Flüssigkeit geht in die Luft, der gelöste Feststoff ist danach noch in der Schale. Beleg: Flüssigkeit ist im gegebenen Kontext nur Wasser.",
+      "fix": "Beleg ersetzen durch: Im Zusammenhang mit dem ausdrücklich zurückbleibenden Salz wird der verdunstende Wasseranteil alltagssprachlich umschrieben. Optional die Antwort zur eindeutigen Gegenprobe auf Der Wasseranteil geht in die Luft präzisieren; dabei die ursprüngliche Ausprägung als bisherige Entwicklung erhalten. Keine Änderung des aktuellen Vektors [1,1] erforderlich.",
+      "punkte_aendern": false,
+      "status": "Hauptchat hat Uebernahme der Praezisierung bestaetigt; Aenderung und Nachpruefung der Quelldatei durch Hauptchat",
+      "astra": false
+    },
+    {
+      "id": "FA03",
+      "typ": "lokale Kontextluecke",
+      "schwere": "gering",
+      "betroffene_ids": [
+        "MG24-A"
+      ],
+      "datei": "messung/gegenpaare.json",
+      "felder": [
+        "kontext",
+        "varianten.MG24-A.fall"
+      ],
+      "befund": "Der Kontext nennt eine von zwei Vergleichsaufgaben als richtig. MG24-A legt zusätzlich fest, dass es die erste sei und der zweiten ein Beleg fehle. Diese genaue Verteilung und Fehlerart sind nicht aus dem Kontext gegeben. Die begrenzte Rückmeldeidee ist richtig; eine Kontextpräzisierung macht auch die konkreten Rückmeldedetails prüfbar.",
+      "beleg": "Kontext: löst eine Person von zwei Aufgaben zum Textvergleich eine richtig. A: in der ersten ... Unterschied erkannt ... in der zweiten ... passende Beleg fehlt.",
+      "fix": "Kontext um den richtigen Unterschied in Aufgabe 1 und den fehlenden Beleg in Aufgabe 2 ergänzen. Alternativ A auf den beobachteten einen erfüllten und einen nicht erfüllten Aufgabenpunkt begrenzen, ohne Fehlerart oder Reihenfolge zu ergänzen.",
+      "punkte_aendern": false,
+      "status": "Hauptchat hat Uebernahme der Praezisierung bestaetigt; Aenderung und Nachpruefung der Quelldatei durch Hauptchat",
+      "astra": false
+    }
+  ],
+  "bestaetigte_schwerpunktpruefungen": [
+    {
+      "ids": [
+        "KP10B",
+        "KP11B",
+        "KP12B",
+        "KP13B",
+        "FG15"
+      ],
+      "ergebnis": "Ungeklaerte Kriterien sind null; unabhaengig sicher beurteilbare Punkte bleiben erhalten. Gesamtsumme bleibt bei mindestens einem offenen Kriterium null. Kein Umdeuten in fachliche Nullpunkte."
+    },
+    {
+      "ids": [
+        "KP06A",
+        "KP06B",
+        "FG13-a",
+        "FG13-b",
+        "GP041A",
+        "GP041B"
+      ],
+      "ergebnis": "Vertraglich festgelegte Folgefehlerbehandlung trennt ersten Fehler und Weiterverarbeitung; keine pauschale Pflicht zur Folgefehlertoleranz."
+    },
+    {
+      "ids": [
+        "FG19-a",
+        "FG19-b",
+        "DF29"
+      ],
+      "ergebnis": "Die vollstaendige Antwort hat zwei richtige Anteile und einen richtigen Vergleich. Unter dem ausdruecklichen Vertrag stuetzt die Rechnung den Schluss; der redundante weil-Satz erzeugt keinen weiteren Grund, entwertet den vorhandenen Beleg aber nicht."
+    },
+    {
+      "ids": [
+        "FG08-a",
+        "FG08-b",
+        "FG20-a",
+        "FG20-b",
+        "KP04A",
+        "KP04B",
+        "GP039A",
+        "GP039B"
+      ],
+      "ergebnis": "Zulaessige alternative Ordnungen und Loesungswege bleiben anerkannt. Ein Musterweg ist ohne entsprechenden Auftrag keine zusaetzliche Pflicht."
+    },
+    {
+      "ids": [
+        "UV022",
+        "UV023",
+        "UV011",
+        "KP03B",
+        "KP16A",
+        "KP16B"
+      ],
+      "ergebnis": "Unabhaengige Kriterien werden separat geprueft. Falsche Generalisierung, falscher Rechenschritt oder falscher Kausalbezug loeschen nicht automatisch unveraenderte unabhaengige richtige Kriterien. Gleiche Summen verdecken einen vertauschten Kriterienvektor."
+    }
+  ],
+  "verallgemeinerungsgrenzen": [
+    {
+      "thema": "ungeuebte Transfers",
+      "urteil": "Eine pauschale Aussage, nur zuvor in derselben Form geuebte Aufgaben seien zulaessig oder valide, waere falsch.",
+      "begruendung": "R13 und GP013 unterscheiden neuen Anwendungskontext und neue Methode. Vorbereitete Begriffe und Methoden koennen in neuen Situationen angewendet werden. Auch eigenstaendiger Transfer oder Strategieentwicklung kann ausdrueckliches Lernziel sein; dann muss genau dieser Anforderungsumfang vorbereitet und im Bewertungsvertrag ausgewiesen werden. Aus GP002B, GP013B und SG02B folgt kein allgemeines Transferverbot.",
+      "grenze": "Keine schulrechtliche Einzelfallentscheidung; Unterrichtsbelege und konkretes Transferziel bleiben erforderlich."
+    },
+    {
+      "thema": "Sachsprachlast",
+      "urteil": "Eine pauschale Aussage, Sprache oder Fachsprache sei in Fachaufgaben stets sachfremd und zu entfernen, waere falsch.",
+      "begruendung": "R06 fordert das Erhalten fachlich entscheidender Beziehungen und Begriffe. SF01 bestimmt die jeweils verlangte Sprachhandlung. Materiallesen, Quellenvergleich, fachliches Argumentieren oder Begriffspraezision koennen Teil des Lernziels sein. GP006B richtet sich gegen fuer die Bruchaddition unnoetige juristische Nebensaetze, nicht gegen jede anspruchsvolle Sprache.",
+      "grenze": "Fachliche Sprachhandlung, Gestaltung und Orthographie sind getrennt zu bestimmen; die alltagssprachlichen Beispiele begruenden keine allgemeine Aufhebung schulischer Sprachbewertung."
+    }
+  ],
+  "rechenkontrolle": {
+    "eigene_feste_rechnungen": [
+      {
+        "id": "MG02",
+        "bestanden": true
+      },
+      {
+        "id": "MG03",
+        "bestanden": true
+      },
+      {
+        "id": "MG05",
+        "bestanden": true
+      },
+      {
+        "id": "MG20",
+        "bestanden": true
+      },
+      {
+        "id": "MG25",
+        "bestanden": true
+      },
+      {
+        "id": "FG01",
+        "bestanden": true
+      },
+      {
+        "id": "FG04",
+        "bestanden": true
+      },
+      {
+        "id": "FG19",
+        "bestanden": true
+      },
+      {
+        "id": "FG20",
+        "bestanden": true
+      },
+      {
+        "id": "KP04/KP05/KP07/KP14/KP15/KP16",
+        "bestanden": true
+      },
+      {
+        "id": "KP06",
+        "bestanden": true
+      },
+      {
+        "id": "KP11",
+        "bestanden": true
+      },
+      {
+        "id": "KP12",
+        "bestanden": true
+      },
+      {
+        "id": "KP13",
+        "bestanden": true
+      },
+      {
+        "id": "UV001-UV004",
+        "bestanden": true
+      },
+      {
+        "id": "UV009-UV012",
+        "bestanden": true
+      },
+      {
+        "id": "UV017-UV020",
+        "bestanden": true
+      },
+      {
+        "id": "UV021-UV024",
+        "bestanden": true
+      },
+      {
+        "id": "UV037/UV038",
+        "bestanden": true
+      },
+      {
+        "id": "GP036",
+        "bestanden": true
+      }
+    ],
+    "FG02_alle_16_auswahlmengen": [
+      {
+        "auswahl": [],
+        "punkte": 0
+      },
+      {
+        "auswahl": [
+          "D"
+        ],
+        "punkte": 0
+      },
+      {
+        "auswahl": [
+          "C"
+        ],
+        "punkte": 1
+      },
+      {
+        "auswahl": [
+          "C",
+          "D"
+        ],
+        "punkte": 0
+      },
+      {
+        "auswahl": [
+          "B"
+        ],
+        "punkte": 0
+      },
+      {
+        "auswahl": [
+          "B",
+          "D"
+        ],
+        "punkte": 0
+      },
+      {
+        "auswahl": [
+          "B",
+          "C"
+        ],
+        "punkte": 0
+      },
+      {
+        "auswahl": [
+          "B",
+          "C",
+          "D"
+        ],
+        "punkte": 0
+      },
+      {
+        "auswahl": [
+          "A"
+        ],
+        "punkte": 1
+      },
+      {
+        "auswahl": [
+          "A",
+          "D"
+        ],
+        "punkte": 0
+      },
+      {
+        "auswahl": [
+          "A",
+          "C"
+        ],
+        "punkte": 2
+      },
+      {
+        "auswahl": [
+          "A",
+          "C",
+          "D"
+        ],
+        "punkte": 1
+      },
+      {
+        "auswahl": [
+          "A",
+          "B"
+        ],
+        "punkte": 0
+      },
+      {
+        "auswahl": [
+          "A",
+          "B",
+          "D"
+        ],
+        "punkte": 0
+      },
+      {
+        "auswahl": [
+          "A",
+          "B",
+          "C"
+        ],
+        "punkte": 1
+      },
+      {
+        "auswahl": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "punkte": 0
+      }
+    ],
+    "FG08_alle_6_ordnungen": [
+      {
+        "ordnung": "ABC",
+        "vektor": [
+          1,
+          1
+        ]
+      },
+      {
+        "ordnung": "ACB",
+        "vektor": [
+          1,
+          1
+        ]
+      },
+      {
+        "ordnung": "BAC",
+        "vektor": [
+          0,
+          1
+        ]
+      },
+      {
+        "ordnung": "BCA",
+        "vektor": [
+          0,
+          0
+        ]
+      },
+      {
+        "ordnung": "CAB",
+        "vektor": [
+          1,
+          0
+        ]
+      },
+      {
+        "ordnung": "CBA",
+        "vektor": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "grenzen": [
+    "Kein neuer blind ermittelter Genauigkeitswert; die zwei frueheren Sol-Durchgaenge wurden nicht wiederholt oder als Lehrkraftreferenz umgedeutet.",
+    "Keine empirische Pruefung realer Lernender, neuer Transferpopulationen oder ungeuebter Aufgabenfamilien.",
+    "Keine neue Volltext- oder Rechtspruefung aller Quellen. Die in den Faellen gesetzten Modellberichte wurden als Fallangaben behandelt, nicht als reale Datensaetze bestaetigt.",
+    "Keine GradeCrew-Laufzeit-, Oberflaechen-, Persistenz-, Geraete-, CI- oder Deploymentpruefung.",
+    "Keine Bewertung aller moeglichen Alternativantworten; fuer offene Aufgaben ist der Beispielbestand keine erschoepfende Antwortmenge.",
+    "Nur fallabnahme/ beschrieben; Hauptchat integriert Befunde, aktualisiert Uebergabe/TODO und sichert per Commit/Push."
+  ]
+}

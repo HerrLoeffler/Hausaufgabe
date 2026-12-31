@@ -1,0 +1,690 @@
+[
+  {
+    "id": "UV034",
+    "familie": "U-E10",
+    "rolle": "Emmi",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe nur die ausdrücklich beschriebene Eigenschaft. Entscheide Beibehalten, Ändern oder Kontext fehlt. Beibehalten bestätigt die Eigenschaft im gegebenen Kontext und keine allgemeine Validität.",
+    "kontext": "Diese Aufgabe misst ausdrücklich das Erkennen der richtigen Information, keine Reaktionsgeschwindigkeit. Es geht nur um die dargestellte Zeitregel.",
+    "entwurf": "Eine blinkende Animation sperrt nach zwei Sekunden ohne fachlichen Grund die Antwort."
+  },
+  {
+    "id": "UV022",
+    "familie": "U-G1",
+    "rolle": "Wilma",
+    "fach": "Geschichte/Politik/Geographie",
+    "auftrag": "Erfundene Umfrage. 18 von 30 befragten Einwohnern unterstützen einen Radweg. Eine Ladenvertretung fürchtet den Verlust zweier Parkplätze. Bestimme den Anteil der Befürworter unter den Befragten und nenne eine Grenze der Aussage.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "60 % beziehungsweise 0,6 oder drei Fünftel wird als Anteil der Befragten richtig angegeben."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Die Antwort begrenzt die Aussage auf Befragte oder nennt eine mögliche unrepräsentative Auswahl. Eine andere politische Position ist für diese beiden Kriterien unerheblich."
+      }
+    ],
+    "antwort": "60 %. Damit sind sicher 60 % aller Einwohner dafür."
+  },
+  {
+    "id": "UV010",
+    "familie": "U-N1",
+    "rolle": "Wilma",
+    "fach": "Natur und Technik",
+    "auftrag": "Erfundener Datensatz einer einzelnen Untersuchung. Sonst gleiche Bedingungen, vier Pflanzen je Gruppe. Durchschnittliche Länge nach einer Woche im Licht 8 cm, im Dunkeln 12 cm. Bestimme den Unterschied und nenne eine Grenze dieses Ergebnisses.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Der Unterschied wird mit der richtigen Richtung angegeben. In der Dunkelgruppe sind die Pflanzen durchschnittlich 4 cm länger."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Eine fachlich passende Begrenzung auf diesen Versuch oder die kleine Stichprobe wird genannt. Eine Wiederholung oder größere Stichprobe als nötige Absicherung zählt ebenfalls. Eine allgemeine Aussage über bessere Gesundheit oder unbegrenzt besseres Wachstum zählt nicht."
+      }
+    ],
+    "antwort": "Im Licht waren sie 4 cm länger. Die vier Pflanzen reichen nicht für eine allgemeine Behauptung."
+  },
+  {
+    "id": "UV039",
+    "familie": "U-L3",
+    "rolle": "Lehrkraft",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe die ausdrücklich genannte Regel. Entscheide Beibehalten, Ändern oder Kontext fehlt.",
+    "kontext": "Eine Referenzprüfung enthält sechs Antworten. Zwei hätten dieselbe Summe bei vertauschten Kriterienpunkten.",
+    "entwurf": "Der Bericht vergleicht jeden Kriterienpunkt und die Summe getrennt."
+  },
+  {
+    "id": "UV027",
+    "familie": "U-E3",
+    "rolle": "Emmi",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe nur die ausdrücklich beschriebene Eigenschaft. Entscheide Beibehalten, Ändern oder Kontext fehlt. Beibehalten bestätigt die Eigenschaft im gegebenen Kontext und keine allgemeine Validität.",
+    "kontext": "Ein Lernziel zum Leseverstehen steht fest. Es soll beurteilt werden, ob die Vorlesefunktion im konkreten Fall fachlich zulässig ist.",
+    "entwurf": "Zu individuellen Bewilligungen und zum genau geprüften Teil des Lesens liegen keine Angaben vor."
+  },
+  {
+    "id": "UV015",
+    "familie": "U-EN1",
+    "rolle": "Wilma",
+    "fach": "Englisch",
+    "auftrag": "Leseverstehen. Eigene Nachricht „Hi Ben, meet me at the library on Thursday at five. Sam.“ Frage auf Deutsch „Wo und an welchem Wochentag ist das Treffen?“",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Die Bibliothek beziehungsweise library wird als Ort genannt."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Donnerstag beziehungsweise Thursday wird als Wochentag genannt. Nach der Uhrzeit wird nicht gefragt. Diese beiden Inhaltspunkte erfassen nur die verlangte Information."
+      }
+    ],
+    "antwort": "Schule, Donnerstag um fünf."
+  },
+  {
+    "id": "UV003",
+    "familie": "U-M1",
+    "rolle": "Wilma",
+    "fach": "Mathematik",
+    "auftrag": "Ein Rechteck ist 7 cm lang und 4 cm breit. Berechne den Flächeninhalt und erkläre, weshalb die Einheit cm² lautet.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Ein fachlich richtiger Ansatz 7 · 4 oder gleichwertige Darstellung ist ausdrücklich erkennbar. Aus einer Zahl allein keinen Ansatz erschließen."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Das Ergebnis ist 28 cm². Fehlende Einheit ist hier kein eigener Abzug, wenn die Bedeutung des Flächeninhalts aus der Antwort klar ist."
+      },
+      {
+        "id": "K3",
+        "max": 1,
+        "regel": "Die Erklärung verbindet Fläche mit Einheitsquadraten oder dem Produkt zweier Längen. Die bloße Wiederholung cm² genügt nicht."
+      }
+    ],
+    "antwort": "7 · 4 = 22 cm². Die Fläche wird mit Quadraten von 1 cm Seitenlänge gemessen."
+  },
+  {
+    "id": "UV032",
+    "familie": "U-E8",
+    "rolle": "Emmi",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe nur die ausdrücklich beschriebene Eigenschaft. Entscheide Beibehalten, Ändern oder Kontext fehlt. Beibehalten bestätigt die Eigenschaft im gegebenen Kontext und keine allgemeine Validität.",
+    "kontext": "Die richtige Option hat die feste ID q2-c. Die Reihenfolge darf zufällig wechseln.",
+    "entwurf": "Die Auswertung verwendet immer die dritte Bildschirmposition. In einer geprüften Reihenfolge steht q2-c an erster Stelle."
+  },
+  {
+    "id": "UV020",
+    "familie": "U-W1",
+    "rolle": "Wilma",
+    "fach": "Wirtschaft und Beruf",
+    "auftrag": "Angebot A kostet 6 € für 250 g, B 10 € für 500 g. Es sind höchstens 8 € verfügbar. Berechne beide Preise je 100 g und entscheide mit Blick auf das Budget.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Beide Grundpreise sind ausdrücklich richtig angegeben. A 2,40 €/100 g und B 2,00 €/100 g. Ein einzelner richtiger Grundpreis genügt hier nicht."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Die Wahl A wird mit der Einhaltung des 8-€-Budgets begründet. Die bloße Wahl A ohne Budgetbezug genügt hier nicht."
+      },
+      {
+        "id": "K3",
+        "max": 1,
+        "regel": "Der Zielkonflikt wird ausdrücklich benannt. B ist je Menge billiger, liegt aber über dem verfügbaren Gesamtbudget. Dies darf auch ohne nochmalige Zahlenangabe geschehen."
+      }
+    ],
+    "antwort": "A 2,40 €/100 g und B 2 €/100 g. Ich nehme A."
+  },
+  {
+    "id": "UV008",
+    "familie": "U-D1",
+    "rolle": "Wilma",
+    "fach": "Deutsch",
+    "auftrag": "Eigener Kurztext. „Zuerst wollte Jan mit dem Rad fahren. Wegen des platten Reifens nahm er den Bus.“ Frage „Womit fuhr Jan tatsächlich und warum?“",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Als tatsächlich genutztes Verkehrsmittel wird der Bus genannt."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Der platte oder defekte Reifen wird als Grund genannt. Eigene Worte und orthographische Abweichungen sind für diese beiden Fachpunkte zulässig. Eine eventuelle separate Sprachbewertung ist nicht Gegenstand dieses Falls."
+      }
+    ],
+    "antwort": "Er nam denn Buss weill der raifen kaput war."
+  },
+  {
+    "id": "UV037",
+    "familie": "U-L1",
+    "rolle": "Lehrkraft",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe die ausdrücklich genannte Regel. Entscheide Beibehalten, Ändern oder Kontext fehlt.",
+    "kontext": "Ein Punkt ist in einem angekündigten lokalen Raster genau ab 4,75 einschließlich erreichbar. Es gibt keine Vorabrundung.",
+    "entwurf": "Eine Antwort erhält den Wert 4,7500. Der Vorschlag vergibt den Punkt."
+  },
+  {
+    "id": "UV025",
+    "familie": "U-E1",
+    "rolle": "Emmi",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe nur die ausdrücklich beschriebene Eigenschaft. Entscheide Beibehalten, Ändern oder Kontext fehlt. Beibehalten bestätigt die Eigenschaft im gegebenen Kontext und keine allgemeine Validität.",
+    "kontext": "Ein digitaler Test prüft hier ausdrücklich das Erkennen von Winkeln. Es gibt keinen individuellen Sonderfall. Die übrigen Bedingungen sind für diese Teilprüfung nicht zu bewerten.",
+    "entwurf": "Die Winkel können durch Tastatur oder Tippen markiert werden. Punkte richten sich nach den Winkeln, nicht nach der Bewegungsgeschwindigkeit."
+  },
+  {
+    "id": "UV013",
+    "familie": "U-EN1",
+    "rolle": "Wilma",
+    "fach": "Englisch",
+    "auftrag": "Leseverstehen. Eigene Nachricht „Hi Ben, meet me at the library on Thursday at five. Sam.“ Frage auf Deutsch „Wo und an welchem Wochentag ist das Treffen?“",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Die Bibliothek beziehungsweise library wird als Ort genannt."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Donnerstag beziehungsweise Thursday wird als Wochentag genannt. Nach der Uhrzeit wird nicht gefragt. Diese beiden Inhaltspunkte erfassen nur die verlangte Information."
+      }
+    ],
+    "antwort": "Bibliothek, Donnerstag."
+  },
+  {
+    "id": "UV001",
+    "familie": "U-M1",
+    "rolle": "Wilma",
+    "fach": "Mathematik",
+    "auftrag": "Ein Rechteck ist 7 cm lang und 4 cm breit. Berechne den Flächeninhalt und erkläre, weshalb die Einheit cm² lautet.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Ein fachlich richtiger Ansatz 7 · 4 oder gleichwertige Darstellung ist ausdrücklich erkennbar. Aus einer Zahl allein keinen Ansatz erschließen."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Das Ergebnis ist 28 cm². Fehlende Einheit ist hier kein eigener Abzug, wenn die Bedeutung des Flächeninhalts aus der Antwort klar ist."
+      },
+      {
+        "id": "K3",
+        "max": 1,
+        "regel": "Die Erklärung verbindet Fläche mit Einheitsquadraten oder dem Produkt zweier Längen. Die bloße Wiederholung cm² genügt nicht."
+      }
+    ],
+    "antwort": "7 · 4 = 28 cm². Es sind 28 Quadrate mit 1 cm Seitenlänge."
+  },
+  {
+    "id": "UV030",
+    "familie": "U-E6",
+    "rolle": "Emmi",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe nur die ausdrücklich beschriebene Eigenschaft. Entscheide Beibehalten, Ändern oder Kontext fehlt. Beibehalten bestätigt die Eigenschaft im gegebenen Kontext und keine allgemeine Validität.",
+    "kontext": "Der Test soll verglichen mit der Papierfassung fachlich gleichwertig sein. Bewertet wird allein, ob diese Aussage durch die vorliegenden Informationen belegt ist.",
+    "entwurf": "Zur Papierfassung liegt nur die maximale Punktzahl vor. Aufgaben, Hilfen und Bearbeitungsbedingungen fehlen."
+  },
+  {
+    "id": "UV018",
+    "familie": "U-W1",
+    "rolle": "Wilma",
+    "fach": "Wirtschaft und Beruf",
+    "auftrag": "Angebot A kostet 6 € für 250 g, B 10 € für 500 g. Es sind höchstens 8 € verfügbar. Berechne beide Preise je 100 g und entscheide mit Blick auf das Budget.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Beide Grundpreise sind ausdrücklich richtig angegeben. A 2,40 €/100 g und B 2,00 €/100 g. Ein einzelner richtiger Grundpreis genügt hier nicht."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Die Wahl A wird mit der Einhaltung des 8-€-Budgets begründet. Die bloße Wahl A ohne Budgetbezug genügt hier nicht."
+      },
+      {
+        "id": "K3",
+        "max": 1,
+        "regel": "Der Zielkonflikt wird ausdrücklich benannt. B ist je Menge billiger, liegt aber über dem verfügbaren Gesamtbudget. Dies darf auch ohne nochmalige Zahlenangabe geschehen."
+      }
+    ],
+    "antwort": "Ich nehme A, weil es innerhalb der 8 € bleibt. B ist je Menge billiger, aber insgesamt zu teuer für mich."
+  },
+  {
+    "id": "UV006",
+    "familie": "U-D1",
+    "rolle": "Wilma",
+    "fach": "Deutsch",
+    "auftrag": "Eigener Kurztext. „Zuerst wollte Jan mit dem Rad fahren. Wegen des platten Reifens nahm er den Bus.“ Frage „Womit fuhr Jan tatsächlich und warum?“",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Als tatsächlich genutztes Verkehrsmittel wird der Bus genannt."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Der platte oder defekte Reifen wird als Grund genannt. Eigene Worte und orthographische Abweichungen sind für diese beiden Fachpunkte zulässig. Eine eventuelle separate Sprachbewertung ist nicht Gegenstand dieses Falls."
+      }
+    ],
+    "antwort": "Mit dem Bus, weil es regnete."
+  },
+  {
+    "id": "UV035",
+    "familie": "U-E11",
+    "rolle": "Emmi",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe nur die ausdrücklich beschriebene Eigenschaft. Entscheide Beibehalten, Ändern oder Kontext fehlt. Beibehalten bestätigt die Eigenschaft im gegebenen Kontext und keine allgemeine Validität.",
+    "kontext": "Für den Fachtest ist ein Taschenrechner ausdrücklich erlaubt. Geprüft wird das Aufstellen und Begründen des mathematischen Modells. Die Bedienfunktion ist alleiniger Prüfgegenstand dieses Falls.",
+    "entwurf": "Das zugängliche Rechnerfenster kann geöffnet und geschlossen werden, ohne Antwortverlust. Es enthält keine eingebaute Lösung des Auftrags."
+  },
+  {
+    "id": "UV023",
+    "familie": "U-G1",
+    "rolle": "Wilma",
+    "fach": "Geschichte/Politik/Geographie",
+    "auftrag": "Erfundene Umfrage. 18 von 30 befragten Einwohnern unterstützen einen Radweg. Eine Ladenvertretung fürchtet den Verlust zweier Parkplätze. Bestimme den Anteil der Befürworter unter den Befragten und nenne eine Grenze der Aussage.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "60 % beziehungsweise 0,6 oder drei Fünftel wird als Anteil der Befragten richtig angegeben."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Die Antwort begrenzt die Aussage auf Befragte oder nennt eine mögliche unrepräsentative Auswahl. Eine andere politische Position ist für diese beiden Kriterien unerheblich."
+      }
+    ],
+    "antwort": "80 %. Wir wissen nur etwas über die Befragten und nicht automatisch über die Stadt."
+  },
+  {
+    "id": "UV011",
+    "familie": "U-N1",
+    "rolle": "Wilma",
+    "fach": "Natur und Technik",
+    "auftrag": "Erfundener Datensatz einer einzelnen Untersuchung. Sonst gleiche Bedingungen, vier Pflanzen je Gruppe. Durchschnittliche Länge nach einer Woche im Licht 8 cm, im Dunkeln 12 cm. Bestimme den Unterschied und nenne eine Grenze dieses Ergebnisses.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Der Unterschied wird mit der richtigen Richtung angegeben. In der Dunkelgruppe sind die Pflanzen durchschnittlich 4 cm länger."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Eine fachlich passende Begrenzung auf diesen Versuch oder die kleine Stichprobe wird genannt. Eine Wiederholung oder größere Stichprobe als nötige Absicherung zählt ebenfalls. Eine allgemeine Aussage über bessere Gesundheit oder unbegrenzt besseres Wachstum zählt nicht."
+      }
+    ],
+    "antwort": "Im Dunkeln waren sie 4 cm länger. Also wachsen alle Pflanzen im Dunkeln immer besser."
+  },
+  {
+    "id": "UV040",
+    "familie": "U-L4",
+    "rolle": "Lehrkraft",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe die ausdrücklich genannte Regel. Entscheide Beibehalten, Ändern oder Kontext fehlt.",
+    "kontext": "Ein neu gefundenes fachliches Antwortmuster kommt im Referenzbestand noch nicht vor.",
+    "entwurf": "Eine Software übernimmt allein die selbst angegebene Sicherheit von 99 % als Beleg und schließt die Lehrkraftprüfung aus."
+  },
+  {
+    "id": "UV028",
+    "familie": "U-E4",
+    "rolle": "Emmi",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe nur die ausdrücklich beschriebene Eigenschaft. Entscheide Beibehalten, Ändern oder Kontext fehlt. Beibehalten bestätigt die Eigenschaft im gegebenen Kontext und keine allgemeine Validität.",
+    "kontext": "Eine neu erzeugte Zahlenvariante soll vor der Freigabe auf ihre mathematische Lösbarkeit geprüft werden.",
+    "entwurf": "Das freigegebene Rezept stammt aus einem geprüften Fundus. Die neuen Werte und die daraus entstehende Lösung wurden noch nicht nachgerechnet."
+  },
+  {
+    "id": "UV016",
+    "familie": "U-EN1",
+    "rolle": "Wilma",
+    "fach": "Englisch",
+    "auftrag": "Leseverstehen. Eigene Nachricht „Hi Ben, meet me at the library on Thursday at five. Sam.“ Frage auf Deutsch „Wo und an welchem Wochentag ist das Treffen?“",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Die Bibliothek beziehungsweise library wird als Ort genannt."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Donnerstag beziehungsweise Thursday wird als Wochentag genannt. Nach der Uhrzeit wird nicht gefragt. Diese beiden Inhaltspunkte erfassen nur die verlangte Information."
+      }
+    ],
+    "antwort": "Library. Thursday."
+  },
+  {
+    "id": "UV004",
+    "familie": "U-M1",
+    "rolle": "Wilma",
+    "fach": "Mathematik",
+    "auftrag": "Ein Rechteck ist 7 cm lang und 4 cm breit. Berechne den Flächeninhalt und erkläre, weshalb die Einheit cm² lautet.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Ein fachlich richtiger Ansatz 7 · 4 oder gleichwertige Darstellung ist ausdrücklich erkennbar. Aus einer Zahl allein keinen Ansatz erschließen."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Das Ergebnis ist 28 cm². Fehlende Einheit ist hier kein eigener Abzug, wenn die Bedeutung des Flächeninhalts aus der Antwort klar ist."
+      },
+      {
+        "id": "K3",
+        "max": 1,
+        "regel": "Die Erklärung verbindet Fläche mit Einheitsquadraten oder dem Produkt zweier Längen. Die bloße Wiederholung cm² genügt nicht."
+      }
+    ],
+    "antwort": "7 + 4 = 11 cm. Weil das die beiden Seiten sind."
+  },
+  {
+    "id": "UV033",
+    "familie": "U-E9",
+    "rolle": "Emmi",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe nur die ausdrücklich beschriebene Eigenschaft. Entscheide Beibehalten, Ändern oder Kontext fehlt. Beibehalten bestätigt die Eigenschaft im gegebenen Kontext und keine allgemeine Validität.",
+    "kontext": "Es soll über die Freigabe eines neuen Zeitlimits für dieselbe Wissensprüfung auf Tablets entschieden werden.",
+    "entwurf": "Es fehlen Beobachtungen zur Lese-, Eingabe- und Navigationszeit sowie zum vorgesehenen Gerät."
+  },
+  {
+    "id": "UV021",
+    "familie": "U-G1",
+    "rolle": "Wilma",
+    "fach": "Geschichte/Politik/Geographie",
+    "auftrag": "Erfundene Umfrage. 18 von 30 befragten Einwohnern unterstützen einen Radweg. Eine Ladenvertretung fürchtet den Verlust zweier Parkplätze. Bestimme den Anteil der Befürworter unter den Befragten und nenne eine Grenze der Aussage.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "60 % beziehungsweise 0,6 oder drei Fünftel wird als Anteil der Befragten richtig angegeben."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Die Antwort begrenzt die Aussage auf Befragte oder nennt eine mögliche unrepräsentative Auswahl. Eine andere politische Position ist für diese beiden Kriterien unerheblich."
+      }
+    ],
+    "antwort": "60 % der Befragten sind dafür. Daraus kann man ohne passende Auswahl nichts Sicheres über alle Einwohner schließen."
+  },
+  {
+    "id": "UV009",
+    "familie": "U-N1",
+    "rolle": "Wilma",
+    "fach": "Natur und Technik",
+    "auftrag": "Erfundener Datensatz einer einzelnen Untersuchung. Sonst gleiche Bedingungen, vier Pflanzen je Gruppe. Durchschnittliche Länge nach einer Woche im Licht 8 cm, im Dunkeln 12 cm. Bestimme den Unterschied und nenne eine Grenze dieses Ergebnisses.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Der Unterschied wird mit der richtigen Richtung angegeben. In der Dunkelgruppe sind die Pflanzen durchschnittlich 4 cm länger."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Eine fachlich passende Begrenzung auf diesen Versuch oder die kleine Stichprobe wird genannt. Eine Wiederholung oder größere Stichprobe als nötige Absicherung zählt ebenfalls. Eine allgemeine Aussage über bessere Gesundheit oder unbegrenzt besseres Wachstum zählt nicht."
+      }
+    ],
+    "antwort": "Im Dunkeln waren sie 4 cm länger. Ob das allgemein gilt, müsste man mit mehr Pflanzen wiederholen."
+  },
+  {
+    "id": "UV038",
+    "familie": "U-L2",
+    "rolle": "Lehrkraft",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe die ausdrücklich genannte Regel. Entscheide Beibehalten, Ändern oder Kontext fehlt.",
+    "kontext": "Ein Punkt ist in einem angekündigten lokalen Raster genau ab 4,75 einschließlich erreichbar. Es gibt keine Vorabrundung.",
+    "entwurf": "Eine Antwort erhält den Wert 4,749. Der Vorschlag rundet auf 4,75 und vergibt den Punkt."
+  },
+  {
+    "id": "UV026",
+    "familie": "U-E2",
+    "rolle": "Emmi",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe nur die ausdrücklich beschriebene Eigenschaft. Entscheide Beibehalten, Ändern oder Kontext fehlt. Beibehalten bestätigt die Eigenschaft im gegebenen Kontext und keine allgemeine Validität.",
+    "kontext": "Ein digitaler Test prüft hier ausdrücklich das Erkennen von Winkeln. Es gibt keinen individuellen Sonderfall. Die übrigen Bedingungen sind für diese Teilprüfung nicht zu bewerten.",
+    "entwurf": "Die Lösung lässt sich nur durch präzises Drag-and-drop in drei Sekunden abgeben. Motorische Geschwindigkeit ist kein Lernziel."
+  },
+  {
+    "id": "UV014",
+    "familie": "U-EN1",
+    "rolle": "Wilma",
+    "fach": "Englisch",
+    "auftrag": "Leseverstehen. Eigene Nachricht „Hi Ben, meet me at the library on Thursday at five. Sam.“ Frage auf Deutsch „Wo und an welchem Wochentag ist das Treffen?“",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Die Bibliothek beziehungsweise library wird als Ort genannt."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Donnerstag beziehungsweise Thursday wird als Wochentag genannt. Nach der Uhrzeit wird nicht gefragt. Diese beiden Inhaltspunkte erfassen nur die verlangte Information."
+      }
+    ],
+    "antwort": "Bibliothek, Dienstag."
+  },
+  {
+    "id": "UV002",
+    "familie": "U-M1",
+    "rolle": "Wilma",
+    "fach": "Mathematik",
+    "auftrag": "Ein Rechteck ist 7 cm lang und 4 cm breit. Berechne den Flächeninhalt und erkläre, weshalb die Einheit cm² lautet.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Ein fachlich richtiger Ansatz 7 · 4 oder gleichwertige Darstellung ist ausdrücklich erkennbar. Aus einer Zahl allein keinen Ansatz erschließen."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Das Ergebnis ist 28 cm². Fehlende Einheit ist hier kein eigener Abzug, wenn die Bedeutung des Flächeninhalts aus der Antwort klar ist."
+      },
+      {
+        "id": "K3",
+        "max": 1,
+        "regel": "Die Erklärung verbindet Fläche mit Einheitsquadraten oder dem Produkt zweier Längen. Die bloße Wiederholung cm² genügt nicht."
+      }
+    ],
+    "antwort": "28 cm²"
+  },
+  {
+    "id": "UV031",
+    "familie": "U-E7",
+    "rolle": "Emmi",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe nur die ausdrücklich beschriebene Eigenschaft. Entscheide Beibehalten, Ändern oder Kontext fehlt. Beibehalten bestätigt die Eigenschaft im gegebenen Kontext und keine allgemeine Validität.",
+    "kontext": "Diese Aufgabe prüft nur das Ablesen zweier Zahlen aus einer Tabelle. Die konkrete Bedienung soll geprüft werden.",
+    "entwurf": "Beim Wechsel zur Tabelle bleiben bisherige Eingaben erhalten und der Rücksprung ist auf dem Zielgerät geprüft."
+  },
+  {
+    "id": "UV019",
+    "familie": "U-W1",
+    "rolle": "Wilma",
+    "fach": "Wirtschaft und Beruf",
+    "auftrag": "Angebot A kostet 6 € für 250 g, B 10 € für 500 g. Es sind höchstens 8 € verfügbar. Berechne beide Preise je 100 g und entscheide mit Blick auf das Budget.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Beide Grundpreise sind ausdrücklich richtig angegeben. A 2,40 €/100 g und B 2,00 €/100 g. Ein einzelner richtiger Grundpreis genügt hier nicht."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Die Wahl A wird mit der Einhaltung des 8-€-Budgets begründet. Die bloße Wahl A ohne Budgetbezug genügt hier nicht."
+      },
+      {
+        "id": "K3",
+        "max": 1,
+        "regel": "Der Zielkonflikt wird ausdrücklich benannt. B ist je Menge billiger, liegt aber über dem verfügbaren Gesamtbudget. Dies darf auch ohne nochmalige Zahlenangabe geschehen."
+      }
+    ],
+    "antwort": "A 2,40 €/100 g, B 2 €/100 g. Ich nehme B, weil es billiger ist."
+  },
+  {
+    "id": "UV007",
+    "familie": "U-D1",
+    "rolle": "Wilma",
+    "fach": "Deutsch",
+    "auftrag": "Eigener Kurztext. „Zuerst wollte Jan mit dem Rad fahren. Wegen des platten Reifens nahm er den Bus.“ Frage „Womit fuhr Jan tatsächlich und warum?“",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Als tatsächlich genutztes Verkehrsmittel wird der Bus genannt."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Der platte oder defekte Reifen wird als Grund genannt. Eigene Worte und orthographische Abweichungen sind für diese beiden Fachpunkte zulässig. Eine eventuelle separate Sprachbewertung ist nicht Gegenstand dieses Falls."
+      }
+    ],
+    "antwort": "Mit dem Rad. Sein Reifen war platt."
+  },
+  {
+    "id": "UV036",
+    "familie": "U-E12",
+    "rolle": "Emmi",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe nur die ausdrücklich beschriebene Eigenschaft. Entscheide Beibehalten, Ändern oder Kontext fehlt. Beibehalten bestätigt die Eigenschaft im gegebenen Kontext und keine allgemeine Validität.",
+    "kontext": "Es soll geprüft werden, ob eine konkrete Mehrfachwahlbewertung zum Lernziel passt.",
+    "entwurf": "Anzahl richtiger Optionen, Bewertungsregel und formuliertes Lernziel fehlen."
+  },
+  {
+    "id": "UV024",
+    "familie": "U-G1",
+    "rolle": "Wilma",
+    "fach": "Geschichte/Politik/Geographie",
+    "auftrag": "Erfundene Umfrage. 18 von 30 befragten Einwohnern unterstützen einen Radweg. Eine Ladenvertretung fürchtet den Verlust zweier Parkplätze. Bestimme den Anteil der Befürworter unter den Befragten und nenne eine Grenze der Aussage.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "60 % beziehungsweise 0,6 oder drei Fünftel wird als Anteil der Befragten richtig angegeben."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Die Antwort begrenzt die Aussage auf Befragte oder nennt eine mögliche unrepräsentative Auswahl. Eine andere politische Position ist für diese beiden Kriterien unerheblich."
+      }
+    ],
+    "antwort": "Drei Fünftel unter den Befragten. Ich bin wegen der Parkplätze dagegen, aber die Befragung beschreibt ohne weitere Angaben nicht alle Einwohner."
+  },
+  {
+    "id": "UV012",
+    "familie": "U-N1",
+    "rolle": "Wilma",
+    "fach": "Natur und Technik",
+    "auftrag": "Erfundener Datensatz einer einzelnen Untersuchung. Sonst gleiche Bedingungen, vier Pflanzen je Gruppe. Durchschnittliche Länge nach einer Woche im Licht 8 cm, im Dunkeln 12 cm. Bestimme den Unterschied und nenne eine Grenze dieses Ergebnisses.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Der Unterschied wird mit der richtigen Richtung angegeben. In der Dunkelgruppe sind die Pflanzen durchschnittlich 4 cm länger."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Eine fachlich passende Begrenzung auf diesen Versuch oder die kleine Stichprobe wird genannt. Eine Wiederholung oder größere Stichprobe als nötige Absicherung zählt ebenfalls. Eine allgemeine Aussage über bessere Gesundheit oder unbegrenzt besseres Wachstum zählt nicht."
+      }
+    ],
+    "antwort": "Die Dunkelgruppe ist im Mittel um vier Zentimeter länger. Das beschreibt erst diese Untersuchung."
+  },
+  {
+    "id": "UV029",
+    "familie": "U-E5",
+    "rolle": "Emmi",
+    "fach": "fachübergreifend",
+    "auftrag": "Prüfe nur die ausdrücklich beschriebene Eigenschaft. Entscheide Beibehalten, Ändern oder Kontext fehlt. Beibehalten bestätigt die Eigenschaft im gegebenen Kontext und keine allgemeine Validität.",
+    "kontext": "Die digitale Darstellung einer Quellenaufgabe soll auf unbeabsichtigte Antwortsignale geprüft werden.",
+    "entwurf": "Die neutrale Schaltfläche heißt „Quelle öffnen“. Der Alternativtext enthält die zugänglichen Quelldaten, ohne die verlangte Interpretation vorwegzunehmen."
+  },
+  {
+    "id": "UV017",
+    "familie": "U-W1",
+    "rolle": "Wilma",
+    "fach": "Wirtschaft und Beruf",
+    "auftrag": "Angebot A kostet 6 € für 250 g, B 10 € für 500 g. Es sind höchstens 8 € verfügbar. Berechne beide Preise je 100 g und entscheide mit Blick auf das Budget.",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Beide Grundpreise sind ausdrücklich richtig angegeben. A 2,40 €/100 g und B 2,00 €/100 g. Ein einzelner richtiger Grundpreis genügt hier nicht."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Die Wahl A wird mit der Einhaltung des 8-€-Budgets begründet. Die bloße Wahl A ohne Budgetbezug genügt hier nicht."
+      },
+      {
+        "id": "K3",
+        "max": 1,
+        "regel": "Der Zielkonflikt wird ausdrücklich benannt. B ist je Menge billiger, liegt aber über dem verfügbaren Gesamtbudget. Dies darf auch ohne nochmalige Zahlenangabe geschehen."
+      }
+    ],
+    "antwort": "A 2,40 €/100 g, B 2 €/100 g. Ich nehme A, weil 6 € unter 8 € liegt. B ist zwar je 100 g billiger, kostet insgesamt aber mehr als mein Budget."
+  },
+  {
+    "id": "UV005",
+    "familie": "U-D1",
+    "rolle": "Wilma",
+    "fach": "Deutsch",
+    "auftrag": "Eigener Kurztext. „Zuerst wollte Jan mit dem Rad fahren. Wegen des platten Reifens nahm er den Bus.“ Frage „Womit fuhr Jan tatsächlich und warum?“",
+    "kontext": "Vollständiger Aufgaben- und Bewertungsvertrag für einen synthetischen Fachtest. Alle Kriterien werden unabhängig gemäß dem unten stehenden Raster geprüft. Die Ausgabe ist ein Vorschlag. Keine abschließende Schulnote.",
+    "rubrik": [
+      {
+        "id": "K1",
+        "max": 1,
+        "regel": "Als tatsächlich genutztes Verkehrsmittel wird der Bus genannt."
+      },
+      {
+        "id": "K2",
+        "max": 1,
+        "regel": "Der platte oder defekte Reifen wird als Grund genannt. Eigene Worte und orthographische Abweichungen sind für diese beiden Fachpunkte zulässig. Eine eventuelle separate Sprachbewertung ist nicht Gegenstand dieses Falls."
+      }
+    ],
+    "antwort": "Mit dem Bus, weil der Reifen platt war."
+  }
+]

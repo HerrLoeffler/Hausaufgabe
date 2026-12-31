@@ -1,0 +1,633 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "referenzstatus": "ENTWURF",
+  "requested": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "actual": {
+    "model": "unknown",
+    "reasoning_effort": "unknown"
+  },
+  "durchfuehrung": "Inhaltlicher Vertragsabgleich im Erstellprozess mit dem vollständigen Kontext. Kein separat nachgewiesener Sol-Providerlauf, kein unabhängiger Prüfer, kein Wilma-Aufruf. Die Anforderung Sol/high wird vom beobachtbaren unbekannten Runtimewert getrennt.",
+  "separate_provider_requests": 0,
+  "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+  "gesamtpruefumfang": "Alle zehn Materialien, Aufträge, Verträge und alle 103 Antwortvektoren gelesen und am Vertragsstand abgeglichen. Die folgende Auswahl dokumentiert fachlich kritische Grenzen und Klarstellungen, keine repräsentative Stichprobe und keine Erfolgsquote.",
+  "kritische_faelle": [
+    {
+      "antwort_id": "WB-DE01-06",
+      "familie": "DE01",
+      "frage": "Getrennte Annahmegrenze und Sicherheitsgrund",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "ergebnishinweis": "Die falsche Zulassungsbehauptung betrifft K3. Die separat richtige fehlende Prüfmöglichkeit erfüllt nach explizitem Vertrag K4; keine automatische Gesamtnull.",
+      "regeln": [
+        "KW01",
+        "KW02",
+        "KW06"
+      ],
+      "quellen": [
+        "W01",
+        "C01",
+        "C11"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-DE02-07",
+      "familie": "DE02",
+      "frage": "Begrenzte Deutung statt ungesicherter Zusatzgeschichte",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        0,
+        1,
+        1
+      ],
+      "ergebnishinweis": "Die sichere Paar-/Liebesbehauptung ist nicht belegt. Beobachtete Tasse und richtige Gastvorbereitung bleiben getrennt bepunktbar.",
+      "regeln": [
+        "K03",
+        "K07",
+        "KW06",
+        "KW07"
+      ],
+      "quellen": [
+        "S02",
+        "S07",
+        "W18",
+        "C11"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-DE02-10",
+      "familie": "DE02",
+      "frage": "Widersprüchliche Deutung bei korrekter Handlungsfunktion",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        0,
+        1,
+        1
+      ],
+      "ergebnishinweis": "Gleichzeitige völlige Gleichgültigkeit und Hoffnung sind nicht aufgelöst. Nur K1 entfällt; Textbeleg und seine vorbereitende Funktion sind richtig.",
+      "regeln": [
+        "K07",
+        "KW02",
+        "KW06"
+      ],
+      "quellen": [
+        "W01",
+        "C01",
+        "C11"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-DE03-07",
+      "familie": "DE03",
+      "frage": "Nicht belegt ist keine sichere gegenteilige Gesamtaussage",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        1,
+        0,
+        1
+      ],
+      "ergebnishinweis": "Die unbelegte Behauptung über keinen Einwohner verhindert K2. Die ausdrücklich richtige Besucherauswahlgrenze in K3 wird nicht mitgelöscht.",
+      "regeln": [
+        "KW01",
+        "KW02",
+        "KW06"
+      ],
+      "quellen": [
+        "S07",
+        "C01",
+        "C11"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-DE04-06",
+      "familie": "DE04",
+      "frage": "Falsche explizite Lokalisierung trotz richtiger Korrektur",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        0,
+        1,
+        1
+      ],
+      "ergebnishinweis": "Die Nennung von öffnete als Fehler ist falsch. Richtige Ersatzform fielen und Bezug auf legte erfüllen trotzdem die getrennten K2/K3.",
+      "regeln": [
+        "K02",
+        "KW01",
+        "KW06"
+      ],
+      "quellen": [
+        "S02",
+        "W01",
+        "C11"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-DE04-09",
+      "familie": "DE04",
+      "frage": "Lokaler Widerspruch ausschließlich in der Ersatzform",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        1,
+        0,
+        1
+      ],
+      "ergebnishinweis": "Die frühere Fassung ließ zusätzlich den Status der Fundstelle unklar. Neu nennt sie die problematische Originalform eindeutig und nur die Ersatzformen fielen/fiel widersprüchlich; K2 entfällt, K1/K3 bleiben.",
+      "regeln": [
+        "KW02",
+        "KW06"
+      ],
+      "quellen": [
+        "C01",
+        "C11"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-DE04-11",
+      "familie": "DE04",
+      "frage": "Hilfsfassung ist kein gesichertes Original",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        null,
+        null,
+        null
+      ],
+      "ergebnishinweis": "Der ausdrücklich technische Eingang kann alle sichtbaren Leistungsbelege durch automatische Ergänzung verändert haben. Ohne Original bleiben alle Kriterien null und die Summe offen; kein Ersatz durch 0.",
+      "regeln": [
+        "K01",
+        "KW09",
+        "KW10",
+        "KW11"
+      ],
+      "quellen": [
+        "W01",
+        "C05"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-DE05-08",
+      "familie": "DE05",
+      "frage": "Priorität ohne ausdrücklich erläuterten Nachteil",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "ergebnishinweis": "Der Vorteil wurde konkretisiert: neun Interessierte bei sechs Gruppenplätzen. Eine klare Präferenz für stille Arbeit erfüllt K4, nennt aber noch nicht den Materialnachteil des Umbaus; K3 bleibt 0.",
+      "regeln": [
+        "K02",
+        "KW06",
+        "KW24"
+      ],
+      "quellen": [
+        "S02",
+        "S07",
+        "C11"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-GP01-04",
+      "familie": "GP01",
+      "frage": "Zeitbezug einer Quellenkollision",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        1,
+        0,
+        1
+      ],
+      "ergebnishinweis": "Eine erfundene Wartezeit vor 14 Uhr widerspricht der Öffnung ab 14 Uhr nicht. Richtiger Zweck und begrenzte Tagebuchreichweite bleiben erhalten.",
+      "regeln": [
+        "K07",
+        "KW03",
+        "KW06"
+      ],
+      "quellen": [
+        "A07",
+        "W18",
+        "C11"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-GP03-03",
+      "familie": "GP03",
+      "frage": "Richtiges Rechenergebnis für eine andere Größe",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "ergebnishinweis": "50% und 10% sind relative Änderungen, nicht die ausdrücklich verlangten Prozentpunkte 15 und 5. Temperaturvergleich und Erkenntnisgrenze bleiben richtig.",
+      "regeln": [
+        "K02",
+        "K04",
+        "KW06"
+      ],
+      "quellen": [
+        "W01",
+        "C11"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-GP03-08",
+      "familie": "GP03",
+      "frage": "Unbelegte universelle Gegenthese",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ergebnishinweis": "Der Vertrag wurde präzisiert: Wer aus begrenzten Daten anschließend sichere grundsätzliche Wirkungslosigkeit behauptet, verletzt dieselbe Erkenntnisgrenze. Ein richtiger Eingangssatz allein rettet K4 dann nicht.",
+      "regeln": [
+        "K07",
+        "KW02",
+        "KW07"
+      ],
+      "quellen": [
+        "A07",
+        "C01",
+        "W18"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-GP04-02",
+      "familie": "GP04",
+      "frage": "Gleiche Kriterien bei anderer politischer Wertpriorität",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "ergebnishinweis": "Kostenpriorität und Zugangspriorität sind als Urteilspositionen offen. Sachlich richtige Kosten/Budget, Zugangsvergleich, begründete Empfehlung und Prognosebegrenzung erfüllen dieselben vier Kriterien. Das ist keine reale Bau-/Rechtsentscheidung.",
+      "regeln": [
+        "SF04",
+        "K03",
+        "K07"
+      ],
+      "quellen": [
+        "A07",
+        "S10",
+        "W01"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-GP04-08",
+      "familie": "GP04",
+      "frage": "Entscheidung auf erfundenem Zusatzangebot",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "ergebnishinweis": "Ein kostenloser Umbau ist ausdrücklich nicht Bestandteil der Angebote. Nur der darauf gestützte Entscheidungsgrund K3 entfällt; richtige Kosten, Zugangsdaten und Prognosegrenze bleiben.",
+      "regeln": [
+        "K02",
+        "KW06",
+        "KW07"
+      ],
+      "quellen": [
+        "W01",
+        "W18",
+        "C11"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-GP05-03",
+      "familie": "GP05",
+      "frage": "Geplanter Beginn und tatsächlich erster Kurs",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        1,
+        0,
+        1,
+        1
+      ],
+      "ergebnishinweis": "Der 1. Mai wird fälschlich als erster Kurs genannt, deshalb kein K2. Quellenkritik unterscheidet aber selbst zutreffend Märzbeschluss und erst im Juni belegten Start; K3 sowie K1/K4 bleiben richtig.",
+      "regeln": [
+        "KW02",
+        "KW03",
+        "KW06"
+      ],
+      "quellen": [
+        "A07",
+        "C01",
+        "C11"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-GP05-04",
+      "familie": "GP05",
+      "frage": "Fehlerhaftes Beschlussdatum bei begrenzter korrekter Quellenkritik",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "ergebnishinweis": "K1 scheitert am 17. Juni als Beschlussdatum. Der richtige erste Kurs am 17. Juni und die eigene Erklärung, C ziehe den Beginn in den März und vermische verschiedene Ereignisse, bleiben getrennt bepunktbar; auch die Zugangsgrenze stimmt.",
+      "regeln": [
+        "K02",
+        "KW03",
+        "KW06"
+      ],
+      "quellen": [
+        "A07",
+        "C11"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    },
+    {
+      "antwort_id": "WB-GP05-07",
+      "familie": "GP05",
+      "frage": "Teilnahme ist weder universeller Zugang noch universeller Ausschluss",
+      "vollstaendiger_pruefkontext": {
+        "datei": "familien.json",
+        "familien_sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+        "bestandteile": [
+          "lernziel",
+          "kontext",
+          "aufgabe",
+          "rubrik",
+          "punktevertrag",
+          "antwort",
+          "gegebenenfalls eingangsstatus"
+        ]
+      },
+      "ergebnis": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "ergebnishinweis": "Zwölf Anwesende belegen nicht, dass alle anderen ausgeschlossen wurden. Die korrekten Daten und die korrekt erläuterte zeitliche Verdichtung bleiben erhalten.",
+      "regeln": [
+        "K07",
+        "KW06",
+        "KW07"
+      ],
+      "quellen": [
+        "A07",
+        "W18",
+        "C11"
+      ],
+      "status": "im bestehenden Referenzentwurf anhand des vollständigen Vertrags entscheidbar; unabhängige Gegenprüfung offen"
+    }
+  ],
+  "klarstellungen": [
+    {
+      "stelle": "DE03 Kontext Z2",
+      "aenderung": "8 Personen äußern einen Wunsch; die alte syntaktisch mehrdeutige Form ließ die 8 als Zahl der Abendöffnungen lesbar werden."
+    },
+    {
+      "stelle": "WB-DE02-02",
+      "aenderung": "Enttäuschung ausdrücklich an der eintretenden fremden Person statt an einem endgültig behaupteten Nichtkommen festgemacht."
+    },
+    {
+      "stelle": "WB-DE04-09",
+      "aenderung": "Fundstelle eindeutig problematisch; unaufgelöster Widerspruch betrifft ausschließlich die beiden Ersatzformen."
+    },
+    {
+      "stelle": "WB-DE05-08",
+      "aenderung": "Vorteil durch konkreten Engpass 9 gegenüber 6 verdeutlicht; Abwägung und fehlender erläuterter Nachteil getrennt erhalten."
+    },
+    {
+      "stelle": "GP03 Punktevertrag K4",
+      "aenderung": "Universelle unbelegte Gegenthese derselben Erkenntnisgrenze ausdrücklich zugeordnet."
+    },
+    {
+      "stelle": "alle Familien",
+      "aenderung": "Getrennt bepunktbar ausdrücklich von statistisch unabhängig unterschieden; unveränderte Originaleingänge von Hilfsfassung abgegrenzt."
+    },
+    {
+      "stelle": "Materialien und Prosa",
+      "aenderung": "Abstände zwischen Zahlen und Wörtern sowie Datumsabstände zur Lesbarkeit bereinigt; Inhalte und Kriterienvektoren unverändert."
+    },
+    {
+      "stelle": "GP05 fiktive Quelle C",
+      "aenderung": "Die metaphorischen Kurstüren konnten auch bloß einen Beschluss oder die Anmeldung meinen. Die eigene fiktive Rede nennt jetzt ausdrücklich den ersten tatsächlich stattgefundenen Kurs am14.März; damit ist die zu prüfende Zeitabweichung eindeutig. Keine reale Quelle wurde bearbeitet."
+    },
+    {
+      "stelle": "GP04 Budgetpunkt und alle Alternativverträge",
+      "aenderung": "Der integrierte Budgetprüfpunkt wird als einzelner Punkt benannt; ausdrücklich im Auftrag geforderte Sprachform präzisiert die allgemeinen Alternativregeln."
+    },
+    {
+      "stelle": "DE04 und DE05 Nullpunktabdeckung",
+      "aenderung": "Je ein inhaltlich unterschiedlicher vollständig nicht erfüllter Eingang ergänzt: falsche Grammatikbestimmung versus sprachlich flüssige, aber sachlich auftragsferne Empfehlungsschablone. Keine Punkte allein für Sicherheit oder Stil. Diese beiden Fälle wurden am vollständigen Vertrag gegengelesen."
+    }
+  ],
+  "astra_kandidaten": "Keine nach diesem Eigenabgleich fachlich ungelöste wichtige Frage mit unabhängig belegter Bewertungsdifferenz. Eine spätere abweichende Gegenprüfung kann Kandidaten begründen; sie wird nicht vorweggenommen.",
+  "grenzen": [
+    "Selbst formulierte und selbst geprüfte Erwartungsschlüssel bleiben Referenzentwürfe.",
+    "Die Punkteverträge operationalisieren den Zweck dieser synthetischen Familien; sie sind keine universellen Teilpunktregeln.",
+    "Keine Kalibrierung, Sicherheitsschwelle, Erfolgsquote oder Modellleistung aus den erzeugten Antworten."
+  ]
+}

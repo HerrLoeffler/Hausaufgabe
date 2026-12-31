@@ -1,0 +1,32 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "pruefung": "Unabhängige kriteriumsweise Gegenprüfung, Antwortprobe 1, Deutsch/GPG, Prüfer A",
+  "gelesene_fachliche_datei": "docs/learning/testguete/vertiefung/pruefung/antwortprobe-1/deutsch-gpg-eingaben.json",
+  "eingabe_sha256": "8099b5968d64f27e9ccb1e1a2c8d1a1bac36b5e962ab69ec1c0653991ce66275",
+  "anzahl_eingabefaelle": 103,
+  "anzahl_urteile": 103,
+  "requested": {
+    "model": "gpt-6.1-sol",
+    "effort": "high",
+    "quelle": "Delegierter Auftrag: vom Nutzer parallel mit Sol/high autorisiert"
+  },
+  "actual": {
+    "model": "unknown",
+    "effort": "unknown",
+    "grund": "Die exakten tatsächlichen Runtime-Werte sind in diesem Fachauftrag nicht unabhängig beobachtbar."
+  },
+  "erstellt_utc": "2026-12-31T00:18:55.243310+00:00",
+  "methode": "Vollständige Lektüre der zehn verschiedenen Aufgaben-/Bewertungsverträge, aller 103 Original-Antworttexte und des zusätzlich abweichenden technischen Eingangsstatus; getrennte Vergabe in Rubrikreihenfolge.",
+  "strukturpruefung": [
+    "103 eindeutige Eingabe-IDs vollständig und in Eingabereihenfolge vorhanden",
+    "Vektorlängen entsprechen jeder Rubrik; Werte ausschließlich 0, 1 oder null",
+    "Offen nur bei null-Kriterien; der technische Kontrollfall hat drei nicht beurteilbare Kriterien"
+  ],
+  "grenzen": [
+    "Fachliche Grundlage ausschließlich deutsch-gpg-eingaben.json; keine anderen Testgüte-Dateien oder fremden Urteile gelesen.",
+    "Kein Zugriff auf verdeckte erwartete Kriterienvektoren, kein Schlüsselabgleich und keine Erfolgsquote.",
+    "Fiktive synthetische Antworten mit jeweils bereitgestelltem Bewertungsvertrag; keine Aussage über reale Abgaben oder schulische Gesamtnoten.",
+    "Der technische Kontrollfall enthält nur eine möglicherweise automatisch veränderte Hilfsfassung; keine Originalleistung ergänzt.",
+    "Keine Git-Schreib-, Produkt-, Provider- oder Deploymentaktion und keine weiteren Agenten im Fachauftrag."
+  ]
+}

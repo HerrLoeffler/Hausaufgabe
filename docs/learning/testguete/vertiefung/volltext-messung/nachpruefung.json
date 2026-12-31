@@ -1,0 +1,110 @@
+[
+  {
+    "id": "M02",
+    "access": "Abstract. Öffentlicher Originalvolltext nicht erreicht",
+    "fulltext_url": null,
+    "locator": "Wiley Abstract zu DOI 10.1111/jedm.12000. ETS-Katalogeintrag jpdc. ResearchGate-Datensatz 260104383",
+    "finding": "Keine zusätzliche Volltextaussage. Wiley leitete sowohl full als auch pdf zum Abstract um. ETS verlinkt nur diesen Abstract. ResearchGate meldet ausdrücklich keinen verfügbaren Volltext und bietet eine Autorenanfrage an.",
+    "limit": "Der bestehende argumentative Kern bleibt abstraktgestützt. Andere Texte Kanes mit ähnlichem Titel ersetzen diesen Artikel von 2013 nicht. Fehlender Zugang ist kein fachlicher Quellenkonflikt.",
+    "umfang": "Titel, DOI, Publikationsjahr und öffentliche Zugänge geprüft. Keine Volltextlektüre beansprucht und keine Zugangsanforderung versandt.",
+    "status": "zugangsproblem",
+    "gepruefte_zugaenge": [
+      "https://onlinelibrary.wiley.com/doi/full/10.1111/jedm.12000",
+      "https://onlinelibrary.wiley.com/doi/pdf/10.1111/jedm.12000",
+      "https://www.ets.org/research/policy_research_reports/publications/article/2013/jpdc.html",
+      "https://www.researchgate.net/publication/260104383_Validating_the_Interpretations_and_Uses_of_Test_Scores"
+    ]
+  },
+  {
+    "id": "M15",
+    "access": "Öffentlicher Verlagsvolltext, Open Access",
+    "fulltext_url": "https://link.springer.com/article/10.1007/s10648-024-09982-y",
+    "locator": "Method, Study Inclusion und Statistical Analyses. Results, Research Questions 1 bis 5. Discussion, The Alphas of Knowledge Tests in Published Studies are Biased und Limitations",
+    "finding": "Reanalyse von 52 Studien mit 55 Stichproben und 285 Alpha-Schätzungen für denselben Wissenstest vor und nach Lernen. Unterschiedliche Fächer und Altersgruppen. Der zusammengefasste Wert von 0,85 geht mit großer Heterogenität und einem 90-Prozent-Vorhersageintervall von 0,35 bis 0,96 einher. Längere Tests weisen höhere Werte auf.",
+    "limit": "Keine neue vollständige Suche einschließlich grauer Literatur. Nur geeignete Studien der vorhandenen Lernmetaanalyse mit berichteten Alphas. Hinweise auf Auswahlverzerrung lassen sich nicht herausrechnen. Die Werte sind weder schulische Mindestgrenzen noch eine Gütegarantie einzelner Tests.",
+    "umfang": "Gezielte Lektüre der genannten Methoden-, Ergebnis- und Grenzabschnitte. Keine Prüfung sämtlicher eingeschlossener Primärstudien oder Reanalyse der Daten.",
+    "status": "volltext_geprueft"
+  },
+  {
+    "id": "M19",
+    "access": "Öffentlicher Verlagsvolltext",
+    "fulltext_url": "https://www.sciencedirect.com/science/article/pii/S0360131520300610",
+    "locator": "Abschnitte 2.1 und 2.2. Abschnitt 3.1 und Tabellen 2 bis 4. Abschnitt 4, Discussion",
+    "finding": "Norwegische Fünftklässler um zehn Jahre bearbeiteten zwei vergleichbare Lesetestfassungen in ausbalancierter Reihenfolge auf Papier und Computer. Nach Datenbereinigung und Paarbildung blieben 1139 Kinder. Die durchschnittliche Leseleistung lag digital niedriger. Die höchsten berichteten Teilgruppeneffekte betrafen leistungsstarke Mädchen.",
+    "limit": "Computer, keine Tablets. Bestimmte Texte, Darstellung und Zeitbegrenzung. Scrollen und Lesegewohnheiten werden als mögliche Erklärungen diskutiert und nicht experimentell voneinander getrennt. Weder ein allgemeiner Papierbonus noch ein Effekt auf jede digitale Klassenarbeit ist nachgewiesen.",
+    "umfang": "Gezielte Lektüre von Stichprobe, Versuchsaufbau, Auswertungsverfahren, Ergebnissen und Diskussion. Keine Nachrechnung der Modelle.",
+    "status": "volltext_geprueft"
+  },
+  {
+    "id": "M21",
+    "access": "Bereits dokumentierter Volltextnachweis",
+    "fulltext_url": "https://onlinelibrary.wiley.com/doi/full/10.1002/ets2.12337",
+    "locator": "vertiefung/messung/altquellen-pruefung.json, M21. Dort Theory of Speededness, Synopsis of Speededness Methodologies und Concluding Remarks",
+    "finding": "Die vorhandene gezielte Volltextprüfung wurde beim Audit erkannt. Kein neuer fachlicher Befund und keine weitere Werkzählung.",
+    "limit": "Dieser Durchgang bestätigt den dokumentierten Prüfstatus, nicht durch erneute Lektüre die einzelnen Aussagen.",
+    "umfang": "Lokalen Prüfdatensatz abgeglichen. Quelle gemäß Auftrag nicht erneut geöffnet oder geprüft.",
+    "status": "bereits_geprueft_ausgelassen"
+  },
+  {
+    "id": "M24",
+    "access": "Öffentlich lesbarer Originaltext auf Autorenplattform",
+    "fulltext_url": "https://www.academia.edu/17360936/On_the_Reliability_of_Testlet_Based_Tests",
+    "locator": "S. 241 bis 244. An Example—A Candidate for a New SAT-V. Another Example. Tabellen 1 und 2. Conclusions",
+    "finding": "Beim experimentellen SAT-V mit vier Texten und 45 Aufgaben wurden 1812 männliche und 2216 weibliche Prüflinge getrennt ausgewertet. Aufgabenbasierte Reliabilität lag bei 0,86 bis 0,88 und bündelbasierte bei 0,76 bis 0,80. Ein zweites Lesetestbeispiel mit 3866 Personen, vier Texten und 22 Aufgaben zeigt ebenfalls niedrigere bündelbasierte Werte.",
+    "limit": "Zwei konkrete Lesetests. Die Größe der Differenz und die dort diskutierten Anforderungen gelten nicht automatisch für Unterrichtsproben. Mit M25 ergibt sich keine feste Korrekturzahl für alle Aufgabenbündel.",
+    "umfang": "Originalartikel und Tabellen im öffentlich lesbaren Autorenplattformtext geprüft. Zusätzlich identischer Artikelausschnitt als öffentlich indexiertes PDF gelesen. Keine Volltextkopie gespeichert.",
+    "status": "volltext_geprueft",
+    "weiterer_gepruefter_zugang": "https://img1.wsimg.com/blobby/go/3cfadb93-5fd9-4781-b963-b75d42cb499e/downloads/sireci%2C%20wainer%2C%20thissen%201991.pdf?ver=1620355762785#page=6"
+  },
+  {
+    "id": "M25",
+    "access": "Öffentlicher Original-PDF, von Koautor Purya Baghaei auf ResearchGate hochgeladen",
+    "fulltext_url": "https://www.researchgate.net/profile/Purya-Baghaei-2/publication/274373459_Using_testlet_response_theory_to_examine_local_dependence_in_C-tests/links/551c39170cf2909047bb85ea/Using-testlet-response-theory-to-examine-local-dependence-in-C-tests.pdf",
+    "locator": "S. 88 bis 89, Method. S. 91 bis 92, Tabellen 1 bis 3. S. 93 bis 95, Summary and Discussion, besonders Fußnoten 2 und 3",
+    "finding": "4708 Personen aus der TestDaF-Zielgruppe mit mittleren bis hohen Deutschkenntnissen bearbeiteten acht ausgewählte C-Testtexte mit je 20 Lücken. Die Reliabilität der Personentrennung betrug 0,962 bei ignorierter Bündelstruktur gegenüber 0,946 im Testletmodell. Die lokalen Abhängigkeiten waren klein.",
+    "limit": "Die Texte waren vorgeprüft und streng ausgewählt. Der Wert 0,901 im polytomen Modell ist wegen technisch zusammengefasster Antwortkategorien zusätzlich von Informationsverlust geprägt. Die Studie warnt ausdrücklich vor unterschiedlich starken Texteffekten. Sie widerlegt M24 nicht und rechtfertigt kein generelles Ignorieren lokaler Abhängigkeit.",
+    "umfang": "Genannte Methoden-, Tabellen- und Diskussionsabschnitte im Original-PDF gelesen. Keine Datenreanalyse oder Volltextkopie gespeichert.",
+    "status": "volltext_geprueft",
+    "autorenbeleg": "https://www.researchgate.net/publication/274373459_Using_testlet_response_theory_to_examine_local_dependence_in_C-tests"
+  },
+  {
+    "id": "M28",
+    "access": "Öffentlicher ETS-Originalbericht in ERIC",
+    "fulltext_url": "https://files.eric.ed.gov/fulltext/EJ1366810.pdf",
+    "locator": "Berichtsseiten 4 bis 5, Method und Tabelle 1. S. 12 bis 13, Summary and Discussion und Einschränkungen",
+    "finding": "Zwei Formen eines unverbindlichen Hochschultests zum kritischen Denken mit 7296 und 7297 Studierenden aus rund 60 US-amerikanischen und kanadischen Hochschulen. Je 26 Aufgaben in 45 Minuten. Spätere Positionen hingen mit mehr Auslassen und schnellem Antworten zusammen. Die erste Aufgabe eines Bündels benötigte deutlich länger. Für Optionenzahl und MC.1 gegenüber anderen Auswahlformaten zeigte sich kein signifikanter eigener Zeiteffekt.",
+    "limit": "Beobachtungsdaten und nicht experimentell getrennte Faktoren. Wenige Aufgaben und Studierende statt Mittelschulkinder. Die bisherige Kurzfassung zum längeren Zeitbedarf muss differenziert werden. Einzelne schnelle Antworten erlauben keine sichere Diagnose der Motivation oder Täuschung.",
+    "umfang": "Methodik, Stichprobenangaben und zugehörige Ergebnisdiskussion gelesen. Keine unabhängige Validierung der Klassifikationsschwellen.",
+    "status": "volltext_geprueft_praezisierung"
+  },
+  {
+    "id": "A11",
+    "access": "Öffentlicher Originalartikel auf Hochschulserver",
+    "fulltext_url": "https://www.highpoint.edu/citl/files/2017/06/Three_Options_Are_Optimal_for_MCQ_Rodriguez_2005.pdf#page=1",
+    "locator": "S. 7 bis 10. Results. Tabelle 2 mit Studiengruppen. Tabellen 3 bis 5. Option Deletion Method und Discussion",
+    "finding": "27 Studien von 1925 bis 1999 lieferten 56 unabhängige Vergleiche. Vertreten waren Primar- und Sekundarstufe, Hochschulen und Berufstests. Bei der Verkürzung von fünf auf drei Optionen unterschied sich die Reliabilität nach der Kürzungsmethode. Zufälliges Entfernen senkte sie im Mittel um etwa 0,06. Gezieltes Entfernen unwirksamer Ablenker zeigte keine entsprechende Veränderung.",
+    "limit": "Die verbreitete Empfehlung für drei Optionen rechtfertigt kein beliebiges Löschen von Antwortmöglichkeiten. Die Primärstudien unterscheiden sich in Testarten, Gruppen und Verfahren. Auswahlaufgaben ersetzen keine fachlich geforderte eigenständige Leistung.",
+    "umfang": "Ergebnistabellen, Gruppenübersicht, Moderatorenbefund und Diskussion gezielt gelesen. Keine Einzelprüfung aller 27 Primärstudien.",
+    "status": "volltext_geprueft_praezisierung"
+  },
+  {
+    "id": "A12",
+    "access": "Öffentlicher Originalvolltext bei ACL Anthology",
+    "fulltext_url": "https://aclanthology.org/2025.bea-1.5.pdf",
+    "locator": "S. 56 bis 58, Taxonomy und Dynamic Approaches. S. 61 bis 63, Discussion, Conclusions und Limitations",
+    "finding": "Forschungsübersicht zu automatisierter Bewertung von Ablenkern. Sie trennt echte Lernendenantworten, Antworten von KI-Modellen und rein textliche Verfahren. Ähnlichkeit zu Referenzablenkern genügt nicht als Funktionsnachweis. Von 40 Arbeiten mit automatisierter Bewertung betrachteten 15 Ablenker als Antwortsatz statt nur einzeln.",
+    "limit": "Keine eigene neue Lernendenstichprobe und keine Metaanalyse schulischer Wirkung. Unterschiedliche Fächer und Aufgabenarten erfordern passende Kriterien. Der Überblick kann Arbeiten übersehen haben und bietet ausdrücklich noch kein fertiges Ersatzverfahren.",
+    "umfang": "Taxonomie, Bewertungsgrundlagen, Diskussion und Einschränkungen im Original-PDF gelesen. Kein Audit jedes besprochenen Modells oder Datensatzes.",
+    "status": "volltext_geprueft"
+  },
+  {
+    "id": "A18",
+    "access": "Öffentlicher Verlagsvolltext, Open Access",
+    "fulltext_url": "https://link.springer.com/article/10.1186/s40536-024-00202-1",
+    "locator": "Method, Identifying relevant studies, Study selection und Collating, summarizing, and reporting the results. Discussion ab dem Absatz zu Theorien und Einschränkungen",
+    "finding": "Der Überblick umfasst 232 ausgewählte Artikel. Die Themenmodellierung verwendet die Abstracts von 221 Artikeln, weil elf keinen Abstract hatten. Einbezogen sind Kinder und Erwachsene in Lesen, Mathematik, Naturwissenschaften und verwandtem Problemlösen. Ermittelt wurden sechs Themenfelder. Psychologische und pädagogische Theorie hilft, die verschiedenen Prozessdaten sinnvoll zu deuten.",
+    "limit": "Die Zahl 221 bezeichnet weder unabhängige Lernendenstichproben noch eine vollständige Evidenzbewertung. Keine formale Qualitätsprüfung der einbezogenen Studien. Mehrfachpublikationen können enthalten sein. Themenzuordnung ist empfindlich gegenüber Wortwahl. Keine Berechtigung für Datenerhebung oder Einzelfalldiagnosen ableitbar.",
+    "umfang": "Auswahlverfahren, Auswertungsgrundlage und relevante Diskussion gezielt gelesen. Keine Volllektüre aller eingeschlossenen Artikel.",
+    "status": "volltext_geprueft_praezisierung"
+  }
+]

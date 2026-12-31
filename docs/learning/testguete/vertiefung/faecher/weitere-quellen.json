@@ -1,0 +1,41 @@
+[
+  {
+    "id": "S11",
+    "title": "The Expanded Evidence-Centered Design for Learning and Assessment Systems",
+    "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2019.00853/full",
+    "year": "2019",
+    "org": "Arieli-Attali, Ward, Thomas, Deonovic und von Davier",
+    "locator": "Abschnitte Expanded Task Model und Expanded Evidence Model, öffentlich indexierte Originalabschnitte; Direktabruf Frontiers fehlerhaft, PMC mit Browserprüfung",
+    "finding": "Lernziel, sichtbare Handlung und deren Auswertung werden vor dem Aufgabenentwurf verknüpft. Hilfen und Lernveränderung brauchen eine eigene Modellierung.",
+    "limit": "Konzeptioneller Rahmen. Er belegt keine Wirksamkeit einer konkreten GradeCrew-Hilfe. Der direkte Volltextzugang war bei dieser Nachprüfung eingeschränkt.",
+    "type": "Konzeptioneller Fachbeitrag",
+    "access": "Indexierter Volltextauszug",
+    "applicability": "Begründungsstruktur für Aufgaben, Hilfen und Bewertungsverträge. Keine Pflicht zur Einführung komplexer statistischer Modelle im Klassentest."
+  },
+  {
+    "id": "S12",
+    "title": "An Argument-Based Framework for Validating Formative Assessment in the Classroom",
+    "url": "https://www.frontiersin.org/journals/education/articles/10.3389/feduc.2021.605999/full",
+    "year": "2021",
+    "org": "Peter Yongqi Gu",
+    "locator": "Abschnitte Classroom-Based Formative Assessment und Validating Classroom-Based Formative Assessment, besonders Tabellen 2 und 3",
+    "finding": "Eine formative Nutzung verbindet Beobachtung, Interpretation, Rückmeldung und anschließendes Handeln. Verallgemeinerung und Nutzung verlangen je eigene Belege.",
+    "limit": "Konzeptionelle Analyse, besonders aus sprachbezogenem Unterricht. Die Ausgabe von Feedback allein ist noch kein empirischer Lernzuwachsnachweis.",
+    "type": "Konzeptioneller Fachbeitrag",
+    "access": "Volltext",
+    "applicability": "Hilft bei der Trennung zwischen geprüftem Antwortvorschlag, sinnvoller Lernempfehlung und tatsächlicher Wirkung der Lernempfehlung."
+  },
+  {
+    "id": "S13",
+    "title": "Complexity and Difficulty in a Coherent Standards-Based Education System",
+    "url": "https://www.webbalign.org/difficulty-and-complexity",
+    "year": "2024",
+    "org": "Sara Christopherson und Norman Webb · WebbAlign / WCEPS",
+    "locator": "S. 1–3 zur Einordnung kognitiver Komplexität und S. 6–8 zum Unterschied von Schwierigkeit und Komplexität",
+    "finding": "Die Art der verlangten Denkleistung und die empirische Schwierigkeit einer Aufgabe beschreiben unterschiedliche Eigenschaften. Ein Aufgabenmerkmal allein legt die Lösungsquote nicht fest.",
+    "limit": "Fachliche Orientierung im US-Standardkontext. Die Kategorien ersetzen keine deutsche fachbezogene Anforderungsanalyse und keine empirische Erprobung.",
+    "type": "Fachlicher Orientierungsbeitrag",
+    "access": "Volltext",
+    "applicability": "Anspruch einer Aufgabe aus Inhalt, Auftrag und notwendigem Bearbeitungsweg prüfen. Einen Operator nicht automatisch mit einer Kompetenzstufe gleichsetzen."
+  }
+]

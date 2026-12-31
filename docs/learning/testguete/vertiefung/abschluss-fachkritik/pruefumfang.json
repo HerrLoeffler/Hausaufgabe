@@ -1,0 +1,170 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "erstellt_utc": "2026-12-31T00:33:48.702636+00:00",
+  "main_sha_frisch": "4e09043cecda5003986c6db71d16b0b2f3447b30",
+  "pr_abrufstand": {
+    "number": 487,
+    "state": "open",
+    "draft": true,
+    "head": "b87a17b611f42e3e3fa0512d28c7364dc4376a18"
+  },
+  "methodik": "Offene fachliche Schlusskritik mit bekanntem Referenzentwurf. Die Hauptkapitel und drei inhaltlichen Vertiefungskapitel wurden vollständig gelesen; alle Profile und alle 30 Familien mit 336 Antworten gelesen. Keine neue Blindquote. Quellenkarten selektiv, keine erneute Stückzahlrecherche. Die 356 älteren Entwicklungsvarianten wurden hier nicht erneut vollständig gelesen; deren dokumentierte Inhaltsabnahme wurde gelesen.",
+  "vollstaendig_gelesen": [
+    {
+      "datei": "docs/learning/testguete/README.md",
+      "sha256": "c3851839ed6f2d6d3e61a4221ebccce1f84268067cea60bc48e3f5076ef6a4d0"
+    },
+    {
+      "datei": "docs/learning/testguete/methode.md",
+      "sha256": "f559dd1a7e8472c1d5b0ec5da0b11fd32e4e0bb4e82ea82ddd4355be514b9fa5"
+    },
+    {
+      "datei": "docs/learning/testguete/messung.md",
+      "sha256": "fa1db69a1740a76921c6c94ec0c1299abc132b90761922855bb8d75dc19845cd"
+    },
+    {
+      "datei": "docs/learning/testguete/aufgaben.md",
+      "sha256": "b19eea3bbc6deb9818c723cc6039b90f1f6162fa942ed3101b71e51833cace6e"
+    },
+    {
+      "datei": "docs/learning/testguete/digital.md",
+      "sha256": "af69d058f93acad2d93ec14d75d9d34d1e8ee0ff39ca33ad33e0df91a04a177d"
+    },
+    {
+      "datei": "docs/learning/testguete/korrektur.md",
+      "sha256": "1f13ee6857e6ca9654134ca23429bb28009e8105ab0e9025bb15f7be71764fa4"
+    },
+    {
+      "datei": "docs/learning/testguete/praxis.md",
+      "sha256": "f174bf9f0f31b95387de1f7394a14e05972d3c7bb3cb83cbea039dfc23433296"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/README.md",
+      "sha256": "6a12f711cc7ea041c5b2972f4f3f6653aa214be82445d269c632c33c85d85473"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/NUTZUNGSVERTRAG.md",
+      "sha256": "3eb9fd1ad4e7c46362c2c18cec8ea0d530205be464866658ba19d1b85269c2f3"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/PILOTPLAN.md",
+      "sha256": "eae3977aca73d57ff15a0a04fd4273a5e3c4edae3ff6b697f5998a64ed71aa8f"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/messung/vertiefung.md",
+      "sha256": "6389150617a4dbf521e77bb8b4a353dae4a7544c013966c5ab3a307ac541c30b"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/formate/vertiefung.md",
+      "sha256": "f3dd232133e7b583a558196e46603806331baca29e3aa7ac2a7fbc9457e75bba"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/korrektur/vertiefung.md",
+      "sha256": "1562b942c1920b19adc0da0e79945fa0238c8f0bc80a1bdabc89d50366daee67"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/korrektur/evaluationsprotokoll.md",
+      "sha256": "f476e46f9571a4070cca47682354b0fcbdba3af53bd4f24e8f556d2e8ce8a35b"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/formate/formate.json",
+      "sha256": "76373c23fc1c060175610ba31894577f8e286ad2eca80b84f87c607c0a7afdb0"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/faecher/faecher.json",
+      "sha256": "086c2e5e3cf66ac3daa692fbc5410fe93ce2b9c0f212671dc6f41e9ab684225d"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/antwortbank-mathe-nt/familien.json",
+      "sha256": "6ab0e3524b528cc0257b84db3d40803118e5e943e18a9d314bcafe807fed32a4"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/antwortbank-deutsch-gpg/familien.json",
+      "sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/antwortbank-englisch-wib/familien.json",
+      "sha256": "8d7b9ed005285478ba071af711e21437f36d7d0acc4c84b43857b6adbed3fcf4"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/audit/audit.md",
+      "sha256": "eaa312dca61b57e05870a78a2ce455344d542ad3e922aceac0a563c7485232a3"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/fallabnahme/audit.md",
+      "sha256": "834d9b493c6d88f9be7455fc9ba18bc1b680270b062e47d9095807ab99a00924"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/pruefung/PRUEFPROTOKOLL.md",
+      "sha256": "2bbe26568f3251bc11ba83cedcfba17035d00f94c94e0a1074210c4bfa4cf617"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/antwortbank-deutsch-gpg/GP04-09-klaerung.json",
+      "sha256": "8dd64f82af3390ede4e2400a9d34866b26a742695909185a28b079566bfbd4f6"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/antwortbank-mathe-nt/README.md",
+      "sha256": "13d35575bfe6792053aaa59cd39692701aa5923e4c50c6ae515052965314d61c"
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/antwortbank-englisch-wib/README.md",
+      "sha256": "8aa78d2a5bfdaa09b04776c469c5645abcc0ae1d7c5ac9e37e137f115498fb1d"
+    }
+  ],
+  "gezielt_gelesen": [
+    {
+      "datei": "docs/learning/testguete/regeln.json",
+      "sha256": "61ef9e5bf9c682b6ad51d8a1e6796ec527232befb9a466322780553c8e6d80b5",
+      "umfang": "Bei Regeln Frage/Handlung aller Einträge; bei DF08–16 zusätzlich vollständige Gegenprobe/Quellen. Quellenregister nur genannte bestehende IDs."
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/messung/regeln.json",
+      "sha256": "5de91bafaba681d836fb75fdb770f9e77ab638c6fee84d921a0453dda69dcb9d",
+      "umfang": "Bei Regeln Frage/Handlung aller Einträge; bei DF08–16 zusätzlich vollständige Gegenprobe/Quellen. Quellenregister nur genannte bestehende IDs."
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/formate/regeln.json",
+      "sha256": "5e9116b079eeea5f8756e725e17d6fe7f3c5d2548345b30bf4910e056e43b097",
+      "umfang": "Bei Regeln Frage/Handlung aller Einträge; bei DF08–16 zusätzlich vollständige Gegenprobe/Quellen. Quellenregister nur genannte bestehende IDs."
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/korrektur/regeln.json",
+      "sha256": "866608cd1793a6c6979b58d97b44acd29fbb3e1567fa9b478a733b10a6eacd26",
+      "umfang": "Bei Regeln Frage/Handlung aller Einträge; bei DF08–16 zusätzlich vollständige Gegenprobe/Quellen. Quellenregister nur genannte bestehende IDs."
+    },
+    {
+      "datei": "docs/learning/testguete/vertiefung/faecher/regeln.json",
+      "sha256": "1c51efbc8f0b5c0a0e347c5debf92eca72b96ea8082940169d7522de70ea2963",
+      "umfang": "Bei Regeln Frage/Handlung aller Einträge; bei DF08–16 zusätzlich vollständige Gegenprobe/Quellen. Quellenregister nur genannte bestehende IDs."
+    },
+    {
+      "datei": "docs/learning/testguete/quellen.json",
+      "sha256": "cf93e35928c452280e0568ef25051535791ef0ad1a121e8e6db2ec2404bcb0f2",
+      "umfang": "Bei Regeln Frage/Handlung aller Einträge; bei DF08–16 zusätzlich vollständige Gegenprobe/Quellen. Quellenregister nur genannte bestehende IDs."
+    }
+  ],
+  "weitere_evidenz": [
+    "START_HERE.md und AGENTS/GRADECREW_STATE/TODO/workstreams/README/CHAT_CONTRACT sowie relevante Skill-Zuordnung und Assurance-Einstieg/Rollenbriefs von GitHub-main gelesen.",
+    "Lokale AGENTS.md und workstreams/testguete-20261230.md gelesen.",
+    "Metadaten der sechs inputgetrennten Sol-Prüfungen unter pruefung/antwortprobe-1/ gelesen; deren Quoten nicht neu gerechnet.",
+    "Amtliche Originaltexte D17, D18, D22 und ausgewählte Abschnitte M01 gezielt über Web geöffnet."
+  ],
+  "nicht_ausgefuehrt": [
+    "Keine vollständige neue Originalprüfung sämtlicher Quellen",
+    "Keine Ausführung der Antwortbank-Prüfskripte, weil sie außerhalb des erlaubten Unterordners Dateien schreiben könnten",
+    "Keine technischen Produkt-, Geräte- oder Runtime-Tests",
+    "Keine Git-Änderung oder Sicherung durch Unterauftrag"
+  ],
+  "angeforderte_nachweise": {
+    "requested": {
+      "model": "gpt-6.1-sol",
+      "reasoning_effort": "high"
+    },
+    "actual": {
+      "model": "unknown",
+      "reasoning_effort": "unknown"
+    },
+    "astra_kandidaten": 0,
+    "offener_bekannter_uebernahmeschritt": "WB-GP04-09: laufende Referenz später durch Hauptchat berichtigen; eingefrorene Schlüssel erhalten."
+  }
+}

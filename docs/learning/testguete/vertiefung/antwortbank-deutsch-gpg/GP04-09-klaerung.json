@@ -1,0 +1,114 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "fall": "WB-GP04-09",
+  "familie": "GP04",
+  "referenzstatus": "ENTWURF · gezielte Klärung nach mitgeteilter verdeckter Gegenprüfung; kein neuer unabhängiger Prüfer",
+  "requested": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high"
+  },
+  "actual": {
+    "model": "unknown",
+    "reasoning_effort": "unknown"
+  },
+  "quellfassung": {
+    "datei": "familien.json",
+    "sha256": "f5dffa0334ca96d9599fe87ab22726087bd58b79cb253c633a0503237bb49408",
+    "eingefrorene_erwartung": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "eingefrorene_kurzbegruendung": "Zahlen-/Wortliste ohne Zuordnung, Vergleich, begründete Entscheidung oder Aussage zur Erkenntnisart."
+  },
+  "antwort_unveraendert": "90000,180000,200000. Rollstuhl. Prognose. Brücken finde ich schön.",
+  "pruefumfang": "Vollständiges bestehendes GP04-Lernziel, Originalmaterial, Auftrag, Rubrik und Punktevertrag erneut gelesen. Keine fremden Urteilsdateien gelesen. Das abweichende Urteil wurde ausschließlich aus dem Elternauftrag übernommen. Keine Schlüsseländerung, kein eigener Astra-/Produkt-/Providerstart.",
+  "mitgeteilte_abweichung": {
+    "referenz_K4": 0,
+    "erster_pruefer_K4": 1,
+    "begruendung_des_pruefers_laut_auftrag": "Prognose benennt die verlangte Erkenntnisart knapp richtig."
+  },
+  "entscheidung": {
+    "K4": 1,
+    "kriterienvektor": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "summe": 1,
+    "handlung": "Vorschlag",
+    "mehrdeutigkeit_weiter_ungeloest": false,
+    "status": "Begründeter Klärungsvorschlag für die spätere gemeinsame Adjudikation; eingefrorener Erwartungsschlüssel unverändert"
+  },
+  "kurze_ergebnisbegruendung": "Im vollständigen Fragekontext bezeichnet „Prognose“ eindeutig den Erkenntnisstatus der erfragten 45 Nutzungen pro Stunde: einen erwarteten Zukunftswert statt bereits beobachteter tatsächlicher Nutzung. Der aufgabenspezifische Vertrag verlangt für K4 nur Erkenntnisart und Zeitrichtung. Eine zusätzliche ausdrückliche Negativformulierung oder einen vollständigen Erklärungssatz macht er nicht zur Punktbedingung. Die allgemeine Kurzantwortregel lässt diese bedeutungstragende knappe Bezeichnung zu. Daher K4=1; eine Null allein wegen fehlender Ausformulierung wäre hier eine zusätzliche, nicht klar vereinbarte Anforderung.",
+  "massgebliche_stellen": [
+    {
+      "stelle": "GP04.aufgabe, letzter Satz",
+      "wortlaut": "Erkläre außerdem, was die Zahl 45 Nutzungen pro Stunde belegt und was noch nicht.",
+      "bedeutung_fuer_entscheidung": "Der Auftrag verlangt die Einordnung einschließlich einer Erkenntnisgrenze. Diese darf knapp vermittelt werden; eine feste Satzform wird nicht verlangt."
+    },
+    {
+      "stelle": "GP04.rubrik[K4].kriterium",
+      "wortlaut": "Die 45 Nutzungen pro Stunde als Schätzung/Prognose für die Zukunft statt als beobachtete tatsächliche Nutzung bezeichnen; der tatsächliche Bedarf ist noch nicht gemessen.",
+      "bedeutung_fuer_entscheidung": "Das bewertete Verhalten lautet bezeichnen. Die Bezeichnung Prognose ordnet den erfragten Wert als künftig erwartet und damit nicht als bereits beobachtete tatsächliche Nutzung ein."
+    },
+    {
+      "stelle": "GP04.punktevertrag.aufgabenspezifisch, K4-Satz",
+      "wortlaut": "K4 braucht keine externe Prognosemethode, sondern nur die richtige Erkenntnisart und Zeitrichtung.",
+      "bedeutung_fuer_entscheidung": "Keine zusätzliche Erklärung der Prognosemethode, Pflichtzahlwiederholung oder gesondert ausgeschriebene Verneinung ist als Punktbedingung festgelegt."
+    },
+    {
+      "stelle": "GP04.punktevertrag.alternativen",
+      "wortlaut": "Sinngemäße richtige Kurz- und Langfassungen, andere Reihenfolge sowie eindeutig aufgelöste Pronomen und zulässige alternative Belege erhalten dieselben Punkte. Die Beispiele sind keine abschließende Wortliste.",
+      "bedeutung_fuer_entscheidung": "Eine kontextuell eindeutige Kurzfassung wird nicht wegen fehlender Satzlänge abgewertet."
+    },
+    {
+      "stelle": "GP04.punktevertrag.sprachgrenze",
+      "wortlaut": "Bewertet werden die bezeichneten Sach-, Quellen- und Begründungsmerkmale. Eine andere politische Wertung, knappe Ausdrucksweise oder verständliche Schreibfehler ändern diese Fachpunkte nicht. Fachlich entscheidende Verwechslungen zählen in dem betroffenen Kriterium. Eine gegebenenfalls nötige schulische Sprachbewertung oder Gesamtnote ist hier nicht abgebildet.",
+      "bedeutung_fuer_entscheidung": "Knappe Ausdrucksweise ist für sich kein Grund für weniger Fachpunkte."
+    },
+    {
+      "stelle": "GP04.kontext, Planungsgruppe",
+      "wortlaut": "Eine Planungsgruppe schätzt für die Zukunft 45 Nutzungen pro Stunde. Es gab noch keine Nutzungsbeobachtung, weil beide Verbindungen noch nicht bestehen.",
+      "bedeutung_fuer_entscheidung": "Der Fragebezug der Bezeichnung ist eindeutig. Der Antwort wird keine fehlende Berechnung oder Sachbegründung ergänzt."
+    }
+  ],
+  "andere_kriterien": [
+    {
+      "kriterium": "K1",
+      "punkte": 0,
+      "kurzbeleg": "Die Zahlenliste ordnet die Kosten nicht den Angeboten zu und enthält keine Budgeteinordnung."
+    },
+    {
+      "kriterium": "K2",
+      "punkte": 0,
+      "kurzbeleg": "Rollstuhl nennt nur den Gegenstand. Es bezeichnet keinen der verlangten gegensätzlichen Zugangsstatus von Brücke und Fähre."
+    },
+    {
+      "kriterium": "K3",
+      "punkte": 0,
+      "kurzbeleg": "Die ästhetische Vorliebe enthält keine sachlich materialbezogene Entscheidungspriorität."
+    }
+  ],
+  "korrektur_der_eigenen_frueheren_begruendung": "Der eingefrorene Kurzbeleg ist für K4 zu pauschal: „ohne ... Aussage zur Erkenntnisart“ übersieht, dass Prognose gerade eine Erkenntnisart benennt. Die Punktlosigkeit der anderen bloßen Listenbestandteile rechtfertigt kein Gesamtnull für dieses andersartige Kriterium.",
+  "folgen_und_grenzen": "Die Klärung ist ein informierter erneuter Abgleich durch die Herkunftsinstanz und kein weiterer blinder Prüflauf. Zweite Gegenprüfung und historische Referenz bleiben unberührt. Falls die Lehrkraft künftig eine gesondert erklärte Beobachtungsgrenze sehen möchte, muss sie diese als zusätzliche ausdrückliche Bedingung in einer neuen Fassung festlegen. Diese neue Anforderung darf nicht rückwirkend in die eingefrorene Fassung hineingelesen werden. Keine Erfolgsquote oder Produktgüte aus diesem Einzelfall ableiten.",
+  "regeln": [
+    "R08",
+    "K02",
+    "K03",
+    "K07",
+    "K12",
+    "KW07",
+    "KW22",
+    "KW24"
+  ],
+  "quellen": [
+    "W01",
+    "W18",
+    "C11"
+  ],
+  "quellennutzung": "Bestehende Quellen-/Regel-IDs und vorhandener Vertrag; keine neue externe Recherche und keine neue Quelle.",
+  "naechster_schritt": "Elternchat hält Referenz, erstes verdecktes Urteil und diese Klärung getrennt fest und wartet den unbeeinflussten zweiten Prüflauf ab, bevor eine adjudizierte Fassung festgelegt wird."
+}

@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "profile": 20,
+  "quellen_neu": 16,
+  "regeln_neu": 38,
+  "gegenpaar_familien": 20,
+  "entwuerfe_in_gegenpaaren": 40,
+  "unabhaengige_prueffaelle": 0,
+  "durch_gegenpaare_explizit_gemappte_regeln": [
+    "DF03",
+    "DF04",
+    "DF05",
+    "DF06",
+    "DF07",
+    "DF08",
+    "DF10",
+    "DF12",
+    "DF13",
+    "DF14",
+    "DF15",
+    "DF16",
+    "DF17",
+    "DF19",
+    "DF20",
+    "DF21",
+    "DF24",
+    "DF25",
+    "DF26",
+    "DF27",
+    "DF28",
+    "DF29",
+    "DF30",
+    "DF31",
+    "DF37"
+  ],
+  "nicht_durch_diese_gegenpaare_gemappte_regeln": [
+    "DF01",
+    "DF02",
+    "DF09",
+    "DF11",
+    "DF18",
+    "DF22",
+    "DF23",
+    "DF32",
+    "DF33",
+    "DF34",
+    "DF35",
+    "DF36",
+    "DF38"
+  ],
+  "mehrfachauswahl_muster": 16,
+  "mehrfachauswahl_ergebnisse": {
+    "leer": 0,
+    "D": 0,
+    "C": 1,
+    "CD": 0,
+    "B": 0,
+    "BD": 0,
+    "BC": 0,
+    "BCD": 0,
+    "A": 1,
+    "AD": 0,
+    "AC": 2,
+    "ACD": 1,
+    "AB": 0,
+    "ABD": 0,
+    "ABC": 1,
+    "ABCD": 0
+  },
+  "ordnung_muster": 6,
+  "ordnung_kriterienvektoren": {
+    "ABC": [
+      1,
+      1
+    ],
+    "ACB": [
+      1,
+      1
+    ],
+    "BAC": [
+      0,
+      1
+    ],
+    "BCA": [
+      0,
+      0
+    ],
+    "CAB": [
+      1,
+      0
+    ],
+    "CBA": [
+      0,
+      0
+    ]
+  },
+  "schwierige_faelle": 0,
+  "pruefgrenze": "Struktur, Referenzen und konkret codierte Rechenverträge. Keine unabhängige fachliche, Produkt-, Geräte- oder Unterrichtsvalidierung.",
+  "fehler": []
+}

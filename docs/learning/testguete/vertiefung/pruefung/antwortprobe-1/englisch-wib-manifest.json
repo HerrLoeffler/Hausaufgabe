@@ -1,0 +1,23 @@
+{
+  "bereich": "englisch-wib",
+  "eingefroren_am": "2026-12-31T00:16:11.944906+00:00",
+  "familien": [
+    "EN01",
+    "EN02",
+    "EN03",
+    "EN04",
+    "EN05",
+    "WI01",
+    "WI02",
+    "WI03",
+    "WI04",
+    "WI05"
+  ],
+  "antworten": 113,
+  "kriterien": 419,
+  "hashes": {
+    "englisch-wib-eingaben.json": "3516ca3ab5abb275162bf15f4807892a214cd0f6b93b366346924f5cf6bc27f6",
+    "englisch-wib-schluessel.json": "9cca6ef7c8833037c53505978cd94b43fcd4319f5e9ab62346c25ba249df5bf7"
+  },
+  "grenze": "Eigene synthetische Referenzentwürfe. Verwandte Antworten einer Familie sind abhängig. Keine Lehrkraftreferenz."
+}

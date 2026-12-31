@@ -1,0 +1,1052 @@
+[
+  {
+    "id": "R01",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Kern",
+    "thema": "Zweck",
+    "frage": "Wofür dürfen die Punkte verwendet werden?",
+    "handlung": "Zielgruppe, Einsatz und zulässigen Schluss mitsamt Grenze in einem Satz festhalten.",
+    "gegenprobe": "Ein Übungsquiz soll plötzlich über den Übertritt entscheiden. Neue Verwendung gesondert begründen.",
+    "quellen": [
+      "M01",
+      "M02",
+      "M09"
+    ]
+  },
+  {
+    "id": "R02",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Kern",
+    "thema": "Unterricht",
+    "frage": "Welche belegte Lerngelegenheit gehört zu jedem Ziel?",
+    "handlung": "Lehrkraftangabe, Materialstelle und geübte Handlung verbinden. Fehlenden Unterrichtsbeleg offenlassen.",
+    "gegenprobe": "Ein Lehrplanziel ist aufgeführt, die Klasse hat es noch nicht bearbeitet.",
+    "quellen": [
+      "A02",
+      "M06",
+      "M23"
+    ]
+  },
+  {
+    "id": "R03",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Kern",
+    "thema": "Denken",
+    "frage": "Was muss jemand für volle Punkte tatsächlich tun?",
+    "handlung": "Beobachtbaren Beleg und irreführenden Ersatz je Ziel benennen. Den kürzesten Lösungsweg ausprobieren.",
+    "gegenprobe": "„Begründe“ steht im Auftrag, ein Klick genügt für alle Punkte.",
+    "quellen": [
+      "M07",
+      "A01",
+      "A04"
+    ]
+  },
+  {
+    "id": "R04",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Kern",
+    "thema": "Punkteplan",
+    "frage": "Wie viele Punkte erfordern jede Zielhandlung wirklich?",
+    "handlung": "Teilpunkte genau einmal zuordnen und die erreichbare Summe beim Auslassen eines Ziels berechnen.",
+    "gegenprobe": "Ohne jede Erklärung sind 9 von 12 Punkten möglich. Das Gesamtergebnis belegt kein sicheres Begründen.",
+    "quellen": [
+      "A02",
+      "A03",
+      "M26"
+    ]
+  },
+  {
+    "id": "R05",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Reliabilität",
+    "stufe": "Kern",
+    "thema": "Aufgabenbreite",
+    "frage": "Kippt der Befund mit einem einzigen Text oder Startfehler?",
+    "handlung": "Abhängige Teilaufgaben markieren und für breite Aussagen mehrere unabhängige Situationen vorsehen.",
+    "gegenprobe": "Acht Lücken beruhen auf demselben übersehenen Satz. Als gemeinsames Bündel interpretieren.",
+    "quellen": [
+      "M24",
+      "M25",
+      "M11"
+    ]
+  },
+  {
+    "id": "R06",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Kern",
+    "thema": "Sprache",
+    "frage": "Ist Wortschatz Lernziel oder vermeidbare Hürde?",
+    "handlung": "Unnötige Nebensätze und Kontextwissen abbauen. Fachlich entscheidende Beziehungen und Begriffe erhalten.",
+    "gegenprobe": "Eine vereinfachte Aufgabe benennt schon die gesuchte Rechenart. Diese Hilfe zurücknehmen.",
+    "quellen": [
+      "A15",
+      "A30",
+      "D09"
+    ]
+  },
+  {
+    "id": "R07",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Kern",
+    "thema": "Format",
+    "frage": "Kann das vorgesehene Feld die Leistung aufnehmen?",
+    "handlung": "Lernhandlung und Antwortweg abgleichen. Nur fachlich hilfreiche Interaktion wählen.",
+    "gegenprobe": "Ein Zahlenfeld kann ein richtiges Ergebnis speichern, aber keine Zeichnung als Begründung.",
+    "quellen": [
+      "A21",
+      "M07",
+      "W07"
+    ]
+  },
+  {
+    "id": "R08",
+    "rollen": [
+      "Remy",
+      "Emmi",
+      "Wilma"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Erwartungshorizont",
+    "frage": "Ist jeder Punkt an etwas Sichtbares gebunden?",
+    "handlung": "Kriterien, Grenzen, Musterlösung, alternative Wege und Rückfragen gleichzeitig mit dem Auftrag entwerfen.",
+    "gegenprobe": "Zwei richtige Wege führen zu verschiedenen Punkten, obwohl kein Verfahren vorgegeben ist.",
+    "quellen": [
+      "M05",
+      "W01",
+      "W05"
+    ]
+  },
+  {
+    "id": "R09",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Kern",
+    "thema": "Unabhängige Lösung",
+    "frage": "Finden Fachkundige ohne Schlüssel eine eindeutige Lösung?",
+    "handlung": "Aufgabe aus Lernendensicht lösen lassen. Alle Angaben, Einheiten, Quellen und Lösungsmöglichkeiten gegenprüfen.",
+    "gegenprobe": "Zwei Angebote sind gleich teuer, aber „gleich teuer“ ist nicht wählbar. Aufgabe bis zur Reparatur sperren.",
+    "quellen": [
+      "M08",
+      "M10",
+      "A09"
+    ]
+  },
+  {
+    "id": "R10",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Auswahl",
+    "frage": "Steckt die Lösung in Form oder Position der Optionen?",
+    "handlung": "Stamm ohne Optionen beantworten. Plausible Fehlerwege anbieten, ohne Längenhinweise oder Grammatiktricks.",
+    "gegenprobe": "Die einzig grammatisch passende Antwort gewinnt. Formulierungen angleichen und Position prüfen.",
+    "quellen": [
+      "A10",
+      "A11",
+      "A12",
+      "A26"
+    ]
+  },
+  {
+    "id": "R11",
+    "rollen": [
+      "Remy",
+      "Emmi",
+      "Wilma"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Bedingt",
+    "thema": "Mehrfachwahl",
+    "frage": "Lässt sich die Bewertung durch Alles-Ankreuzen ausnutzen?",
+    "handlung": "Vorab vollständige oder anteilige Bewertung begründen. Kleine Antwortmengen vollständig durchspielen, Grenzen und Rundung festhalten.",
+    "gegenprobe": "Alles-Markieren bringt volle Punkte trotz falscher Wahl. Wertung überarbeiten und Varianten erneut prüfen.",
+    "quellen": [
+      "M05",
+      "W01",
+      "M28"
+    ]
+  },
+  {
+    "id": "R12",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Lesen und Hören",
+    "frage": "Welche Information muss aus welcher Quelle erschlossen werden?",
+    "handlung": "Textbeleg oder Hörinformation mit erwarteter Schlussfolgerung verknüpfen. Verräterische Zusammenfassungen entfernen.",
+    "gegenprobe": "Das Transkript zeigt die Antwort vor dem ersten Abspielen. Den betroffenen Teil neu gestalten.",
+    "quellen": [
+      "A06",
+      "A22",
+      "D10",
+      "D11"
+    ]
+  },
+  {
+    "id": "R13",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Transfer",
+    "frage": "Was ist neu und was wurde gelernt?",
+    "handlung": "Neuen Kontext von neuer Methode unterscheiden. Geforderte Transferleistung und Vorbereitung belegen.",
+    "gegenprobe": "Eine Klasse soll eine unbekannte Software bedienen, obwohl nur die Diagrammdeutung Ziel ist.",
+    "quellen": [
+      "A04",
+      "M06",
+      "D02"
+    ]
+  },
+  {
+    "id": "R14",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Reliabilität",
+    "stufe": "Bedingt",
+    "thema": "Varianten",
+    "frage": "Sind Inhalt, Lösungswege, Zeit und Schwierigkeit vergleichbar?",
+    "handlung": "Gemeinsamen Plan, Grenzwerte und Aufgabenfamilien festhalten. Pro Form unabhängig lösen und erproben.",
+    "gegenprobe": "Nur Zahlen ausgetauscht, jetzt ist der Bruch nicht mehr endlich als Dezimalzahl darstellbar. Rundung klären.",
+    "quellen": [
+      "A13",
+      "A25",
+      "D01"
+    ]
+  },
+  {
+    "id": "R15",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Generierung",
+    "frage": "Welcher Nachweis rechtfertigt die Wiederverwendung einer Vorlage?",
+    "handlung": "Fach, Jahrgang, Materialien, Ziel, Modus und Prüfstand abgleichen. Neue Inhalte neu lösen und bewerten lassen.",
+    "gegenprobe": "Ein beliebtes Rezept wurde oft angeklickt. Das belegt keine fachliche Eignung.",
+    "quellen": [
+      "A09",
+      "A14",
+      "M08"
+    ]
+  },
+  {
+    "id": "R16",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Adaptivität",
+    "frage": "Führt eine falsche Antwort zu leichteren Aufgaben oder Hilfen?",
+    "handlung": "Übungswege und selbstständige Nachweise trennen. Für Vergleiche über verschiedene Wege ein begründetes Messmodell verlangen.",
+    "gegenprobe": "Gleiche Trefferquote bei verschieden schweren Aufgaben. Keine Rangfolge der Lernenden ableiten.",
+    "quellen": [
+      "D01",
+      "A25",
+      "M01"
+    ]
+  },
+  {
+    "id": "E01",
+    "rollen": [
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Kern",
+    "thema": "Überarbeitung",
+    "frage": "Was ändert sich am fachlichen Anspruch?",
+    "handlung": "Vorher und nachher Ziel, Belege, Hilfen, Sprache, Zeit und Punkte tabellarisch vergleichen. Gewollte Zieländerungen benennen.",
+    "gegenprobe": "„Warum?“ wird zu „Wer?“. Der alte Begründungspunkt passt nicht mehr.",
+    "quellen": [
+      "A01",
+      "M07",
+      "W05"
+    ]
+  },
+  {
+    "id": "E02",
+    "rollen": [
+      "Emmi",
+      "Wilma"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Version",
+    "frage": "Zu welcher Fassung gehören Lösung und Bewertungsraster?",
+    "handlung": "Material, Aufgabe, Auswahlkennungen, Raster und Schlüssel gemeinsam versionieren. Aktive Fassungen unverändert halten.",
+    "gegenprobe": "Ein Tippfehler im Editor ist repariert, der Prüfling sah die alte Zahl. Originalfassung heranziehen.",
+    "quellen": [
+      "D16",
+      "W01",
+      "A09"
+    ]
+  },
+  {
+    "id": "E03",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Kern",
+    "thema": "Lösungshinweise",
+    "frage": "Verrät ein anderes Element die Antwort?",
+    "handlung": "Gesamttest in allen erlaubten Reihenfolgen prüfen, auch Überschriften, Dateinamen, Audio, Bildbeschreibungen und Rückmeldungen.",
+    "gegenprobe": "Eine spätere Frage nennt die Lösung der ersten. Abhängigkeit beseitigen oder bewusst gemeinsam bewerten.",
+    "quellen": [
+      "A10",
+      "D08",
+      "M24"
+    ]
+  },
+  {
+    "id": "E04",
+    "rollen": [
+      "Emmi",
+      "Wilma"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Punktegrenzen",
+    "frage": "Erreichen alle Darstellungen dieselben Punktgrenzen?",
+    "handlung": "Teilpunkte, Höchstwerte, Überträge und Rundung nach jeder Änderung nachrechnen. Mit Null, Maximum und Grenzfällen prüfen.",
+    "gegenprobe": "Neue Höchstpunktzahl, alte Notentabelle. Schlüssel vor der Freigabe prüfen.",
+    "quellen": [
+      "M04",
+      "M17",
+      "M18"
+    ]
+  },
+  {
+    "id": "E05",
+    "rollen": [
+      "Emmi",
+      "Lehrkraft"
+    ],
+    "kriterium": "Reliabilität",
+    "stufe": "Kern",
+    "thema": "Zeit",
+    "frage": "Wann wird Geschwindigkeit ungewollt zum Prüfungsziel?",
+    "handlung": "Lese-, Eingabe-, Wechsel- und Kontrollzeit auf den Zielgeräten erproben. Bei Engpässen redundante Teile kürzen.",
+    "gegenprobe": "Alle Felder sind ausgefüllt, viele letzte Antworten wurden in Sekunden geraten. Rückfragen im Pilot ergänzen.",
+    "quellen": [
+      "M21",
+      "A16",
+      "A17"
+    ]
+  },
+  {
+    "id": "E06",
+    "rollen": [
+      "Emmi",
+      "Lehrkraft"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Schreiben",
+    "frage": "Verändert das Gerät, was bewertet wird?",
+    "handlung": "Autokorrektur, Rechtschreibprüfung, Wortvorhersage, Diktat und Eingabekomfort je Lernziel und bewilligter Hilfe klären.",
+    "gegenprobe": "Das Gerät verbessert das Diktat selbst. Für Rechtschreibung ein geeignetes Verfahren wählen.",
+    "quellen": [
+      "A27",
+      "D02",
+      "D17"
+    ]
+  },
+  {
+    "id": "E07",
+    "rollen": [
+      "Emmi",
+      "Lehrkraft"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Leseansicht",
+    "frage": "Bleiben Material und Aufgabe sinnvoll erreichbar?",
+    "handlung": "Schmale Ansicht, Zoom, Scrollstrecke, Rücksprung zum Beleg und erhaltene Eingaben erproben.",
+    "gegenprobe": "Nach jedem Wechsel springt der Text an den Anfang. Der Test belastet zusätzlich das Arbeitsgedächtnis.",
+    "quellen": [
+      "D02",
+      "D05",
+      "M19"
+    ]
+  },
+  {
+    "id": "E08",
+    "rollen": [
+      "Emmi",
+      "Lehrkraft"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Bedingt",
+    "thema": "Ziehen und Markieren",
+    "frage": "Geht jede wesentliche Aktion ohne präzises Ziehen?",
+    "handlung": "Tippen zur Wahl von Start und Ziel sowie Tastatur, sichtbaren Fokus und Rückgängig prüfen.",
+    "gegenprobe": "Tastatur funktioniert, auf dem Touchgerät kann man nur ziehen. Einen einfachen Zeigerweg ergänzen.",
+    "quellen": [
+      "A28",
+      "D07"
+    ]
+  },
+  {
+    "id": "E09",
+    "rollen": [
+      "Emmi",
+      "Lehrkraft"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Bilder und Farbe",
+    "frage": "Ermöglicht die Alternative denselben Schluss?",
+    "handlung": "Kontrast, Beschriftungen, Textalternative und fachlich gleichwertige Aufgabe prüfen. Testausnahme sachgerecht berücksichtigen.",
+    "gegenprobe": "Der Alternativtext des Diagramms nennt den gesuchten Höchstwert. Zugängliche Daten ohne vorweggenommene Deutung anbieten.",
+    "quellen": [
+      "D07",
+      "D08",
+      "D09"
+    ]
+  },
+  {
+    "id": "E10",
+    "rollen": [
+      "Emmi",
+      "Wilma"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Bedingt",
+    "thema": "Interaktive Antwort",
+    "frage": "Was zählt nach Speichern und Wiederöffnen?",
+    "handlung": "Fachwert, Markierung und reine Hilfszeichnung unterscheidbar machen. Alle Ränder sowie gleiche Werte an anderen Bildschirmgrößen prüfen.",
+    "gegenprobe": "Eine Markierung sieht richtig aus, wurde aber nie als Antwort gespeichert. Betroffene Wertung stoppen.",
+    "quellen": [
+      "D04",
+      "D06"
+    ]
+  },
+  {
+    "id": "E11",
+    "rollen": [
+      "Emmi",
+      "Lehrkraft"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Bedingt",
+    "thema": "Audio",
+    "frage": "Ist geklärt, was nach Tonverlust gilt?",
+    "handlung": "Testton ohne Prüfungsinhalt, Wiederholungsregel und Ersatzweg vorab festlegen. Lautstärke, Tempo und Wortlaut kontrollieren.",
+    "gegenprobe": "Ton bricht vor der Schlüsselinformation ab. Keine automatische Fehlwertung oder beliebige Zusatzwiederholung.",
+    "quellen": [
+      "D11",
+      "D12",
+      "D14"
+    ]
+  },
+  {
+    "id": "E12",
+    "rollen": [
+      "Emmi",
+      "Wilma"
+    ],
+    "kriterium": "Reliabilität",
+    "stufe": "Bedingt",
+    "thema": "Zufallsreihenfolge",
+    "frage": "Bleibt die Aufgabe nach Mischung logisch und richtig auswertbar?",
+    "handlung": "Feste Reihenfolge bei Abhängigkeiten und Zahlenfolgen. Sonst Antwortkennungen und richtige Lösung über Varianten vergleichen.",
+    "gegenprobe": "Bildpositionen wechseln, der Punkt bleibt bei Position zwei. Betroffene Auswertung sperren.",
+    "quellen": [
+      "A26",
+      "M28",
+      "W01"
+    ]
+  },
+  {
+    "id": "L01",
+    "rollen": [
+      "Lehrkraft"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Durchführung",
+    "frage": "Erhalten alle dieselbe sachliche Anleitung?",
+    "handlung": "Starttext, Zeit, erlaubte Hilfen, Umgang mit Rückfragen und Pausen vorab festlegen. Genehmigte Anpassungen einplanen.",
+    "gegenprobe": "Eine Aufsicht erklärt „Grundwert“, die andere nur das Eingabefeld. Unterschied und Konsequenz klären.",
+    "quellen": [
+      "M04",
+      "A19",
+      "D15"
+    ]
+  },
+  {
+    "id": "L02",
+    "rollen": [
+      "Lehrkraft",
+      "Emmi"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Probelauf",
+    "frage": "Können alle den Prüfungsweg bis zur bestätigten Abgabe bedienen?",
+    "handlung": "Mit neutraler Übungsaufgabe auf tatsächlichen Geräten Start, Eingabe, Korrektur, Unterbrechung, Rückkehr und Abgabe testen.",
+    "gegenprobe": "Nach einer Aktualisierung fehlt die letzte Eingabe. Erst nach geprüfter Wiederherstellung einsetzen.",
+    "quellen": [
+      "D14",
+      "D01",
+      "D06"
+    ]
+  },
+  {
+    "id": "L03",
+    "rollen": [
+      "Lehrkraft",
+      "Emmi",
+      "Wilma"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Störung",
+    "frage": "Sind leer, nicht erreicht und technisch verloren unterscheidbar?",
+    "handlung": "Störungsregel, erreichbare Hilfe und Ersatzweg festlegen. Betroffene Antwort zurückhalten und erhaltene Originaldaten prüfen.",
+    "gegenprobe": "Keine Abgabebestätigung bei Netzverlust. Wiederholte Abgabe darf weder doppelt zählen noch unbemerkt überschreiben.",
+    "quellen": [
+      "D01",
+      "D16"
+    ]
+  },
+  {
+    "id": "L04",
+    "rollen": [
+      "Lehrkraft",
+      "Emmi",
+      "Wilma"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Nachteilsausgleich",
+    "frage": "Welche Veränderung ist tatsächlich bewilligt und welches Ziel bleibt?",
+    "handlung": "Individuelle Unterstützung, Nachteilsausgleich und Notenschutz getrennt prüfen. Zuständigkeit und Regel dokumentieren, keine Diagnose in den Fundus schreiben.",
+    "gegenprobe": "Zeitverlängerung bewilligt, Rechtschreibwertung wird zusätzlich abgeschaltet. Getrennte Entscheidungen nachsehen.",
+    "quellen": [
+      "D17",
+      "D18",
+      "D19",
+      "D23"
+    ]
+  },
+  {
+    "id": "L05",
+    "rollen": [
+      "Lehrkraft",
+      "Wilma"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Bedingt",
+    "thema": "Schule und KI",
+    "frage": "Dürfen dieses System und diese Daten für den Zweck eingesetzt werden?",
+    "handlung": "Schulische Einführung, Zuständigkeit, Zweck, Datenminimierung, Speicherung, Zugriff und Löschung vor echten Arbeiten klären.",
+    "gegenprobe": "Ein Lehrkraftkonto existiert. Das allein belegt weder eine Schulfreigabe noch eine Erlaubnis zur KI-Übermittlung.",
+    "quellen": [
+      "D16",
+      "D24",
+      "W08"
+    ]
+  },
+  {
+    "id": "L06",
+    "rollen": [
+      "Lehrkraft",
+      "Remy"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Prüfung zu Hause",
+    "frage": "Wie lässt sich die eigene Leistung belegen?",
+    "handlung": "Erlaubte Quellen und Zusammenarbeit definieren. Bei Bedarf gleich geplante individuelle Erläuterungen oder eine beaufsichtigte Ergänzung vorsehen.",
+    "gegenprobe": "Ein Fokuswechsel oder schneller Klick gilt als Täuschung. Indiz prüfen, keine automatische Sanktion.",
+    "quellen": [
+      "D13",
+      "D20",
+      "A18"
+    ]
+  },
+  {
+    "id": "L07",
+    "rollen": [
+      "Lehrkraft",
+      "Remy"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Transparenz",
+    "frage": "Kennen Lernende Anforderungen und Rückgabeweg?",
+    "handlung": "Art der Erhebung, Material, Bedingungen und verständliche Bewertungskriterien mitteilen. Rückgabe und Besprechung einplanen.",
+    "gegenprobe": "Erst nach der Abgabe wird eine Zeitwertung eingeführt. Betroffene Entscheidung überprüfen.",
+    "quellen": [
+      "D15",
+      "D21",
+      "M06"
+    ]
+  },
+  {
+    "id": "L08",
+    "rollen": [
+      "Lehrkraft",
+      "Wilma"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Notenschlüssel",
+    "frage": "Wie werden Punkte in eine verantwortbare Entscheidung übersetzt?",
+    "handlung": "Schulregeln, Schwellen, Rundung, Umgang mit Ausfällen und begründete Ausnahmen vorab klären. Grenzfälle von Hand prüfen.",
+    "gegenprobe": "Ein halber Punkt wird vor der Prozentumrechnung gerundet und ändert die Note. Freigegebene Reihenfolge anwenden.",
+    "quellen": [
+      "M18",
+      "M04",
+      "M27",
+      "D22"
+    ]
+  },
+  {
+    "id": "K01",
+    "rollen": [
+      "Wilma"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Original",
+    "frage": "Liegt die richtige, vollständige Antwort samt Kontext vor?",
+    "handlung": "Aufgabenfassung, Material, Raster und unveränderte Antwort zuordnen. Bei unklarer Übermittlung keine Punktzahl erfinden.",
+    "gegenprobe": "OCR liest aus 0,7 die Zahl 07. Original und Einheit ansehen oder Klärung verlangen.",
+    "quellen": [
+      "D16",
+      "W01",
+      "W18"
+    ]
+  },
+  {
+    "id": "K02",
+    "rollen": [
+      "Wilma"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Einzelbelege",
+    "frage": "Welche Antwortstelle trägt jeden vorgeschlagenen Punkt?",
+    "handlung": "Pro Kriterium Punkte, konkrete Stelle oder Rechenoperation, Begründung und fehlende Evidenz nennen. Keine Absicht unterstellen.",
+    "gegenprobe": "Nur 60 € steht da. Ein Punkt fürs Ergebnis, kein erfundener Rechenweg, auch wenn die Summe sonst gleich wäre.",
+    "quellen": [
+      "W01",
+      "W07",
+      "W13"
+    ]
+  },
+  {
+    "id": "K03",
+    "rollen": [
+      "Wilma"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Kern",
+    "thema": "Alternativlösung",
+    "frage": "Ist die Aussage fachlich gleichwertig?",
+    "handlung": "Zulässige Umschreibungen, Skizzen, Gegenproben und andere Wege berücksichtigen. Neue plausible Alternative fachlich prüfen und rückwirkend vergleichbare Fälle prüfen lassen.",
+    "gegenprobe": "Ein Streifenmodell löst die Aufgabe richtig. Ein geforderter Dreisatz stand nur in der Musterlösung.",
+    "quellen": [
+      "W05",
+      "W06",
+      "W16"
+    ]
+  },
+  {
+    "id": "K04",
+    "rollen": [
+      "Wilma",
+      "Emmi"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Bedingt",
+    "thema": "Zahlen",
+    "frage": "Sind Toleranz, Einheit, Genauigkeit und Eingabe eindeutig?",
+    "handlung": "Zulässige Schreibweisen, Grenzwerte und Rundung vorab fachlich definieren. Dezimalkomma, Punkt, Vorzeichen und Prozentzeichen durchspielen.",
+    "gegenprobe": "0,4 als Anteil und 0,4 im Prozentfeld unterscheiden sich um Faktor 100. Keine stille Umrechnung.",
+    "quellen": [
+      "W07",
+      "M05",
+      "D06"
+    ]
+  },
+  {
+    "id": "K05",
+    "rollen": [
+      "Wilma"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Bedingt",
+    "thema": "Folgefehler",
+    "frage": "Welcher erste Fehler erklärt weitere Abweichungen?",
+    "handlung": "Ansatz, Rechenoperation, Ergebnis und Folgeentscheidung gemäß vorheriger Regel getrennt beurteilen.",
+    "gegenprobe": "Ein falsches Zwischenergebnis wird richtig weiterverarbeitet. Nur vereinbarte unabhängige Kriterien werten.",
+    "quellen": [
+      "W07",
+      "W05"
+    ]
+  },
+  {
+    "id": "K06",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Sprachbewertung",
+    "frage": "Bleiben Fachkönnen und Sprachkriterien erkennbar?",
+    "handlung": "Fachpunkte und erforderliche Sprachbewertung getrennt ausweisen. In Bayern Schulart, Fach, schriftlichen Modus und Notenschutz beachten.",
+    "gegenprobe": "Ein Tippfehler löscht den richtigen Textbeleg. Den Lesepunkt prüfen und sprachlichen Aspekt gesondert behandeln.",
+    "quellen": [
+      "D22",
+      "D18",
+      "W16"
+    ]
+  },
+  {
+    "id": "K07",
+    "rollen": [
+      "Wilma"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Freitext",
+    "frage": "Stützt die Antwort die verlangte Aussage im Kontext?",
+    "handlung": "Auf Negation, Bezug zum Material, alternative Bedeutungen, Zitate und Widersprüche achten. Neue Freitextvorschläge der Lehrkraft vorlegen.",
+    "gegenprobe": "„Nicht durch höhere Kosten“ enthält dieselben Schlüsselwörter wie das Gegenteil. Fachliche Bedeutung prüfen.",
+    "quellen": [
+      "W15",
+      "W18",
+      "A22"
+    ]
+  },
+  {
+    "id": "K08",
+    "rollen": [
+      "Wilma"
+    ],
+    "kriterium": "Reliabilität",
+    "stufe": "Bedingt",
+    "thema": "Teilrichtigkeit",
+    "frage": "Wie oft werden gerade teilweise richtige Antworten korrekt erkannt?",
+    "handlung": "Bewertungsstufen einzeln auswerten, mittlere Antworten gezielt ergänzen und mit fachlicher Referenz vergleichen.",
+    "gegenprobe": "Alle vollen und leeren Antworten stimmen, drei von vier Teilantworten nicht. Die Gesamtquote verdeckt das Problem.",
+    "quellen": [
+      "W17",
+      "W19"
+    ]
+  },
+  {
+    "id": "K09",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Widerspruch",
+    "frage": "Welche Fälle müssen offenbleiben?",
+    "handlung": "Fehlenden Kontext, widersprüchliche Belege, alternative Lösungen, unsichere Lesart und kritische Grenzen mit Grund an die Lehrkraft geben.",
+    "gegenprobe": "Zwei Modelle sind gleich sicher, aber beide lassen eine richtige Alternative aus. Übereinstimmung ersetzt keine Referenz.",
+    "quellen": [
+      "W11",
+      "W23",
+      "D24"
+    ]
+  },
+  {
+    "id": "K10",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "kriterium": "Reliabilität",
+    "stufe": "Kern",
+    "thema": "Vergleichskorrektur",
+    "frage": "Kommen zwei Personen unabhängig zum selben Urteil?",
+    "handlung": "Einige Ankerarbeiten besprechen, dann andere Fälle unabhängig beurteilen. Unterschiede je Kriterium dokumentieren und fachlich klären.",
+    "gegenprobe": "Beide sehen zuerst denselben KI-Vorschlag. Für die Referenz erneut verdeckt beurteilen lassen.",
+    "quellen": [
+      "W12",
+      "W13",
+      "M16",
+      "W23"
+    ]
+  },
+  {
+    "id": "K11",
+    "rollen": [
+      "Wilma"
+    ],
+    "kriterium": "Reliabilität",
+    "stufe": "Bedingt",
+    "thema": "Drift",
+    "frage": "Bleibt der Maßstab über Zeit und Versionen stabil?",
+    "handlung": "Ankerantworten verdeckt wiederholen, nach Pausen und Modellwechseln gegen unabhängige Referenzen prüfen. Verschiebung je Stufe untersuchen.",
+    "gegenprobe": "Die Durchschnittsnote sinkt. Zuerst unterscheiden, ob Aufgaben, Lerngruppe oder Bewertung verändert wurden.",
+    "quellen": [
+      "W03",
+      "W04",
+      "W19",
+      "W28"
+    ]
+  },
+  {
+    "id": "K12",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Bedingt",
+    "thema": "Fairness",
+    "frage": "Ändert nur eine irrelevante Eigenschaft das Urteil?",
+    "handlung": "In erfundenen Antwortpaaren jeweils nur Wortwahl, Länge, Name oder Form ändern. Prüfen, ob dieselbe Bedeutung erhalten blieb.",
+    "gegenprobe": "Eine längere Umschreibung erhält mehr Fachpunkte, obwohl kein weiterer Gedanke vorkommt.",
+    "quellen": [
+      "W16",
+      "W20",
+      "W21",
+      "W22"
+    ]
+  },
+  {
+    "id": "K13",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Kern",
+    "thema": "Freigabe",
+    "frage": "Kann die Lehrkraft den Vorschlag sachlich prüfen und überstimmen?",
+    "handlung": "Original, Kriterien und Gründe vor der Entscheidung anzeigen. Änderungen begründen und fehlerhafte Regeln auf alle betroffenen Arbeiten anwenden.",
+    "gegenprobe": "Ein Bestätigungsknopf steht bereit, aber der Originaltext fehlt. Die Prüfung ist so nicht möglich.",
+    "quellen": [
+      "W08",
+      "W11",
+      "W23",
+      "D24"
+    ]
+  },
+  {
+    "id": "K14",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Kern",
+    "thema": "Rückmeldung",
+    "frage": "Welche belegbare Verbesserung ist als Nächstes möglich?",
+    "handlung": "Treffer und nächste Handlung am Kriterium erläutern. Lösungshinweise erst im zulässigen Rückmeldezeitpunkt zeigen.",
+    "gegenprobe": "Ein falscher Anteil führt zur Aussage „Du kannst keine Mathematik“. Konkret die Bezugsgröße besprechen.",
+    "quellen": [
+      "A20",
+      "A23",
+      "M06"
+    ]
+  },
+  {
+    "id": "P01",
+    "rollen": [
+      "Lehrkraft",
+      "Remy",
+      "Emmi"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Vertiefung",
+    "thema": "Erprobung",
+    "frage": "Entsteht die Antwort auf dem erwarteten Weg?",
+    "handlung": "Zielgruppe im unbenoteten Pilot nach entscheidenden Hinweisen und Stolperstellen fragen. Gegenbeispiele protokollieren.",
+    "gegenprobe": "Die Aufgabe gelingt durch Wortgleichheit. Unabhängige Begründung einfordern.",
+    "quellen": [
+      "A08",
+      "A09",
+      "M10"
+    ]
+  },
+  {
+    "id": "P02",
+    "rollen": [
+      "Lehrkraft",
+      "Emmi"
+    ],
+    "kriterium": "Reliabilität",
+    "stufe": "Vertiefung",
+    "thema": "Modusvergleich",
+    "frage": "Ist ein Unterschied dem Gerät oder der Aufgabe zuzuschreiben?",
+    "handlung": "Abgestimmte Formen, beide Reihenfolgen und zufällige Zuweisung verwenden. Vorher vertretbare Differenzen festlegen, Unsicherheit berichten.",
+    "gegenprobe": "Ein kleiner Versuch zeigt keinen signifikanten Unterschied. Daraus folgt noch keine Gleichwertigkeit.",
+    "quellen": [
+      "D03",
+      "M19",
+      "M20",
+      "M30"
+    ]
+  },
+  {
+    "id": "P03",
+    "rollen": [
+      "Lehrkraft",
+      "Remy"
+    ],
+    "kriterium": "Reliabilität",
+    "stufe": "Vertiefung",
+    "thema": "Messgenauigkeit",
+    "frage": "Welche Fehlerquelle soll die Kennzahl erfassen?",
+    "handlung": "Je nach Anspruch Inhalte, Zeitpunkte oder Bewertungen variieren. Kennzahl, Annahmen, Datenbasis und Unsicherheit nennen.",
+    "gegenprobe": "Ein hohes Alpha aus sehr ähnlichen Fragen wird als Beleg umfassenden Könnens ausgegeben. Inhaltsbreite separat prüfen.",
+    "quellen": [
+      "M11",
+      "M13",
+      "M14",
+      "M15"
+    ]
+  },
+  {
+    "id": "P04",
+    "rollen": [
+      "Lehrkraft",
+      "Wilma"
+    ],
+    "kriterium": "Reliabilität",
+    "stufe": "Vertiefung",
+    "thema": "Entscheidungsgrenze",
+    "frage": "Wie stabil ist die Entscheidung knapp an einer Schwelle?",
+    "handlung": "Fehler nahe der Grenze und häufige Wechsel untersuchen. Ohne passende Daten keine individuellen Fehlerintervalle erfinden.",
+    "gegenprobe": "Ein einziger strittiger Teilpunkt verändert die Note. Original und Raster vor der Entscheidung erneut prüfen.",
+    "quellen": [
+      "M12",
+      "M17",
+      "M27"
+    ]
+  },
+  {
+    "id": "P05",
+    "rollen": [
+      "Lehrkraft",
+      "Wilma"
+    ],
+    "kriterium": "Objektivität",
+    "stufe": "Vertiefung",
+    "thema": "Kennzahlen",
+    "frage": "Verdeckt ein Mittelwert entgegengesetzte Fehler?",
+    "handlung": "Exaktquote, Verwechslungstabelle, mittlere absolute und gerichtete Abweichung sowie Grenzwechsel mit Nennern berichten.",
+    "gegenprobe": "Plus zwei und minus zwei gleichen sich im Mittel aus. Beide Antworten sind falsch bewertet.",
+    "quellen": [
+      "W24",
+      "W25",
+      "W26",
+      "W27"
+    ]
+  },
+  {
+    "id": "P06",
+    "rollen": [
+      "Lehrkraft",
+      "Remy"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Vertiefung",
+    "thema": "Außenvergleich",
+    "frage": "Ist das Vergleichskriterium unabhängig und passend?",
+    "handlung": "Zeitpunkt, erwarteten Zusammenhang, Lerngelegenheiten und konkurrierende Erklärungen vorab festlegen. Prognosen an neuen Fällen prüfen.",
+    "gegenprobe": "Die Vergleichsnote enthält den Test selbst. Einen unabhängigen Leistungsbeleg suchen.",
+    "quellen": [
+      "M01",
+      "M02",
+      "M03"
+    ]
+  },
+  {
+    "id": "P07",
+    "rollen": [
+      "Lehrkraft",
+      "Emmi",
+      "Remy"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Vertiefung",
+    "thema": "Aufgabenanalyse",
+    "frage": "Was erklärt auffällige Lösungsquoten?",
+    "handlung": "Erreichte, ausgelassene und technisch fehlende Antworten trennen. Schlüssel, Position, Sprache und Gruppenmerkmale fachlich prüfen.",
+    "gegenprobe": "Eine kleine Klasse hat eine niedrige Quote. Das beweist weder schlechte Aufgaben noch mangelnden Unterricht.",
+    "quellen": [
+      "M22",
+      "M28",
+      "M29",
+      "A12",
+      "A31"
+    ]
+  },
+  {
+    "id": "P08",
+    "rollen": [
+      "Lehrkraft",
+      "Remy",
+      "Wilma"
+    ],
+    "kriterium": "Validität",
+    "stufe": "Vertiefung",
+    "thema": "Folgen",
+    "frage": "Wem hilft oder schadet die getroffene Entscheidung?",
+    "handlung": "Nach Rückgabe Beschwerden, Fehlzuweisungen, Korrekturen und bessere Gegenbeispiele auswerten. Nur anonymisierte Muster in den Fundus übernehmen.",
+    "gegenprobe": "Vor allem Kinder mit kleiner Anzeige erhalten Leseförderung. Den Einfluss der Darstellung gesondert untersuchen.",
+    "quellen": [
+      "M03",
+      "D05",
+      "M06"
+    ]
+  }
+]

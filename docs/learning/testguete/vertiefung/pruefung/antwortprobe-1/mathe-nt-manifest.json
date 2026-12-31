@@ -1,0 +1,23 @@
+{
+  "bereich": "mathe-nt",
+  "eingefroren_am": "2026-12-31T00:09:42.877207+00:00",
+  "familien": [
+    "MA01",
+    "MA02",
+    "MA03",
+    "MA04",
+    "MA05",
+    "NT01",
+    "NT02",
+    "NT03",
+    "NT04",
+    "NT05"
+  ],
+  "antworten": 120,
+  "kriterien": 372,
+  "hashes": {
+    "mathe-nt-eingaben.json": "6c5586496b9a9950b223db07e49561a408005a32d81e95e66fbac92dc4cfe43e",
+    "mathe-nt-schluessel.json": "4676678c5bcc1d1abb1b19889f0dc34b719ec0bb94a95d5a921b2a6c64f6b23a"
+  },
+  "grenze": "Eigene synthetische Referenzentwürfe. Verwandte Antworten einer Familie sind abhängig. Keine Lehrkraftreferenz."
+}

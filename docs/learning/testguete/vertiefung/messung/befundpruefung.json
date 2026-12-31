@@ -1,0 +1,549 @@
+[
+  {
+    "id": "MB01",
+    "regel": "MV01",
+    "aussage": "Wiederholbarkeit muss Aufgaben-, Zeit- und Bewertungswechsel ausdrücklich eingrenzen.",
+    "fundstellen": [
+      {
+        "quelle": "M11",
+        "url": "https://www.ets.org/Media/Research/pdf/RM-18-01.pdf",
+        "locator": "S. 20–23, Reliability Coefficient und Standard Error of Measurement, S. 28–30, Classification Consistency and Classification Accuracy",
+        "access": "Volltext"
+      },
+      {
+        "quelle": "V01",
+        "url": "https://ncme.org/wp-content/uploads/2025/10/Module-14-Generalizability-Theory-Brennan-Winter-1.pdf",
+        "locator": "S. 27–31, besonders Error Variances, Coefficients und A Fixed Facet",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Die Wahl der erlaubten Wiederholung legt fest, welche Varianz als Fehler behandelt wird.",
+    "grenze": "Die Quelle liefert keine fertige Facettenstruktur für GradeCrew.",
+    "folgerung": "Die Regel dokumentiert den Anspruch vor der Kennzahl.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB02",
+    "regel": "MV02",
+    "aussage": "Rangstabilität reicht für die Verlässlichkeit fester Notengrenzen nicht aus.",
+    "fundstellen": [
+      {
+        "quelle": "V01",
+        "url": "https://ncme.org/wp-content/uploads/2025/10/Module-14-Generalizability-Theory-Brennan-Winter-1.pdf",
+        "locator": "S. 27–31, besonders Error Variances, Coefficients und A Fixed Facet",
+        "access": "Volltext"
+      },
+      {
+        "quelle": "V06",
+        "url": "https://education.uiowa.edu/sites/education.uiowa.edu/files/2026-04/casma-research-report-27-archived.pdf",
+        "locator": "S. 1–2, S. 6–9, S. 12–15, Abbildungen 1 und 2",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Relative und absolute Fehler sind unterschiedlich definiert. Die Klassifikation hängt zusätzlich von der Schwellenlage ab.",
+    "grenze": "Eine feste Grenze ist ohne fachlich und schulisch begründete Bedeutung noch nicht gerechtfertigt.",
+    "folgerung": "Ein gemeinsamer Punktversatz muss auch bei perfekter Rangfolge geprüft werden.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB03",
+    "regel": "MV03",
+    "aussage": "Ein kleinerer Reliabilitätskoeffizient kann bei gleichem Standardmessfehler entstehen.",
+    "fundstellen": [
+      {
+        "quelle": "M11",
+        "url": "https://www.ets.org/Media/Research/pdf/RM-18-01.pdf",
+        "locator": "S. 20–23, Reliability Coefficient und Standard Error of Measurement, S. 28–30, Classification Consistency and Classification Accuracy",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Eigene Rechnung im klassischen Varianzmodell. Der Koeffizient hängt von wahrer und Fehlervarianz ab.",
+    "grenze": "Die Gleichheit der Fehlervarianz wird im Beispiel gesetzt. Sie ist kein empirischer Befund für zwei reale Klassen.",
+    "folgerung": "Koeffizient und absolute Fehlerangabe mit Population berichten.",
+    "status": "bedingt bestätigt",
+    "modellrechnung": {
+      "art": "synthetisch",
+      "fehlervarianz": 4,
+      "fall_A": {
+        "wahre_varianz": 16,
+        "beobachtete_varianz": 20,
+        "reliabilitaet": 0.8,
+        "SEM": 2
+      },
+      "fall_B": {
+        "wahre_varianz": 4,
+        "beobachtete_varianz": 8,
+        "reliabilitaet": 0.5,
+        "SEM": 2
+      },
+      "annahmen": [
+        "Additives klassisches Messmodell",
+        "Wahrer Wert und Fehler unkorreliert",
+        "Beide Varianzangaben und die gleiche Fehlerstreuung werden gesetzt"
+      ]
+    }
+  },
+  {
+    "id": "MB04",
+    "regel": "MV04",
+    "aussage": "Die erforderliche Evidenz im Unterricht hängt von der konkreten Entscheidung ab.",
+    "fundstellen": [
+      {
+        "quelle": "V08",
+        "url": "https://dpdol.nwea.org/pl/rlc/ETS_AssessmentLiteracyCourseModule3_2020.pdf",
+        "locator": "S. 25–27, Validity and Trustworthiness sowie Reliability and Sufficiency of Evidence",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Das Fortbildungsmodul bindet sufficiency of evidence an intended use und Nachprüfmöglichkeiten.",
+    "grenze": "Fortbildungsposition ohne experimentellen Nachweis einer festen Mindestmenge. Keine bayerische Benotungsnorm.",
+    "folgerung": "Niedrig folgenreiche Lernanpassung und benotete Entscheidung im Prüfplan unterscheiden.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB05",
+    "regel": "MV05",
+    "aussage": "Ein einzelner Klassendatensatz begründet keine pauschale Kalibrierungsfreigabe.",
+    "fundstellen": [
+      {
+        "quelle": "V07",
+        "url": "https://escholarship.org/content/qt44z85306/qt44z85306.pdf",
+        "locator": "S. 1093–1098, Method und Results and Discussion, S. 1111–1113, Limitations and Conclusions",
+        "access": "Volltext"
+      },
+      {
+        "quelle": "V14",
+        "url": "https://www.nationalacademies.org/read/1898/chapter/8",
+        "locator": "S. 250–252, Concluding Comments on Generalizability Theory: Issues and Limitations, besonders Small Samples and Negative Estimated Variance Components",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Schätzungen werden von Stichprobenumfang und Erhebungsdesign beeinflusst. Das Beispiel 1/25 = 4 Prozentpunkte ist eine eigene Rechnung.",
+    "grenze": "Kein hartes Verbot jeder statistischen Auswertung einer Klasse. Der beanspruchte Geltungsbereich entscheidet.",
+    "folgerung": "Beschreibende Befunde, Unsicherheit und weitergehende Kalibrierungsansprüche trennen.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB06",
+    "regel": "MV06",
+    "aussage": "PISA-Plausible-Values tragen keine individuellen Leistungsentscheidungen.",
+    "fundstellen": [
+      {
+        "quelle": "V03",
+        "url": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/03/pisa-2022-technical-report_599753f0/01820d6d-en.pdf",
+        "locator": "Kap. 11, S. 225–226, Plausible Values, PDF-S. 226–227",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Der technische Bericht schließt individuelle Deutungen ausdrücklich aus.",
+    "grenze": "Die Aussage ist auf Plausible Values begrenzt. Individuelle IRT-Punktschätzungen werden gesondert beurteilt.",
+    "folgerung": "Auswertungsebene bei jeder Übertragung von Großstudienverfahren prüfen.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB07",
+    "regel": "MV07",
+    "aussage": "Alpha allein kann unterschiedliche Aufgabenstrukturen nicht unterscheiden.",
+    "fundstellen": [
+      {
+        "quelle": "M13",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2792363/",
+        "locator": "Abschnitt 4, besonders Alpha and Multidimensionality, Tabelle 5, sowie Abschnitt 6",
+        "access": "Volltext"
+      },
+      {
+        "quelle": "M03",
+        "url": "https://files.eric.ed.gov/fulltext/ED390891.pdf",
+        "locator": "S. 17–18 und 32–34, Construct-Centered Assessment und Conclusion",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Sijtsma konstruiert in Tabelle 5 unterschiedliche Strukturen bei gleichem Alpha. Messick behandelt Unterrepräsentation und fremde Anforderungen.",
+    "grenze": "Die Inhaltsgüte einer konkreten Aufgabe wird nicht allein durch eine Faktorenanalyse entschieden.",
+    "folgerung": "Streichen und Hinzufügen mit Inhaltsplan und Aussageziel begründen.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB08",
+    "regel": "MV08",
+    "aussage": "Inhaltliche Heterogenität allein entscheidet die Angemessenheit von Alpha nicht.",
+    "fundstellen": [
+      {
+        "quelle": "V10",
+        "url": "https://www.frontiersin.org/journals/psychology/articles/10.3389/fpsyg.2026.1796702/full",
+        "locator": "Content heterogeneity and its relation to unidimensionality and alpha sowie Concluding remarks with practical recommendations",
+        "access": "Volltext"
+      },
+      {
+        "quelle": "V11",
+        "url": "https://link.springer.com/article/10.1007/s10648-025-10023-5",
+        "locator": "Alpha for Homogeneous and Heterogeneous Constructs, How Can We Evaluate the Reliability of Knowledge Tests? und Conclusion",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Die Repliken unterscheiden sich in der Deutung des Wissensgegenstands und der Austauschbarkeit von Aufgaben.",
+    "grenze": "Die Kontroverse wird nicht durch Mehrheitszählung aufgelöst. Die Modellzuordnung konkreter Prüfungen fehlt hier.",
+    "folgerung": "Konstrukt, Inhaltsbündel und Generalisierung vor der Schätzerwahl festhalten.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB09",
+    "regel": "MV09",
+    "aussage": "Ein automatischer Ersatz von Alpha durch Omega ist nicht fachlich gedeckt.",
+    "fundstellen": [
+      {
+        "quelle": "V07",
+        "url": "https://escholarship.org/content/qt44z85306/qt44z85306.pdf",
+        "locator": "S. 1093–1098, Method und Results and Discussion, S. 1111–1113, Limitations and Conclusions",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Die Simulation zeigt kontextabhängige Ergebnisse und unzulässige Omega-Werte.",
+    "grenze": "Nur kontinuierliche normalverteilte Daten ohne korrelierte Fehler. Ausschluss unzulässiger Werte begrenzt die Mittelwertvergleiche.",
+    "folgerung": "Modellpassung, Schätzmethode und Ausfälle gemeinsam prüfen.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB10",
+    "regel": "MV10",
+    "aussage": "Teilfragen eines Aufgabenbündels können weniger unabhängige Evidenz liefern als ihre Anzahl nahelegt.",
+    "fundstellen": [
+      {
+        "quelle": "M24",
+        "url": "https://eric.ed.gov/?id=EJ435193",
+        "locator": "ERIC EJ435193, Abstract",
+        "access": "Abstract"
+      },
+      {
+        "quelle": "M25",
+        "url": "https://eric.ed.gov/?id=EJ1056796",
+        "locator": "ERIC EJ1056796, Abstract, Bd. 28, S. 85–98",
+        "access": "Abstract"
+      },
+      {
+        "quelle": "V01",
+        "url": "https://ncme.org/wp-content/uploads/2025/10/Module-14-Generalizability-Theory-Brennan-Winter-1.pdf",
+        "locator": "S. 27–31, besonders Error Variances, Coefficients und A Fixed Facet",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Abstracts berichten unterschiedlich große lokale Abhängigkeitseffekte. Der G-Rahmen fordert eine passende Definition der Leistungsgelegenheiten.",
+    "grenze": "M24 und M25 bleiben in dieser Vertiefung Abstractbelege. Keine numerischen Korrekturen und kein Effekt für GradeCrew werden daraus abgeleitet.",
+    "folgerung": "Gemeinsames Material und Folgeabhängigkeiten im Prüfplan markieren.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB11",
+    "regel": "MV11",
+    "aussage": "Mehr Korrigierende reduzieren nicht automatisch Unsicherheit über neue Aufgaben.",
+    "fundstellen": [
+      {
+        "quelle": "V01",
+        "url": "https://ncme.org/wp-content/uploads/2025/10/Module-14-Generalizability-Theory-Brennan-Winter-1.pdf",
+        "locator": "S. 27–31, besonders Error Variances, Coefficients und A Fixed Facet",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Im Schreibbeispiel sind Aufgaben und Korrigierende eigene Facetten. Änderungen eines Stichprobenumfangs wirken auf unterschiedliche Varianzanteile.",
+    "grenze": "Die optimale Anzahl in Brennans Beispiel ist kein lokaler Sollwert.",
+    "folgerung": "Zusätzlichen Aufwand auf die tatsächlich zu klärende Facette richten.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB12",
+    "regel": "MV12",
+    "aussage": "Ein engerer Generalisierungsbereich kann einen höheren Koeffizienten erzeugen.",
+    "fundstellen": [
+      {
+        "quelle": "V01",
+        "url": "https://ncme.org/wp-content/uploads/2025/10/Module-14-Generalizability-Theory-Brennan-Winter-1.pdf",
+        "locator": "S. 27–31, besonders Error Variances, Coefficients und A Fixed Facet",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "A Fixed Facet zeigt eine höhere Generalisierbarkeit bei fixierten Schreibanlässen und erläutert den engeren Anspruch.",
+    "grenze": "Die Engführung ist nicht grundsätzlich falsch. Die falsche Übertragung auf neue Aufgaben wäre das Problem.",
+    "folgerung": "Koeffizienten zusammen mit ihrem Geltungsbereich berichten.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB13",
+    "regel": "MV13",
+    "aussage": "G-Studien können bei wenigen Facettenbedingungen instabile Varianzanteile liefern.",
+    "fundstellen": [
+      {
+        "quelle": "V14",
+        "url": "https://www.nationalacademies.org/read/1898/chapter/8",
+        "locator": "S. 250–252, Concluding Comments on Generalizability Theory: Issues and Limitations, besonders Small Samples and Negative Estimated Variance Components",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Small Samples and Negative Estimated Variance Components diskutiert Stichprobenvariabilität und negative Schätzungen.",
+    "grenze": "Ein Methodenproblem, kein generelles Verbot kleiner G-Studien. Viele Personen beheben nicht alle Facettenprobleme.",
+    "folgerung": "Die Unsicherheit jeder wesentlichen Komponente offenlegen.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB14",
+    "regel": "MV14",
+    "aussage": "Zeitdruck kann die interne Konsistenz über gemeinsame Bearbeitungsgeschwindigkeit erhöhen.",
+    "fundstellen": [
+      {
+        "quelle": "V13",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7314377/",
+        "locator": "Time-Limited Tests Are Less Reliable sowie Practice-Based Recommendations",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Der Abschnitt Time-Limited Tests Are Less Reliable behandelt artifizielle Konsistenz durch Arbeitsgeschwindigkeit.",
+    "grenze": "Argumentative Übersicht mit Hochschulschwerpunkt. Die Bedingungen und das Tempoziel müssen für einen konkreten Test geprüft werden.",
+    "folgerung": "Hohen Kennwert nicht als Ausschluss eines Zeitproblems interpretieren.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB15",
+    "regel": "MV15",
+    "aussage": "Das Filtern schneller Antworten kann die Ignorierbarkeitsannahme verletzen.",
+    "fundstellen": [
+      {
+        "quelle": "V09",
+        "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/jedm.12290",
+        "locator": "Methods, NEPS Data, Model Fit of Different Treatment Approaches and Ignorability Assumption sowie Discussion",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "NEPS Data und Discussion zeigen Zusammenhang zwischen Rateverhalten und geschätzter Fähigkeit sowie Unterschiede zwischen Behandlungsmodellen.",
+    "grenze": "Studierende, unbeaufsichtigte Erhebung, modellerschlossene Gegenantworten. Keine automatische Fehlklassifikation eines einzelnen Schulkindes nachgewiesen.",
+    "folgerung": "Datenbereinigung als eigene Messentscheidung mit Sensitivitätsprüfung behandeln.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB16",
+    "regel": "MV16",
+    "aussage": "Eine Erreichensquote erfasst nicht alle Formen von Speededness.",
+    "fundstellen": [
+      {
+        "quelle": "M21",
+        "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/ets2.12337",
+        "locator": "Theory of Speededness, Synopsis of Speededness Methodologies und Concluding Remarks",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Der Überblick behandelt unter anderem graduelle Prozessänderungen, Pacing und individuell wechselnden Beginn von Zeitdruck.",
+    "grenze": "Keine einheitliche Diagnose aus einem Protokoll und keine universelle Sekundenschwelle.",
+    "folgerung": "Bearbeitungsweg, Position und Zeitreserve gemeinsam im unbenoteten Pilot untersuchen.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB17",
+    "regel": "MV17",
+    "aussage": "CTT- und IRT-Schätzungen sind unter ihren jeweiligen Annahmen zu vergleichen.",
+    "fundstellen": [
+      {
+        "quelle": "V04",
+        "url": "https://files.eric.ed.gov/fulltext/EJ1366755.pdf",
+        "locator": "S. 2, Annahmen 1–4, S. 12–13, Discussion",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Alternative Schätzer waren teils ähnlich brauchbar. Bei lognormaler Fähigkeitsverteilung nahm der Bias zu.",
+    "grenze": "Spezielle Modell- und Stichprobenbedingungen. Die berichteten Fallzahlen werden nicht als allgemeine Freigabeschwellen übernommen.",
+    "folgerung": "Zweck, Verteilung, Modell und Datenbasis gemeinsam prüfen.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB18",
+    "regel": "MV18",
+    "aussage": "Theoretische IRT-Invarianz garantiert keine invarianten geschätzten Parameter.",
+    "fundstellen": [
+      {
+        "quelle": "V05",
+        "url": "https://www.psicothema.com/pdf/455.pdf",
+        "locator": "S. 324, Methodik S. 325, Tabellen 1–3 und Discusión y conclusiones S. 328–329",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Die Simulation berichtet bei a und c geringere Stabilität als bei Schwierigkeit und diskutiert Schätzprobleme.",
+    "grenze": "500 Personen, 50 Aufgaben, 3PL-generierte Daten. Kein universeller Nachteil von IRT.",
+    "folgerung": "Neue Zielgruppen und Fassungen auf Parametertragfähigkeit prüfen.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB19",
+    "regel": "MV19",
+    "aussage": "Modellgeschätzte Genauigkeit ist keine unabhängig beobachtete wahre Klassifikation.",
+    "fundstellen": [
+      {
+        "quelle": "V06",
+        "url": "https://education.uiowa.edu/sites/education.uiowa.edu/files/2026-04/casma-research-report-27-archived.pdf",
+        "locator": "S. 1–2, S. 6–9, S. 12–15, Abbildungen 1 und 2",
+        "access": "Volltext"
+      },
+      {
+        "quelle": "M01",
+        "url": "https://www.testingstandards.net/uploads/7/6/6/4/76643089/9780935302356.pdf",
+        "locator": "Kap. 2, S. 45–46, Standards 2.11–2.17",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Lee legt das Modell zur Schätzung aus einer Durchführung offen. S. 6–7 beschreibt illustrative Grenzen, die für die Genauigkeit als wahre Grenzen behandelt werden. Standard 2.16 verlangt starke Zusatzannahmen zur Übersetzung von SEM in Entscheidungsquoten.",
+    "grenze": "Unsicherheit der gesetzten Grenzen ist im beschriebenen Verfahren nicht zusätzlich abgebildet. Auch zwei empirisch gleiche Entscheidungen beweisen noch keine Wahrheit. Eine Referenz kann selbst fehlerhaft sein.",
+    "folgerung": "Beobachtung, Modell, Referenz und Unsicherheit an den Grenzen getrennt ausweisen.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB20",
+    "regel": "MV20",
+    "aussage": "Bei seltener Zielkategorie kann eine hohe Exaktquote alle Zielereignisse verfehlen.",
+    "fundstellen": [
+      {
+        "quelle": "M11",
+        "url": "https://www.ets.org/Media/Research/pdf/RM-18-01.pdf",
+        "locator": "S. 20–23, Reliability Coefficient und Standard Error of Measurement, S. 28–30, Classification Consistency and Classification Accuracy",
+        "access": "Volltext"
+      },
+      {
+        "quelle": "V06",
+        "url": "https://education.uiowa.edu/sites/education.uiowa.edu/files/2026-04/casma-research-report-27-archived.pdf",
+        "locator": "S. 1–2, S. 6–9, S. 12–15, Abbildungen 1 und 2",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Eigene Verwechslungstabelle ergänzt die in den Methodenberichten verwendeten Klassifikationstabellen.",
+    "grenze": "Die erfundene Referenz wird für die Illustration als gegeben angenommen. Keine Häufigkeit für reale Schulklassen.",
+    "folgerung": "Fehlerrichtungen und Nenner neben Gesamtquoten berichten.",
+    "status": "bedingt bestätigt",
+    "modellrechnung": {
+      "art": "synthetisch",
+      "referenz_foerderung": 1,
+      "referenz_keine_foerderung": 99,
+      "vorhersage_foerderung": 0,
+      "richtig_negative": 99,
+      "falsch_negative": 1,
+      "richtig_positive": 0,
+      "falsch_positive": 0,
+      "exaktquote": 0.99,
+      "sensitivitaet": 0,
+      "annahmen": [
+        "Die feste Referenz ist für dieses Berichtsbeispiel gegeben",
+        "Keine Schätzung schulischer Prävalenz"
+      ]
+    }
+  },
+  {
+    "id": "MB21",
+    "regel": "MV21",
+    "aussage": "Gleiche Maximalpunkte und Mittelwerte reichen zur Formengleichsetzung nicht aus.",
+    "fundstellen": [
+      {
+        "quelle": "V02",
+        "url": "https://www.ets.org/Media/Research/pdf/LIVINGSTON2ed.pdf",
+        "locator": "S. 26–35, Data Collection Designs und Selecting Common Items, S. 40–43 und 49",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Data Collection Designs und Selecting Common Items zeigen nötige Vergleichsannahmen und Grenzen kurzer Anker. The Standard Error of Equating behandelt Stichprobenfehler.",
+    "grenze": "Nicht jede lokale Lehrkraftprüfung muss formal equated werden. Ohne passenden Nachweis bleibt die Austauschbarkeit ungesichert.",
+    "folgerung": "Vergleichsplan vor der Verwendung gemeinsamer Notenschlüssel begründen.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB22",
+    "regel": "MV22",
+    "aussage": "Eine Veränderung des Bewertungsmaßstabs kann den Formenvergleich beeinflussen.",
+    "fundstellen": [
+      {
+        "quelle": "V02",
+        "url": "https://www.ets.org/Media/Research/pdf/LIVINGSTON2ed.pdf",
+        "locator": "S. 26–35, Data Collection Designs und Selecting Common Items, S. 40–43 und 49",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Constructed-Response Tests and Performance Assessments beschreibt erneutes Bewerten von Ankerantworten zur Erkennung von Maßstabsänderungen.",
+    "grenze": "Die hier vorgeschlagene schulische Blindprüfung ist ein Transfer. Ihre konkrete Wirksamkeit wird nicht behauptet.",
+    "folgerung": "Ankerantworten getrennt von den aktuellen Ergebnissen erneut prüfen.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB23",
+    "regel": "MV23",
+    "aussage": "Ein DIF-Hinweis und sachlich irrelevante Benachteiligung sind verschiedene Aussagen.",
+    "fundstellen": [
+      {
+        "quelle": "V12",
+        "url": "https://faculty.educ.ubc.ca/zumbo/DIF/handbook.pdf",
+        "locator": "S. 12–13, Concepts and Definitions, S. 25–28, Modellvergleich, Effektgröße und Matching",
+        "access": "Volltext"
+      },
+      {
+        "quelle": "M29",
+        "url": "https://files.eric.ed.gov/fulltext/EJ1109842.pdf",
+        "locator": "S. 5–9, Tabellen 1 und 2, S. 11–14 und 18–24, Conclusions zu Fallzahl und Refinement",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Zumbo definiert impact, DIF und bias getrennt. Zwick zeigt Grenzen von Entdeckung und Matching-Refinement.",
+    "grenze": "Zumbos theoretische Aussage über fehlendes DIF darf nicht mit einem nichtsignifikanten Test bei geringer Power gleichgesetzt werden.",
+    "folgerung": "Effekt, Entdeckungswahrscheinlichkeit, Vergleichsmaß und fachliche Ursache zusammen prüfen.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB24",
+    "regel": "MV24",
+    "aussage": "Ein kurzer Teilwert kann keine zusätzliche Präzision gegenüber dem Gesamtwert liefern.",
+    "fundstellen": [
+      {
+        "quelle": "M26",
+        "url": "https://files.eric.ed.gov/fulltext/ED523969.pdf",
+        "locator": "S. 1–3, Methods From Classical Test Theory, S. 14–20, Ergebnisse und Conclusions",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "Der Bericht untersucht added value im Verhältnis zu aus dem Gesamtwert vorhergesagten Teilwerten. Länge, Reliabilität und Zusammenhang wirken zusammen.",
+    "grenze": "Keine feste Mindestzahl für jede Teilkompetenz. Antwortbezogene Rückmeldung und psychometrische Teilwertdiagnose sind verschiedene Ansprüche.",
+    "folgerung": "Teilwerte begrenzen und beobachtete Antwortleistung konkret rückmelden.",
+    "status": "bedingt bestätigt"
+  },
+  {
+    "id": "MB25",
+    "regel": "MV25",
+    "aussage": "Die Reliabilitätsschranke aus einer Außenkorrelation muss quadriert und bedingt formuliert werden.",
+    "fundstellen": [
+      {
+        "quelle": "V11",
+        "url": "https://link.springer.com/article/10.1007/s10648-025-10023-5",
+        "locator": "Alpha for Homogeneous and Heterogeneous Constructs, How Can We Evaluate the Reliability of Knowledge Tests? und Conclusion",
+        "access": "Volltext"
+      },
+      {
+        "quelle": "M11",
+        "url": "https://www.ets.org/Media/Research/pdf/RM-18-01.pdf",
+        "locator": "S. 20–23, Reliability Coefficient und Standard Error of Measurement, S. 28–30, Classification Consistency and Classification Accuracy",
+        "access": "Volltext"
+      }
+    ],
+    "pruefergebnis": "V11, How Can We Evaluate the Reliability of Knowledge Tests?, Absatz zu external criteria. Eigene Gegenrechnung im klassischen Modell grenzt die mögliche Koeffizientenlesart ein.",
+    "grenze": "Die Originalformulierung spezifiziert die Reliabilitätsgröße nicht ausreichend für die pauschale Koeffizientenregel. Korrelierte Fehler und unpassende Kriterien können die klassische Beziehung verletzen.",
+    "folgerung": "Keine automatische Regel RelX mindestens rXY speichern. Annahmen und RelY explizit berücksichtigen.",
+    "status": "pauschale Koeffizientenlesart verworfen",
+    "modellrechnung": {
+      "art": "synthetisch",
+      "modell": "X = T + E und Y = T",
+      "var_T": 16,
+      "var_E": 9,
+      "cov_T_E": 0,
+      "var_X": 25,
+      "RelX": 0.64,
+      "RelY": 1,
+      "rXY": 0.8,
+      "beziehung": "rXY² = RelX × RelY bei identischen wahren Werten, allgemein rXY² ≤ RelX × RelY unter klassischen unabhängigen Fehlerannahmen",
+      "gegenbeleg": "0,64 < 0,80 widerlegt RelX ≥ rXY. Der Reliabilitätsindex sqrt(RelX) beträgt dagegen 0,80.",
+      "annahmen": [
+        "Additive klassische Fehlerzerlegung",
+        "Unkorrelierter wahrer Wert und Fehler",
+        "Y ist für die Illustration ein perfektes Kriterium desselben wahren Werts",
+        "Für die allgemeine Beziehung sind die Fehler beider Maße auch gegenseitig und mit den wahren Werten unkorreliert"
+      ]
+    }
+  }
+]

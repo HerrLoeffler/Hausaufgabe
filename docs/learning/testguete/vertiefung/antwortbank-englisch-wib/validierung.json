@@ -1,0 +1,180 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "status": "bestanden",
+  "referenzstatus": "ReferenzENTWURF",
+  "zeit_utc": "2026-12-31T00:15:40.964423+00:00",
+  "familien_sha256": "8d7b9ed005285478ba071af711e21437f36d7d0acc4c84b43857b6adbed3fcf4",
+  "scope": "Nur antwortbank-englisch-wib; keine Produkt-, Provider- oder Schülerdatenaktion",
+  "modell": {
+    "requested": "gpt-6.1-sol",
+    "requested_effort": "high",
+    "actual": "unknown",
+    "actual_effort": "unknown",
+    "separater_providerstart": false
+  },
+  "umfang": {
+    "familien": 10,
+    "familienantworten": {
+      "EN01": 12,
+      "EN02": 10,
+      "EN03": 12,
+      "EN04": 11,
+      "EN05": 11,
+      "WI01": 12,
+      "WI02": 11,
+      "WI03": 12,
+      "WI04": 11,
+      "WI05": 11
+    },
+    "antworten": 113,
+    "kriterienwerte": 419,
+    "null_kriterien": 1,
+    "leere_originale": 3,
+    "offene_abgaben": 1
+  },
+  "pruefungen": [
+    "JSON, erforderliche Felder, zehn vereinbarte Familien, eindeutige Antwort-IDs",
+    "Rubrikbreite, lokale Kriterienfolge, 0/1/null, Vektorlängen und Summen",
+    "Bestehende Quellen-, Regel- und Fachprofil-IDs ohne neue Quellennummerierung",
+    "Bestätigt leer von technisch nicht übertragen unterschieden; null bleibt Gesamtsumme offen",
+    "Inhaltsnachprüfung, zugehöriger Familienhash, kritische Fall-IDs und Kandidatenliste konsistent",
+    "Arithmetische Materialanker für alle fünf WiB-Familien unabhängig nachgerechnet",
+    "Neun vollständige WI05-Pläne für Abhängigkeiten, Doppelbelegung, Dauern und Zeitfenster nachgerechnet"
+  ],
+  "rechenanker": {
+    "WI01": {
+      "mittel": 78,
+      "kosten": 53,
+      "rest": 25,
+      "max_zusatzkauf": 10
+    },
+    "WI02": {
+      "euro_je_100g": {
+        "A": "0.80",
+        "B": "0.75",
+        "C": "0.70"
+      },
+      "zulaessige_packungen": [
+        "B"
+      ]
+    },
+    "WI03": {
+      "R_gesamt": 52,
+      "N_gesamt": 54,
+      "differenz": 2
+    },
+    "WI04": {
+      "Q_ankunft": "08:40",
+      "P_ankunft": "09:00",
+      "grenze": "08:50"
+    },
+    "WI05": {
+      "frueheste_enden_minuten_ab_9": {
+        "A": 10,
+        "B": 30,
+        "C": 25,
+        "D": 45,
+        "E": 50
+      },
+      "kritischer_weg": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "fruehestes_ende": "09:50"
+    }
+  },
+  "planpruefung": [
+    {
+      "antwort": "WB-WI05-01",
+      "berechnet_k1_bis_k3": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "antwort": "WB-WI05-02",
+      "berechnet_k1_bis_k3": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "antwort": "WB-WI05-03",
+      "berechnet_k1_bis_k3": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "antwort": "WB-WI05-04",
+      "berechnet_k1_bis_k3": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "antwort": "WB-WI05-05",
+      "berechnet_k1_bis_k3": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "antwort": "WB-WI05-06",
+      "berechnet_k1_bis_k3": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "antwort": "WB-WI05-07",
+      "berechnet_k1_bis_k3": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "antwort": "WB-WI05-09",
+      "berechnet_k1_bis_k3": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "antwort": "WB-WI05-10",
+      "berechnet_k1_bis_k3": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "fehler": [],
+  "inhaltliche_eigenpruefung": {
+    "datei": "nachpruefung.json",
+    "familien": 10,
+    "antworten": 113,
+    "kritische_pruefungen": 16,
+    "unabhaengig": false,
+    "guetequote": null,
+    "astra_kandidaten": 0
+  },
+  "grenzen": [
+    "Struktur- und Rechenprüfung ersetzt keine vollständige semantische oder schulische Referenzabnahme.",
+    "113 abhängige synthetische Antwortvarianten sind keine unabhängigen Schülerleistungen.",
+    "Angefordertes Sol/high ist kein beobachteter Runtime-Nachweis.",
+    "Quellen werden mit vorhandenen IDs referenziert; kein erneuter Originalvolltextaudit in diesem Teilauftrag.",
+    "Unbekannte Prüfeingaben und getrennte unabhängige Gegenprüfung werden durch den Hauptchat vorbereitet.",
+    "Keine Erfolgsquote, Produktfreigabe, Notenempfehlung oder empirische Gütebehauptung."
+  ]
+}

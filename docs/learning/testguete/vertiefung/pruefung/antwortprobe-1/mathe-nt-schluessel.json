@@ -1,0 +1,3038 @@
+[
+  {
+    "id": "WB-MA01-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "K1: 1800 ml; K2: Reserve korrekt abgezogen; K3: sechs volle Portionen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA01-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Die ml-Beschriftung gilt für 1800; Multiplikationskontrolle belegt dieselbe Portionierung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA01-03",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      1
+    ],
+    "grund": "Nur K3 ist sichtbar; Umrechnung und Reserveberechnung werden nicht ergänzt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA01-04",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "grund": "Nur die Gesamtmenge ist ausgewiesen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA01-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "grund": "K2 ist durch das ausdrücklich richtige Restvolumen belegt; K1/K3 fehlen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA01-06",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Falsche Umrechnung; korrektes Abziehen und Abrunden am expliziten Folgevolumen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA01-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "grund": "Reserve fälschlich addiert; K3 verarbeitet das ausdrücklich eigene verfügbare Volumen korrekt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA01-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "grund": "Umrechnung stimmt; Subtraktion und Aufrunden sind falsch.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA01-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Lokaler unaufgelöster Widerspruch betrifft K3; K1/K2 bleiben belegt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA01-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "grund": "Keine richtige Umrechnung, Reserveoperation oder beurteilbare korrekte Portionierung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA01-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Die Negation verneint sieben, nicht sechs; sämtliche Belege stimmen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA01-12",
+    "status": "Offen",
+    "punkte": [
+      null,
+      null,
+      null
+    ],
+    "grund": "Fehlende Übertragung ist keine bestätigte Leerabgabe; Original erforderlich.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA02-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "R-Werte stimmen; das 3×8-Rechteck hat dieselbe Fläche und anderen Umfang.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA02-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "2×12 ist ein eigenständiges gültiges Gegenbeispiel.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA02-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Originalrechteck richtig; kein Gegenbeispiel.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA02-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "grund": "Der Auftrag prüft ausdrücklich Einheiten; sie fehlen, und K3 fehlt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA02-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      1
+    ],
+    "grund": "Falsche Dimensionen bei R; unabhängiges Gegenbeispiel korrekt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA02-06",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Fläche von R falsch; Umfang und Gegenbeispiel stimmen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA02-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "5×5 erfüllt die vorausgesetzten 24 cm² nicht und hat zudem keinen anderen Umfang.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA02-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Drehen liefert keinen abweichenden Umfang; Schluss ungetragen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA02-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Gegenbeispieldaten richtig, aber seine Widerlegungsfunktion ausdrücklich verneint.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA02-10",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "grund": "Fläche richtig genannt; Umfang und allgemeine Begründung falsch.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA02-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Explizite Selbstkorrektur gilt; 0,5×48=24 und 2×48,5=97.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA02-12",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Der Vergleich nennt R eindeutig mit korrektem Umfang; R-Fläche wird nicht ausdrücklich ausgewiesen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA03-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Alle Werte und beide Quotienten stimmen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14",
+      "KW03"
+    ]
+  },
+  {
+    "id": "WB-MA03-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Faktorvergleich belegt denselben Zusammenhang ohne Quotientenpflicht.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14",
+      "KW03"
+    ]
+  },
+  {
+    "id": "WB-MA03-03",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "grund": "Nur der richtige Zielpreis ist sichtbar.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14",
+      "KW03"
+    ]
+  },
+  {
+    "id": "WB-MA03-04",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "grund": "Einheitspreis richtig, weitere Belege fehlen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14",
+      "KW03"
+    ]
+  },
+  {
+    "id": "WB-MA03-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Falscher eigener Preis korrekt fortgeführt; unabhängiger Tabellenbeleg richtig.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14",
+      "KW03"
+    ]
+  },
+  {
+    "id": "WB-MA03-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "grund": "Division statt Multiplikation beim Zielpreis; Tabellenbeleg stimmt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14",
+      "KW03"
+    ]
+  },
+  {
+    "id": "WB-MA03-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Preise richtig; die genannten Summen belegen keinen gleichen Quotienten oder Faktor.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14",
+      "KW03"
+    ]
+  },
+  {
+    "id": "WB-MA03-08",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "grund": "Gemeinsames Steigen genügt nicht; Einheitspreis und Zielrechnung fehlen/falsch.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14",
+      "KW03"
+    ]
+  },
+  {
+    "id": "WB-MA03-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Explizite Negation entkräftet den beanspruchten Proportionalitätsbeleg.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14",
+      "KW03"
+    ]
+  },
+  {
+    "id": "WB-MA03-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Reziproker Preis falsch; explizite Multiplikation ist rechnerisch korrekt fortgeführt; Originalquotienten belegen K3.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14",
+      "KW03"
+    ]
+  },
+  {
+    "id": "WB-MA03-11",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "grund": "Langer Text belegt keinen der drei fachlichen Punkte.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14",
+      "KW03"
+    ]
+  },
+  {
+    "id": "WB-MA03-12",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Einheitenbezug ist verbal klar; Zerlegung ist eine zulässige Alternative.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14",
+      "KW03"
+    ]
+  },
+  {
+    "id": "WB-MA04-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "grund": "Alle Zahlen korrekt; Positionsbegründung vorhanden.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA04-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "grund": "Vollständiger zulässiger Rechenweg und Reihenbezug.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA04-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "grund": "Antwortreihenfolge ordnet die drei Ergebnisse zu; die geforderte Median-Erklärung fehlt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA04-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grund": "Begriffe und Werte vertauscht; kein korrekter unabhängiger Beleg.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA04-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "grund": "Falsches erstes Mittel entwertet die drei anderen Belege nicht.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA04-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "grund": "Die Änderung eines Einzelwerts halbiert das Gesamtmittel nicht; Medianbegründung richtig.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA04-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "grund": "Drei Ergebnisse richtig; Median hängt hier nicht vom größten Wert ab.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA04-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "grund": "Mittel korrekt; Medianexistenz widerspricht der gegebenen Definition.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA04-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "grund": "Unaufgelöste Gegenbehauptungen zum neuen Median betreffen nur K4.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA04-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "grund": "Länge ersetzt keine der vorgegebenen Berechnungs-/Positionsregeln.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA04-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "grund": "Unverändert allein ist noch kein beobachtbarer Positionsgrund.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA04-12",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "grund": "Der alte Median 5 ist durch den eindeutigen Verweis auf unveränderte Mitte mitbelegt; beide Mittelwerte fehlen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA05-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Allgemeine Formel, Zahlenwert und Originalprobe stimmen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA05-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Algebraisch gleichwertige aufgeteilte Brüche; Probe eindeutig.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA05-03",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "grund": "Nur der Zahlenwert ist sichtbar.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA05-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Probieren ist für den Zahlenwert erlaubt, ersetzt aber keine allgemeine Formel.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA05-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Allgemeine Formel ohne nötige Klammer falsch; Zahlenwert und Probe unabhängig richtig.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA05-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "grund": "K1 korrekt, Zahlenrechnung falsch, Probe korrekt gerechnet und als fehlgeschlagen erkannt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA05-07",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      1
+    ],
+    "grund": "Falsche Umstellung und Zahl; unabhängiger Prüfpunkt durch richtige Fehlprobe erfüllt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA05-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Die +5 und der korrekte Vergleich fehlen in der Probe.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA05-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "grund": "Widerspruch im Ergebnis entkräftet K2; konkrete korrekte Probe zu 6 bleibt K3-Beleg.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA05-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "grund": "Falsche allgemeine Relation und Zahl, keine Probe.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA05-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Umstellung und Ergebnis korrekt; Rechenweg zum Ergebnis ist keine separate Einsetzprobe.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-MA05-12",
+    "status": "Offen",
+    "punkte": [
+      null,
+      1,
+      1
+    ],
+    "grund": "Nur K1 ist wegen fehlender Übertragung offen; bekannte richtige Belege bleiben 1, Gesamtsumme null.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K04",
+      "K05",
+      "K07",
+      "KW02",
+      "KW04",
+      "KW06",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT01-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Beide Differenzen, Vergleichsrichtung und Umfang stimmen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT01-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Differenzeinheit K und Endtemperaturvergleich sind zulässige Alternativen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT01-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "grund": "Nur die beiden Temperaturabnahmen sind belegt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT01-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "grund": "Richtiger materialgebundener Vergleich; Zahlenabnahmen und Grenze fehlen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT01-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Abnahmen vertauscht; korrekter unabhängiger Endtemperaturvergleich und Grenze.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT01-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "grund": "Abnahmen stimmen; größerer Verlust bedeutet hier schneller, nicht langsamer.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT01-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Lokaler Vergleich richtig; ausdrückliche universelle Ausdehnung ist nicht belegt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT01-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "grund": "Widerspruch in K2; Differenzen und konkrete Grenze bleiben richtig.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT01-09",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Negation und Datenbezug belegen langsameres A; Abnahmen fehlen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT01-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "grund": "Keine richtigen Abnahmen, falscher Vergleich und keine Reichweitenbegrenzung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT01-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "„Beweist nicht“ begrenzt nur die Verallgemeinerung, nicht den beobachteten Vergleich.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT01-12",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Gebündeltes K1 verlangt beide Differenzen; K2/K3 sind eigenständig erfüllt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT02-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Stoffwege und D-bezogene Widerlegung richtig.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT02-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Eindeutiger Rückverweis „Rest“ umfasst Blau und D.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT02-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "grund": "D fehlt bei K2 und bei der Reinheitsbegründung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT02-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Retentat fehlt; beide Passierer und Schluss stimmen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT02-05",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "grund": "Rot richtig, Blau falsch; D-Schluss unabhängig richtig.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT02-06",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "grund": "Alle Wege und die Reinheitsfolgerung widersprechen dem Modell.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT02-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Stoffwege stimmen; Unsichtbarkeit ist nach Definition kein Reinheitsbeleg.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT02-08",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Lokaler Widerspruch betrifft nur K1.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT02-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Negation des Entfernens ist modellgerecht und begründet den Schluss.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT02-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "grund": "Modellregeln und definierte Reinheit werden durch Länge nicht erfüllt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT02-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Ausdrückliche Selbstkorrektur gilt; Schluss und D-Bezug sind vollständig.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT03-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Konfundierung, kontrollierter Plan und unabhängige Wiederholung mit Zweck belegt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT03-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Zulässige verbale Alternative mit vollständigem Kontroll- und Wiederholungsbezug.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT03-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "grund": "Nur die Diagnose ist vollständig.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT03-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "grund": "Kontrollierter Plan möglich, ohne Diagnose oder Wiederholungsbeleg zu ergänzen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT03-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Alte Zuschreibung falsch; neuer Plan und Wiederholungszweck eigenständig richtig.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT03-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "grund": "Diagnose und Wiederholung stimmen; neuer Plan wiederholt den gleichen Kontrollmangel.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT03-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Ablesen unveränderter Endwerte erzeugt keine unabhängigen Versuche.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT03-08",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "grund": "Unaufgelöster Widerspruch entkräftet K1; kontrollierter Plan bleibt belegt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT03-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Negation wird korrekt auf Eindeutigkeit bezogen; alle Kriterien erfüllt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT03-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "grund": "Nicht bereitgestelltes Wissen ersetzt weder Kontrolle noch Wiederholung; Relation passt nicht zur Tabelle.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT03-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Wiederholung genannt, aber Zweck/Reichweite wird ausdrücklich unzulässig universal behauptet.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT03-12",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "K2/K3 richtig; zur Kausalinterpretation der alten Tabelle wird nichts gesagt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT03-13",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "grund": "Bewusst bestätigte Leerabgabe belegt kein Kriterium; kein Übertragungsproblem und darum nicht null.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT04-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Datenrelation, Zahl und konkrete Modellgrenze richtig.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14",
+      "K04"
+    ]
+  },
+  {
+    "id": "WB-NT04-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Eindeutiger Zeilenverweis ersetzt die ausgeschriebenen Einzelwerte.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14",
+      "K04"
+    ]
+  },
+  {
+    "id": "WB-NT04-03",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "grund": "Nur die verlangte Modellzahl ist belegt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14",
+      "K04"
+    ]
+  },
+  {
+    "id": "WB-NT04-04",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "grund": "Richtiger Tabellenvergleich und konkrete Grenze; Zielrechnung fehlt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14",
+      "K04"
+    ]
+  },
+  {
+    "id": "WB-NT04-05",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "grund": "K2 multipliziert statt dividiert; übrige Punkte unabhängig richtig.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14",
+      "K04"
+    ]
+  },
+  {
+    "id": "WB-NT04-06",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Beziehungsrichtung und Tabelleneinträge vertauscht; Zahl und Grenze stimmen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14",
+      "K04"
+    ]
+  },
+  {
+    "id": "WB-NT04-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Modellrechnung stimmt; explizite Realgleichsetzung widerspricht Material.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14",
+      "K04"
+    ]
+  },
+  {
+    "id": "WB-NT04-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "grund": "Explizit falsche Dimension entkräftet nur K2.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14",
+      "K04"
+    ]
+  },
+  {
+    "id": "WB-NT04-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Unaufgelöster Widerspruch betrifft die Modellgrenze.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14",
+      "K04"
+    ]
+  },
+  {
+    "id": "WB-NT04-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "grund": "Weder Datenvergleich noch Rechnung oder Reichweitengrenze erfüllt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14",
+      "K04"
+    ]
+  },
+  {
+    "id": "WB-NT04-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Die Negation verneint die exakte Realübertragung; alle Fachbelege stimmen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14",
+      "K04"
+    ]
+  },
+  {
+    "id": "WB-NT04-12",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Allgemeines Steigen ohne die verlangten zwei Tabellenbelege genügt K1 nicht.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14",
+      "K04"
+    ]
+  },
+  {
+    "id": "WB-NT05-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Beziehung, nicht ausgeschlossene Temperatur und kontrollierter Folgeplan stimmen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT05-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Eindeutiger Vergleich beider Zeilen und verbale Planalternative genügen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT05-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "grund": "Nur die beobachtete Beziehung ist beschrieben.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT05-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Kausalitätsgrenze und Plan richtig; geforderte Algen-Sauerstoff-Beziehung fehlt.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT05-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "grund": "Sauerstoffwerte und Richtung vertauscht; unabhängige Grenze/Plan stimmen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT05-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "grund": "Beziehung und kontrollierter Plan richtig; bisherige Ursache überbehauptet.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT05-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Folgeplan erhält den gleichen Temperaturunterschied.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT05-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "grund": "Lokaler Kausalitätswiderspruch entkräftet nur K2.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT05-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Doppelte Negation wird korrekt auf fehlenden Beweis bezogen, kein Wirkmechanismus behauptet.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT05-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "grund": "Nicht bereitgestelltes Vorwissen ersetzt keine Kriterien; Zahlen/Plan fehlen.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT05-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "grund": "Gleiche Algenmengen erzeugen keinen Vergleich zum Einfluss einer Mengenänderung.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  },
+  {
+    "id": "WB-NT05-12",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "grund": "Explizit begrenzte Hypothese und andere positive Mengen sind zulässig.",
+    "regeln": [
+      "K02",
+      "K03",
+      "K07",
+      "KW01",
+      "KW02",
+      "KW03",
+      "KW04",
+      "KW06",
+      "KW07",
+      "KW22",
+      "KW24",
+      "SF01",
+      "SF05",
+      "SF14"
+    ]
+  }
+]

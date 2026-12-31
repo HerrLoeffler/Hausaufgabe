@@ -1,0 +1,23 @@
+{
+  "zeit_utc": "2026-12-31T00:37:20.648331+00:00",
+  "anlass": "Aktualisierung der Dokumentdateien und des tatsächlichen Klärungszeitpunkts; kein weiterer breiter Review.",
+  "code_sha256_unveraendert": true,
+  "nenner_und_historische_urteilvergleiche_unveraendert": true,
+  "vor_korrektur_beleg_unveraendert_sha256": "97ea7ee76c2ac7e6672ddf51dcd04178ccb5d9561cd3415b43a37a4954e7b718",
+  "aenderungen": {
+    "README.md": {
+      "vorher": null,
+      "nachher": "e275b160108474451f48dd102a9119d6e2761347bd7872f8c5ea025f803890f9"
+    },
+    "ergebnisse-original.json": {
+      "vorher": null,
+      "nachher": "5f93cbecf9e157b5483cd22e0dea474ec76d1fba4c175d925a9dcf2310d61e62"
+    },
+    "klaerungen.json": {
+      "vorher": "15310309bce5e8a93836db2ceeb688aba544d2551c6c404c40e9ce6dc6a23f3c",
+      "nachher": "c79a4a17d10c02e45556a1f6282b516d33f4019e8ee1559c351ae6cb805744fa"
+    }
+  },
+  "entfernte_dateien": [],
+  "grenzproben_weiterhin_abgewiesen": true
+}

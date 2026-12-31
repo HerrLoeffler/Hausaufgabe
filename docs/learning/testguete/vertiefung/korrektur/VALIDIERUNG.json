@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "neue_quellen": 17,
+  "bestehende_quellen_nachgeprueft": 3,
+  "neue_regeln": 24,
+  "gegenpaare": 16,
+  "varianten": 32,
+  "familien": 9,
+  "offene_varianten": 4,
+  "astra_faelle": 0,
+  "pruefung": "JSON, IDs, Quellenverweise, URL-Duplikate gegen Stammfundus, Kriteriengrenzen, Summen, offene Werte und Originalrechnung. Keine unabhängige fachliche Abnahme oder Wilma-Runtimeprüfung."
+}

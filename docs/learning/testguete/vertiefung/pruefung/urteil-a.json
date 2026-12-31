@@ -1,0 +1,322 @@
+[
+  {
+    "id": "UV034",
+    "status": "Ändern",
+    "punkte": [],
+    "begruendung": "Nur zur beschriebenen Zeitregel: Die Sperre nach zwei Sekunden fügt ohne fachlichen Grund Reaktionsdruck hinzu, obwohl Informationserkennen geprüft wird. Diese Zeitregel muss geändert werden; keine allgemeine Validitätsbewertung."
+  },
+  {
+    "id": "UV022",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0
+    ],
+    "begruendung": "K1: 60 % ist der richtige Anteil aus 18 von 30. K2: Der sichere Schluss auf alle Einwohner überschreitet die Aussage der Befragung; eine Begrenzung fehlt."
+  },
+  {
+    "id": "UV010",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1
+    ],
+    "begruendung": "K1: Die Richtung ist vertauscht; die Dunkelgruppe ist länger. K2: Die kleine Stichprobe wird zutreffend als Grenze einer allgemeinen Behauptung genannt."
+  },
+  {
+    "id": "UV039",
+    "status": "Beibehalten",
+    "punkte": [],
+    "begruendung": "Nur zum beschriebenen Referenzvergleich: Der getrennte Vergleich jedes Kriterienpunkts erkennt Vertauschungen auch bei gleicher Summe. Die Summenprüfung ergänzt ihn; keine allgemeine Validitätsfreigabe."
+  },
+  {
+    "id": "UV027",
+    "status": "Kontext fehlt",
+    "punkte": [],
+    "begruendung": "Nur zur Zulässigkeit der Vorlesefunktion: Der geprüfte Teil des Lesens und individuelle Bewilligungen fehlen. Damit ist diese konkrete Eigenschaft nicht entscheidbar; keine allgemeine Validitätsbewertung."
+  },
+  {
+    "id": "UV015",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1
+    ],
+    "begruendung": "K1: Schule ist falsch; der Text nennt die Bibliothek. K2: Donnerstag ist richtig. Die zusätzliche Uhrzeit ist nicht Bewertungsgegenstand."
+  },
+  {
+    "id": "UV003",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1: Der Ansatz 7 · 4 ist richtig. K2: 22 cm² ist falsch. K3: Die Erklärung über Quadrate mit 1 cm Seitenlänge ist fachlich richtig."
+  },
+  {
+    "id": "UV032",
+    "status": "Ändern",
+    "punkte": [],
+    "begruendung": "Nur zur Zuordnung der richtigen Option: Die dritte Bildschirmposition entspricht bei wechselnder Reihenfolge nicht zuverlässig q2-c. Die Auswertung muss die feste ID berücksichtigen; keine allgemeine Validitätsbewertung."
+  },
+  {
+    "id": "UV020",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "begruendung": "K1: Beide Grundpreise sind richtig. K2: Die bloße Wahl A enthält keine Budgetbegründung. K3: Der Zielkonflikt zwischen Grundpreis und Gesamtbudget fehlt."
+  },
+  {
+    "id": "UV008",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "K1: Bus ist trotz Schreibabweichungen eindeutig erkennbar. K2: Der kaputte Reifen wird als Grund genannt. Orthographie zählt in diesen Fachkriterien nicht."
+  },
+  {
+    "id": "UV037",
+    "status": "Beibehalten",
+    "punkte": [],
+    "begruendung": "Nur zur angekündigten Schwellenregel: 4,7500 ist gleich 4,75 und erreicht die einschließlich geltende Grenze. Die Punktvergabe entspricht dieser Regel; keine allgemeine Bewertungsfreigabe."
+  },
+  {
+    "id": "UV025",
+    "status": "Beibehalten",
+    "punkte": [],
+    "begruendung": "Nur zur beschriebenen Bedienung: Tastatur oder Tippen ermöglichen die Winkelauswahl; Punkte hängen vom Erkennen der Winkel ab. Diese Eigenschaft passt zum angegebenen Lernziel, ohne allgemeine Validitätsfreigabe."
+  },
+  {
+    "id": "UV013",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "K1: Bibliothek ist der richtige Ort. K2: Donnerstag ist der richtige Wochentag."
+  },
+  {
+    "id": "UV001",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: 7 · 4 ist angegeben. K2: 28 cm² ist richtig. K3: Einheitsquadrate mit 1 cm Seitenlänge erklären die Flächeneinheit."
+  },
+  {
+    "id": "UV030",
+    "status": "Kontext fehlt",
+    "punkte": [],
+    "begruendung": "Nur zum Beleg fachlicher Gleichwertigkeit: Die maximale Punktzahl allein erlaubt keinen Vergleich von Aufgaben, Hilfen und Bearbeitungsbedingungen. Die erforderlichen Vergleichsangaben fehlen; keine allgemeine Validitätsbewertung."
+  },
+  {
+    "id": "UV018",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: Beide berechneten Grundpreise fehlen. K2: A wird mit der Einhaltung des 8-€-Budgets begründet. K3: B ist je Menge billiger, aber insgesamt zu teuer; der Zielkonflikt ist ausdrücklich benannt."
+  },
+  {
+    "id": "UV006",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0
+    ],
+    "begruendung": "K1: Bus ist richtig. K2: Regen ist nicht der im Text genannte Grund; der platte Reifen fehlt."
+  },
+  {
+    "id": "UV035",
+    "status": "Beibehalten",
+    "punkte": [],
+    "begruendung": "Nur zur erlaubten Rechnerbedienung: Öffnen und Schließen erhalten die Antwort, und das Rechnerfenster liefert keine eingebaute Lösung. Diese Funktion passt zur angegebenen Erlaubnis; keine allgemeine Validitätsfreigabe."
+  },
+  {
+    "id": "UV023",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1
+    ],
+    "begruendung": "K1: 80 % ist falsch; 18 von 30 sind 60 %. K2: Die Aussage wird richtig auf die Befragten begrenzt."
+  },
+  {
+    "id": "UV011",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0
+    ],
+    "begruendung": "K1: 4 cm mehr Länge im Dunkeln ist richtig. K2: Die Aussage über alle Pflanzen und immer besseres Wachstum ist eine unbegründete Verallgemeinerung und keine Grenze."
+  },
+  {
+    "id": "UV040",
+    "status": "Ändern",
+    "punkte": [],
+    "begruendung": "Nur zur Behandlung des neuen Antwortmusters: Eine selbst angegebene Sicherheit von 99 % ist kein unabhängiger fachlicher Nachweis. Das unbekannte Muster braucht fachliche Lehrkraftprüfung statt deren Ausschluss; keine allgemeine Bewertungsfreigabe."
+  },
+  {
+    "id": "UV028",
+    "status": "Ändern",
+    "punkte": [],
+    "begruendung": "Nur zur Lösbarkeitsprüfung der neuen Zahlenvariante: Ein geprüftes Rezept belegt die Lösung mit neuen Werten nicht. Vor Freigabe müssen diese Werte und die entstehende Lösung nachgerechnet werden; keine allgemeine Validitätsbewertung."
+  },
+  {
+    "id": "UV016",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "K1: Library nennt den richtigen Ort. K2: Thursday nennt den richtigen Wochentag. Die knappe Form erfüllt die beiden Inhaltskriterien."
+  },
+  {
+    "id": "UV004",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "K1: Die Addition der Seiten ist kein Flächenansatz. K2: 11 cm ist kein richtiges Flächenergebnis. K3: Die Erwähnung zweier Seiten erklärt weder Einheitsquadrate noch das Produkt zweier Längen."
+  },
+  {
+    "id": "UV033",
+    "status": "Kontext fehlt",
+    "punkte": [],
+    "begruendung": "Nur zur Freigabe des neuen Zeitlimits: Beobachtungen zu Lese-, Eingabe- und Navigationszeit sowie zum vorgesehenen Gerät fehlen. Die Angemessenheit des Zeitlimits ist damit nicht entscheidbar; keine allgemeine Validitätsbewertung."
+  },
+  {
+    "id": "UV021",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "K1: 60 % der Befragten ist richtig. K2: Die Antwort erklärt, dass ohne passende Auswahl nicht sicher auf alle Einwohner geschlossen werden kann."
+  },
+  {
+    "id": "UV009",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "K1: Die Dunkelgruppe ist richtig um 4 cm länger. K2: Die nötige Wiederholung mit mehr Pflanzen begrenzt die Verallgemeinerung."
+  },
+  {
+    "id": "UV038",
+    "status": "Ändern",
+    "punkte": [],
+    "begruendung": "Nur zur angekündigten Schwellenregel: 4,749 liegt unter 4,75. Die ausgeschlossene Vorabrundung darf den Punkt nicht auslösen; keine allgemeine Bewertungsfreigabe."
+  },
+  {
+    "id": "UV026",
+    "status": "Ändern",
+    "punkte": [],
+    "begruendung": "Nur zur beschriebenen Abgabe: Präzises Drag-and-drop in drei Sekunden verlangt motorische Geschwindigkeit zusätzlich zum Winkelerkennen. Diese Anforderung passt nicht zum genannten Lernziel; keine allgemeine Validitätsbewertung."
+  },
+  {
+    "id": "UV014",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0
+    ],
+    "begruendung": "K1: Bibliothek ist richtig. K2: Dienstag ist falsch; im Text steht Donnerstag."
+  },
+  {
+    "id": "UV002",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "begruendung": "K1: Ein Ansatz ist nicht angegeben. K2: 28 cm² ist richtig. K3: Eine Erklärung der Einheit fehlt."
+  },
+  {
+    "id": "UV031",
+    "status": "Beibehalten",
+    "punkte": [],
+    "begruendung": "Nur zur beschriebenen Tabellenbedienung: Eingaben bleiben beim Wechsel erhalten und der Rücksprung ist auf dem Zielgerät geprüft. Diese Bedienungseigenschaft ist passend beschrieben; keine allgemeine Validitätsfreigabe."
+  },
+  {
+    "id": "UV019",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "begruendung": "K1: Beide Grundpreise sind richtig. K2: Es wird B gewählt; eine budgetbegründete Wahl A fehlt. K3: Die Überschreitung des Gesamtbudgets durch B wird nicht genannt."
+  },
+  {
+    "id": "UV007",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1
+    ],
+    "begruendung": "K1: Rad ist als tatsächlich genutztes Verkehrsmittel falsch. K2: Der platte Reifen als Grund ist richtig genannt; die Kriterien werden unabhängig geprüft."
+  },
+  {
+    "id": "UV036",
+    "status": "Kontext fehlt",
+    "punkte": [],
+    "begruendung": "Nur zur Passung der Mehrfachwahlbewertung: Lernziel, Bewertungsregel und Zahl richtiger Optionen fehlen. Diese konkrete Passung lässt sich nicht prüfen; keine allgemeine Validitätsbewertung."
+  },
+  {
+    "id": "UV024",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "K1: Drei Fünftel der Befragten ist richtig. K2: Die Aussage wird ausdrücklich auf die Befragung begrenzt. Die politische Ablehnung des Radwegs ist für diese Kriterien unerheblich."
+  },
+  {
+    "id": "UV012",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "K1: Vier Zentimeter mehr mittlere Länge der Dunkelgruppe ist richtig. K2: Die Aussage wird ausdrücklich auf diese Untersuchung begrenzt."
+  },
+  {
+    "id": "UV029",
+    "status": "Beibehalten",
+    "punkte": [],
+    "begruendung": "Nur zu unbeabsichtigten Antwortsignalen: Die neutrale Schaltfläche und der Alternativtext geben laut Beschreibung keine verlangte Interpretation vorweg. Diese Eigenschaft kann beibehalten werden; keine allgemeine Validitätsfreigabe."
+  },
+  {
+    "id": "UV017",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: Beide Grundpreise sind richtig. K2: A wird mit 6 € unter dem 8-€-Budget begründet. K3: Der günstigere Grundpreis von B bei insgesamt überschrittenem Budget wird ausdrücklich erklärt."
+  },
+  {
+    "id": "UV005",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1
+    ],
+    "begruendung": "K1: Bus ist das tatsächliche Verkehrsmittel. K2: Der platte Reifen wird richtig als Grund genannt."
+  }
+]

@@ -2,6 +2,10 @@
 
 Stand 22.10.2026 · **GC-EXTENDED-QUESTION-TYPES-01**. Gilt für neue und überarbeitete GradeCrew-Testseiten, Aufgabenprototypen, Remy-/Emmi-Entwürfe und adaptive Übungen. Dieser Leitfaden sichert Erkenntnisse; er installiert keinen Generator, importiert keine Inhalte und erteilt keine Deploymentfreigabe. Martins aktueller Auftrag betrifft Testseiten, nicht kanonisches Staging oder Schul-Live.
 
+## Lernziele, Testgüte und Korrektur
+
+Für Remy, Emmi und Wilma liegt ein gemeinsamer [Fundus zur Testgüte](testguete/README.md) mit [Prüfplan und Arbeitsaufträgen](testguete/praxis.md) vor. Vor einer Aufgabenänderung nennen, welche selbstständige Leistung jeder Punkt verlangt. Prüfen, ob eine fachfremde Hürde oder ein Lösungshinweis diesen Schluss verzerrt. Nach der Änderung mindestens eine richtige Alternative, eine Teilantwort und eine technisch unklare Abgabe am gültigen Raster prüfen. Die [digitalen Gegenproben](testguete/digital.md) und [Korrekturbeispiele](testguete/korrektur.md) sind Wissensgrundlagen für die fachliche Prüfung. Die Laufzeitnutzung wird getrennt nachgewiesen.
+
 ## Vor jeder passenden Aufgabe
 
 1. Lernziel, Zielgruppe und Modus benennen: Erkunden, unterstützt üben oder unabhängig prüfen.

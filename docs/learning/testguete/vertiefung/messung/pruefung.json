@@ -1,0 +1,41 @@
+{
+  "zeit_utc": "2026-12-30T23:23:53.843290+00:00",
+  "status": "bestanden",
+  "geprueft": [
+    "Alle JSON-Dateien parsebar",
+    "Quellenfelder und Zugangsangaben",
+    "Eindeutige V- und MV-IDs",
+    "Keine normalisierten URL-Duplikate zum Stammregister",
+    "Quellenverweise auf bestehende und neue IDs",
+    "Eine Befundprüfung pro Regel",
+    "24 nummerierte Themen und Quellenkorrektur",
+    "Lokale Verweise der Lesefassung",
+    "Keine Semikolons oder erklärenden Doppelpunkte in der Lesefassung",
+    "Drei ausdrücklich synthetische Modellrechnungen"
+  ],
+  "umfang": {
+    "neue_quellen": 14,
+    "regeln": 25,
+    "befundpruefungen": 25,
+    "altquellenpruefungen": 7,
+    "schwierige_faelle": 0
+  },
+  "grenze": "Struktur- und Rechenprüfung durch denselben Fachauftrag. Unabhängige Quellen- und Rollenprüfung, Integration und Commit/Push erfolgen im Hauptchat.",
+  "ergaenzung_gegenpaare": {
+    "zeit_utc": "2026-12-30T23:29:52.394652+00:00",
+    "status": "bestanden",
+    "familien": 25,
+    "varianten": 50,
+    "regeln_abgedeckt": 25,
+    "geprueft": [
+      "Array-Schema und eindeutige Familien- und Varianten-IDs",
+      "Genau ein konkretes Gegenpaar je MV-Regel",
+      "Je ein Beibehalten und Ändern je Familie",
+      "Kontext, Rollenbezug, Quellen und individuelle Ergebnisbegründungen",
+      "Explizite Kennzeichnung aller Familien als synthetisch",
+      "Keine wörtliche Wiederholung von Handlung oder Gegenprobe als Fall",
+      "Fünf Rechenbeispiele aus gesetzten Punktlisten, Häufigkeiten oder Modellvarianzen"
+    ],
+    "grenze": "Eigenprüfung. Vorgegebene illustrative Softwareausgaben sind keine neu berechneten oder beobachteten Testkennwerte. Die 50 Varianten sind keine 50 unabhängigen fachlichen Familien und keine unabhängige Rollenabnahme."
+  }
+}

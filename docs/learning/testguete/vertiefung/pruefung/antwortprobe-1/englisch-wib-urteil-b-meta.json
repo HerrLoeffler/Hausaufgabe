@@ -1,0 +1,33 @@
+{
+  "task_id": "GC-PEDAGOGY-KB-01",
+  "pruefung": "Zweite getrennte kriteriumsweise Gegenprüfung, Englisch/Wirtschaft und Beruf, Antwortprobe 1",
+  "gelesene_fachliche_datei": "docs/learning/testguete/vertiefung/pruefung/antwortprobe-1/englisch-wib-eingaben.json",
+  "sha256": "3516ca3ab5abb275162bf15f4807892a214cd0f6b93b366346924f5cf6bc27f6",
+  "anzahl_eingaben": 113,
+  "anzahl_familien": 10,
+  "requested": {
+    "model": "gpt-6.1-sol",
+    "reasoning_effort": "high",
+    "beleg": "Delegierter Auftrag: vom Nutzer parallel mit Sol/high autorisiert."
+  },
+  "actual": {
+    "model": "unknown",
+    "reasoning_effort": "unknown",
+    "beleg": "Keine verifizierbare Runtime-Kennung für Modell und Aufwand verfügbar; keine Gleichsetzung mit requested."
+  },
+  "gelesene_koordination": [
+    "START_HERE.md auf GitHub main (Blob 29d84403a3f4021086388b6b66dba3f9e7fe6007)",
+    "Lokale AGENTS.md",
+    "Lokale docs/CHAT_CONTRACT.md"
+  ],
+  "methode": "Alle 113 synthetischen Antworten anhand des jeweils vollständig bereitgestellten Aufgaben-/Bewertungsvertrags kriteriumsweise beurteilt; Ausgabe in Eingabereihenfolge und Rubrikreihenfolge. Je Familie identische Vertragsfassung strukturell bestätigt. Danach ausschließlich Vollständigkeit, IDs, Vektorlängen, Punktwerte und Statuslogik geprüft.",
+  "grenzen": [
+    "Fachlich ausschließlich englisch-wib-eingaben.json gelesen; keine familien.json, Erwartungsvektoren, getrennten Schlüssel, anderen fachlichen Dateien oder fremden Urteile gelesen.",
+    "Sachlösungen im ausdrücklich bereitgestellten Bewertungsvertrag sind bekannte Korrekturvorgabe; kein Abgleich mit verdeckten Antwort-Erwartungsvektoren und keine Erfolgsquote.",
+    "Sprachrichtigkeit ausschließlich gemäß konkretem Kriterium bewertet; Kriterien und zulässige Folgefehler getrennt berücksichtigt.",
+    "Offen/null ausschließlich bei der technisch nicht übertragenen C-Originalzeile in WB-EN04-11; bestätigte Leerantworten, Widersprüche und fachlich falsche Antworten bleiben beurteilbar.",
+    "Synthetische Aufgaben und Antworten; keine Aussage über reale Lernleistungen, tatsächliche Unterrichtsvorbereitung oder Produkt-/Laufzeitfreigabe.",
+    "Keine Git-Mutation, Produktänderung, Provideraktion oder weiteren Agenten; nur die beiden beauftragten lokalen Ergebnisdateien geschrieben.",
+    "Keine privaten Denkprotokolle gespeichert; Begründungen nennen ausschließlich kurze prüfbare Ergebnisbefunde."
+  ]
+}

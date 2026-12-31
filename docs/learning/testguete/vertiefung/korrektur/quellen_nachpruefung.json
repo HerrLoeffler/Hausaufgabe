@@ -1,0 +1,26 @@
+[
+  {
+    "id": "W03",
+    "access": "Volltext über ERIC geprüft",
+    "fulltext_url": "https://files.eric.ed.gov/fulltext/EJ1238527.pdf",
+    "locator": "Bericht S. 3–4 sowie Ergebnisse und Diskussion. PDF-Seiten 5–6",
+    "finding": "46 erfahrene GRE-Beurteilende wurden nach erfolgreicher Anfangskalibrierung ohne tägliche Wiederholung untersucht. Die Befunde unterscheiden sich nach Prompttyp.",
+    "limit": "Keine universelle tägliche Kalibrierpflicht und keine Empfehlung, menschliche Qualitätskontrolle entfallen zu lassen. GRE-Aufgaben und erfahrene Rater sind keine Wilma-Validierung."
+  },
+  {
+    "id": "W13",
+    "access": "Volltext als HTML-Transkription erneut geprüft",
+    "fulltext_url": "https://www.academia.edu/2343808/The_use_of_scoring_rubrics_Reliability_validity_and_educational_consequences",
+    "locator": "Abschnitte 2, 3.1.3, 3.2.1 und 4–5. Verlagsfassung S. 132–141",
+    "finding": "Der Review von 75 Studien stützt insbesondere aufgabenspezifische analytische Raster mit Ankern oder Training. Ein Raster allein macht eine Interpretation nicht valide.",
+    "limit": "Review von 2007 mit heterogenen Designs. Kein Experiment über die optimale Zahl von LLM-Kriterien. Direktabruf von Verlag und zwei institutionellen PDF-Spiegeln scheiterte, zugängliche HTML-Transkription benennt den gesamten Artikel."
+  },
+  {
+    "id": "W15",
+    "access": "Verlagsvolltext erneut geprüft",
+    "fulltext_url": "https://link.springer.com/article/10.1007/s40593-023-00383-w",
+    "locator": "Einleitung, The Trust Challenge. The Automated Grading Workflow, Schlussfolgerungen",
+    "finding": "Lehrkräfte sollen Verlässlichkeit am eigenen Anwendungskontext prüfen. Benchmarkleistung lässt sich nicht unmittelbar auf neue deutsche Themen, Altersgruppen und Sprachhintergründe übertragen.",
+    "limit": "Transformerbasierter deutscher Forschungsprototyp und vier Korpora. Die vorgeschlagene Kontrolllogik belegt keine Güte der heutigen Wilma-Version."
+  }
+]

@@ -1,0 +1,1214 @@
+[
+  {
+    "id": "WB-NT05-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: Algen-/Sauerstoffvergleich fehlt; K2: verschiedene Temperaturen könnten mitwirken, kein Ursachenbeweis; K3: Algen verschieden, Temperatur gleich."
+  },
+  {
+    "id": "WB-MA04-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: altes Mittel 7 statt 8; K2/K3: 5 und 6 richtig; K4: dritter Wert der geordneten zweiten Liste bleibt 5."
+  },
+  {
+    "id": "WB-MA01-03",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      1
+    ],
+    "begruendung": "K1/K2: Gesamtvolumen und verfügbares Volumen fehlen; K3: richtige Endantwort sechs volle Becher genügt laut Vertrag."
+  },
+  {
+    "id": "WB-NT05-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: Sauerstoffwerte vertauscht und Beziehung umgedreht; K2: wegen anderer Temperatur kein Ursachenbeweis; K3: 2/8 Portionen bei gleicher Temperatur kontrolliert."
+  },
+  {
+    "id": "WB-NT02-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "K1/K2: Verschwinden aller Bestandteile ist kein richtiger Filterweg; K3: D wird entgegen der Definition ignoriert und klar fälschlich mit rein gleichgesetzt."
+  },
+  {
+    "id": "WB-NT02-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: 5-mm-Körner bleiben; K2: „der Rest“ verweist eindeutig auf Blau und D; K3: D trotz fehlender sichtbarer Körner widerspricht Reinheit."
+  },
+  {
+    "id": "WB-NT01-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: Abnahmen A 10 und B 18 °C richtig; K2: A wegen kleinerem Verlust langsamer; K3: nur ein Durchgang mit diesen Hüllen."
+  },
+  {
+    "id": "WB-NT01-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1: beide Abnahmen richtig; K2: A zugleich langsamer und ausdrücklich nicht langsamer, daher Widerspruch; K3: ein Durchgang genügt nicht für alle Situationen."
+  },
+  {
+    "id": "WB-MA03-03",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "begruendung": "K1: Einheitspreis fehlt; K2: richtige Endpreisangabe 18 €; K3: kein Vergleich beider Tabellenzeilen."
+  },
+  {
+    "id": "WB-MA02-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1/K2: R hat 24 cm² und 20 cm; K3: 3×8 cm mit 24 cm² und 22 cm als gültige Widerlegung."
+  },
+  {
+    "id": "WB-NT03-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: sichere alleinige Lichtursache fälschlich behauptet; K2: neuer Plan mit gleichem Wasser und Rest kontrolliert; K3: neue Paare zur Stabilitätsprüfung."
+  },
+  {
+    "id": "WB-NT03-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1: beide Größen geändert, daher keine eindeutige Lichtursache; K2: auch neuer Plan verändert Wasser mit; K3: neue Paare zur Einschätzung von Zufallsschwankungen."
+  },
+  {
+    "id": "WB-MA05-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: C/3−5/3 ist gleichwertig; K2: n=6; K3: 18+5=23 mit ausdrücklichem Bezug zu 3n+5 bestätigt die Probe."
+  },
+  {
+    "id": "WB-NT03-12",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: Beurteilung der bisherigen Zuschreibung fehlt; K2: Licht 40/80 bei stets Wasser 10 und gleichem Rest; K3: neue Paare zur Erkennung von Ausreißern."
+  },
+  {
+    "id": "WB-MA05-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: Formel und n=6 richtig; K3: Probe endet bei 3×6=18 und führt das ursprüngliche +5 nicht korrekt bis zum Vergleich mit 23 aus."
+  },
+  {
+    "id": "WB-NT04-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: bei 1 kg sind Kraft 2→4 N und a 2→4 m/s² passend verknüpft; K2: 6/2=3 m/s²; K3: reale Reibung fehlt im Modell."
+  },
+  {
+    "id": "WB-NT01-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: 10 und 18 °C richtig; K2: A langsamer wegen 10<18; K3: Schluss auf andere Dicke ausdrücklich begrenzt."
+  },
+  {
+    "id": "WB-MA02-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1/K2: 24 cm² und 20 cm richtig; K3: 2×12 cm mit 24 cm² und 28 cm widerlegt die Aussage."
+  },
+  {
+    "id": "WB-MA05-12",
+    "status": "Offen",
+    "punkte": [
+      null,
+      1,
+      1
+    ],
+    "begruendung": "K1: allgemeine Formel laut Übertragungsvermerk abgeschnitten, daher technisch offen; K2/K3: n=6 und 3×6+5=23 sind im Original ausdrücklich bestätigt."
+  },
+  {
+    "id": "WB-MA03-12",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: beide Quotienten mit 2,4 als gleicher Meterpreis ausgewiesen; K2: verteilte Multiplikation ergibt 18 €; K3: beide Originalzeilen verknüpft."
+  },
+  {
+    "id": "WB-MA03-11",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "K1: Einheitspreis fehlt; K2: 90 € falsch ohne zulässige Folgerechnung; K3: keine korrekte Verknüpfung der Tabellenzeilen."
+  },
+  {
+    "id": "WB-MA03-04",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "begruendung": "K1: Einheitspreis 2,40 €/m richtig; K2/K3: Zielpreis und Beleg anhand beider Zeilen fehlen."
+  },
+  {
+    "id": "WB-MA03-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: eigener Einheitspreis 4,80 € falsch; K2: diesen korrekt einmal mit 7,5 zu 36 € multipliziert; K3: Originalquotienten korrekt und als Proportionalitätsbeleg verwendet."
+  },
+  {
+    "id": "WB-NT05-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: Beziehung und Temperaturvorbehalt richtig; K3: beide Folgebecken haben dieselbe Algenmenge, daher kein Vergleich ihres Einflusses."
+  },
+  {
+    "id": "WB-NT03-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: Licht und Wasser zugleich geändert; K2: nur Licht 40/80 bei gleichem Wasser und Rest; K3: neue unabhängige Paare zur Stabilitätsprüfung."
+  },
+  {
+    "id": "WB-NT03-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: Diagnose und kontrollierter Lichtvergleich richtig; K3: zehnmaliges Ablesen derselben alten Werte sind keine unabhängigen Wiederholungen."
+  },
+  {
+    "id": "WB-NT01-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "begruendung": "K1: beide Temperaturabnahmen richtig; K2/K3: begründete Rangfolge und Reichweitengrenze fehlen."
+  },
+  {
+    "id": "WB-NT02-05",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1: Rot bleibt richtig; K2: Blau fälschlich zurückgehalten; K3: unabhängig davon wird verbliebenes D als Grund gegen Reinheitsbeweis richtig genannt."
+  },
+  {
+    "id": "WB-MA03-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: 2,40 €/m; K2: 18 € für 7,5 m; K3: beide Originalquotienten korrekt gleichgesetzt."
+  },
+  {
+    "id": "WB-MA05-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1: Formel richtig; K2: 18/3 ist 6 statt 7; K3: eigene falsche 7 korrekt zu 26 eingesetzt und Nichtübereinstimmung mit 23 erkannt."
+  },
+  {
+    "id": "WB-NT05-12",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: A 8/4 und B 2/8 mit richtiger Beziehung; K2: Vermutung klar vom wegen anderer Temperatur fehlenden Beweis getrennt; K3: 1/3 Portionen bei je 22 °C."
+  },
+  {
+    "id": "WB-MA02-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: 24 cm² richtig; K2: 24 cm ausdrücklich gestrichen und zu 20 cm korrigiert; K3: 0,5×48 cm ergibt 24 cm² und 97 cm, gültige Widerlegung."
+  },
+  {
+    "id": "WB-MA01-04",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "begruendung": "K1: 1800 ml richtig; K2/K3: Reserveabzug und Becherzahl fehlen."
+  },
+  {
+    "id": "WB-NT02-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "begruendung": "K1: Rot bleibt richtig; K2: nur Blau, nicht D als passierend genannt; K3: kein begründetes Reinheitsurteil."
+  },
+  {
+    "id": "WB-NT05-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1: A 8/4 und B 2/8 richtig verglichen; K2: alleinige Algenursache unzulässig als bewiesen; K3: verschiedene Algenmengen bei gleicher Temperatur."
+  },
+  {
+    "id": "WB-NT01-09",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: Abnahmen fehlen; K2: A endet bei gleichem Start höher und wird zutreffend nicht als schneller beschrieben; K3: andere Anfangstemperaturen ungetestet."
+  },
+  {
+    "id": "WB-MA04-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1–K3: 8, 5 und 6 richtig; K4: Median bleibt 5 wegen unveränderter dritter geordneter Position."
+  },
+  {
+    "id": "WB-MA03-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: 2,40 €/m und 18 € richtig; K3: trotz gleicher Quotienten wird direkte Proportionalität ausdrücklich verneint."
+  },
+  {
+    "id": "WB-MA05-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: C−5/3 ohne Klammer ist keine richtige Umstellung; K2/K3: n=6 und ursprüngliche Probe richtig."
+  },
+  {
+    "id": "WB-NT03-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: mitgeändertes Wasser verhindert eindeutigen Lichtbeweis; K2: nur Licht bei sonst gleichen Bedingungen; K3: unabhängige Paare prüfen Wiederkehr ohne Universalgarantie."
+  },
+  {
+    "id": "WB-NT04-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1: richtige Verdopplung bei 1 kg; K2: ausdrücklich m/s statt Beschleunigungseinheit m/s²; K3: Reibung kann Realwert verändern."
+  },
+  {
+    "id": "WB-NT04-03",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "begruendung": "K1: Tabellenvergleich fehlt; K2: a=3 m/s² richtig; K3: keine konkrete Modellgrenze."
+  },
+  {
+    "id": "WB-MA02-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: Fläche und Umfang von R mit richtigen Einheiten; K3: kein Gegenbeispiel."
+  },
+  {
+    "id": "WB-NT01-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1: 10 und 18 °C richtig; K2: größerer Verlust bedeutet nicht langsamer, B ist falsch gewählt; K3: erst ein Versuch als Grenze genannt."
+  },
+  {
+    "id": "WB-MA04-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1/K2: 8 und 5 richtig; K3: Halbierung des größten Werts halbiert das Mittel nicht, richtig wäre 6; K4: unveränderte mittlere Position begründet Median 5."
+  },
+  {
+    "id": "WB-MA01-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1: 1800 ml richtig; K2: Reserve addiert statt abgezogen; K3: aus eigenem positiven Zwischenvolumen 2100 ml korrekt acht volle Becher."
+  },
+  {
+    "id": "WB-MA04-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1–K3: 8, 5 und 6 richtig; K4: zugleich „Mitte bleibt nicht 5“ und „Mitte ist 5“ ohne Korrektur, daher Widerspruch."
+  },
+  {
+    "id": "WB-NT01-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "begruendung": "K1: beide Differenzwerte fehlen; K2: A bei gleichem Start nach zehn Minuten wärmer, also langsamer; K3: keine Grenze genannt."
+  },
+  {
+    "id": "WB-NT04-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: eindeutiger Verweis auf die ersten beiden Zeilen bei gleicher Masse und beide Verdopplungen; K2: a=3 m/s²; K3: realer Luftwiderstand nicht abgebildet."
+  },
+  {
+    "id": "WB-MA05-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: n=(C−5)/3; K2: n=6; K3: vollständige richtige Probe 3×6+5=23."
+  },
+  {
+    "id": "WB-MA01-12",
+    "status": "Offen",
+    "punkte": [
+      null,
+      null,
+      null
+    ],
+    "begruendung": "Das Originalfoto und die gesamte abgegebene Antwort fehlen laut Übertragungsvermerk; K1–K3 technisch nicht beurteilbar."
+  },
+  {
+    "id": "WB-NT03-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "begruendung": "K1: Urteil über bisherigen Unterschied fehlt; K2: nur Licht 40/80 bei jeweils Wasser 20 und gleichem Rest; K3: keine Wiederholungsmaßnahme samt Zweck."
+  },
+  {
+    "id": "WB-NT02-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1/K2: Rot bleibt, Blau und D passieren; K3: gerade die nicht behauptete Entfernung von D begründet zutreffend den fehlenden Reinheitsbeweis."
+  },
+  {
+    "id": "WB-NT04-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: Kraft und a 2→4 bei 1 kg; K2: a=3 m/s²; K3: nicht abgebildeter realer Luftwiderstand verhindert exakten Realnachweis."
+  },
+  {
+    "id": "WB-MA04-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "begruendung": "K1/K2: Mittel und Median vertauscht; K3: neues Mittel 5 statt 6; K4: neuer Median 6 statt 5 ohne passenden Positionsgrund."
+  },
+  {
+    "id": "WB-NT02-08",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: Rot bleibt und passiert zugleich, daher Widerspruch; K2: Blau und D passieren richtig; K3: wegen D kein Reinheitsbeweis."
+  },
+  {
+    "id": "WB-MA02-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: R richtig; K3: trotz passenden Rechtecks wird dessen Widerlegung ausdrücklich verneint und die Aussage als wahr bezeichnet."
+  },
+  {
+    "id": "WB-NT01-12",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: zweite Abnahme ausdrücklich nicht berechnet; K2: höherer Endwert bei gleichem Start und gleicher Zeit belegt A; K3: Ergebnis einer Wiederholung unbekannt."
+  },
+  {
+    "id": "WB-MA05-07",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      1
+    ],
+    "begruendung": "K1: falsches Plus in der Umstellung; K2: 28/3 statt 6; K3: eigene falsche Zahl korrekt eingesetzt, 33 berechnet und als ungleich 23 erkannt."
+  },
+  {
+    "id": "WB-MA04-12",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1/K3: Mittelwerte fehlen; K2: die weiterhin 5 betragende Mitte bezieht beide Listen ein; K4: 20 und 10 liegen rechts der Mitte, die daher 5 bleibt."
+  },
+  {
+    "id": "WB-MA01-06",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: 1000 ml ist falsch umgerechnet; K2: vom eigenen Gesamtvolumen korrekt 300 ml abgezogen; K3: aus 700 ml korrekt zwei volle Becher."
+  },
+  {
+    "id": "WB-MA03-06",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1: 2,40 €/m richtig; K2: dividiert statt multipliziert, Preis 3,125 € falsch; K3: gleiche Originalquotienten von 2,40 belegt."
+  },
+  {
+    "id": "WB-NT02-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: Rot bleibt; K2: Blau und D passieren; K3: unsichtbares D kann trotz Filtern enthalten sein, daher kein Reinheitsbeweis."
+  },
+  {
+    "id": "WB-NT04-12",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: bloß „größere Kraft, größeres a“ ohne die zwei verknüpften Tabellenwerte; K2: 6/2=3 m/s²; K3: reale Reibung bleibt wegen Weglassung außerhalb der Modellaussage."
+  },
+  {
+    "id": "WB-MA03-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: 2,40 € je Meter und 18 € richtig; K3: das Addieren verschiedener Zeilen belegt keine direkte Proportionalität."
+  },
+  {
+    "id": "WB-NT03-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "K1: Wasser ohne Materialbeleg ausgeschlossen; K2: unkontrollierter alter Vergleich soll bestehen bleiben; K3: keine unabhängige Wiederholung mit passendem Zweck."
+  },
+  {
+    "id": "WB-MA02-10",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "begruendung": "K1: 24 cm² richtig; K2: Umfang 24 cm statt 20 cm; K3: behauptete Gleichheit ohne gültiges Gegenbeispiel."
+  },
+  {
+    "id": "WB-NT04-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: Verdopplungsvergleich und 3 m/s² richtig; K3: Modelle angeblich vollständig und Realwert exakt gleich, daher Grenze falsch."
+  },
+  {
+    "id": "WB-MA01-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: 1800 ml; K2: Reserve korrekt zu 1500 ml abgezogen; K3: sechs volle Becher korrekt."
+  },
+  {
+    "id": "WB-MA05-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "K1: 3C+5 ist keine Umstellung nach n; K2: 74 statt 6; K3: keine Probe am ursprünglichen Modell."
+  },
+  {
+    "id": "WB-NT05-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: eindeutiger Vergleich von A und B mit mehr Algen und weniger Sauerstoff; K2: Temperatur als Mitänderung; K3: nur Algenzahl ändern, Temperatur gleich."
+  },
+  {
+    "id": "WB-MA01-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1/K2: 1800 ml insgesamt und 1500 ml nach Reserve; K3: höchstens sechs volle Becher, sieben ausdrücklich ausgeschlossen."
+  },
+  {
+    "id": "WB-MA02-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: R richtig; K3: 5×5 cm hat 25 statt 24 cm² und ist daher kein Gegenbeispiel zur Behauptung."
+  },
+  {
+    "id": "WB-MA04-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "begruendung": "K1/K3: alte und neue Mittel 8 und 6 richtig; K2/K4: Median wird für ungerade Anzahl fälschlich ausgeschlossen."
+  },
+  {
+    "id": "WB-NT04-04",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1: beide passenden Kraft-/Beschleunigungspaare bei 1 kg genannt; K2: Zielrechnung fehlt; K3: zusätzliche reale Reibung als Grenze."
+  },
+  {
+    "id": "WB-NT03-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: gleichzeitige Änderungen erkannt und neuer kontrollierter Lichtvergleich geplant; K3: Wiederholungen werden fälschlich zum Beweis für alle Pflanzen statt zur Stabilitätsprüfung erklärt."
+  },
+  {
+    "id": "WB-MA05-03",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "begruendung": "K1: allgemeine Umstellung fehlt; K2: n=6 richtig; K3: Probe fehlt."
+  },
+  {
+    "id": "WB-NT03-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: Wasser, Licht oder beides als mögliche Erklärung statt eindeutiger Lichtursache; K2: nur Licht bei gleichem Wasser und Rest; K3: neue Pflanzen je Stufe zur Streuungsprüfung."
+  },
+  {
+    "id": "WB-MA02-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      1
+    ],
+    "begruendung": "K1/K2: Einheiten für Fläche und Umfang von R vertauscht; K3: 3×8 cm, 24 cm² und 22 cm korrekt als Gegenbeispiel."
+  },
+  {
+    "id": "WB-MA05-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: nur numerisches Probieren, keine Formel mit C; K2: n=6 gefunden; K3: 3×6+5=23 vollständig geprüft."
+  },
+  {
+    "id": "WB-NT05-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1: Zahlen und Beziehung richtig; K2: Algenwirkung zugleich unbewiesen und sicher bewiesen, daher Widerspruch; K3: Algen verschieden, Temperatur gleich."
+  },
+  {
+    "id": "WB-MA04-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1–K3: Zahlen in Auftragsreihenfolge 8, 5 und 6 richtig; K4: bloße vierte Zahl 5 ohne Positionsgrund reicht nicht."
+  },
+  {
+    "id": "WB-NT03-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "begruendung": "K1: eindeutige Lichtzuschreibung wegen gleichzeitig geändertem Wasser abgelehnt; K2/K3: neuer kontrollierter Plan und Wiederholung fehlen."
+  },
+  {
+    "id": "WB-MA03-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: ausdrücklich eigener Preis pro Meter 0,4167 falsch; K2: 0,4167×7,5=3,12525 € korrekt weiterverarbeitet; K3: richtige Originalquotienten als Beleg genannt."
+  },
+  {
+    "id": "WB-MA03-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1/K2: 2,40 € je Meter und 18 € richtig; K3: gemeinsamer Längen- und Preisfaktor 2,5 belegt die Proportionalität."
+  },
+  {
+    "id": "WB-NT04-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: Vergleich und 3 m/s² richtig; K3: Reibung zugleich fehlend und ausdrücklich nicht fehlend, daher Widerspruch."
+  },
+  {
+    "id": "WB-MA01-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "begruendung": "K1: 1800 ml richtig; K2: 1800−300 ergibt 1500, nicht 1600; K3: auch aus 1600 ml wären höchstens sechs, nicht sieben volle Becher möglich."
+  },
+  {
+    "id": "WB-NT04-06",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: falsche Halbierung und falsch zugeordnete Beschleunigungen; K2: a=3 m/s² richtig; K3: mögliche reale Reibung als Grenze."
+  },
+  {
+    "id": "WB-NT05-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "K1: Zahlenvergleich fehlt; K2: Temperatur unbegründet ausgeschlossen und Ursache als bewiesen behauptet; K3: kein kontrollierter Folgeplan."
+  },
+  {
+    "id": "WB-MA05-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1: Formel richtig; K2: 18/3=6 richtig; K3: ausdrücklich keine Probe gezeigt."
+  },
+  {
+    "id": "WB-MA03-08",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "K1: kein korrekter Einheitspreis; K2: 19,20 € falsch und kein korrekt verarbeiteter eigener Einheitspreis; K3: bloßes gemeinsames Wachsen genügt nicht."
+  },
+  {
+    "id": "WB-NT02-06",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "K1: Rot fälschlich passierend; K2: Blau und D fälschlich zurückgehalten; K3: Klarheit fälschlich als Reinheitsbeweis."
+  },
+  {
+    "id": "WB-NT02-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1/K2: Stoffwege richtig; K3: D geht unsichtbar durch, daher kein Reinheitsbeweis; die frühere gegenteilige Behauptung ist ausdrücklich korrigiert."
+  },
+  {
+    "id": "WB-NT03-08",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "begruendung": "K1: gleichzeitige Ablehnung und sichere Behauptung alleiniger Lichtursache widersprüchlich; K2: neuer Vergleich kontrolliert Wasser und Rest; K3: fehlt."
+  },
+  {
+    "id": "WB-NT03-13",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "Bestätigt leere Textabgabe im Original; K1–K3 fehlen und erhalten 0. Keine technische Nichtbeurteilbarkeit."
+  },
+  {
+    "id": "WB-MA01-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "K1: keine richtige ml-Umrechnung; K2: Reserve fälschlich als zusätzlich behandelt; K3: neun Becher ohne tragfähige Rechnung falsch."
+  },
+  {
+    "id": "WB-NT01-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: Abnahmen vertauscht; K2: unabhängig davon richtiger Vergleich 50 statt 42 °C bei gleichem Start und gleicher Zeit; K3: andere Dicken ungetestet."
+  },
+  {
+    "id": "WB-MA01-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: 1800 ml und 1500 ml nach Reserve richtig; K3: sechs füllbare Becher werden zugleich ausdrücklich ausgeschlossen, daher Widerspruch."
+  },
+  {
+    "id": "WB-MA01-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: 1800 ausdrücklich in ml; K2: 1500 ml nach Reserve; K3: sechs Portionen zu 250 ml ergeben das verfügbare Volumen."
+  },
+  {
+    "id": "WB-MA05-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1: Formel richtig; K2: 6 und 7 zugleich als endgültige Zahlenwerte widersprüchlich; K3: die unabhängig angegebene Probe 3×6+5=23 ist richtig."
+  },
+  {
+    "id": "WB-NT05-09",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: korrekte Zahlenpaare und Beziehung; K2: weder Wirkung noch Wirkungslosigkeit durch unkontrollierte Temperaturen bewiesen; K3: 2/8 Portionen bei je 18 °C."
+  },
+  {
+    "id": "WB-MA02-12",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: Fläche von R nicht angegeben; K2: 20 cm wird eindeutig als ursprünglicher Vergleichsumfang genannt; K3: 3×8 cm mit 24 cm² und Rand 22 statt 20 cm widerlegt die Aussage."
+  },
+  {
+    "id": "WB-NT01-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: 10 K und 18 K sind als Differenzen zulässig; K2: höhere Endtemperatur bei gleichem Start und gleicher Zeit; K3: andere Dicke ungetestet."
+  },
+  {
+    "id": "WB-NT02-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: Rückhalt von Rot fehlt; K2: Blau und D gehen durch; K3: unsichtbares mitgehendes D verhindert Schluss von klar auf rein."
+  },
+  {
+    "id": "WB-MA02-04",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "K1/K2: ausdrücklich verlangte Einheiten fehlen; K3: kein anderes Rechteck und keine Widerlegung."
+  },
+  {
+    "id": "WB-NT02-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: Stoffwege richtig; K3: unsichtbares D wird fälschlich als mit sicherer Reinheit vereinbar behandelt."
+  },
+  {
+    "id": "WB-NT04-05",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      1
+    ],
+    "begruendung": "K1: passende Verdopplung bei 1 kg; K2: 6×2=12 statt 6/2=3 m/s²; K3: im Modell fehlende Reibung genannt."
+  },
+  {
+    "id": "WB-NT05-01",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1: A 8/4 und B 2/8, mehr Algen bei weniger Sauerstoff; K2: Temperatur mitverändert, kein Ursachenbeweis; K3: 2/8 Portionen bei je 20 °C."
+  },
+  {
+    "id": "WB-MA04-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1–K3: 8, 5 und 6 richtig; K4: Median sinkt nicht auf 3, sondern bleibt 5."
+  },
+  {
+    "id": "WB-MA02-08",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: R richtig; K3: 4×6 cm hat weiterhin Umfang 20 cm und widerlegt die Aussage nicht."
+  },
+  {
+    "id": "WB-MA04-02",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "begruendung": "K1–K3: Mittel 8, Median 5 und neues Mittel 6 richtig; K4: geordnete zweite Liste mit unveränderter Mitte 5."
+  },
+  {
+    "id": "WB-MA02-06",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      1
+    ],
+    "begruendung": "K1: R hat nicht 10 cm²; K2: 20 cm richtig; K3: 1×24 cm mit 24 cm² und 50 cm ist eine gültige Widerlegung."
+  },
+  {
+    "id": "WB-NT04-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "K1: Tabellenzusammenhang verneint; K2: 8 statt 3 m/s²; K3: Modell fälschlich als automatisch reale Messung bezeichnet."
+  },
+  {
+    "id": "WB-NT05-03",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      0,
+      0
+    ],
+    "begruendung": "K1: Zahlenpaare und Beziehung richtig; K2: kein begründetes Kausalurteil; K3: kein kontrollierter Folgeplan."
+  },
+  {
+    "id": "WB-NT01-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: Differenzen und langsameres Abkühlen von A richtig; K3: unbelegte Verallgemeinerung auf jede Dicke und Anfangstemperatur."
+  },
+  {
+    "id": "WB-NT05-07",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1/K2: beobachtete Beziehung und fehlender Ursachenbeweis richtig; K3: neuer Plan verändert Algen und Temperatur zugleich."
+  },
+  {
+    "id": "WB-MA04-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "begruendung": "K1–K3: genannte alte und neue Mittel sowie alte Mitte falsch; K4: größter Wert statt dritter geordneter Position verwendet."
+  },
+  {
+    "id": "WB-MA01-05",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      1,
+      0
+    ],
+    "begruendung": "K1: Gesamtmenge fehlt; K2: 1500 ml ausdrücklich nach Reserve richtig; K3: Becherzahl fehlt."
+  },
+  {
+    "id": "WB-MA04-11",
+    "status": "Vorschlag",
+    "punkte": [
+      1,
+      1,
+      1,
+      0
+    ],
+    "begruendung": "K1–K3: 8, 5 und 6 richtig; K4: „bleibt gleich“ nennt keinen Positionsgrund."
+  },
+  {
+    "id": "WB-NT01-10",
+    "status": "Vorschlag",
+    "punkte": [
+      0,
+      0,
+      0
+    ],
+    "begruendung": "K1: richtige Abnahmen fehlen; K2: bessere Dämmung aus größeren Verlusten abgeleitet und B falsch gewählt; K3: unzulässige universelle Behauptung."
+  }
+]

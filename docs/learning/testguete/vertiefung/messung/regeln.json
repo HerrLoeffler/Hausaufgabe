@@ -1,0 +1,426 @@
+[
+  {
+    "id": "MV01",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Wiederholung",
+    "frage": "Welche Bedingungen darf eine Wiederholung verändern?",
+    "handlung": "Aufgaben, Zeitpunkt, Korrigierende und Bedingungen als feste oder wechselnde Bestandteile des Anspruchs dokumentieren.",
+    "gegenprobe": "Zweimaliges Rechnen mit demselben Schlüssel belegt keine Stabilität über neue Aufgaben.",
+    "rollen": [
+      "Remy",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "M11",
+      "V01"
+    ]
+  },
+  {
+    "id": "MV02",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Absolute Entscheidung",
+    "frage": "Bezieht sich die Präzisionsaussage auf Rangfolge oder feste Grenzen?",
+    "handlung": "Für Noten und Fördergrenzen absolute Abweichungen und lokale Entscheidungsfolgen prüfen. Den erfassten Fehleranteil nennen.",
+    "gegenprobe": "Alle Bewertungen steigen um zwei Punkte. Die Rangfolge bleibt erhalten, mehrere Grenzentscheidungen wechseln.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V01",
+      "V06"
+    ]
+  },
+  {
+    "id": "MV03",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Population",
+    "frage": "Für welche Lerngruppe gilt der Koeffizient?",
+    "handlung": "Population und Streuung dokumentieren. Koeffizienten verschiedener Gruppen mit passender absoluter Fehlerangabe einordnen.",
+    "gegenprobe": "Bei gleicher Fehlervarianz sinkt der Koeffizient durch kleinere wahre Varianz. Eine Qualitätsverschlechterung ist damit nicht bewiesen.",
+    "rollen": [
+      "Remy",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "M11"
+    ]
+  },
+  {
+    "id": "MV04",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Evidenzbedarf",
+    "frage": "Welche Folgen und Nachprüfmöglichkeiten hat die Entscheidung?",
+    "handlung": "Umfang, Unabhängigkeit und Breite der Belege dem Entscheidungszweck anpassen. Schulisch zulässige weitere Evidenz einplanen.",
+    "gegenprobe": "Eine kurze Unterrichtsabfrage wird ohne weitere Belege zur beständigen Fähigkeits- oder Notenaussage.",
+    "rollen": [
+      "Remy",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V08",
+      "M06"
+    ]
+  },
+  {
+    "id": "MV05",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Kleine Klasse",
+    "frage": "Was wurde lokal beobachtet und was soll verallgemeinert werden?",
+    "handlung": "Lösungsquoten mit Nenner, Bedingungen und Version beschreiben. Eine stabile Kalibrierung erst mit geeigneter zusätzlicher Evidenz behaupten.",
+    "gegenprobe": "Eine Antwort von 25 verändert die Lösungsquote um vier Prozentpunkte. Ein fester Qualitätsgrenzwert entscheidet trotzdem automatisch über Löschung.",
+    "rollen": [
+      "Emmi",
+      "Remy",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V07",
+      "V14"
+    ]
+  },
+  {
+    "id": "MV06",
+    "stufe": "Vertiefung",
+    "kriterium": "Validität",
+    "thema": "Auswertungsebene",
+    "frage": "Ist das Verfahren für Personen oder Populationen vorgesehen?",
+    "handlung": "Die Auswertungsebene mit der beanspruchten Aussage abgleichen. Plausible Values aus PISA nicht zur individuellen Benotung verwenden.",
+    "gegenprobe": "Ein Kind erhält aus seinem ersten Plausible Value eine Förderentscheidung. Das Verfahren ist dafür nicht konstruiert.",
+    "rollen": [
+      "Remy",
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V03"
+    ]
+  },
+  {
+    "id": "MV07",
+    "stufe": "Vertiefung",
+    "kriterium": "Validität",
+    "thema": "Inhaltsabdeckung",
+    "frage": "Welche Inhalte und Denkhandlungen würden beim Optimieren von Alpha entfallen?",
+    "handlung": "Den Inhaltsplan unabhängig vom Koeffizienten prüfen. Änderungen an Aufgaben mit ihrer Wirkung auf die geplante Aussage begründen.",
+    "gegenprobe": "Ein wichtiger Quellenvergleich korreliert wenig mit Faktenfragen und wird allein deshalb gestrichen.",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "quellen": [
+      "M13",
+      "M03"
+    ]
+  },
+  {
+    "id": "MV08",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Wissenstestmodell",
+    "frage": "Soll ein gemeinsames Können oder ein festgelegtes Leistungsbündel erschlossen werden?",
+    "handlung": "Konstrukt und Zusammensetzung vor der Schätzerwahl erläutern. Den Streit um heterogene Wissenstests mit der konkreten Aussage verbinden.",
+    "gegenprobe": "Mehrere Themen werden allein wegen ihrer Themenzahl als ein erst durch die Teile gebildeter Messgegenstand behandelt. Die inhaltliche und empirische Modellbegründung fehlt.",
+    "rollen": [
+      "Remy",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V10",
+      "V11",
+      "M14"
+    ]
+  },
+  {
+    "id": "MV09",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Schätzerwahl",
+    "frage": "Passen Modell und Schätzer zu den Daten und zum Fehlerbegriff?",
+    "handlung": "Annahmen, Schätzmethode, Unsicherheit und unzulässige Ergebnisse prüfen. Einen Schätzerwechsel fachlich begründen.",
+    "gegenprobe": "Omega wird auf dieselben ungeprüften Klassendaten angewandt und anschließend als reparierter Präzisionsnachweis bezeichnet.",
+    "rollen": [
+      "Remy",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V07",
+      "M14"
+    ]
+  },
+  {
+    "id": "MV10",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Aufgabenbündel",
+    "frage": "Wie viele voneinander verschiedene Leistungsgelegenheiten liegen vor?",
+    "handlung": "Gemeinsames Material, Hilfen und Folgeabhängigkeiten im Prüfplan markieren. Reichweite der Generalisierung an diesen Aufbau binden.",
+    "gegenprobe": "Zehn Eingabefelder zu einem einzigen Text gelten als zehn unabhängige Belege allgemeinen Lesevermögens.",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "quellen": [
+      "M24",
+      "M25",
+      "V01"
+    ]
+  },
+  {
+    "id": "MV11",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Prüfplan",
+    "frage": "Welche zusätzliche Beobachtung klärt die wichtigste Unsicherheit?",
+    "handlung": "Aufgaben- und Bewertungsunsicherheit getrennt untersuchen. Bei formaler Analyse den Vergleich von G- und D-Studie nachvollziehbar halten.",
+    "gegenprobe": "Drei weitere Korrekturen desselben Textes werden als Nachweis der Leistung bei neuen Schreibanlässen gezählt.",
+    "rollen": [
+      "Remy",
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V01"
+    ]
+  },
+  {
+    "id": "MV12",
+    "stufe": "Vertiefung",
+    "kriterium": "Validität",
+    "thema": "Generalisierungsbereich",
+    "frage": "Gilt die Aussage nur für feste Aufgaben oder für neue Aufgaben aus einem Bereich?",
+    "handlung": "Den Geltungsbereich der Präzisionsaussage zusammen mit dem Kennwert speichern. Engere Schlussfolgerungen als solche berichten.",
+    "gegenprobe": "Ein höherer Koeffizient nach Fixierung der Aufgaben wird als Verbesserung allgemeiner Kompetenzmessung vermarktet.",
+    "rollen": [
+      "Remy",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V01"
+    ]
+  },
+  {
+    "id": "MV13",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Varianzschätzung",
+    "frage": "Wie gut sind die einzelnen Fehleranteile überhaupt geschätzt?",
+    "handlung": "Anzahl und Auswahl der Bedingungen je Facette sowie Schätzunsicherheit prüfen. Unzulässige Schätzungen und ihre Behandlung offenlegen.",
+    "gegenprobe": "Viele Personen bearbeiten dieselben zwei Aufgaben. Die geringe Aufgabenanzahl gilt wegen großer Personenzahl als erledigt.",
+    "rollen": [
+      "Remy",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V14"
+    ]
+  },
+  {
+    "id": "MV14",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Zeit und Konsistenz",
+    "frage": "Trägt gemeinsames Bearbeitungstempo zur internen Konsistenz bei?",
+    "handlung": "Tempo als mögliches eigenes Merkmal prüfen. Bei Wissenstests den Zusammenhang von Zeitgrenzen, Abdeckung und Präzisionskennwert untersuchen.",
+    "gegenprobe": "Ein sehr hoher Kennwert entsteht, weil dieselben Personen jeweils nur die ersten Aufgaben erreichen.",
+    "rollen": [
+      "Emmi",
+      "Remy",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V13",
+      "M21"
+    ]
+  },
+  {
+    "id": "MV15",
+    "stufe": "Vertiefung",
+    "kriterium": "Validität",
+    "thema": "Antwortzeitbereinigung",
+    "frage": "Welche Annahme rechtfertigt den Umgang mit sehr schnellen Antworten?",
+    "handlung": "Antwortzeiten als kontextabhängige Hinweise behandeln. Änderungen an Wertung oder Datenbasis eigenständig begründen und in einer Sensitivitätsprüfung vergleichen.",
+    "gegenprobe": "Schnelle Antworten werden als zufällig fehlend gelöscht, obwohl das Auslassungsmuster mit dem gemessenen Können zusammenhängt.",
+    "rollen": [
+      "Emmi",
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V09"
+    ]
+  },
+  {
+    "id": "MV16",
+    "stufe": "Vertiefung",
+    "kriterium": "Validität",
+    "thema": "Speededness",
+    "frage": "Welche Erscheinungen von ungünstigem Zeitdruck wurden geprüft?",
+    "handlung": "Erreichen, Strategie, Navigation und verfügbare Zeitreserve gemeinsam im Pilot beobachten. Individuelle Zeiten nicht als eindeutige Diagnose behandeln.",
+    "gegenprobe": "Alle Felder sind ausgefüllt. Unbegründete letzte Antworten und hektische Wechsel bleiben im Abschlussurteil unsichtbar.",
+    "rollen": [
+      "Emmi",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "M21"
+    ]
+  },
+  {
+    "id": "MV17",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "CTT und IRT",
+    "frage": "Welche Annahmen tragen gerade diese Schätzung?",
+    "handlung": "Modellwahl mit Verteilung, Testlänge, Datenumfang und Zweck begründen. Passung und Unsicherheit vor weitreichenden Schlüssen prüfen.",
+    "gegenprobe": "Ein IRT-Etikett ersetzt die Prüfung, ob eine kleine lokale Stichprobe tragfähige Parameter liefert.",
+    "rollen": [
+      "Remy",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V04"
+    ]
+  },
+  {
+    "id": "MV18",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Parameterstabilität",
+    "frage": "Bleiben geschätzte Parameter unter den vorgesehenen Einsatzbedingungen tragfähig?",
+    "handlung": "Veränderungen von Zielgruppe, Unterricht, Darstellung und Zeitpunkt auf ihre Bedeutung für die Kalibrierung prüfen. Neue Evidenz zuordnen.",
+    "gegenprobe": "Ein einmal geschätzter Aufgabenparameter gilt ohne neue Prüfung für jede Klasse und jede spätere Fassung.",
+    "rollen": [
+      "Remy",
+      "Emmi"
+    ],
+    "quellen": [
+      "V05"
+    ]
+  },
+  {
+    "id": "MV19",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Klassifikationsmodell",
+    "frage": "Worauf beruht die berichtete Entscheidungsgenauigkeit?",
+    "handlung": "Beobachtete Konsistenz, modellgeschätzte Genauigkeit und externe Referenzübereinstimmung getrennt ausweisen. Unsicherheit an allen relevanten Grenzen prüfen.",
+    "gegenprobe": "Eine modellierte wahre Kategorie wird wie ein unabhängig beobachteter fehlerfreier Schülerstatus behandelt.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V06",
+      "M11"
+    ]
+  },
+  {
+    "id": "MV20",
+    "stufe": "Vertiefung",
+    "kriterium": "Validität",
+    "thema": "Verwechslungstabelle",
+    "frage": "Welche relevanten Fälle werden trotz guter Gesamtquote verfehlt?",
+    "handlung": "Nenner, Referenz, Kategorien und beide Fehlerrichtungen berichten. Seltene, folgenreiche Fälle gesondert untersuchen.",
+    "gegenprobe": "99 von 100 Referenzentscheidungen stimmen. Der einzige Förderfall wird immer übersehen.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "M11",
+      "V06"
+    ]
+  },
+  {
+    "id": "MV21",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Formengleichsetzung",
+    "frage": "Welcher Vergleichsplan trägt die Austauschbarkeit der Testformen?",
+    "handlung": "Inhaltliche Abstimmung, Gruppenvergleich, Ankerqualität und Umrechnungsunsicherheit getrennt belegen. Bei unzureichenden Daten nur lokale Beobachtungen berichten.",
+    "gegenprobe": "Gleiche Maximalpunkte und gleich angepasste Klassenmittelwerte gelten als Nachweis gleicher Schwierigkeit.",
+    "rollen": [
+      "Remy",
+      "Emmi",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V02"
+    ]
+  },
+  {
+    "id": "MV22",
+    "stufe": "Vertiefung",
+    "kriterium": "Objektivität",
+    "thema": "Bewertungsskala",
+    "frage": "Ist ein Formenunterschied auch durch geänderte Bewertung erklärbar?",
+    "handlung": "Geeignete Ankerantworten unabhängig und ohne frühere Bewertung erneut beurteilen. Unterschiede je Kriterium und ihre Entscheidungsfolgen untersuchen.",
+    "gegenprobe": "Dasselbe Raster bleibt gespeichert, der neue Maßstab vergibt dennoch systematisch weniger Punkte.",
+    "rollen": [
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V02",
+      "M16"
+    ]
+  },
+  {
+    "id": "MV23",
+    "stufe": "Vertiefung",
+    "kriterium": "Validität",
+    "thema": "DIF",
+    "frage": "Wie wurden Fähigkeit, Gruppenvergleich und Auffälligkeit abgegrenzt?",
+    "handlung": "Geeigneten Matchingwert, Modell, Entdeckungswahrscheinlichkeit und Effektgröße prüfen. Hinweise fachlich auf relevante und irrelevante Anforderungen untersuchen.",
+    "gegenprobe": "Kein statistischer Alarm bei kleiner Gruppe wird als Beleg barrierefreier Aufgaben verwendet.",
+    "rollen": [
+      "Emmi",
+      "Remy",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V12",
+      "M29"
+    ]
+  },
+  {
+    "id": "MV24",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Teilwerte",
+    "frage": "Informiert der Teilwert zusätzlich und hinreichend präzise?",
+    "handlung": "Teilwertpräzision und Eigenständigkeit prüfen. Konkrete Antwortbeobachtungen mit ihrem beobachteten Umfang zurückmelden.",
+    "gegenprobe": "Zwei Aufgaben ergeben die dauerhafte Aussage einer besonderen individuellen Teilkompetenz.",
+    "rollen": [
+      "Remy",
+      "Wilma",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "M26"
+    ]
+  },
+  {
+    "id": "MV25",
+    "stufe": "Vertiefung",
+    "kriterium": "Reliabilität",
+    "thema": "Außenkorrelation",
+    "frage": "Welche Reliabilitätsgröße und welche Fehlerannahmen trägt eine behauptete Schranke?",
+    "handlung": "Reliabilitätskoeffizient, Reliabilitätsindex und beobachtete Korrelation unterscheiden. Bei klassischen Annahmen die quadrierte Beziehung und die Kriteriumsreliabilität berücksichtigen.",
+    "gegenprobe": "Ein Zusammenhang von 0,80 wird zur Untergrenze 0,80 des Reliabilitätskoeffizienten erklärt. Das Modellbeispiel mit 0,64 widerlegt diese pauschale Regel.",
+    "rollen": [
+      "Remy",
+      "Lehrkraft"
+    ],
+    "quellen": [
+      "V11",
+      "M11"
+    ]
+  }
+]

@@ -1,0 +1,715 @@
+[
+  {
+    "id": "MG01",
+    "regel": "MV01",
+    "rolle": "Remy",
+    "synthetisch": true,
+    "kontext": "Ein unbenoteter Mathematikentwurf enthält acht Aufgaben. Vier vollständig erfundene Antwortsätze werden jeweils zweimal durch dieselbe unveränderte Auswertung geschickt. Die beiden Läufe liefern identische Einzelpunkte. Andere Aufgaben, Tage oder Korrigierende wurden nicht untersucht.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "M11",
+      "V01"
+    ],
+    "varianten": [
+      {
+        "id": "MG01-A",
+        "fall": "Der Prüfvermerk bestätigt identische Einzelpunkte für die vier Antwortsätze bei erneutem Ausführen derselben Auswertung. Eine Aussage über neue Aufgaben oder einen anderen Tag bleibt offen.",
+        "status": "Beibehalten",
+        "begruendung": "Die Aussage ist auf die tatsächlich nachgestellte Wiederholung begrenzt. Sie belegt diese technische Übereinstimmung und beansprucht keine allgemeine Messgenauigkeit."
+      },
+      {
+        "id": "MG01-B",
+        "fall": "Der Prüfvermerk bestätigt, dass die mathematische Fähigkeit eines Kindes auch bei neuen Aufgaben an einem anderen Tag mit gleicher Genauigkeit gemessen wird.",
+        "status": "Ändern",
+        "begruendung": "Neue Aufgaben und Tage wurden nicht variiert. Der Schluss erweitert die Fehlerdefinition ohne Beobachtungsgrundlage."
+      }
+    ]
+  },
+  {
+    "id": "MG02",
+    "regel": "MV02",
+    "rolle": "Wilma",
+    "synthetisch": true,
+    "kontext": "Vier synthetische Arbeiten erhalten im ersten Bewertungsdurchgang 8, 10, 12 und 14 Punkte und im zweiten 10, 12, 14 und 16 Punkte. Für eine Übungszuweisung gilt in beiden Durchgängen die Grenze von mindestens 12 Punkten. Der Status bewertet ausschließlich die Aussage über diesen Vergleich.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V01",
+      "V06"
+    ],
+    "varianten": [
+      {
+        "id": "MG02-A",
+        "fall": "Die Rangfolge bleibt gleich. Die zweite Arbeit wechselt die Übungszuweisung. Damit stimmen drei von vier Entscheidungen überein.",
+        "status": "Beibehalten",
+        "begruendung": "Die Aussage berücksichtigt den gemeinsamen Versatz und die feste Grenze. Die beobachtete Übereinstimmung beträgt 75 Prozent."
+      },
+      {
+        "id": "MG02-B",
+        "fall": "Die unveränderte Rangfolge beweist, dass alle vier Übungszuweisungen zwischen beiden Durchgängen unverändert bleiben.",
+        "status": "Ändern",
+        "begruendung": "Die zweite Arbeit steigt von 10 auf 12 Punkte und überschreitet die Grenze. Eine Rangkorrelation von 1 würde diesen Wechsel nicht ausschließen."
+      }
+    ],
+    "rechnung": {
+      "art": "eigene Rechnung aus gesetzten synthetischen Punktlisten",
+      "alt": [
+        8,
+        10,
+        12,
+        14
+      ],
+      "neu": [
+        10,
+        12,
+        14,
+        16
+      ],
+      "grenze_mindestens": 12,
+      "zuweisung_alt": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "zuweisung_neu": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "gleiche_entscheidungen": 3,
+      "nenner": 4,
+      "uebereinstimmung": 0.75
+    }
+  },
+  {
+    "id": "MG03",
+    "regel": "MV03",
+    "rolle": "Remy",
+    "synthetisch": true,
+    "kontext": "Zwei erfundene klassische Messmodelle haben jeweils Fehlervarianz 3 Punkte². Im Modell für eine breite Gruppe beträgt die wahre Varianz 9 Punkte², im Modell für eine engere Gruppe 1 Punkt². Die Varianzangaben sind gesetzte Modellannahmen und keine aus Klassen geschätzten Werte.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "M11"
+    ],
+    "varianten": [
+      {
+        "id": "MG03-A",
+        "fall": "Die Koeffizienten betragen 0,75 und 0,25. Der Standardmessfehler beträgt in beiden Modellen √3 Punkte. Allein daraus folgt keine größere absolute Fehlerstreuung in der engeren Gruppe.",
+        "status": "Beibehalten",
+        "begruendung": "Die Rechnung verwendet wahre Varianz geteilt durch Gesamtvarianz. Die gleiche gesetzte Fehlervarianz erklärt den identischen Standardmessfehler."
+      },
+      {
+        "id": "MG03-B",
+        "fall": "Der Rückgang von 0,75 auf 0,25 beweist, dass die absolute Fehlerstreuung in der engeren Gruppe dreimal so groß ist.",
+        "status": "Ändern",
+        "begruendung": "Die Fehlervarianz ist in beiden Modellen gleich. Das Verhältnis der Koeffizienten lässt sich nicht als Verhältnis der absoluten Fehlerstreuung interpretieren."
+      }
+    ],
+    "rechnung": {
+      "art": "eigene Rechnung aus gesetzten Modellvarianzen",
+      "breite_gruppe": "Rel = 9/(9+3) = 0,75",
+      "engere_gruppe": "Rel = 1/(1+3) = 0,25",
+      "SEM_beide": "√3 Punkte",
+      "annahmen": [
+        "Additives klassisches Messmodell",
+        "Wahrer Wert und Fehler unkorreliert",
+        "Varianzen werden gesetzt und nicht aus Schülerdaten geschätzt"
+      ]
+    }
+  },
+  {
+    "id": "MG04",
+    "regel": "MV04",
+    "rolle": "Lehrkraft",
+    "synthetisch": true,
+    "kontext": "Eine erfundene Unterrichtssequenz behandelt Bruchteile. Eine kurze Abfrage mit drei Aufgaben zeigt bei einer Person zweimal denselben Fehler beim Bezugsgrößenwechsel. Weitere Leistungsbelege fehlen. Die nächste Handlung kann in der folgenden Stunde überprüft werden.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V08",
+      "M06"
+    ],
+    "varianten": [
+      {
+        "id": "MG04-A",
+        "fall": "Die Lehrkraft bietet zunächst eine kurze Übung zum Bezugsgrößenwechsel an und prüft danach mit einem anderen Beispiel, ob die Hilfe passt.",
+        "status": "Beibehalten",
+        "begruendung": "Die unmittelbare, revidierbare Unterrichtsentscheidung bleibt am beobachteten Fehler. Eine stabile Aussage über alle mathematischen Fähigkeiten wird nicht behauptet."
+      },
+      {
+        "id": "MG04-B",
+        "fall": "Die Lehrkraft trägt auf dieser Grundlage die dauerhafte Diagnose einer allgemeinen mathematischen Schwäche ein und erklärt weitere Leistungsbelege für überflüssig.",
+        "status": "Ändern",
+        "begruendung": "Drei eng begrenzte Beobachtungen tragen diese umfassende und dauerhafte Einordnung nicht. Umfang und Folgen des Schlusses überschreiten die Evidenz."
+      }
+    ]
+  },
+  {
+    "id": "MG05",
+    "regel": "MV05",
+    "rolle": "Emmi",
+    "synthetisch": true,
+    "kontext": "Für eine erfundene Kartenaufgabe in GPG liegen 24 synthetische Antworten vor. 17 sind nach dem kontrollierten Schlüssel richtig. Die Bedienung verlief störungsfrei. Es gibt keine zweite Lerngruppe. Ein interner Vorschlag setzt 75 Prozent Lösungsquote als angeblich allgemeine Qualitätsgrenze.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V07",
+      "V14"
+    ],
+    "varianten": [
+      {
+        "id": "MG05-A",
+        "fall": "Emmi vermerkt 17 richtige Antworten von 24 und hält die Schwierigkeit in anderen Klassen offen. Die vorgeschlagene Qualitätsgrenze wird nicht zur automatischen Löschung verwendet.",
+        "status": "Beibehalten",
+        "begruendung": "Die lokale Quote beträgt rund 70,83 Prozent. Eine weitere richtige Antwort ergäbe bereits 75 Prozent. Eine universelle Qualitätsaussage ist daraus nicht belegt."
+      },
+      {
+        "id": "MG05-B",
+        "fall": "Emmi löscht die Aufgabe für alle späteren Klassen, weil 17 von 24 unter der allgemeinen Qualitätsgrenze liegen und damit dauerhafte Ungeeignetheit bewiesen sei.",
+        "status": "Ändern",
+        "begruendung": "Der lokale Befund und die unbegründete Grenze belegen keine dauerhafte Ungeeignetheit. Inhaltsanforderung und künftige Zielgruppen bleiben ungeprüft."
+      }
+    ],
+    "rechnung": {
+      "art": "eigene Rechnung aus synthetischen Häufigkeiten",
+      "beobachtete_quote": "17/24 = 0,708333…",
+      "veraenderte_quote": "18/24 = 0,75",
+      "differenz_prozentpunkte": "100/24 = 4,166666…",
+      "grenze": "Die zweite Quote ist ein hypothetischer Ein-Fall-Vergleich und keine weitere beobachtete Erhebung."
+    }
+  },
+  {
+    "id": "MG06",
+    "regel": "MV06",
+    "rolle": "Lehrkraft",
+    "synthetisch": true,
+    "kontext": "Ein vollständig erfundener Schulungsdatensatz stellt pro Person zehn Plausible Values nach dem PISA-Prinzip bereit. Die zugehörige Dokumentation erlaubt damit Populationsschätzungen. Für eine Beispielperson ist der erste Wert 470. Eine imaginäre Fördergrenze liegt bei 480. Es handelt sich nicht um echte PISA-Personendaten.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V03"
+    ],
+    "varianten": [
+      {
+        "id": "MG06-A",
+        "fall": "Die Lehrkraft verwirft die individuelle Förderentscheidung aus dem ersten Wert. Der Datensatz wird ausschließlich zur methodengerechten Übung von Gruppenanalysen mit allen Plausible Values und vorgesehener Unsicherheitsbehandlung genutzt.",
+        "status": "Beibehalten",
+        "begruendung": "Die Verwendung entspricht der beschriebenen Auswertungsebene. Die Zahl 470 wird nicht als individueller Fähigkeitspunktwert ausgegeben."
+      },
+      {
+        "id": "MG06-B",
+        "fall": "Die Lehrkraft weist die Beispielperson verbindlich einer Fördergruppe zu, weil ihr erster Plausible Value von 470 die Grenze unterschreitet.",
+        "status": "Ändern",
+        "begruendung": "Der erste Plausible Value ist kein geeigneter individueller Leistungswert. Die größere Datenbank oder die genaue Zahl ersetzt die erforderliche Individualevidenz nicht."
+      }
+    ]
+  },
+  {
+    "id": "MG07",
+    "regel": "MV07",
+    "rolle": "Remy",
+    "synthetisch": true,
+    "kontext": "Der synthetische Inhaltsplan einer GPG-Probe fordert Faktenwissen, Kartenlesen und Quellenvergleich. Ein nur illustrativ vorgegebener Analysebericht zeigt einen höheren Alphawert, wenn die einzige Quellenvergleichsaufgabe entfällt. Es liegen keine Belege für einen fachlichen oder sprachlichen Fehler dieser Aufgabe vor.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "M13",
+      "M03"
+    ],
+    "varianten": [
+      {
+        "id": "MG07-A",
+        "fall": "Remy erhält die Quellenvergleichsanforderung im Entwurf und untersucht die Aufgabe gesondert. Er behauptet weder durch Beibehalten noch durch den Alphawert eine empirisch bestätigte Prüfungsqualität.",
+        "status": "Beibehalten",
+        "begruendung": "Die geplante Inhaltsbreite bleibt erkennbar. Ein Kennwert allein begründet die Streichung eines ausdrücklich geforderten Bereichs nicht."
+      },
+      {
+        "id": "MG07-B",
+        "fall": "Remy streicht den Quellenvergleich allein wegen des höheren Alphawerts und bestätigt weiterhin die vollständige Abdeckung aller drei Lernzielbereiche.",
+        "status": "Ändern",
+        "begruendung": "Nach der Streichung fehlt ein geforderter Bereich. Der höhere Kennwert kann diese sachliche Lücke nicht schließen."
+      }
+    ]
+  },
+  {
+    "id": "MG08",
+    "regel": "MV08",
+    "rolle": "Remy",
+    "synthetisch": true,
+    "kontext": "Ein erfundener Prüfungsentwurf bündelt je zwei Aufgaben zu Haushaltsplanung, Berufsorientierung, Arbeitsrecht im Unterricht und Konsumentscheidungen mit vorab festgelegten gleichen Gewichten. Für die Zusammenhänge der Bereiche liegen noch keine Daten vor. Gegenstand der Prüfung ist die Aussage über das Messmodell.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V10",
+      "V11",
+      "M14"
+    ],
+    "varianten": [
+      {
+        "id": "MG08-A",
+        "fall": "Remy beschreibt zunächst einen nach diesen Bereichen und Gewichten definierten Gesamtbericht. Ob ein gemeinsames latentes Können die Antworten erklärt, bleibt eine eigene zu prüfende Annahme.",
+        "status": "Beibehalten",
+        "begruendung": "Der Berichtsvertrag ist konkret, ohne aus der Themenzahl eine empirische Modellbestätigung abzuleiten. Auch ein solcher Bündelbericht benötigt geeignete Präzisionsevidenz."
+      },
+      {
+        "id": "MG08-B",
+        "fall": "Remy erklärt das Messmodell allein wegen der vier Themen für bewiesen und folgert, dass bei einem solchen Gesamtbericht grundsätzlich kein Messfehler entstehen könne.",
+        "status": "Ändern",
+        "begruendung": "Themenvielfalt beweist kein bestimmtes Messmodell. Auch festgelegte Inhaltsbündel können durch Aufgabenwahl, Durchführung und Bewertung unsicher sein."
+      }
+    ]
+  },
+  {
+    "id": "MG09",
+    "regel": "MV09",
+    "rolle": "Remy",
+    "synthetisch": true,
+    "kontext": "Eine erfundene Softwareausgabe für acht dichotome Aufgaben und 28 Personen meldet Alpha 0,61 und Omega 0,91. Bei Omega steht zugleich eine Warnung wegen negativer geschätzter Restvarianz. Die Werte sind gesetzte Fallangaben. Eine passende Modellprüfung fehlt.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V07",
+      "M14"
+    ],
+    "varianten": [
+      {
+        "id": "MG09-A",
+        "fall": "Remy gibt Omega nicht als belastbaren Präzisionsnachweis frei und dokumentiert die Warnung. Auch der Alphawert erhält ohne passende Prüfung keine pauschale Qualitätsfreigabe.",
+        "status": "Beibehalten",
+        "begruendung": "Die Warnung ist für die Interpretation des höheren Werts relevant. Der größere Zahlenwert repariert ein ungeprüftes oder unzulässiges Schätzergebnis nicht."
+      },
+      {
+        "id": "MG09-B",
+        "fall": "Remy ersetzt im Freigabevermerk Alpha durch Omega und bestätigt wegen 0,91 eine zuverlässig geprüfte Klassenprobe. Die Warnung wird ausgeblendet.",
+        "status": "Ändern",
+        "begruendung": "Die Freigabe ignoriert eine konkrete Schätzproblematik. Die Auswahl des größeren Kennwerts stellt keine Modellprüfung dar."
+      }
+    ]
+  },
+  {
+    "id": "MG10",
+    "regel": "MV10",
+    "rolle": "Emmi",
+    "synthetisch": true,
+    "kontext": "Ein synthetischer Natur-und-Technik-Test enthält sechs Felder zu demselben Versuchsdiagramm. Für die letzten fünf Felder wird die im ersten Feld abgelesene Temperatur weiterverwendet. Die Inhalte anderer Versuche kommen nicht vor.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "M24",
+      "M25",
+      "V01"
+    ],
+    "varianten": [
+      {
+        "id": "MG10-A",
+        "fall": "Emmi beschreibt sechs bewertete Teilhandlungen innerhalb eines gemeinsamen Aufgabenbündels. Eine Generalisierung auf andere Versuchsdarstellungen bleibt zu prüfen.",
+        "status": "Beibehalten",
+        "begruendung": "Die Punktezahl und die Zahl der Felder bleiben erhalten. Ihre gemeinsame Informationsgrundlage und die Folgeabhängigkeit werden bei der Aussage über Können berücksichtigt."
+      },
+      {
+        "id": "MG10-B",
+        "fall": "Emmi erklärt die sechs Felder allein wegen der getrennten Eingabemasken zu sechs unabhängigen Nachweisen des allgemeinen Experimentierkönnens.",
+        "status": "Ändern",
+        "begruendung": "Die technische Trennung beseitigt die gemeinsame Ausgangsinformation nicht. Ein Fehler im ersten Feld kann mehrere spätere Antworten beeinflussen."
+      }
+    ]
+  },
+  {
+    "id": "MG11",
+    "regel": "MV11",
+    "rolle": "Lehrkraft",
+    "synthetisch": true,
+    "kontext": "Eine erfundene Schreibdiagnose umfasst einen einzigen argumentativen Schreibanlass. Vier Personen bewerten denselben Text unabhängig mit eng übereinstimmenden Einzelkriterien. Die offene Frage lautet, ob die lernende Person auch bei einem anderen geeigneten Anlass argumentieren kann.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V01"
+    ],
+    "varianten": [
+      {
+        "id": "MG11-A",
+        "fall": "Die Lehrkraft plant als nächsten Erkenntnisschritt einen weiteren geeigneten Schreibanlass und hält die bereits beobachtete Korrekturübereinstimmung gesondert fest.",
+        "status": "Beibehalten",
+        "begruendung": "Ein neuer Anlass prüft die noch offene Aufgabenabhängigkeit. Er ist selbst noch kein Beleg, bevor die Bearbeitung vorliegt."
+      },
+      {
+        "id": "MG11-B",
+        "fall": "Die Lehrkraft bestellt vier weitere Bewertungen desselben Textes und bestätigt danach auch die Leistung bei anderen Schreibanlässen als überprüft.",
+        "status": "Ändern",
+        "begruendung": "Weitere Bewertungen verändern die Aufgabenstichprobe nicht. Sie können Auswertungsunsicherheit klären, aber keine Leistung bei neuen Anlässen beobachten."
+      }
+    ]
+  },
+  {
+    "id": "MG12",
+    "regel": "MV12",
+    "rolle": "Remy",
+    "synthetisch": true,
+    "kontext": "Ein synthetischer G-Studienbericht wird unter zwei Generalisierungsplänen ausgewertet. Plan A lässt neue geeignete Schreibanlässe und Korrigierende zu. Plan B betrifft ausschließlich die beiden vorhandenen Anlässe und andere Korrigierende. Für Plan B wird ein höherer Koeffizient berichtet. Die Fälle prüfen die Deutung dieses Unterschieds, nicht die Berechnung des vorgegebenen Berichts.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V01"
+    ],
+    "varianten": [
+      {
+        "id": "MG12-A",
+        "fall": "Remy berichtet den höheren Koeffizienten ausdrücklich für die beiden festgehaltenen Anlässe. Die Aussage über neue Schreibanlässe wird weiterhin anhand von Plan A beurteilt.",
+        "status": "Beibehalten",
+        "begruendung": "Der präzisere engere Bericht erhält seinen tatsächlichen Geltungsbereich. Eine engere Generalisierung ist nicht automatisch falsch."
+      },
+      {
+        "id": "MG12-B",
+        "fall": "Remy verwendet den höheren Koeffizienten von Plan B als Nachweis, dass nun auch neue Schreibanlässe genauer gemessen würden.",
+        "status": "Ändern",
+        "begruendung": "Plan B schließt die neuen Anlässe gerade aus seinem Generalisierungsbereich aus. Sein höherer Wert trägt die erweiterte Aussage nicht."
+      }
+    ]
+  },
+  {
+    "id": "MG13",
+    "regel": "MV13",
+    "rolle": "Remy",
+    "synthetisch": true,
+    "kontext": "In einer erfundenen Erprobung bearbeiten 100 Personen dieselben zwei Aufgaben. Jede Antwort wird von denselben zwei Personen beurteilt. Ein vorgegebener Varianzbericht enthält für die Aufgabenfacette eine negative Schätzung von −0,08. Eine Unsicherheitsanalyse oder Prüfung alternativer Modelle liegt noch nicht vor.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V14"
+    ],
+    "varianten": [
+      {
+        "id": "MG13-A",
+        "fall": "Remy dokumentiert die negative Schätzung und den dünnen Aufgaben- und Bewertungsplan. Eine etwaige Behandlung des Schätzwerts muss offengelegt werden. Eine belastbare Generalisierung über neue Aufgaben bleibt unbestätigt.",
+        "status": "Beibehalten",
+        "begruendung": "Der Bericht behandelt einen rechnerischen Schätzwert als klärungsbedürftig. Die 100 Personen liefern keine zusätzlichen Aufgabenbedingungen."
+      },
+      {
+        "id": "MG13-B",
+        "fall": "Remy setzt den Wert unbemerkt auf null und bestätigt anhand der 100 Personen, dass Aufgabenunsicherheit nachweislich nicht existiert.",
+        "status": "Ändern",
+        "begruendung": "Eine negative Schätzung beweist keine verschwindende Fehlerquelle. Das verdeckte Abschneiden und die Personenzahl beheben die Begrenzung der Aufgabenstichprobe nicht."
+      }
+    ]
+  },
+  {
+    "id": "MG14",
+    "regel": "MV14",
+    "rolle": "Emmi",
+    "synthetisch": true,
+    "kontext": "Ein vollständig erfundener Pilot soll Sicherheit bei Rechenverfahren ohne beabsichtigte Tempowertung prüfen. Zwölf leichte Aufgaben müssen in 40 Sekunden bearbeitet werden. Einige Personen erreichen in beiden Testhälften ungefähr dieselbe geringe Anzahl. Ein illustrativer Kennwertbericht nennt hohe interne Konsistenz.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V13",
+      "M21"
+    ],
+    "varianten": [
+      {
+        "id": "MG14-A",
+        "fall": "Emmi hält zusätzliches gemeinsames Arbeitstempo als mögliche Erklärung fest und plant einen unbenoteten Vergleich mit ausreichender Zeitreserve. Eine Ursache gilt noch nicht als bewiesen.",
+        "status": "Beibehalten",
+        "begruendung": "Der hohe Zusammenhang schließt einen gemeinsamen sachfremden Zeitfaktor nicht aus. Der vorgeschlagene Vergleich richtet sich auf das ungeklärte Tempo."
+      },
+      {
+        "id": "MG14-B",
+        "fall": "Emmi erklärt den Zeitplan durch den hohen Konsistenzwert für bestätigt und verwirft die Prüfung zusätzlicher Zeitreserve.",
+        "status": "Ändern",
+        "begruendung": "Die gemeinsame Zahl erreichter Aufgaben kann selbst zum Kennwert beitragen. Der Kennwert bestätigt deshalb allein nicht die Angemessenheit der knappen Zeit."
+      }
+    ]
+  },
+  {
+    "id": "MG15",
+    "regel": "MV15",
+    "rolle": "Wilma",
+    "synthetisch": true,
+    "kontext": "Ein synthetischer Protokollsatz enthält schnelle richtige und schnelle falsche Antworten unter zwei Sekunden. Häufige schnelle Antworten treten insbesondere bei Personen mit niedrigen vorläufigen Gesamtwerten auf. Die Sekundengrenze wurde nicht validiert. Die reguläre Wertung nach dem Schlüssel ist vorgegeben.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V09"
+    ],
+    "varianten": [
+      {
+        "id": "MG15-A",
+        "fall": "Wilma lässt die reguläre Schlüsselwertung bestehen und kennzeichnet die unvalidierte Zeitfilterung als gesonderte Forschungsfrage. Eine Untersuchung müsste unterschiedliche Behandlungen und ihre Annahmen vergleichen.",
+        "status": "Beibehalten",
+        "begruendung": "Ohne tragfähige Zusatzbelege wird aus der Zeitmarke keine neue Wertungsregel. Das beobachtete Muster stellt die behauptete Unabhängigkeit des Löschens infrage."
+      },
+      {
+        "id": "MG15-B",
+        "fall": "Wilma löscht alle Antworten unter zwei Sekunden als zufällig fehlend und bestätigt, dass dadurch kein Zusammenhang mit Können oder Ergebnis verändert werden könne.",
+        "status": "Ändern",
+        "begruendung": "Weder die Zeitgrenze noch die Ignorierbarkeitsannahme ist belegt. Die Löschung kann die Datenbasis systematisch verändern. Auch schnelle richtige Antworten wären betroffen."
+      }
+    ]
+  },
+  {
+    "id": "MG16",
+    "regel": "MV16",
+    "rolle": "Emmi",
+    "synthetisch": true,
+    "kontext": "In einem erfundenen unbenoteten Lesepilot sind alle 20 Felder ausgefüllt. Die letzten fünf Antworten wurden unmittelbar vor Ablauf in sehr kurzen Abständen eingetragen. Im anschließenden Gespräch berichtet die Person, dort nur noch geraten zu haben. Eine Wiederholung liegt nicht vor.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "M21"
+    ],
+    "varianten": [
+      {
+        "id": "MG16-A",
+        "fall": "Emmi vermerkt einen konkreten Anlass, Zeitreserve und Bearbeitungsweg weiter zu prüfen. Sie behauptet daraus weder eine allgemeine Ursache für alle Personen noch eine Täuschung.",
+        "status": "Beibehalten",
+        "begruendung": "Vollständiges Ausfüllen schließt überhastete Bearbeitung nicht aus. Protokoll und Gespräch begründen die gezielte nächste Prüfung."
+      },
+      {
+        "id": "MG16-B",
+        "fall": "Emmi bestätigt wegen der Erreichensquote von 100 Prozent, dass die Zeit für verstehendes Bearbeiten ausgereicht habe, und verwirft den Bericht der Person.",
+        "status": "Ändern",
+        "begruendung": "Die Erreichensquote zählt ausgefüllte Felder. Sie erfasst nicht, ob die beabsichtigte Bearbeitung bis zum Ende möglich war."
+      }
+    ]
+  },
+  {
+    "id": "MG17",
+    "regel": "MV17",
+    "rolle": "Remy",
+    "synthetisch": true,
+    "kontext": "Für einen erfundenen 3PL-Kalibrierungsversuch liegen 22 Antwortsätze zu zwölf Auswahlaufgaben vor. Der vorgegebene Bericht zeigt breite Parameterintervalle und weist ungesicherte Modellpassung aus. Ein danebenstehender CTT-Bericht beschreibt lediglich die beobachteten Lösungsquoten.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V04"
+    ],
+    "varianten": [
+      {
+        "id": "MG17-A",
+        "fall": "Remy verwendet die Quoten als lokale Beschreibung und hält die präzise IRT-Kalibrierung mangels passender Evidenz unbestätigt. Er behauptet damit keinen allgemeinen Vorrang von CTT.",
+        "status": "Beibehalten",
+        "begruendung": "Die Reichweite beider Berichte wird ihren vorhandenen Nachweisen angepasst. Entscheidend sind die konkreten Warnungen und der Aussagezweck."
+      },
+      {
+        "id": "MG17-B",
+        "fall": "Remy bestätigt die IRT-Parameter als objektiv genaue Aufgabenmerkmale, weil 3PL grundsätzlich jede klassische Beschreibung übertreffe.",
+        "status": "Ändern",
+        "begruendung": "Der Modellname ersetzt weder die fehlende Passungsprüfung noch die breite Schätzunsicherheit. Die pauschale Rangfolge der Verfahren ist unbegründet."
+      }
+    ]
+  },
+  {
+    "id": "MG18",
+    "regel": "MV18",
+    "rolle": "Emmi",
+    "synthetisch": true,
+    "kontext": "Eine erfundene Mathematikaufgabe besitzt für Fassung A einen früher geschätzten Parameter. In Fassung B markiert ein neues Diagramm bereits die gesuchte Bezugsgröße farbig und mit einem Pfeil. Antwortoptionen und Aufgabenkennung wurden unverändert übernommen. Für B gibt es keine neue Kalibrierung.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V05"
+    ],
+    "varianten": [
+      {
+        "id": "MG18-A",
+        "fall": "Emmi behandelt den früheren Parameter als Nachweis für Fassung A. Die Wirkung der zusätzlichen Lösungshilfe in B muss vor einer Übertragung des Parameters geprüft werden.",
+        "status": "Beibehalten",
+        "begruendung": "Die unveränderte Kennung beseitigt die geänderte Informationslage nicht. Die vorhandene Evidenz wird ihrer tatsächlichen Version zugeordnet."
+      },
+      {
+        "id": "MG18-B",
+        "fall": "Emmi übernimmt den Parameter ohne Einschränkung für B und bestätigt die gleiche Schwierigkeit, weil Aufgabenkennung und Antwortoptionen identisch sind.",
+        "status": "Ändern",
+        "begruendung": "Die Darstellung enthält nun eine fachliche Hilfe. Ihre mögliche Wirkung bleibt trotz identischer Kennung ungeprüft."
+      }
+    ]
+  },
+  {
+    "id": "MG19",
+    "regel": "MV19",
+    "rolle": "Wilma",
+    "synthetisch": true,
+    "kontext": "Ein vollständig synthetischer Methodenbericht nennt für eine feste Grenze von 21 Punkten eine modellgeschätzte Klassifikationsgenauigkeit von 91 Prozent. Die Grenze wird im Modell als wahr behandelt. Es liegen weder unabhängige Statusurteile noch zwei vergleichbare Durchführungen vor. Die 91 Prozent sind eine gesetzte Berichtsausgabe.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V06",
+      "M11"
+    ],
+    "varianten": [
+      {
+        "id": "MG19-A",
+        "fall": "Wilma berichtet 91 Prozent als bedingte Modellschätzung bei fest angenommener Grenze. Beobachtete Wiederholungsübereinstimmung und die Unsicherheit der Grenzsetzung bleiben gesondert offen.",
+        "status": "Beibehalten",
+        "begruendung": "Der Bericht nennt Belegart und Bedingungen. Er macht aus einem modellierten Status keinen unabhängigen Wahrheitsnachweis."
+      },
+      {
+        "id": "MG19-B",
+        "fall": "Wilma berichtet, dass 91 Prozent der Kinder nachweislich richtig eingestuft wurden und damit auch die Grenze unabhängig bestätigt sei.",
+        "status": "Ändern",
+        "begruendung": "Die Daten enthalten keinen solchen unabhängigen Vergleich. Die vorausgesetzte Grenze kann sich nicht durch diese Voraussetzung selbst bestätigen."
+      }
+    ]
+  },
+  {
+    "id": "MG20",
+    "regel": "MV20",
+    "rolle": "Wilma",
+    "synthetisch": true,
+    "kontext": "Ein synthetischer Prüfbestand umfasst 200 Fälle mit vorab festgelegter Referenz. Zehn Fälle sind der Förderkategorie zugeordnet, 190 nicht. Die geprüfte Regel weist keinem Fall Förderung zu. Die feste Referenz dient nur dieser Rechenillustration und ist kein beobachteter Schülerstatus.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "M11",
+      "V06"
+    ],
+    "varianten": [
+      {
+        "id": "MG20-A",
+        "fall": "Wilma berichtet 190 richtige negative und zehn falsche negative Zuordnungen. Die Exaktquote beträgt 95 Prozent, die Erkennung der zehn Förderfälle 0 Prozent.",
+        "status": "Beibehalten",
+        "begruendung": "Gesamtquote und relevante Fehlerrichtung werden gemeinsam sichtbar. Die gute Gesamtquote verdeckt den vollständigen Ausfall bei der Zielkategorie nicht."
+      },
+      {
+        "id": "MG20-B",
+        "fall": "Wilma bezeichnet die Regel wegen 95 Prozent Exaktquote als nachgewiesen geeignet, Förderbedarf zuverlässig zu erkennen.",
+        "status": "Ändern",
+        "begruendung": "Die Regel erkennt keinen einzigen der zehn vorgesehenen Förderfälle. Die Exaktquote allein trägt den behaupteten Erkennungsnutzen nicht."
+      }
+    ],
+    "rechnung": {
+      "art": "eigene Rechnung aus synthetischer Referenztabelle",
+      "TP": 0,
+      "TN": 190,
+      "FP": 0,
+      "FN": 10,
+      "N": 200,
+      "exaktquote": "(TP+TN)/N = 190/200 = 0,95",
+      "sensitivitaet": "TP/(TP+FN) = 0/10 = 0",
+      "grenze": "Referenz ist für das Beispiel festgelegt. Keine empirische Prävalenz, keine schulische Diagnose."
+    }
+  },
+  {
+    "id": "MG21",
+    "regel": "MV21",
+    "rolle": "Remy",
+    "synthetisch": true,
+    "kontext": "Zwei erfundene Klassen mit je 20 Personen bearbeiten verschiedene Formen A und B mit jeweils 40 möglichen Punkten. Die Mittelwerte betragen 28 und 24. Vorwissen, Lerngruppen und Unterricht unterscheiden sich. Zufällige Zuweisung und gemeinsame geeignete Anker fehlen.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V02"
+    ],
+    "varianten": [
+      {
+        "id": "MG21-A",
+        "fall": "Remy beschreibt die beiden beobachteten Mittelwerte und hält einen Formenschwierigkeitsunterschied unbestätigt. Eine Punktumrechnung wird daraus nicht berechnet.",
+        "status": "Beibehalten",
+        "begruendung": "Form und Lerngruppe sind hier gemeinsam verändert. Der Mittelwertvergleich isoliert die Formenschwierigkeit nicht."
+      },
+      {
+        "id": "MG21-B",
+        "fall": "Remy addiert für B vier Punkte und bestätigt anschließend, dass die Formen nun für alle Personen gleich schwierig und austauschbar seien.",
+        "status": "Ändern",
+        "begruendung": "Die Differenz kann auch aus den Gruppen und Lerngelegenheiten stammen. Die Addition ist keine durch diesen Plan belegte Gleichsetzung."
+      }
+    ]
+  },
+  {
+    "id": "MG22",
+    "regel": "MV22",
+    "rolle": "Wilma",
+    "synthetisch": true,
+    "kontext": "Vier erfundene unveränderte Ankerantworten wurden zunächst mit 2, 3, 4 und 5 Punkten bewertet. In einer späteren unabhängigen Blindbewertung erhalten dieselben Antworten 1, 2, 3 und 4 Punkte. Rasterdatei und Punktemaximum sind unverändert.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V02",
+      "M16"
+    ],
+    "varianten": [
+      {
+        "id": "MG22-A",
+        "fall": "Wilma meldet einen gleichgerichteten Versatz von einem Punkt bei identischen Antworten. Die Gleichheit der Bewertungsmaßstäbe bleibt trotz gleicher Rangfolge unbestätigt.",
+        "status": "Beibehalten",
+        "begruendung": "Die Unterschiede können nicht durch neue Schülerantworten erklärt werden. Das erhaltene Raster beweist keine unveränderte Anwendung."
+      },
+      {
+        "id": "MG22-B",
+        "fall": "Wilma bestätigt die Stabilität des Maßstabs, weil alle Antworten weiterhin dieselbe Rangfolge haben und dieselbe Rasterdatei verwendet wurde.",
+        "status": "Ändern",
+        "begruendung": "Ein systematischer Punktversatz bleibt bei gleicher Rangfolge möglich und ist hier in jedem Antwortpaar sichtbar."
+      }
+    ]
+  },
+  {
+    "id": "MG23",
+    "regel": "MV23",
+    "rolle": "Emmi",
+    "synthetisch": true,
+    "kontext": "Ein erfundener DIF-Bericht vergleicht zwei künstliche Gruppen mit je zehn Fällen bei vorläufiger Fähigkeitskontrolle. Für den zusätzlichen Gruppeneffekt gibt er p = 0,42 und ein breites Intervall des Logit-Koeffizienten von −0,8 bis 1,2 an. Die Werte sind vorgegebene Berichtsausgaben. Ein Effektbetrag von 0,5 wäre laut Prüfplan bereits relevant.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V12",
+      "M29"
+    ],
+    "varianten": [
+      {
+        "id": "MG23-A",
+        "fall": "Emmi meldet, dass dieser Bericht keinen hinreichend präzisen Ausschluss relevanter Unterschiede liefert. Auch Matchingwert und fachliche Ursache bleiben zu prüfen.",
+        "status": "Beibehalten",
+        "begruendung": "Das Intervall umfasst beide Richtungen relevanter Effekte. Ein nichtsignifikanter Test ist hier kein Gleichheits- oder Fairnessnachweis."
+      },
+      {
+        "id": "MG23-B",
+        "fall": "Emmi erklärt wegen p über 0,05, dass die Aufgabe nachweislich keine gruppenspezifische Benachteiligung aufweise und keine weitere Prüfung brauche.",
+        "status": "Ändern",
+        "begruendung": "Der Test verwirft die Nullhypothese nicht. Er schließt relevante Effekte mit dem gegebenen breiten Intervall nicht aus und entscheidet keine fachliche Biasfrage."
+      }
+    ]
+  },
+  {
+    "id": "MG24",
+    "regel": "MV24",
+    "rolle": "Wilma",
+    "synthetisch": true,
+    "kontext": "In einer erfundenen Deutschprobe löst eine Person von zwei Aufgaben zum Textvergleich eine richtig. Jede der beiden Aufgaben trägt einen Punkt. Insgesamt erreicht sie 16 von 20 Punkten. Eine eigene Prüfung der Teilwertpräzision und des Zusatznutzens der beiden Vergleichsaufgaben fehlt.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "M26"
+    ],
+    "varianten": [
+      {
+        "id": "MG24-A",
+        "fall": "Wilma berichtet, dass eine der beiden Vergleichsaufgaben mit einem Punkt erfüllt wurde und die andere keinen Punkt erhielt. Welche konkrete Belegstelle fehlt, wird ohne weitere Antwortdaten nicht behauptet. Eine dauerhafte Einordnung der gesamten Teilkompetenz bleibt offen.",
+        "status": "Beibehalten",
+        "begruendung": "Die Rückmeldung bleibt an den beiden beobachteten Leistungen. Sie benötigt keinen unbelegten präzisen Fähigkeitsteilwert."
+      },
+      {
+        "id": "MG24-B",
+        "fall": "Wilma diagnostiziert allein aus einem von zwei Punkten eine dauerhaft schwach ausgeprägte allgemeine Vergleichskompetenz und bezeichnet den Teilwert als präziser als den Gesamtwert.",
+        "status": "Ändern",
+        "begruendung": "Weder Dauerhaftigkeit noch die zusätzliche Präzision des kurzen Teilwerts ist belegt. Der Gesamtwert von 16 ersetzt diese fehlende Teilwertprüfung ebenfalls nicht."
+      }
+    ]
+  },
+  {
+    "id": "MG25",
+    "regel": "MV25",
+    "rolle": "Remy",
+    "synthetisch": true,
+    "kontext": "Es gelten ausschließlich gesetzte klassische Modellannahmen. X = T + E und Y = T. Var(T) = 36, Var(E) = 28 und Cov(T,E) = 0. Y ist ein perfektes Kriterium desselben wahren Werts. Es handelt sich um keine erhobenen Testdaten.",
+    "bewertungsgegenstand": "Der Status beurteilt die konkrete Aussage oder nächste Handlung im gegebenen Kontext. Beibehalten ist keine allgemeine Prüfungs- oder Produktfreigabe.",
+    "quellen": [
+      "V11",
+      "M11"
+    ],
+    "varianten": [
+      {
+        "id": "MG25-A",
+        "fall": "Remy berechnet RelX = 36/64 = 0,5625 und rXY = 36/√(64×36) = 0,75. Er verwirft für Reliabilitätskoeffizienten die pauschale Untergrenze RelX mindestens rXY.",
+        "status": "Beibehalten",
+        "begruendung": "Im gesetzten Modell ist 0,5625 kleiner als 0,75. Die quadrierte Beziehung ist erfüllt. Der Reliabilitätsindex √RelX beträgt 0,75."
+      },
+      {
+        "id": "MG25-B",
+        "fall": "Remy folgert aus rXY = 0,75, dass der Reliabilitätskoeffizient von X in diesem Modell mindestens 0,75 betragen müsse.",
+        "status": "Ändern",
+        "begruendung": "Die direkte Rechnung ergibt 0,5625. Die Behauptung verwechselt hier den Reliabilitätskoeffizienten mit einer nichtquadrierten Korrelationsgröße."
+      }
+    ],
+    "rechnung": {
+      "art": "eigene Rechnung aus gesetzten Modellvarianzen",
+      "VarX": "VarT + VarE = 36 + 28 = 64",
+      "VarY": "VarT = 36",
+      "CovXY": "Cov(T+E,T) = 36",
+      "RelX": "VarT/VarX = 36/64 = 0,5625",
+      "RelY": 1,
+      "rXY": "CovXY/√(VarX×VarY) = 36/48 = 0,75",
+      "quadrierte_beziehung": "rXY² = 0,5625 = RelX×RelY",
+      "reliabilitaetsindex": "√RelX = 0,75",
+      "grenze": "Der Gleichheitsfall folgt hier aus Y=T und den gesetzten unkorrelierten Fehlern. Keine gemessene Genauigkeit."
+    }
+  }
+]

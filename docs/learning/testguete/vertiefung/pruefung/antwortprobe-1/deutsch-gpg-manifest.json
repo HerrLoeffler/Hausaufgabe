@@ -1,0 +1,23 @@
+{
+  "bereich": "deutsch-gpg",
+  "eingefroren_am": "2026-12-31T00:15:51.818376+00:00",
+  "familien": [
+    "DE01",
+    "DE02",
+    "DE03",
+    "DE04",
+    "DE05",
+    "GP01",
+    "GP02",
+    "GP03",
+    "GP04",
+    "GP05"
+  ],
+  "antworten": 103,
+  "kriterien": 360,
+  "hashes": {
+    "deutsch-gpg-eingaben.json": "8099b5968d64f27e9ccb1e1a2c8d1a1bac36b5e962ab69ec1c0653991ce66275",
+    "deutsch-gpg-schluessel.json": "fc5a14e6a90cc5c92865b76408f9182f1fe0b73c0e1bd2f6445458dd6c910da7"
+  },
+  "grenze": "Eigene synthetische Referenzentwürfe. Verwandte Antworten einer Familie sind abhängig. Keine Lehrkraftreferenz."
+}
