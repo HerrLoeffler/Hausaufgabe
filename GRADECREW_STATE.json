@@ -4846,9 +4846,9 @@
           }
         },
         "other_functions_unchanged": 59,
-        "live_admin_drafts_started": 0,
-        "live_admin_draft_result": "final approved job running, no further start",
-        "app_ci_status": "in_progress",
+        "live_admin_drafts_started": 1,
+        "live_admin_draft_result": "ready and saved in editor, unpublished, sharing off",
+        "app_ci_status": "success",
         "admin_form_submissions": 3,
         "first_submission": {
           "phase": "testify_test_v2",
@@ -4894,7 +4894,33 @@
           "operation": "operation-1798677683243-663e348600915-9ce40150-ee22bee4",
           "other_functions_unchanged": 61,
           "stage": "production",
-          "server_ci_status": "success"
+          "server_ci_status": "success",
+          "ci_status": "success"
+        },
+        "approved_runs_remaining": 0,
+        "measurement": {
+          "draft_seconds": 514.061,
+          "total_seconds": 572.676,
+          "questions": 20,
+          "points": 40,
+          "images": 2,
+          "mp3_seconds": [
+            12.12,
+            10.704
+          ],
+          "astra_max_responses": 4,
+          "input": 11925,
+          "cached": 5742,
+          "written": 6171,
+          "output": 27149,
+          "reasoning": 23693,
+          "image_input": 1284,
+          "image_output": 392,
+          "review_passes": 1,
+          "repair_attempts": 0,
+          "estimated_usd": 1.174,
+          "estimated_eur": 1.11,
+          "scope": "successful run only; synthesized speech estimated; excluded prior failures, tax and infrastructure"
         }
       },
       "worker_memory_incident_20261109": {
