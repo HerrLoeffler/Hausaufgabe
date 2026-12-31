@@ -4806,10 +4806,10 @@
         "production_approval": "explicit by Martin, gradecrew.de, all accounts",
         "handoff": "workstreams/remy-astra-max-20261231.md",
         "live_patch_pr": 489,
-        "app_commit": "3117c7870d718874554f1577bea85e20bea27420",
-        "app_local_tests": 367,
+        "app_commit": "96564b45e050644be5ff388e5df4fc7a215e492f",
+        "app_local_tests": 371,
         "app_pr": 488,
-        "app_ci_run": 52870776839,
+        "app_ci_run": 52872192985,
         "production_operations": {
           "processAiTestJob": "operation-1798676147605-663e2ecd81026-1ed3d3c4-003c3c7b",
           "generateTest": "operation-1798676147610-663e2ecd823c8-6efbf652-813e5e61",
@@ -4847,7 +4847,7 @@
         },
         "other_functions_unchanged": 59,
         "live_admin_drafts_started": 0,
-        "live_admin_draft_result": "second running, no further start",
+        "live_admin_draft_result": "second failed, no draft saved, one final attempt explicitly approved",
         "app_ci_status": "in_progress",
         "admin_form_submissions": 2,
         "first_submission": {
@@ -4871,6 +4871,20 @@
           "server_ci_status": "success",
           "rollout": "active after explicit additional user approval",
           "pr": 490
+        },
+        "second_submission": {
+          "phase": "testify_test_v2",
+          "seconds": 301.536,
+          "reason": "unavailable; consistent with a header timeout, no provider status or token receipts, invoice unknown"
+        },
+        "streaming": {
+          "commit": "5e0a35e3e3c563e7f4027b29bb998d39d6c49714",
+          "scope": "Streaming at first background draft per block only, one shared 1800 s job limit, 15 s reserve, no SDK retries",
+          "server_ci": 163679708140,
+          "ci": 52872061951,
+          "tests": 494,
+          "pr": 490,
+          "approval": "Martin approved one last live attempt with up to 30 minutes total"
         }
       },
       "worker_memory_incident_20261109": {
