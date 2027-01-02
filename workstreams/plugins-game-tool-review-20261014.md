@@ -16,3 +16,13 @@ Autorisierte getrennte Agenten /root/game_tool_review_a und /root/game_tool_revi
 
 ## Stand und nächster Schritt
 Nur Konzeptreview und Übergabe. Godot-Produktruntime, andere Programme, alle Einzelspiele und Geräteleistung dadurch nicht getestet. Vorschlag optional in den bestehenden Produktionsguide übernehmen und im nächsten konkret autorisierten Spielauftrag verwenden; vorhandene Spielarbeit vorher prüfen. Keine neue autonome Automation, kein Deployment, Production unverändert.
+
+## 02.01.2027 · Skill-Auswahl für GradeCrew und Spiele
+
+GC-PLUGINS-01, bestehender Fachchat GradeCrew-Plugins recherchieren, 01a10e37-4955-7db3-957f-d397b9dd8dc4. Martin wünscht eine Recherche über zehn Stunden und einen Bericht dazu, welche Hilfe bei kurzen Fragen auch ohne wiederholte Werkzeugnamen verfügbar sein sollte. Geplantes Zeitfenster 02.01. ab ca. 19:24 bis 03.01. ca. 05:26 Uhr in Berlin. Gestaffelte Leserecherche, keine Aussage über ununterbrochene Laufzeit. Soll für den bereichsübergreifenden Vergleich Sol/medium, tatsächliches Modell, Aufwand und Verbrauch unbekannt.
+
+Eigener Dokumentationszweig `docs/gc-plugins-01-skills-20270102` ab main `4e09043cecda5003986c6db71d16b0b2f3447b30`, Ziel main, Stand branch_only. [Development Status 53260068564](https://github.com/HerrLoeffler/Hausaufgabe/actions/runs/53260068564) mit Überschneidungen bei TODO. Nur den eigenen Abschnitt ergänzen. PR142, PR453 und Dezember-Zweig zur Browserprüfung bleiben separat. Die bestehende Skillintegration PR198 ist auf main. Die Produktstufe bleibt gleich.
+
+Zwischenstand im [Recherchebericht](../docs/skills/GradeCrew-Skills-2027-01-02.md). Abgleich von 45 manifestierten Dateien, 27 Verzeichnissuchen, zehn lokale Suchproben in Game Feel, zwei getrennte Quellenrecherchen zu App und Games und eine erste kurze Spielfrage ohne Skillnamen. Kein Nachweis einer allgemein zuverlässigen automatischen Auswahl. Keine Änderung an aktiven Projektanweisungen, Skills, Anbieterzugängen, Engines, App, Staging oder Production.
+
+Nächster Schritt ist die Vertiefung der Aufgaben- und Audioprüfung mit positiven Beispielen und Gegenfällen. Bestehende Prüfbelege wiederverwenden.
